@@ -1,7 +1,7 @@
 """QUARTZ v1.3 C05/L01 Strict Training Self-Play & Cache Adapter.
 
 Fixes v1.2 `tools/quartz174/train.py` defects:
-1. Never hardcodes BUDGET_US=3000; requires explicit manifest specifying budget_scope, budget_us,
+1. Never hardcodes a 3ms selfplay budget; requires explicit manifest specifying budget_scope, budget_us,
    budget_reserve_us, hard_budget, and verifies real server move responses carry matching profile!
 2. Composite cache key binds (binary_sha256, model_sha256, observer_sha256, rules_sha256,
    profile_json, seed, schema_version, n_games) — rejects n_games-only cache reuse, checkpoint

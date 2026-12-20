@@ -10,6 +10,7 @@ Enforces:
 """
 from __future__ import annotations
 
+import gc
 import hashlib
 import json
 import random
@@ -302,3 +303,10 @@ class PairedArenaSession:
                 pass
         self._td.cleanup()
         del self.rc_worker, self.ref_worker, self.net
+        gc.collect()
+        try:
+            import torch
+            if torch.cuda.is_initialized():
+                torch.cuda.synchronize()
+        except Exception:
+            pass

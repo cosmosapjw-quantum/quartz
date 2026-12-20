@@ -26,7 +26,8 @@ use crate::mcts::{MctsConfig, MctsEngine};
 use parking_lot::Mutex;
 use serde::Serialize;
 use serde_json::{json, Value};
-use std::io::{BufRead, BufReader, Read, Write};
+use std::io::{self, BufRead, BufReader, Read, Write};
+use std::os::unix::io::AsRawFd;
 use std::os::unix::net::UnixStream;
 use std::path::Path;
 use std::process::{Child, ChildStdin, ChildStdout, Command, Stdio};
@@ -84,6 +85,493 @@ fn write_request169(out: &mut impl Write, request: &Value) -> std::io::Result<()
 
 const BIN_REQ_MAGIC170: &[u8; 8] = b"QZ170B01";
 const BIN_RESP_MAGIC170: &[u8; 8] = b"QZ170R01";
+const BIN_REQ_MAGIC173: &[u8; 8] = b"QZ173B01";
+const BIN_RESP_MAGIC173: &[u8; 8] = b"QZ173R01";
+const BIN_HDR_SIZE173: usize = 48;
+const MAX_FRAME_BYTES173: usize = 32 * 1024 * 1024;
+const MAX_HELLO_LINE173: usize = 65536;
+
+/// Linux host monotonic clock in nanoseconds (matches Python `time.monotonic_ns()`).
+#[inline]
+pub(crate) fn mono_now_ns173() -> u64 {
+    let mut ts = libc::timespec {
+        tv_sec: 0,
+        tv_nsec: 0,
+    };
+    unsafe {
+        libc::clock_gettime(libc::CLOCK_MONOTONIC, &mut ts);
+    }
+    (ts.tv_sec.max(0) as u64)
+        .saturating_mul(1_000_000_000)
+        .saturating_add(ts.tv_nsec.max(0) as u64)
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum NegotiatedFrame173 {
+    Qz173 { conn_epoch: u64 },
+    Legacy170,
+}
+
+/// FNV-1a 64-bit hash over item count and legal move ordering (matches `worker_v13.py`).
+fn compute_input_order_hash173(items: &[BinReqItem170<'_>]) -> u64 {
+    let mut h = 0xcbf2_9ce4_8422_2325u64;
+    const PRIME: u64 = 0x0000_0100_0000_01b3u64;
+    h = (h ^ (items.len() as u64)).wrapping_mul(PRIME);
+    for it in items {
+        h = (h ^ (it.legal.len() as u64)).wrapping_mul(PRIME);
+        for &a in it.legal {
+            h = (h ^ ((a as u64) & 0xffff_ffff)).wrapping_mul(PRIME);
+        }
+    }
+    h
+}
+
+fn encode_bin_request173(
+    buf: &mut Vec<u8>,
+    lane_id: u16,
+    weights_digest: u64,
+    conn_epoch: u64,
+    call_seq: u64,
+    deadline_mono_ns: u64,
+    items: &[BinReqItem170<'_>],
+) {
+    let body_bytes: usize = items
+        .iter()
+        .map(|it| 16 + 4 * it.legal.len() + 4 * it.planes.len())
+        .sum();
+    let total_bytes = BIN_HDR_SIZE173 + body_bytes;
+    buf.clear();
+    buf.reserve(total_bytes);
+    buf.extend_from_slice(BIN_REQ_MAGIC173);
+    buf.extend_from_slice(&(total_bytes as u32).to_le_bytes());
+    buf.push(1u8); // cmd = eval_batch
+    buf.push(lane_id as u8);
+    buf.extend_from_slice(&(items.len() as u16).to_le_bytes());
+    buf.extend_from_slice(&weights_digest.to_le_bytes());
+    buf.extend_from_slice(&conn_epoch.to_le_bytes());
+    buf.extend_from_slice(&call_seq.to_le_bytes());
+    buf.extend_from_slice(&deadline_mono_ns.to_le_bytes());
+    for it in items {
+        buf.push(it.player as u8);
+        buf.push(0u8);
+        buf.extend_from_slice(&it.ply.to_le_bytes());
+        buf.extend_from_slice(&it.n_actions.to_le_bytes());
+        buf.extend_from_slice(&(it.planes.len() as u32).to_le_bytes());
+        buf.extend_from_slice(&(it.legal.len() as u32).to_le_bytes());
+        for &a in it.legal {
+            buf.extend_from_slice(&(a as u32).to_le_bytes());
+        }
+        for &x in it.planes {
+            buf.extend_from_slice(&x.to_bits().to_le_bytes());
+        }
+    }
+    debug_assert_eq!(buf.len(), total_bytes);
+}
+
+fn encode_bin_quit173(weights_digest: u64, conn_epoch: u64, call_seq: u64) -> [u8; BIN_HDR_SIZE173] {
+    let mut b = [0u8; BIN_HDR_SIZE173];
+    b[0..8].copy_from_slice(BIN_REQ_MAGIC173);
+    b[8..12].copy_from_slice(&(BIN_HDR_SIZE173 as u32).to_le_bytes());
+    b[12] = 2u8; // cmd = quit
+    b[16..24].copy_from_slice(&weights_digest.to_le_bytes());
+    b[24..32].copy_from_slice(&conn_epoch.to_le_bytes());
+    b[32..40].copy_from_slice(&call_seq.to_le_bytes());
+    b
+}
+
+struct BinResp173 {
+    weights_digest: u64,
+    conn_epoch: u64,
+    call_seq: u64,
+    input_order_hash: u64,
+    expired_skipped: bool,
+    items: Vec<(f32, Vec<f32>)>,
+    worker_timings_ns: [u64; 5],
+}
+
+fn parse_bin_response173(frame: &[u8]) -> Result<BinResp173, String> {
+    if frame.len() < BIN_HDR_SIZE173 {
+        return Err("truncated QZ173R01 header".to_string());
+    }
+    if &frame[0..8] != BIN_RESP_MAGIC173 {
+        return Err("bad QZ173R01 magic".to_string());
+    }
+    let total_bytes = u32::from_le_bytes(frame[8..12].try_into().unwrap()) as usize;
+    let status = u16::from_le_bytes(frame[12..14].try_into().unwrap());
+    let n_items = u16::from_le_bytes(frame[14..16].try_into().unwrap()) as usize;
+    let weights_digest = u64::from_le_bytes(frame[16..24].try_into().unwrap());
+    let conn_epoch = u64::from_le_bytes(frame[24..32].try_into().unwrap());
+    let call_seq = u64::from_le_bytes(frame[32..40].try_into().unwrap());
+    let input_order_hash = u64::from_le_bytes(frame[40..48].try_into().unwrap());
+    if total_bytes != frame.len() || total_bytes < BIN_HDR_SIZE173 || total_bytes > MAX_FRAME_BYTES173 {
+        return Err("bad QZ173R01 total_bytes".to_string());
+    }
+    let expired_skipped = (status & 2) != 0;
+    if expired_skipped && n_items != 0 {
+        return Err("QZ173R01 expired_skipped with non-zero n_items".to_string());
+    }
+    let payload = &frame[BIN_HDR_SIZE173..];
+    let mut off = 0usize;
+    let mut items = Vec::with_capacity(n_items);
+    for _ in 0..n_items {
+        if off + 8 > payload.len() {
+            return Err("truncated QZ173R01 item header".to_string());
+        }
+        let n_legal = u32::from_le_bytes(payload[off..off + 4].try_into().unwrap()) as usize;
+        let value = f32::from_le_bytes(payload[off + 4..off + 8].try_into().unwrap());
+        off += 8;
+        let pbytes = n_legal
+            .checked_mul(4)
+            .ok_or_else(|| "overflow QZ173R01 policy length".to_string())?;
+        if off + pbytes > payload.len() {
+            return Err("truncated QZ173R01 policy payload".to_string());
+        }
+        let mut probs = Vec::with_capacity(n_legal);
+        for k in 0..n_legal {
+            probs.push(f32::from_le_bytes(payload[off + 4 * k..off + 4 * k + 4].try_into().unwrap()));
+        }
+        off += pbytes;
+        items.push((value, probs));
+    }
+    let mut worker_timings_ns = [0u64; 5];
+    if (status & 1) != 0 {
+        if off + 40 != payload.len() {
+            return Err("QZ173R01 timing trailer length mismatch".to_string());
+        }
+        for i in 0..5 {
+            worker_timings_ns[i] = u64::from_le_bytes(payload[off + 8 * i..off + 8 * i + 8].try_into().unwrap());
+        }
+        off += 40;
+    }
+    if off != payload.len() {
+        return Err("unconsumed trailing QZ173R01 bytes".to_string());
+    }
+    Ok(BinResp173 {
+        weights_digest,
+        conn_epoch,
+        call_seq,
+        input_order_hash,
+        expired_skipped,
+        items,
+        worker_timings_ns,
+    })
+}
+
+fn poll_wait_fd173(fd: i32, events: i16, deadline_mono_ns: Option<u64>) -> io::Result<()> {
+    loop {
+        let timeout_ms: i32 = match deadline_mono_ns {
+            None => -1,
+            Some(dl) => {
+                let now = mono_now_ns173();
+                if now >= dl {
+                    return Err(io::Error::new(io::ErrorKind::TimedOut, "unix gpu ipc deadline exceeded"));
+                }
+                let rem_ns = dl - now;
+                let ms = (rem_ns.saturating_add(999_999) / 1_000_000).min(i32::MAX as u64);
+                ms.max(1) as i32
+            }
+        };
+        let mut pfd = libc::pollfd {
+            fd,
+            events,
+            revents: 0,
+        };
+        let rc = unsafe { libc::poll(&mut pfd, 1, timeout_ms) };
+        if rc > 0 {
+            if (pfd.revents & (libc::POLLERR | libc::POLLHUP | libc::POLLNVAL)) != 0
+                && (pfd.revents & events) == 0
+            {
+                return Err(io::Error::new(io::ErrorKind::BrokenPipe, "unix gpu socket hangup/error"));
+            }
+            return Ok(());
+        }
+        if rc == 0 {
+            if let Some(dl) = deadline_mono_ns {
+                if mono_now_ns173() >= dl {
+                    return Err(io::Error::new(io::ErrorKind::TimedOut, "unix gpu ipc poll timeout"));
+                }
+            }
+            continue;
+        }
+        let err = io::Error::last_os_error();
+        if err.kind() == io::ErrorKind::Interrupted {
+            continue;
+        }
+        return Err(err);
+    }
+}
+
+struct UnixConn173 {
+    stream: UnixStream,
+    rx_buf: Vec<u8>,
+    rx_pos: usize,
+    frame_mode: NegotiatedFrame173,
+    call_seq: u64,
+}
+
+impl UnixConn173 {
+    fn connect_and_hello(
+        sock_path: &str,
+        expected_wdig: Option<u64>,
+        expected_wsha: Option<&str>,
+        deadline_mono_ns: Option<u64>,
+    ) -> Result<(Self, u64, Option<String>), String> {
+        if let Some(dl) = deadline_mono_ns {
+            if mono_now_ns173() >= dl {
+                return Err("connect deadline already expired".to_string());
+            }
+        }
+        let stream = UnixStream::connect(sock_path)
+            .map_err(|e| format!("connect gpu unix socket {sock_path}: {e}"))?;
+        stream
+            .set_nonblocking(true)
+            .map_err(|e| format!("set_nonblocking gpu unix socket: {e}"))?;
+        let mut conn = Self {
+            stream,
+            rx_buf: Vec::with_capacity(65536),
+            rx_pos: 0,
+            frame_mode: NegotiatedFrame173::Legacy170,
+            call_seq: 0,
+        };
+        let hello = conn
+            .read_line_until(deadline_mono_ns, MAX_HELLO_LINE173)
+            .map_err(|e| format!("gpu hello read: {e}"))?;
+        let hv: Value = serde_json::from_str(&hello)
+            .map_err(|e| format!("gpu hello json {hello:?}: {e}"))?;
+        let wdig = hv["weights_digest"].as_u64().unwrap_or(1);
+        let wsha = hv
+            .get("weights_sha256")
+            .and_then(|v| v.as_str())
+            .map(str::to_string);
+        if let Some(exp_d) = expected_wdig {
+            if wdig != exp_d {
+                return Err(format!("reconnect weights_digest mismatch: got {wdig} != expected {exp_d}"));
+            }
+        }
+        if let Some(exp_s) = expected_wsha {
+            if wsha.as_deref() != Some(exp_s) {
+                return Err(format!(
+                    "reconnect weights_sha256 mismatch: got {:?} != expected {}",
+                    wsha, exp_s
+                ));
+            }
+        }
+        let frame_mode = match hv.get("protocol") {
+            None => NegotiatedFrame173::Legacy170,
+            Some(v) => match v.as_str() {
+                Some("QZ170") => NegotiatedFrame173::Legacy170,
+                Some("QZ173") => {
+                    let epoch = hv
+                        .get("conn_epoch")
+                        .and_then(|e| e.as_u64())
+                        .filter(|&e| e > 0)
+                        .ok_or_else(|| "QZ173 hello missing positive conn_epoch".to_string())?;
+                    NegotiatedFrame173::Qz173 { conn_epoch: epoch }
+                }
+                Some(other) => {
+                    return Err(format!("unsupported gpu worker protocol: {other:?}"));
+                }
+                None => return Err("gpu hello 'protocol' must be a string".to_string()),
+            },
+        };
+        conn.frame_mode = frame_mode;
+        Ok((conn, wdig, wsha))
+    }
+
+    fn write_all_until(&mut self, bytes: &[u8], deadline_mono_ns: Option<u64>) -> io::Result<()> {
+        let fd = self.stream.as_raw_fd();
+        let mut sent = 0usize;
+        while sent < bytes.len() {
+            if let Some(dl) = deadline_mono_ns {
+                if mono_now_ns173() >= dl {
+                    return Err(io::Error::new(io::ErrorKind::TimedOut, "unix write deadline exceeded"));
+                }
+            }
+            match self.stream.write(&bytes[sent..]) {
+                Ok(0) => {
+                    return Err(io::Error::new(io::ErrorKind::WriteZero, "unix write returned 0"));
+                }
+                Ok(n) => sent += n,
+                Err(ref e) if e.kind() == io::ErrorKind::WouldBlock => {
+                    poll_wait_fd173(fd, libc::POLLOUT, deadline_mono_ns)?;
+                }
+                Err(ref e) if e.kind() == io::ErrorKind::Interrupted => continue,
+                Err(e) => return Err(e),
+            }
+        }
+        Ok(())
+    }
+
+    fn compact_rx(&mut self) {
+        if self.rx_pos > 0 {
+            if self.rx_pos >= self.rx_buf.len() {
+                self.rx_buf.clear();
+                self.rx_pos = 0;
+            } else if self.rx_pos >= 32768 {
+                self.rx_buf.drain(..self.rx_pos);
+                self.rx_pos = 0;
+            }
+        }
+    }
+
+    fn fill_rx_until(&mut self, deadline_mono_ns: Option<u64>) -> io::Result<()> {
+        let fd = self.stream.as_raw_fd();
+        self.compact_rx();
+        let mut tmp = [0u8; 65536];
+        loop {
+            if let Some(dl) = deadline_mono_ns {
+                if mono_now_ns173() >= dl {
+                    return Err(io::Error::new(io::ErrorKind::TimedOut, "unix read deadline exceeded"));
+                }
+            }
+            match self.stream.read(&mut tmp) {
+                Ok(0) => {
+                    return Err(io::Error::new(io::ErrorKind::UnexpectedEof, "unix gpu worker EOF"));
+                }
+                Ok(n) => {
+                    self.rx_buf.extend_from_slice(&tmp[..n]);
+                    return Ok(());
+                }
+                Err(ref e) if e.kind() == io::ErrorKind::WouldBlock => {
+                    poll_wait_fd173(fd, libc::POLLIN, deadline_mono_ns)?;
+                }
+                Err(ref e) if e.kind() == io::ErrorKind::Interrupted => continue,
+                Err(e) => return Err(e),
+            }
+        }
+    }
+
+    fn read_exact_until(&mut self, dst: &mut [u8], deadline_mono_ns: Option<u64>) -> io::Result<()> {
+        let mut got = 0usize;
+        while got < dst.len() {
+            let avail = self.rx_buf.len() - self.rx_pos;
+            if avail > 0 {
+                let take = avail.min(dst.len() - got);
+                dst[got..got + take].copy_from_slice(&self.rx_buf[self.rx_pos..self.rx_pos + take]);
+                self.rx_pos += take;
+                got += take;
+                continue;
+            }
+            self.fill_rx_until(deadline_mono_ns)?;
+        }
+        self.compact_rx();
+        Ok(())
+    }
+
+    fn read_line_until(&mut self, deadline_mono_ns: Option<u64>, max_len: usize) -> io::Result<String> {
+        loop {
+            if let Some(rel) = self.rx_buf[self.rx_pos..].iter().position(|&b| b == b'\n') {
+                let end = self.rx_pos + rel + 1;
+                if rel + 1 > max_len {
+                    return Err(io::Error::new(io::ErrorKind::InvalidData, "unix line exceeds max_len"));
+                }
+                let line = String::from_utf8(self.rx_buf[self.rx_pos..end].to_vec())
+                    .map_err(|_| io::Error::new(io::ErrorKind::InvalidData, "invalid utf-8 in unix line"))?;
+                self.rx_pos = end;
+                self.compact_rx();
+                return Ok(line);
+            }
+            if self.rx_buf.len() - self.rx_pos > max_len {
+                return Err(io::Error::new(io::ErrorKind::InvalidData, "unix line exceeds max_len"));
+            }
+            self.fill_rx_until(deadline_mono_ns)?;
+        }
+    }
+
+    fn read_bin_resp170_until(&mut self, deadline_mono_ns: Option<u64>) -> io::Result<BinResp170> {
+        let mut hdr = [0u8; 24];
+        self.read_exact_until(&mut hdr, deadline_mono_ns)?;
+        if &hdr[0..8] != BIN_RESP_MAGIC170 {
+            return Err(io::Error::new(io::ErrorKind::InvalidData, "bad QZ170R01 magic"));
+        }
+        let total_bytes = u32::from_le_bytes(hdr[8..12].try_into().unwrap()) as usize;
+        if total_bytes < 24 || total_bytes > MAX_FRAME_BYTES173 {
+            return Err(io::Error::new(io::ErrorKind::InvalidData, "bad QZ170R01 total_bytes"));
+        }
+        let mut full = vec![0u8; total_bytes];
+        full[..24].copy_from_slice(&hdr);
+        self.read_exact_until(&mut full[24..], deadline_mono_ns)?;
+        let mut cur = io::Cursor::new(&full[..]);
+        read_bin_response170(&mut cur)
+    }
+
+    fn read_bin_resp173_until(&mut self, deadline_mono_ns: Option<u64>) -> io::Result<BinResp173> {
+        let mut hdr = [0u8; BIN_HDR_SIZE173];
+        self.read_exact_until(&mut hdr, deadline_mono_ns)?;
+        if &hdr[0..8] != BIN_RESP_MAGIC173 {
+            return Err(io::Error::new(io::ErrorKind::InvalidData, "bad QZ173R01 magic"));
+        }
+        let total_bytes = u32::from_le_bytes(hdr[8..12].try_into().unwrap()) as usize;
+        if total_bytes < BIN_HDR_SIZE173 || total_bytes > MAX_FRAME_BYTES173 {
+            return Err(io::Error::new(io::ErrorKind::InvalidData, "bad QZ173R01 total_bytes"));
+        }
+        let mut full = vec![0u8; total_bytes];
+        full[..BIN_HDR_SIZE173].copy_from_slice(&hdr);
+        self.read_exact_until(&mut full[BIN_HDR_SIZE173..], deadline_mono_ns)?;
+        parse_bin_response173(&full)
+            .map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))
+    }
+
+    fn send_quit_best_effort(&mut self, wdig: u64, proto: WireProtocol170) {
+        let dl = Some(mono_now_ns173().saturating_add(5_000_000));
+        match self.frame_mode {
+            NegotiatedFrame173::Qz173 { conn_epoch } if proto.uses_bin_in() => {
+                let q = encode_bin_quit173(wdig, conn_epoch, self.call_seq.wrapping_add(1));
+                let _ = self.write_all_until(&q, dl);
+            }
+            _ if proto.uses_bin_in() => {
+                let q = encode_bin_quit170();
+                let _ = self.write_all_until(&q, dl);
+            }
+            _ => {
+                let _ = self.write_all_until(b"{\"cmd\":\"quit\"}\n", dl);
+            }
+        }
+    }
+}
+
+fn validate_batch_items_atomic173(
+    items: &[(f32, Vec<f32>)],
+    miss_legals: &[Vec<usize>],
+) -> Result<Vec<Vec<(usize, f32)>>, String> {
+    if items.len() != miss_legals.len() {
+        return Err(format!(
+            "batch item count mismatch: got {} != expected {}",
+            items.len(),
+            miss_legals.len()
+        ));
+    }
+    let mut validated = Vec::with_capacity(items.len());
+    for (pos, (val, pvec)) in items.iter().enumerate() {
+        if !val.is_finite() || !(-1.05..=1.05).contains(val) {
+            return Err(format!("invalid value {} at item {}", val, pos));
+        }
+        let leg = &miss_legals[pos];
+        if pvec.len() != leg.len() {
+            return Err(format!(
+                "policy length mismatch at item {}: got {} != expected {}",
+                pos,
+                pvec.len(),
+                leg.len()
+            ));
+        }
+        let mut probs = Vec::with_capacity(leg.len());
+        let mut sum = 0.0f64;
+        for (&a, &pr) in leg.iter().zip(pvec.iter()) {
+            if !pr.is_finite() || pr < -1e-5 {
+                return Err(format!("invalid policy prob {} at item {}", pr, pos));
+            }
+            let clamped = if pr < 0.0 { 0.0 } else { pr };
+            sum += pr as f64;
+            probs.push((a, clamped));
+        }
+        if !leg.is_empty() && (sum - 1.0).abs() > 1e-2 {
+            return Err(format!("policy sum {} out of range at item {}", sum, pos));
+        }
+        validated.push(probs);
+    }
+    Ok(validated)
+}
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum WireProtocol170 {
@@ -226,7 +714,7 @@ struct CallTiming170 {
     wait_recv_ns: u64,
     resp_parse_cache_ns: u64,
     total_ns: u64,
-    worker_timings_ns: [u32; 5],
+    worker_timings_ns: [u64; 5],
 }
 
 enum GpuTransport170 {
@@ -234,39 +722,107 @@ enum GpuTransport170 {
         child: Child,
         stdin: ChildStdin,
         stdout: BufReader<ChildStdout>,
+        poisoned: bool,
     },
     Unix {
-        writer: UnixStream,
-        reader: BufReader<UnixStream>,
+        sock_path: String,
+        expected_wdig: u64,
+        expected_wsha: Option<String>,
+        conn: Option<UnixConn173>,
+        poisoned: bool,
     },
 }
 
 impl GpuTransport170 {
-    fn write_all_flush(&mut self, bytes: &[u8]) -> std::io::Result<()> {
+    fn frame_mode(&self) -> NegotiatedFrame173 {
+        match self {
+            Self::Unix { conn: Some(c), .. } => c.frame_mode,
+            _ => NegotiatedFrame173::Legacy170,
+        }
+    }
+
+    fn ensure_unix_conn(&mut self, deadline_mono_ns: Option<u64>) -> Result<(), String> {
+        if let Self::Unix {
+            sock_path,
+            expected_wdig,
+            expected_wsha,
+            conn,
+            poisoned,
+        } = self
+        {
+            if conn.is_none() {
+                let (c, _, _) = UnixConn173::connect_and_hello(
+                    sock_path,
+                    Some(*expected_wdig),
+                    expected_wsha.as_deref(),
+                    deadline_mono_ns,
+                )?;
+                *conn = Some(c);
+                *poisoned = false;
+            }
+        }
+        Ok(())
+    }
+
+    fn dispose_unix_conn(&mut self) {
+        if let Self::Unix { conn, poisoned, .. } = self {
+            *conn = None;
+            *poisoned = true;
+        }
+    }
+
+    fn next_call_seq(&mut self) -> u64 {
+        if let Self::Unix { conn: Some(c), .. } = self {
+            c.call_seq = c.call_seq.wrapping_add(1);
+            c.call_seq
+        } else {
+            0
+        }
+    }
+
+    fn write_all_flush_until(&mut self, bytes: &[u8], deadline_mono_ns: Option<u64>) -> io::Result<()> {
         match self {
             Self::Pipe { stdin, .. } => {
                 stdin.write_all(bytes)?;
                 stdin.flush()
             }
-            Self::Unix { writer, .. } => {
-                writer.write_all(bytes)?;
-                writer.flush()
+            Self::Unix { conn: Some(c), .. } => c.write_all_until(bytes, deadline_mono_ns),
+            Self::Unix { conn: None, .. } => {
+                Err(io::Error::new(io::ErrorKind::NotConnected, "unix gpu connection closed"))
             }
         }
     }
 
-    fn read_line_str(&mut self, line: &mut String) -> std::io::Result<usize> {
+    fn read_line_str_until(&mut self, line: &mut String, deadline_mono_ns: Option<u64>) -> io::Result<usize> {
         line.clear();
         match self {
             Self::Pipe { stdout, .. } => stdout.read_line(line),
-            Self::Unix { reader, .. } => reader.read_line(line),
+            Self::Unix { conn: Some(c), .. } => {
+                let s = c.read_line_until(deadline_mono_ns, MAX_FRAME_BYTES173)?;
+                let n = s.len();
+                *line = s;
+                Ok(n)
+            }
+            Self::Unix { conn: None, .. } => {
+                Err(io::Error::new(io::ErrorKind::NotConnected, "unix gpu connection closed"))
+            }
         }
     }
 
-    fn read_bin_resp(&mut self) -> std::io::Result<BinResp170> {
+    fn read_bin_resp170_until(&mut self, deadline_mono_ns: Option<u64>) -> io::Result<BinResp170> {
         match self {
             Self::Pipe { stdout, .. } => read_bin_response170(stdout),
-            Self::Unix { reader, .. } => read_bin_response170(reader),
+            Self::Unix { conn: Some(c), .. } => c.read_bin_resp170_until(deadline_mono_ns),
+            Self::Unix { conn: None, .. } => {
+                Err(io::Error::new(io::ErrorKind::NotConnected, "unix gpu connection closed"))
+            }
+        }
+    }
+
+    fn read_bin_resp173_until(&mut self, deadline_mono_ns: Option<u64>) -> io::Result<BinResp173> {
+        match self {
+            Self::Unix { conn: Some(c), .. } => c.read_bin_resp173_until(deadline_mono_ns),
+            _ => Err(io::Error::new(io::ErrorKind::Unsupported, "QZ173R01 only supported on Unix")),
         }
     }
 }
@@ -290,14 +846,32 @@ struct GpuPipeInner {
 
 impl Drop for GpuPipeInner {
     fn drop(&mut self) {
-        if self.proto.uses_bin_in() {
-            let q = encode_bin_quit170();
-            let _ = self.transport.write_all_flush(&q);
-        } else {
-            let _ = self.transport.write_all_flush(b"{\"cmd\":\"quit\"}\n");
-        }
-        if let GpuTransport170::Pipe { child, .. } = &mut self.transport {
-            let _ = child.wait();
+        let wdig = self.cache.active_weights_digest;
+        let proto = self.proto;
+        match &mut self.transport {
+            GpuTransport170::Unix { conn, poisoned, .. } => {
+                if !*poisoned {
+                    if let Some(c) = conn.as_mut() {
+                        c.send_quit_best_effort(wdig, proto);
+                    }
+                }
+                *conn = None;
+            }
+            GpuTransport170::Pipe { child, stdin, poisoned, .. } => {
+                if *poisoned {
+                    let _ = child.kill();
+                    let _ = child.try_wait();
+                } else {
+                    if proto.uses_bin_in() {
+                        let q = encode_bin_quit170();
+                        let _ = stdin.write_all(&q);
+                    } else {
+                        let _ = stdin.write_all(b"{\"cmd\":\"quit\"}\n");
+                    }
+                    let _ = stdin.flush();
+                    let _ = child.wait();
+                }
+            }
         }
     }
 }
@@ -381,16 +955,20 @@ impl BatchedGpuEval {
             None
         };
 
-        let (mut transport, proto) = if let Some((proto, sock_path)) = unix_spec {
-            let stream = UnixStream::connect(sock_path)
-                .map_err(|e| format!("connect gpu unix socket {sock_path}: {e}"))?;
-            let reader_stream = stream.try_clone().map_err(|e| format!("clone unix socket: {e}"))?;
+        let (transport, proto, wdig, wsha) = if let Some((proto, sock_path)) = unix_spec {
+            let dl = Some(mono_now_ns173().saturating_add(5_000_000_000));
+            let (conn, wdig, wsha) = UnixConn173::connect_and_hello(sock_path, None, None, dl)?;
             (
                 GpuTransport170::Unix {
-                    writer: stream,
-                    reader: BufReader::with_capacity(65536, reader_stream),
+                    sock_path: sock_path.to_string(),
+                    expected_wdig: wdig,
+                    expected_wsha: wsha.clone(),
+                    conn: Some(conn),
+                    poisoned: false,
                 },
                 proto,
+                wdig,
+                wsha,
             )
         } else {
             let parts: Vec<&str> = cmd_spec.split_whitespace().collect();
@@ -405,18 +983,22 @@ impl BatchedGpuEval {
                 .spawn()
                 .map_err(|e| format!("spawn gpu server {cmd_spec}: {e}"))?;
             let stdin = child.stdin.take().ok_or("missing child stdin")?;
-            let stdout = BufReader::new(child.stdout.take().ok_or("missing child stdout")?);
-            (GpuTransport170::Pipe { child, stdin, stdout }, WireProtocol170::JsonPipe)
+            let mut stdout = BufReader::new(child.stdout.take().ok_or("missing child stdout")?);
+            let mut hello = String::new();
+            stdout.read_line(&mut hello).map_err(|e| format!("gpu hello read: {e}"))?;
+            let hv: Value = serde_json::from_str(&hello).map_err(|e| format!("gpu hello json {hello:?}: {e}"))?;
+            let wdig = hv["weights_digest"].as_u64().unwrap_or(1);
+            let wsha = hv
+                .get("weights_sha256")
+                .and_then(|v| v.as_str())
+                .map(str::to_string);
+            (
+                GpuTransport170::Pipe { child, stdin, stdout, poisoned: false },
+                WireProtocol170::JsonPipe,
+                wdig,
+                wsha,
+            )
         };
-
-        let mut hello = String::new();
-        transport.read_line_str(&mut hello).map_err(|e| format!("gpu hello read: {e}"))?;
-        let hv: Value = serde_json::from_str(&hello).map_err(|e| format!("gpu hello json {hello:?}: {e}"))?;
-        let wdig = hv["weights_digest"].as_u64().unwrap_or(1);
-        let wsha = hv
-            .get("weights_sha256")
-            .and_then(|v| v.as_str())
-            .map(str::to_string);
         let fast_cache_precheck = env_fast.unwrap_or(matches!(proto, WireProtocol170::BinIoFastUnix));
         let inner = GpuPipeInner {
             transport,
@@ -444,9 +1026,24 @@ impl BatchedGpuEval {
 
     /// Batch-evaluate `states` (skipping any cached entries) and return `states[0]`'s eval.
     fn eval_state_batch<G: GameState>(&self, states: &[(G, u16)]) -> Option<(EvalResult<G::Move>, u64)> {
-        let pipe_arc = self.inner.as_ref()?;
+        self.eval_state_batch_deadline(states, None, 0).ok()
+    }
+
+    /// Strict deadline-bounded, atomically validated batch evaluation.
+    /// `poll_deadline_mono_ns` bounds host socket wait/parse; `wire_deadline_mono_ns` tells the
+    /// worker when an optional call may be skipped via `expired_skipped` (0 disables worker-side skip
+    /// for mandatory Stage-0 root evaluations while keeping client-side abort bounded).
+    /// Disposes the Unix socket immediately on any timeout, EOF, partial frame,
+    /// expired_skipped flag, or validation mismatch (zero stale cache commits).
+    fn eval_state_batch_deadline<G: GameState>(
+        &self,
+        states: &[(G, u16)],
+        poll_deadline_mono_ns: Option<u64>,
+        wire_deadline_mono_ns: u64,
+    ) -> Result<(EvalResult<G::Move>, u64), String> {
+        let pipe_arc = self.inner.as_ref().ok_or_else(|| "no gpu worker attached".to_string())?;
         if states.is_empty() {
-            return None;
+            return Err("empty eval_state_batch".to_string());
         }
         let mut pipe = pipe_arc.lock();
         let wdig = pipe.cache.active_weights_digest;
@@ -499,12 +1096,15 @@ impl BatchedGpuEval {
 
         let mut call_ns = 0u64;
         if !miss_indices.is_empty() {
+            if let Err(e) = pipe.transport.ensure_unix_conn(poll_deadline_mono_ns) {
+                pipe.transport.dispose_unix_conn();
+                return Err(format!("gpu reconnect failed: {e}"));
+            }
+            let frame_mode = pipe.transport.frame_mode();
+            let sent_call_seq = pipe.transport.next_call_seq();
             let t0 = Instant::now();
-            let ser_ns: u64;
-            let send_ns: u64;
-            let wait_recv_ns: u64;
-            let resp_parse_cache_ns: u64;
-            let mut worker_timings_ns = [0u32; 5];
+            let mut worker_timings_ns = [0u64; 5];
+            let expected_order_hash: u64;
 
             let mut tx = std::mem::take(&mut pipe.tx_buf);
             if proto.uses_bin_in() {
@@ -517,8 +1117,25 @@ impl BatchedGpuEval {
                         planes: &miss_planes[j],
                     })
                     .collect();
-                encode_bin_request170(&mut tx, self.lane_id, wdig, &bin_items);
+                expected_order_hash = compute_input_order_hash173(&bin_items);
+                match frame_mode {
+                    NegotiatedFrame173::Qz173 { conn_epoch } if proto.uses_bin_out() => {
+                        encode_bin_request173(
+                            &mut tx,
+                            self.lane_id,
+                            wdig,
+                            conn_epoch,
+                            sent_call_seq,
+                            wire_deadline_mono_ns,
+                            &bin_items,
+                        );
+                    }
+                    _ => {
+                        encode_bin_request170(&mut tx, self.lane_id, wdig, &bin_items);
+                    }
+                }
             } else {
+                expected_order_hash = 0;
                 let req_items: Vec<Value> = (0..miss_indices.len())
                     .map(|j| {
                         json!({
@@ -536,136 +1153,231 @@ impl BatchedGpuEval {
                 let _ = serde_json::to_writer(&mut tx, &req);
                 tx.push(b'\n');
             }
-            ser_ns = t0.elapsed().as_nanos() as u64;
+            let ser_ns = t0.elapsed().as_nanos() as u64;
 
             let t_send = Instant::now();
-            let send_ok = pipe.transport.write_all_flush(&tx).is_ok();
-            send_ns = t_send.elapsed().as_nanos() as u64;
+            let send_res = pipe.transport.write_all_flush_until(&tx, poll_deadline_mono_ns);
+            let send_ns = t_send.elapsed().as_nanos() as u64;
             pipe.tx_buf = tx;
+            if let Err(e) = send_res {
+                pipe.transport.dispose_unix_conn();
+                if let GpuTransport170::Pipe { poisoned, .. } = &mut pipe.transport {
+                    *poisoned = true;
+                }
+                return Err(format!("gpu send failed: {e}"));
+            }
 
-            if send_ok {
-                let t_recv = Instant::now();
-                if proto.uses_bin_out() {
-                    if let Ok(resp) = pipe.transport.read_bin_resp() {
+            let t_recv = Instant::now();
+            let wait_recv_ns: u64;
+            let resp_parse_cache_ns: u64;
+            let validated_items: Vec<Vec<(usize, f32)>>;
+            let validated_vals: Vec<f32>;
+
+            if proto.uses_bin_out() {
+                match frame_mode {
+                    NegotiatedFrame173::Qz173 { conn_epoch } => {
+                        let resp = match pipe.transport.read_bin_resp173_until(poll_deadline_mono_ns) {
+                            Ok(r) => r,
+                            Err(e) => {
+                                pipe.transport.dispose_unix_conn();
+                                return Err(format!("gpu QZ173 recv failed: {e}"));
+                            }
+                        };
                         wait_recv_ns = t_recv.elapsed().as_nanos() as u64;
                         let t_parse = Instant::now();
                         worker_timings_ns = resp.worker_timings_ns;
-                        pipe.cache.set_weights_digest(resp.weights_digest);
-                        for (pos, &idx) in miss_indices.iter().enumerate() {
-                            if let Some((val, pvec)) = resp.items.get(pos) {
-                                let leg = &miss_legals[pos];
-                                let mut probs = Vec::with_capacity(leg.len().min(pvec.len()));
-                                for (&a, &pr) in leg.iter().zip(pvec.iter()) {
-                                    probs.push((a, pr));
-                                }
-                                let mut k_ins = keys[idx].clone();
-                                k_ins.weights_digest = pipe.cache.active_weights_digest;
-                                pipe.cache.insert(k_ins, StaticGpuEvalEntry166 { policy_probs: probs, value: *val });
+                        if resp.expired_skipped {
+                            pipe.transport.dispose_unix_conn();
+                            return Err("gpu QZ173 worker expired_skipped".to_string());
+                        }
+                        if resp.weights_digest != wdig {
+                            pipe.transport.dispose_unix_conn();
+                            return Err(format!(
+                                "gpu QZ173 weights_digest mismatch: {} != {}",
+                                resp.weights_digest, wdig
+                            ));
+                        }
+                        if resp.conn_epoch != conn_epoch || resp.call_seq != sent_call_seq {
+                            pipe.transport.dispose_unix_conn();
+                            return Err(format!(
+                                "gpu QZ173 correlation mismatch: ep={}/{} seq={}/{}",
+                                resp.conn_epoch, conn_epoch, resp.call_seq, sent_call_seq
+                            ));
+                        }
+                        if resp.input_order_hash != expected_order_hash {
+                            pipe.transport.dispose_unix_conn();
+                            return Err("gpu QZ173 input_order_hash mismatch".to_string());
+                        }
+                        validated_items = match validate_batch_items_atomic173(&resp.items, &miss_legals) {
+                            Ok(v) => v,
+                            Err(e) => {
+                                pipe.transport.dispose_unix_conn();
+                                return Err(format!("gpu QZ173 validation failed: {e}"));
                             }
-                        }
+                        };
+                        validated_vals = resp.items.iter().map(|(v, _)| *v).collect();
                         resp_parse_cache_ns = t_parse.elapsed().as_nanos() as u64;
-                        call_ns = t0.elapsed().as_nanos() as u64;
-                        pipe.gpu_calls += 1;
-                        pipe.gpu_states_sent += miss_indices.len() as u64;
-                        pipe.gpu_wall_ns += call_ns;
-                        pipe.last_call_ns = call_ns;
-                        if miss_indices.len() == 1 {
-                            pipe.tier1_ema_ns = if pipe.tier1_ema_ns == 0 {
-                                call_ns
-                            } else {
-                                (pipe.tier1_ema_ns * 65 + call_ns * 35) / 100
-                            };
-                        } else if miss_indices.len() >= 2 {
-                            pipe.tier12_ema_ns = if pipe.tier12_ema_ns == 0 {
-                                call_ns
-                            } else {
-                                (pipe.tier12_ema_ns * 65 + call_ns * 35) / 100
-                            };
-                        }
-                        if trace {
-                            pipe.call_traces.push(CallTiming170 {
-                                n_states: miss_indices.len() as u32,
-                                key_encode_ns,
-                                ser_ns,
-                                send_ns,
-                                wait_recv_ns,
-                                resp_parse_cache_ns,
-                                total_ns: t_all.elapsed().as_nanos() as u64,
-                                worker_timings_ns,
-                            });
-                        }
                     }
-                } else {
-                    let mut line = String::new();
-                    if pipe.transport.read_line_str(&mut line).is_ok() {
+                    NegotiatedFrame173::Legacy170 => {
+                        let resp = match pipe.transport.read_bin_resp170_until(poll_deadline_mono_ns) {
+                            Ok(r) => r,
+                            Err(e) => {
+                                pipe.transport.dispose_unix_conn();
+                                if let GpuTransport170::Pipe { poisoned, .. } = &mut pipe.transport {
+                                    *poisoned = true;
+                                }
+                                return Err(format!("gpu QZ170 recv failed: {e}"));
+                            }
+                        };
                         wait_recv_ns = t_recv.elapsed().as_nanos() as u64;
                         let t_parse = Instant::now();
-                        call_ns = t0.elapsed().as_nanos() as u64;
-                        pipe.gpu_calls += 1;
-                        pipe.gpu_states_sent += miss_indices.len() as u64;
-                        pipe.gpu_wall_ns += call_ns;
-                        pipe.last_call_ns = call_ns;
-                        if miss_indices.len() == 1 {
-                            pipe.tier1_ema_ns = if pipe.tier1_ema_ns == 0 {
-                                call_ns
-                            } else {
-                                (pipe.tier1_ema_ns * 65 + call_ns * 35) / 100
-                            };
-                        } else if miss_indices.len() >= 2 {
-                            pipe.tier12_ema_ns = if pipe.tier12_ema_ns == 0 {
-                                call_ns
-                            } else {
-                                (pipe.tier12_ema_ns * 65 + call_ns * 35) / 100
-                            };
+                        for k in 0..5 {
+                            worker_timings_ns[k] = resp.worker_timings_ns[k] as u64;
                         }
-                        if let Ok(resp) = serde_json::from_str::<Value>(&line) {
-                            if let Some(new_d) = resp["weights_digest"].as_u64() {
-                                pipe.cache.set_weights_digest(new_d);
-                            }
-                            if let Some(wt) = resp.get("worker_timings_ns").and_then(Value::as_array) {
-                                for (k, v) in wt.iter().take(5).enumerate() {
-                                    worker_timings_ns[k] = v.as_u64().unwrap_or(0) as u32;
-                                }
-                            }
-                            if let Some(arr) = resp["results"].as_array() {
-                                for (pos, &idx) in miss_indices.iter().enumerate() {
-                                    if let Some(item) = arr.get(pos) {
-                                        let val = item["value"].as_f64().unwrap_or(0.0) as f32;
-                                        let mut probs = Vec::new();
-                                        if let Some(pa) = item["policy"].as_array() {
-                                            for pair in pa {
-                                                if let (Some(a), Some(pr)) = (pair[0].as_u64(), pair[1].as_f64()) {
-                                                    probs.push((a as usize, pr as f32));
-                                                }
-                                            }
-                                        }
-                                        let mut k_ins = keys[idx].clone();
-                                        k_ins.weights_digest = pipe.cache.active_weights_digest;
-                                        pipe.cache.insert(k_ins, StaticGpuEvalEntry166 { policy_probs: probs, value: val });
-                                    }
-                                }
-                            }
+                        if resp.weights_digest != wdig {
+                            pipe.transport.dispose_unix_conn();
+                            return Err(format!(
+                                "gpu QZ170 weights_digest mismatch: {} != {}",
+                                resp.weights_digest, wdig
+                            ));
                         }
+                        validated_items = match validate_batch_items_atomic173(&resp.items, &miss_legals) {
+                            Ok(v) => v,
+                            Err(e) => {
+                                pipe.transport.dispose_unix_conn();
+                                return Err(format!("gpu QZ170 validation failed: {e}"));
+                            }
+                        };
+                        validated_vals = resp.items.iter().map(|(v, _)| *v).collect();
                         resp_parse_cache_ns = t_parse.elapsed().as_nanos() as u64;
-                        if trace {
-                            pipe.call_traces.push(CallTiming170 {
-                                n_states: miss_indices.len() as u32,
-                                key_encode_ns,
-                                ser_ns,
-                                send_ns,
-                                wait_recv_ns,
-                                resp_parse_cache_ns,
-                                total_ns: t_all.elapsed().as_nanos() as u64,
-                                worker_timings_ns,
-                            });
-                        }
                     }
                 }
+            } else {
+                let mut line = String::new();
+                if let Err(e) = pipe.transport.read_line_str_until(&mut line, poll_deadline_mono_ns) {
+                    pipe.transport.dispose_unix_conn();
+                    if let GpuTransport170::Pipe { poisoned, .. } = &mut pipe.transport {
+                        *poisoned = true;
+                    }
+                    return Err(format!("gpu json recv failed: {e}"));
+                }
+                wait_recv_ns = t_recv.elapsed().as_nanos() as u64;
+                let t_parse = Instant::now();
+                let resp: Value = match serde_json::from_str(&line) {
+                    Ok(v) => v,
+                    Err(e) => {
+                        pipe.transport.dispose_unix_conn();
+                        return Err(format!("gpu json parse failed: {e}"));
+                    }
+                };
+                if let Some(new_d) = resp["weights_digest"].as_u64() {
+                    if new_d != wdig {
+                        pipe.transport.dispose_unix_conn();
+                        return Err(format!("gpu json weights_digest mismatch: {} != {}", new_d, wdig));
+                    }
+                }
+                if let Some(wt) = resp.get("worker_timings_ns").and_then(Value::as_array) {
+                    for (k, v) in wt.iter().take(5).enumerate() {
+                        worker_timings_ns[k] = v.as_u64().unwrap_or(0);
+                    }
+                }
+                let arr = resp["results"]
+                    .as_array()
+                    .ok_or_else(|| "gpu json missing results array".to_string())?;
+                if arr.len() != miss_indices.len() {
+                    pipe.transport.dispose_unix_conn();
+                    return Err(format!(
+                        "gpu json batch count mismatch: {} != {}",
+                        arr.len(),
+                        miss_indices.len()
+                    ));
+                }
+                let mut raw_items = Vec::with_capacity(arr.len());
+                for (pos, item) in arr.iter().enumerate() {
+                    let val = item["value"]
+                        .as_f64()
+                        .ok_or_else(|| format!("missing json value at {pos}"))? as f32;
+                    let pa = item["policy"]
+                        .as_array()
+                        .ok_or_else(|| format!("missing json policy at {pos}"))?;
+                    let leg = &miss_legals[pos];
+                    if pa.len() != leg.len() {
+                        pipe.transport.dispose_unix_conn();
+                        return Err(format!("json policy length mismatch at {pos}"));
+                    }
+                    let mut pvec = Vec::with_capacity(pa.len());
+                    for (k, pair) in pa.iter().enumerate() {
+                        let a = pair[0].as_u64().ok_or_else(|| "bad json action idx".to_string())? as usize;
+                        if a != leg[k] {
+                            pipe.transport.dispose_unix_conn();
+                            return Err(format!("json action order mismatch at {pos}:{k}"));
+                        }
+                        let pr = pair[1].as_f64().ok_or_else(|| "bad json prob".to_string())? as f32;
+                        pvec.push(pr);
+                    }
+                    raw_items.push((val, pvec));
+                }
+                validated_items = match validate_batch_items_atomic173(&raw_items, &miss_legals) {
+                    Ok(v) => v,
+                    Err(e) => {
+                        pipe.transport.dispose_unix_conn();
+                        return Err(format!("gpu json validation failed: {e}"));
+                    }
+                };
+                validated_vals = raw_items.iter().map(|(v, _)| *v).collect();
+                resp_parse_cache_ns = t_parse.elapsed().as_nanos() as u64;
+            }
+
+            // Atomic commit: ONLY reached after full response batch passed every check!
+            for (pos, &idx) in miss_indices.iter().enumerate() {
+                let mut k_ins = keys[idx].clone();
+                k_ins.weights_digest = wdig;
+                pipe.cache.insert(
+                    k_ins,
+                    StaticGpuEvalEntry166 {
+                        policy_probs: validated_items[pos].clone(),
+                        value: validated_vals[pos],
+                    },
+                );
+            }
+            call_ns = t0.elapsed().as_nanos() as u64;
+            pipe.gpu_calls += 1;
+            pipe.gpu_states_sent += miss_indices.len() as u64;
+            pipe.gpu_wall_ns += call_ns;
+            pipe.last_call_ns = call_ns;
+            if miss_indices.len() == 1 {
+                pipe.tier1_ema_ns = if pipe.tier1_ema_ns == 0 {
+                    call_ns
+                } else {
+                    (pipe.tier1_ema_ns * 65 + call_ns * 35) / 100
+                };
+            } else if miss_indices.len() >= 2 {
+                pipe.tier12_ema_ns = if pipe.tier12_ema_ns == 0 {
+                    call_ns
+                } else {
+                    (pipe.tier12_ema_ns * 65 + call_ns * 35) / 100
+                };
+            }
+            if trace {
+                pipe.call_traces.push(CallTiming170 {
+                    n_states: miss_indices.len() as u32,
+                    key_encode_ns,
+                    ser_ns,
+                    send_ns,
+                    wait_recv_ns,
+                    resp_parse_cache_ns,
+                    total_ns: t_all.elapsed().as_nanos() as u64,
+                    worker_timings_ns,
+                });
             }
         }
         let mut root_key = keys[0].clone();
-        root_key.weights_digest = pipe.cache.active_weights_digest;
-        let entry = pipe.cache.get(&root_key)?.clone();
+        root_key.weights_digest = wdig;
+        let entry = pipe
+            .cache
+            .get(&root_key)
+            .ok_or_else(|| "root key missing from cache after eval".to_string())?
+            .clone();
         let root = &states[0].0;
         let mut policy = Vec::with_capacity(entry.policy_probs.len());
         for (idx, pr) in entry.policy_probs {
@@ -674,15 +1386,26 @@ impl BatchedGpuEval {
             }
         }
         if policy.is_empty() {
-            return Some((root.uniform_eval(entry.value), call_ns));
+            return Ok((root.uniform_eval(entry.value), call_ns));
         }
-        Some((EvalResult { policy, value: entry.value }, call_ns))
+        Ok((EvalResult { policy, value: entry.value }, call_ns))
     }
 
     /// Block-0 frontier prefetch: root + evenly strided legal children in ONE GPU round-trip.
     fn prefetch_frontier<G: GameState>(&self, root: &G, ply: u16, max_children: usize) -> Option<(EvalResult<G::Move>, u64)> {
+        self.prefetch_frontier_deadline(root, ply, max_children, None, 0).ok()
+    }
+
+    fn prefetch_frontier_deadline<G: GameState>(
+        &self,
+        root: &G,
+        ply: u16,
+        max_children: usize,
+        poll_deadline_mono_ns: Option<u64>,
+        wire_deadline_mono_ns: u64,
+    ) -> Result<(EvalResult<G::Move>, u64), String> {
         if self.inner.is_none() {
-            return None;
+            return Err("no gpu worker attached".to_string());
         }
         let mut states: Vec<(G, u16)> = Vec::with_capacity(1 + max_children);
         states.push((root.clone(), ply));
@@ -694,7 +1417,7 @@ impl BatchedGpuEval {
                 states.push((child, ply + 1));
             }
         }
-        self.eval_state_batch(&states)
+        self.eval_state_batch_deadline(&states, poll_deadline_mono_ns, wire_deadline_mono_ns)
     }
 
     /// Targeted mid-search GPU prefetch: top-ranked uncached root children + top-2 principal grandchildren.
@@ -798,23 +1521,41 @@ impl BatchedGpuEval {
         budget_ns: u64,
         t_start: Instant,
         hard_budget: bool,
-    ) -> (u32, f32) {
+        work_deadline_mono_ns: Option<u64>,
+        require_gpu_root: bool,
+    ) -> Result<(u32, f32, u32, u32), (&'static str, String)> {
         if self.inner.is_none() {
-            return (0, 0.0);
+            return Ok((0, 0.0, 0, 0));
         }
         let leg = root.legal_moves();
+        let root_poll_dl = work_deadline_mono_ns.map(|d| d.saturating_add(3_750_000));
         if leg.len() <= 11 {
-            if let Some((ev, _)) = self.prefetch_frontier(root, ply, 11) {
-                return (1, ev.value);
-            }
-            return (0, 0.0);
+            return match self.prefetch_frontier_deadline(root, ply, 11, root_poll_dl, 0) {
+                Ok((ev, _)) => Ok((1, ev.value, 0, 0)),
+                Err(e) if require_gpu_root => Err(("evaluator_call_failed", e)),
+                Err(_) => Ok((0, 0.0, 0, 1)),
+            };
         }
-        let Some((ev0, _)) = self.eval_state_batch(&[(root.clone(), ply)]) else {
-            return (0, 0.0);
+        let (ev0, _) = match self.eval_state_batch_deadline(&[(root.clone(), ply)], root_poll_dl, 0) {
+            Ok(v) => v,
+            Err(e) if require_gpu_root => return Err(("evaluator_call_failed", e)),
+            Err(_) => return Ok((0, 0.0, 0, 1)),
         };
         let mut calls = 1u32;
-        let rem_ns = budget_ns.saturating_sub(t_start.elapsed().as_nanos() as u64);
-        if !hard_budget || rem_ns > 3_600_000 {
+        let mut opt_skipped = 0u32;
+        let mut late_dropped = 0u32;
+        let rem_ns = match work_deadline_mono_ns {
+            Some(dw) => dw.saturating_sub(mono_now_ns173()),
+            None => budget_ns.saturating_sub(t_start.elapsed().as_nanos() as u64),
+        };
+        let h_rem_ns = 1_100_000u64;
+        let est_t12 = self.est_tier12_ns();
+        let allow_opt = if let Some(dw) = work_deadline_mono_ns {
+            mono_now_ns173().saturating_add(est_t12).saturating_add(h_rem_ns) <= dw
+        } else {
+            !hard_budget || rem_ns > 3_600_000
+        };
+        if allow_opt {
             let mut ranked = ev0.policy;
             ranked.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal));
             let mut batch: Vec<(G, u16)> = Vec::with_capacity(12);
@@ -827,20 +1568,27 @@ impl BatchedGpuEval {
                     batch.push((child, ply + 1));
                 }
             }
-            if !batch.is_empty() && self.eval_state_batch(&batch).is_some() {
-                calls += 1;
+            if !batch.is_empty() {
+                let opt_dl = work_deadline_mono_ns.map(|dw| dw.saturating_sub(h_rem_ns));
+                match self.eval_state_batch_deadline(&batch, opt_dl, opt_dl.unwrap_or(0)) {
+                    Ok(_) => calls += 1,
+                    Err(_) => {
+                        opt_skipped += 1;
+                        late_dropped += 1;
+                    }
+                }
             }
+        } else {
+            opt_skipped += 1;
         }
-        (calls, ev0.value)
+        Ok((calls, ev0.value, opt_skipped, late_dropped))
     }
 
     /// Origin173 Opportunity-Cost Adaptive Stage-0 Prefetch (R02/R03):
     /// - If `|legal| <= 11`: 1 single Tier-12 batch covers `[root + ALL nonterminal children]`.
     /// - If `|legal| > 11`: 1 fast Tier-1 `[root]` call caches exact NN root priors.
     ///   Fires a follow-up Tier-12 batch of prior-ranked top-12 children ONLY if separate
-    ///   Tier-12 cost EMA satisfies `est_tier12_ns * 6 <= rem_ns` (cheap-GPU lanes get full
-    ///   top-12 prior-ranked coverage; expensive-GPU wide lanes skip Tier-12 and gain +20-35%
-    ///   more MCTS simulations over FixedV5Eb's blind-strided Tier-12 prefetch).
+    ///   Tier-12 cost EMA satisfies deadline and opportunity-cost bounds.
     fn prefetch_stage0_prod<G: GameState>(
         &self,
         root: &G,
@@ -848,24 +1596,41 @@ impl BatchedGpuEval {
         budget_ns: u64,
         t_start: Instant,
         hard_budget: bool,
-    ) -> (u32, f32) {
+        work_deadline_mono_ns: Option<u64>,
+        require_gpu_root: bool,
+    ) -> Result<(u32, f32, u32, u32), (&'static str, String)> {
         if self.inner.is_none() {
-            return (0, 0.0);
+            return Ok((0, 0.0, 0, 0));
         }
         let leg = root.legal_moves();
+        let root_poll_dl = work_deadline_mono_ns.map(|d| d.saturating_add(3_750_000));
         if leg.len() <= 11 {
-            if let Some((ev, _)) = self.prefetch_frontier(root, ply, 11) {
-                return (1, ev.value);
-            }
-            return (0, 0.0);
+            return match self.prefetch_frontier_deadline(root, ply, 11, root_poll_dl, 0) {
+                Ok((ev, _)) => Ok((1, ev.value, 0, 0)),
+                Err(e) if require_gpu_root => Err(("evaluator_call_failed", e)),
+                Err(_) => Ok((0, 0.0, 0, 1)),
+            };
         }
-        let Some((ev0, _)) = self.eval_state_batch(&[(root.clone(), ply)]) else {
-            return (0, 0.0);
+        let (ev0, _) = match self.eval_state_batch_deadline(&[(root.clone(), ply)], root_poll_dl, 0) {
+            Ok(v) => v,
+            Err(e) if require_gpu_root => return Err(("evaluator_call_failed", e)),
+            Err(_) => return Ok((0, 0.0, 0, 1)),
         };
         let mut calls = 1u32;
-        let rem_ns = budget_ns.saturating_sub(t_start.elapsed().as_nanos() as u64);
+        let mut opt_skipped = 0u32;
+        let mut late_dropped = 0u32;
+        let rem_ns = match work_deadline_mono_ns {
+            Some(dw) => dw.saturating_sub(mono_now_ns173()),
+            None => budget_ns.saturating_sub(t_start.elapsed().as_nanos() as u64),
+        };
         let est_t12 = self.est_tier12_ns();
-        let allow_stage0_t12 = should_allow_stage0_tier12_174(leg.len(), rem_ns, est_t12, hard_budget);
+        let h_rem_ns = 1_100_000u64;
+        let deadline_ok = match work_deadline_mono_ns {
+            Some(dw) => mono_now_ns173().saturating_add(est_t12).saturating_add(h_rem_ns) <= dw,
+            None => true,
+        };
+        let allow_stage0_t12 =
+            deadline_ok && should_allow_stage0_tier12_174(leg.len(), rem_ns, est_t12, hard_budget);
         if allow_stage0_t12 {
             let mut ranked = ev0.policy;
             ranked.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal));
@@ -879,11 +1644,20 @@ impl BatchedGpuEval {
                     batch.push((child, ply + 1));
                 }
             }
-            if !batch.is_empty() && self.eval_state_batch(&batch).is_some() {
-                calls += 1;
+            if !batch.is_empty() {
+                let opt_dl = work_deadline_mono_ns.map(|dw| dw.saturating_sub(h_rem_ns));
+                match self.eval_state_batch_deadline(&batch, opt_dl, opt_dl.unwrap_or(0)) {
+                    Ok(_) => calls += 1,
+                    Err(_) => {
+                        opt_skipped += 1;
+                        late_dropped += 1;
+                    }
+                }
             }
+        } else {
+            opt_skipped += 1;
         }
-        (calls, ev0.value)
+        Ok((calls, ev0.value, opt_skipped, late_dropped))
     }
 
     fn est_tier12_ns(&self) -> u64 {
@@ -987,14 +1761,58 @@ impl BatchedGpuEval {
         root: &G,
         ply: u16,
         max_states: usize,
-    ) -> Option<(usize, Vec<usize>)> {
+        deadline_mono_ns: Option<u64>,
+    ) -> Result<(usize, Vec<usize>), String> {
         let (states, touched) = self.collect_uncached_pv_frontier(engine, root, ply, max_states);
         if states.is_empty() {
-            return None;
+            return Err("empty pv frontier".to_string());
         }
         let n = states.len();
-        self.eval_state_batch(&states)?;
-        Some((n, touched))
+        self.eval_state_batch_deadline(&states, deadline_mono_ns, deadline_mono_ns.unwrap_or(0))?;
+        Ok((n, touched))
+    }
+
+    fn prefetch_ranked_frontier_deadline<G: GameState>(
+        &self,
+        engine: &MctsEngine<G>,
+        root: &G,
+        ply: u16,
+        max_states: usize,
+        deadline_mono_ns: Option<u64>,
+    ) -> Result<(EvalResult<G::Move>, u64), String> {
+        if self.inner.is_none() {
+            return Err("no gpu worker attached".to_string());
+        }
+        let edges = engine.root.read_edges();
+        let mut ranked: Vec<(usize, u32, f32)> = edges
+            .iter()
+            .enumerate()
+            .map(|(i, e)| (i, e.n.load(Ordering::Relaxed), e.p))
+            .collect();
+        ranked.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| b.2.partial_cmp(&a.2).unwrap_or(std::cmp::Ordering::Equal)));
+        let mut states: Vec<(G, u16)> = Vec::with_capacity(1 + max_states);
+        states.push((root.clone(), ply));
+        for &(i, _, _) in ranked.iter().take(max_states.min(10)) {
+            let child = root.apply_move(edges[i].mv);
+            if !child.is_terminal() {
+                states.push((child, ply + 1));
+            }
+        }
+        for &(i, _, _) in ranked.iter().take(2) {
+            if states.len() > max_states { break; }
+            let child = root.apply_move(edges[i].mv);
+            if child.is_terminal() { continue; }
+            let cleg = child.legal_moves();
+            let step = (cleg.len() / 3).max(1);
+            for &reply in cleg.iter().step_by(step).take(3) {
+                if states.len() > max_states { break; }
+                let gc = child.apply_move(reply);
+                if !gc.is_terminal() {
+                    states.push((gc, ply + 2));
+                }
+            }
+        }
+        self.eval_state_batch_deadline(&states, deadline_mono_ns, deadline_mono_ns.unwrap_or(0))
     }
 
     fn stats(&self) -> (u64, u64, u64, u64, u64) {
@@ -1398,6 +2216,8 @@ pub(crate) struct SearchRunStats166 {
     pub(crate) sims_total: u32,
     pub(crate) focus_blocks: u32,
     pub(crate) gpu_blocks: u32,
+    pub(crate) optional_skipped: u32,
+    pub(crate) late_dropped: u32,
     pub(crate) early_stopped: bool,
     pub(crate) conformal_fallback: bool,
     pub(crate) visit_probs: Vec<(usize, f32)>,
@@ -1502,20 +2322,57 @@ fn run_coevol_search_ex_vclock<G: GameState>(
     hard_budget: bool,
     vclock: Option<VirtualClock174>,
 ) -> SearchRunStats166 {
+    run_coevol_search_ex_vclock_deadline(
+        root_state,
+        ply,
+        budget_us,
+        ctrl_mode,
+        obs_model,
+        obs_state,
+        gpu_eval,
+        query_id,
+        seed,
+        selective_transfer,
+        hard_budget,
+        vclock,
+        None,
+        false,
+    )
+    .expect("non-required evaluator search cannot fail with evaluator_call_failed")
+}
+
+#[allow(clippy::too_many_arguments)]
+fn run_coevol_search_ex_vclock_deadline<G: GameState>(
+    root_state: &G,
+    ply: u16,
+    budget_us: u64,
+    ctrl_mode: ControllerMode166,
+    obs_model: &ObserverModel166,
+    obs_state: &mut ObserverState166,
+    gpu_eval: &BatchedGpuEval,
+    query_id: u64,
+    seed: u64,
+    selective_transfer: bool,
+    hard_budget: bool,
+    vclock: Option<VirtualClock174>,
+    work_deadline_mono_ns: Option<u64>,
+    require_gpu_root: bool,
+) -> Result<SearchRunStats166, (&'static str, String)> {
     let t_start = Instant::now();
     let is_prod = is_prod_ctrl174(ctrl_mode);
     let root_leg_len = root_state.legal_move_count();
     if root_leg_len <= 1 {
         let chosen = root_state.random_legal_move(0).map(|mv| root_state.move_to_idx(mv));
         let visit_probs = chosen.into_iter().map(|idx| (idx, 1.0)).collect();
-        return SearchRunStats166 {
+        return Ok(SearchRunStats166 {
             chosen_idx: chosen.unwrap_or(root_state.num_actions()),
             total_wall_ns: t_start.elapsed().as_nanos() as u64,
             prefetch0_ns: 0, block0_ns: 0, mandatory_block0_overrun: false, deadline_miss: false,
             observer_ns: 0, blocks: 0, sims_total: 0, focus_blocks: 0, gpu_blocks: 0,
+            optional_skipped: 0, late_dropped: 0,
             early_stopped: true, conformal_fallback: false, visit_probs,
             action_qs: vec![], root_value: if chosen.is_none() { root_state.outcome() } else { 0.0 },
-        };
+        });
     }
     let budget_ns = budget_us.saturating_mul(1000).max(50_000);
     // Origin173 R04: Game-agnostic O(L) 1-ply immediate-win root shield (zero false positives).
@@ -1523,7 +2380,7 @@ fn run_coevol_search_ex_vclock<G: GameState>(
         if let Some(win_mv) = find_immediate_win173(root_state) {
             let idx = root_state.move_to_idx(win_mv);
             let wall_ns = t_start.elapsed().as_nanos() as u64;
-            return SearchRunStats166 {
+            return Ok(SearchRunStats166 {
                 chosen_idx: idx,
                 total_wall_ns: wall_ns,
                 prefetch0_ns: 0,
@@ -1535,12 +2392,14 @@ fn run_coevol_search_ex_vclock<G: GameState>(
                 sims_total: 0,
                 focus_blocks: 0,
                 gpu_blocks: 0,
+                optional_skipped: 0,
+                late_dropped: 0,
                 early_stopped: true,
                 conformal_fallback: false,
                 visit_probs: vec![(idx, 1.0)],
                 action_qs: vec![(idx, 1.0)],
                 root_value: 1.0,
-            };
+            });
         }
     }
     if selective_transfer && obs_state.event_seq > 0 {
@@ -1563,27 +2422,54 @@ fn run_coevol_search_ex_vclock<G: GameState>(
     let mut ctrl = ControllerState166::new(ctrl_mode, budget_ns, max_gpu_evals);
     // Initial GPU seed if GPU server is attached
     let mut gpu_blocks = 0u32;
+    let mut optional_skipped = 0u32;
+    let mut late_dropped = 0u32;
     let mut gpu_root_v = 0.0f32;
     let t_pf0 = Instant::now();
     if gpu_avail {
         if is_prod {
-            let (calls, rv) = gpu_eval.prefetch_stage0_prod(
-                root_state, ply, budget_ns, t_start, hard_budget && vclock.is_none(),
-            );
+            let (calls, rv, opt_sk, late_dr) = gpu_eval.prefetch_stage0_prod(
+                root_state,
+                ply,
+                budget_ns,
+                t_start,
+                hard_budget && vclock.is_none(),
+                work_deadline_mono_ns,
+                require_gpu_root,
+            )?;
             gpu_root_v = rv;
             gpu_blocks += calls;
+            optional_skipped += opt_sk;
+            late_dropped += late_dr;
             ctrl.gpu_evals_done += calls;
         } else if ctrl_mode == ControllerMode166::BudgetAllocGpu {
-            let (calls, rv) = gpu_eval.prefetch_prior_aligned_stage0(
-                root_state, ply, budget_ns, t_start, hard_budget && vclock.is_none(),
-            );
+            let (calls, rv, opt_sk, late_dr) = gpu_eval.prefetch_prior_aligned_stage0(
+                root_state,
+                ply,
+                budget_ns,
+                t_start,
+                hard_budget && vclock.is_none(),
+                work_deadline_mono_ns,
+                require_gpu_root,
+            )?;
             gpu_root_v = rv;
             gpu_blocks += calls;
+            optional_skipped += opt_sk;
+            late_dropped += late_dr;
             ctrl.gpu_evals_done += calls;
-        } else if let Some((ev0, _)) = gpu_eval.prefetch_frontier(root_state, ply, 11) {
-            gpu_root_v = ev0.value;
-            gpu_blocks += 1;
-            ctrl.gpu_evals_done += 1;
+        } else {
+            let root_poll_dl = work_deadline_mono_ns.map(|d| d.saturating_add(3_750_000));
+            match gpu_eval.prefetch_frontier_deadline(root_state, ply, 11, root_poll_dl, 0) {
+                Ok((ev0, _)) => {
+                    gpu_root_v = ev0.value;
+                    gpu_blocks += 1;
+                    ctrl.gpu_evals_done += 1;
+                }
+                Err(e) if require_gpu_root => return Err(("evaluator_call_failed", e)),
+                Err(_) => {
+                    late_dropped += 1;
+                }
+            }
         }
     }
     let prefetch0_ns = t_pf0.elapsed().as_nanos() as u64;
@@ -1629,11 +2515,14 @@ fn run_coevol_search_ex_vclock<G: GameState>(
                 break;
             }
         } else if ctrl.blocks_done >= 1 {
-            if elapsed_ns >= budget_ns {
+            let rem_mono = work_deadline_mono_ns.map(|dw| dw.saturating_sub(mono_now_ns173()));
+            if elapsed_ns >= budget_ns || rem_mono == Some(0) {
                 break;
             }
             if hard_budget {
-                let rem_ns = budget_ns.saturating_sub(elapsed_ns);
+                let rem_ns = rem_mono
+                    .map(|m| m.min(budget_ns.saturating_sub(elapsed_ns)))
+                    .unwrap_or_else(|| budget_ns.saturating_sub(elapsed_ns));
                 let pad = if is_prod && gpu_avail { 380_000 } else { 250_000 };
                 let min_guard = per_sim_ns_est.saturating_mul(2).saturating_add(pad);
                 if rem_ns <= min_guard {
@@ -1648,7 +2537,12 @@ fn run_coevol_search_ex_vclock<G: GameState>(
         let action = if ctrl.blocks_done == 0 || ctrl_mode == ControllerMode166::FixedV5Eb {
             ComputeAction166::CpuFastBlock
         } else {
-            let rem_ns = budget_ns.saturating_sub(elapsed_ns);
+            let rem_ns = match (vclock, work_deadline_mono_ns) {
+                (None, Some(dw)) => dw
+                    .saturating_sub(mono_now_ns173())
+                    .min(budget_ns.saturating_sub(elapsed_ns)),
+                _ => budget_ns.saturating_sub(elapsed_ns),
+            };
             let (_, _, _, hits, misses) = gpu_eval.stats();
             let hit_rate = if hits + misses > 0 { hits as f32 / (hits + misses) as f32 } else { 0.0 };
             let disagree = if gpu_avail { (snap_now.top1_q - gpu_root_v).abs() } else { obs_state.residual_ema };
@@ -1782,16 +2676,19 @@ fn run_coevol_search_ex_vclock<G: GameState>(
                 }
             }
             ComputeAction166::GpuEval => {
-                let rem_now = budget_ns.saturating_sub(if let Some(vc) = vclock {
-                    (ctrl.blocks_done as u64).saturating_mul(vc.step_ns)
-                } else {
-                    t_start.elapsed().as_nanos() as u64
-                });
+                let rem_now = match (vclock, work_deadline_mono_ns) {
+                    (Some(vc), _) => budget_ns.saturating_sub((ctrl.blocks_done as u64).saturating_mul(vc.step_ns)),
+                    (None, Some(dw)) => dw
+                        .saturating_sub(mono_now_ns173())
+                        .min(budget_ns.saturating_sub(t_start.elapsed().as_nanos() as u64)),
+                    (None, None) => budget_ns.saturating_sub(t_start.elapsed().as_nanos() as u64),
+                };
                 let gpu_est = if is_prod {
                     gpu_eval.est_tier12_ns().max(950_000)
                 } else {
                     gpu_eval.last_call_ns().max(1_100_000)
                 };
+                let h_rem_ns = per_sim_ns_est.saturating_mul(6).saturating_add(450_000);
                 let gpu_min_budget = gpu_est
                     .saturating_add(per_sim_ns_est.saturating_mul(4))
                     .saturating_add(550_000);
@@ -1804,11 +2701,17 @@ fn run_coevol_search_ex_vclock<G: GameState>(
                     gpu_min_budget,
                     vclock.is_some(),
                 );
-                let allow_gpu = !is_guarded
+                let deadline_ok = match work_deadline_mono_ns {
+                    Some(dw) => mono_now_ns173().saturating_add(gpu_est).saturating_add(h_rem_ns) <= dw,
+                    None => true,
+                };
+                let allow_gpu = (!is_guarded
                     || (rem_now > gpu_min_budget
                         && (!is_prod
                             || (root_leg_len > 11
-                                && (gpu_est.saturating_mul(7) <= rem_now || cpu_slack_now))));
+                                && (gpu_est.saturating_mul(7) <= rem_now || cpu_slack_now)))))
+                    && deadline_ok;
+                let opt_dl = work_deadline_mono_ns.map(|dw| dw.saturating_sub(h_rem_ns));
                 let mut touched_edges: Vec<usize> = Vec::new();
                 if allow_gpu {
                     if matches!(
@@ -1817,20 +2720,32 @@ fn run_coevol_search_ex_vclock<G: GameState>(
                             | ControllerMode166::QuartzProd
                             | ControllerMode166::QuartzVoiLc174
                     ) {
-                        if let Some((_n, touched)) =
-                            gpu_eval.prefetch_uncached_pv_frontier(&engine, root_state, ply, 12)
-                        {
-                            touched_edges = touched;
-                            gpu_blocks += 1;
-                            ctrl.gpu_evals_done += 1;
+                        match gpu_eval.prefetch_uncached_pv_frontier(&engine, root_state, ply, 12, opt_dl) {
+                            Ok((_n, touched)) => {
+                                touched_edges = touched;
+                                gpu_blocks += 1;
+                                ctrl.gpu_evals_done += 1;
+                            }
+                            Err(_) => {
+                                optional_skipped += 1;
+                                late_dropped += 1;
+                            }
                         }
-                    } else if let Some((ev, _)) =
-                        gpu_eval.prefetch_ranked_frontier(&engine, root_state, ply, 15)
-                    {
-                        gpu_root_v = ev.value;
-                        gpu_blocks += 1;
-                        ctrl.gpu_evals_done += 1;
+                    } else {
+                        match gpu_eval.prefetch_ranked_frontier_deadline(&engine, root_state, ply, 15, opt_dl) {
+                            Ok((ev, _)) => {
+                                gpu_root_v = ev.value;
+                                gpu_blocks += 1;
+                                ctrl.gpu_evals_done += 1;
+                            }
+                            Err(_) => {
+                                optional_skipped += 1;
+                                late_dropped += 1;
+                            }
+                        }
                     }
+                } else {
+                    optional_skipped += 1;
                 }
                 if !touched_edges.is_empty() {
                     let mut scratch = super::select::SelectScratch::new(root_state);
@@ -1991,7 +2906,7 @@ fn run_coevol_search_ex_vclock<G: GameState>(
         action_qs.push((root_state.move_to_idx(e.mv), e.q()));
     }
     let total_wall_ns = t_start.elapsed().as_nanos() as u64;
-    SearchRunStats166 {
+    Ok(SearchRunStats166 {
         chosen_idx: final_move_id,
         total_wall_ns,
         prefetch0_ns,
@@ -2003,12 +2918,14 @@ fn run_coevol_search_ex_vclock<G: GameState>(
         sims_total: fin.n_total,
         focus_blocks,
         gpu_blocks,
+        optional_skipped,
+        late_dropped,
         early_stopped,
         conformal_fallback: ctrl.conformal_fallback_active,
         visit_probs: visit_probs_out,
         action_qs,
         root_value: fin.top1_q,
-    }
+    })
 }
 
 /// Origin173 R04: Game-agnostic O(L) 1-ply immediate win detector using only `GameState`.
@@ -3389,6 +4306,7 @@ fn run_rapfi_search170(
             total_wall_ns: t_start.elapsed().as_nanos() as u64,
             prefetch0_ns: 0, block0_ns: 0, mandatory_block0_overrun: false, deadline_miss: false,
             observer_ns: 0, blocks: 0, sims_total: 0, focus_blocks: 0, gpu_blocks: 0,
+            optional_skipped: 0, late_dropped: 0,
             early_stopped: true, conformal_fallback: false,
             visit_probs: chosen.into_iter().map(|i| (i, 1.0)).collect(),
             action_qs: vec![], root_value: 0.0,
@@ -3412,6 +4330,8 @@ fn run_rapfi_search170(
                 sims_total: 0,
                 focus_blocks: 0,
                 gpu_blocks: 0,
+                optional_skipped: 0,
+                late_dropped: 0,
                 early_stopped: true,
                 conformal_fallback: false,
                 visit_probs: vec![(idx, 1.0)],
@@ -3618,6 +4538,8 @@ fn run_rapfi_search170(
         sims_total: fin.n_total,
         focus_blocks,
         gpu_blocks: 0,
+        optional_skipped: 0,
+        late_dropped: 0,
         early_stopped,
         conformal_fallback: ctrl.conformal_fallback_active,
         visit_probs: visit_probs_out,
@@ -4212,6 +5134,7 @@ impl ServerProdRuntime174 {
         vclock: Option<VirtualClock174>,
         req_require_eval: Option<bool>,
         requested_eval_kind: Option<&str>,
+        work_deadline_mono_ns: Option<u64>,
     ) -> Result<ServerSearchOutcome174, (&'static str, String)> {
         let need_eval = req_require_eval.unwrap_or(self.require_evaluator)
             || matches!(requested_eval_kind, Some("gpu" | "nn" | "rapfi"));
@@ -4226,7 +5149,7 @@ impl ServerProdRuntime174 {
         };
 
         if let Some((_, gpu, sha_opt)) = self.gpu_by_lane.get(lane) {
-            let stats = run_coevol_search_ex_vclock(
+            let stats = run_coevol_search_ex_vclock_deadline(
                 state,
                 ply,
                 budget_us,
@@ -4239,7 +5162,9 @@ impl ServerProdRuntime174 {
                 false,
                 hard_budget,
                 vclock,
-            );
+                work_deadline_mono_ns,
+                need_eval,
+            )?;
             return Ok(ServerSearchOutcome174 {
                 chosen_idx: stats.chosen_idx,
                 stats,
@@ -4267,7 +5192,7 @@ impl ServerProdRuntime174 {
         }
 
         let cpu_only = BatchedGpuEval::new_cpu_only(lane, seed);
-        let stats = run_coevol_search_ex_vclock(
+        let stats = run_coevol_search_ex_vclock_deadline(
             state,
             ply,
             budget_us,
@@ -4280,7 +5205,9 @@ impl ServerProdRuntime174 {
             false,
             hard_budget,
             vclock,
-        );
+            work_deadline_mono_ns,
+            false,
+        )?;
         Ok(ServerSearchOutcome174 {
             chosen_idx: stats.chosen_idx,
             stats,
@@ -4835,9 +5762,69 @@ mod origin170_tests {
             !has_cpu_ceiling_gpu_slack174(82, 2, 16, 30_000, 6_500_000, 2_040_000, false),
             "budget-bound wide lane (30us/sim) has no CPU-cap slack and must keep 7*est_t12 guard"
         );
-        assert!(
-            !has_cpu_ceiling_gpu_slack174(16, 2, 16, 3_000, 6_500_000, 2_040_000, true),
+        assert!(!has_cpu_ceiling_gpu_slack174(16, 2, 16, 3_000, 6_500_000, 2_040_000, true),
             "VirtualClock174 deterministic mode must keep cpu-cap slack disabled for exact parity"
         );
+    }
+
+    #[test]
+    fn test_v13_qz173_codec_and_atomic_validation() {
+        let legal = vec![0usize, 3, 5];
+        let planes = vec![0.0f32, 1.0, -0.5, 0.25];
+        let req_items = vec![BinReqItem170 {
+            player: 1,
+            ply: 4,
+            n_actions: 9,
+            legal: &legal,
+            planes: &planes,
+        }];
+        let mut buf = Vec::new();
+        encode_bin_request173(&mut buf, 1, 0x1234, 7, 42, 999_999, &req_items);
+        assert_eq!(&buf[0..8], BIN_REQ_MAGIC173);
+        let total = u32::from_le_bytes(buf[8..12].try_into().unwrap()) as usize;
+        assert_eq!(total, buf.len());
+        assert_eq!(u64::from_le_bytes(buf[24..32].try_into().unwrap()), 7);
+        assert_eq!(u64::from_le_bytes(buf[32..40].try_into().unwrap()), 42);
+        assert_eq!(u64::from_le_bytes(buf[40..48].try_into().unwrap()), 999_999);
+        let oh = compute_input_order_hash173(&req_items);
+        assert_ne!(oh, 0);
+
+        // Build valid QZ173R01 response frame with 5x u64 timing trailer
+        let mut body = Vec::new();
+        body.extend_from_slice(&3u32.to_le_bytes());
+        body.extend_from_slice(&0.25f32.to_le_bytes());
+        for p in [0.5f32, 0.25, 0.25] {
+            body.extend_from_slice(&p.to_le_bytes());
+        }
+        for t in [10u64, 20, 30, 40, 50] {
+            body.extend_from_slice(&t.to_le_bytes());
+        }
+        let resp_total = BIN_HDR_SIZE173 + body.len();
+        let mut rframe = Vec::with_capacity(resp_total);
+        rframe.extend_from_slice(BIN_RESP_MAGIC173);
+        rframe.extend_from_slice(&(resp_total as u32).to_le_bytes());
+        rframe.extend_from_slice(&1u16.to_le_bytes()); // has_timing
+        rframe.extend_from_slice(&1u16.to_le_bytes()); // n_items
+        rframe.extend_from_slice(&0x1234u64.to_le_bytes());
+        rframe.extend_from_slice(&7u64.to_le_bytes());
+        rframe.extend_from_slice(&42u64.to_le_bytes());
+        rframe.extend_from_slice(&oh.to_le_bytes());
+        rframe.extend_from_slice(&body);
+        let parsed = parse_bin_response173(&rframe).expect("valid QZ173R01 must parse");
+        assert!(!parsed.expired_skipped);
+        assert_eq!(parsed.conn_epoch, 7);
+        assert_eq!(parsed.call_seq, 42);
+        assert_eq!(parsed.input_order_hash, oh);
+        assert_eq!(parsed.worker_timings_ns, [10, 20, 30, 40, 50]);
+        assert!(validate_batch_items_atomic173(&parsed.items, &[legal.clone()]).is_ok());
+
+        // Atomic validation rejects short policy, NaN value, negative prob, bad sum, and count mismatch
+        assert!(validate_batch_items_atomic173(&[(0.0, vec![0.5, 0.5])], &[legal.clone()]).is_err());
+        assert!(validate_batch_items_atomic173(&[(f32::NAN, vec![0.5, 0.25, 0.25])], &[legal.clone()]).is_err());
+        assert!(validate_batch_items_atomic173(&[(0.0, vec![-0.1, 0.6, 0.5])], &[legal.clone()]).is_err());
+        assert!(validate_batch_items_atomic173(&[(0.0, vec![0.5, 0.5, 0.5])], &[legal.clone()]).is_err());
+        assert!(validate_batch_items_atomic173(&[], &[legal.clone()]).is_err());
+        assert!(validate_batch_items_atomic173(&[(0.0, vec![1.0, 0.0, 0.0])], &[legal]).is_ok());
+        assert!(mono_now_ns173() > 0);
     }
 }

@@ -2822,6 +2822,7 @@ fn check_player_matches_state110(
 #[derive(Clone, Copy, Debug)]
 struct RequestTiming110 {
     t_recv: Instant,
+    t_recv_mono_ns: u64,
     scope_request: bool,
     virtual_clock: bool,
     reserve_us: u64,
@@ -2830,9 +2831,10 @@ struct RequestTiming110 {
 }
 
 impl RequestTiming110 {
-    fn resolve(
+    fn resolve_with_mono(
         obj: &serde_json::Map<String, serde_json::Value>,
         t_recv: Instant,
+        t_recv_mono_ns: u64,
         budget_us: u64,
         virtual_clock: bool,
     ) -> Result<Self, (&'static str, String)> {
@@ -2879,7 +2881,45 @@ impl RequestTiming110 {
         } else {
             budget_us
         };
-        Ok(Self { t_recv, scope_request, virtual_clock, reserve_us, budget_us, search_budget_us })
+        Ok(Self {
+            t_recv,
+            t_recv_mono_ns,
+            scope_request,
+            virtual_clock,
+            reserve_us,
+            budget_us,
+            search_budget_us,
+        })
+    }
+
+    #[cfg(test)]
+    fn resolve(
+        obj: &serde_json::Map<String, serde_json::Value>,
+        t_recv: Instant,
+        budget_us: u64,
+        virtual_clock: bool,
+    ) -> Result<Self, (&'static str, String)> {
+        Self::resolve_with_mono(obj, t_recv, crate::mcts::coevol166::mono_now_ns173(), budget_us, virtual_clock)
+    }
+
+    /// Absolute monotonic work deadline (reserve subtracted ONCE for `scope_request`).
+    #[inline]
+    fn work_deadline_mono_ns(&self, hard_budget: bool) -> Option<u64> {
+        if self.virtual_clock || !hard_budget {
+            return None;
+        }
+        if self.scope_request {
+            let work_us = self
+                .budget_us
+                .saturating_sub(self.reserve_us)
+                .max(REQUEST_SCOPE_MIN_SEARCH_US110);
+            Some(self.t_recv_mono_ns.saturating_add(work_us.saturating_mul(1000)))
+        } else {
+            Some(
+                crate::mcts::coevol166::mono_now_ns173()
+                    .saturating_add(self.search_budget_us.saturating_mul(1000)),
+            )
+        }
     }
 }
 
@@ -3156,6 +3196,8 @@ fn format_shared_move_response174(
         "sims_total": out.stats.sims_total,
         "focus_blocks": out.stats.focus_blocks,
         "gpu_blocks": out.stats.gpu_blocks,
+        "optional_skipped": out.stats.optional_skipped,
+        "late_dropped": out.stats.late_dropped,
         "wall_ms": out.stats.total_wall_ns as f64 / 1e6,
         "prefetch0_ms": out.stats.prefetch0_ns as f64 / 1e6,
         "block0_ms": out.stats.block0_ns as f64 / 1e6,
@@ -3242,6 +3284,7 @@ fn dispatch_lane_move174<G: GameState>(
     iters: u32,
     ctrl_opt: Option<ControllerMode166>,
     t_recv: Instant,
+    t_recv_mono_ns: u64,
     format_mv: impl Fn(G::Move) -> (u64, String),
 ) -> String {
     if state.is_terminal() {
@@ -3271,10 +3314,11 @@ fn dispatch_lane_move174<G: GameState>(
         } else {
             state.model_ply169().unwrap_or(0)
         };
-        let timing = match RequestTiming110::resolve(obj, t_recv, budget_us, vclock.is_some()) {
+        let timing = match RequestTiming110::resolve_with_mono(obj, t_recv, t_recv_mono_ns, budget_us, vclock.is_some()) {
             Ok(t) => t,
             Err((c, m)) => return server_err_json(c, &m),
         };
+        let work_deadline_mono_ns = timing.work_deadline_mono_ns(hard_budget);
         let out = match runtime.run_server_move(
             lane,
             &state,
@@ -3286,6 +3330,7 @@ fn dispatch_lane_move174<G: GameState>(
             vclock,
             req_eval,
             eval_kind.as_deref(),
+            work_deadline_mono_ns,
         ) {
             Ok(o) => o,
             Err((c, m)) => return server_err_json(c, &m),
@@ -3397,6 +3442,7 @@ fn handle_move_request_origin174(
     obj: &serde_json::Map<String, serde_json::Value>,
     raw_line: &str,
     t_recv: Instant,
+    t_recv_mono_ns: u64,
 ) -> String {
     let game = match obj.get("game") {
         None => {
@@ -3454,7 +3500,7 @@ fn handle_move_request_origin174(
                 return server_err_json(c, &m);
             }
             dispatch_lane_move174(
-                runtime, "tictactoe", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt, t_recv,
+                runtime, "tictactoe", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns,
                 |best| (best as u64, format!("({},{})", best / 3, best % 3)),
             )
         }
@@ -3473,7 +3519,7 @@ fn handle_move_request_origin174(
                 return server_err_json(c, &m);
             }
             dispatch_lane_move174(
-                runtime, "othello6", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt, t_recv,
+                runtime, "othello6", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns,
                 |best| (best as u64, if best == 36 { "pass".to_string() } else { format!("({},{})", best / 6, best % 6) }),
             )
         }
@@ -3492,7 +3538,7 @@ fn handle_move_request_origin174(
                 return server_err_json(c, &m);
             }
             dispatch_lane_move174(
-                runtime, "othello8", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt, t_recv,
+                runtime, "othello8", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns,
                 |best| (best as u64, if best == 64 { "pass".to_string() } else { format!("({},{})", best / 8, best % 8) }),
             )
         }
@@ -3531,7 +3577,7 @@ fn handle_move_request_origin174(
                 return server_err_json(c, &m);
             }
             dispatch_lane_move174(
-                runtime, "gravity_connect4", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt, t_recv,
+                runtime, "gravity_connect4", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns,
                 |best| (best as u64, format!("col {}", best)),
             )
         }
@@ -3570,7 +3616,7 @@ fn handle_move_request_origin174(
                 return server_err_json(c, &m);
             }
             dispatch_lane_move174(
-                runtime, "hex5", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt, t_recv,
+                runtime, "hex5", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns,
                 |best| (best as u64, format!("({},{})", best / 5, best % 5)),
             )
         }
@@ -3608,7 +3654,7 @@ fn handle_move_request_origin174(
                 return server_err_json(c, &m);
             }
             dispatch_lane_move174(
-                runtime, "gomoku7", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt, t_recv,
+                runtime, "gomoku7", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns,
                 |best| (best as u64, format!("({},{})", best / 7, best % 7)),
             )
         }
@@ -3671,7 +3717,7 @@ fn handle_move_request_origin174(
                     Ok(v) => v,
                     Err((c, m)) => return server_err_json(c, &m),
                 };
-                let timing = match RequestTiming110::resolve(obj, t_recv, budget_us, false) {
+                let timing = match RequestTiming110::resolve_with_mono(obj, t_recv, t_recv_mono_ns, budget_us, false) {
                     Ok(t) => t,
                     Err((c, m)) => return server_err_json(c, &m),
                 };
@@ -3706,7 +3752,7 @@ fn handle_move_request_origin174(
                 };
             }
             dispatch_lane_move174(
-                runtime, "gomoku15_omok", state, gomoku15_quartz(variant), obj, raw_line, iters, ctrl_opt, t_recv,
+                runtime, "gomoku15_omok", state, gomoku15_quartz(variant), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns,
                 |best| (best as u64, format!("({},{})", best as usize / 15, best as usize % 15)),
             )
         }
@@ -3766,7 +3812,7 @@ fn handle_move_request_origin174(
                 return server_err_json(c, &m);
             }
             dispatch_lane_move174(
-                runtime, "chess", state, chess_quartz(), obj, raw_line, iters, ctrl_opt, t_recv,
+                runtime, "chess", state, chess_quartz(), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns,
                 |best| (best.0 as u64, best.to_uci()),
             )
         }
@@ -3848,7 +3894,7 @@ fn handle_move_request_origin174(
             }
             let lane_key = if size == 9 { "go9_cn" } else { game };
             dispatch_lane_move174(
-                runtime, lane_key, state, go_quartz(size), obj, raw_line, iters, ctrl_opt, t_recv,
+                runtime, lane_key, state, go_quartz(size), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns,
                 |best| {
                     let ms = if best as usize == size * size {
                         "pass".to_string()
@@ -3879,6 +3925,7 @@ pub fn serve() {
             break;
         };
         let t_recv110 = Instant::now();
+        let t_recv_mono_ns173 = crate::mcts::coevol166::mono_now_ns173();
 
         // Bump ring buffer epoch at command start so Python ignores stale slots
         if let Some(ring) = global_ring_buffer() {
@@ -4111,7 +4158,7 @@ pub fn serve() {
             }
             "version" => server_version_json110(),
             "move" | "search" => {
-                handle_move_request_origin174(&mut prod_runtime174, &parsed_obj, &line, t_recv110)
+                handle_move_request_origin174(&mut prod_runtime174, &parsed_obj, &line, t_recv110, t_recv_mono_ns173)
             }
             other => server_err_json("unknown_cmd", &format!("unknown cmd: {}", other)),
         };

@@ -20,6 +20,7 @@ Key fixes over historical `worker174.py` / `worker170.py` (without modifying his
 """
 from __future__ import annotations
 
+import gc
 import hashlib
 import json
 import os
@@ -489,6 +490,9 @@ class SocketGpuServerV13:
         if self._trace_fp is not None:
             self._trace_fp.flush()
             self._trace_fp.close()
+        gc.collect()
+        if torch.cuda.is_initialized():
+            torch.cuda.synchronize()
 
 
 def load_sample_item(lane: str) -> dict[str, Any]:
