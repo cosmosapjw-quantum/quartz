@@ -52,7 +52,7 @@ def main() -> int:
     # 2. Live G_PROD_01/02 + 9-lane perspective/Key169 + Tier-(1,12,48) CUDA graph parity (under current gpu_lease)
     penv = dict(
         os.environ,
-        QUARTZ174_BIN=str(bin_path), QUARTZ174_RUN=str(raw), Q173_RUN=str(raw),
+        QUARTZ174_BIN=str(bin_path), QUARTZ_BIN=str(bin_path), QUARTZ174_RUN=str(raw), Q173_RUN=str(raw),
         Q169_PREV=str(RUN12 / "restore168"), Q173_PREV168=str(RUN12 / "restore168"),
         Q173_RUN171=str(ASSETS / "models"), Q173_RUN167=str(RUN11 / "staging/run167"),
         PYTHONDONTWRITEBYTECODE="1",
@@ -66,7 +66,7 @@ from tools.quartz174 import parity as p
 out = Path({str(raw)!r})
 for fn in (p.verify_9lane_perspective_and_key169_v174, p.verify_g_prod_01_and_02_live):
     src = inspect.getsource(fn)
-    src = src.replace('["cargo", "test",', '["git","research","cargo","test","--locked","--offline",').replace("env=cargo_env,", "env=os.environ.copy(),")
+    src = src.replace('["cargo", "test",', '["git","research","cargo","test","--locked","--offline",').replace("env=cargo_env,", "env=os.environ.copy(),").replace("str(pytest_bin),", 'sys.executable, "-B", "-m", "pytest",')
     ns = vars(p).copy()
     exec(compile(src, fn.__name__, "exec"), ns)
     data = ns[fn.__name__]()
@@ -89,6 +89,12 @@ net, sha, key = p.load_checkpoint_file(Path({str(ckpt)!r}))
 data = p.check_9lane_wire_and_tier_parity(net, sha, key)
 assert len(data["lanes"]) == 9 and data["tier_1_12_48_cuda_graph_max_abs_err"] <= 1e-4, data
 Path({str(raw / f'tier_{tag}.json')!r}).write_text(json.dumps(data, indent=2) + "\\n")
+import os as _os, torch as _t
+if _t.cuda.is_initialized():
+    _t.cuda.synchronize()
+sys.stdout.flush()
+sys.stderr.flush()
+_os._exit(0)
 """
         sp.run([py, "-B", "-c", wcode], cwd=SRC, env=penv, check=True)
         tier_results[tag] = json.loads((raw / f"tier_{tag}.json").read_text())["tier_1_12_48_cuda_graph_max_abs_err"]
