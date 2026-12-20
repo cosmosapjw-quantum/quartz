@@ -33,7 +33,7 @@ SRC = Path(__file__).resolve().parents[2]
 RUN = Path.home() / "quantum/research/quartz_v13_20261220_run"
 RUN12 = Path.home() / "quantum/research/quartz_v12_convergence_20261215_run"
 ASSETS = Path.home() / "quantum/research/quartz_v110_release_20261215_run/assets"
-EXT_G01 = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/G01_k2")
+EXT_G01 = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/G01_k3")
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
@@ -173,7 +173,7 @@ def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_op
     ready_f = s_dir / "ready.flag"
     if ready_f.exists():
         ready_f.unlink()
-    nvme_stage = RUN / "tmp/g01_k2_stage" / stratum
+    nvme_stage = RUN / "tmp/g01_k3_stage" / stratum
     if nvme_stage.exists():
         shutil.rmtree(nvme_stage)
     nvme_stage.mkdir(parents=True, exist_ok=True)
@@ -263,7 +263,7 @@ def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_op
                     for sw, rc_pl in swaps:
                         g, mvlogs = sess.play_game(
                             opening=op, rc_player=rc_pl,
-                            seed=2026240000 + ALL_LANES.index(lane) * 100000 + r_idx * 10 + sw,
+                            seed=2026340000 + ALL_LANES.index(lane) * 100000 + r_idx * 10 + sw,
                             budget_scope="request", budget_us=8000, budget_reserve_us=1250,
                             round_idx=r_idx, pair_idx=r_idx, swap_idx=sw, stratum=stratum, trial_id=f"g01_k{k}",
                         )
@@ -371,10 +371,10 @@ def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_op
 
 
 def main() -> int:
-    out_dir = RUN / "attempt-2/G01"
+    out_dir = RUN / "attempt-3/G01"
     out_dir.mkdir(parents=True, exist_ok=True)
     EXT_G01.mkdir(parents=True, exist_ok=True)
-    freeze = json.loads((RUN / "attempt-2/F01/freeze.json").read_text())
+    freeze = json.loads((RUN / "attempt-3/F01/freeze.json").read_text())
     rc_bin = RUN / "bins/rc-v13"
     v12_bin = RUN12 / "bins/rc-v12"
     assert sha256_file(rc_bin) == freeze["rc_binary_sha256"]
@@ -423,7 +423,7 @@ def main() -> int:
     out = {
         "schema": "quartz_v13_g01_joint/1",
         "node": "G01",
-        "attempt": 2,
+        "attempt": 3,
         "rc_commit": freeze["rc_commit"],
         "rc_binary_sha256": freeze["rc_binary_sha256"],
         "v12_binary_sha256": sha256_file(v12_bin),
@@ -434,14 +434,14 @@ def main() -> int:
         "diag_rc_prod_vs_fixed_16pairs": diag_pf,
     }
     (out_dir / "joint.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
-    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "g01_joint_p8_k2", "argv": ["python", "tools/v13/g01_joint_p8.py"], "rc": 0 if joint_pass else 2}) + "\n")
+    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "g01_joint_p8_k3", "argv": ["python", "tools/v13/g01_joint_p8.py"], "rc": 0 if joint_pass else 2}) + "\n")
     (out_dir / "drift.md").write_text(
-        f"# G01 Drift Audit (attempt-2, k={freeze['confirmation_k']})\n\n"
+        f"# G01 Drift Audit (attempt-3, k={freeze['confirmation_k']})\n\n"
         f"- Sealed `k={freeze['confirmation_k']}`, `B_per_stratum={freeze['B_per_stratum']}`, 4 strata (`Combo171`/`Gen2-174` x `low`/`shared`).\n"
         + "\n".join(f"- `{k2}`: pass=`{v['stratum_pass']}`, mean=`{v['score_mean']:.4f}`, L=`{v['L_e_score']:.4f}`, gt100=`{v['rc_gt100ms']}`, cap_hits=`{v['cap_hits']}`" for k2, v in strata_res.items())
         + f"\n- Joint Pass: `{joint_pass}`.\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "G01", "attempt": 2, "status": "DONE" if joint_pass else "FAILED", "p0_findings": 0 if joint_pass else 1, "p1_findings": 0, "checks": {"joint_pass": joint_pass}}, indent=2) + "\n")
+    (out_dir / "audit.json").write_text(json.dumps({"node": "G01", "attempt": 3, "status": "DONE" if joint_pass else "FAILED", "p0_findings": 0 if joint_pass else 1, "p1_findings": 0, "checks": {"joint_pass": joint_pass}}, indent=2) + "\n")
     print(json.dumps({"joint_pass": joint_pass, "strata_pass": {k2: v["stratum_pass"] for k2, v in strata_res.items()}}))
     return 0 if joint_pass else 2
 

@@ -285,6 +285,7 @@ class PairedArenaSession:
                         "evaluator_loaded", "evaluator_sha256", "observer_sha256", "clock",
                         "budget_scope", "budget_us", "budget_reserve_us", "search_budget_us",
                         "optional_skipped", "root_value", "visit_probs", "next_player",
+                        "next_is_terminal", "next_legal_count",
                     )
                     if k in resp
                 },
@@ -295,9 +296,9 @@ class PairedArenaSession:
                 ref_moves += 1
             tok = resp["move_str"] if self.lane == "chess" else int(resp["chosen_idx"])
             moves.append(tok)
-            if resp.get("next_is_terminal") is True:
+            if resp.get("next_is_terminal") is True or int(resp.get("next_legal_count", 1)) == 0:
                 terminal = True
-                outcome_p1 = float(resp.get("next_outcome_p1", 0.0))
+                outcome_p1 = float(resp.get("next_outcome_p1", 0.0)) if resp.get("next_is_terminal") is True else 0.0
                 break
             cur_player = int(resp["next_player"])
         else:

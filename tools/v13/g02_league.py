@@ -134,7 +134,7 @@ def main() -> int:
     out_dir = RUN / "attempt-1/G02"
     out_dir.mkdir(parents=True, exist_ok=True)
     EXT_G02.mkdir(parents=True, exist_ok=True)
-    freeze = json.loads((RUN / "attempt-2/F01/freeze.json").read_text())
+    freeze = json.loads((RUN / "attempt-3/F01/freeze.json").read_text())
     rc_bin = RUN / "bins/rc-v13"
     assert sha256_file(rc_bin) == freeze["rc_binary_sha256"]
 
@@ -167,6 +167,16 @@ import json, sys
 from pathlib import Path
 sys.path.insert(0, {str(SRC)!r})
 from tools.quartz174 import arena as a
+_OrigSrv = a.PersistentServer174
+class _SafeTermSrv(_OrigSrv):
+    def send(self, q):
+        r, dt = super().send(q)
+        if isinstance(q, dict) and q.get("cmd") == "move" and isinstance(r, dict) and "error" not in r:
+            if not r.get("next_is_terminal") and int(r.get("next_legal_count", 1)) == 0:
+                r["next_is_terminal"] = True
+                r["next_outcome_p1"] = 0.0
+        return r, dt
+a.PersistentServer174 = _SafeTermSrv
 dest = Path({str(s_dir)!r})
 a.EXT_RAW = dest
 wide, combo, gen2 = map(Path, [{str(wide)!r}, {str(combo)!r}, {str(gen2)!r}])

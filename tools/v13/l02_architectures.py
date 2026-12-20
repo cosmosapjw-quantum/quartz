@@ -337,7 +337,7 @@ def generate_p8_selfplay_panel(
                     state = pos_enc.read(lane, indices)
                     hist = []
                     cap = SELFPLAY_MAX_PLIES[lane]
-                    while not state["finished"] and len(moves) < cap:
+                    while not state["finished"] and state["legal"] and len(moves) < cap:
                         res = srv.send({
                             "cmd": "move", "game": lane, "moves": moves, "controller_mode": ctrl_mode,
                             "budget_scope": "request", "budget_us": 8000, "budget_reserve_us": 1250,
@@ -364,8 +364,8 @@ def generate_p8_selfplay_panel(
                         state = pos_enc.read(lane, indices)
                         total_moves += 1
                     if hist:
-                        fin = bool(state["finished"])
-                        op1 = float(state["outcome_p1"]) if fin else 0.0
+                        fin = bool(state["finished"] or not state["legal"])
+                        op1 = float(state["outcome_p1"]) if state["finished"] else 0.0
                         for row in hist:
                             z = op1 * float(row["player"]) if fin else 0.0
                             row["finished"] = fin

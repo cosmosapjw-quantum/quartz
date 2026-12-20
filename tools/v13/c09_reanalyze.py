@@ -195,7 +195,7 @@ def _run_tamper_tests() -> dict[str, bool]:
 
 
 def _verify_g01_raw(freeze: dict) -> dict:
-    g01_claimed = json.loads((RUN / "attempt-2/G01/joint.json").read_text())
+    g01_claimed = json.loads((RUN / "attempt-3/G01/joint.json").read_text())
     B = int(freeze["B_per_stratum"])
     k = int(freeze["confirmation_k"])
     M_cap = {l: int(v) for l, v in freeze["M_per_1round_block"].items()}
@@ -208,7 +208,7 @@ def _verify_g01_raw(freeze: dict) -> dict:
 
     for m_name, load_mode in (("Combo171", "low"), ("Combo171", "shared"), ("Gen2-174", "low"), ("Gen2-174", "shared")):
         lbl = f"{m_name}_{load_mode}"
-        s_dir = EXT / "raw/G01_k2" / lbl
+        s_dir = EXT / "raw/G01_k3" / lbl
         sched_rows = [json.loads(line) for line in (s_dir / "schedule.jsonl").read_text().splitlines() if line.strip()]
         game_rows = [json.loads(line) for line in (s_dir / "games.jsonl").read_text().splitlines() if line.strip()]
         _require(len(sched_rows) == B * 9, f"{lbl}: schedule len {len(sched_rows)}")
@@ -292,10 +292,10 @@ def _verify_g01_raw(freeze: dict) -> dict:
 
 
 def _verify_v01_raw(freeze: dict) -> dict:
-    v01 = json.loads((RUN / "attempt-2/V01/compat.json").read_text())
+    v01 = json.loads((RUN / "attempt-3/V01/compat.json").read_text())
     _require(v01["rc_binary_sha256"] == freeze["rc_binary_sha256"], "V01 bin mismatch")
     _require(v01["d03_recheck_all_ok"] is True, "V01 d03 failed")
-    req_p = EXT / "raw/V01_a2/search_requests.jsonl.gz"
+    req_p = EXT / "raw/V01_a3/search_requests.jsonl.gz"
     _require(_sha(req_p) == v01["g_prod_04_search"]["raw_requests_sha256"], "V01 raw sha mismatch")
     groups = collections.defaultdict(list)
     gt12 = b0 = 0
@@ -369,7 +369,7 @@ def main() -> int:
 
     out_dir = RUN / "attempt-1/C09"
     out_dir.mkdir(parents=True, exist_ok=True)
-    freeze = json.loads((RUN / "attempt-2/F01/freeze.json").read_text())
+    freeze = json.loads((RUN / "attempt-3/F01/freeze.json").read_text())
     rc_bin_sha = _sha(RUN / "bins/rc-v13")
     _require(rc_bin_sha == freeze["rc_binary_sha256"], "RC binary sha mismatch")
 

@@ -37,7 +37,7 @@ def main() -> int:
     out_dir = RUN / "attempt-1/A01"
     raw = out_dir / "raw"
     raw.mkdir(parents=True, exist_ok=True)
-    freeze = _read(RUN / "attempt-2/F01/freeze.json")
+    freeze = _read(RUN / "attempt-3/F01/freeze.json")
     spec_path = SRC / "docs/production/PRODUCTION_GATES_SPEC.json"
     assert _sha(spec_path) == SPEC_PIN
     spec = _read(spec_path)
@@ -104,7 +104,7 @@ def main() -> int:
     chess_p = c07_raw / "chess_codec.json"
     t1 = c07_raw / "tier_Combo171.json"
     t2 = c07_raw / "tier_Gen2-174.json"
-    v01_p = RUN / "attempt-2/V01/compat.json"
+    v01_p = RUN / "attempt-3/V01/compat.json"
     v01 = _read(v01_p)
     add(4, {
         "chess_codec_500_games_mismatches": _read(chess_p)["mismatches"],
@@ -177,7 +177,7 @@ def main() -> int:
     }
 
     # Verify v1.3 mandatory gates
-    g01 = _read(RUN / "attempt-2/G01/joint.json")
+    g01 = _read(RUN / "attempt-3/G01/joint.json")
     c09 = _read(RUN / "attempt-1/C09/review.json")
     d03 = _read(RUN / "attempt-1/D03/faults.json")
     pkg = _read(RUN / "attempt-1/C10/package.json")
