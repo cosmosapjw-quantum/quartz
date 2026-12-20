@@ -1,0 +1,14 @@
+symbol	math_def	type_unit	observed_at	code_consumer	failure_return	fixture	ablation_toggle
+D_rtt	8000 us	u64 ns	stdin line read (t_recv)	src/mcts_server.rs:RequestTiming110::resolve	invalid_budget_scope	test_v13_deadline.py	budget_scope=request
+R_reserve	1250 us (P8) / 600 us (default)	u64 ns	request parse (subtracted ONCE)	src/mcts_server.rs:RequestTiming110::resolve	field_out_of_range	test_v13_deadline.py	budget_reserve_us
+D_work	t_recv + (budget_us - reserve_us)	Instant / u64 mono ns	t_recv	src/mcts/coevol166.rs:run_coevol_search_ex_vclock	request_deadline_miss	test_v13_deadline.py	D02_enabled
+D_call	D_work - H_remaining	u64 mono ns	before lock/connect/write/read	src/mcts/coevol166.rs:BatchedGpuEval::eval_state_batch	timeout->teardown; root_err	D03 faults.json	D02_enabled
+QZ173_FRAME	(conn_epoch, call_seq, qid, lane, deadline_ns, wdig, order_hash)	binary little-endian	IPC encode/decode	src/mcts/coevol166.rs + tools/v13/worker_v13.py	reject frame / drop stream	C01/D03	hello negotiation
+R_t*	E[max theta|F_t] - max mu_ta	f32 utility	root snapshot	src/mcts/controller166.rs:ControllerState166	fallback CpuFastBlock	R03 XOR/TTT	controller_mode
+ObsPred	10 statistical preds (NO action)	ObserverPrediction166	observer tick	src/mcts/observer166.rs + controller166.rs	sanitize->Stat fallback	G_PROD_02/L02	observer_kind
+h_cov	X^T(X*mu)/||X||_F^2 (0 if X=0)	Tensor FP32 [B,D]	GPU reader delta	tools/v13/models_v13.py:CovDirReader	assert finite, h=0 on X=0	L02 unit tests	head=covdir vs matched_mean
+E_score(x)	prod(0.25 + 0.75*S_b/x)	Fraction	C09/G01 post-arena	tools/v13/evidence_validator.py + reference_math.py	L=0 / HOLD	R07 FALS-SCORE-EXACT-TIE	strict L>0.48
+E_tail(q)	prod(1 + 0.95*(q*n_b - d_b)/M_l)	Fraction	C09/G01 post-arena	tools/v13/evidence_validator.py + reference_math.py	U=1 / HOLD	R07 FALS-TAIL-EXACT-TIE	U<=0.05 & ceil_p95<=8ms
+CacheKey_train	(bin,model,obs,rules,profile,seed,schema,games)	SHA-256 hex	selfplay adapter	tools/v13/train_adapter.py	refuse reuse	C01/C05	no 3ms / n_games-only
+I9_teacher_free	0 teacher targets	bool/int==0	all L01-L04	tools/v13/train_adapter.py + evidence_validator.py	abort on teacher_transfer	R02 F-R02-2	always enforced
+src_games_freeze	git tree 36d090d8...	SHA-1	every node close	tools/v13/node_close.py	abort commit	N00/A01	always enforced
