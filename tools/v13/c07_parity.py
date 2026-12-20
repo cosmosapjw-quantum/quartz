@@ -116,7 +116,7 @@ _os._exit(0)
 
     chess_log = raw / "chess_codec.json"
     with chess_log.open("w") as cf:
-        sp.run([py, "-B", str(SRC / "docs/research/quartz_origin167_audit_fix_20261209/check_chess_codec167.py"), "--binary", str(bin_path)], cwd=SRC, stdout=cf, check=True)
+        sp.run([py, "-B", str(SRC / "docs/research/quartz_origin167_gate_remediation_20261209/check_chess_codec167.py"), "--binary", str(bin_path)], cwd=SRC, stdout=cf, check=True)
     chess_d = json.loads(chess_log.read_text())
     assert chess_d["games"] == 500 and chess_d["mismatches"] == 0, chess_d
 
@@ -132,7 +132,7 @@ _os._exit(0)
     renju_json = raw / "renju.json"
     renju_script = RUN12 / "scripts/renju12.py"
     if renju_script.is_file():
-        sp.run([py, "-B", str(renju_script), str(raw / "renju-boards.jsonl"), str(renju_json)], cwd=SRC, env=dict(penv, QUARTZ_BIN=str(bin_path)), check=True)
+        sp.run([py, "-B", str(renju_script), str(renju_json)], cwd=SRC, env=dict(penv, QUARTZ_BIN=str(bin_path)), check=True)
         rj = json.loads(renju_json.read_text())
         renju_mism = len(rj["mismatches"])
         assert rj["boards"] == 305 and renju_mism == 0, rj
