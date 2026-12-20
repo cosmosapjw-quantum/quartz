@@ -1,0 +1,76 @@
+{
+  "attempt": 1,
+  "binary_sha256": "df5d2ccea845a2462e032c71417ba5857c172ca59dcff20ccefd9f0a86f77102",
+  "elapsed_s": 6.38,
+  "kb_info": {
+    "cli_available": true,
+    "fallback_sqlite_written": true,
+    "fitted_stats": {
+      "add_q95": 45.03500000000001,
+      "add_shift": -26.68567460317461,
+      "ema_alpha": 0.35,
+      "n_train_trajs": 18,
+      "n_uncensored_pairs": 126,
+      "ols_scale": 0.8212052492700221,
+      "q95_mult": 1.4453336208183372,
+      "q99_mult": 7.156306693402081
+    },
+    "kb_sha256": "e565a0973769a845f6462e179d510ecf0b48b76c4399b987ecb90035b3d97f2d",
+    "problem_rc": 1,
+    "problem_stderr_tail": "error: unknown option '--data'\n"
+  },
+  "n_candidates": 7,
+  "node": "M02",
+  "schema": "quartz_v13_m02_summary/1",
+  "trace_meta": {
+    "meta_count": 72,
+    "n_trajs": 72
+  },
+  "v12_36x8_repro": {
+    "ols_scale": 0.8508006456009385,
+    "q99_mult": 2.146692152188356,
+    "source_npz_sha256": "660034ecadfb944d8a1180995edd0fb45aa8963984d928d881151ec3bdefbc60",
+    "test_ols_child": {
+      "mae_us": 111.8731204825321,
+      "pinball95_us": 104.03798602418767,
+      "pinball99_us": 108.31366831600292,
+      "rmse_us": 269.88493755806456,
+      "underpred_rate": 0.7619047619047619
+    },
+    "test_persistence": {
+      "mae_us": 74.92117460317462,
+      "pinball95_us": 61.7348015873016,
+      "pinball99_us": 63.89250952380954,
+      "rmse_us": 193.8234237543879,
+      "underpred_rate": 0.49206349206349204
+    },
+    "test_q99_tail": {
+      "mae_us": 353.0068794774272,
+      "pinball95_us": 17.650343973871376,
+      "pinball99_us": 3.5300687947742757,
+      "rmse_us": 581.196472370092,
+      "underpred_rate": 0.0
+    },
+    "val_ols_child": {
+      "mae_us": 105.02690562173385,
+      "pinball95_us": 94.27832527119067,
+      "pinball99_us": 97.990758378775,
+      "rmse_us": 262.3515562962629,
+      "underpred_rate": 0.6825396825396826
+    },
+    "val_persistence": {
+      "mae_us": 84.36,
+      "pinball95_us": 54.619485714285716,
+      "pinball99_us": 55.725217777777786,
+      "rmse_us": 186.78447213146114,
+      "underpred_rate": 0.42857142857142855
+    },
+    "val_q99_tail": {
+      "mae_us": 473.2106803888765,
+      "pinball95_us": 23.66053401944384,
+      "pinball99_us": 4.732106803888769,
+      "rmse_us": 819.9246572453894,
+      "underpred_rate": 0.0
+    }
+  }
+}
