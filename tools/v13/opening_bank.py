@@ -30,8 +30,15 @@ def _seed_u64(ns: str, lane: str) -> int:
     return int.from_bytes(h[:8], "big") & 0x3FFFFFFF
 
 
-def build_bank(bin_path: Path, out_path: Path, *, g01_count_per_lane: int = 800) -> dict:
-    # Load historical v1.2 opening hashes to avoid reusing v1.2 confirmation pools on large lanes
+def build_bank(
+    bin_path: Path,
+    out_path: Path,
+    *,
+    g01_count_per_lane: int = 800,
+    confirm_k: int = 1,
+    prev_bank_paths: list[Path] | None = None,
+) -> dict:
+    # Load historical v1.2 opening hashes (and prior k<confirm_k g01_p8 hashes) to avoid reuse on large lanes
     v12_bank_p = RUN12 / "attempt-5/C03/raw/bank.json"
     v12_hashes: dict[str, set[str]] = {l: set() for l in ALL_LANES}
     if v12_bank_p.is_file():
@@ -40,11 +47,18 @@ def build_bank(bin_path: Path, out_path: Path, *, g01_count_per_lane: int = 800)
             for role in ("exploration", "confirmation"):
                 for _k, mvs in vb.get(l, {}).get(role, {}).items():
                     v12_hashes[l].add(opening_canonical_hash(l, mvs))
+    for pb in (prev_bank_paths or []):
+        if pb.is_file():
+            pobj = json.loads(pb.read_text())
+            for l in ALL_LANES:
+                for op_rec in pobj.get("bank", {}).get("g01_p8", {}).get(l, []):
+                    h_prev = op_rec.get("opening_hash") or opening_canonical_hash(l, op_rec["moves"])
+                    v12_hashes[l].add(h_prev)
 
     roles = {
-        "dev_pilot": ("quartz-v1.3/dev/pilot-c08", 64),
+        "dev_pilot": (f"quartz-v1.3/dev/pilot-c08-k{confirm_k}" if confirm_k > 1 else "quartz-v1.3/dev/pilot-c08", 64),
         "v01_search": ("quartz-v1.3/confirm/v01-search-scope", 192),
-        "g01_p8": ("quartz-v1.3/confirm/g01-p8-joint-k1", g01_count_per_lane),
+        "g01_p8": (f"quartz-v1.3/confirm/g01-p8-joint-k{confirm_k}", g01_count_per_lane),
         "g03_thesis": ("quartz-v1.3/confirm/g03-thesis-k1", 128),
     }
     bank: dict[str, dict[str, list[dict]]] = {r: {} for r in roles}

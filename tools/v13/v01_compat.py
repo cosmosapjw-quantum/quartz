@@ -10,6 +10,7 @@ import hashlib
 import json
 import math
 import os
+import shutil
 import statistics
 import subprocess as sp
 import sys
@@ -24,7 +25,7 @@ SRC = Path(__file__).resolve().parents[2]
 RUN = Path.home() / "quantum/research/quartz_v13_20261220_run"
 RUN12 = Path.home() / "quantum/research/quartz_v12_convergence_20261215_run"
 ASSETS = Path.home() / "quantum/research/quartz_v110_release_20261215_run/assets"
-EXT_V01 = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/V01")
+EXT_V01 = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/V01_a2")
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
@@ -49,18 +50,22 @@ def _pct95(vals: list[float]) -> float:
 
 def main() -> int:
     t0 = time.time()
-    out_dir = RUN / "attempt-1/V01"
+    out_dir = RUN / "attempt-2/V01"
     raw = out_dir / "raw"
     raw.mkdir(parents=True, exist_ok=True)
     EXT_V01.mkdir(parents=True, exist_ok=True)
+    nvme_stage = RUN / "tmp/v01_a2_stage"
+    if nvme_stage.exists():
+        shutil.rmtree(nvme_stage)
+    nvme_stage.mkdir(parents=True, exist_ok=True)
 
-    freeze = json.loads((RUN / "attempt-1/F01/freeze.json").read_text())
+    freeze = json.loads((RUN / "attempt-2/F01/freeze.json").read_text())
     rc_bin = RUN / "bins/rc-v13"
     v12_bin = RUN12 / "bins/rc-v12"
     assert sha256_file(rc_bin) == freeze["rc_binary_sha256"]
     ckpt = ASSETS / "models/fit171_p0_s1711_alloc_spread.pt"
     ckpt_g2 = ASSETS / "models/fit174_gen2_s1941_mean.pt"
-    bank = json.loads(Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13.json").read_text())["bank"]["v01_search"]
+    bank = json.loads((Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw") / freeze["opening_bank_filename"]).read_text())["bank"]["v01_search"]
 
     # 1. Re-run D03 fault matrix on frozen RC binary into isolated V01/raw/d03_recheck (never overwrite sealed D03!)
     d03_recheck_dir = raw / "d03_recheck"
@@ -85,7 +90,7 @@ def main() -> int:
     search_gt12 = 0
     search_block0 = 0
     search_total_q = 0
-    search_req_p = EXT_V01 / "search_requests.jsonl.gz"
+    search_req_p = nvme_stage / "search_requests.jsonl.gz"
     try:
         with gzip.open(search_req_p, "wt", encoding="utf-8", compresslevel=1) as srf:
             for li, lane in enumerate(ALL_LANES):
@@ -129,12 +134,17 @@ def main() -> int:
 
     # 3. Standard `search`-scope direct arena vs v1.2.0 (`Gen2-174`, 192 swapped-color pairs/lane = 3,456 games, kept separate from G01 P8!)
     torch.cuda.empty_cache()
-    rc_w_v01 = SubprocessMultiLaneWorkerV13(ckpt_g2, "v13")
-    ref_w_v01 = SubprocessMultiLaneWorkerV13(ckpt_g2, "legacy170")
+    w_cores = freeze.get("worker_cpu_cores", [0, 1, 12, 13])
+    try:
+        os.sched_setaffinity(0, set(freeze.get("arena_cpu_cores", list(range(2, 9)) + list(range(14, 21)))))
+    except OSError:
+        pass
+    rc_w_v01 = SubprocessMultiLaneWorkerV13(ckpt_g2, "v13", cpu_cores=w_cores)
+    ref_w_v01 = SubprocessMultiLaneWorkerV13(ckpt_g2, "legacy170", cpu_cores=w_cores)
     by_fam = defaultdict(list)
     lane_scores = {}
     total_games = 0
-    arena_log_p = EXT_V01 / "v01_search_games.jsonl"
+    arena_log_p = nvme_stage / "v01_search_games.jsonl"
     try:
         with arena_log_p.open("w", encoding="utf-8") as af:
             for li, lane in enumerate(ALL_LANES):
@@ -170,10 +180,18 @@ def main() -> int:
     macro_score = float(statistics.mean(statistics.mean(vs) for vs in by_fam.values()))
     assert total_games == 3456
 
+    req_sha = sha256_file(search_req_p)
+    games_sha = sha256_file(arena_log_p)
+    shutil.copyfile(search_req_p, EXT_V01 / "search_requests.jsonl.gz")
+    shutil.copyfile(arena_log_p, EXT_V01 / "v01_search_games.jsonl")
+    assert sha256_file(EXT_V01 / "search_requests.jsonl.gz") == req_sha
+    assert sha256_file(EXT_V01 / "v01_search_games.jsonl") == games_sha
+    shutil.rmtree(nvme_stage, ignore_errors=True)
+
     out = {
         "schema": "quartz_v13_v01_compat/1",
         "node": "V01",
-        "attempt": 1,
+        "attempt": 2,
         "rc_commit": freeze["rc_commit"],
         "rc_binary_sha256": freeze["rc_binary_sha256"],
         "v12_binary_sha256": sha256_file(v12_bin),
@@ -189,7 +207,7 @@ def main() -> int:
             "block0_overruns": search_block0,
             "peak_vram_reserved_mib": round(peak_vram_mib, 2),
             "nvidia_smi_snapshot": nvsmi_mem,
-            "raw_requests_sha256": sha256_file(search_req_p),
+            "raw_requests_sha256": req_sha,
             "checkpoint_sha256": sha256_file(ckpt),
         },
         "search_direct_vs_v12": {
@@ -197,20 +215,20 @@ def main() -> int:
             "total_games": total_games,
             "macro_score_7fam": round(macro_score, 5),
             "lanes": lane_scores,
-            "raw_games_sha256": sha256_file(arena_log_p),
+            "raw_games_sha256": games_sha,
         },
         "separated_from_g01_p8": True,
         "elapsed_s": round(time.time() - t0, 2),
     }
     (out_dir / "compat.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
-    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "v01_compat", "argv": ["python", "tools/v13/v01_compat.py"], "rc": 0}) + "\n")
+    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "v01_compat_a2", "argv": ["python", "tools/v13/v01_compat.py"], "rc": 0}) + "\n")
     (out_dir / "drift.md").write_text(
-        f"# V01 Drift Audit\n\n"
+        f"# V01 Drift Audit (attempt-2)\n\n"
         f"- Clean RC binary `{freeze['rc_binary_sha256'][:16]}...` re-verified D03 fault matrix (`all_ok=true`).\n"
         f"- `G_PROD_04` standard `search` 8ms gate: `max_lane_p95_us={max_search_p95_us}`, `>12ms={search_gt12}`, `block0={search_block0}`, `VRAM={peak_vram_mib:.1f} MiB` (`{nvsmi_mem}`).\n"
         f"- Standard `search`-scope direct arena vs v1.2.0 (`Gen2-174`): `{total_games}` games, 7-family macro score `{macro_score:.4f}` (kept separate from G01 P8).\n- Verdict: PASS.\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "V01", "attempt": 1, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"g_prod_04_ok": True, "games": total_games, "macro": round(macro_score, 5)}}, indent=2) + "\n")
+    (out_dir / "audit.json").write_text(json.dumps({"node": "V01", "attempt": 2, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"g_prod_04_ok": True, "games": total_games, "macro": round(macro_score, 5)}}, indent=2) + "\n")
     print(json.dumps({"ok": True, "max_search_p95_us": max_search_p95_us, "macro_search_score": round(macro_score, 4), "vram_mib": round(peak_vram_mib, 1)}))
     return 0
 

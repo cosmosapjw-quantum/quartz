@@ -72,7 +72,7 @@ def main() -> int:
     tag_obj = _ls_remote(f"refs/tags/{TAG}")
 
     # 3. Release notes
-    g01 = json.loads((RUN / "attempt-1/G01/joint.json").read_text())
+    g01 = json.loads((RUN / "attempt-2/G01/joint.json").read_text())
     g02 = json.loads((RUN / "attempt-1/G02/league.json").read_text())
     g03 = json.loads((RUN / "attempt-1/G03/thesis.json").read_text())
     d03 = json.loads((RUN / "attempt-1/D03/faults.json").read_text())
@@ -90,7 +90,7 @@ Production release of QUARTZ `mcts_demo 1.3.0` (Server API `1.1`, backward-compa
 
 ## Independent Verification Summary
 - `PRODUCTION_GATES_SPEC.json`: 5/5 invariants, 8/8 gates, 51/51 clauses passed; 6/6 forged-table attacks refused; `P0=0`, `P1=0`.
-- **G01 Joint P8 Confirmation** (4 strata: `Combo171`/`Gen2-174` × `low`/`shared`, `k=1`): `joint_pass={g01['joint_pass']}`, `L` values `{ {k: round(v['L_e_score'], 4) for k, v in g01['strata'].items()} }`.
+- **G01 Joint P8 Confirmation** (4 strata: `Combo171`/`Gen2-174` × `low`/`shared`, `k={g01['k']}`): `joint_pass={g01['joint_pass']}`, `L` values `{ {k: round(v['L_e_score'], 4) for k, v in g01['strata'].items()} }`.
 - **G02 Arena League** ({g02['total_games']} games, 100% same-evaluator SHA): `macro_min={g02['primary_gpu_suites_macro_score_min']:.4f}`, Newton BT Elo `quartz_prod vs fixed_v5eb` = `{g02['bt_mle_quartz_prod_vs_fixed_elo_min']:.2f}` (CI95 lo `{g02['bt_mle_quartz_prod_vs_fixed_elo_ci95_lo_min']:.2f}`), Rapfi freestyle `{g02['rapfi_freestyle_score']:.4f}` / fair `{g02['rapfi_fair_score']:.4f}`.
 - **G03 Original Thesis Status**: `P1/P3={g03['P1_P3_exact_regret']['status']}`, `P2 (Gomoku7)={g03['P2_gomoku7_nn_evals_and_strength']['status']}`.
 

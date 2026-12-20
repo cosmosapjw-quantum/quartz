@@ -544,7 +544,13 @@ ALL_LANES_V13 = (
 )
 
 
-def run_multilane_server_main(ckpt_path: Path, sock_dir: Path, protocol_mode: str, ready_path: Path) -> int:
+def run_multilane_server_main(
+    ckpt_path: Path,
+    sock_dir: Path,
+    protocol_mode: str,
+    ready_path: Path,
+    cpu_cores: list[int] | None = None,
+) -> int:
     """Dedicated single-threaded subprocess serving all 9 lanes on one CUDA context (zero GIL contention)."""
     stop_flag = False
 
@@ -647,6 +653,11 @@ def run_multilane_server_main(ckpt_path: Path, sock_dir: Path, protocol_mode: st
             listeners[ls] = (lane, worker)
             sock_paths[lane] = str(sp_path)
 
+        if cpu_cores:
+            try:
+                os.sched_setaffinity(0, set(int(c) for c in cpu_cores))
+            except OSError:
+                pass
         tmp_ready = ready_path.with_suffix(".tmp")
         tmp_ready.write_text(json.dumps({
             "pid": os.getpid(),
@@ -821,7 +832,13 @@ def run_multilane_server_main(ckpt_path: Path, sock_dir: Path, protocol_mode: st
 class SubprocessMultiLaneWorkerV13:
     """Spawns a dedicated single-threaded Python CUDA worker process serving all 9 lanes."""
 
-    def __init__(self, ckpt_path: Path, protocol_mode: str = "v13", startup_timeout_s: float = 180.0):
+    def __init__(
+        self,
+        ckpt_path: Path,
+        protocol_mode: str = "v13",
+        startup_timeout_s: float = 180.0,
+        cpu_cores: list[int] | None = None,
+    ):
         self.ckpt_path = Path(ckpt_path)
         self.protocol_mode = protocol_mode
         self._td = tempfile.TemporaryDirectory(prefix=f"q13_mw_{protocol_mode}_")
@@ -829,18 +846,17 @@ class SubprocessMultiLaneWorkerV13:
         self._sock_dir = td / "socks"
         self._ready_path = td / "ready.json"
         env = dict(os.environ, OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", PYTHONDONTWRITEBYTECODE="1")
-        self.proc = sp.Popen(
-            [
-                sys.executable, "-B", str(Path(__file__).resolve()),
-                "--serve-multilane",
-                "--ckpt", str(self.ckpt_path),
-                "--sock-dir", str(self._sock_dir),
-                "--protocol", protocol_mode,
-                "--ready", str(self._ready_path),
-            ],
-            cwd=str(SRC),
-            env=env,
-        )
+        cmd = [
+            sys.executable, "-B", str(Path(__file__).resolve()),
+            "--serve-multilane",
+            "--ckpt", str(self.ckpt_path),
+            "--sock-dir", str(self._sock_dir),
+            "--protocol", protocol_mode,
+            "--ready", str(self._ready_path),
+        ]
+        if cpu_cores:
+            cmd.extend(["--cpu-cores", ",".join(str(int(c)) for c in cpu_cores)])
+        self.proc = sp.Popen(cmd, cwd=str(SRC), env=env)
         t_end = time.monotonic() + startup_timeout_s
         while time.monotonic() < t_end:
             if self.proc.poll() is not None:
@@ -897,8 +913,10 @@ if __name__ == "__main__":
     ap.add_argument("--sock-dir", type=Path, required=True)
     ap.add_argument("--protocol", default="v13")
     ap.add_argument("--ready", type=Path, required=True)
+    ap.add_argument("--cpu-cores", type=str, default="")
     args = ap.parse_args()
-    rc = run_multilane_server_main(args.ckpt, args.sock_dir, args.protocol, args.ready)
+    cores = [int(x) for x in args.cpu_cores.split(",") if x.strip()] or None
+    rc = run_multilane_server_main(args.ckpt, args.sock_dir, args.protocol, args.ready, cpu_cores=cores)
     sys.stdout.flush()
     sys.stderr.flush()
     os._exit(rc)

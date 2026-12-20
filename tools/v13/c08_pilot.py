@@ -94,10 +94,15 @@ def _e_tail_ucb(ns: list[int], ds: list[int], m_cap: int, inv_alpha: float = 40.
     return hi
 
 
-def mc_joint_power(pilot_strata: dict, B_candidates: tuple[int, ...] = (400, 500, 600, 650, 700, 750, 800), n_sim: int = 10000) -> dict:
-    """Fast vectorized log-factor check for E_score(0.48) >= log(40) and E_tail(0.05) >= log(40) across 4 strata x 9 lanes."""
-    rng = np.random.default_rng(20261230)
-    inv_alpha = 40.0
+WORKER_CORES = [0, 1, 12, 13]
+ARENA_CORES = [2, 3, 4, 5, 6, 7, 8, 14, 15, 16, 17, 18, 19, 20]
+CONFIRM_K = 2
+INV_ALPHA_K = 20.0 * CONFIRM_K * (CONFIRM_K + 1)  # 120.0
+
+
+def mc_joint_power(pilot_strata: dict, B_candidates: tuple[int, ...] = (650, 700, 750, 800, 900, 1000, 1200), n_sim: int = 10000, inv_alpha: float = INV_ALPHA_K) -> dict:
+    """Fast vectorized log-factor check for E_score(0.48) >= log(inv_alpha) and E_tail(0.05) >= log(inv_alpha) across 4 strata x 9 lanes."""
+    rng = np.random.default_rng(20262230)
     log_thr = math.log(inv_alpha)
     results = {}
     for B in B_candidates:
@@ -169,7 +174,7 @@ def _run_pilot_stratum(rc_bin: Path, ref_bin: Path, ckpt: Path, rc_w: Subprocess
             time.sleep(0.2)
         assert ready_f.is_file(), "shared_load failed to report READY"
     try:
-        os.sched_setaffinity(0, set(range(0, 9)))
+        os.sched_setaffinity(0, set(ARENA_CORES))
     except OSError:
         pass
 
@@ -260,7 +265,7 @@ def _run_pilot_stratum(rc_bin: Path, ref_bin: Path, ckpt: Path, rc_w: Subprocess
 
 def main() -> int:
     t0 = time.time()
-    out_dir = RUN / "attempt-1/C08"
+    out_dir = RUN / "attempt-2/C08"
     raw = out_dir / "raw"
     raw.mkdir(parents=True, exist_ok=True)
     rc_bin = Path(os.environ.get("QUARTZ_V13_BIN", str(RUN / "bins/rc-v13")))
@@ -276,14 +281,20 @@ def main() -> int:
     cal = json.loads(cal_p.read_text())
     k_burst = int(cal["k_burst"])
 
-    # 2. Build disjoint sealed opening bank (used later by F01/V01/G01/G03)
-    bank_p = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13.json")
-    bank_meta = build_bank(rc_bin, bank_p, g01_count_per_lane=1200)
+    # 2. Build disjoint sealed opening bank for k=2 (excluding v1.2 AND k=1 g01_p8 on non-finite lanes)
+    bank_p = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13_k2.json")
+    bank_meta = build_bank(
+        rc_bin,
+        bank_p,
+        g01_count_per_lane=1200,
+        confirm_k=CONFIRM_K,
+        prev_bank_paths=[Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13.json")],
+    )
     dev_ops = json.loads(bank_p.read_text())["bank"]["dev_pilot"]
 
-    # 3. Pilot all 4 P8 strata (16 dev rounds/stratum) with symmetric cores 0..8 for arena workers/servers
+    # 3. Pilot all 4 P8 strata (16 dev rounds/stratum) with isolated worker cores vs server cores
     try:
-        os.sched_setaffinity(0, set(range(0, 9)))
+        os.sched_setaffinity(0, set(ARENA_CORES))
     except OSError:
         pass
     pilot_strata = {}
@@ -291,8 +302,8 @@ def main() -> int:
         ("Combo171", ASSETS / "models/fit171_p0_s1711_alloc_spread.pt"),
         ("Gen2-174", ASSETS / "models/fit174_gen2_s1941_mean.pt"),
     ):
-        rc_w = SubprocessMultiLaneWorkerV13(ckpt_p, "v13")
-        ref_w = SubprocessMultiLaneWorkerV13(ckpt_p, "legacy170")
+        rc_w = SubprocessMultiLaneWorkerV13(ckpt_p, "v13", cpu_cores=WORKER_CORES)
+        ref_w = SubprocessMultiLaneWorkerV13(ckpt_p, "legacy170", cpu_cores=WORKER_CORES)
         try:
             for lm in ("low", "shared"):
                 lbl = f"{m_name}_{lm}"
@@ -302,15 +313,24 @@ def main() -> int:
             rc_w.close()
             ref_w.close()
 
-    # 4. 10,000-run MC joint power calculation
-    B_cands = (450, 550, 600, 650, 700, 750, 800, 900, 1000, 1200)
-    mc = mc_joint_power(pilot_strata, B_candidates=B_cands, n_sim=10000)
+    # 4. 10,000-run MC joint power calculation at k=2 (1/alpha_2 = 120)
+    B_cands = (650, 700, 750, 800, 900, 1000, 1200)
+    mc = mc_joint_power(pilot_strata, B_candidates=B_cands, n_sim=10000, inv_alpha=INV_ALPHA_K)
+    min_B_tail = max(
+        math.ceil(
+            (math.log(INV_ALPHA_K) / math.log(max(1.0 + 1e-9, 1.0 + 0.95 * (0.05 - ls["gt8ms_rate"]) * ls["mean_n"] / ls["M_cap"])))
+            * 1.15
+        )
+        for s in pilot_strata.values()
+        for ls in s["lane_summary"].values()
+    )
+    floor_B = max(750, min_B_tail)
     chosen_B = None
     for cand_b in B_cands:
-        if mc[str(cand_b)]["combined_conservative_power"] >= 0.80:
+        if cand_b >= floor_B and mc[str(cand_b)]["combined_conservative_power"] >= 0.80:
             chosen_B = cand_b
             break
-    assert chosen_B is not None, f"No B in {B_cands} achieved >=0.80 joint power: {mc}"
+    assert chosen_B is not None, f"No B >= {floor_B} in {B_cands} achieved >=0.80 joint power at k=2: {mc}"
     # Note: Check estimated wall ETA across 4 strata at chosen_B
     mean_s_per_rnd = sum(v["sec_per_round"] for v in pilot_strata.values())
     est_g01_hours = (mean_s_per_rnd * chosen_B) / 3600.0
@@ -318,18 +338,23 @@ def main() -> int:
     # Strip huge raw arrays from summary JSON
     strata_pub = {k: {fk: fv for fk, fv in v.items() if fk not in ("lane_n", "lane_d")} for k, v in pilot_strata.items()}
     out = {
-        "schema": "quartz_v13_c08_pilot/1",
+        "schema": "quartz_v13_c08_pilot/2",
         "node": "C08",
-        "attempt": 1,
+        "attempt": 2,
+        "confirmation_k": CONFIRM_K,
+        "inv_alpha": INV_ALPHA_K,
+        "min_B_tail_margin15pct": min_B_tail,
         "rc_binary_sha256": sha256_file(rc_bin),
         "v12_binary_sha256": sha256_file(v12_bin),
         "shared_load_calibration": cal,
         "k_burst_frozen": k_burst,
-        "arena_cpu_cores": list(range(0, 9)),
+        "worker_cpu_cores": WORKER_CORES,
+        "arena_cpu_cores": ARENA_CORES,
         "shared_load_gpu_core": 9,
         "shared_load_cpu_cores": [10, 11],
         "tracing_enabled": False,
         "pre_pilot_gpu_snapshot": pre_gpu_snap,
+        "opening_bank_filename": "opening_bank_v13_k2.json",
         "opening_bank_sha256": bank_meta["sha256"],
         "opening_bank_v01_g01_intersection": bank_meta["v01_vs_g01_intersection"],
         "pilot_rounds_per_stratum": 16,
@@ -342,14 +367,15 @@ def main() -> int:
         "elapsed_s": round(time.time() - t0, 2),
     }
     (out_dir / "pilot.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
-    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "c08_pilot", "argv": ["python", "tools/v13/c08_pilot.py"], "rc": 0}) + "\n")
+    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "c08_pilot_k2", "argv": ["python", "tools/v13/c08_pilot.py"], "rc": 0}) + "\n")
     (out_dir / "drift.md").write_text(
-        f"# C08 Drift Audit\n\n"
+        f"# C08 Drift Audit (attempt-2, k=2)\n\n"
         f"- Calibrated `shared_load.py` (`k_burst={k_burst}`).\n"
+        f"- Isolated worker cores `{WORKER_CORES}` vs arena server cores `{ARENA_CORES}` (disjoint from shared load `9` and `10,11`).\n"
         f"- Piloted 4 P8 strata x 16 dev rounds each (64 rounds = 1,152 dev games) on repaired QZ173 vs v1.2.0.\n"
-        f"- 10,000-run MC joint power recommends `B_per_stratum={chosen_B}` (`est_g01_hours={est_g01_hours:.2f}h`).\n- Verdict: PASS.\n"
+        f"- 10,000-run MC joint power at `k=2` (`1/alpha_2=120`, `min_B_tail={min_B_tail}`) recommends `B_per_stratum={chosen_B}` (`est_g01_hours={est_g01_hours:.2f}h`).\n- Verdict: PASS.\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "C08", "attempt": 1, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"strata": 4, "k_burst": k_burst, "chosen_B": chosen_B}}, indent=2) + "\n")
+    (out_dir / "audit.json").write_text(json.dumps({"node": "C08", "attempt": 2, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"strata": 4, "k_burst": k_burst, "confirmation_k": CONFIRM_K, "chosen_B": chosen_B}}, indent=2) + "\n")
     print(json.dumps({"ok": True, "k_burst": k_burst, "chosen_B": chosen_B, "est_g01_hours": round(est_g01_hours, 2)}))
     return 0
 

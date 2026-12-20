@@ -35,12 +35,12 @@ def main() -> int:
     t0 = time.time()
     out_dir = RUN / "attempt-1/G03"
     out_dir.mkdir(parents=True, exist_ok=True)
-    freeze = json.loads((RUN / "attempt-1/F01/freeze.json").read_text())
+    freeze = json.loads((RUN / "attempt-2/F01/freeze.json").read_text())
     rc_bin = RUN / "bins/rc-v13"
     assert sha256_file(rc_bin) == freeze["rc_binary_sha256"]
     ckpt = ASSETS / "models/fit171_p0_s1711_alloc_spread.pt"
     obs_g = ASSETS / "observers/obs_lofgo_no_gomoku_plastic_ctm.bin"
-    ops_g7 = json.loads(Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13.json").read_text())["bank"]["g03_thesis"]["gomoku7"][:64]
+    ops_g7 = json.loads((Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw") / freeze["opening_bank_filename"]).read_text())["bank"]["g03_thesis"]["gomoku7"][:64]
 
     # 1. P2 Gomoku7 paired same-evaluator evaluation (64 swapped opening pairs = 128 games)
     sess = PairedArenaSession(
