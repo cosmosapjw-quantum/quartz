@@ -145,8 +145,12 @@ def calibrate_only(calibrate_s: float = 30.0) -> dict:
     ready_ev.wait(timeout=calibrate_s + 30.0)
     time.sleep(2.0)
     stop_ev.set()
-    p.join(timeout=15.0)
-    return q.get(timeout=5.0)
+    res = q.get(timeout=15.0)
+    p.join(timeout=5.0)
+    if p.is_alive():
+        p.kill()
+        p.join(timeout=5.0)
+    return res
 
 
 def run_shared_load_daemon(cores: tuple[int, int], k_burst: int, out_json: Path, ready_flag: Path) -> int:
