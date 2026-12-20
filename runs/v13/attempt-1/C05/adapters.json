@@ -1,0 +1,55 @@
+{
+  "arena_checks": [
+    {
+      "evaluator_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "lane": "tictactoe",
+      "n_moves_validated": 8,
+      "rc_moves": 4,
+      "ref_moves": 4,
+      "status": "draw",
+      "terminal": true
+    },
+    {
+      "evaluator_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "lane": "othello6",
+      "n_moves_validated": 31,
+      "rc_moves": 16,
+      "ref_moves": 15,
+      "status": "win",
+      "terminal": true
+    },
+    {
+      "evaluator_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "lane": "chess",
+      "n_moves_validated": 8,
+      "rc_moves": 4,
+      "ref_moves": 4,
+      "status": "incomplete",
+      "terminal": false
+    },
+    {
+      "evaluator_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "lane": "go9_cn",
+      "n_moves_validated": 8,
+      "rc_moves": 4,
+      "ref_moves": 4,
+      "status": "incomplete",
+      "terminal": false
+    }
+  ],
+  "attempt": 1,
+  "cache_key_p8_vs_3ms_distinct": true,
+  "elapsed_s": 2.973,
+  "node": "C05",
+  "protocol_mode": "legacy170",
+  "schema": "quartz_v13_c05_adapters/1",
+  "train_p8_roundtrip": {
+    "chosen_idx": 4,
+    "evaluator_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+    "lane": "tictactoe",
+    "observer_sha256": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7",
+    "request_wall_ms": 6.277009,
+    "rtt_ms": 6.342863,
+    "sims_total": 1024
+  }
+}
