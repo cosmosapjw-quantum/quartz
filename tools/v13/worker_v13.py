@@ -25,9 +25,12 @@ import hashlib
 import json
 import os
 import selectors
+import signal
 import socket
 import struct
+import subprocess as sp
 import sys
+import tempfile
 import threading
 import time
 from pathlib import Path
@@ -198,6 +201,10 @@ class SocketGpuServerV13:
         self.server.setblocking(False)
         self.mux = selectors.DefaultSelector()
         self.mux.register(self.server, selectors.EVENT_READ, None)
+        self._wake_r, self._wake_w = os.pipe()
+        os.set_blocking(self._wake_r, False)
+        os.set_blocking(self._wake_w, False)
+        self.mux.register(self._wake_r, selectors.EVENT_READ, "wake")
         self._peers: dict[socket.socket, dict[str, Any]] = {}
         self._thread = threading.Thread(target=self._loop, daemon=True)
         self._thread.start()
@@ -280,8 +287,14 @@ class SocketGpuServerV13:
     def _loop(self) -> None:
         pending: list[tuple[socket.socket, str, bytes, int, int, int]] = []
         while not self._stop.is_set():
-            timeout = 0.002 if not pending else 0.0
+            timeout = 0.500 if not pending else 0.0
             for key, mask in self.mux.select(timeout):
+                if key.data == "wake":
+                    try:
+                        os.read(self._wake_r, 64)
+                    except OSError:
+                        pass
+                    continue
                 peer = key.fileobj
                 if peer is self.server:
                     try:
@@ -470,9 +483,22 @@ class SocketGpuServerV13:
 
     def close(self) -> None:
         self._stop.set()
+        try:
+            os.write(self._wake_w, b"x")
+        except OSError:
+            pass
         self._thread.join(timeout=3.0)
         for peer in list(self._peers):
             self._drop_peer(peer)
+        try:
+            self.mux.unregister(self._wake_r)
+        except Exception:
+            pass
+        for fd in (self._wake_r, self._wake_w):
+            try:
+                os.close(fd)
+            except OSError:
+                pass
         try:
             self.mux.unregister(self.server)
         except Exception:
@@ -510,9 +536,344 @@ def load_sample_item(lane: str) -> dict[str, Any]:
     raise ValueError(f"empty sample file for lane={lane}: {p}")
 
 
+ALL_LANES_V13 = (
+    "tictactoe", "othello6", "othello8", "gravity_connect4", "hex5",
+    "chess", "gomoku7", "gomoku15_omok", "go9_cn",
+)
+
+
+def run_multilane_server_main(ckpt_path: Path, sock_dir: Path, protocol_mode: str, ready_path: Path) -> int:
+    """Dedicated single-threaded subprocess serving all 9 lanes on one CUDA context (zero GIL contention)."""
+    stop_flag = False
+
+    def _on_term(_sig, _frame):
+        nonlocal stop_flag
+        stop_flag = True
+
+    signal.signal(signal.SIGTERM, _on_term)
+    signal.signal(signal.SIGINT, _on_term)
+    sock_dir.mkdir(parents=True, exist_ok=True)
+
+    net, ckpt_sha, weights_key = load_checkpoint_file(ckpt_path)
+    mux = selectors.DefaultSelector()
+    listeners: dict[socket.socket, tuple[str, Any]] = {}
+    peers: dict[socket.socket, dict[str, Any]] = {}
+    sock_paths: dict[str, str] = {}
+    conn_epoch_seq = 0
+
+    def drop_peer(peer: socket.socket) -> None:
+        peers.pop(peer, None)
+        try:
+            mux.unregister(peer)
+        except Exception:
+            pass
+        try:
+            peer.close()
+        except OSError:
+            pass
+
+    def flush_tx(peer: socket.socket) -> None:
+        st = peers.get(peer)
+        if st is None:
+            return
+        while st["tx"]:
+            try:
+                n = peer.send(st["tx"])
+            except BlockingIOError:
+                break
+            except OSError:
+                drop_peer(peer)
+                return
+            if n <= 0:
+                drop_peer(peer)
+                return
+            del st["tx"][:n]
+        want = selectors.EVENT_READ | (selectors.EVENT_WRITE if st["tx"] else 0)
+        if st["events"] != want:
+            st["events"] = want
+            try:
+                mux.modify(peer, want, st)
+            except Exception:
+                drop_peer(peer)
+
+    def queue_send(peer: socket.socket, data: bytes) -> None:
+        st = peers.get(peer)
+        if st is None:
+            return
+        if len(st["tx"]) + len(data) > MAX_TX_BUF_BYTES:
+            drop_peer(peer)
+            return
+        st["tx"].extend(data)
+        flush_tx(peer)
+
+    def try_extract(st: dict[str, Any]) -> tuple[str, bytes] | None:
+        buf = st["buf"]
+        if len(buf) < 12:
+            return None
+        magic = bytes(buf[:8])
+        if magic == V13_REQ_MAGIC:
+            total = struct.unpack_from("<I", buf, 8)[0]
+            if total < V13_HDR_SIZE or total > MAX_FRAME_BYTES:
+                raise ValueError(f"invalid QZ173B01 length {total}")
+            if len(buf) < total:
+                return None
+            frame = bytes(buf[:total])
+            del buf[:total]
+            return ("v13", frame)
+        if magic == BIN_REQ_MAGIC:
+            total = struct.unpack_from("<I", buf, 8)[0]
+            if total < 24 or total > MAX_FRAME_BYTES:
+                raise ValueError(f"invalid QZ170B01 length {total}")
+            if len(buf) < total:
+                return None
+            frame = bytes(buf[:total])
+            del buf[:total]
+            return ("v170", frame)
+        raise ValueError(f"unknown frame magic {magic!r}")
+
+    try:
+        for lane in ALL_LANES_V13:
+            worker = make_worker173(net, lane, load_sample_item(lane), batch_tiers=DEFAULT_BATCH_TIERS_173)
+            sp_path = sock_dir / f"{lane}.sock"
+            if sp_path.exists():
+                sp_path.unlink()
+            ls = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+            ls.bind(str(sp_path))
+            ls.listen(16)
+            ls.setblocking(False)
+            mux.register(ls, selectors.EVENT_READ, ("listen", lane, worker))
+            listeners[ls] = (lane, worker)
+            sock_paths[lane] = str(sp_path)
+
+        tmp_ready = ready_path.with_suffix(".tmp")
+        tmp_ready.write_text(json.dumps({
+            "pid": os.getpid(),
+            "ckpt_sha256": ckpt_sha,
+            "weights_key": int(weights_key),
+            "protocol_mode": protocol_mode,
+            "socks": sock_paths,
+        }) + "\n", encoding="utf-8")
+        os.replace(tmp_ready, ready_path)
+
+        gc.collect()
+        gc.disable()
+        pending: list[tuple[socket.socket, Any, str, bytes, int, int, int]] = []
+        while not stop_flag:
+            events = mux.select(0.250 if not pending else 0.0)
+            if not events and not pending:
+                gc.collect(0)
+                continue
+            for key, mask in events:
+                data = key.data
+                if isinstance(data, tuple) and data[0] == "listen":
+                    _, lane, worker = data
+                    try:
+                        conn, _ = key.fileobj.accept()
+                        conn.setblocking(False)
+                        conn_epoch_seq += 1
+                        ep = conn_epoch_seq
+                        hello = (json.dumps({
+                            "weights_digest": int(weights_key),
+                            "weights_sha256": ckpt_sha,
+                            "protocol": "QZ173" if protocol_mode == "v13" else "QZ170",
+                            "conn_epoch": ep,
+                        }, separators=(",", ":")) + "\n").encode("utf-8")
+                        st = {"buf": bytearray(), "tx": bytearray(), "t0": None, "epoch": ep, "events": selectors.EVENT_READ, "worker": worker, "lane": lane}
+                        peers[conn] = st
+                        mux.register(conn, selectors.EVENT_READ, st)
+                        queue_send(conn, hello)
+                    except OSError:
+                        pass
+                    continue
+                peer = key.fileobj
+                st = data
+                if mask & selectors.EVENT_WRITE:
+                    flush_tx(peer)
+                    if peer not in peers:
+                        continue
+                if mask & selectors.EVENT_READ:
+                    t_read = time.monotonic_ns()
+                    try:
+                        chunk = peer.recv(524288)
+                    except BlockingIOError:
+                        continue
+                    except OSError:
+                        chunk = b""
+                    if not chunk:
+                        drop_peer(peer)
+                        continue
+                    if st["t0"] is None:
+                        st["t0"] = t_read
+                    st["buf"].extend(chunk)
+                    try:
+                        while True:
+                            ext = try_extract(st)
+                            if ext is None:
+                                break
+                            kind, frame = ext
+                            t_done = time.monotonic_ns()
+                            pending.append((peer, st["worker"], kind, frame, st["t0"], t_done, st["epoch"]))
+                            st["t0"] = None if not st["buf"] else t_done
+                    except ValueError:
+                        drop_peer(peer)
+
+            if not pending:
+                continue
+            by_worker: dict[int, list] = {}
+            for item in pending:
+                by_worker.setdefault(id(item[1]), []).append(item)
+            pending.clear()
+            for grp in by_worker.values():
+                worker = grp[0][1]
+                t_dispatch = time.monotonic_ns()
+                batch_reqs = []
+                all_rows = []
+                for peer, _w, kind, frame, t0_ns, t_recv_ns, ep in grp:
+                    if peer not in peers:
+                        continue
+                    t_p0 = time.monotonic_ns()
+                    try:
+                        if kind == "v13":
+                            if protocol_mode != "v13":
+                                drop_peer(peer)
+                                continue
+                            cmd, _wdig, req_ep, call_seq, deadline_ns, items = parse_v13_request(frame, worker.lane_id, worker.n * worker.ch)
+                            if req_ep != ep:
+                                drop_peer(peer)
+                                continue
+                        else:
+                            cmd, items = parse_bin_request(frame, worker.lane_id, worker.n * worker.ch)
+                            call_seq, deadline_ns = 0, 0
+                    except Exception:
+                        drop_peer(peer)
+                        continue
+                    t_p1 = time.monotonic_ns()
+                    if cmd == 2 or cmd == "quit":
+                        drop_peer(peer)
+                        continue
+                    if kind == "v13" and deadline_ns > 0 and time.monotonic_ns() > deadline_ns:
+                        order_hash = compute_input_order_hash(items)
+                        payload = encode_v13_response(
+                            int(weights_key), ep, call_seq, order_hash, items, iter(()),
+                            [t_recv_ns - t0_ns, t_p1 - t_p0, 0, 0, t_dispatch - t_recv_ns],
+                            skipped_expired=True,
+                        )
+                        queue_send(peer, payload)
+                        continue
+                    rows = [it for it in items if len(it["legal"]) > 0]
+                    batch_reqs.append((peer, kind, items, len(rows), ep, call_seq, t0_ns, t_recv_ns, t_p1 - t_p0))
+                    all_rows.extend(rows)
+                if not batch_reqs:
+                    continue
+                vals, pack_ns, gpu_ns = worker.run_rows(all_rows, vectorized=True)
+                offset = 0
+                for peer, kind, items, n_rows, ep, call_seq, t0_ns, t_recv_ns, parse_ns in batch_reqs:
+                    if peer not in peers:
+                        offset += n_rows
+                        continue
+                    t_enc0 = time.monotonic_ns()
+                    sub = iter(vals[offset : offset + n_rows])
+                    offset += n_rows
+                    recv_ns = t_recv_ns - t0_ns
+                    queue_ns = t_dispatch - t_recv_ns
+                    pack_total = parse_ns + pack_ns
+                    if kind == "v13":
+                        order_hash = compute_input_order_hash(items)
+                        payload = encode_v13_response(
+                            int(weights_key), ep, call_seq, order_hash, items, sub,
+                            [recv_ns, pack_total, gpu_ns, 0, queue_ns], skipped_expired=False,
+                        )
+                        t_enc_done = time.monotonic_ns()
+                        payload = payload[:-16] + struct.pack("<Q", t_enc_done - t_enc0) + payload[-8:]
+                    else:
+                        payload = encode_bin_response(int(weights_key), items, sub, [recv_ns, pack_total, gpu_ns, 0, queue_ns])
+                    queue_send(peer, payload)
+    finally:
+        gc.enable()
+        for peer in list(peers):
+            drop_peer(peer)
+        for ls in list(listeners):
+            try:
+                mux.unregister(ls)
+            except Exception:
+                pass
+            try:
+                ls.close()
+            except OSError:
+                pass
+        mux.close()
+        for sp_path in sock_paths.values():
+            try:
+                if os.path.exists(sp_path):
+                    os.unlink(sp_path)
+            except OSError:
+                pass
+        gc.collect()
+        if torch.cuda.is_initialized():
+            torch.cuda.synchronize()
+    return 0
+
+
+class SubprocessMultiLaneWorkerV13:
+    """Spawns a dedicated single-threaded Python CUDA worker process serving all 9 lanes."""
+
+    def __init__(self, ckpt_path: Path, protocol_mode: str = "v13", startup_timeout_s: float = 60.0):
+        self.ckpt_path = Path(ckpt_path)
+        self.protocol_mode = protocol_mode
+        self._td = tempfile.TemporaryDirectory(prefix=f"q13_mw_{protocol_mode}_")
+        td = Path(self._td.name)
+        self._sock_dir = td / "socks"
+        self._ready_path = td / "ready.json"
+        env = dict(os.environ, OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", PYTHONDONTWRITEBYTECODE="1")
+        self.proc = sp.Popen(
+            [
+                sys.executable, "-B", str(Path(__file__).resolve()),
+                "--serve-multilane",
+                "--ckpt", str(self.ckpt_path),
+                "--sock-dir", str(self._sock_dir),
+                "--protocol", protocol_mode,
+                "--ready", str(self._ready_path),
+            ],
+            cwd=str(SRC),
+            env=env,
+        )
+        t_end = time.monotonic() + startup_timeout_s
+        while time.monotonic() < t_end:
+            if self.proc.poll() is not None:
+                self._td.cleanup()
+                raise RuntimeError(f"SubprocessMultiLaneWorkerV13 exited early rc={self.proc.returncode}")
+            if self._ready_path.is_file():
+                break
+            time.sleep(0.05)
+        if not self._ready_path.is_file():
+            self.close()
+            raise TimeoutError(f"SubprocessMultiLaneWorkerV13 failed to become ready in {startup_timeout_s}s")
+        info = json.loads(self._ready_path.read_text(encoding="utf-8"))
+        self.ckpt_sha = str(info["ckpt_sha256"])
+        self.weights_key = int(info["weights_key"])
+        self._socks = dict(info["socks"])
+
+    def sock_for(self, lane: str) -> str:
+        return self._socks[lane]
+
+    def close(self) -> None:
+        try:
+            if self.proc.poll() is None:
+                self.proc.terminate()
+                try:
+                    self.proc.wait(timeout=10)
+                except sp.TimeoutExpired:
+                    self.proc.kill()
+                    self.proc.wait(timeout=5)
+        finally:
+            self._td.cleanup()
+
+
 __all__ = [
+    "ALL_LANES_V13",
     "DEFAULT_BATCH_TIERS_173",
     "SocketGpuServerV13",
+    "SubprocessMultiLaneWorkerV13",
     "V13_REQ_MAGIC",
     "V13_RESP_MAGIC",
     "compute_input_order_hash",
@@ -521,3 +882,16 @@ __all__ = [
     "make_worker173",
     "sha256_file",
 ]
+
+
+if __name__ == "__main__":
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--serve-multilane", action="store_true")
+    ap.add_argument("--ckpt", type=Path, required=True)
+    ap.add_argument("--sock-dir", type=Path, required=True)
+    ap.add_argument("--protocol", default="v13")
+    ap.add_argument("--ready", type=Path, required=True)
+    args = ap.parse_args()
+    raise SystemExit(run_multilane_server_main(args.ckpt, args.sock_dir, args.protocol, args.ready))

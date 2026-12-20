@@ -33,7 +33,7 @@ if str(SRC) not in sys.path:
 
 from tools.v13.arena_adapter import PairedArenaSession  # noqa: E402
 from tools.v13.opening_bank import build_bank  # noqa: E402
-from tools.v13.worker_v13 import load_checkpoint_file, sha256_file  # noqa: E402
+from tools.v13.worker_v13 import SubprocessMultiLaneWorkerV13, sha256_file  # noqa: E402
 
 ALL_LANES = (
     "tictactoe", "othello6", "othello8", "gravity_connect4", "hex5",
@@ -147,7 +147,7 @@ def mc_joint_power(pilot_strata: dict, B_candidates: tuple[int, ...] = (400, 500
     return results
 
 
-def _run_pilot_stratum(rc_bin: Path, ref_bin: Path, ckpt: Path, shared_model, load_mode: str, dev_ops: dict, n_rounds: int, k_burst: int, raw_dir: Path, label: str) -> dict:
+def _run_pilot_stratum(rc_bin: Path, ref_bin: Path, ckpt: Path, rc_w: SubprocessMultiLaneWorkerV13, ref_w: SubprocessMultiLaneWorkerV13, load_mode: str, dev_ops: dict, n_rounds: int, k_burst: int, raw_dir: Path, label: str) -> dict:
     load_proc = None
     load_json = raw_dir / f"load_{label}.json"
     ready_f = raw_dir / f"ready_{label}.flag"
@@ -178,7 +178,9 @@ def _run_pilot_stratum(rc_bin: Path, ref_bin: Path, ckpt: Path, shared_model, lo
             obs = ASSETS / "observers" / f"obs_lofgo_no_{FAM_MAP[lane]}_plastic_ctm.bin"
             sessions[lane] = PairedArenaSession(
                 lane=lane, rc_bin=rc_bin, ref_bin=ref_bin, ckpt_path=ckpt, obs_path=obs,
-                rc_protocol="v13", ref_protocol="legacy170", warmup_requests=8, shared_model=shared_model,
+                rc_protocol="v13", ref_protocol="legacy170", warmup_requests=8,
+                external_rc_sock=rc_w.sock_for(lane), external_ref_sock=ref_w.sock_for(lane),
+                ckpt_sha_override=rc_w.ckpt_sha,
             )
         gc.collect()
         gc.disable()
@@ -273,14 +275,16 @@ def main() -> int:
         ("Combo171", ASSETS / "models/fit171_p0_s1711_alloc_spread.pt"),
         ("Gen2-174", ASSETS / "models/fit174_gen2_s1941_mean.pt"),
     ):
-        shared = load_checkpoint_file(ckpt_p)
+        rc_w = SubprocessMultiLaneWorkerV13(ckpt_p, "v13")
+        ref_w = SubprocessMultiLaneWorkerV13(ckpt_p, "legacy170")
         try:
             for lm in ("low", "shared"):
                 lbl = f"{m_name}_{lm}"
-                pilot_strata[lbl] = _run_pilot_stratum(rc_bin, v12_bin, ckpt_p, shared, lm, dev_ops, 16, k_burst, raw, lbl)
+                pilot_strata[lbl] = _run_pilot_stratum(rc_bin, v12_bin, ckpt_p, rc_w, ref_w, lm, dev_ops, 16, k_burst, raw, lbl)
                 print(f"[C08 pilot] {lbl}: score={pilot_strata[lbl]['score_mean']:.4f} s/rnd={pilot_strata[lbl]['sec_per_round']} gt100={pilot_strata[lbl]['gt100ms_rc']}", flush=True)
         finally:
-            del shared
+            rc_w.close()
+            ref_w.close()
 
     # 4. 10,000-run MC joint power calculation
     B_cands = (450, 550, 600, 650, 700, 750, 800, 900, 1000, 1200)

@@ -30,7 +30,7 @@ if str(SRC) not in sys.path:
 
 from tools.v13.arena_adapter import PairedArenaSession  # noqa: E402
 from tools.v13.client_v13 import PersistentServerV13  # noqa: E402
-from tools.v13.worker_v13 import DEFAULT_BATCH_TIERS_173, SocketGpuServerV13, load_checkpoint_file, load_sample_item, make_worker173, sha256_file  # noqa: E402
+from tools.v13.worker_v13 import DEFAULT_BATCH_TIERS_173, SocketGpuServerV13, SubprocessMultiLaneWorkerV13, load_checkpoint_file, load_sample_item, make_worker173, sha256_file  # noqa: E402
 
 ALL_LANES = (
     "tictactoe", "othello6", "othello8", "gravity_connect4", "hex5",
@@ -128,7 +128,9 @@ def main() -> int:
     assert max_search_p95_us <= 8000.0 and search_gt12 == 0 and search_block0 == 0 and peak_vram_mib <= 4096.0, (max_search_p95_us, search_gt12, search_block0, peak_vram_mib)
 
     # 3. Standard `search`-scope direct arena vs v1.2.0 (`Gen2-174`, 192 swapped-color pairs/lane = 3,456 games, kept separate from G01 P8!)
-    net_g2 = load_checkpoint_file(ckpt_g2)
+    torch.cuda.empty_cache()
+    rc_w_v01 = SubprocessMultiLaneWorkerV13(ckpt_g2, "v13")
+    ref_w_v01 = SubprocessMultiLaneWorkerV13(ckpt_g2, "legacy170")
     by_fam = defaultdict(list)
     lane_scores = {}
     total_games = 0
@@ -139,7 +141,9 @@ def main() -> int:
                 obs = ASSETS / "observers" / f"obs_lofgo_no_{FAM_MAP[lane]}_plastic_ctm.bin"
                 sess = PairedArenaSession(
                     lane=lane, rc_bin=rc_bin, ref_bin=v12_bin, ckpt_path=ckpt_g2, obs_path=obs,
-                    rc_protocol="v13", ref_protocol="legacy170", warmup_requests=16, shared_model=net_g2,
+                    rc_protocol="v13", ref_protocol="legacy170", warmup_requests=16,
+                    external_rc_sock=rc_w_v01.sock_for(lane), external_ref_sock=ref_w_v01.sock_for(lane),
+                    ckpt_sha_override=rc_w_v01.ckpt_sha,
                 )
                 sc = []
                 try:
@@ -161,7 +165,8 @@ def main() -> int:
                 by_fam[FAM_MAP[lane]].append(m_sc)
                 print(f"[V01 search] {lane:16s} games={len(sc)} score={m_sc:.4f}", flush=True)
     finally:
-        del net_g2
+        rc_w_v01.close()
+        ref_w_v01.close()
     macro_score = float(statistics.mean(statistics.mean(vs) for vs in by_fam.values()))
     assert total_games == 3456
 

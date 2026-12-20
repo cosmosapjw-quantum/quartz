@@ -37,7 +37,7 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 from tools.v13.arena_adapter import PairedArenaSession  # noqa: E402
-from tools.v13.worker_v13 import load_checkpoint_file, sha256_file  # noqa: E402
+from tools.v13.worker_v13 import SubprocessMultiLaneWorkerV13, sha256_file  # noqa: E402
 
 ALL_LANES = (
     "tictactoe", "othello6", "othello8", "gravity_connect4", "hex5",
@@ -156,7 +156,8 @@ def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_op
         assert ready_f.is_file(), "shared_load failed to start"
 
     rng = random.Random(f"quartz-v1.3/g01-order/{stratum}")
-    shared = load_checkpoint_file(ckpt_p)
+    rc_w = SubprocessMultiLaneWorkerV13(ckpt_p, "v13")
+    ref_w = SubprocessMultiLaneWorkerV13(ckpt_p, "legacy170")
     sessions = {}
     round_scores = []
     lane_n = defaultdict(list)
@@ -173,7 +174,9 @@ def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_op
             obs = ASSETS / "observers" / f"obs_lofgo_no_{FAM_MAP[lane]}_plastic_ctm.bin"
             sessions[lane] = PairedArenaSession(
                 lane=lane, rc_bin=rc_bin, ref_bin=v12_bin, ckpt_path=ckpt_p, obs_path=obs,
-                rc_protocol="v13", ref_protocol="legacy170", warmup_requests=32, shared_model=shared,
+                rc_protocol="v13", ref_protocol="legacy170", warmup_requests=32,
+                external_rc_sock=rc_w.sock_for(lane), external_ref_sock=ref_w.sock_for(lane),
+                ckpt_sha_override=rc_w.ckpt_sha,
             )
         with games_p.open("w", encoding="utf-8") as gf, sched_p.open("w", encoding="utf-8") as sf, gzip.open(moves_p, "wt", encoding="utf-8", compresslevel=1) as mf:
             gc.collect()
@@ -234,7 +237,8 @@ def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_op
         gc.collect()
         for sess in sessions.values():
             sess.close()
-        del shared
+        rc_w.close()
+        ref_w.close()
         if load_proc is not None:
             load_proc.terminate()
             load_proc.wait(timeout=20)
@@ -308,14 +312,17 @@ def main() -> int:
 
     # Diagnostic RC quartz_prod vs RC fixed (16 swapped pairs/lane on Combo171)
     ckpt_c = ASSETS / "models/fit171_p0_s1711_alloc_spread.pt"
-    shared_c = load_checkpoint_file(ckpt_c)
+    rc_w_d = SubprocessMultiLaneWorkerV13(ckpt_c, "v13")
+    ref_w_d = SubprocessMultiLaneWorkerV13(ckpt_c, "v13")
     diag_pf = {}
     try:
         for li, lane in enumerate(ALL_LANES):
             obs = ASSETS / "observers" / f"obs_lofgo_no_{FAM_MAP[lane]}_plastic_ctm.bin"
             sess = PairedArenaSession(
                 lane=lane, rc_bin=rc_bin, ref_bin=rc_bin, ckpt_path=ckpt_c, obs_path=obs,
-                rc_protocol="v13", ref_protocol="v13", warmup_requests=8, shared_model=shared_c,
+                rc_protocol="v13", ref_protocol="v13", warmup_requests=8,
+                external_rc_sock=rc_w_d.sock_for(lane), external_ref_sock=ref_w_d.sock_for(lane),
+                ckpt_sha_override=rc_w_d.ckpt_sha,
             )
             sc = []
             try:
@@ -327,7 +334,8 @@ def main() -> int:
                 sess.close()
             diag_pf[lane] = float(np.mean(sc))
     finally:
-        del shared_c
+        rc_w_d.close()
+        ref_w_d.close()
 
     joint_pass = all(v["stratum_pass"] for v in strata_res.values())
     out = {

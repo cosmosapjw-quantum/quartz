@@ -86,6 +86,9 @@ class PairedArenaSession:
         warmup_requests: int = 32,
         trace_dir: Path | None = None,
         shared_model: tuple[Any, str, int] | None = None,
+        external_rc_sock: str | None = None,
+        external_ref_sock: str | None = None,
+        ckpt_sha_override: str | None = None,
     ):
         self.lane = lane
         self.rc_bin = Path(rc_bin)
@@ -95,23 +98,35 @@ class PairedArenaSession:
         self.rc_bin_sha = sha256_file(self.rc_bin)
         self.ref_bin_sha = sha256_file(self.ref_bin)
         self.obs_sha = sha256_file(self.obs_path)
-        self._owns_net = shared_model is None
-        if shared_model is not None:
-            self.net, self.ckpt_sha, self.key = shared_model
-        else:
-            self.net, self.ckpt_sha, self.key = load_checkpoint_file(self.ckpt_path)
-
-        sample_item = load_sample_item(lane)
-        self.rc_worker = make_worker173(self.net, lane, sample_item, batch_tiers=DEFAULT_BATCH_TIERS_173)
-        self.ref_worker = make_worker173(self.net, lane, sample_item, batch_tiers=DEFAULT_BATCH_TIERS_173)
         self._td = tempfile.TemporaryDirectory(prefix=f"q13_arena_{lane}_")
-        td = Path(self._td.name)
-        rc_trace = (trace_dir / f"{lane}_rc_worker.jsonl") if trace_dir else None
-        ref_trace = (trace_dir / f"{lane}_ref_worker.jsonl") if trace_dir else None
-        self.rc_sock = str(td / "rc.sock")
-        self.ref_sock = str(td / "ref.sock")
-        self.rc_gs = SocketGpuServerV13(self.rc_worker, self.rc_sock, self.key, self.ckpt_sha, protocol_mode=rc_protocol, trace_path=rc_trace)
-        self.ref_gs = SocketGpuServerV13(self.ref_worker, self.ref_sock, self.key, self.ckpt_sha, protocol_mode=ref_protocol, trace_path=ref_trace)
+        if external_rc_sock is not None and external_ref_sock is not None:
+            self._owns_net = False
+            self.net = None
+            self.ckpt_sha = ckpt_sha_override or sha256_file(self.ckpt_path)
+            self.key = 0
+            self.rc_worker = None
+            self.ref_worker = None
+            self.rc_gs = None
+            self.ref_gs = None
+            self.rc_sock = external_rc_sock
+            self.ref_sock = external_ref_sock
+        else:
+            self._owns_net = shared_model is None
+            if shared_model is not None:
+                self.net, self.ckpt_sha, self.key = shared_model
+            else:
+                self.net, self.ckpt_sha, self.key = load_checkpoint_file(self.ckpt_path)
+
+            sample_item = load_sample_item(lane)
+            self.rc_worker = make_worker173(self.net, lane, sample_item, batch_tiers=DEFAULT_BATCH_TIERS_173)
+            self.ref_worker = make_worker173(self.net, lane, sample_item, batch_tiers=DEFAULT_BATCH_TIERS_173)
+            td = Path(self._td.name)
+            rc_trace = (trace_dir / f"{lane}_rc_worker.jsonl") if trace_dir else None
+            ref_trace = (trace_dir / f"{lane}_ref_worker.jsonl") if trace_dir else None
+            self.rc_sock = str(td / "rc.sock")
+            self.ref_sock = str(td / "ref.sock")
+            self.rc_gs = SocketGpuServerV13(self.rc_worker, self.rc_sock, self.key, self.ckpt_sha, protocol_mode=rc_protocol, trace_path=rc_trace)
+            self.ref_gs = SocketGpuServerV13(self.ref_worker, self.ref_sock, self.key, self.ckpt_sha, protocol_mode=ref_protocol, trace_path=ref_trace)
 
         base_env = {"Q170_CACHE_FAST": "1", "QUARTZ173_PROD": "1", "OMP_NUM_THREADS": "1", "RAYON_NUM_THREADS": "1"}
         self.rc_srv = PersistentServerV13(self.rc_bin, env={**base_env, **(rc_env or {})})
@@ -333,18 +348,22 @@ class PairedArenaSession:
             except Exception:
                 pass
         for gs in (self.rc_gs, self.ref_gs):
+            if gs is not None:
+                try:
+                    gs.close()
+                except Exception:
+                    pass
+        self._td.cleanup()
+        had_gpu = self.rc_worker is not None or self.ref_worker is not None or self._owns_net
+        self.rc_worker = None
+        self.ref_worker = None
+        if self._owns_net:
+            self.net = None
+        if had_gpu:
+            gc.collect()
             try:
-                gs.close()
+                import torch
+                if torch.cuda.is_initialized():
+                    torch.cuda.synchronize()
             except Exception:
                 pass
-        self._td.cleanup()
-        del self.rc_worker, self.ref_worker
-        if self._owns_net:
-            del self.net
-        gc.collect()
-        try:
-            import torch
-            if torch.cuda.is_initialized():
-                torch.cuda.synchronize()
-        except Exception:
-            pass
