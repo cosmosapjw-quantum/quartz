@@ -267,6 +267,10 @@ def main() -> int:
     v12_bin = RUN12 / "bins/rc-v12"
 
     # 1. Calibrate shared_load.py for 30s with CUDA events
+    pre_gpu_snap = sp.check_output(
+        ["nvidia-smi", "--query-gpu=utilization.gpu,memory.used", "--format=csv,noheader"],
+        text=True,
+    ).strip()
     cal_p = raw / "shared_load_cal.json"
     sp.run([str(SRC / "venv/bin/python"), "-B", str(SRC / "tools/v13/shared_load.py"), "calibrate", "--seconds", "30", "--out", str(cal_p)], check=True)
     cal = json.loads(cal_p.read_text())
@@ -324,6 +328,8 @@ def main() -> int:
         "arena_cpu_cores": list(range(0, 9)),
         "shared_load_gpu_core": 9,
         "shared_load_cpu_cores": [10, 11],
+        "tracing_enabled": False,
+        "pre_pilot_gpu_snapshot": pre_gpu_snap,
         "opening_bank_sha256": bank_meta["sha256"],
         "opening_bank_v01_g01_intersection": bank_meta["v01_vs_g01_intersection"],
         "pilot_rounds_per_stratum": 16,

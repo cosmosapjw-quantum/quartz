@@ -38,6 +38,11 @@ def _cpu_worker(core_id: int, stop_ev, stats_queue) -> None:
     wall_s = max(1e-9, time.monotonic() - t0_wall)
     cpu_s = time.process_time() - t0_cpu
     stats_queue.put({"kind": "cpu", "core": core_id, "wall_s": wall_s, "cpu_s": cpu_s, "duty": cpu_s / wall_s, "iters": iters})
+    stats_queue.close()
+    stats_queue.join_thread()
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(0)
 
 
 def _gpu_worker(stop_ev, ready_ev, stats_queue, *, n: int = 1024, period_ms: float = 4.0, burst_target_ms: float = 1.0, calibrate_s: float = 30.0, fixed_burst_k: int | None = None) -> None:
@@ -133,6 +138,12 @@ def _gpu_worker(stop_ev, ready_ev, stats_queue, *, n: int = 1024, period_ms: flo
         "lateness_p95_ms": (lateness_ns[int(0.95 * (len(lateness_ns) - 1))] / 1e6) if lateness_ns else 0.0,
         "lateness_max_ms": (lateness_ns[-1] / 1e6) if lateness_ns else 0.0,
     })
+    torch.cuda.synchronize()
+    stats_queue.close()
+    stats_queue.join_thread()
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(0)
 
 
 def calibrate_only(calibrate_s: float = 30.0) -> dict:

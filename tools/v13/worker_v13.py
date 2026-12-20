@@ -821,7 +821,7 @@ def run_multilane_server_main(ckpt_path: Path, sock_dir: Path, protocol_mode: st
 class SubprocessMultiLaneWorkerV13:
     """Spawns a dedicated single-threaded Python CUDA worker process serving all 9 lanes."""
 
-    def __init__(self, ckpt_path: Path, protocol_mode: str = "v13", startup_timeout_s: float = 60.0):
+    def __init__(self, ckpt_path: Path, protocol_mode: str = "v13", startup_timeout_s: float = 180.0):
         self.ckpt_path = Path(ckpt_path)
         self.protocol_mode = protocol_mode
         self._td = tempfile.TemporaryDirectory(prefix=f"q13_mw_{protocol_mode}_")
@@ -898,4 +898,7 @@ if __name__ == "__main__":
     ap.add_argument("--protocol", default="v13")
     ap.add_argument("--ready", type=Path, required=True)
     args = ap.parse_args()
-    raise SystemExit(run_multilane_server_main(args.ckpt, args.sock_dir, args.protocol, args.ready))
+    rc = run_multilane_server_main(args.ckpt, args.sock_dir, args.protocol, args.ready)
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(rc)

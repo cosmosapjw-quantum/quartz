@@ -181,6 +181,12 @@ else:
     suffix = '_fair' if i == 6 else ''
     res = a.run_rapfi_suite_on_server(ids[i], 'gomoku15_free' + suffix, 'gomoku15_freestyle' + suffix, 136, seed, 'quartz_prod', 'fixed')
 (dest / "result.json").write_text(json.dumps(res, indent=2) + "\\n")
+import os as _os, torch as _t
+if _t.cuda.is_initialized():
+    _t.cuda.synchronize()
+sys.stdout.flush()
+sys.stderr.flush()
+_os._exit(0)
 """
         env = dict(
             os.environ,

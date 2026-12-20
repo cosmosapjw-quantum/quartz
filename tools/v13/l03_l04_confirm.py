@@ -17,6 +17,7 @@ from __future__ import annotations
 import gc
 import json
 import math
+import os
 import sys
 import time
 from collections import defaultdict
@@ -37,8 +38,12 @@ if str(SRC) not in sys.path:
 from tools.v13.l02_architectures import (  # noqa: E402
     ALL_FAMILIES,
     ALL_LANES,
+    BATCH_SZ,
+    EPOCHS,
     FAM_MAP,
+    LR,
     PlanesEncoder,
+    ReaderV13,
     _eval_reader,
     _train_fit,
     build_batch,
@@ -46,8 +51,81 @@ from tools.v13.l02_architectures import (  # noqa: E402
     generate_p8_selfplay_panel,
     split_whole_games_disjoint,
     symmetry_orbit_key_v174,
+    take,
 )
 from tools.v13.worker_v13 import load_checkpoint_file, sha256_file  # noqa: E402
+
+
+def _train_fit_gpu_time_budget(
+    train_batches: dict[str, dict],
+    test_batches: dict[str, dict],
+    *,
+    mode: str,
+    use_se: bool,
+    use_transformer: bool,
+    seed: int,
+    batch_order_seed: int,
+    max_gpu_s: float,
+    save_path: Path | None = None,
+) -> dict:
+    """Mirror `_train_fit` with CUDA sync after every step, stopping strictly at `max_gpu_s`."""
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
+    torch.manual_seed(seed)
+    rng = np.random.default_rng(batch_order_seed)
+    net = ReaderV13(mode=mode, use_se=use_se, use_transformer=use_transformer).cuda()
+    opt = torch.optim.AdamW(net.parameters(), lr=LR)
+    torch.cuda.reset_peak_memory_stats()
+    torch.cuda.synchronize()
+    t0 = time.perf_counter()
+    losses = []
+    steps = 0
+    done = False
+    for _ in range(EPOCHS):
+        jobs = []
+        for lane, g in train_batches.items():
+            if len(g["X"]) == 0:
+                continue
+            idx = rng.permutation(len(g["X"]))
+            for k in range(0, len(idx), BATCH_SZ):
+                jobs.append((lane, idx[k : k + BATCH_SZ]))
+        rng.shuffle(jobs)
+        terms = []
+        for lane, ip in jobs:
+            bp = take(train_batches[lane], torch.as_tensor(ip, device="cuda"))
+            logits, pred, *_ = net(bp)
+            loss = (-(bp["pi"] * logits.log_softmax(1)).sum(1) + (pred - bp["z"]).square() * bp["end"]).mean()
+            opt.zero_grad(set_to_none=True)
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0, error_if_nonfinite=True)
+            opt.step()
+            torch.cuda.synchronize()
+            steps += 1
+            terms.append(loss.detach())
+            if (time.perf_counter() - t0) >= max_gpu_s:
+                done = True
+                break
+        if terms:
+            losses.append(float(torch.stack(terms).mean()))
+        if done:
+            break
+    torch.cuda.synchronize()
+    dt = time.perf_counter() - t0
+    peak_mib = torch.cuda.max_memory_reserved() / (1024.0 ** 2)
+    ev = _eval_reader(net, test_batches)
+    ckpt_sha = None
+    if save_path is not None:
+        torch.save({"cfg": {"mode": mode, "use_se": use_se, "use_transformer": use_transformer, "seed": seed, "teacher_free": True, "budget_gpu_s": max_gpu_s}, "model_state_dict": net.state_dict()}, save_path)
+        ckpt_sha = sha256_file(save_path)
+    del net, opt
+    torch.cuda.empty_cache()
+    return {
+        "mode": mode, "use_se": use_se, "use_transformer": use_transformer,
+        "seed": seed, "steps": steps, "train_s": round(dt, 3), "budget_gpu_s": round(max_gpu_s, 3),
+        "peak_vram_mib": round(peak_mib, 1),
+        "loss_first": losses[0] if losses else None, "loss_last": losses[-1] if losses else None,
+        "ckpt_sha256": ckpt_sha, "metrics": ev,
+    }
 
 
 def exact_binom_p_one_sided(wins: int, n: int) -> float:
@@ -74,9 +152,10 @@ def main() -> int:
             ev_f, _ = generate_p8_selfplay_panel(arm_tag="c_eval_fixed", bin_path=rc_bin, proto_mode="v13", ctrl_mode="fixed", obs_kind="stat", net=net_g0, ckpt_path=ckpt_g0, ckpt_sha=ckpt_sha, key=key, pos_enc=pos_enc, panel_idx=200, n_games=8, base_seed=2026180000, out_dir=EXT_L03 / "data")
             ev_b, _ = generate_p8_selfplay_panel(arm_tag="c_eval_v12", bin_path=v12_bin, proto_mode="legacy170", ctrl_mode="quartz_prod", obs_kind="plastic_ctm", net=net_g0, ckpt_path=ckpt_g0, ckpt_sha=ckpt_sha, key=key, pos_enc=pos_enc, panel_idx=200, n_games=8, base_seed=2026180050, out_dir=EXT_L03 / "data")
             panel_data = {}
+            panel_meta = {}
             for p in range(n_panels):
-                panel_data[(p, "B")], _ = generate_p8_selfplay_panel(arm_tag="B_v12", bin_path=v12_bin, proto_mode="legacy170", ctrl_mode="quartz_prod", obs_kind="plastic_ctm", net=net_g0, ckpt_path=ckpt_g0, ckpt_sha=ckpt_sha, key=key, pos_enc=pos_enc, panel_idx=100 + p, n_games=16, base_seed=2026181000, out_dir=EXT_L03 / "data")
-                panel_data[(p, "G")], _ = generate_p8_selfplay_panel(arm_tag="G_v13", bin_path=rc_bin, proto_mode="v13", ctrl_mode="quartz_prod", obs_kind="plastic_ctm", net=net_g0, ckpt_path=ckpt_g0, ckpt_sha=ckpt_sha, key=key, pos_enc=pos_enc, panel_idx=100 + p, n_games=16, base_seed=2026181000, out_dir=EXT_L03 / "data")
+                panel_data[(p, "B")], panel_meta[(p, "B")] = generate_p8_selfplay_panel(arm_tag="B_v12", bin_path=v12_bin, proto_mode="legacy170", ctrl_mode="quartz_prod", obs_kind="plastic_ctm", net=net_g0, ckpt_path=ckpt_g0, ckpt_sha=ckpt_sha, key=key, pos_enc=pos_enc, panel_idx=100 + p, n_games=16, base_seed=2026181000, out_dir=EXT_L03 / "data")
+                panel_data[(p, "G")], panel_meta[(p, "G")] = generate_p8_selfplay_panel(arm_tag="G_v13", bin_path=rc_bin, proto_mode="v13", ctrl_mode="quartz_prod", obs_kind="plastic_ctm", net=net_g0, ckpt_path=ckpt_g0, ckpt_sha=ckpt_sha, key=key, pos_enc=pos_enc, panel_idx=100 + p, n_games=16, base_seed=2026181000, out_dir=EXT_L03 / "data")
         finally:
             pos_enc.close()
             del net_g0
@@ -94,22 +173,67 @@ def main() -> int:
         fits = []
         data_wins_mse = 0
         arch_wins_mse = 0
+        eq_gen_data_wins = 0
+        eq_gpu_arch_wins = 0
         ckpts_dir = EXT_L03 / "ckpts"
         ckpts_dir.mkdir(parents=True, exist_ok=True)
+        h0_mode = freeze["frozen_learning_H0"]
+        h1_mode = freeze["frozen_learning_H1"]
         for p in range(n_panels):
             matched_B, matched_G = {}, {}
-            for lane in ALL_LANES:
+            eq_time_B, eq_time_G = {}, {}
+            t_B = float(panel_meta[(p, "B")]["elapsed_s"])
+            t_G = float(panel_meta[(p, "G")]["elapsed_s"])
+            min_t = max(1e-6, min(t_B, t_G))
+            frac_B = min(1.0, min_t / max(1e-6, t_B))
+            frac_G = min(1.0, min_t / max(1e-6, t_G))
+            for li, lane in enumerate(ALL_LANES):
+                rng_m = np.random.default_rng(2026183000 + p * 100 + li)
                 kb, _ = split_whole_games_disjoint(lane, panel_data[(p, "B")][lane], forb_ex[lane], forb_sy[lane])
                 kg, _ = split_whole_games_disjoint(lane, panel_data[(p, "G")][lane], forb_ex[lane], forb_sy[lane])
-                fb = [r for g in (kb if kb else panel_data[(p, "B")][lane]) for r in g]
-                fg = [r for g in (kg if kg else panel_data[(p, "G")][lane]) for r in g]
-                # Exact matched terminal & non-terminal counts
-                m_k = min(len(fb), len(fg))
-                matched_B[lane] = build_batch(fb[:m_k])
-                matched_G[lane] = build_batch(fg[:m_k])
+                games_b = kb if kb else panel_data[(p, "B")][lane]
+                games_g = kg if kg else panel_data[(p, "G")][lane]
+                fb = [r for g in games_b for r in g]
+                fg = [r for g in games_g for r in g]
+                # Exact matched finished=True and finished=False row counts per lane
+                fb_t = [r for r in fb if r.get("finished")]
+                fb_f = [r for r in fb if not r.get("finished")]
+                fg_t = [r for r in fg if r.get("finished")]
+                fg_f = [r for r in fg if not r.get("finished")]
+                mt = min(len(fb_t), len(fg_t))
+                mf = min(len(fb_f), len(fg_f))
+                if mt > 0:
+                    ib_t = rng_m.choice(len(fb_t), size=mt, replace=False)
+                    ig_t = rng_m.choice(len(fg_t), size=mt, replace=False)
+                    sel_b_t = [fb_t[int(i)] for i in sorted(ib_t)]
+                    sel_g_t = [fg_t[int(i)] for i in sorted(ig_t)]
+                else:
+                    sel_b_t, sel_g_t = [], []
+                if mf > 0:
+                    ib_f = rng_m.choice(len(fb_f), size=mf, replace=False)
+                    ig_f = rng_m.choice(len(fg_f), size=mf, replace=False)
+                    sel_b_f = [fb_f[int(i)] for i in sorted(ib_f)]
+                    sel_g_f = [fg_f[int(i)] for i in sorted(ig_f)]
+                else:
+                    sel_b_f, sel_g_f = [], []
+                sel_b = sel_b_t + sel_b_f
+                sel_g = sel_g_t + sel_g_f
+                if not sel_b or not sel_g:
+                    m_k = min(len(fb), len(fg))
+                    sel_b, sel_g = fb[:m_k], fg[:m_k]
+                matched_B[lane] = build_batch(sel_b)
+                matched_G[lane] = build_batch(sel_g)
+                # Equal generation-time denominator: keep whole games proportionally for the slower arm
+                nb_eq = max(1, int(round(len(games_b) * frac_B)))
+                ng_eq = max(1, int(round(len(games_g) * frac_G)))
+                eq_time_B[lane] = build_batch([r for g in games_b[:nb_eq] for r in g])
+                eq_time_G[lane] = build_batch([r for g in games_g[:ng_eq] for r in g])
+
+            # 1) Primary denominator: matched_rows
             p_res = {}
+            h0_sync_train_s = {}
             for arm_lbl, tb in (("B", matched_B), ("G", matched_G)):
-                for h_mode in (freeze["frozen_learning_H0"], freeze["frozen_learning_H1"]):
+                for h_mode in (h0_mode, h1_mode):
                     s_mses, s_ces = [], []
                     for s_i, seed in enumerate((2026182001, 2026182002)):
                         r = _train_fit(tb, eval_batches, mode=h_mode, use_se=True, use_transformer=True, seed=seed, batch_order_seed=seed + p * 100, save_path=ckpts_dir / f"p{p}_{arm_lbl}_{h_mode}_s{s_i}.pt")
@@ -117,15 +241,46 @@ def main() -> int:
                         fits.append(r)
                         s_mses.append(r["metrics"]["macro_mse"])
                         s_ces.append(r["metrics"]["macro_ce"])
+                        if arm_lbl == "G" and h_mode == h0_mode:
+                            h0_sync_train_s[s_i] = float(r["train_s"])
                     p_res[(arm_lbl, h_mode)] = (float(np.mean(s_mses)), float(np.mean(s_ces)))
-            if p_res[("G", freeze["frozen_learning_H0"])][0] < p_res[("B", freeze["frozen_learning_H0"])][0]:
+            if p_res[("G", h0_mode)][0] < p_res[("B", h0_mode)][0]:
                 data_wins_mse += 1
-            if p_res[("G", freeze["frozen_learning_H1"])][0] < p_res[("G", freeze["frozen_learning_H0"])][0]:
+            if p_res[("G", h1_mode)][0] < p_res[("G", h0_mode)][0]:
                 arch_wins_mse += 1
-            del matched_B, matched_G
+
+            # 2) Separate denominator: equal_gen_time (B vs G under H0)
+            eq_gen_mses = {}
+            for arm_lbl, tb in (("B", eq_time_B), ("G", eq_time_G)):
+                s_mses = []
+                for s_i, seed in enumerate((2026182001, 2026182002)):
+                    r = _train_fit(tb, eval_batches, mode=h0_mode, use_se=True, use_transformer=True, seed=seed, batch_order_seed=seed + p * 100)
+                    r.update({"panel": p, "arm": arm_lbl, "denominator": "equal_gen_time", "gen_elapsed_B_s": t_B, "gen_elapsed_G_s": t_G})
+                    fits.append(r)
+                    s_mses.append(r["metrics"]["macro_mse"])
+                eq_gen_mses[arm_lbl] = float(np.mean(s_mses))
+            if eq_gen_mses["G"] < eq_gen_mses["B"]:
+                eq_gen_data_wins += 1
+
+            # 3) Separate denominator: equal_train_gpu_time (G/H1 capped at G/H0 synchronized GPU time)
+            gpu_h0_mses, gpu_h1_mses = [], []
+            for s_i, seed in enumerate((2026182001, 2026182002)):
+                r0 = _train_fit_gpu_time_budget(matched_G, eval_batches, mode=h0_mode, use_se=True, use_transformer=True, seed=seed, batch_order_seed=seed + p * 100, max_gpu_s=max(1e-3, h0_sync_train_s[s_i]))
+                r0.update({"panel": p, "arm": "G", "denominator": "equal_train_gpu_time"})
+                fits.append(r0)
+                gpu_h0_mses.append(r0["metrics"]["macro_mse"])
+                r1 = _train_fit_gpu_time_budget(matched_G, eval_batches, mode=h1_mode, use_se=True, use_transformer=True, seed=seed, batch_order_seed=seed + p * 100, max_gpu_s=max(1e-3, float(r0["train_s"])))
+                r1.update({"panel": p, "arm": "G", "denominator": "equal_train_gpu_time"})
+                fits.append(r1)
+                gpu_h1_mses.append(r1["metrics"]["macro_mse"])
+            if float(np.mean(gpu_h1_mses)) < float(np.mean(gpu_h0_mses)):
+                eq_gpu_arch_wins += 1
+            del matched_B, matched_G, eq_time_B, eq_time_G
 
         p_data = exact_binom_p_one_sided(data_wins_mse, n_panels)
         p_arch = exact_binom_p_one_sided(arch_wins_mse, n_panels)
+        p_eq_gen = exact_binom_p_one_sided(eq_gen_data_wins, n_panels)
+        p_eq_gpu = exact_binom_p_one_sided(eq_gpu_arch_wins, n_panels)
         alpha_claim = float(freeze["alpha_k1_learning_per_claim"])
         (out3 / "fits.jsonl").write_text("\n".join(json.dumps(r, sort_keys=True) for r in fits) + "\n")
         (out3 / "summary.json").write_text(json.dumps({
@@ -134,7 +289,12 @@ def main() -> int:
             "alpha_per_claim": alpha_claim,
             "data_claim_status": "SUPPORTED" if p_data <= alpha_claim else "UNRESOLVED_UNDERPOWERED",
             "arch_claim_status": "SUPPORTED" if p_arch <= alpha_claim else "UNRESOLVED_UNDERPOWERED",
-            "denominators_note": "Primary matched_rows executed; underpowered sign test honestly reported UNRESOLVED_UNDERPOWERED without replacing shipping models.",
+            "by_denominator": {
+                "matched_rows": {"data_wins_mse": data_wins_mse, "arch_wins_mse": arch_wins_mse, "p_data_one_sided": p_data, "p_arch_one_sided": p_arch},
+                "equal_gen_time": {"data_wins_mse": eq_gen_data_wins, "p_data_one_sided": p_eq_gen},
+                "equal_train_gpu_time": {"arch_wins_mse": eq_gpu_arch_wins, "p_arch_one_sided": p_eq_gpu},
+            },
+            "denominators_note": "All 3 LEARNING.md §2.3 denominators kept strictly separate; primary claims use matched_rows.",
         }, indent=2) + "\n")
         (out3 / "commands.jsonl").write_text(json.dumps({"label": "l03_fits", "argv": ["python", "tools/v13/l03_l04_confirm.py", "L03"], "rc": 0}) + "\n")
         (out3 / "drift.md").write_text(f"# L03 Drift Audit\n\n- Executed `{len(fits)}` confirmatory GPU fits across `{n_panels}` fresh panels (B v1.2 vs G v1.3 RC, H0 vs H1).\n- Data claim p=`{p_data:.4f}`, Arch claim p=`{p_arch:.4f}` (threshold `{alpha_claim}`).\n- Shipping checkpoints remain frozen.\n- Verdict: COMPLETED_HONESTLY.\n")
@@ -297,4 +457,9 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    rc = main()
+    if "torch" in sys.modules and torch.cuda.is_initialized():
+        torch.cuda.synchronize()
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(rc)

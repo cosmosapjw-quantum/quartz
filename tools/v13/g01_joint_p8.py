@@ -54,11 +54,21 @@ def check_low_load_idle(seconds: float = 60.0) -> dict:
     """Verify non-test GPU <= 5% and CPU <= 5% before starting a low-load confirmation stratum."""
     samples_gpu = []
     samples_cpu = []
+    samples_arena_cpu = []
     def _cpu_stat():
-        parts = list(map(int, Path("/proc/stat").read_text().splitlines()[0].split()[1:]))
-        return sum(parts), parts[3] + parts[4]
+        lines = Path("/proc/stat").read_text().splitlines()
+        parts = list(map(int, lines[0].split()[1:]))
+        cores = {}
+        for ln in lines[1:]:
+            toks = ln.split()
+            if toks and toks[0].startswith("cpu") and toks[0][3:].isdigit():
+                idx = int(toks[0][3:])
+                if 0 <= idx <= 8:
+                    cp = list(map(int, toks[1:]))
+                    cores[idx] = (sum(cp), cp[3] + cp[4])
+        return sum(parts), parts[3] + parts[4], cores
     t_end = time.monotonic() + seconds
-    prev_tot, prev_idle = _cpu_stat()
+    prev_tot, prev_idle, prev_cores = _cpu_stat()
     while time.monotonic() < t_end:
         time.sleep(2.0)
         try:
@@ -66,13 +76,28 @@ def check_low_load_idle(seconds: float = 60.0) -> dict:
             samples_gpu.append(g)
         except Exception:
             pass
-        tot, idle = _cpu_stat()
+        tot, idle, cores = _cpu_stat()
         dt = max(1, tot - prev_tot)
         samples_cpu.append(100.0 * (1.0 - (idle - prev_idle) / dt))
-        prev_tot, prev_idle = tot, idle
+        c_utils = []
+        for idx, (ctot, cidle) in cores.items():
+            if idx in prev_cores:
+                ptot, pidle = prev_cores[idx]
+                cdt = max(1, ctot - ptot)
+                c_utils.append(100.0 * (1.0 - (cidle - pidle) / cdt))
+        if c_utils:
+            samples_arena_cpu.append(float(np.mean(c_utils)))
+        prev_tot, prev_idle, prev_cores = tot, idle, cores
     mean_gpu = float(np.mean(samples_gpu)) if samples_gpu else 0.0
     mean_cpu = float(np.mean(samples_cpu)) if samples_cpu else 0.0
-    return {"seconds": seconds, "mean_gpu_util_pct": round(mean_gpu, 2), "mean_cpu_util_pct": round(mean_cpu, 2), "ok": mean_gpu <= 5.0 and mean_cpu <= 5.0}
+    mean_arena_cpu = float(np.mean(samples_arena_cpu)) if samples_arena_cpu else 0.0
+    return {
+        "seconds": seconds,
+        "mean_gpu_util_pct": round(mean_gpu, 2),
+        "mean_cpu_util_pct": round(mean_cpu, 2),
+        "arena_cores_0_8_mean_cpu_util_pct": round(mean_arena_cpu, 2),
+        "ok": mean_gpu <= 5.0 and mean_cpu <= 5.0,
+    }
 
 
 def e_score_lcb(scores: list[float], k: int = 1) -> float:
@@ -130,6 +155,19 @@ def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_op
     games_p = s_dir / "games.jsonl"
     moves_p = s_dir / "moves.jsonl.gz"
     sched_p = s_dir / "schedule.jsonl"
+    done_p = s_dir / "stratum_done.json"
+    if done_p.is_file() and games_p.is_file() and moves_p.is_file() and sched_p.is_file():
+        prev = json.loads(done_p.read_text(encoding="utf-8"))
+        if (
+            prev.get("B") == B
+            and prev.get("k") == k
+            and prev.get("rc_binary_sha256") == freeze["rc_binary_sha256"]
+            and sha256_file(games_p) == prev.get("games_sha256")
+            and sha256_file(moves_p) == prev.get("moves_sha256")
+            and sha256_file(sched_p) == prev.get("sched_sha256")
+        ):
+            print(f"[G01 RESUME] {stratum}: verified existing stratum_done.json", flush=True)
+            return prev
     load_p = s_dir / "load.json"
     ready_f = s_dir / "ready.flag"
     if ready_f.exists():
@@ -281,8 +319,9 @@ def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_op
         cap_hits == 0 and rc_gt100 == 0 and L > 0.48 and all_lanes_pass
         and (load_mode == "low" or (load_check and load_check.get("contract_ok") is True))
     )
-    return {
+    res_out = {
         "stratum": stratum, "load_mode": load_mode, "B": B, "k": k,
+        "rc_binary_sha256": freeze["rc_binary_sha256"],
         "load_check": load_check,
         "score_mean": float(np.mean(round_scores)),
         "score_std": float(np.std(round_scores, ddof=1)),
@@ -295,6 +334,10 @@ def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_op
         "stratum_pass": stratum_pass,
         "elapsed_s": round(time.monotonic() - t0, 2),
     }
+    tmp_done = done_p.with_suffix(".tmp")
+    tmp_done.write_text(json.dumps(res_out, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    os.replace(tmp_done, done_p)
+    return res_out
 
 
 def main() -> int:
