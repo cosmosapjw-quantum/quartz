@@ -73,11 +73,12 @@ def build_bank(
     audit: dict[str, dict] = {}
     for lane in ALL_LANES:
         seen_large: set[str] = set(v12_hashes[lane]) if lane not in ("tictactoe", "gravity_connect4") else set()
+        seen_in_this_bank: set[str] = set()
         finite_note = lane in ("tictactoe", "gravity_connect4")
         lane_aud = {"finite_small_pool": finite_note, "v12_excluded": len(seen_large), "roles": {}}
         for role, (ns, need) in roles.items():
-            # Oversample to allow filtering duplicates on large lanes
-            raw_ops = sample_openings_from_server(bin_path, lane, min(8192, need if finite_note else max(need * 2, 512)), _seed_u64(ns, lane))
+            oversample = need if finite_note else min(8192, max(need * 5, 1024))
+            raw_ops = sample_openings_from_server(bin_path, lane, oversample, _seed_u64(ns, lane))
             chosen = []
             local_seen = set()
             for op in raw_ops:
@@ -92,25 +93,47 @@ def build_bank(
                     chosen.append(op)
                 if len(chosen) >= need:
                     break
-            # If a medium lane (e.g. othello6) couldn't supply enough strictly unique 2-ply openings, cycle deterministically & document
+            unobserved_cnt = len(chosen)
             if len(chosen) < need:
-                lane_aud["roles"][role] = {"unique_available": len(chosen), "requested": need, "cycled": True}
-                if role == "g01_p8" and "v01_search" in bank:
-                    v01_h = {o["opening_hash"] for o in bank["v01_search"].get(lane, [])}
-                    non_v01 = [op for op in raw_ops if op["opening_hash"] not in v01_h]
-                    base = list(chosen) if chosen else (non_v01 if non_v01 else raw_ops)
-                else:
-                    base = list(chosen) if chosen else raw_ops
+                v01_h = {o["opening_hash"] for o in bank["v01_search"].get(lane, [])}
+                disjoint_bank = [op for op in raw_ops if op["opening_hash"] not in seen_in_this_bank]
+                non_v01 = [op for op in raw_ops if op["opening_hash"] not in v01_h]
+                for extra_pool in (disjoint_bank, non_v01):
+                    for op in extra_pool:
+                        if len(chosen) >= need:
+                            break
+                        if op["opening_hash"] in local_seen:
+                            continue
+                        cp = dict(op)
+                        cp["pair_id"] = len(chosen)
+                        chosen.append(cp)
+                        local_seen.add(cp["opening_hash"])
+                    if len(chosen) >= need:
+                        break
+                base = list(chosen) if chosen else (non_v01 if non_v01 else raw_ops)
                 idx = 0
                 while len(chosen) < need:
                     cp = dict(base[idx % len(base)])
                     cp["pair_id"] = len(chosen)
                     chosen.append(cp)
                     idx += 1
+                lane_aud["roles"][role] = {
+                    "unique_available": unobserved_cnt,
+                    "unique_distinct_in_role": len({o["opening_hash"] for o in chosen}),
+                    "requested": need,
+                    "cycled": True,
+                    "conditional_finite_2ply_exhausted": True,
+                }
             else:
-                lane_aud["roles"][role] = {"unique_available": len(chosen), "requested": need, "cycled": False}
+                lane_aud["roles"][role] = {
+                    "unique_available": unobserved_cnt,
+                    "unique_distinct_in_role": len({o["opening_hash"] for o in chosen}),
+                    "requested": need,
+                    "cycled": False,
+                }
             if not finite_note:
                 seen_large.update(local_seen)
+                seen_in_this_bank.update(o["opening_hash"] for o in chosen)
             bank[role][lane] = chosen
         audit[lane] = lane_aud
 

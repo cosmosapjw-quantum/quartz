@@ -45,12 +45,24 @@ def opening_canonical_hash(lane: str, moves: list[Any]) -> str:
 
 def sample_openings_from_server(bin_path: Path, lane: str, n_pairs: int, seed: int) -> list[dict[str, Any]]:
     srv = PersistentServerV13(bin_path)
+    out: list[dict[str, Any]] = []
+    rem = int(n_pairs)
+    chunk_idx = 0
     try:
-        r = srv.send({"cmd": "sample_openings", "lane": lane, "n_pairs": int(n_pairs), "seed": int(seed)})
-        resp = r["response"]
-        if "error" in resp:
-            raise RuntimeError(f"sample_openings failed for {lane}: {resp}")
-        return list(resp["openings"])
+        while rem > 0:
+            take = min(2048, rem)
+            cseed = (int(seed) + chunk_idx * 1000003) & 0x3FFFFFFF
+            r = srv.send({"cmd": "sample_openings", "lane": lane, "n_pairs": int(take), "seed": int(cseed)})
+            resp = r["response"]
+            if "error" in resp:
+                raise RuntimeError(f"sample_openings failed for {lane}: {resp}")
+            for item in resp["openings"]:
+                cp = dict(item)
+                cp["pair_id"] = len(out)
+                out.append(cp)
+            rem -= take
+            chunk_idx += 1
+        return out
     finally:
         srv.close()
 
