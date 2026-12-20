@@ -1,0 +1,352 @@
+{
+  "attempt": 1,
+  "backup_policy": {
+    "fallback_path": "/mnt/extdrive/QuartzResearch/quartz_v13_20261220/backups",
+    "primary_target": "LOCAL_EXTDRIVE_VERIFIED_DEBIAN_UNREACHABLE",
+    "ssh_host_entries": [
+      "Host 49.50.142.2",
+      "Host cs-local",
+      "Host *"
+    ]
+  },
+  "base_commit": "2cf67f9b14be72e47a03e8064bb44ad38b49ecad",
+  "base_tree": "938c625eaa6760ceb02ae44baf5a45142925b7f5",
+  "elapsed_s": 28.854,
+  "external_runtime_engines": {
+    "gnugo": {
+      "present": true,
+      "sample_entries": [
+        "gnugo/gnugo"
+      ]
+    },
+    "mohex": {
+      "present": true,
+      "sample_entries": [
+        "mohex/JingYangInfo.txt",
+        "mohex/Makefile.am",
+        "mohex/default.log",
+        "mohex/fillin-patterns.txt",
+        "mohex/hex99-3.txt",
+        "mohex/ice-patterns.txt",
+        "mohex/induced-domination.txt",
+        "mohex/induced-equivalence.txt"
+      ]
+    },
+    "nn7": {
+      "present": true,
+      "sample_entries": [
+        "nn7/NN7_X1.pt"
+      ]
+    },
+    "open_spiel": {
+      "present": true,
+      "sample_entries": [
+        "open_spiel/venv"
+      ]
+    },
+    "pons": {
+      "present": true,
+      "sample_entries": [
+        "pons/7x6_small.book",
+        "pons/c4solver"
+      ]
+    },
+    "rapfi_nnue": {
+      "present": true,
+      "sample_entries": [
+        "rapfi_nnue/mix9svqfreestyle_bsmix.bin.lz4",
+        "rapfi_nnue/pbrain-rapfi"
+      ]
+    },
+    "rapfi_search": {
+      "present": true,
+      "sample_entries": [
+        "rapfi_search/config.toml",
+        "rapfi_search/mix9svqfreestyle_bsmix.bin.lz4",
+        "rapfi_search/mix9svqrenju_bs15_black.bin.lz4",
+        "rapfi_search/mix9svqrenju_bs15_white.bin.lz4",
+        "rapfi_search/mix9svqstandard_bs15.bin.lz4",
+        "rapfi_search/model210901.bin",
+        "rapfi_search/pbrain-rapfi-linux-clang-avx2"
+      ]
+    },
+    "stockfish": {
+      "present": true,
+      "sample_entries": [
+        "stockfish/stockfish"
+      ]
+    }
+  },
+  "extra_path_engines": {
+    "crafty": null,
+    "fairy-stockfish": null,
+    "gnugo": null,
+    "katago": null,
+    "lc0": null,
+    "mohex": null,
+    "pachi": null,
+    "pons": null,
+    "rapfi": null,
+    "stockfish": null
+  },
+  "games_frozen_match": true,
+  "games_tree": "36d090d84773438951f7cb7b832c2a0d17d426d8",
+  "hardware": {
+    "cpu_count": 24,
+    "df_extdrive_bytes": "4000650883072 2503715860480 1496935022592",
+    "df_root_bytes": "982293172224 843132915712 89186975744",
+    "git_research_status": "{\"available_bytes\": 89186975744, \"planned_bytes\": 0, \"projected_bytes\": 89186975744, \"level\": \"low\", \"shortfall_bytes\": 160813024256}",
+    "gpu": "NVIDIA GeForce RTX 3070, 620.73.04, 8192 MiB, 494 MiB, 0 %, 44.22",
+    "kernel": "7.0.0-44-generic"
+  },
+  "models_verified": {
+    "fit171_p0_s1711_alloc_spread.pt": {
+      "actual": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "bytes": 5307223,
+      "expected": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "match": true
+    },
+    "fit174_gen2_s1941_mean.pt": {
+      "actual": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+      "bytes": 5306849,
+      "expected": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+      "match": true
+    }
+  },
+  "node": "N00",
+  "observers_verified": {
+    "obs_lofgo_no_chess_plastic_ctm.bin": {
+      "actual": "e54e21de81ee5abac502d0161ba29accf8c0780dbc83315a7431168f2d025dff",
+      "bytes": 8652,
+      "expected": "e54e21de81ee5abac502d0161ba29accf8c0780dbc83315a7431168f2d025dff",
+      "match": true
+    },
+    "obs_lofgo_no_connect4_plastic_ctm.bin": {
+      "actual": "df6effff26fb6159207c097d24d8df7b910ba29ccff21d353a377a3d87343901",
+      "bytes": 8652,
+      "expected": "df6effff26fb6159207c097d24d8df7b910ba29ccff21d353a377a3d87343901",
+      "match": true
+    },
+    "obs_lofgo_no_go_plastic_ctm.bin": {
+      "actual": "4e1d6187d5e4a5a91dc13e862e29e635078b184e5a9f7ce448928d7359416f77",
+      "bytes": 8652,
+      "expected": "4e1d6187d5e4a5a91dc13e862e29e635078b184e5a9f7ce448928d7359416f77",
+      "match": true
+    },
+    "obs_lofgo_no_gomoku_plastic_ctm.bin": {
+      "actual": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+      "bytes": 8652,
+      "expected": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+      "match": true
+    },
+    "obs_lofgo_no_hex_plastic_ctm.bin": {
+      "actual": "0bc2a2b433ed588e3549e9c40f7fc78dd66ba7fbe4bdc7f0ac386e6f3dc65855",
+      "bytes": 8652,
+      "expected": "0bc2a2b433ed588e3549e9c40f7fc78dd66ba7fbe4bdc7f0ac386e6f3dc65855",
+      "match": true
+    },
+    "obs_lofgo_no_othello_plastic_ctm.bin": {
+      "actual": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+      "bytes": 8652,
+      "expected": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+      "match": true
+    },
+    "obs_lofgo_no_tictactoe_plastic_ctm.bin": {
+      "actual": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7",
+      "bytes": 8652,
+      "expected": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7",
+      "match": true
+    }
+  },
+  "plan_commit": "bc709b47814abe5ee5653310827f9cd37aff75ea",
+  "provenance_skeletons": {
+    "patch_exists": true,
+    "patch_sha256": "3563cf51a373138a8ed6a72ba03acb70b844ab9f885e710055cd53b49d86d014",
+    "zip_exists": true,
+    "zip_sha256": "b2919ea8ee4e9451fb44fee6b35b3b4a25540008dc79e83127215f78444ca464"
+  },
+  "python": {
+    "cuda": "12.8",
+    "cuda_available": true,
+    "executable": "~/quantum/research/quartz_v13_20261220/venv/bin/python",
+    "quartz_file": "~/quantum/research/quartz_v13_20261220/quartz/__init__.py",
+    "torch": "2.11.0+cu128",
+    "version": "3.12.13"
+  },
+  "rust": {
+    "pinned": "# Pins the compiler used for the published mcts_demo binary (v1.1.0 onward).\n# A clean rebuild is bit-identical only with this exact toolchain; see\n# docs/production/v1.1.0/INSTALL.md and tools/release/build_release.sh.\n[toolchain]\nchannel = \"1.100.1\"",
+    "rustc_vV": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5"
+  },
+  "schema": "quartz_v13_inventory/1",
+  "spec": {
+    "n_clauses": 51,
+    "n_gates": 8,
+    "n_invariants": 5,
+    "sha256": "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c"
+  },
+  "tags": {
+    "v1.0.0-quartz-origin173": {
+      "peeled": "b66c03887ea3c16d7f7034089a3f86016999ec5b",
+      "tag_object": "2c7446600d9b1c44336357fb34c073a6463dc9ff"
+    },
+    "v1.0.1-quartz-origin174": {
+      "peeled": "8f7356b5c220caabc19f68ab60e8dafc8284f733",
+      "tag_object": "29af32fc3e078ec5a18a964e8778331dab95f6cd"
+    },
+    "v1.1.0": {
+      "peeled": "d62739947d4f12ec414b863e4608133bcf973ce9",
+      "tag_object": "df48bc857ac94f188d6bfed9f8516546d1391d1a"
+    },
+    "v1.2.0": {
+      "peeled": "2cf67f9b14be72e47a03e8064bb44ad38b49ecad",
+      "tag_object": "7be84ae0c6ec5ab6115cafd215372ded71c420dc"
+    }
+  },
+  "tools": {
+    "cosmo_autosim": true,
+    "ctxc": true,
+    "gh": true,
+    "node_v22": true,
+    "sakana_autosim_cli": true
+  },
+  "ts_utc": "2026-12-20T03:19:07Z",
+  "v12_backup_restore": {
+    "arrays_checked": 8,
+    "arrays_ok": 8,
+    "clean_extract_api_version": {
+      "api_version": "1.1",
+      "binary": "mcts_demo",
+      "name": "quartz-mcts",
+      "version": "1.2.0"
+    },
+    "clean_extract_binary_sha256": "d39ed07be322b1e9259f9124e55086f6769605db40041ced6024ea705325f42e",
+    "clean_extract_cpu_move_ok": true,
+    "clean_extract_gpu_smoke": [
+      {
+        "budget_reserve_us": 1250,
+        "chosen_idx": 4,
+        "evaluator_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+        "model": "fit171_p0_s1711_alloc_spread.pt",
+        "observer_sha256": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7",
+        "request_wall_ms": 17.944864,
+        "sims_total": 2
+      },
+      {
+        "budget_reserve_us": 1250,
+        "chosen_idx": 4,
+        "evaluator_sha256": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+        "model": "fit174_gen2_s1941_mean.pt",
+        "observer_sha256": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7",
+        "request_wall_ms": 5.299981,
+        "sims_total": 1024
+      }
+    ],
+    "evidence_bundle_matches_live": false,
+    "evidence_bundle_matches_remote": false,
+    "evidence_bundle_tip": "54d4c5d6de54ae8520a0bc280935f976f4659132",
+    "evidence_live_tip": "6b5e39c087e3ac155cb41a7057f0ebf5df9a7d7b",
+    "evidence_remote_tip": "6b5e39c087e3ac155cb41a7057f0ebf5df9a7d7b",
+    "ext_models_pt": {
+      "count": 162,
+      "total_bytes": 859767354
+    },
+    "journal_ledger_entries": 60,
+    "journal_ledger_last_node": "attempt-7/P01",
+    "latest_zip_members": 3300,
+    "latest_zip_testzip_ok": true,
+    "manifest": {
+      "evidence.bundle": {
+        "actual": "f3de63b1f775a95feb25a18740112f92e54852079b509dd4b0757bbed69dc3dc",
+        "bytes": 907077,
+        "expected": "f3de63b1f775a95feb25a18740112f92e54852079b509dd4b0757bbed69dc3dc",
+        "match": true
+      },
+      "latest.zip": {
+        "actual": "d886f027d60eb0cc54bc1ec64a14b5040ab36b1d38b0a394640de87eec146637",
+        "bytes": 242659711,
+        "expected": "d886f027d60eb0cc54bc1ec64a14b5040ab36b1d38b0a394640de87eec146637",
+        "match": true
+      },
+      "research.bundle": {
+        "actual": "ce4459aaf379f3a1b4650137d1208bca0754a1e44a82ddd173652f1b50b8dfaf",
+        "bytes": 48174,
+        "expected": "ce4459aaf379f3a1b4650137d1208bca0754a1e44a82ddd173652f1b50b8dfaf",
+        "match": true
+      }
+    },
+    "release_assets": {
+      "SBOM.json": {
+        "actual": "76921a6ca8cb65949fee79679c0d7f0f40bccb5c1e4828e3c9dfa3b8920d6c88",
+        "expected": "76921a6ca8cb65949fee79679c0d7f0f40bccb5c1e4828e3c9dfa3b8920d6c88",
+        "match": true
+      },
+      "SHA256SUMS": {
+        "actual": "b744a261676f9a48acb1b2a4a1ddc3e1f45ae5e2e9ebb0c1eb887bb8a31b2699",
+        "expected": "b744a261676f9a48acb1b2a4a1ddc3e1f45ae5e2e9ebb0c1eb887bb8a31b2699",
+        "match": true
+      },
+      "approval.json": {
+        "actual": "149f247bb7fcbde53eaa47dd5433368069de8372f8a050facdac0a14600664e7",
+        "expected": "149f247bb7fcbde53eaa47dd5433368069de8372f8a050facdac0a14600664e7",
+        "match": true
+      },
+      "quartz-release.tar.gz": {
+        "actual": "c78d3bc97fa0d3d388f15c37014c62583925879aae5b139bfd542adc6f141e31",
+        "expected": "c78d3bc97fa0d3d388f15c37014c62583925879aae5b139bfd542adc6f141e31",
+        "match": true
+      }
+    },
+    "research_bundle_verify_ok": true,
+    "v11_parent_present": true
+  },
+  "v12_bindings": {
+    "api": "1.1",
+    "bank": "af595042a14bc0f782f78394e34d186fee7177e6b790f34e0901ecf10289ce7a",
+    "candidate": "d39ed07be322b1e9259f9124e55086f6769605db40041ced6024ea705325f42e",
+    "commit": "2cf67f9b14be72e47a03e8064bb44ad38b49ecad",
+    "contract": "a080bffe7a24e7e6868b6df8e0588f2e07397d0729aff307ec017a1018284ebe",
+    "control": "e02c77368e3260c054d512059ca977eff39a137b48fe51d11246dd5a2ee6d819",
+    "games": "36d090d84773438951f7cb7b832c2a0d17d426d8",
+    "models": {
+      "fit171_p0_s1711_alloc_spread.pt": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "fit174_gen2_s1941_mean.pt": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca"
+    },
+    "observers": {
+      "obs_lofgo_no_chess_plastic_ctm.bin": "e54e21de81ee5abac502d0161ba29accf8c0780dbc83315a7431168f2d025dff",
+      "obs_lofgo_no_connect4_plastic_ctm.bin": "df6effff26fb6159207c097d24d8df7b910ba29ccff21d353a377a3d87343901",
+      "obs_lofgo_no_go_plastic_ctm.bin": "4e1d6187d5e4a5a91dc13e862e29e635078b184e5a9f7ce448928d7359416f77",
+      "obs_lofgo_no_gomoku_plastic_ctm.bin": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+      "obs_lofgo_no_hex_plastic_ctm.bin": "0bc2a2b433ed588e3549e9c40f7fc78dd66ba7fbe4bdc7f0ac386e6f3dc65855",
+      "obs_lofgo_no_othello_plastic_ctm.bin": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+      "obs_lofgo_no_tictactoe_plastic_ctm.bin": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7"
+    },
+    "previous_research": "7aa1b611e1bc5712513133ffbabad318a9c843a09c0935d2497df3c9ba1a6d12",
+    "prior_inputs": {
+      "attempt-1/C01": "8050f7e7743291d56770c30af8a9c2580cb100d2b161bbea0611c81bb30445f4"
+    },
+    "python": "021044895e95be79dc2f110367607e684119afbc8ce75f6f0eec94844e0acec7",
+    "source": "4c35d8105fc7c81aa6e2559cc8b2e145b0a4060f",
+    "spec": "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c",
+    "tools": "5237078301fbd5fe863596551bce28a5c9466039",
+    "tree": "938c625eaa6760ceb02ae44baf5a45142925b7f5",
+    "version": "1.2.0"
+  },
+  "v12_evidence_attempts": [
+    "attempt-1",
+    "attempt-2",
+    "attempt-3",
+    "attempt-4",
+    "attempt-5",
+    "attempt-6",
+    "attempt-7"
+  ],
+  "v12_run_attempts": [
+    "attempt-1",
+    "attempt-2",
+    "attempt-3",
+    "attempt-4",
+    "attempt-5",
+    "attempt-6",
+    "attempt-7"
+  ]
+}
