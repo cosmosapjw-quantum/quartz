@@ -55,6 +55,19 @@ def sample_openings_from_server(bin_path: Path, lane: str, n_pairs: int, seed: i
         srv.close()
 
 
+MAX_PLIES_CAP = {
+    "tictactoe": 9,
+    "othello6": 64,
+    "othello8": 120,
+    "gravity_connect4": 42,
+    "hex5": 25,
+    "gomoku7": 49,
+    "gomoku15_omok": 225,
+    "chess": 300,
+    "go9_cn": 520,
+}
+
+
 class PairedArenaSession:
     """Manages two isolated (server, gpu_worker) arms sharing the exact same checkpoint & observer."""
 
@@ -72,6 +85,7 @@ class PairedArenaSession:
         ref_env: dict[str, str] | None = None,
         warmup_requests: int = 32,
         trace_dir: Path | None = None,
+        shared_model: tuple[Any, str, int] | None = None,
     ):
         self.lane = lane
         self.rc_bin = Path(rc_bin)
@@ -81,7 +95,11 @@ class PairedArenaSession:
         self.rc_bin_sha = sha256_file(self.rc_bin)
         self.ref_bin_sha = sha256_file(self.ref_bin)
         self.obs_sha = sha256_file(self.obs_path)
-        self.net, self.ckpt_sha, self.key = load_checkpoint_file(self.ckpt_path)
+        self._owns_net = shared_model is None
+        if shared_model is not None:
+            self.net, self.ckpt_sha, self.key = shared_model
+        else:
+            self.net, self.ckpt_sha, self.key = load_checkpoint_file(self.ckpt_path)
 
         sample_item = load_sample_item(lane)
         self.rc_worker = make_worker173(self.net, lane, sample_item, batch_tiers=DEFAULT_BATCH_TIERS_173)
@@ -302,7 +320,9 @@ class PairedArenaSession:
             except Exception:
                 pass
         self._td.cleanup()
-        del self.rc_worker, self.ref_worker, self.net
+        del self.rc_worker, self.ref_worker
+        if self._owns_net:
+            del self.net
         gc.collect()
         try:
             import torch

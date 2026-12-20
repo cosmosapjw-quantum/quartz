@@ -374,7 +374,7 @@ claim-bearing research artifacts. See
 
 ## Production release
 
-The production server is `mcts_demo --server`. The current release is v1.2.0 (server API 1.1):
+The production server is `mcts_demo --server`. The current release is v1.3.0 (server API 1.1):
 request contract, installation and bit-identical rebuild, gate results, corrections and
-limitations are in [`docs/production/v1.2.0/`](docs/production/v1.2.0/); the release history is in
+limitations are in [`docs/production/v1.3.0/`](docs/production/v1.3.0/); the release history is in
 [`CHANGELOG.md`](CHANGELOG.md).

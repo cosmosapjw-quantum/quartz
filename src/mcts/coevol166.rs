@@ -4731,8 +4731,46 @@ fn othello_verify<const N: usize>(n: usize) {
     }
 }
 
+fn emit_position_v13<G: GameState>(lane: &str, mut s: G, indices: &[usize]) {
+    for &i in indices {
+        assert!(!s.is_terminal());
+        let m = s.idx_to_move(i).expect("idx_to_move out of range");
+        assert!(s.legal_moves().contains(&m));
+        s = s.apply_move(m);
+    }
+    let legal: Vec<usize> = s.legal_moves().into_iter().map(|m| s.move_to_idx(m)).collect();
+    let outcome_p1 = if s.is_terminal() {
+        s.outcome() * (s.current_player() as f32)
+    } else {
+        0.0
+    };
+    println!(
+        "{}",
+        json!({
+            "lane": lane,
+            "player": s.current_player(),
+            "legal": legal,
+            "n_actions": s.num_actions(),
+            "planes": s.encode_planes(),
+            "finished": s.is_terminal(),
+            "outcome_p1": outcome_p1,
+        })
+    );
+}
+
 pub(crate) fn cli(args: &[String]) {
     assert!(!args.is_empty(), "--coevol166 <subcommand> ...");
+    if args[0] == "planes" {
+        for line in std::io::stdin().lock().lines() {
+            let text = line.expect("read planes line");
+            if text.trim().is_empty() {
+                continue;
+            }
+            let (lane, ms): (String, Vec<usize>) = serde_json::from_str(&text).expect("parse planes json");
+            dispatch_lane!(lane.as_str(), emit_position_v13, &ms);
+        }
+        return;
+    }
     match args[0].as_str() {
         "chess_codec_verify" => {
             // Count complete tuples, not just action IDs: encoding collisions

@@ -44,9 +44,9 @@ def code(r: dict) -> str | None:
 
 def test_version_flag_and_command():
     p = subprocess.run([str(BIN), "--version"], capture_output=True, text=True, timeout=30, check=True)
-    assert p.stdout.startswith("mcts_demo 1.2.0 ")
+    assert p.stdout.startswith("mcts_demo 1.3.0 ")
     (v,) = ask({"cmd": "version"})
-    assert v == {"name": "quartz-mcts", "binary": "mcts_demo", "version": "1.2.0", "api_version": "1.1"}
+    assert v == {"name": "quartz-mcts", "binary": "mcts_demo", "version": "1.3.0", "api_version": "1.1"}
 
 
 def test_missing_game_is_rejected():

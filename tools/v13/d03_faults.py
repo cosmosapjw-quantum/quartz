@@ -206,7 +206,7 @@ def _find_v13_bin() -> Path:
 
 def main() -> int:
     bin_path = _find_v13_bin()
-    out_dir = RUN / "attempt-1/D03"
+    out_dir = Path(os.environ.get("QUARTZ_D03_OUT_DIR", str(RUN / "attempt-1/D03")))
     out_dir.mkdir(parents=True, exist_ok=True)
     results = {}
     wrong_success = 0

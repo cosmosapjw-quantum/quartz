@@ -11,7 +11,7 @@ A research-grade AlphaZero training framework with:
 - 3-tier self-play architecture (Rust MCTS / Rust+NN / Python TreeMCTS)
 """
 
-__version__ = "1.2.0"
+__version__ = "1.3.0"
 
 from .encoders import (
     GameEncoder,

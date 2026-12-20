@@ -3,6 +3,10 @@
 Release history of the QUARTZ production server (`mcts_demo --server`). Research rounds before
 v1.0.0 are documented under `docs/research/`.
 
+## v1.3.0 (2026-12-20)
+
+Server API 1.1 remains supported, along with the default `budget_scope="search"` and default `budget_reserve_us=600` contract. Adds the `QZ173B01`/`QZ173R01` Unix GPU transport with monotonic deadline propagation (`conn_epoch`, `call_seq`, FNV-1a `input_order_hash`, 64-bit timing trailer), non-blocking `libc::poll` socket I/O, immediate stream disposal on timeout/EOF/mismatch/expired_skipped, atomic full-batch response validation (removing untrusted `weights_digest` auto-mutation and `.zip()` truncation), explicit `evaluator_call_failed` reporting on mandatory root failure (zero silent CPU fallback), and non-blocking per-peer worker TX buffers. Shipping `Combo171`, `Gen2-174`, and LOFGO `PlasticCTM` observers remain frozen. See [deployment and limitations](docs/production/v1.3.0/README.md).
+
 ## v1.2.0 (2026-12-19)
 
 Server API 1.1 remains supported. The transposition table groups probes by bucket and keeps cleared storage for reuse. Use `clear_tt_pool` to release that storage. The optional 8 ms request profile uses a 1,250 microsecond reserve. Default search and request budgets are unchanged. See [deployment and limitations](docs/production/v1.2.0/README.md).

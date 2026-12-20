@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""QUARTZ v1.3 Disjoint Sealed Opening Bank Generator (Dev / Pilot / V01-Search / G01-P8 / G02 / G03).
+
+Uses distinct SHA-256-namespaced seeds per role and enforces zero opening_hash intersection across
+all large lanes against historical v1.2 opening pools and across v1.3 roles. For finite tiny games
+(tictactoe: only 9 single-ply opening states), explicitly documents conditional fixed finite sampling.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+SRC = Path(__file__).resolve().parents[2]
+RUN12 = Path.home() / "quantum/research/quartz_v12_convergence_20261215_run"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from tools.v13.arena_adapter import opening_canonical_hash, sample_openings_from_server  # noqa: E402
+
+ALL_LANES = (
+    "tictactoe", "othello6", "othello8", "gravity_connect4", "hex5",
+    "chess", "gomoku7", "gomoku15_omok", "go9_cn",
+)
+
+
+def _seed_u64(ns: str, lane: str) -> int:
+    h = hashlib.sha256(f"{ns}:{lane}".encode("utf-8")).digest()
+    return int.from_bytes(h[:8], "big") & 0x3FFFFFFF
+
+
+def build_bank(bin_path: Path, out_path: Path, *, g01_count_per_lane: int = 800) -> dict:
+    # Load historical v1.2 opening hashes to avoid reusing v1.2 confirmation pools on large lanes
+    v12_bank_p = RUN12 / "attempt-5/C03/raw/bank.json"
+    v12_hashes: dict[str, set[str]] = {l: set() for l in ALL_LANES}
+    if v12_bank_p.is_file():
+        vb = json.loads(v12_bank_p.read_text())
+        for l in ALL_LANES:
+            for role in ("exploration", "confirmation"):
+                for _k, mvs in vb.get(l, {}).get(role, {}).items():
+                    v12_hashes[l].add(opening_canonical_hash(l, mvs))
+
+    roles = {
+        "dev_pilot": ("quartz-v1.3/dev/pilot-c08", 64),
+        "v01_search": ("quartz-v1.3/confirm/v01-search-scope", 192),
+        "g01_p8": ("quartz-v1.3/confirm/g01-p8-joint-k1", g01_count_per_lane),
+        "g03_thesis": ("quartz-v1.3/confirm/g03-thesis-k1", 128),
+    }
+    bank: dict[str, dict[str, list[dict]]] = {r: {} for r in roles}
+    audit: dict[str, dict] = {}
+    for lane in ALL_LANES:
+        seen_large: set[str] = set(v12_hashes[lane]) if lane not in ("tictactoe", "gravity_connect4") else set()
+        finite_note = lane in ("tictactoe", "gravity_connect4")
+        lane_aud = {"finite_small_pool": finite_note, "v12_excluded": len(seen_large), "roles": {}}
+        for role, (ns, need) in roles.items():
+            # Oversample to allow filtering duplicates on large lanes
+            raw_ops = sample_openings_from_server(bin_path, lane, min(2048, need if finite_note else max(need * 2, 512)), _seed_u64(ns, lane))
+            chosen = []
+            local_seen = set()
+            for op in raw_ops:
+                h = opening_canonical_hash(lane, op["moves"])
+                op["opening_hash"] = h
+                if finite_note:
+                    chosen.append(op)
+                else:
+                    if h in seen_large or h in local_seen:
+                        continue
+                    local_seen.add(h)
+                    chosen.append(op)
+                if len(chosen) >= need:
+                    break
+            # If a medium lane (e.g. othello6) couldn't supply enough strictly unique 2-ply openings, cycle deterministically & document
+            if len(chosen) < need:
+                lane_aud["roles"][role] = {"unique_available": len(chosen), "requested": need, "cycled": True}
+                base = list(chosen) if chosen else raw_ops
+                idx = 0
+                while len(chosen) < need:
+                    cp = dict(base[idx % len(base)])
+                    cp["pair_id"] = len(chosen)
+                    chosen.append(cp)
+                    idx += 1
+            else:
+                lane_aud["roles"][role] = {"unique_available": len(chosen), "requested": need, "cycled": False}
+            if not finite_note:
+                seen_large.update(local_seen)
+            bank[role][lane] = chosen
+        audit[lane] = lane_aud
+
+    # Cross-check zero overlap between v01_search and g01_p8 on non-cycled large lanes
+    intersections = {}
+    for lane in ALL_LANES:
+        a = {o["opening_hash"] for o in bank["v01_search"][lane]}
+        b = {o["opening_hash"] for o in bank["g01_p8"][lane]}
+        intersections[lane] = len(a & b)
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps({"schema": "quartz_v13_opening_bank/1", "audit": audit, "v01_vs_g01_intersection": intersections, "bank": bank}, separators=(",", ":")) + "\n")
+    return {"path": str(out_path), "sha256": hashlib.sha256(out_path.read_bytes()).hexdigest(), "audit": audit, "v01_vs_g01_intersection": intersections}
+
+
+if __name__ == "__main__":
+    bp = Path(sys.argv[1])
+    op = Path(sys.argv[2])
+    cnt = int(sys.argv[3]) if len(sys.argv) > 3 else 800
+    res = build_bank(bp, op, g01_count_per_lane=cnt)
+    print(json.dumps({"sha256": res["sha256"], "intersections": res["v01_vs_g01_intersection"]}))

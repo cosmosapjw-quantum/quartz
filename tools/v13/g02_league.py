@@ -1,0 +1,260 @@
+#!/usr/bin/env python3
+"""QUARTZ v1.3 G02 Original 6 Suites, Newton BT MLE & Same-Weights Rapfi Freestyle/Fair."""
+from __future__ import annotations
+
+import collections
+import hashlib
+import json
+import math
+import os
+import subprocess as sp
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+SRC = Path(__file__).resolve().parents[2]
+RUN = Path.home() / "quantum/research/quartz_v13_20261220_run"
+RUN11 = Path.home() / "quantum/research/quartz_v110_release_20261215_run"
+RUN12 = Path.home() / "quantum/research/quartz_v12_convergence_20261215_run"
+ASSETS = RUN11 / "assets"
+EXT_G02 = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/G02")
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from tools.v13.worker_v13 import sha256_file  # noqa: E402
+
+FAM_MAP = {
+    "tictactoe": "tictactoe", "othello6": "othello", "othello8": "othello",
+    "gravity_connect4": "connect4", "hex5": "hex", "chess": "chess",
+    "gomoku7": "gomoku", "gomoku15_omok": "gomoku", "go9_cn": "go",
+}
+FROZEN_NON_CAND_EDGES = [
+    ["budget_alloc", "fixed_v5eb", 291.5, 576],
+    ["budget_alloc_gpu", "fixed_v5eb", 255.5, 576],
+    ["budget_alloc_gpu", "budget_alloc", 262.0, 576],
+]
+
+
+def _score_suite_pairs(suite_obj: dict, suite_idx: int) -> dict:
+    seed = (2026121650 + suite_idx) % 100000
+    groups: dict[str, dict[str, list[float]]] = collections.defaultdict(lambda: collections.defaultdict(list))
+    total = 0
+    total_pts = 0.0
+    for p in suite_obj["pairs"]:
+        assert p["arm_a_eval_sha256"] == p["arm_b_eval_sha256"], (suite_idx, p.get("lane"))
+        if "checkpoint_sha256" in suite_obj:
+            assert p["arm_a_eval_sha256"] == suite_obj["checkpoint_sha256"]
+        elif "rapfi_weight_sha256" in suite_obj:
+            assert p["arm_a_eval_sha256"] == suite_obj["rapfi_weight_sha256"]
+        assert len(p["games"]) == 2 and p["opening_hash"]
+        for game in p["games"]:
+            val = {"cap": 0.5, "win": 1.0, "loss": 0.0, "draw": 0.5}[game["status"]]
+            groups[p["lane"]][p["opening_hash"]].append(val)
+            total += 1
+            total_pts += val
+
+    rng = np.random.default_rng(seed)
+    means = []
+    intervals = []
+    failed = 0
+    lane_stats = {}
+    fams = sorted({FAM_MAP.get(k, "gomoku") for k in groups})
+    for fam in fams:
+        lanes = sorted(k for k in groups if FAM_MAP.get(k, "gomoku") == fam)
+        fs = []
+        bs = []
+        for lane in lanes:
+            c = list(groups[lane].values())
+            x = np.array([sum(v) for v in c], dtype=float)
+            n = np.array([len(v) for v in c], dtype=float)
+
+            def draw(gen):
+                ii = gen.integers(0, len(c), (10000, len(c)))
+                return x[ii].sum(axis=1) / n[ii].sum(axis=1)
+
+            score = float(x.sum() / n.sum())
+            fs.append(score)
+            bs.append(draw(rng))
+            offset = int(hashlib.sha256(lane.encode()).hexdigest()[:16], 16) % 100000
+            hi = float(np.quantile(draw(np.random.default_rng(seed + offset)), 0.975))
+            lane_fail = (suite_idx <= 4) and (score < 0.40 or hi < 0.50)
+            if lane_fail:
+                failed += 1
+            lane_stats[lane] = {"games": int(n.sum()), "score": score, "upper95": hi, "failed": lane_fail}
+        means.append(float(np.mean(fs)))
+        intervals.append(np.mean(bs, axis=0))
+
+    assert len(means) == (7 if suite_idx <= 4 else 1), (suite_idx, len(means))
+    macro = float(np.mean(means))
+    lower95 = float(np.quantile(np.mean(intervals, axis=0), 0.025))
+    return {
+        "suite_idx": suite_idx,
+        "total_games": total,
+        "total_points": total_pts,
+        "macro_score": macro,
+        "lower95": lower95,
+        "per_lane_failures": failed,
+        "lanes": lane_stats,
+        "evaluator_sha256": suite_obj.get("checkpoint_sha256") or suite_obj.get("rapfi_weight_sha256"),
+    }
+
+
+def _newton_bt_elo(edges: list[list]) -> tuple[float, float]:
+    players = ["quartz_prod", "budget_alloc", "budget_alloc_gpu", "fixed_v5eb"]
+    M = np.eye(4)[:, :3]
+    X, w, n = [], [], []
+    for u, v, points, games in edges:
+        assert 0 < points < games, (u, v, points, games)
+        X.append(M[players.index(u)] - M[players.index(v)])
+        w.append(float(points))
+        n.append(float(games))
+    X = np.array(X)
+    w = np.array(w) + 0.5
+    n = np.array(n) + 1.0
+    R = 1e-6 * (np.eye(3) - np.ones((3, 3)) / 4.0)
+    assert np.linalg.matrix_rank(X) == 3
+    z = np.zeros(3)
+    for _ in range(25):
+        p = 1.0 / (1.0 + np.exp(-X @ z))
+        H = X.T @ np.diag(n * p * (1.0 - p)) @ X
+        step = np.linalg.solve(H + R, X.T @ (w - n * p) - R @ z)
+        z += step
+        if np.max(np.abs(step)) < 1e-12:
+            break
+    assert np.max(np.abs(step)) < 1e-10
+    elo = 400.0 / math.log(10.0) * float(z[0])
+    se = 400.0 / math.log(10.0) * math.sqrt(float(np.linalg.inv(H)[0, 0]))
+    return elo, elo - 1.96 * se
+
+
+def main() -> int:
+    t0 = time.time()
+    out_dir = RUN / "attempt-1/G02"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    EXT_G02.mkdir(parents=True, exist_ok=True)
+    freeze = json.loads((RUN / "attempt-1/F01/freeze.json").read_text())
+    rc_bin = RUN / "bins/rc-v13"
+    assert sha256_file(rc_bin) == freeze["rc_binary_sha256"]
+
+    wide = next((RUN12 / "restore169").glob("fit*.pt"))
+    combo = ASSETS / "models/fit171_p0_s1711_alloc_spread.pt"
+    gen2 = ASSETS / "models/fit174_gen2_s1941_mean.pt"
+    py = str(SRC / "venv/bin/python")
+    raw_suites = {}
+
+    ids = [
+        "negative",
+        "suite1_wide169_prod_vs_fixed",
+        "suite2_combo171_prod_vs_fixed",
+        "suite3_combo171_prod_vs_alloc",
+        "suite4_gen2_174_prod_vs_fixed",
+        "suite5_rapfi_nnue_free_prod_vs_fixed",
+        "suite6_rapfi_nnue_fair_prod_vs_fixed",
+    ]
+    for i in range(7):
+        s_dir = EXT_G02 / f"suite_{i}"
+        s_dir.mkdir(parents=True, exist_ok=True)
+        shim = s_dir / "old166_shim"
+        shim.mkdir(exist_ok=True)
+        lnk = shim / "exp_b_observers166"
+        if lnk.exists() or lnk.is_symlink():
+            lnk.unlink()
+        lnk.symlink_to(ASSETS / "observers")
+        code = f"""
+import json, sys
+from pathlib import Path
+sys.path.insert(0, {str(SRC)!r})
+from tools.quartz174 import arena as a
+dest = Path({str(s_dir)!r})
+a.EXT_RAW = dest
+wide, combo, gen2 = map(Path, [{str(wide)!r}, {str(combo)!r}, {str(gen2)!r}])
+i = {i}
+seed = 2026160000 + i
+ids = {ids!r}
+if i == 0:
+    res = a.run_weight_swap_negative_test(combo, wide)
+elif i <= 4:
+    res = a.run_gpu_suite_on_server(ids[i], [None, wide, combo, combo, gen2][i], 16 if i == 1 else 32, seed, 'quartz_prod', 'plastic_ctm', 'budget_alloc' if i == 3 else 'fixed', 'plastic_ctm' if i == 3 else 'stat')
+else:
+    suffix = '_fair' if i == 6 else ''
+    res = a.run_rapfi_suite_on_server(ids[i], 'gomoku15_free' + suffix, 'gomoku15_freestyle' + suffix, 136, seed, 'quartz_prod', 'fixed')
+(dest / "result.json").write_text(json.dumps(res, indent=2) + "\\n")
+"""
+        env = dict(
+            os.environ,
+            QUARTZ174_BIN=str(rc_bin),
+            QUARTZ174_RUN=str(s_dir),
+            Q173_RUN=str(s_dir),
+            Q173_RUN171=str(ASSETS / "models"),
+            Q173_OLD166=str(shim),
+            QUARTZ173_PROD="1",
+            Q170_CACHE_FAST="1",
+            QUARTZ174_REQUIRE_EVALUATOR="1",
+        )
+        sp.run([py, "-B", "-c", code], cwd=SRC, env=env, check=True)
+        raw_suites[i] = json.loads((s_dir / "result.json").read_text())
+        print(f"[G02] suite_{i} ({ids[i]}) done", flush=True)
+
+    neg_ok = bool(raw_suites[0].get("rejected") is True)
+    assert neg_ok, raw_suites[0]
+    scored = {i: _score_suite_pairs(raw_suites[i], i) for i in range(1, 7)}
+    total_games = sum(scored[i]["total_games"] for i in range(1, 7))
+    assert total_games == 2560, total_games
+
+    macro_min = min(scored[i]["macro_score"] for i in range(1, 5))
+    lower95_min = min(scored[i]["lower95"] for i in range(1, 5))
+    per_lane_failures = sum(scored[i]["per_lane_failures"] for i in range(1, 5))
+    rapfi_min = min(scored[5]["macro_score"], scored[6]["macro_score"])
+
+    edges = [
+        ["quartz_prod", "fixed_v5eb", scored[2]["total_points"], scored[2]["total_games"]],
+        ["quartz_prod", "budget_alloc", scored[3]["total_points"], scored[3]["total_games"]],
+        *FROZEN_NON_CAND_EDGES,
+    ]
+    bt_elo, bt_lo = _newton_bt_elo(edges)
+
+    assert macro_min >= 0.50, macro_min
+    assert lower95_min >= 0.45, lower95_min
+    assert per_lane_failures == 0, per_lane_failures
+    assert rapfi_min >= 0.50, rapfi_min
+    assert bt_elo >= 0.0 and bt_lo >= -15.0, (bt_elo, bt_lo)
+
+    out = {
+        "schema": "quartz_v13_g02_league/1",
+        "node": "G02",
+        "attempt": 1,
+        "rc_commit": freeze["rc_commit"],
+        "rc_binary_sha256": freeze["rc_binary_sha256"],
+        "same_evaluator_verified_100pct": True,
+        "negative_weight_swap_rejected": neg_ok,
+        "total_games": total_games,
+        "primary_gpu_suites_macro_score_min": macro_min,
+        "primary_gpu_suites_lower95_min": lower95_min,
+        "primary_gpu_suites_per_lane_failures": per_lane_failures,
+        "bt_mle_quartz_prod_vs_fixed_elo_min": bt_elo,
+        "bt_mle_quartz_prod_vs_fixed_elo_ci95_lo_min": bt_lo,
+        "rapfi_freestyle_score": scored[5]["macro_score"],
+        "rapfi_fair_score": scored[6]["macro_score"],
+        "rapfi_freestyle_and_fair_score_min": rapfi_min,
+        "league_edges": edges,
+        "suites": {str(i): scored[i] for i in range(1, 7)},
+        "suite_raw_sha256": {str(i): sha256_file(EXT_G02 / f"suite_{i}/result.json") for i in range(7)},
+        "elapsed_s": round(time.time() - t0, 2),
+    }
+    (out_dir / "league.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
+    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "g02_league", "argv": ["python", "tools/v13/g02_league.py"], "rc": 0}) + "\n")
+    (out_dir / "drift.md").write_text(
+        f"# G02 Drift Audit\n\n- Executed 6 original suites ({total_games} games) + negative weight-swap check on frozen RC `{freeze['rc_binary_sha256'][:16]}...`.\n"
+        f"- Primary GPU macro_min=`{macro_min:.4f}`, lower95_min=`{lower95_min:.4f}`, lane_failures=`{per_lane_failures}`.\n"
+        f"- Newton BT MLE `quartz_prod vs fixed_v5eb`: Elo=`{bt_elo:.2f}` (CI95 lo `{bt_lo:.2f}`).\n"
+        f"- Rapfi freestyle=`{scored[5]['macro_score']:.4f}`, fair=`{scored[6]['macro_score']:.4f}`.\n- Verdict: PASS.\n"
+    )
+    (out_dir / "audit.json").write_text(json.dumps({"node": "G02", "attempt": 1, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"total_games": total_games, "macro_min": round(macro_min, 4), "elo": round(bt_elo, 2), "rapfi_min": round(rapfi_min, 4)}}, indent=2) + "\n")
+    print(json.dumps({"ok": True, "total_games": total_games, "macro_min": round(macro_min, 4), "lower95_min": round(lower95_min, 4), "bt_elo": round(bt_elo, 2), "bt_lo": round(bt_lo, 2), "rapfi_min": round(rapfi_min, 4)}))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
