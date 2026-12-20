@@ -1,0 +1,56 @@
+{
+  "fixtures": [
+    {
+      "L": "12/25",
+      "id": "FALS-SCORE-EXACT-TIE",
+      "independent_prod": 40.00000000000006,
+      "pass_strict_gt_048": false
+    },
+    {
+      "U": "1/20",
+      "id": "FALS-TAIL-EXACT-TIE",
+      "pass_le_005": true
+    },
+    {
+      "U": 0.183776869721,
+      "id": "FALS-UNDERPOWERED-192",
+      "must_reject": true
+    },
+    {
+      "gain_net_fast": 0.0099,
+      "gain_net_slow": -0.01,
+      "id": "FALS-SLOW-PREDICTOR"
+    },
+    {
+      "id": "FALS-BAD-DENOMINATOR-COUNTS",
+      "rejected": 5,
+      "total": 5
+    },
+    {
+      "U_burst": 0.039268791093,
+      "U_spread": 0.039172802617,
+      "id": "FALS-CORRELATED-BURST",
+      "same_total_d": 600
+    },
+    {
+      "expected_h": 0.0,
+      "frob2": 0.0,
+      "id": "FALS-CAP-ZERO-NORM"
+    },
+    {
+      "id": "FALS-ORACLE-LEAK",
+      "rule": "reject non-terminal z != 0, reject VOC-tightness/high-budget oracle inside runtime controller/observer"
+    },
+    {
+      "i": 6,
+      "id": "FALS-V12-1620MS-SPIKE",
+      "lane": "gomoku15_omok",
+      "prefetch0_ms": 1619.628,
+      "rtt_ms": 1620.66,
+      "source": "attempt-7/C08/raw/d174b/trial.a5LZ1tqE/2026121508-request.jsonl.gz"
+    }
+  ],
+  "independent_checks_ok": true,
+  "node": "R07",
+  "schema": "quartz_v13_falsifiers/1"
+}
