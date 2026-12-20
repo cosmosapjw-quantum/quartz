@@ -135,7 +135,7 @@ def exact_binom_p_one_sided(wins: int, n: int) -> float:
 def main() -> int:
     t0 = time.time()
     mode = sys.argv[1] if len(sys.argv) > 1 else "both"
-    freeze = json.loads((RUN / "attempt-3/F01/freeze.json").read_text())
+    freeze = json.loads((RUN / "attempt-4/F01/freeze.json").read_text())
     rc_bin = RUN / "bins/rc-v13"
     v12_bin = RUN12 / "bins/rc-v12"
     assert sha256_file(rc_bin) == freeze["rc_binary_sha256"]
@@ -318,6 +318,7 @@ def main() -> int:
         pos_enc = PlanesEncoder(rc_bin)
         try:
             g0_ev, _ = generate_p8_selfplay_panel(arm_tag="mg_eval", bin_path=rc_bin, proto_mode="v13", ctrl_mode="quartz_prod", obs_kind="plastic_ctm", net=net_g0, ckpt_path=ckpt_g0, ckpt_sha=g0_sha, key=g0_key, pos_enc=pos_enc, panel_idx=300, n_games=12, base_seed=2026190000, out_dir=data_dir4)
+            g0_ev_fix, _ = generate_p8_selfplay_panel(arm_tag="mg_eval_fixed", bin_path=rc_bin, proto_mode="v13", ctrl_mode="fixed", obs_kind="stat", net=net_g0, ckpt_path=ckpt_g0, ckpt_sha=g0_sha, key=g0_key, pos_enc=pos_enc, panel_idx=300, n_games=12, base_seed=2026190050, out_dir=data_dir4)
             g1_data, _ = generate_p8_selfplay_panel(arm_tag="mg_gen1", bin_path=rc_bin, proto_mode="v13", ctrl_mode="quartz_prod", obs_kind="plastic_ctm", net=net_g0, ckpt_path=ckpt_g0, ckpt_sha=g0_sha, key=g0_key, pos_enc=pos_enc, panel_idx=301, n_games=16, base_seed=2026191000, out_dir=data_dir4)
         finally:
             pos_enc.close()
@@ -327,7 +328,7 @@ def main() -> int:
 
         # Build leak-free Gen1 training & disjoint test batches
         g1_flat = {l: [r for g in g1_data[l] for r in g] for l in ALL_LANES}
-        ev_flat = {l: [r for g in g0_ev[l] for r in g] for l in ALL_LANES}
+        ev_flat = {l: [r for g in (g0_ev[l] + g0_ev_fix[l]) for r in g] for l in ALL_LANES}
         tr_g1_b = {l: tr174.batch(g1_flat[l]) for l in ALL_LANES}
         test_b = {}
         split_audit = {}

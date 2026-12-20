@@ -59,7 +59,7 @@ def main() -> int:
         shutil.rmtree(nvme_stage)
     nvme_stage.mkdir(parents=True, exist_ok=True)
 
-    freeze = json.loads((RUN / "attempt-3/F01/freeze.json").read_text())
+    freeze = json.loads((RUN / "attempt-4/F01/freeze.json").read_text())
     rc_bin = RUN / "bins/rc-v13"
     v12_bin = RUN12 / "bins/rc-v12"
     assert sha256_file(rc_bin) == freeze["rc_binary_sha256"]

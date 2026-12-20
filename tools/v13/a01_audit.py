@@ -37,7 +37,7 @@ def main() -> int:
     out_dir = RUN / "attempt-1/A01"
     raw = out_dir / "raw"
     raw.mkdir(parents=True, exist_ok=True)
-    freeze = _read(RUN / "attempt-3/F01/freeze.json")
+    freeze = _read(RUN / "attempt-4/F01/freeze.json")
     spec_path = SRC / "docs/production/PRODUCTION_GATES_SPEC.json"
     assert _sha(spec_path) == SPEC_PIN
     spec = _read(spec_path)

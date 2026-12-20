@@ -369,7 +369,7 @@ def main() -> int:
 
     out_dir = RUN / "attempt-1/C09"
     out_dir.mkdir(parents=True, exist_ok=True)
-    freeze = json.loads((RUN / "attempt-3/F01/freeze.json").read_text())
+    freeze = json.loads((RUN / "attempt-4/F01/freeze.json").read_text())
     rc_bin_sha = _sha(RUN / "bins/rc-v13")
     _require(rc_bin_sha == freeze["rc_binary_sha256"], "RC binary sha mismatch")
 

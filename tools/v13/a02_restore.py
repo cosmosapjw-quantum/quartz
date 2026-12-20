@@ -66,7 +66,7 @@ def main() -> int:
         alt_dir.mkdir(parents=True, exist_ok=True)
         (alt_dir / "alternates").write_text(str((SRC / common_obj).resolve() / "objects") + "\n")
 
-        for bname, exp_sha in (("research", ack["source"]), ("evidence", ack["evidence_journal"])):
+        for bname, exp_sha in (("research", ack["source"]), ("evidence", ack["evidence_body"])):
             bundle = BACKUP / f"{bname}.bundle"
             sp.run(["git", "-C", str(bare), "bundle", "verify", str(bundle)], check=True)
             heads = sp.check_output(["git", "bundle", "list-heads", str(bundle)], text=True).strip().splitlines()
@@ -79,6 +79,16 @@ def main() -> int:
             assert zf.testzip() is None
             zip_members = len(zf.namelist())
 
+        # Verify every external asset in BACKUP/ext_assets.json
+        ext_assets = json.loads((BACKUP / "ext_assets.json").read_text(encoding="utf-8"))
+        ext_assets_checked = 0
+        for kind in ("arrays", "models", "sqlite"):
+            for rel, exp_h in sorted(ext_assets.get(kind, {}).items()):
+                asset_p = BACKUP / kind / f"{exp_h}{Path(rel).suffix}"
+                assert asset_p.is_file(), f"missing external backup asset: {asset_p}"
+                assert _sha(asset_p) == exp_h, f"sha mismatch on external backup asset: {asset_p}"
+                ext_assets_checked += 1
+
         # Check sqlite integrity if present in BACKUP/sqlite
         sqlite_checked = 0
         for sq in sorted((BACKUP / "sqlite").glob("*")):
@@ -90,14 +100,42 @@ def main() -> int:
                 finally:
                     con.close()
 
-        # Verify journal_ack journal replay via check_plan.py using extracted files
+        # Extract spec & plan checker from restored research bundle (zero SRC dependency)
+        restored_src = w / "restored_src"
+        restored_src.mkdir()
+        p_spec = sp.Popen(
+            ["git", "-C", str(bare), "archive", "research", "docs/production/PRODUCTION_GATES_SPEC.json", "docs/superpowers/plans/quartz-v1.3-20261220"],
+            stdout=sp.PIPE,
+        )
+        sp.run(["tar", "-x", "-C", str(restored_src)], stdin=p_spec.stdout, check=True)
+        assert p_spec.wait() == 0
+
+        # Extract and verify latest.zip into zip_tree
+        zip_tree = w / "zip_tree"
+        zip_tree.mkdir()
+        sp.run(["unzip", "-q", str(BACKUP / "latest.zip"), "-d", str(zip_tree)], check=True)
+        zip_sums = json.loads((zip_tree / "SHA256SUMS.json").read_text(encoding="utf-8"))
+        for zrel, zsha in zip_sums.items():
+            assert _sha(zip_tree / zrel) == zsha, f"zip restore sha mismatch: {zrel}"
+
+        # Verify journal_ack journal replay via check_plan.py using restored files only
         ev_run_stub = w / "ev_run"
         ev_run_stub.mkdir()
         p_ar = sp.Popen(["git", "-C", str(bare), "archive", "evidence", "runs/v13"], stdout=sp.PIPE)
         sp.run(["tar", "-x", "-C", str(ev_run_stub), "--strip-components=2"], stdin=p_ar.stdout, check=True)
         assert p_ar.wait() == 0
+        # Overlay any files present in latest.zip that were not committed to evidence repo
+        for zrel in zip_sums:
+            dst_f = ev_run_stub / zrel
+            if not dst_f.exists():
+                dst_f.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(zip_tree / zrel, dst_f)
+        # Overlay externally anchored post-commit journal.jsonl
+        shutil.copyfile(BACKUP / "journal_ack/journal.jsonl", ev_run_stub / "journal.jsonl")
+        restored_check = restored_src / "docs/superpowers/plans/quartz-v1.3-20261220/check_plan.py"
+        restored_spec = restored_src / "docs/production/PRODUCTION_GATES_SPEC.json"
         cp_out = sp.check_output(
-            [py, "-B", str(PLAN_DIR / "check_plan.py"), "--spec", str(SRC / "docs/production/PRODUCTION_GATES_SPEC.json"), "--run", str(ev_run_stub), "--tip", ack["tip"]],
+            [py, "-B", str(restored_check), "--spec", str(restored_spec), "--run", str(ev_run_stub), "--tip", ack["tip"]],
             text=True,
         )
         cp = json.loads(cp_out)
@@ -116,7 +154,7 @@ def main() -> int:
             sp.run(["tar", "-xzf", str(pkg_dir / "quartz-release.tar.gz"), "-C", str(d)], check=True)
             sp.run(["sha256sum", "--quiet", "-c", "CHECKSUMS.txt"], cwd=d, check=True)
             sp.run(["tar", "-xf", str(d / "source/quartz-source.tar"), "-C", str(d / "tree")], check=True)
-            p_ga = sp.Popen(["git", "-C", str(SRC), "archive", exp_commit], stdout=sp.PIPE)
+            p_ga = sp.Popen(["git", "-C", str(bare), "archive", exp_commit], stdout=sp.PIPE)
             p_cmp = sp.run(["cmp", "-", str(d / "source/quartz-source.tar")], stdin=p_ga.stdout)
             assert p_ga.wait() == 0 and p_cmp.returncode == 0, f"source tar mismatch {ver}"
 
@@ -155,6 +193,7 @@ def main() -> int:
             "source": pkg["source"],
             "assets": assets_sha,
             "backup_zip_members": zip_members,
+            "ext_assets_checked": ext_assets_checked,
             "sqlite_checked": sqlite_checked,
             "restored_journal_recorded": cp["recorded"],
             "switch_sequence_binaries": [x["binary_sha256"] for x in seq],
