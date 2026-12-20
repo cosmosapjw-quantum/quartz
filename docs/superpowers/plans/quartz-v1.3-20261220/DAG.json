@@ -1,0 +1,530 @@
+{
+  "schema": "quartz.plan.v13.1",
+  "kind": "PLAN_ONLY",
+  "date_kst": "2026-12-20",
+  "target": "v1.3.0",
+  "branch": "plan/quartz-v1.3-production-20261220",
+  "base": "2cf67f9b14be72e47a03e8064bb44ad38b49ecad",
+  "base_tree": "938c625eaa6760ceb02ae44baf5a45142925b7f5",
+  "evidence": "6b5e39c087e3ac155cb41a7057f0ebf5df9a7d7b",
+  "spec": "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c",
+  "games_tree": "36d090d84773438951f7cb7b832c2a0d17d426d8",
+  "joint": {
+    "clock": "wall",
+    "io": "bin_io_fast_unix",
+    "budget_scope": "request",
+    "budget_us": 8000,
+    "budget_reserve_us": 1250,
+    "hard_budget": true,
+    "require_evaluator": true,
+    "models": [
+      "Combo171",
+      "Gen2-174"
+    ],
+    "loads": [
+      "low",
+      "shared"
+    ],
+    "strict_score_lcb_gt": 0.48,
+    "per_lane_p95_us_max": 8000,
+    "per_lane_exceedance_ucb_max": 0.05,
+    "candidate_gt100ms_count_max": 0,
+    "alpha": "0.05/(k*(k+1)), k starts at 1"
+  },
+  "families": {
+    "ttt": [
+      "tictactoe"
+    ],
+    "othello": [
+      "othello6",
+      "othello8"
+    ],
+    "connect4": [
+      "gravity_connect4"
+    ],
+    "hex": [
+      "hex5"
+    ],
+    "chess": [
+      "chess"
+    ],
+    "gomoku": [
+      "gomoku7",
+      "gomoku15_omok"
+    ],
+    "go": [
+      "go9_cn"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "N00",
+      "parents": [],
+      "title": "배포 기준점과 복구",
+      "work": "태그·바이너리·모델·규격·evidence를 대조한다. v1.1 부모, 누락 journal, arrays, 81 fits를 포함해 독립 복원한다.",
+      "output": "inventory.json",
+      "check": "빈 경로에서 v1.2 서버 API와 실제 GPU smoke를 재현하고 복원 목록의 SHA를 전수 확인한다.",
+      "repair": "N00"
+    },
+    {
+      "id": "N01",
+      "parents": [
+        "N00"
+      ],
+      "title": "감사 재계산과 동기",
+      "work": "시작 README부터 THESIS P1–P4, Origin165–174와 RC까지 계보를 작성한다. A01/P02 및 30개 receipt, 극단 RTT와 학습 오차를 raw에서 재산출한다.",
+      "output": "baseline.json",
+      "check": "1,200개 해시·51개 조항·5개 불변조건의 차이를 해소한다. 실패·철회·서로 다른 scope를 보존한다.",
+      "repair": "N00"
+    },
+    {
+      "id": "R01",
+      "parents": [
+        "N01"
+      ],
+      "title": "추정 대상과 반증",
+      "work": "각 주장의 모집단·분모·노출·대조군·허용 손실·검정 방향·다중성·재시도 비용을 등록한다.",
+      "output": "estimands.json",
+      "check": "직접 대국, Fixed, Gomoku7 원목표, 학습, 실시간, 구현 효율의 성공조건을 구별한다.",
+      "repair": "R01"
+    },
+    {
+      "id": "R02",
+      "parents": [
+        "R01"
+      ],
+      "title": "계보와 문헌",
+      "work": "origin 이력, Foundry, 수동 후보, AutoSim KB, 음성 결과를 원전 가정·코드 소비자에 연결한다.",
+      "output": "lineage.jsonl",
+      "check": "전체 ID 차집합·중복·누락 근거를 제시하고 철회 C14와 C14R, S와 F를 구별한다.",
+      "repair": "R02"
+    },
+    {
+      "id": "R03",
+      "parents": [
+        "R02"
+      ],
+      "title": "root risk 유도",
+      "work": "잠재 행동가치와 정보집합에서 조건부 기대 손실을 유도하고 후속 계산의 상호작용을 계산한다.",
+      "output": "risk.md",
+      "check": "유한 사례로 손실 부호·단위·동점·정지·상보성 반례를 정확 계산한다.",
+      "repair": "R03"
+    },
+    {
+      "id": "R04",
+      "parents": [
+        "R03"
+      ],
+      "title": "시간과 검열",
+      "work": "초기 평가·필수 첫 블록·선택 블록·회신을 겹치지 않게 모델링한다. 취소·검열과 자기상관을 포함한다.",
+      "output": "latency.md",
+      "check": "조건부 상계의 가정, 확률 합산 증명, 한계 반례 및 규격상 불가능한 보장을 명시한다.",
+      "repair": "R04"
+    },
+    {
+      "id": "R05",
+      "parents": [
+        "R04"
+      ],
+      "title": "인지·제어 가설",
+      "work": "기대 제어가치와 증거 누적을 가설로 바꾼다. 정적 불확실성과 순서 의존 예측을 분리한다.",
+      "output": "cognition.md",
+      "check": "동일 분산·상이한 민감도 쌍, 순서 섞기와 observer 차단에서 구분되는 예측을 제시한다.",
+      "repair": "R03"
+    },
+    {
+      "id": "R06",
+      "parents": [
+        "R05"
+      ],
+      "title": "실패 요소의 재조합",
+      "work": "부모별 보존 요소와 제거 요소를 적는다. 비용·위험·관측·학습 축에서 독립 자식과 조합 자식을 만든다.",
+      "output": "mutations.jsonl",
+      "check": "중복 검색과 신규 기전 기록, 부모 회귀, 주효과·상호작용 판별 실험이 있다.",
+      "repair": "R02"
+    },
+    {
+      "id": "R07",
+      "parents": [
+        "R06"
+      ],
+      "title": "반례 및 검산",
+      "work": "정확 산술, 작은 트리와 과거 지연 진단에 반례를 주입한다. 다른 구현으로 결과를 다시 계산한다.",
+      "output": "falsifiers.json",
+      "check": "느린 예측기, 상관된 지연, 고정 denominator 누락, 오라클 누수를 적발하고 실패 사례를 fixture로 남긴다.",
+      "repair": "R03"
+    },
+    {
+      "id": "R08",
+      "parents": [
+        "R07"
+      ],
+      "title": "통계·검정력·자원",
+      "work": "ARENA 및 LEARNING의 블록·패널 검정, 표본 규모 선택 함수, 재표집·실패 처리와 시간·디스크 예산을 설계한다.",
+      "output": "design.json",
+      "check": "귀무 경계·교란·희소 사건을 모의검정하고 허용 오차와 검정력 미달 시 결정을 고정한다.",
+      "repair": "R01"
+    },
+    {
+      "id": "R09",
+      "parents": [
+        "R08"
+      ],
+      "title": "수식과 구현 계약",
+      "work": "기호별 타입·단위·관측시점·소비 함수·실패 반환·테스트를 연결한다. 공개 API와 진단 경로를 분리한다.",
+      "output": "traceability.tsv",
+      "check": "모든 과학 명제에 계산식, fixture, 코드 경로, 반증과 해제 실험이 있다.",
+      "repair": "R03"
+    },
+    {
+      "id": "R10",
+      "parents": [
+        "R09"
+      ],
+      "title": "이론 잠금",
+      "work": "R01–09·원 규격·추가 관문·데이터 분리·후보 선택·검정력 함수와 보정 규칙을 사전에 고정한다.",
+      "output": "theory.lock.json",
+      "check": "독립 해시 대조. 파일럿으로 정할 수 있는 항목을 열거하고 그 외 사후 조정을 거부한다.",
+      "repair": "R01"
+    },
+    {
+      "id": "C01",
+      "parents": [
+        "R10"
+      ],
+      "title": "실패 테스트 선행",
+      "work": "별도 브랜치와 재현 환경에서 1.62초 지연 모사, 양쪽 방문확률 누락, 평가기 교란, 잘못된 학습 캐시를 재현한다.",
+      "output": "red.json",
+      "check": "잘못된 동작으로 실패한 테스트 로그를 남긴다. 기존 v1.2에서 이미 막는 사례는 음성 대조로 유지한다.",
+      "repair": "C01"
+    },
+    {
+      "id": "C02",
+      "parents": [
+        "C01"
+      ],
+      "title": "실행 소유권과 재개",
+      "work": "실행 ID, 자원 lease, 시드 분할·디스크 예측·checkpoint, 구조화된 증거 및 ACK 검사를 구현한다.",
+      "output": "environment.json",
+      "check": "중간 강제 종료·손상·다른 PID 점유 시 중복 실행과 미완료 승격이 없다.",
+      "repair": "C02"
+    },
+    {
+      "id": "C03",
+      "parents": [
+        "C02"
+      ],
+      "title": "증거 검사기",
+      "work": "실험 명세에서 예정된 요청과 대국 목록을 만든다. 일대일 결합·단위·관점·digest·검열·종국을 검사한다.",
+      "output": "schema.json",
+      "check": "누락·중복·가짜 PASS·NaN·오래된 모델·미종국·시간 역전·비용 누락·오염된 split을 모두 거부한다.",
+      "repair": "C03"
+    },
+    {
+      "id": "C04",
+      "parents": [
+        "C03"
+      ],
+      "title": "관측 경로",
+      "work": "DEADLINE에 따라 client, Rust, worker, device 구간과 queue를 동일 ID로 추적한다. 정상 wall 경로와 virtual 경로를 분리한다.",
+      "output": "traces.json",
+      "check": "9개 lane 양 모델에서 clock 범위·중첩·측정 오버헤드를 검사한다. 로깅 off에서 동일 입력을 대조한다.",
+      "repair": "C04"
+    },
+    {
+      "id": "C05",
+      "parents": [
+        "C04"
+      ],
+      "title": "대국·학습 어댑터",
+      "work": "비교 양쪽의 binary, 실제 evaluator 호출, 입력·출력, TT·observer 초기화, 학습 캐시 키를 추적한다. 모든 로컬 보조 스크립트를 버전 관리한다.",
+      "output": "adapters.json",
+      "check": "3ms 하드코딩·기존 checkpoint alias·n_games 단독 캐시·타 scope 합산이 거부된다. tiny game과 GPU 호출이 왕복한다.",
+      "repair": "C03"
+    },
+    {
+      "id": "D01",
+      "parents": [
+        "C04"
+      ],
+      "title": "긴 지연 분해",
+      "work": "저부하와 정해진 공유 부하에서 과거 극단 trace를 재생하고 구간별 지연·경합을 독립적으로 주입한다.",
+      "output": "attribution.json",
+      "check": "시간 잔차, 재현 가능한 원인과 미식별 구간을 분리한다. v1.2와 같은 입력에서 주입 구간을 바르게 지목한다.",
+      "repair": "C04"
+    },
+    {
+      "id": "D02",
+      "parents": [
+        "D01",
+        "C05"
+      ],
+      "title": "기한과 연결 격리",
+      "work": "실측 병목을 최소 변경으로 수리한다. 요청별 기한 전파, 늦은 응답 격리, 취소 복구, 종료비용을 구현한다.",
+      "output": "transport.json",
+      "check": "서버·worker 경계에서 이전 응답·TT 오염·고아 요청·무한 대기가 없다. 필수 evaluator·첫 블록과 기본 API를 지킨다.",
+      "repair": "D01"
+    },
+    {
+      "id": "D03",
+      "parents": [
+        "D02"
+      ],
+      "title": "장애 시퀀스",
+      "work": "DEADLINE의 지연, 부분 프레임, 재시작, 과부하와 회복 시험을 반복한다. 장시간 RSS·FD·queue를 추적한다.",
+      "output": "faults.json",
+      "check": "오답 성공·stale commit·미회수 자원이 0이다. 주입 실패는 정상 확증과 격리해 전수 공개한다.",
+      "repair": "D02"
+    },
+    {
+      "id": "M01",
+      "parents": [
+        "C05"
+      ],
+      "title": "MathHarness 갱신",
+      "work": "철회·상관·환경·실패 원인을 반영해 과거 기록으로 proposal weight를 재구성한다. 동결 가중치 대조군을 둔다.",
+      "output": "weights.json",
+      "check": "재접수·별칭·철회 후 replay가 멱등이다. 실패 비용과 부정적 효과를 보존하고 확증 데이터를 읽지 않는다.",
+      "repair": "R02"
+    },
+    {
+      "id": "M02",
+      "parents": [
+        "M01",
+        "D01"
+      ],
+      "title": "AutoSim 원생 비교",
+      "work": "구 36×8 CPU 데이터 실패를 재생한다. 신규 GPU trace의 서로 다른 분할에서 잔차 기반 자식과 단순 대조를 실행한다.",
+      "output": "autosim.jsonl",
+      "check": "원생 KB 부모·자식, 예측 시점·검열, 비용·꼬리 손실·해제 실험을 기록한다. 미채택 사유도 유효한 연구 결과다.",
+      "repair": "M01"
+    },
+    {
+      "id": "M03",
+      "parents": [
+        "M02",
+        "D03"
+      ],
+      "title": "수학적 예산 배분",
+      "work": "동일 transport 위에서 정적 정책, 분석적 정책, 허용된 예측기 입력을 각각 연결한다. 위험·비용 관측을 교란한다.",
+      "output": "controller.json",
+      "check": "실제 Rust 결정 경로와 자원 변화, B-off 동등성, 입력 이상 복구를 검증한다. 이득이 없으면 단순 경로를 유지한다.",
+      "repair": "D02"
+    },
+    {
+      "id": "L01",
+      "parents": [
+        "C05"
+      ],
+      "title": "학습 표본 감사",
+      "work": "v1.2 raw에서 바둑·Connect4 관점·합법수·타깃·분포를 추적한다. 게임 간 공통 인코더와 패널 분리기를 검증한다.",
+      "output": "panels.json",
+      "check": "거울·색교대·중복 상태·후손·미래 결과 누수 fixture와 CE 정규화 오류를 검출한다.",
+      "repair": "C05"
+    },
+    {
+      "id": "L02",
+      "parents": [
+        "L01",
+        "M03"
+      ],
+      "title": "관측기와 평가기 실험",
+      "work": "LEARNING에 따라 CPU 피드백과 GPU QCN·Transformer·SE를 분리해 실제 CUDA 훈련과 추론, 제거 실험을 한다.",
+      "output": "architectures.json",
+      "check": "구조별 파라미터·비용·OOM·무효 결과를 공개한다. 배포 두 모델을 임의 교체하지 않는다.",
+      "repair": "L01"
+    },
+    {
+      "id": "M04",
+      "parents": [
+        "M03",
+        "L02"
+      ],
+      "title": "후보 제거 실험",
+      "work": "구현·controller·observer·모형 효과를 분해한다. 동일 시간과 동일 평가 횟수로 실측하고 개발자료로만 Pareto 선택한다.",
+      "output": "ablation.json",
+      "check": "효과가 없는 요소는 기본 경로에서 빼고 실패 자식을 보존한다. 새 정책이 탈락해도 수리된 transport를 검사한다.",
+      "repair": "M03"
+    },
+    {
+      "id": "C06",
+      "parents": [
+        "M04",
+        "L02"
+      ],
+      "title": "개발 회귀",
+      "work": "Rust release·Foundry·Python 전체, API 1.1, 메모리·캐시·관측기·빌드 재현 검사를 수행한다.",
+      "output": "regression.json",
+      "check": "원 규격의 통과 수·무시 목록·코드 경로를 대조한다. 필터 성공이나 fixture 대체를 거부한다.",
+      "repair": "C01"
+    },
+    {
+      "id": "C07",
+      "parents": [
+        "C06"
+      ],
+      "title": "과학적 동등성",
+      "work": "9개 lane 고정 입력, 양 모델 virtual clock, 8종 외부 어댑터와 추가 가용 엔진, 규칙·관점·TT·정확 regret을 검증한다.",
+      "output": "parity.json",
+      "check": "변경 분류 A와 B-off는 결과 필드가 일치한다. B-on은 적법성·비용·결정 차이를 별도 검사한다.",
+      "repair": "C05"
+    },
+    {
+      "id": "C08",
+      "parents": [
+        "C07"
+      ],
+      "title": "실측 파일럿",
+      "work": "저·공유 부하 교차, 4개 P8 층, 원 search, 훈련 패널을 개발셋에서 돌린다. 표본 크기·검정력·ETA·디스크를 계산한다.",
+      "output": "pilot.json",
+      "check": "오버헤드와 병목을 해소한 뒤 독립 확증이 가능해야 한다. 샘플 부족을 성공으로 기록하지 않는다.",
+      "repair": "D01"
+    },
+    {
+      "id": "F01",
+      "parents": [
+        "C08"
+      ],
+      "title": "확증 대상 고정",
+      "work": "버전·API·빌드 입력을 먼저 확정한다. 단일 RC의 commit과 바이너리·평가기·관측기, 확증 표본·부하·분석기·k를 봉인한다.",
+      "output": "freeze.json",
+      "check": "사전 규칙으로 산출한 표본수와 SHA를 불변 evidence에 게시한다. 예약 ID와 기존 노출의 충돌이 없다.",
+      "repair": "R10"
+    },
+    {
+      "id": "V01",
+      "parents": [
+        "F01"
+      ],
+      "title": "RC 재실행",
+      "work": "깨끗한 RC에서 C06–C07과 D03, C08의 원 규격 검사 및 기존 search 대국을 재실행한다. 공동 P8 확증셋은 쓰지 않는다.",
+      "output": "compat.json",
+      "check": "회귀·재현·게임·VRAM·API 실패 0, 기존 search와 P8 결과 분리. 승인표 전용 근거가 남는다.",
+      "repair": "C06"
+    },
+    {
+      "id": "G01",
+      "parents": [
+        "V01"
+      ],
+      "title": "P8 공동 확증",
+      "work": "ARENA의 두 모델 × 두 부하로 동일 프로필 v1.3 대 v1.2를 대국한다. 같은 수에서 왕복시간과 결과를 결합한다.",
+      "output": "joint.json",
+      "check": "네 층 모두 점수 하한 >0.48, 각 lane p95 ≤8ms와 초과율 상한 ≤5%, 극단·무효 사건 기준을 함께 충족한다.",
+      "repair": "D01"
+    },
+    {
+      "id": "G02",
+      "parents": [
+        "V01"
+      ],
+      "title": "독립 Fixed·Rapfi",
+      "work": "원 6개 suite, Fixed와의 동등 evaluator 실험 및 Rapfi freestyle·fair, BT 분석을 수행한다.",
+      "output": "league.json",
+      "check": "G_PROD_06 대국 조항 전부 충족. evaluator 다름, 분리 graph, 미종국을 검사한다.",
+      "repair": "C05"
+    },
+    {
+      "id": "G03",
+      "parents": [
+        "V01"
+      ],
+      "title": "원 연구 명제",
+      "work": "같은 모델의 A1 대비 Gomoku7 단기 예산 비용·대국, 작은 문제의 정확 regret과 O1–O6·오프라인 지표를 시험한다.",
+      "output": "thesis.json",
+      "check": "P1–P4를 개별 판정한다. 30%와 질 보존이 함께 확인될 때만 P2 지지. 비지지 결과도 기록한다.",
+      "repair": "R03"
+    },
+    {
+      "id": "L03",
+      "parents": [
+        "V01"
+      ],
+      "title": "생성기 교차 검증",
+      "work": "같은 초기화로 v1.2·동결 RC 생성기 데이터를 훈련한다. Fixed 및 호환 가능한 v1.1은 별도 대조한다. 같은 상태수·시간·학습비용을 나눠 비교한다.",
+      "output": "fits.jsonl",
+      "check": "실제 GPU fit과 체크포인트, 학습곡선, 패널별 MSE·CE·보정·비용 및 부정적 결과를 보존한다.",
+      "repair": "L01"
+    },
+    {
+      "id": "L04",
+      "parents": [
+        "L03"
+      ],
+      "title": "다세대 및 피해 평가",
+      "work": "원 Gen0→Gen2 7군 개입을 반복하고 바둑·Connect4·정책 CE와 다중성 보정 효과를 재검산한다.",
+      "output": "multigen.json",
+      "check": "G_PROD_06 필수 학습 조항 통과. 선택 연구의 기각·미결 가중치와 효과 주장은 배포에서 제외한다.",
+      "repair": "L01"
+    },
+    {
+      "id": "C09",
+      "parents": [
+        "G01",
+        "G02",
+        "G03",
+        "L04"
+      ],
+      "title": "독립 재분석",
+      "work": "후보 생성기와 분리된 코드로 raw join·통계·표본·비용과 철회 ledger를 재계산한다. 손상된 승인표로 역검사한다.",
+      "output": "review.json",
+      "check": "P0·P1 0건, 모든 원자료 및 RC 해시 일치, 불확실·기각 주장 격리, 반증 주입 성공.",
+      "repair": "C03"
+    },
+    {
+      "id": "C10",
+      "parents": [
+        "C09"
+      ],
+      "title": "배포물 조립",
+      "work": "F01의 정확한 소스·바이너리로 SBOM·라이선스·제한사항·설치·복구·근거를 담은 패키지를 만든다.",
+      "output": "package.json",
+      "check": "내외부 manifest가 검증되고 런타임이 고정본과 일치한다. 문서 변경도 RC 커밋에 사후 삽입하지 않는다.",
+      "repair": "F01"
+    },
+    {
+      "id": "A01",
+      "parents": [
+        "C10"
+      ],
+      "title": "독립 승인 감사",
+      "work": "빈 공간에서 두 번 재빌드하고 원 규격·추가 관문을 소스부터 해시·연산자·표본까지 재판정한다.",
+      "output": "approval.json",
+      "check": "5개 불변조건, 8개 gate 51개 조항, v1.3 필수 관문 모두 충족. 위조·누락·과거 원용을 거부한다.",
+      "repair": "C09"
+    },
+    {
+      "id": "A02",
+      "parents": [
+        "A01"
+      ],
+      "title": "복구와 롤백",
+      "work": "독립 백업에서 작업본 없이 복구한다. RC 설치→v1.2 복귀→RC 재전환하며 실제 GPU와 기존 클라이언트로 검증한다.",
+      "output": "restore.json",
+      "check": "서버와 모델·API·checksum 일치, journal·배열·원생 KB 복구 후 RC_VERIFIED를 기록한다.",
+      "repair": "C10"
+    },
+    {
+      "id": "P01",
+      "parents": [
+        "A02"
+      ],
+      "title": "정식 게시",
+      "work": "직접 배포 지시와 승인 SHA를 확인하고 새 release 브랜치, annotated tag, draft·자산을 점검해 정식 전환한다.",
+      "output": "publish.json",
+      "check": "원격 peeled SHA, 자산, 공개 상태가 일치한다. 부분 성공은 조회 후 누락만 재개한다.",
+      "repair": "A02"
+    },
+    {
+      "id": "P02",
+      "parents": [
+        "P01"
+      ],
+      "title": "배포 후 검증",
+      "work": "새 경로에서 GitHub 자산을 다시 내려받고 무결성·API·GPU smoke·롤백을 확인한다. 최종 증거와 복구 ACK를 닫는다.",
+      "output": "postrelease.json",
+      "check": "원격 게시·재다운로드·최종 journal 백업·복구 모두 검증한 경우에만 RELEASE_VERIFIED를 보고한다.",
+      "repair": "P01"
+    }
+  ]
+}
