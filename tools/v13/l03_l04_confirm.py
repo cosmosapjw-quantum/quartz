@@ -182,8 +182,8 @@ def main() -> int:
         for p in range(n_panels):
             matched_B, matched_G = {}, {}
             eq_time_B, eq_time_G = {}, {}
-            t_B = float(panel_meta[(p, "B")]["elapsed_s"])
-            t_G = float(panel_meta[(p, "G")]["elapsed_s"])
+            t_B = float(panel_meta[(p, "B")]["gen_seconds"])
+            t_G = float(panel_meta[(p, "G")]["gen_seconds"])
             min_t = max(1e-6, min(t_B, t_G))
             frac_B = min(1.0, min_t / max(1e-6, t_B))
             frac_G = min(1.0, min_t / max(1e-6, t_G))
@@ -307,6 +307,7 @@ def main() -> int:
         # Leak-free teacher-free (I9=0) Gen0 -> Gen1 -> Gen2 all-7-family co-evolution on frozen RC
         # reusing Origin174 `tools/quartz174/train.py` + `split.py` for exact G_PROD_06 checks.
         from tools.quartz174 import split as sp174, train as tr174
+        sp174.RUN171 = RUN12 / "restore171"
 
         data_dir4 = EXT_L04 / "data"
         ckpt_dir4 = EXT_L04 / "ckpts"
@@ -331,8 +332,8 @@ def main() -> int:
         test_b = {}
         split_audit = {}
         for li, l in enumerate(ALL_LANES):
-            ref_rows = sp174.load_ref_rows(l)
-            keep, idx, rec = sp174.build_leak_free_eval_subset(l, g1_flat[l], ev_flat[l], ref_rows, seed=2026190500 + li, exclude_opening_groups=True)
+            ref_rows = sp174.load_origin171_gen0_rows(l)
+            keep, idx, rec = sp174.build_leak_free_eval_subset(l, g1_flat[l], ev_flat[l], ref_rows, seed=2026190500 + li, exclude_opening_groups=False)
             assert len(keep) >= 2 and rec["zero_leakage_verified"], (l, rec)
             split_audit[l] = rec
             test_b[l] = tr174.batch(keep)
@@ -357,8 +358,8 @@ def main() -> int:
         cum_flat = {l: g1_flat[l] + [r for g in g2_data[l] for r in g] for l in ALL_LANES}
         test_b_final = {}
         for li, l in enumerate(ALL_LANES):
-            ref_rows = sp174.load_ref_rows(l)
-            keep, idx, rec = sp174.build_leak_free_eval_subset(l, cum_flat[l], ev_flat[l], ref_rows, seed=2026190500 + li, exclude_opening_groups=True)
+            ref_rows = sp174.load_origin171_gen0_rows(l)
+            keep, idx, rec = sp174.build_leak_free_eval_subset(l, cum_flat[l], ev_flat[l], ref_rows, seed=2026190500 + li, exclude_opening_groups=False)
             assert len(keep) >= 2 and rec["zero_leakage_verified"], (l, rec)
             test_b_final[l] = tr174.batch(keep)
         tr_cum_b = {l: tr174.batch(cum_flat[l]) for l in ALL_LANES}

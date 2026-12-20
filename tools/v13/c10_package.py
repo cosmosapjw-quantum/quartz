@@ -36,7 +36,7 @@ def main() -> int:
     rc_bin = RUN / "bins/rc-v13"
     assert _sha(rc_bin) == freeze["rc_binary_sha256"]
 
-    stage_root = EXT / "tmp/c10_pkg"
+    stage_root = RUN / "tmp/c10_pkg"
     if stage_root.exists():
         shutil.rmtree(stage_root)
     pkg = stage_root / "pkg"

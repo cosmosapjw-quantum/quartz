@@ -46,8 +46,8 @@ def main() -> int:
     assert commit == freeze["rc_commit"] and binary == freeze["rc_binary_sha256"]
     assert not _git("status", "--porcelain", "--untracked-files=no")
 
-    # 1. Fresh two-directory clean rebuild check on /mnt/extdrive/tmp
-    rb_dir = EXT / "tmp/a01_rebuild"
+    # 1. Fresh two-directory clean rebuild check on NVMe RUN/tmp (avoids fuseblk HDD bottleneck; deleted immediately)
+    rb_dir = RUN / "tmp/a01_rebuild"
     if rb_dir.exists():
         shutil.rmtree(rb_dir)
     sp.run(["bash", str(SRC / "tools/release/clean_rebuild_check.sh"), commit, str(rb_dir), binary], cwd=SRC, check=True)

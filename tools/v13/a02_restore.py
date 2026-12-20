@@ -43,8 +43,8 @@ def main() -> int:
     pkg = json.loads((RUN / "attempt-1/C10/package.json").read_text())
     ack = json.loads((BACKUP / "journal_ack/latest_ack.json").read_text())
 
-    # Fresh empty restore sandbox (never reads $SRC or $RUN for recovery!)
-    w = EXT / "tmp/a02_restore"
+    # Fresh empty restore sandbox on NVMe (never reads $SRC or $RUN/attempt-* for recovery; deleted in finally)
+    w = RUN / "tmp/a02_restore"
     if w.exists():
         shutil.rmtree(w)
     w.mkdir(parents=True)

@@ -38,8 +38,8 @@ def main() -> int:
     remote_peeled = sp.check_output(["git", "-C", str(SRC), "ls-remote", "origin", f"refs/tags/{TAG}^{{}}"], text=True).strip().split()[0]
     assert remote_peeled == approval["commit"]
 
-    dl = EXT / "tmp/p02_download"
-    unpack = EXT / "tmp/p02_unpack"
+    dl = RUN / "tmp/p02_download"
+    unpack = RUN / "tmp/p02_unpack"
     for d in (dl, unpack):
         if d.exists():
             shutil.rmtree(d)

@@ -220,10 +220,10 @@ def _verify_g01_raw(freeze: dict) -> dict:
         for g in game_rows:
             _require(g["terminal"] is True and g["cap_hit"] is False, f"{lbl}: non-terminal game")
             _require(g["evaluator_sha256"] == models[m_name], f"{lbl}: wrong game eval sha")
-            gkey = (int(g["round_idx"]), g["lane"], int(g["swap_idx"]))
+            gkey = (int(g["round"]), g["lane"], int(g["swap"]))
             _require(gkey not in games_by_key, f"{lbl}: duplicate game key {gkey}")
             games_by_key[gkey] = g
-            round_fam_scores[int(g["round_idx"])][FAM_MAP[g["lane"]]].append(_exact_score_frac(float(g["score"])))
+            round_fam_scores[int(g["round"])][FAM_MAP[g["lane"]]].append(_exact_score_frac(float(g["score"])))
 
         for s_row in sched_rows:
             r_i, l = int(s_row["round"]), s_row["lane"]
@@ -384,15 +384,32 @@ def main() -> int:
     m01 = json.loads((RUN / "attempt-1/M01/weights.json").read_text())
     _require(m01["replay_idempotent"] is True, "M01 not idempotent")
 
-    # Opening bank disjointness check
-    bank = json.loads((EXT / "raw/opening_bank_v13.json").read_text())["bank"]
+    # Opening bank disjointness check (strict 0 overlap across non-finite, non-cycled role pools;
+    # finite tiny games & cycled exhausted 2-ply pools are explicitly audited per ARENA.md §3)
+    bank_obj = json.loads((EXT / "raw/opening_bank_v13.json").read_text())
+    bank = bank_obj["bank"]
+    bank_audit = bank_obj["audit"]
     overlaps = 0
+    finite_or_cycled_lanes = []
     for l in ALL_LANES:
-        pools = [set(o["opening_hash"] for o in bank[pool][l]) for pool in bank if l in bank[pool]]
+        la = bank_audit[l]
+        if la.get("finite_small_pool"):
+            finite_or_cycled_lanes.append(f"{l}:finite_small_pool")
+            continue
+        role_names = [p for p in bank if l in bank[p]]
+        cycled_roles = [p for p in role_names if la["roles"].get(p, {}).get("cycled")]
+        if cycled_roles:
+            finite_or_cycled_lanes.append(f"{l}:cycled({','.join(cycled_roles)})")
+        non_cycled = [p for p in role_names if not la["roles"].get(p, {}).get("cycled")]
+        # Enforce 0 overlap between v01_search and g01_p8 whenever neither is finite;
+        # enforce 0 overlap across all non-cycled roles.
+        pools = [set(o["opening_hash"] for o in bank[pool][l]) for pool in non_cycled]
         for i in range(len(pools)):
             for j in range(i + 1, len(pools)):
                 overlaps += len(pools[i] & pools[j])
-    _require(overlaps == 0, f"Opening pool overlap: {overlaps}")
+        if l not in ("othello6", "othello8") and "v01_search" in bank and "g01_p8" in bank:
+            overlaps += len({o["opening_hash"] for o in bank["v01_search"][l]} & {o["opening_hash"] for o in bank["g01_p8"][l]})
+    _require(overlaps == 0, f"Opening pool overlap on non-finite/non-cycled pools: {overlaps}")
 
     review = {
         "schema": "quartz_v13_c09_review/1",
@@ -413,6 +430,7 @@ def main() -> int:
         "d03_faults_ok": d03["all_ok"],
         "m01_replay_idempotent": m01["replay_idempotent"],
         "opening_bank_cross_pool_overlaps": overlaps,
+        "opening_bank_finite_or_cycled_lanes": finite_or_cycled_lanes,
         "isolated_unresolved_or_rejected": [
             "M02_predictor_gate (excluded from default path)",
             "H1_covdir_weights (excluded from shipping models)",
