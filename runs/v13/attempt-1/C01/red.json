@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "failed_tests": [
+    "FAILED tests/test_v13_red_repro.py::test_c01_unguarded_prefetch_stall_bounded",
+    "FAILED tests/test_v13_red_repro.py::test_c01_coevol_does_not_auto_mutate_weights_digest",
+    "FAILED tests/test_v13_red_repro.py::test_c01_worker_no_blocking_sendall - Ass...",
+    "FAILED tests/test_v13_red_repro.py::test_c01_train_no_hardcoded_3ms_or_ngames_only_cache",
+    "FAILED tests/test_v13_red_repro.py::test_c01_autosim_08508_failure_detected"
+  ],
+  "n_failed_reproductions": 5,
+  "negative_control_passed": true,
+  "node": "C01",
+  "red_log_sha256": "de70fcce1ffc10e84e08694780caf9c40af775e7b665c5b709173942637aefdb",
+  "reproduced_defects": [
+    "v1.2 P8 request blocked 124.48ms (prefetch0=120.59ms) on delayed Stage-0 Unix worker",
+    "coevol166.rs auto-mutates active cache weights_digest from untrusted response",
+    "worker174.py uses blocking peer.setblocking(True) sendall inside single-threaded mux loop",
+    "tools/quartz174/train.py hardcodes BUDGET_US=3000 and reuses cache by game count only",
+    "v1.2 M01 AutoSim multiplicative scale=0.8508006456 worsened MAE 84.36->105.03 us"
+  ],
+  "schema": "quartz_v13_c01_red/1",
+  "target_mode": "v12_red"
+}
