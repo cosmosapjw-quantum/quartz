@@ -1,0 +1,100 @@
+{
+  "attempt": 2,
+  "b_off_virtual_clock_mismatches": 0,
+  "binary_sha256": "74c6882644d14d675276d51bcfad08e5b6b5219ea131218ee19edfc49f745a8a",
+  "default_decision": "RETAIN_QUARTZ_PROD_PLUS_D02_DEADLINE_TRANSPORT",
+  "elapsed_s": 26.08,
+  "evaluator_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+  "fixed_overall_max_rtt_ms": 7.722,
+  "lane_stats": {
+    "chess": {
+      "fixed_mean_sims": 213.7680608365019,
+      "fixed_p95_ms": 6.769134,
+      "games": 8,
+      "mean_score_prod_vs_fixed": 0.75,
+      "prod_max_ms": 6.831873,
+      "prod_mean_sims": 227.18490566037735,
+      "prod_p95_ms": 6.621466
+    },
+    "go9_cn": {
+      "fixed_mean_sims": 182.06486486486486,
+      "fixed_p95_ms": 6.781017,
+      "games": 8,
+      "mean_score_prod_vs_fixed": 0.75,
+      "prod_max_ms": 7.035977,
+      "prod_mean_sims": 187.39271255060729,
+      "prod_p95_ms": 6.625594
+    },
+    "gomoku15_omok": {
+      "fixed_mean_sims": 64.54285714285714,
+      "fixed_p95_ms": 6.760157,
+      "games": 8,
+      "mean_score_prod_vs_fixed": 1.0,
+      "prod_max_ms": 6.914879,
+      "prod_mean_sims": 98.91666666666667,
+      "prod_p95_ms": 6.647766
+    },
+    "gomoku7": {
+      "fixed_mean_sims": 980.8888888888889,
+      "fixed_p95_ms": 7.065683,
+      "games": 8,
+      "mean_score_prod_vs_fixed": 1.0,
+      "prod_max_ms": 7.164749,
+      "prod_mean_sims": 595.5918367346939,
+      "prod_p95_ms": 6.821713
+    },
+    "gravity_connect4": {
+      "fixed_mean_sims": 1007.616,
+      "fixed_p95_ms": 4.14491,
+      "games": 8,
+      "mean_score_prod_vs_fixed": 0.375,
+      "prod_max_ms": 4.555092,
+      "prod_mean_sims": 901.4193548387096,
+      "prod_p95_ms": 4.212537
+    },
+    "hex5": {
+      "fixed_mean_sims": 1012.609756097561,
+      "fixed_p95_ms": 6.798029,
+      "games": 8,
+      "mean_score_prod_vs_fixed": 0.5,
+      "prod_max_ms": 6.938494,
+      "prod_mean_sims": 849.780487804878,
+      "prod_p95_ms": 6.722207
+    },
+    "othello6": {
+      "fixed_mean_sims": 904.5333333333333,
+      "fixed_p95_ms": 3.08351,
+      "games": 8,
+      "mean_score_prod_vs_fixed": 0.625,
+      "prod_max_ms": 3.82661,
+      "prod_mean_sims": 899.1219512195122,
+      "prod_p95_ms": 3.246236
+    },
+    "othello8": {
+      "fixed_mean_sims": 967.5932203389831,
+      "fixed_p95_ms": 4.086219,
+      "games": 8,
+      "mean_score_prod_vs_fixed": 0.5,
+      "prod_max_ms": 6.282397,
+      "prod_mean_sims": 958.3319148936171,
+      "prod_p95_ms": 4.557988
+    },
+    "tictactoe": {
+      "fixed_mean_sims": 918.0689655172414,
+      "fixed_p95_ms": 1.684925,
+      "games": 8,
+      "mean_score_prod_vs_fixed": 0.5625,
+      "prod_max_ms": 1.893658,
+      "prod_mean_sims": 500.41379310344826,
+      "prod_p95_ms": 1.829597
+    }
+  },
+  "m02_predictor_ref_kb_sha256": "e565a0973769a845f6462e179d510ecf0b48b76c4399b987ecb90035b3d97f2d",
+  "macro_score_quartz_prod_vs_fixed": 0.6428571428571429,
+  "node": "M03",
+  "perturbation_recovery_ok": true,
+  "prod_overall_max_rtt_ms": 7.164749,
+  "rationale": "Zero-tunable analytical mathematical controller + repaired QZ173 deadline propagation stays clean and avoids adding extra game-specific/predictor overhead before confirmatory gain is established.",
+  "schema": "quartz_v13_m03_controller/1",
+  "total_dev_games": 72
+}
