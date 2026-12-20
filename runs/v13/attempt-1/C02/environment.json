@@ -1,0 +1,13 @@
+{
+  "all_passed": true,
+  "attempt": 1,
+  "description": "exclusive PID lease, atomic checkpoint hash verification, HMAC disjoint seeds, external ACK check",
+  "node": "C02",
+  "schema": "quartz_v13_c02/1",
+  "ts_utc": "2026-12-20T03:35:18Z",
+  "verified_tests": [
+    "test_c02_lease_exclusive_and_release",
+    "test_c02_checkpoint_corruption_rejected_and_seed_disjoint",
+    "test_c02_external_ack_check"
+  ]
+}
