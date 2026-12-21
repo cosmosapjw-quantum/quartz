@@ -154,7 +154,7 @@ def build_bank(
         finite_note = lane in ("tictactoe", "gravity_connect4")
         lane_aud = {"finite_small_pool": finite_note, "v12_excluded": len(seen_large), "roles": {}}
         for role, (ns, need) in roles.items():
-            oversample = need if finite_note else min(8192, max(need * 5, 1024))
+            oversample = need if finite_note else min(16384, max(need * 8, 1024))
             raw_ops = sample_openings_from_server(bin_path, lane, oversample, _seed_u64(ns, lane))
             chosen = []
             local_seen = set()

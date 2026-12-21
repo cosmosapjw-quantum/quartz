@@ -286,7 +286,7 @@ def main() -> int:
     bank_meta = build_bank(
         rc_bin,
         bank_p,
-        g01_count_per_lane=1400,
+        g01_count_per_lane=1600,
         confirm_k=CONFIRM_K,
         prev_bank_paths=[
             Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13.json"),
@@ -314,14 +314,14 @@ def main() -> int:
         try:
             for lm in ("low", "shared"):
                 lbl = f"{m_name}_{lm}"
-                pilot_strata[lbl] = _run_pilot_stratum(rc_bin, v12_bin, ckpt_p, rc_w, ref_w, lm, dev_ops, 16, k_burst, raw, lbl)
+                pilot_strata[lbl] = _run_pilot_stratum(rc_bin, v12_bin, ckpt_p, rc_w, ref_w, lm, dev_ops, 32, k_burst, raw, lbl)
                 print(f"[C08 pilot] {lbl}: score={pilot_strata[lbl]['score_mean']:.4f} s/rnd={pilot_strata[lbl]['sec_per_round']} gt100={pilot_strata[lbl]['gt100ms_rc']}", flush=True)
         finally:
             rc_w.close()
             ref_w.close()
 
     # 4. 10,000-run MC joint power calculation at k=5 (1/alpha_5 = 600)
-    B_cands = (900, 950, 1000, 1100, 1200, 1250, 1300, 1400)
+    B_cands = (1200, 1300, 1400, 1500, 1600)
     mc = mc_joint_power(pilot_strata, B_candidates=B_cands, n_sim=10000, inv_alpha=INV_ALPHA_K)
     min_B_tail = max(
         math.ceil(
@@ -331,7 +331,7 @@ def main() -> int:
         for s in pilot_strata.values()
         for ls in s["lane_summary"].values()
     )
-    floor_B = max(1100, min_B_tail)
+    floor_B = max(1400, min_B_tail)
     chosen_B = None
     for cand_b in B_cands:
         if cand_b >= floor_B and mc[str(cand_b)]["combined_conservative_power"] >= 0.80:
@@ -364,7 +364,7 @@ def main() -> int:
         "opening_bank_filename": "opening_bank_v13_k5.json",
         "opening_bank_sha256": bank_meta["sha256"],
         "opening_bank_v01_g01_intersection": bank_meta["v01_vs_g01_intersection"],
-        "pilot_rounds_per_stratum": 16,
+        "pilot_rounds_per_stratum": 32,
         "M_per_1round_block": M_PER_ROUND,
         "R_blk_selected": 1,
         "B_per_stratum_recommended": chosen_B,
@@ -380,7 +380,7 @@ def main() -> int:
         f"- Calibrated `shared_load.py` (`k_burst={k_burst}`).\n"
         f"- Isolated worker cores `{WORKER_CORES}` vs arena server cores `{ARENA_CORES}` (disjoint from shared load `9` and `10,11`).\n"
         f"- Sealed 3-ply/4-ply `g02_league` role (32 distinct clusters/lane) alongside P8/search/thesis roles.\n"
-        f"- Piloted 4 P8 strata x 16 dev rounds each (64 rounds = 1,152 dev games) on repaired QZ173 (65ms mandatory root grace) vs v1.2.0 with `next_legal_count==0` draw handling.\n"
+        f"- Piloted 4 P8 strata x 32 dev rounds each (128 rounds = 2,304 dev games) on repaired QZ173 (65ms mandatory root grace) vs v1.2.0 with `next_legal_count==0` draw handling.\n"
         f"- 10,000-run MC joint power at `k=5` (`1/alpha_5=600`, `min_B_tail={min_B_tail}`) recommends `B_per_stratum={chosen_B}` (`est_g01_hours={est_g01_hours:.2f}h`).\n- Verdict: PASS.\n"
     )
     (out_dir / "audit.json").write_text(json.dumps({"node": "C08", "attempt": 5, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"strata": 4, "k_burst": k_burst, "confirmation_k": CONFIRM_K, "chosen_B": chosen_B}}, indent=2) + "\n")
