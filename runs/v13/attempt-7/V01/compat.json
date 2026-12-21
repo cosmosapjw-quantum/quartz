@@ -1,0 +1,79 @@
+{
+  "attempt": 7,
+  "c06_binary_sha256": "74c6882644d14d675276d51bcfad08e5b6b5219ea131218ee19edfc49f745a8a",
+  "c07_binary_sha256": "74c6882644d14d675276d51bcfad08e5b6b5219ea131218ee19edfc49f745a8a",
+  "d03_recheck_all_ok": true,
+  "d03_recheck_sha256": "5d328a1be631dfbc5edb3cd680b43ab74f500aabdba5bde9d3091a7f10e9deb8",
+  "elapsed_s": 1163.73,
+  "g_prod_04_search": {
+    "block0_overruns": 0,
+    "checkpoint_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+    "max_lane_p95_us": 7661.62,
+    "nvidia_smi_snapshot": "1424 MiB, 8192 MiB",
+    "peak_vram_reserved_mib": 1098.0,
+    "per_lane_p95_us": {
+      "chess": 7649.6,
+      "go9_cn": 7661.62,
+      "gomoku15_omok": 7619.13,
+      "gomoku7": 7437.3,
+      "gravity_connect4": 4365.64,
+      "hex5": 7468.22,
+      "othello6": 2892.52,
+      "othello8": 2910.51,
+      "tictactoe": 2222.74
+    },
+    "queries_gt_12ms": 0,
+    "raw_requests_sha256": "e4dab0dc9b37031f7a1fe5c92e86d8b2e643480ff53b4f5675e84209083e91df",
+    "total_queries": 432
+  },
+  "node": "V01",
+  "rc_binary_sha256": "74c6882644d14d675276d51bcfad08e5b6b5219ea131218ee19edfc49f745a8a",
+  "rc_commit": "b4ff192722a41b6c5fee411dc44a753321017eae",
+  "schema": "quartz_v13_v01_compat/1",
+  "search_direct_vs_v12": {
+    "evaluator_sha256": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+    "lanes": {
+      "chess": {
+        "games": 384,
+        "mean_score": 0.50521
+      },
+      "go9_cn": {
+        "games": 384,
+        "mean_score": 0.49219
+      },
+      "gomoku15_omok": {
+        "games": 384,
+        "mean_score": 0.4974
+      },
+      "gomoku7": {
+        "games": 384,
+        "mean_score": 0.47135
+      },
+      "gravity_connect4": {
+        "games": 384,
+        "mean_score": 0.45833
+      },
+      "hex5": {
+        "games": 384,
+        "mean_score": 0.48177
+      },
+      "othello6": {
+        "games": 384,
+        "mean_score": 0.47005
+      },
+      "othello8": {
+        "games": 384,
+        "mean_score": 0.51953
+      },
+      "tictactoe": {
+        "games": 384,
+        "mean_score": 0.51042
+      }
+    },
+    "macro_score_7fam": 0.48958,
+    "raw_games_sha256": "f8e3004d71ef7834aea899b793ea49f9c7a9a42fcfde2b4b1a6c951774e1a189",
+    "total_games": 3456
+  },
+  "separated_from_g01_p8": true,
+  "v12_binary_sha256": "d39ed07be322b1e9259f9124e55086f6769605db40041ced6024ea705325f42e"
+}
