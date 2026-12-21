@@ -72,9 +72,9 @@ def main() -> int:
     tag_obj = _ls_remote(f"refs/tags/{TAG}")
 
     # 3. Release notes
-    g01 = json.loads((RUN / "attempt-6/G01/joint.json").read_text())
-    g02 = json.loads((RUN / "attempt-4/G02/league.json").read_text())
-    g03 = json.loads((RUN / "attempt-3/G03/thesis.json").read_text())
+    g01 = json.loads((RUN / "attempt-7/G01/joint.json").read_text())
+    g02 = json.loads((RUN / "attempt-5/G02/league.json").read_text())
+    g03 = json.loads((RUN / "attempt-4/G03/thesis.json").read_text())
     d03 = json.loads((RUN / "attempt-3/D03/faults.json").read_text())
     notes_p = out_dir / "notes.md"
     notes_p.write_text(f"""# QUARTZ v1.3.0
@@ -83,7 +83,7 @@ Production release of QUARTZ `mcts_demo 1.3.0` (Server API `1.1`, backward-compa
 
 ## Key Fixes & Engineering Changes
 - **Framed Unix GPU Protocol (`QZ173B01` / `QZ173R01`)**: 48-byte headers, FNV-1a `input_order_hash`, atomic full-batch validation (eliminates silent `.zip()` truncation), protocol negotiation without silent downgrade, and explicit `evaluator_call_failed` on mandatory root failure (zero silent CPU fallback).
-- **Request-Scoped Deadline Separation (`D02`)**: Mandatory Stage-0 root uses `wire_deadline_mono_ns=0` with `poll_deadline_mono_ns=work_dl+58.25ms (65.0ms in P8, <100ms hard cap)`, while optional Stage-0 Tier-12 and mid-search PV calls propagate `work_dl-H_rem` on both poll and wire deadlines.
+- **Request-Scoped Deadline Separation (`D02`)**: Mandatory Stage-0 root uses `wire_deadline_mono_ns=0` with `poll_deadline_mono_ns=work_dl+78.25ms (85.0ms in P8, <100ms hard cap)`, while optional Stage-0 Tier-12 and mid-search PV calls propagate `work_dl-H_rem` on both poll and wire deadlines.
 - **Fault Isolation (`D03`)**: {len(d03['cases'])}/{len(d03['cases'])} repeated fault-injection scenarios + 80-cycle soak passed (`wrong_success=0`, `stale_commit=0`).
 - **Offline Encoder Helper**: Added read-only `--coevol166 planes` CLI helper (`src/games` untouched from frozen `aa2e1332`).
 - **Clean Build & Rollback**: Two-directory bit-identical rebuild (`{approval['binary']}`), zero host paths, side-by-side verified rollback to `v1.2.0` (`c78d3bc97fa0d3d388f15c37014c62583925879aae5b139bfd542adc6f141e31`).

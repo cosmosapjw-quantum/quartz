@@ -669,15 +669,13 @@ def run_multilane_server_main(
         os.replace(tmp_ready, ready_path)
 
         gc.collect()
+        gc.freeze()
         gc.disable()
         pending: list[tuple[socket.socket, Any, str, bytes, int, int, int]] = []
-        batches_since_gc = 0
         while not stop_flag:
-            events = mux.select(0.005 if not pending else 0.0)
+            events = mux.select(0.250 if not pending else 0.0)
             if not events and not pending:
-                if batches_since_gc >= 3000:
-                    gc.collect()
-                    batches_since_gc = 0
+                gc.collect(0)
                 continue
             for key, mask in events:
                 data = key.data
@@ -784,7 +782,6 @@ def run_multilane_server_main(
                 if not batch_reqs:
                     continue
                 vals, pack_ns, gpu_ns = worker.run_rows(all_rows, vectorized=True)
-                batches_since_gc += 1
                 offset = 0
                 for peer, kind, items, n_rows, ep, call_seq, t0_ns, t_recv_ns, parse_ns in batch_reqs:
                     if peer not in peers:
@@ -808,6 +805,7 @@ def run_multilane_server_main(
                         payload = encode_bin_response(int(weights_key), items, sub, [recv_ns, pack_total, gpu_ns, 0, queue_ns])
                     queue_send(peer, payload)
     finally:
+        gc.unfreeze()
         gc.enable()
         for peer in list(peers):
             drop_peer(peer)

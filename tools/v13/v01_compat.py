@@ -25,7 +25,7 @@ SRC = Path(__file__).resolve().parents[2]
 RUN = Path.home() / "quantum/research/quartz_v13_20261220_run"
 RUN12 = Path.home() / "quantum/research/quartz_v12_convergence_20261215_run"
 ASSETS = Path.home() / "quantum/research/quartz_v110_release_20261215_run/assets"
-EXT_V01 = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/V01_a8")
+EXT_V01 = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/V01_a9")
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
@@ -50,16 +50,16 @@ def _pct95(vals: list[float]) -> float:
 
 def main() -> int:
     t0 = time.time()
-    out_dir = RUN / "attempt-8/V01"
+    out_dir = RUN / "attempt-9/V01"
     raw = out_dir / "raw"
     raw.mkdir(parents=True, exist_ok=True)
     EXT_V01.mkdir(parents=True, exist_ok=True)
-    nvme_stage = RUN / "tmp/v01_a8_stage"
+    nvme_stage = RUN / "tmp/v01_a9_stage"
     if nvme_stage.exists():
         shutil.rmtree(nvme_stage)
     nvme_stage.mkdir(parents=True, exist_ok=True)
 
-    freeze = json.loads((RUN / "attempt-9/F01/freeze.json").read_text())
+    freeze = json.loads((RUN / "attempt-10/F01/freeze.json").read_text())
     rc_bin = RUN / "bins/rc-v13"
     v12_bin = RUN12 / "bins/rc-v12"
     assert sha256_file(rc_bin) == freeze["rc_binary_sha256"]
@@ -78,8 +78,8 @@ def main() -> int:
     assert d03["all_ok"] is True and d03["binary_sha256"] == freeze["rc_binary_sha256"]
 
     # Confirm C06 and C07 already verified the exact frozen RC binary SHA-256
-    c06_reg = json.loads((RUN / "attempt-3/C06/regression.json").read_text())
-    c07_par = json.loads((RUN / "attempt-3/C07/parity.json").read_text())
+    c06_reg = json.loads((RUN / "attempt-4/C06/regression.json").read_text())
+    c07_par = json.loads((RUN / "attempt-4/C07/parity.json").read_text())
     assert c06_reg["binary_sha256"] == freeze["rc_binary_sha256"], "C06 binary != F01 RC"
     assert c07_par["binary_sha256"] == freeze["rc_binary_sha256"], "C07 binary != F01 RC"
 
@@ -192,7 +192,7 @@ def main() -> int:
     out = {
         "schema": "quartz_v13_v01_compat/1",
         "node": "V01",
-        "attempt": 8,
+        "attempt": 9,
         "rc_commit": freeze["rc_commit"],
         "rc_binary_sha256": freeze["rc_binary_sha256"],
         "v12_binary_sha256": sha256_file(v12_bin),
@@ -222,14 +222,14 @@ def main() -> int:
         "elapsed_s": round(time.time() - t0, 2),
     }
     (out_dir / "compat.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
-    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "v01_compat_a8", "argv": ["python", "tools/v13/v01_compat.py"], "rc": 0}) + "\n")
+    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "v01_compat_a9", "argv": ["python", "tools/v13/v01_compat.py"], "rc": 0}) + "\n")
     (out_dir / "drift.md").write_text(
-        f"# V01 Drift Audit (attempt-8)\n\n"
+        f"# V01 Drift Audit (attempt-9)\n\n"
         f"- Clean RC binary `{freeze['rc_binary_sha256'][:16]}...` re-verified D03 fault matrix (`all_ok=true`).\n"
         f"- `G_PROD_04` standard `search` 8ms gate: `max_lane_p95_us={max_search_p95_us}`, `>12ms={search_gt12}`, `block0={search_block0}`, `VRAM={peak_vram_mib:.1f} MiB` (`{nvsmi_mem}`).\n"
         f"- Standard `search`-scope direct arena vs v1.2.0 (`Gen2-174`): `{total_games}` games, 7-family macro score `{macro_score:.4f}` (kept separate from G01 P8).\n- Verdict: PASS.\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "V01", "attempt": 8, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"g_prod_04_ok": True, "games": total_games, "macro": round(macro_score, 5), "go9_cn_cap": 900}}, indent=2) + "\n")
+    (out_dir / "audit.json").write_text(json.dumps({"node": "V01", "attempt": 9, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"g_prod_04_ok": True, "games": total_games, "macro": round(macro_score, 5), "go9_cn_cap": 900}}, indent=2) + "\n")
     print(json.dumps({"ok": True, "max_search_p95_us": max_search_p95_us, "macro_search_score": round(macro_score, 4), "vram_mib": round(peak_vram_mib, 1)}))
     return 0
 

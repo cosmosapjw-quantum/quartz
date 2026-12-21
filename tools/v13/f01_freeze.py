@@ -19,7 +19,7 @@ def _sha(p: Path) -> str:
 
 
 def main() -> int:
-    out_dir = RUN / "attempt-9/F01"
+    out_dir = RUN / "attempt-10/F01"
     out_dir.mkdir(parents=True, exist_ok=True)
     # Enforce 100% clean tracked/untracked $SRC before sealing!
     dirty = sp.check_output(["git", "-C", str(SRC), "status", "--porcelain", "--untracked-files=all"], text=True).strip()
@@ -34,7 +34,7 @@ def main() -> int:
     rb_rep = json.loads(Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/tmp/c06_rebuild/report.json").read_text())
     assert rb_rep["bit_identical"] is True and rb_rep["sha256_a"] == rc_bin_sha and rb_rep["commit"] == rc_commit
 
-    c08 = json.loads((RUN / "attempt-8/C08/pilot.json").read_text())
+    c08 = json.loads((RUN / "attempt-9/C08/pilot.json").read_text())
     l02 = json.loads((RUN / "attempt-3/L02/architectures.json").read_text())
     models = {p.name: _sha(p) for p in sorted((ASSETS / "models").glob("*.pt"))}
     observers = {p.name: _sha(p) for p in sorted((ASSETS / "observers").glob("*.bin"))}
@@ -47,7 +47,7 @@ def main() -> int:
     freeze = {
         "schema": "quartz_v13_f01_freeze/1",
         "node": "F01",
-        "attempt": 9,
+        "attempt": 10,
         "version": "1.3.0",
         "api_version": "1.1",
         "rc_commit": rc_commit,
@@ -70,10 +70,10 @@ def main() -> int:
         "R_blk": c08["R_blk_selected"],
         "B_per_stratum": B_per_stratum,
         "M_per_1round_block": c08["M_per_1round_block"],
-        "confirmation_k": 6,
-        "alpha_k6_p8": round(0.05 / 42.0, 10),
-        "learning_confirmation_k": 3,
-        "alpha_k1_learning_per_claim": round(0.025 / 12.0, 10),
+        "confirmation_k": 7,
+        "alpha_k7_p8": round(0.05 / 56.0, 10),
+        "learning_confirmation_k": 4,
+        "alpha_k1_learning_per_claim": round(0.025 / 20.0, 10),
         "frozen_learning_G": l02["selected_for_f01_confirm"]["generator_G"],
         "frozen_learning_H1": l02["selected_for_f01_confirm"]["candidate_H1"],
         "frozen_learning_H0": l02["selected_for_f01_confirm"]["baseline_H0"],
@@ -87,11 +87,11 @@ def main() -> int:
     (out_dir / "drift.md").write_text(
         f"# F01 Drift Audit\n\n"
         f"- Sealed single RC commit `{rc_commit}` and bit-identical binary `{rc_bin_sha}`.\n"
-        f"- Models (2), LOFGO observers (7), opening bank `{c08['opening_bank_filename']}` SHA `{c08['opening_bank_sha256'][:16]}...`, `k=6` (`1/alpha_6=840`), `B_per_stratum={B_per_stratum}`, `k_burst={c08['k_burst_frozen']}`.\n"
+        f"- Models (2), LOFGO observers (7), opening bank `{c08['opening_bank_filename']}` SHA `{c08['opening_bank_sha256'][:16]}...`, `k=7` (`1/alpha_7=1120`), `B_per_stratum={B_per_stratum}`, `k_burst={c08['k_burst_frozen']}`.\n"
         f"- Worker cores `{c08['worker_cpu_cores']}`, arena server cores `{c08['arena_cpu_cores']}`.\n"
         f"- No tracked source modifications permitted after F01.\n- Verdict: SEALED (`freeze.json` sha256=`{f_sha}`).\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "F01", "attempt": 9, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "rc_sha256": f_sha, "rc_commit": rc_commit}, indent=2) + "\n")
+    (out_dir / "audit.json").write_text(json.dumps({"node": "F01", "attempt": 10, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "rc_sha256": f_sha, "rc_commit": rc_commit}, indent=2) + "\n")
     print(json.dumps({"ok": True, "rc_commit": rc_commit, "rc_binary_sha256": rc_bin_sha, "rc_freeze_sha256": f_sha, "B_per_stratum": B_per_stratum}))
     return 0
 

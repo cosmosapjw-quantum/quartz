@@ -33,7 +33,7 @@ SRC = Path(__file__).resolve().parents[2]
 RUN = Path.home() / "quantum/research/quartz_v13_20261220_run"
 RUN12 = Path.home() / "quantum/research/quartz_v12_convergence_20261215_run"
 ASSETS = Path.home() / "quantum/research/quartz_v110_release_20261215_run/assets"
-EXT_G01 = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/G01_k6")
+EXT_G01 = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/G01_k7")
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
@@ -173,7 +173,7 @@ def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_op
     ready_f = s_dir / "ready.flag"
     if ready_f.exists():
         ready_f.unlink()
-    nvme_stage = RUN / "tmp/g01_k6_stage" / stratum
+    nvme_stage = RUN / "tmp/g01_k7_stage" / stratum
     if nvme_stage.exists():
         shutil.rmtree(nvme_stage)
     nvme_stage.mkdir(parents=True, exist_ok=True)
@@ -184,10 +184,10 @@ def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_op
     load_check = None
     load_proc = None
     if load_mode == "low":
-        # Wait politely for transient external compiler bursts (e.g. rustc/cargo/cc1plus) to exit before low-load check
+        # Wait politely for transient external compiler bursts (e.g. rustc/rust-lld/cc1plus) to exit before low-load check
         waited = 0
-        while waited < 900:
-            r_pg = sp.run(["pgrep", "-x", "rustc|rust-lld|cargo|cc1plus"], capture_output=True)
+        while waited < 120:
+            r_pg = sp.run(["pgrep", "-x", "rustc|rust-lld|cc1plus"], capture_output=True)
             if r_pg.returncode != 0:
                 break
             if waited == 0:
@@ -214,8 +214,8 @@ def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_op
                 break
             time.sleep(0.2)
         assert ready_f.is_file(), "shared_load failed to start"
-    w_cores = freeze.get("worker_cpu_cores", [0, 1, 2, 3, 4, 5, 6, 7, 8, 12, 13, 14, 15, 16, 17, 18, 19, 20])
-    a_cores = freeze.get("arena_cpu_cores", [2, 3, 4, 5, 6, 7, 8, 14, 15, 16, 17, 18, 19, 20])
+    w_cores = freeze.get("worker_cpu_cores", [0, 1, 2, 12, 13, 14])
+    a_cores = freeze.get("arena_cpu_cores", [3, 4, 5, 6, 7, 8, 15, 16, 17, 18, 19, 20])
     try:
         os.sched_setaffinity(0, set(a_cores))
     except OSError:
@@ -246,22 +246,9 @@ def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_op
             )
         with st_games_p.open("w", encoding="utf-8") as gf, st_sched_p.open("w", encoding="utf-8") as sf, gzip.open(st_moves_p, "wt", encoding="utf-8", compresslevel=1) as mf:
             gc.collect()
+            gc.freeze()
             gc.disable()
             for r_idx in range(B):
-                if r_idx > 0 and r_idx % 20 == 0:
-                    gf.flush(); sf.flush(); mf.flush()
-                    gc.collect()
-                    time.sleep(0.015)
-                    if load_mode == "low":
-                        waited_b = 0
-                        while waited_b < 300:
-                            rb = sp.run(["pgrep", "-f", "rustc|rust-lld|cargo test|cc1plus|rec_microphysics|verify_suite|brr_audit"], capture_output=True)
-                            if rb.returncode != 0:
-                                break
-                            if waited_b == 0:
-                                print(f"[G01 {stratum}] r={r_idx} waiting politely for external CPU burst...", flush=True)
-                            time.sleep(10.0)
-                            waited_b += 10
                 order = list(ALL_LANES)
                 rng.shuffle(order)
                 by_fam = defaultdict(list)
@@ -277,7 +264,7 @@ def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_op
                     for sw, rc_pl in swaps:
                         g, mvlogs = sess.play_game(
                             opening=op, rc_player=rc_pl,
-                            seed=2026340000 + ALL_LANES.index(lane) * 100000 + r_idx * 10 + sw,
+                            seed=2026440000 + ALL_LANES.index(lane) * 100000 + r_idx * 10 + sw,
                             budget_scope="request", budget_us=8000, budget_reserve_us=1250,
                             max_plies_cap=(900 if lane == "go9_cn" else None),
                             round_idx=r_idx, pair_idx=r_idx, swap_idx=sw, stratum=stratum, trial_id=f"g01_k{k}",
@@ -312,8 +299,10 @@ def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_op
                 round_scores.append(float(np.mean([np.mean(vs) for vs in by_fam.values()])))
                 if (r_idx + 1) % 50 == 0 or r_idx + 1 == B:
                     gf.flush(); sf.flush(); mf.flush()
+                    gc.collect(0)
                     print(f"[G01 {stratum}] round {r_idx + 1}/{B} mean_score={np.mean(round_scores):.4f} gt100_rc={rc_gt100} ({time.monotonic() - t0:.0f}s)", flush=True)
     finally:
+        gc.unfreeze()
         gc.enable()
         gc.collect()
         for sess in sessions.values():
@@ -386,10 +375,10 @@ def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_op
 
 
 def main() -> int:
-    out_dir = RUN / "attempt-6/G01"
+    out_dir = RUN / "attempt-7/G01"
     out_dir.mkdir(parents=True, exist_ok=True)
     EXT_G01.mkdir(parents=True, exist_ok=True)
-    freeze = json.loads((RUN / "attempt-9/F01/freeze.json").read_text())
+    freeze = json.loads((RUN / "attempt-10/F01/freeze.json").read_text())
     rc_bin = RUN / "bins/rc-v13"
     v12_bin = RUN12 / "bins/rc-v12"
     assert sha256_file(rc_bin) == freeze["rc_binary_sha256"]
@@ -425,7 +414,7 @@ def main() -> int:
             try:
                 for pi, op in enumerate(g01_ops[lane][:16]):
                     for sw, rc_pl in enumerate((1, -1)):
-                        g, _ = sess.play_game(opening=op, rc_player=rc_pl, seed=2026150000 + li * 100 + pi * 10 + sw, rc_ctrl="quartz_prod", ref_ctrl="fixed", budget_scope="request", budget_us=8000, budget_reserve_us=1250, max_plies_cap=(900 if lane == "go9_cn" else None), pair_idx=pi, swap_idx=sw, stratum="diag_pf")
+                        g, _ = sess.play_game(opening=op, rc_player=rc_pl, seed=2026450000 + li * 100 + pi * 10 + sw, rc_ctrl="quartz_prod", ref_ctrl="fixed", budget_scope="request", budget_us=8000, budget_reserve_us=1250, max_plies_cap=(900 if lane == "go9_cn" else None), pair_idx=pi, swap_idx=sw, stratum="diag_pf")
                         sc.append(g["score"])
             finally:
                 sess.close()
@@ -438,7 +427,7 @@ def main() -> int:
     out = {
         "schema": "quartz_v13_g01_joint/1",
         "node": "G01",
-        "attempt": 6,
+        "attempt": 7,
         "rc_commit": freeze["rc_commit"],
         "rc_binary_sha256": freeze["rc_binary_sha256"],
         "v12_binary_sha256": sha256_file(v12_bin),
@@ -449,14 +438,14 @@ def main() -> int:
         "diag_rc_prod_vs_fixed_16pairs": diag_pf,
     }
     (out_dir / "joint.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
-    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "g01_joint_p8_k6", "argv": ["python", "tools/v13/g01_joint_p8.py"], "rc": 0 if joint_pass else 2}) + "\n")
+    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "g01_joint_p8_k7", "argv": ["python", "tools/v13/g01_joint_p8.py"], "rc": 0 if joint_pass else 2}) + "\n")
     (out_dir / "drift.md").write_text(
-        f"# G01 Drift Audit (attempt-6, k={freeze['confirmation_k']})\n\n"
+        f"# G01 Drift Audit (attempt-7, k={freeze['confirmation_k']})\n\n"
         f"- Sealed `k={freeze['confirmation_k']}`, `B_per_stratum={freeze['B_per_stratum']}`, 4 strata (`Combo171`/`Gen2-174` x `low`/`shared`).\n"
         + "\n".join(f"- `{k2}`: pass=`{v['stratum_pass']}`, mean=`{v['score_mean']:.4f}`, L=`{v['L_e_score']:.4f}`, gt100=`{v['rc_gt100ms']}`, cap_hits=`{v['cap_hits']}`" for k2, v in strata_res.items())
         + f"\n- Joint Pass: `{joint_pass}`.\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "G01", "attempt": 6, "status": "DONE" if joint_pass else "FAILED", "p0_findings": 0 if joint_pass else 1, "p1_findings": 0, "checks": {"joint_pass": joint_pass}}, indent=2) + "\n")
+    (out_dir / "audit.json").write_text(json.dumps({"node": "G01", "attempt": 7, "status": "DONE" if joint_pass else "FAILED", "p0_findings": 0 if joint_pass else 1, "p1_findings": 0, "checks": {"joint_pass": joint_pass}}, indent=2) + "\n")
     print(json.dumps({"joint_pass": joint_pass, "strata_pass": {k2: v["stratum_pass"] for k2, v in strata_res.items()}}))
     return 0 if joint_pass else 2
 

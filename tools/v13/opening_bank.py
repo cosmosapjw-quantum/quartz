@@ -63,7 +63,7 @@ def _build_g02_league_role(
         for lane in ALL_LANES:
             depth = 3 if lane == "tictactoe" else 4
             next_pl = -1 if (depth % 2 == 1) else 1
-            rng = random.Random(f"quartz-v1.3/confirm/g02-league-k{confirm_k}-a8:{lane}")
+            rng = random.Random(f"quartz-v1.3/confirm/g02-league-k{confirm_k}-a9:{lane}")
             need = 32
             unobs: dict[str, list] = {}
             all_valid: dict[str, list] = {}
@@ -151,9 +151,9 @@ def build_bank(
 
     roles = {
         "dev_pilot": (f"quartz-v1.3/dev/pilot-c08-k{confirm_k}" if confirm_k > 1 else "quartz-v1.3/dev/pilot-c08", 64),
-        "v01_search": ("quartz-v1.3/confirm/v01-search-scope-a8", 192),
+        "v01_search": ("quartz-v1.3/confirm/v01-search-scope-a9", 192),
         "g01_p8": (f"quartz-v1.3/confirm/g01-p8-joint-k{confirm_k}", g01_count_per_lane),
-        "g03_thesis": ("quartz-v1.3/confirm/g03-thesis-a8", 128),
+        "g03_thesis": ("quartz-v1.3/confirm/g03-thesis-a9", 128),
     }
     bank: dict[str, dict[str, list[dict]]] = {r: {} for r in roles}
     audit: dict[str, dict] = {}
