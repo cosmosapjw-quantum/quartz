@@ -1,0 +1,75 @@
+{
+  "P1_P3_exact_regret": {
+    "observer_does_not_override": true,
+    "othello6_delta": 0.0,
+    "status": "SUPPORTED",
+    "tictactoe_delta": -0.03125
+  },
+  "P2_gomoku7_nn_evals_and_strength": {
+    "gpu_batch_calls_mean_fixed": 1.0,
+    "gpu_batch_calls_mean_prod": 1.991183879093199,
+    "nn_eval_ratio_mean": 1.9667284691411528,
+    "nn_eval_ratio_ucb95": 2.0142449967214047,
+    "note": "Honest test: CPU instruction savings never substituted for NN evaluation reduction.",
+    "pairs": 64,
+    "score_lcb95": 0.7590976335661948,
+    "score_mean": 0.8125,
+    "sims_mean_fixed": 1014.0119363395225,
+    "sims_mean_prod": 683.1523929471033,
+    "status": "NOT_SUPPORTED"
+  },
+  "P4_short_visit_breakdown": {
+    "gomoku7": {
+      "blocks_1": {
+        "fixed_move": 0,
+        "fixed_sims": 16,
+        "match": true,
+        "prod_move": 0,
+        "prod_sims": 16
+      },
+      "blocks_2": {
+        "fixed_move": 25,
+        "fixed_sims": 32,
+        "match": false,
+        "prod_move": 0,
+        "prod_sims": 32
+      },
+      "blocks_4": {
+        "fixed_move": 25,
+        "fixed_sims": 64,
+        "match": false,
+        "prod_move": 0,
+        "prod_sims": 64
+      }
+    },
+    "tictactoe": {
+      "blocks_1": {
+        "fixed_move": 8,
+        "fixed_sims": 16,
+        "match": true,
+        "prod_move": 8,
+        "prod_sims": 16
+      },
+      "blocks_2": {
+        "fixed_move": 8,
+        "fixed_sims": 32,
+        "match": true,
+        "prod_move": 8,
+        "prod_sims": 32
+      },
+      "blocks_4": {
+        "fixed_move": 8,
+        "fixed_sims": 64,
+        "match": true,
+        "prod_move": 8,
+        "prod_sims": 64
+      }
+    }
+  },
+  "attempt": 3,
+  "elapsed_s": 9.83,
+  "node": "G03",
+  "rc_binary_sha256": "09b2386a8388a69db069e0b10e6330c91f0c245d798044881b6e0794c8640400",
+  "rc_commit": "ce12bb0b9ce749a5a5277afb2c782d4a7bc441b5",
+  "schema": "quartz_v13_g03_thesis/1"
+}
