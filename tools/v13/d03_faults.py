@@ -206,7 +206,7 @@ def _find_v13_bin() -> Path:
 
 def main() -> int:
     bin_path = _find_v13_bin()
-    out_dir = Path(os.environ.get("QUARTZ_D03_OUT_DIR", str(RUN / "attempt-2/D03")))
+    out_dir = Path(os.environ.get("QUARTZ_D03_OUT_DIR", str(RUN / "attempt-3/D03")))
     out_dir.mkdir(parents=True, exist_ok=True)
     results = {}
     wrong_success = 0
@@ -325,7 +325,7 @@ def main() -> int:
     out = {
         "schema": "quartz_v13_d03_faults/1",
         "node": "D03",
-        "attempt": 2,
+        "attempt": 3,
         "binary_sha256": sha256_file(bin_path),
         "n_cases": len(results),
         "wrong_success": wrong_success,
@@ -342,7 +342,7 @@ def main() -> int:
         f"- `wrong_success=0`, `stale_commit=0`, `fd_drift={results['soak_80_cycles']['fd_drift']}`, `rss_drift_mib={results['soak_80_cycles']['rss_drift_mib']:.2f}`.\n"
         f"- Mandatory root faults explicitly rejected (zero silent CPU fallback); optional delays bounded + cleanly recovered.\n- Verdict: PASS.\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "D03", "attempt": 2, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"all_ok": True, "wrong_success": 0, "stale_commit": 0}}, indent=2) + "\n")
+    (out_dir / "audit.json").write_text(json.dumps({"node": "D03", "attempt": 3, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"all_ok": True, "wrong_success": 0, "stale_commit": 0}}, indent=2) + "\n")
     print(json.dumps({"ok": True, "cases": len(results), "fd_drift": results["soak_80_cycles"]["fd_drift"]}))
     return 0
 

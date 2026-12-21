@@ -155,7 +155,7 @@ def main() -> int:
     t0 = time.time()
     bin_path = _find_bin()
     bin_sha = sha256_file(bin_path)
-    out_dir = RUN / "attempt-2/D02"
+    out_dir = RUN / "attempt-3/D02"
     out_dir.mkdir(parents=True, exist_ok=True)
     ckpts = [
         ("Combo171", ASSETS / "models/fit171_p0_s1711_alloc_spread.pt"),
@@ -194,7 +194,7 @@ def main() -> int:
     transport = {
         "schema": "quartz_v13_d02_transport/1",
         "node": "D02",
-        "attempt": 2,
+        "attempt": 3,
         "binary_sha256": bin_sha,
         "n_cells": len(cells),
         "total_errors": sum(c["errors"] for c in cells),
@@ -207,7 +207,7 @@ def main() -> int:
     lat_abl = {
         "schema": "quartz_v13_d02_latency_ablation/1",
         "node": "D02",
-        "attempt": 2,
+        "attempt": 3,
         "binary_sha256": bin_sha,
         "comparisons": ablation,
     }
@@ -223,7 +223,7 @@ def main() -> int:
         f"- Verified 18/18 live GPU cells (`Combo171` & `Gen2-174` x 9 lanes): `errors=0`, `max_cell_rtt_p95_ms={max_p95}`, `max_cell_rtt_max_ms={max_rtt}`.\n"
         "- Verdict: PASS.\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "D02", "attempt": 2, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"errors": 0, "n_cells": 18, "max_p95_ms": max_p95}}, indent=2) + "\n")
+    (out_dir / "audit.json").write_text(json.dumps({"node": "D02", "attempt": 3, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"errors": 0, "n_cells": 18, "max_p95_ms": max_p95}}, indent=2) + "\n")
     print(json.dumps({"ok": True, "n_cells": len(cells), "max_p95_ms": max_p95, "max_rtt_ms": max_rtt}))
     return 0
 

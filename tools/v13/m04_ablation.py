@@ -125,7 +125,7 @@ def run_ablation_arm(
 
 def main() -> int:
     t0 = time.time()
-    out_dir = RUN / "attempt-2/M04"
+    out_dir = RUN / "attempt-3/M04"
     out_dir.mkdir(parents=True, exist_ok=True)
     v13_bin = _find_v13_bin()
     v12_bin = RUN12 / "bins/rc-v12"
@@ -144,7 +144,7 @@ def main() -> int:
     out = {
         "schema": "quartz_v13_m04_ablation/1",
         "node": "M04",
-        "attempt": 2,
+        "attempt": 3,
         "v13_binary_sha256": sha256_file(v13_bin),
         "v12_binary_sha256": sha256_file(v12_bin),
         "evaluator_sha256": sha256_file(ckpt),
@@ -160,7 +160,7 @@ def main() -> int:
         + "\n".join(f"- `{a['label']}`: games={a['games']}, macro={a['macro_score']}, p95={a['rc_p95_ms']}ms, max={a['rc_max_ms']}ms, gt8ms={a['rc_gt8ms_rate']:.4f}, sims={a['rc_mean_sims']} vs {a['ref_mean_sims']}" for a in arms)
         + "\n- Default shipping path pruned to D02 repaired QZ173 transport + mathematical `quartz_prod` + frozen models/observers.\n- Verdict: PASS.\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "M04", "attempt": 2, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"arms": len(arms)}}, indent=2) + "\n")
+    (out_dir / "audit.json").write_text(json.dumps({"node": "M04", "attempt": 3, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"arms": len(arms)}}, indent=2) + "\n")
     print(json.dumps({"ok": True, "arms": arms}))
     return 0
 

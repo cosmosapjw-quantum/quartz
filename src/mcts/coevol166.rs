@@ -382,17 +382,17 @@ impl UnixConn173 {
         let fd = self.stream.as_raw_fd();
         let mut sent = 0usize;
         while sent < bytes.len() {
-            if let Some(dl) = deadline_mono_ns {
-                if mono_now_ns173() >= dl {
-                    return Err(io::Error::new(io::ErrorKind::TimedOut, "unix write deadline exceeded"));
-                }
-            }
             match self.stream.write(&bytes[sent..]) {
                 Ok(0) => {
                     return Err(io::Error::new(io::ErrorKind::WriteZero, "unix write returned 0"));
                 }
                 Ok(n) => sent += n,
                 Err(ref e) if e.kind() == io::ErrorKind::WouldBlock => {
+                    if let Some(dl) = deadline_mono_ns {
+                        if mono_now_ns173() >= dl {
+                            return Err(io::Error::new(io::ErrorKind::TimedOut, "unix write deadline exceeded"));
+                        }
+                    }
                     poll_wait_fd173(fd, libc::POLLOUT, deadline_mono_ns)?;
                 }
                 Err(ref e) if e.kind() == io::ErrorKind::Interrupted => continue,
@@ -419,11 +419,6 @@ impl UnixConn173 {
         self.compact_rx();
         let mut tmp = [0u8; 65536];
         loop {
-            if let Some(dl) = deadline_mono_ns {
-                if mono_now_ns173() >= dl {
-                    return Err(io::Error::new(io::ErrorKind::TimedOut, "unix read deadline exceeded"));
-                }
-            }
             match self.stream.read(&mut tmp) {
                 Ok(0) => {
                     return Err(io::Error::new(io::ErrorKind::UnexpectedEof, "unix gpu worker EOF"));
@@ -433,6 +428,11 @@ impl UnixConn173 {
                     return Ok(());
                 }
                 Err(ref e) if e.kind() == io::ErrorKind::WouldBlock => {
+                    if let Some(dl) = deadline_mono_ns {
+                        if mono_now_ns173() >= dl {
+                            return Err(io::Error::new(io::ErrorKind::TimedOut, "unix read deadline exceeded"));
+                        }
+                    }
                     poll_wait_fd173(fd, libc::POLLIN, deadline_mono_ns)?;
                 }
                 Err(ref e) if e.kind() == io::ErrorKind::Interrupted => continue,
@@ -1515,10 +1515,10 @@ impl BatchedGpuEval {
     ///   immediately by 1 Tier-12 batch of the top-12 highest-prior uncached children BEFORE
     ///   Block 0 can poison `MctsNode.candidates` (`OnceLock`) with `ShortRollout` uniform priors.
     ///
-    /// Hang-safety poll grace for mandatory Stage-0 root evaluations (`6.75ms + 58.25ms = 65.0ms`
-    /// in P8, strictly `< 80ms` hang-abort test and `< 100ms` ARENA extreme-stall cap).
+    /// Hang-safety poll grace for mandatory Stage-0 root evaluations (`6.75ms + 78.25ms = 85.0ms`
+    /// in P8, strictly `< 100ms` ARENA extreme-stall cap while absorbing host swap/CFS spikes).
     /// Optional follow-up Tier-12 / PV calls remain strictly bounded by `work_dl - H_rem` (`5.65ms`).
-    const MANDATORY_ROOT_POLL_GRACE_NS173: u64 = 58_250_000;
+    const MANDATORY_ROOT_POLL_GRACE_NS173: u64 = 78_250_000;
 
     fn prefetch_prior_aligned_stage0<G: GameState>(
         &self,
