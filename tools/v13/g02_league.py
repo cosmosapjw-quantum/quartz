@@ -19,7 +19,7 @@ RUN = Path.home() / "quantum/research/quartz_v13_20261220_run"
 RUN11 = Path.home() / "quantum/research/quartz_v110_release_20261215_run"
 RUN12 = Path.home() / "quantum/research/quartz_v12_convergence_20261215_run"
 ASSETS = RUN11 / "assets"
-EXT_G02 = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/G02")
+EXT_G02 = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/G02_a2")
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
@@ -131,12 +131,13 @@ def _newton_bt_elo(edges: list[list]) -> tuple[float, float]:
 
 def main() -> int:
     t0 = time.time()
-    out_dir = RUN / "attempt-1/G02"
+    out_dir = RUN / "attempt-2/G02"
     out_dir.mkdir(parents=True, exist_ok=True)
     EXT_G02.mkdir(parents=True, exist_ok=True)
-    freeze = json.loads((RUN / "attempt-5/F01/freeze.json").read_text())
+    freeze = json.loads((RUN / "attempt-6/F01/freeze.json").read_text())
     rc_bin = RUN / "bins/rc-v13"
     assert sha256_file(rc_bin) == freeze["rc_binary_sha256"]
+    bank_path = str(Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw") / freeze["opening_bank_filename"])
 
     wide = next((RUN12 / "restore169").glob("fit*.pt"))
     combo = ASSETS / "models/fit171_p0_s1711_alloc_spread.pt"
@@ -163,13 +164,26 @@ def main() -> int:
             lnk.unlink()
         lnk.symlink_to(ASSETS / "observers")
         code = f"""
-import json, sys
+import hashlib, json, random, sys
 from pathlib import Path
 sys.path.insert(0, {str(SRC)!r})
 from tools.quartz174 import arena as a
+i = {i}
+seed = 2026160000 + i
+g02_bank = json.loads(Path({bank_path!r}).read_text())["bank"]["g02_league"]
 _OrigSrv = a.PersistentServer174
 class _SafeTermSrv(_OrigSrv):
     def send(self, q):
+        if i in (1, 2, 3, 4) and isinstance(q, dict) and q.get("cmd") == "sample_openings":
+            pool = list(g02_bank[q["lane"]])
+            random.Random(f"{{q['seed']}}/{{q['lane']}}/g02_league").shuffle(pool)
+            n_p = int(q["n_pairs"])
+            assert len(pool) >= n_p, (q["lane"], len(pool), n_p)
+            return ({{"openings": [dict(op, pair_id=idx) for idx, op in enumerate(pool[:n_p])]}}, 0.0)
+        if isinstance(q, dict) and q.get("cmd") == "move" and "seed" in q:
+            m_key = f"{{seed}}:{{q.get('game')}}:{{json.dumps(q.get('moves'), separators=(',', ':'))}}"
+            crn = (int.from_bytes(hashlib.sha256(m_key.encode()).digest()[:4], "big") & 0x7FFFFFFE) | 1
+            q = dict(q, seed=crn)
         r, dt = super().send(q)
         if isinstance(q, dict) and q.get("cmd") == "move" and isinstance(r, dict) and "error" not in r:
             if not r.get("next_is_terminal") and int(r.get("next_legal_count", 1)) == 0:
@@ -180,8 +194,6 @@ a.PersistentServer174 = _SafeTermSrv
 dest = Path({str(s_dir)!r})
 a.EXT_RAW = dest
 wide, combo, gen2 = map(Path, [{str(wide)!r}, {str(combo)!r}, {str(gen2)!r}])
-i = {i}
-seed = 2026160000 + i
 ids = {ids!r}
 if i == 0:
     res = a.run_weight_swap_negative_test(combo, wide)
@@ -243,7 +255,7 @@ _os._exit(0)
     out = {
         "schema": "quartz_v13_g02_league/1",
         "node": "G02",
-        "attempt": 1,
+        "attempt": 2,
         "rc_commit": freeze["rc_commit"],
         "rc_binary_sha256": freeze["rc_binary_sha256"],
         "same_evaluator_verified_100pct": True,
@@ -265,12 +277,12 @@ _os._exit(0)
     (out_dir / "league.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
     (out_dir / "commands.jsonl").write_text(json.dumps({"label": "g02_league", "argv": ["python", "tools/v13/g02_league.py"], "rc": 0}) + "\n")
     (out_dir / "drift.md").write_text(
-        f"# G02 Drift Audit\n\n- Executed 6 original suites ({total_games} games) + negative weight-swap check on frozen RC `{freeze['rc_binary_sha256'][:16]}...`.\n"
+        f"# G02 Drift Audit (attempt-2)\n\n- Executed 6 original suites ({total_games} games) with sealed 3-ply/4-ply `g02_league` bank & CRN swap seeds + negative weight-swap check on frozen RC `{freeze['rc_binary_sha256'][:16]}...`.\n"
         f"- Primary GPU macro_min=`{macro_min:.4f}`, lower95_min=`{lower95_min:.4f}`, lane_failures=`{per_lane_failures}`.\n"
         f"- Newton BT MLE `quartz_prod vs fixed_v5eb`: Elo=`{bt_elo:.2f}` (CI95 lo `{bt_lo:.2f}`).\n"
         f"- Rapfi freestyle=`{scored[5]['macro_score']:.4f}`, fair=`{scored[6]['macro_score']:.4f}`.\n- Verdict: PASS.\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "G02", "attempt": 1, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"total_games": total_games, "macro_min": round(macro_min, 4), "elo": round(bt_elo, 2), "rapfi_min": round(rapfi_min, 4)}}, indent=2) + "\n")
+    (out_dir / "audit.json").write_text(json.dumps({"node": "G02", "attempt": 2, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"total_games": total_games, "macro_min": round(macro_min, 4), "elo": round(bt_elo, 2), "rapfi_min": round(rapfi_min, 4)}}, indent=2) + "\n")
     print(json.dumps({"ok": True, "total_games": total_games, "macro_min": round(macro_min, 4), "lower95_min": round(lower95_min, 4), "bt_elo": round(bt_elo, 2), "bt_lo": round(bt_lo, 2), "rapfi_min": round(rapfi_min, 4)}))
     return 0
 

@@ -135,7 +135,7 @@ def exact_binom_p_one_sided(wins: int, n: int) -> float:
 def main() -> int:
     t0 = time.time()
     mode = sys.argv[1] if len(sys.argv) > 1 else "both"
-    freeze = json.loads((RUN / "attempt-5/F01/freeze.json").read_text())
+    freeze = json.loads((RUN / "attempt-6/F01/freeze.json").read_text())
     rc_bin = RUN / "bins/rc-v13"
     v12_bin = RUN12 / "bins/rc-v12"
     assert sha256_file(rc_bin) == freeze["rc_binary_sha256"]

@@ -9,6 +9,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import random
+import subprocess
 import sys
 from pathlib import Path
 
@@ -28,6 +31,80 @@ ALL_LANES = (
 def _seed_u64(ns: str, lane: str) -> int:
     h = hashlib.sha256(f"{ns}:{lane}".encode("utf-8")).digest()
     return int.from_bytes(h[:8], "big") & 0x3FFFFFFF
+
+
+def _build_g02_league_role(
+    bin_path: Path,
+    v12_hashes: dict[str, set[str]],
+    confirm_k: int,
+) -> tuple[dict[str, list[dict]], dict[str, dict]]:
+    """Generate sealed 3-ply (tictactoe) / 4-ply (others) openings disjoint from v1.2 pools."""
+    proc = subprocess.Popen(
+        [str(bin_path), "--server"],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        text=True,
+        env=dict(os.environ, QUARTZ_V12_RULES_PROBE="1", RAYON_NUM_THREADS="1"),
+    )
+    assert proc.stdin is not None and proc.stdout is not None
+
+    def legal(lane: str, moves: list) -> list:
+        proc.stdin.write(json.dumps({"cmd": "move", "game": lane, "moves": moves, "diagnostic_legal_only": True}) + "\n")
+        proc.stdin.flush()
+        r = json.loads(proc.stdout.readline())
+        if r.get("error_code") == "terminal_state" or "actions" not in r:
+            return []
+        return [name if lane == "chess" else idx for idx, (_, name) in r["actions"]]
+
+    g02_bank: dict[str, list[dict]] = {}
+    g02_audit: dict[str, dict] = {}
+    try:
+        for lane in ALL_LANES:
+            depth = 3 if lane == "tictactoe" else 4
+            next_pl = -1 if (depth % 2 == 1) else 1
+            rng = random.Random(f"quartz-v1.3/confirm/g02-league-k{confirm_k}:{lane}")
+            need = 32
+            unobs: dict[str, list] = {}
+            all_valid: dict[str, list] = {}
+            for _ in range(450):
+                mvs: list = []
+                for _d in range(depth):
+                    opts = legal(lane, mvs)
+                    if not opts:
+                        break
+                    mvs.append(rng.choice(opts))
+                if len(mvs) != depth or not legal(lane, mvs):
+                    continue
+                h = opening_canonical_hash(lane, mvs)
+                all_valid[h] = mvs
+                if h not in v12_hashes[lane] and h not in unobs:
+                    unobs[h] = mvs
+                    if len(unobs) >= need:
+                        break
+            chosen: list[tuple[str, list]] = list(unobs.items())[:need]
+            if len(chosen) < need:
+                for h, mvs in all_valid.items():
+                    if h not in unobs:
+                        chosen.append((h, mvs))
+                        if len(chosen) >= need:
+                            break
+            assert len(chosen) == need, (lane, len(unobs), len(all_valid), len(chosen))
+            g02_bank[lane] = [
+                {"pair_id": idx, "moves": mvs, "opening_hash": h, "open_plies": depth, "next_player": next_pl}
+                for idx, (h, mvs) in enumerate(chosen)
+            ]
+            g02_audit[lane] = {
+                "unique_available": len(unobs),
+                "unique_distinct_in_role": len(chosen),
+                "requested": need,
+                "cycled": len(unobs) < need,
+                "depth": depth,
+            }
+    finally:
+        proc.stdin.close()
+        proc.wait(timeout=10)
+    return g02_bank, g02_audit
 
 
 def build_bank(
@@ -136,6 +213,11 @@ def build_bank(
                 seen_in_this_bank.update(o["opening_hash"] for o in chosen)
             bank[role][lane] = chosen
         audit[lane] = lane_aud
+
+    g02_bank, g02_audit = _build_g02_league_role(bin_path, v12_hashes, confirm_k)
+    bank["g02_league"] = g02_bank
+    for lane in ALL_LANES:
+        audit[lane]["roles"]["g02_league"] = g02_audit[lane]
 
     # Cross-check zero overlap between v01_search and g01_p8 on non-cycled large lanes
     intersections = {}
