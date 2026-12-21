@@ -33,9 +33,9 @@ from tools.v13.worker_v13 import sha256_file  # noqa: E402
 
 def main() -> int:
     t0 = time.time()
-    out_dir = RUN / "attempt-1/G03"
+    out_dir = RUN / "attempt-2/G03"
     out_dir.mkdir(parents=True, exist_ok=True)
-    freeze = json.loads((RUN / "attempt-7/F01/freeze.json").read_text())
+    freeze = json.loads((RUN / "attempt-8/F01/freeze.json").read_text())
     rc_bin = RUN / "bins/rc-v13"
     assert sha256_file(rc_bin) == freeze["rc_binary_sha256"]
     ckpt = ASSETS / "models/fit171_p0_s1711_alloc_spread.pt"
@@ -113,7 +113,7 @@ def main() -> int:
     out = {
         "schema": "quartz_v13_g03_thesis/1",
         "node": "G03",
-        "attempt": 1,
+        "attempt": 2,
         "rc_commit": freeze["rc_commit"],
         "rc_binary_sha256": freeze["rc_binary_sha256"],
         "P1_P3_exact_regret": {
@@ -146,15 +146,16 @@ def main() -> int:
         f"- `P2` Gomoku7 NN evals vs strength (128 games): `{out['P2_gomoku7_nn_evals_and_strength']['status']}` (`ratio_ucb95={ratio_ucb:.3f}`, `score_mean={score_mean:.4f}`, `gpu_calls={np.mean(rc_gpu_blocks):.2f} vs {np.mean(ref_gpu_blocks):.2f}`).\n"
         f"- `P4` short-visit breakdown recorded across 4 block counts.\n- Verdict: COMPLETED_HONESTLY.\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "G03", "attempt": 1, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"p1_p3": out["P1_P3_exact_regret"]["status"], "p2": out["P2_gomoku7_nn_evals_and_strength"]["status"]}}, indent=2) + "\n")
+    (out_dir / "audit.json").write_text(json.dumps({"node": "G03", "attempt": 2, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"p1_p3": out["P1_P3_exact_regret"]["status"], "p2": out["P2_gomoku7_nn_evals_and_strength"]["status"]}}, indent=2) + "\n")
     print(json.dumps({"ok": True, "p1_p3": out["P1_P3_exact_regret"]["status"], "p2": out["P2_gomoku7_nn_evals_and_strength"]["status"], "ratio_ucb95": round(ratio_ucb, 3), "score": round(score_mean, 4)}))
     return 0
 
 
 if __name__ == "__main__":
     rc = main()
-    if "torch" in sys.modules and torch.cuda.is_initialized():
-        torch.cuda.synchronize()
+    _t = sys.modules.get("torch")
+    if _t is not None and _t.cuda.is_initialized():
+        _t.cuda.synchronize()
     sys.stdout.flush()
     sys.stderr.flush()
     os._exit(rc)

@@ -73,8 +73,8 @@ def main() -> int:
 
     # 3. Release notes
     g01 = json.loads((RUN / "attempt-5/G01/joint.json").read_text())
-    g02 = json.loads((RUN / "attempt-2/G02/league.json").read_text())
-    g03 = json.loads((RUN / "attempt-1/G03/thesis.json").read_text())
+    g02 = json.loads((RUN / "attempt-3/G02/league.json").read_text())
+    g03 = json.loads((RUN / "attempt-2/G03/thesis.json").read_text())
     d03 = json.loads((RUN / "attempt-2/D03/faults.json").read_text())
     notes_p = out_dir / "notes.md"
     notes_p.write_text(f"""# QUARTZ v1.3.0
