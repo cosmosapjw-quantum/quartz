@@ -46,7 +46,7 @@ FAM_MAP = {
 }
 M_PER_ROUND = {
     "tictactoe": 9, "othello6": 64, "othello8": 120, "gravity_connect4": 42,
-    "hex5": 25, "gomoku7": 49, "gomoku15_omok": 225, "chess": 450, "go9_cn": 900,
+    "hex5": 25, "gomoku7": 49, "gomoku15_omok": 225, "chess": 680, "go9_cn": 900,
 }
 
 
@@ -329,7 +329,7 @@ def main() -> int:
             ref_w.close()
 
     # 4. 10,000-run MC joint power calculation at k=6 (1/alpha_6 = 840)
-    B_cands = (1400, 1500, 1600, 1700)
+    B_cands = (1500, 1600, 1700, 1800, 1900, 2000)
     mc = mc_joint_power(pilot_strata, B_candidates=B_cands, n_sim=10000, inv_alpha=INV_ALPHA_K)
     min_B_tail = max(
         math.ceil(
@@ -345,7 +345,7 @@ def main() -> int:
         if cand_b >= floor_B and mc[str(cand_b)]["combined_conservative_power"] >= 0.80:
             chosen_B = cand_b
             break
-    assert chosen_B is not None, f"No B >= {floor_B} in {B_cands} achieved >=0.80 joint power at k=5: {mc}"
+    assert chosen_B is not None, f"No B >= {floor_B} in {B_cands} achieved >=0.80 joint power at k={CONFIRM_K}: {mc}"
     # Note: Check estimated wall ETA across 4 strata at chosen_B
     mean_s_per_rnd = sum(v["sec_per_round"] for v in pilot_strata.values())
     est_g01_hours = (mean_s_per_rnd * chosen_B) / 3600.0
@@ -384,14 +384,14 @@ def main() -> int:
     (out_dir / "pilot.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
     (out_dir / "commands.jsonl").write_text(json.dumps({"label": "c08_pilot_k6_a8", "argv": ["python", "tools/v13/c08_pilot.py"], "rc": 0}) + "\n")
     (out_dir / "drift.md").write_text(
-        f"# C08 Drift Audit (attempt-8, k=6, go9_cn cap=900, uncaged workers)\n\n"
+        f"# C08 Drift Audit (attempt-8, k=6, chess cap=680, go9_cn cap=900, uncaged workers)\n\n"
         f"- Calibrated `shared_load.py` (`k_burst={k_burst}`).\n"
         f"- Isolated worker cores `{WORKER_CORES}` vs arena server cores `{ARENA_CORES}` (disjoint from shared load `9` and `10,11`).\n"
         f"- Sealed 3-ply/4-ply `g02_league` role (32 distinct clusters/lane) alongside P8/search/thesis roles.\n"
-        f"- Piloted 4 P8 strata x 32 dev rounds each (128 rounds = 2,304 dev games) on repaired QZ173 (65ms mandatory root grace) vs v1.2.0 with `next_legal_count==0` draw handling.\n"
-        f"- 10,000-run MC joint power at `k=5` (`1/alpha_5=600`, `min_B_tail={min_B_tail}`) recommends `B_per_stratum={chosen_B}` (`est_g01_hours={est_g01_hours:.2f}h`).\n- Verdict: PASS.\n"
+        f"- Piloted 4 P8 strata x 32 dev rounds each (128 rounds = 2,304 dev games) on repaired QZ173 (85ms mandatory root grace) vs v1.2.0 with `next_legal_count==0` draw handling.\n"
+        f"- 10,000-run MC joint power at `k={CONFIRM_K}` (`1/alpha_{CONFIRM_K}={int(INV_ALPHA_K)}`, `min_B_tail={min_B_tail}`) recommends `B_per_stratum={chosen_B}` (`est_g01_hours={est_g01_hours:.2f}h`).\n- Verdict: PASS.\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "C08", "attempt": 8, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"strata": 4, "k_burst": k_burst, "confirmation_k": CONFIRM_K, "chosen_B": chosen_B, "go9_cn_cap": 900}}, indent=2) + "\n")
+    (out_dir / "audit.json").write_text(json.dumps({"node": "C08", "attempt": 8, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"strata": 4, "k_burst": k_burst, "confirmation_k": CONFIRM_K, "chosen_B": chosen_B, "chess_cap": 680, "go9_cn_cap": 900}}, indent=2) + "\n")
     print(json.dumps({"ok": True, "k_burst": k_burst, "chosen_B": chosen_B, "est_g01_hours": round(est_g01_hours, 2)}))
     return 0
 

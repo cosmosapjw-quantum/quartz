@@ -75,8 +75,8 @@ MAX_PLIES_CAP = {
     "hex5": 25,
     "gomoku7": 49,
     "gomoku15_omok": 225,
-    "chess": 450,
-    "go9_cn": 600,
+    "chess": 680,
+    "go9_cn": 900,
 }
 
 

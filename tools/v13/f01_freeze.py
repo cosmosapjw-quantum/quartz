@@ -87,7 +87,7 @@ def main() -> int:
     (out_dir / "drift.md").write_text(
         f"# F01 Drift Audit\n\n"
         f"- Sealed single RC commit `{rc_commit}` and bit-identical binary `{rc_bin_sha}`.\n"
-        f"- Models (2), LOFGO observers (7), opening bank `{c08['opening_bank_filename']}` SHA `{c08['opening_bank_sha256'][:16]}...`, `k=5` (`1/alpha_5=600`), `B_per_stratum={B_per_stratum}`, `k_burst={c08['k_burst_frozen']}`.\n"
+        f"- Models (2), LOFGO observers (7), opening bank `{c08['opening_bank_filename']}` SHA `{c08['opening_bank_sha256'][:16]}...`, `k=6` (`1/alpha_6=840`), `B_per_stratum={B_per_stratum}`, `k_burst={c08['k_burst_frozen']}`.\n"
         f"- Worker cores `{c08['worker_cpu_cores']}`, arena server cores `{c08['arena_cpu_cores']}`.\n"
         f"- No tracked source modifications permitted after F01.\n- Verdict: SEALED (`freeze.json` sha256=`{f_sha}`).\n"
     )
