@@ -292,10 +292,10 @@ def _verify_g01_raw(freeze: dict) -> dict:
 
 
 def _verify_v01_raw(freeze: dict) -> dict:
-    v01 = json.loads((RUN / "attempt-5/V01/compat.json").read_text())
+    v01 = json.loads((RUN / "attempt-6/V01/compat.json").read_text())
     _require(v01["rc_binary_sha256"] == freeze["rc_binary_sha256"], "V01 bin mismatch")
     _require(v01["d03_recheck_all_ok"] is True, "V01 d03 failed")
-    req_p = EXT / "raw/V01_a5/search_requests.jsonl.gz"
+    req_p = EXT / "raw/V01_a6/search_requests.jsonl.gz"
     _require(_sha(req_p) == v01["g_prod_04_search"]["raw_requests_sha256"], "V01 raw sha mismatch")
     groups = collections.defaultdict(list)
     gt12 = b0 = 0
@@ -369,7 +369,7 @@ def main() -> int:
 
     out_dir = RUN / "attempt-1/C09"
     out_dir.mkdir(parents=True, exist_ok=True)
-    freeze = json.loads((RUN / "attempt-6/F01/freeze.json").read_text())
+    freeze = json.loads((RUN / "attempt-7/F01/freeze.json").read_text())
     rc_bin_sha = _sha(RUN / "bins/rc-v13")
     _require(rc_bin_sha == freeze["rc_binary_sha256"], "RC binary sha mismatch")
 

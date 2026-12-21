@@ -114,6 +114,7 @@ def build_bank(
     g01_count_per_lane: int = 800,
     confirm_k: int = 1,
     prev_bank_paths: list[Path] | None = None,
+    prev_v01_bank_paths: list[Path] | None = None,
     prev_exposed_schedules: list[Path] | None = None,
 ) -> dict:
     # Load historical v1.2 opening hashes (and prior k<confirm_k g01_p8 hashes) to avoid reuse on large lanes
@@ -132,6 +133,13 @@ def build_bank(
                 for op_rec in pobj.get("bank", {}).get("g01_p8", {}).get(l, []):
                     h_prev = op_rec.get("opening_hash") or opening_canonical_hash(l, op_rec["moves"])
                     v12_hashes[l].add(h_prev)
+    for pb in (prev_v01_bank_paths or []):
+        if pb.is_file():
+            pobj = json.loads(pb.read_text())
+            for l in ALL_LANES:
+                for op_rec in pobj.get("bank", {}).get("v01_search", {}).get(l, []):
+                    h_prev = op_rec.get("opening_hash") or opening_canonical_hash(l, op_rec["moves"])
+                    v12_hashes[l].add(h_prev)
     for sp_p in (prev_exposed_schedules or []):
         if sp_p.is_file():
             for line in sp_p.read_text(encoding="utf-8").splitlines():
@@ -142,7 +150,7 @@ def build_bank(
 
     roles = {
         "dev_pilot": (f"quartz-v1.3/dev/pilot-c08-k{confirm_k}" if confirm_k > 1 else "quartz-v1.3/dev/pilot-c08", 64),
-        "v01_search": ("quartz-v1.3/confirm/v01-search-scope", 192),
+        "v01_search": ("quartz-v1.3/confirm/v01-search-scope-a6", 192),
         "g01_p8": (f"quartz-v1.3/confirm/g01-p8-joint-k{confirm_k}", g01_count_per_lane),
         "g03_thesis": ("quartz-v1.3/confirm/g03-thesis-k1", 128),
     }

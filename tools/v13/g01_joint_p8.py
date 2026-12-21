@@ -265,6 +265,7 @@ def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_op
                             opening=op, rc_player=rc_pl,
                             seed=2026340000 + ALL_LANES.index(lane) * 100000 + r_idx * 10 + sw,
                             budget_scope="request", budget_us=8000, budget_reserve_us=1250,
+                            max_plies_cap=(900 if lane == "go9_cn" else None),
                             round_idx=r_idx, pair_idx=r_idx, swap_idx=sw, stratum=stratum, trial_id=f"g01_k{k}",
                         )
                         if not g["terminal"] or g["cap_hit"]:
@@ -374,7 +375,7 @@ def main() -> int:
     out_dir = RUN / "attempt-5/G01"
     out_dir.mkdir(parents=True, exist_ok=True)
     EXT_G01.mkdir(parents=True, exist_ok=True)
-    freeze = json.loads((RUN / "attempt-6/F01/freeze.json").read_text())
+    freeze = json.loads((RUN / "attempt-7/F01/freeze.json").read_text())
     rc_bin = RUN / "bins/rc-v13"
     v12_bin = RUN12 / "bins/rc-v12"
     assert sha256_file(rc_bin) == freeze["rc_binary_sha256"]
@@ -410,7 +411,7 @@ def main() -> int:
             try:
                 for pi, op in enumerate(g01_ops[lane][:16]):
                     for sw, rc_pl in enumerate((1, -1)):
-                        g, _ = sess.play_game(opening=op, rc_player=rc_pl, seed=2026150000 + li * 100 + pi * 10 + sw, rc_ctrl="quartz_prod", ref_ctrl="fixed", budget_scope="request", budget_us=8000, budget_reserve_us=1250, pair_idx=pi, swap_idx=sw, stratum="diag_pf")
+                        g, _ = sess.play_game(opening=op, rc_player=rc_pl, seed=2026150000 + li * 100 + pi * 10 + sw, rc_ctrl="quartz_prod", ref_ctrl="fixed", budget_scope="request", budget_us=8000, budget_reserve_us=1250, max_plies_cap=(900 if lane == "go9_cn" else None), pair_idx=pi, swap_idx=sw, stratum="diag_pf")
                         sc.append(g["score"])
             finally:
                 sess.close()
