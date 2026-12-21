@@ -77,7 +77,7 @@ def main() -> int:
 
     # 3. Adversarial 14 audit tests + full Python pytest suite
     py = str(SRC / "venv/bin/python")
-    penv = dict(os.environ, QUARTZ_BIN=str(bin_path), QUARTZ_V13_BIN=str(bin_path), QUARTZ_TEST_TARGET_MODE="v13_green", OMP_NUM_THREADS="1", RAYON_NUM_THREADS="1")
+    penv = dict(os.environ, QUARTZ_BIN=str(bin_path), QUARTZ174_BIN=str(bin_path), QUARTZ_V13_BIN=str(bin_path), QUARTZ_TEST_TARGET_MODE="v13_green", OMP_NUM_THREADS="1", RAYON_NUM_THREADS="1")
     rc_a, txt_a = run_step("pytest_adv14", [py, "-B", "-m", "pytest", "-v", "tests/test_adversarial_audit_20261213.py"], raw / "audit14.log", env=penv)
     assert rc_a == 0, txt_a[-1000:]
     adv_passed = len(re.findall(r" PASSED", txt_a))

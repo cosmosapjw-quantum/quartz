@@ -224,8 +224,8 @@ def test_mandatory_root_expired_skipped_returns_explicit_error():
 def test_deadline_boundary_just_before_vs_after_in_tight_request():
     with tempfile.TemporaryDirectory() as td:
         sock = str(Path(td) / "tight.sock")
-        # 80ms sleep easily exceeds 6.75ms work deadline
-        stop, t, _ = _make_worker(sock, {"weights_digest": 777, "weights_sha256": "a" * 64, "protocol": "QZ173", "conn_epoch": 9}, sleep_ms=80.0)
+        # 92ms sleep exceeds 6.75ms + 78.25ms = 85.0ms mandatory-root poll grace (< 100ms cap)
+        stop, t, _ = _make_worker(sock, {"weights_digest": 777, "weights_sha256": "a" * 64, "protocol": "QZ173", "conn_epoch": 9}, sleep_ms=92.0)
         try:
             out = _send([
                 {"cmd": "configure_prod", "lane": "tictactoe", "gpu_spec": f"bin_io_fast_unix:{sock}", "observer_path": str(OBS_TTT), "require_evaluator": True, "clear_cache": True},
