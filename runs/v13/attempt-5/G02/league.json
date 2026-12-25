@@ -1,0 +1,356 @@
+{
+  "attempt": 5,
+  "bt_mle_quartz_prod_vs_fixed_elo_ci95_lo_min": 74.71676864246045,
+  "bt_mle_quartz_prod_vs_fixed_elo_min": 97.91365882095913,
+  "elapsed_s": 994.02,
+  "league_edges": [
+    [
+      "quartz_prod",
+      "fixed_v5eb",
+      362.0,
+      576
+    ],
+    [
+      "quartz_prod",
+      "budget_alloc",
+      375.5,
+      576
+    ],
+    [
+      "budget_alloc",
+      "fixed_v5eb",
+      291.5,
+      576
+    ],
+    [
+      "budget_alloc_gpu",
+      "fixed_v5eb",
+      255.5,
+      576
+    ],
+    [
+      "budget_alloc_gpu",
+      "budget_alloc",
+      262.0,
+      576
+    ]
+  ],
+  "negative_weight_swap_rejected": true,
+  "node": "G02",
+  "primary_gpu_suites_lower95_min": 0.5580357142857143,
+  "primary_gpu_suites_macro_score_min": 0.6026785714285714,
+  "primary_gpu_suites_per_lane_failures": 0,
+  "rapfi_fair_score": 0.6121323529411765,
+  "rapfi_freestyle_and_fair_score_min": 0.5680147058823529,
+  "rapfi_freestyle_score": 0.5680147058823529,
+  "rc_binary_sha256": "09b2386a8388a69db069e0b10e6330c91f0c245d798044881b6e0794c8640400",
+  "rc_commit": "146911c9a52ac7076469963dea276819c6df573e",
+  "same_evaluator_verified_100pct": true,
+  "schema": "quartz_v13_g02_league/1",
+  "suite_raw_sha256": {
+    "0": "38c72cfde26cd6beb4aa56608932db121c3edb173903aae713017fb4451e5133",
+    "1": "59f617e0348423ce0d152229829bbf8d58aaf263c777ae26fb1f454326ba6b04",
+    "2": "87297933a36105fa113e15d089e2cc8c47747ae364829cc9d08e88594b4488ee",
+    "3": "35f069df9bc00ac4bc14ba8aa66cdba10712df1c299270b68196b939d31e5948",
+    "4": "ed6133b31e1967a7f6108c007f0c5c3908773a597d966decc41bbb1e8737e9ec",
+    "5": "5e1c821fc06cb2cca94abb49c72b6a6687446cad2c93b847b8115c1ad92a1b69",
+    "6": "eb500da84ada4c2b0b1f691e82c1e5fdc81c2265082cb93cb2d5d1d80d3748ec"
+  },
+  "suites": {
+    "1": {
+      "evaluator_sha256": "4baa001f2fd34368b2dd0679221b67762382f0feb244431edb97d746e5a65413",
+      "lanes": {
+        "chess": {
+          "failed": false,
+          "games": 32,
+          "score": 0.78125,
+          "upper95": 0.890625
+        },
+        "go9_cn": {
+          "failed": false,
+          "games": 32,
+          "score": 0.453125,
+          "upper95": 0.625
+        },
+        "gomoku15_omok": {
+          "failed": false,
+          "games": 32,
+          "score": 1.0,
+          "upper95": 1.0
+        },
+        "gomoku7": {
+          "failed": false,
+          "games": 32,
+          "score": 0.96875,
+          "upper95": 1.0
+        },
+        "gravity_connect4": {
+          "failed": false,
+          "games": 32,
+          "score": 0.515625,
+          "upper95": 0.703125
+        },
+        "hex5": {
+          "failed": false,
+          "games": 32,
+          "score": 0.5,
+          "upper95": 0.625
+        },
+        "othello6": {
+          "failed": false,
+          "games": 32,
+          "score": 0.53125,
+          "upper95": 0.625
+        },
+        "othello8": {
+          "failed": false,
+          "games": 32,
+          "score": 0.40625,
+          "upper95": 0.53125
+        },
+        "tictactoe": {
+          "failed": false,
+          "games": 32,
+          "score": 0.515625,
+          "upper95": 0.546875
+        }
+      },
+      "lower95": 0.5580357142857143,
+      "macro_score": 0.6026785714285714,
+      "per_lane_failures": 0,
+      "suite_idx": 1,
+      "total_games": 288,
+      "total_points": 181.5
+    },
+    "2": {
+      "evaluator_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "lanes": {
+        "chess": {
+          "failed": false,
+          "games": 64,
+          "score": 0.828125,
+          "upper95": 0.90625
+        },
+        "go9_cn": {
+          "failed": false,
+          "games": 64,
+          "score": 0.640625,
+          "upper95": 0.75
+        },
+        "gomoku15_omok": {
+          "failed": false,
+          "games": 64,
+          "score": 0.890625,
+          "upper95": 0.953125
+        },
+        "gomoku7": {
+          "failed": false,
+          "games": 64,
+          "score": 0.875,
+          "upper95": 0.9375
+        },
+        "gravity_connect4": {
+          "failed": false,
+          "games": 64,
+          "score": 0.5703125,
+          "upper95": 0.671875
+        },
+        "hex5": {
+          "failed": false,
+          "games": 64,
+          "score": 0.421875,
+          "upper95": 0.5
+        },
+        "othello6": {
+          "failed": false,
+          "games": 64,
+          "score": 0.4921875,
+          "upper95": 0.5625
+        },
+        "othello8": {
+          "failed": false,
+          "games": 64,
+          "score": 0.4375,
+          "upper95": 0.53125
+        },
+        "tictactoe": {
+          "failed": false,
+          "games": 64,
+          "score": 0.5,
+          "upper95": 0.5
+        }
+      },
+      "lower95": 0.5870535714285714,
+      "macro_score": 0.6155133928571429,
+      "per_lane_failures": 0,
+      "suite_idx": 2,
+      "total_games": 576,
+      "total_points": 362.0
+    },
+    "3": {
+      "evaluator_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "lanes": {
+        "chess": {
+          "failed": false,
+          "games": 64,
+          "score": 0.859375,
+          "upper95": 0.9375
+        },
+        "go9_cn": {
+          "failed": false,
+          "games": 64,
+          "score": 0.71875,
+          "upper95": 0.8125
+        },
+        "gomoku15_omok": {
+          "failed": false,
+          "games": 64,
+          "score": 0.75,
+          "upper95": 0.84375
+        },
+        "gomoku7": {
+          "failed": false,
+          "games": 64,
+          "score": 0.890625,
+          "upper95": 0.953125
+        },
+        "gravity_connect4": {
+          "failed": false,
+          "games": 64,
+          "score": 0.5,
+          "upper95": 0.609375
+        },
+        "hex5": {
+          "failed": false,
+          "games": 64,
+          "score": 0.59375,
+          "upper95": 0.71875
+        },
+        "othello6": {
+          "failed": false,
+          "games": 64,
+          "score": 0.59375,
+          "upper95": 0.6640625
+        },
+        "othello8": {
+          "failed": false,
+          "games": 64,
+          "score": 0.4609375,
+          "upper95": 0.5625
+        },
+        "tictactoe": {
+          "failed": false,
+          "games": 64,
+          "score": 0.5,
+          "upper95": 0.5
+        }
+      },
+      "lower95": 0.6127232142857143,
+      "macro_score": 0.6456473214285714,
+      "per_lane_failures": 0,
+      "suite_idx": 3,
+      "total_games": 576,
+      "total_points": 375.5
+    },
+    "4": {
+      "evaluator_sha256": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+      "lanes": {
+        "chess": {
+          "failed": false,
+          "games": 64,
+          "score": 0.59375,
+          "upper95": 0.640625
+        },
+        "go9_cn": {
+          "failed": false,
+          "games": 64,
+          "score": 0.65625,
+          "upper95": 0.78125
+        },
+        "gomoku15_omok": {
+          "failed": false,
+          "games": 64,
+          "score": 0.953125,
+          "upper95": 1.0
+        },
+        "gomoku7": {
+          "failed": false,
+          "games": 64,
+          "score": 0.84375,
+          "upper95": 0.921875
+        },
+        "gravity_connect4": {
+          "failed": false,
+          "games": 64,
+          "score": 0.5234375,
+          "upper95": 0.609375
+        },
+        "hex5": {
+          "failed": false,
+          "games": 64,
+          "score": 0.625,
+          "upper95": 0.71875
+        },
+        "othello6": {
+          "failed": false,
+          "games": 64,
+          "score": 0.46875,
+          "upper95": 0.5
+        },
+        "othello8": {
+          "failed": false,
+          "games": 64,
+          "score": 0.484375,
+          "upper95": 0.5390625
+        },
+        "tictactoe": {
+          "failed": false,
+          "games": 64,
+          "score": 0.5,
+          "upper95": 0.5
+        }
+      },
+      "lower95": 0.5837053571428571,
+      "macro_score": 0.6104910714285714,
+      "per_lane_failures": 0,
+      "suite_idx": 4,
+      "total_games": 576,
+      "total_points": 361.5
+    },
+    "5": {
+      "evaluator_sha256": "6bc0d1b0ff8e1d857f7f412923cd458f38f1a435087c91ae71fec3676c23ef62",
+      "lanes": {
+        "gomoku15_free": {
+          "failed": false,
+          "games": 272,
+          "score": 0.5680147058823529,
+          "upper95": 0.6040145985401459
+        }
+      },
+      "lower95": 0.5346715328467153,
+      "macro_score": 0.5680147058823529,
+      "per_lane_failures": 0,
+      "suite_idx": 5,
+      "total_games": 272,
+      "total_points": 154.5
+    },
+    "6": {
+      "evaluator_sha256": "6bc0d1b0ff8e1d857f7f412923cd458f38f1a435087c91ae71fec3676c23ef62",
+      "lanes": {
+        "gomoku15_free_fair": {
+          "failed": false,
+          "games": 272,
+          "score": 0.6121323529411765,
+          "upper95": 0.65625
+        }
+      },
+      "lower95": 0.5680147058823529,
+      "macro_score": 0.6121323529411765,
+      "per_lane_failures": 0,
+      "suite_idx": 6,
+      "total_games": 272,
+      "total_points": 166.5
+    }
+  },
+  "total_games": 2560
+}
