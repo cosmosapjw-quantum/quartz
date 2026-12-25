@@ -72,9 +72,9 @@ def main() -> int:
     tag_obj = _ls_remote(f"refs/tags/{TAG}")
 
     # 3. Release notes
-    g01 = json.loads((RUN / "attempt-7/G01/joint.json").read_text())
-    g02 = json.loads((RUN / "attempt-5/G02/league.json").read_text())
-    g03 = json.loads((RUN / "attempt-4/G03/thesis.json").read_text())
+    g01 = json.loads((RUN / "attempt-8/G01/joint.json").read_text())
+    g02 = json.loads((RUN / "attempt-6/G02/league.json").read_text())
+    g03 = json.loads((RUN / "attempt-5/G03/thesis.json").read_text())
     d03 = json.loads((RUN / "attempt-3/D03/faults.json").read_text())
     notes_p = out_dir / "notes.md"
     notes_p.write_text(f"""# QUARTZ v1.3.0

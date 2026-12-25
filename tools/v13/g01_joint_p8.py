@@ -33,12 +33,12 @@ SRC = Path(__file__).resolve().parents[2]
 RUN = Path.home() / "quantum/research/quartz_v13_20261220_run"
 RUN12 = Path.home() / "quantum/research/quartz_v12_convergence_20261215_run"
 ASSETS = Path.home() / "quantum/research/quartz_v110_release_20261215_run/assets"
-EXT_G01 = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/G01_k7")
+EXT_G01 = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/G01_k8")
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 from tools.v13.arena_adapter import PairedArenaSession  # noqa: E402
-from tools.v13.worker_v13 import SubprocessMultiLaneWorkerV13, sha256_file  # noqa: E402
+from tools.v13.worker_v13 import SubprocessMultiLaneWorkerV13, mlock_resident_pages, sha256_file  # noqa: E402
 
 ALL_LANES = (
     "tictactoe", "othello6", "othello8", "gravity_connect4", "hex5",
@@ -173,7 +173,7 @@ def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_op
     ready_f = s_dir / "ready.flag"
     if ready_f.exists():
         ready_f.unlink()
-    nvme_stage = RUN / "tmp/g01_k7_stage" / stratum
+    nvme_stage = RUN / "tmp/g01_k8_stage" / stratum
     if nvme_stage.exists():
         shutil.rmtree(nvme_stage)
     nvme_stage.mkdir(parents=True, exist_ok=True)
@@ -184,19 +184,35 @@ def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_op
     load_check = None
     load_proc = None
     if load_mode == "low":
-        # Wait politely for transient external compiler bursts (e.g. rustc/rust-lld/cc1plus) to exit before low-load check
-        waited = 0
-        while waited < 120:
-            r_pg = sp.run(["pgrep", "-x", "rustc|rust-lld|cc1plus"], capture_output=True)
-            if r_pg.returncode != 0:
+        # Wait politely for transient external compiler/benchmark bursts to exit before low-load check
+        ext_pat = "rustc|rust-lld|cc1plus|metroflow-qim|bianchi_rustcore|fbc_highl|fbc_hq|CLIPR_Net"
+        max_retries = 1 if stratum == "Combo171_low" else 30
+        for retry in range(max_retries):
+            waited = 0
+            while waited < 120:
+                r_pg = sp.run(["pgrep", "-f", ext_pat], capture_output=True)
+                if r_pg.returncode != 0:
+                    break
+                if waited == 0:
+                    print(f"[G01 {stratum}] waiting for external burst to finish...", flush=True)
+                time.sleep(15.0)
+                waited += 15
+            load_check = check_low_load_idle(60.0)
+            if load_check["ok"]:
                 break
-            if waited == 0:
-                print(f"[G01 {stratum}] waiting for external compiler burst to finish...", flush=True)
-            time.sleep(15.0)
-            waited += 15
-        load_check = check_low_load_idle(60.0)
-        if not load_check["ok"]:
-            print(f"[G01 WARN] low-load idle check exceeded 5%: {load_check}", flush=True)
+            if stratum == "Combo171_low":
+                print(f"[G01 DEFER] pre-exposure low-load idle check failed before round 0: {load_check}", flush=True)
+                shutil.rmtree(nvme_stage, ignore_errors=True)
+                try:
+                    if s_dir.is_dir() and not any(s_dir.iterdir()):
+                        s_dir.rmdir()
+                    if EXT_G01.is_dir() and not any(EXT_G01.iterdir()):
+                        EXT_G01.rmdir()
+                except OSError:
+                    pass
+                raise SystemExit(75)
+            print(f"[G01 WAIT {retry + 1}/{max_retries}] low-load idle check not ok: {load_check}", flush=True)
+        assert load_check and load_check["ok"], f"low-load idle check failed after retries: {load_check}"
     else:
         try:
             os.sched_setaffinity(0, set(range(0, 12)))
@@ -375,10 +391,11 @@ def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_op
 
 
 def main() -> int:
-    out_dir = RUN / "attempt-7/G01"
+    mlock_resident_pages(128)
+    out_dir = RUN / "attempt-8/G01"
     out_dir.mkdir(parents=True, exist_ok=True)
     EXT_G01.mkdir(parents=True, exist_ok=True)
-    freeze = json.loads((RUN / "attempt-11/F01/freeze.json").read_text())
+    freeze = json.loads((RUN / "attempt-12/F01/freeze.json").read_text())
     rc_bin = RUN / "bins/rc-v13"
     v12_bin = RUN12 / "bins/rc-v12"
     assert sha256_file(rc_bin) == freeze["rc_binary_sha256"]
@@ -427,7 +444,7 @@ def main() -> int:
     out = {
         "schema": "quartz_v13_g01_joint/1",
         "node": "G01",
-        "attempt": 7,
+        "attempt": 8,
         "rc_commit": freeze["rc_commit"],
         "rc_binary_sha256": freeze["rc_binary_sha256"],
         "v12_binary_sha256": sha256_file(v12_bin),
@@ -438,14 +455,14 @@ def main() -> int:
         "diag_rc_prod_vs_fixed_16pairs": diag_pf,
     }
     (out_dir / "joint.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
-    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "g01_joint_p8_k7", "argv": ["python", "tools/v13/g01_joint_p8.py"], "rc": 0 if joint_pass else 2}) + "\n")
+    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "g01_joint_p8_k8", "argv": ["python", "tools/v13/g01_joint_p8.py"], "rc": 0 if joint_pass else 2}) + "\n")
     (out_dir / "drift.md").write_text(
-        f"# G01 Drift Audit (attempt-7, k={freeze['confirmation_k']})\n\n"
+        f"# G01 Drift Audit (attempt-8, k={freeze['confirmation_k']})\n\n"
         f"- Sealed `k={freeze['confirmation_k']}`, `B_per_stratum={freeze['B_per_stratum']}`, 4 strata (`Combo171`/`Gen2-174` x `low`/`shared`).\n"
         + "\n".join(f"- `{k2}`: pass=`{v['stratum_pass']}`, mean=`{v['score_mean']:.4f}`, L=`{v['L_e_score']:.4f}`, gt100=`{v['rc_gt100ms']}`, cap_hits=`{v['cap_hits']}`" for k2, v in strata_res.items())
         + f"\n- Joint Pass: `{joint_pass}`.\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "G01", "attempt": 7, "status": "DONE" if joint_pass else "FAILED", "p0_findings": 0 if joint_pass else 1, "p1_findings": 0, "checks": {"joint_pass": joint_pass}}, indent=2) + "\n")
+    (out_dir / "audit.json").write_text(json.dumps({"node": "G01", "attempt": 8, "status": "DONE" if joint_pass else "FAILED", "p0_findings": 0 if joint_pass else 1, "p1_findings": 0, "checks": {"joint_pass": joint_pass}}, indent=2) + "\n")
     print(json.dumps({"joint_pass": joint_pass, "strata_pass": {k2: v["stratum_pass"] for k2, v in strata_res.items()}}))
     return 0 if joint_pass else 2
 

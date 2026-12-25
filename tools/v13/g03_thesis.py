@@ -33,9 +33,9 @@ from tools.v13.worker_v13 import sha256_file  # noqa: E402
 
 def main() -> int:
     t0 = time.time()
-    out_dir = RUN / "attempt-4/G03"
+    out_dir = RUN / "attempt-5/G03"
     out_dir.mkdir(parents=True, exist_ok=True)
-    freeze = json.loads((RUN / "attempt-11/F01/freeze.json").read_text())
+    freeze = json.loads((RUN / "attempt-12/F01/freeze.json").read_text())
     rc_bin = RUN / "bins/rc-v13"
     assert sha256_file(rc_bin) == freeze["rc_binary_sha256"]
     ckpt = ASSETS / "models/fit171_p0_s1711_alloc_spread.pt"
@@ -113,7 +113,7 @@ def main() -> int:
     out = {
         "schema": "quartz_v13_g03_thesis/1",
         "node": "G03",
-        "attempt": 4,
+        "attempt": 5,
         "rc_commit": freeze["rc_commit"],
         "rc_binary_sha256": freeze["rc_binary_sha256"],
         "P1_P3_exact_regret": {

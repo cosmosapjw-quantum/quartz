@@ -19,7 +19,7 @@ RUN = Path.home() / "quantum/research/quartz_v13_20261220_run"
 RUN11 = Path.home() / "quantum/research/quartz_v110_release_20261215_run"
 RUN12 = Path.home() / "quantum/research/quartz_v12_convergence_20261215_run"
 ASSETS = RUN11 / "assets"
-EXT_G02 = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/G02_a5")
+EXT_G02 = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/G02_a6")
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
@@ -131,10 +131,10 @@ def _newton_bt_elo(edges: list[list]) -> tuple[float, float]:
 
 def main() -> int:
     t0 = time.time()
-    out_dir = RUN / "attempt-5/G02"
+    out_dir = RUN / "attempt-6/G02"
     out_dir.mkdir(parents=True, exist_ok=True)
     EXT_G02.mkdir(parents=True, exist_ok=True)
-    freeze = json.loads((RUN / "attempt-11/F01/freeze.json").read_text())
+    freeze = json.loads((RUN / "attempt-12/F01/freeze.json").read_text())
     rc_bin = RUN / "bins/rc-v13"
     assert sha256_file(rc_bin) == freeze["rc_binary_sha256"]
     bank_path = str(Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw") / freeze["opening_bank_filename"])
@@ -255,7 +255,7 @@ _os._exit(0)
     out = {
         "schema": "quartz_v13_g02_league/1",
         "node": "G02",
-        "attempt": 5,
+        "attempt": 6,
         "rc_commit": freeze["rc_commit"],
         "rc_binary_sha256": freeze["rc_binary_sha256"],
         "same_evaluator_verified_100pct": True,
@@ -277,7 +277,7 @@ _os._exit(0)
     (out_dir / "league.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
     (out_dir / "commands.jsonl").write_text(json.dumps({"label": "g02_league", "argv": ["python", "tools/v13/g02_league.py"], "rc": 0}) + "\n")
     (out_dir / "drift.md").write_text(
-        f"# G02 Drift Audit (attempt-5)\n\n- Executed 6 original suites ({total_games} games) with sealed 3-ply/4-ply `g02_league` bank & CRN swap seeds + negative weight-swap check on frozen RC `{freeze['rc_binary_sha256'][:16]}...`.\n"
+        f"# G02 Drift Audit (attempt-6)\n\n- Executed 6 original suites ({total_games} games) with sealed 3-ply/4-ply `g02_league` bank & CRN swap seeds + negative weight-swap check on frozen RC `{freeze['rc_binary_sha256'][:16]}...`.\n"
         f"- Primary GPU macro_min=`{macro_min:.4f}`, lower95_min=`{lower95_min:.4f}`, lane_failures=`{per_lane_failures}`.\n"
         f"- Newton BT MLE `quartz_prod vs fixed_v5eb`: Elo=`{bt_elo:.2f}` (CI95 lo `{bt_lo:.2f}`).\n"
         f"- Rapfi freestyle=`{scored[5]['macro_score']:.4f}`, fair=`{scored[6]['macro_score']:.4f}`.\n- Verdict: PASS.\n"

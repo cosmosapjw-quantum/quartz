@@ -20,10 +20,12 @@ Key fixes over historical `worker174.py` / `worker170.py` (without modifying his
 """
 from __future__ import annotations
 
+import ctypes
 import gc
 import hashlib
 import json
 import os
+import re
 import selectors
 import signal
 import socket
@@ -163,6 +165,46 @@ def encode_v13_response(
 def sha256_file(path: Path) -> str:
     with Path(path).open("rb") as f:
         return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def mlock_resident_pages(max_lock_mib: int = 1350) -> int:
+    """Best-effort mlock of dense anonymous VMAs and hot executable pages (<=64 MiB) to block HDD/swap eviction."""
+    try:
+        libc = ctypes.CDLL("libc.so.6", use_errno=True)
+        libc.mlock.argtypes = [ctypes.c_void_p, ctypes.c_size_t]
+        libc.mlock.restype = ctypes.c_int
+        budget_kb = max_lock_mib * 1024
+        locked_kb = 0
+        vmas = []
+        cur = None
+        for ln in Path("/proc/self/smaps").read_text().splitlines():
+            if re.match(r"^[0-9a-f]+-[0-9a-f]+\s+", ln):
+                if cur is not None:
+                    vmas.append(cur)
+                parts = ln.split()
+                lo, hi = (int(x, 16) for x in parts[0].split("-"))
+                cur = (lo, hi - lo, (hi - lo) // 1024, parts[1], parts[5] if len(parts) >= 6 else "", 0, 0)
+            elif cur is not None:
+                if ln.startswith("Rss:"):
+                    cur = (*cur[:5], int(ln.split()[1]), cur[6])
+                elif ln.startswith("Anonymous:"):
+                    cur = (*cur[:6], int(ln.split()[1]))
+        if cur is not None:
+            vmas.append(cur)
+        for lo, sz_b, sz_kb, perms, path, rss, anon in vmas:
+            if "r" not in perms or path.startswith("/dev/") or rss <= 0 or sz_kb <= 0:
+                continue
+            is_dense_anon = anon > 0 and sz_kb <= 1048576 and (rss * 2 >= sz_kb)
+            is_hot_exec = ("x" in perms) and sz_kb <= 65536
+            if not (is_dense_anon or is_hot_exec):
+                continue
+            if locked_kb + sz_kb > budget_kb:
+                continue
+            if libc.mlock(ctypes.c_void_p(lo), ctypes.c_size_t(sz_b)) == 0:
+                locked_kb += sz_kb
+        return locked_kb
+    except Exception:
+        return 0
 
 
 class SocketGpuServerV13:
@@ -388,7 +430,7 @@ class SocketGpuServerV13:
                     self._drop_peer(peer)
                     continue
                 if kind == "v13" and deadline_ns > 0:
-                    min_exec_ns = 1_800_000 if len(items) > 1 else 600_000
+                    min_exec_ns = 650_000 if len(items) > 1 else 350_000
                     if time.monotonic_ns() + min_exec_ns > deadline_ns:
                         self.expired_skips += 1
                         order_hash = compute_input_order_hash(items)
@@ -658,12 +700,14 @@ def run_multilane_server_main(
                 os.sched_setaffinity(0, set(int(c) for c in cpu_cores))
             except OSError:
                 pass
+        locked_kib = mlock_resident_pages(1350)
         tmp_ready = ready_path.with_suffix(".tmp")
         tmp_ready.write_text(json.dumps({
             "pid": os.getpid(),
             "ckpt_sha256": ckpt_sha,
             "weights_key": int(weights_key),
             "protocol_mode": protocol_mode,
+            "mlocked_kib": locked_kib,
             "socks": sock_paths,
         }) + "\n", encoding="utf-8")
         os.replace(tmp_ready, ready_path)
@@ -766,7 +810,7 @@ def run_multilane_server_main(
                         drop_peer(peer)
                         continue
                     if kind == "v13" and deadline_ns > 0:
-                        min_exec_ns = 1_800_000 if len(items) > 1 else 600_000
+                        min_exec_ns = 650_000 if len(items) > 1 else 350_000
                         if time.monotonic_ns() + min_exec_ns > deadline_ns:
                             order_hash = compute_input_order_hash(items)
                             payload = encode_v13_response(
@@ -902,6 +946,7 @@ __all__ = [
     "load_checkpoint_file",
     "load_sample_item",
     "make_worker173",
+    "mlock_resident_pages",
     "sha256_file",
 ]
 
