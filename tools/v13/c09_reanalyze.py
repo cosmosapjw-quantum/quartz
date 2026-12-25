@@ -292,10 +292,10 @@ def _verify_g01_raw(freeze: dict) -> dict:
 
 
 def _verify_v01_raw(freeze: dict) -> dict:
-    v01 = json.loads((RUN / "attempt-9/V01/compat.json").read_text())
+    v01 = json.loads((RUN / "attempt-10/V01/compat.json").read_text())
     _require(v01["rc_binary_sha256"] == freeze["rc_binary_sha256"], "V01 bin mismatch")
     _require(v01["d03_recheck_all_ok"] is True, "V01 d03 failed")
-    req_p = EXT / "raw/V01_a9/search_requests.jsonl.gz"
+    req_p = EXT / "raw/V01_a10/search_requests.jsonl.gz"
     _require(_sha(req_p) == v01["g_prod_04_search"]["raw_requests_sha256"], "V01 raw sha mismatch")
     groups = collections.defaultdict(list)
     gt12 = b0 = 0
@@ -337,7 +337,7 @@ def _verify_g02_raw(freeze: dict) -> dict:
 
 def _verify_l03_l04_raw(freeze: dict) -> dict:
     # L03 exact binomial p-values recount
-    s3 = json.loads((RUN / "attempt-4/L03/summary.json").read_text())
+    s3 = json.loads((RUN / "attempt-5/L03/summary.json").read_text())
     n_p = int(s3["n_panels"])
     p_data = sum(math.comb(n_p, k) * 0.5 ** n_p for k in range(int(s3["data_wins_mse"]), n_p + 1))
     p_arch = sum(math.comb(n_p, k) * 0.5 ** n_p for k in range(int(s3["arch_wins_mse"]), n_p + 1))
@@ -345,9 +345,9 @@ def _verify_l03_l04_raw(freeze: dict) -> dict:
     _require(math.isclose(p_arch, s3["p_arch_one_sided"], abs_tol=1e-12), "L03 p_arch mismatch")
 
     # L04 raw 9-fit recount
-    l04 = json.loads((RUN / "attempt-4/L04/multigen.json").read_text())
-    base = json.loads((EXT / "raw/L04_a4/base.json").read_text())
-    sets = [json.loads(line) for line in (EXT / "raw/L04_a4/gen2_fits.jsonl").read_text().splitlines() if line.strip()]
+    l04 = json.loads((RUN / "attempt-5/L04/multigen.json").read_text())
+    base = json.loads((EXT / "raw/L04_a5/base.json").read_text())
+    sets = [json.loads(line) for line in (EXT / "raw/L04_a5/gen2_fits.jsonl").read_text().splitlines() if line.strip()]
     _require(len(sets) == 9, f"L04 expected 9 fits, got {len(sets)}")
     _require(all(x["metrics"]["n_active_value_families"] == 7 for x in sets), "L04 active families != 7")
     _require(all(x["metrics"]["slot_perm_max_dv"] <= 1e-4 and x["metrics"]["zero_variance_finite"] for x in sets), "L04 interventions")
@@ -369,7 +369,7 @@ def main() -> int:
 
     out_dir = RUN / "attempt-1/C09"
     out_dir.mkdir(parents=True, exist_ok=True)
-    freeze = json.loads((RUN / "attempt-10/F01/freeze.json").read_text())
+    freeze = json.loads((RUN / "attempt-11/F01/freeze.json").read_text())
     rc_bin_sha = _sha(RUN / "bins/rc-v13")
     _require(rc_bin_sha == freeze["rc_binary_sha256"], "RC binary sha mismatch")
 
@@ -435,7 +435,7 @@ def main() -> int:
             "M02_predictor_gate (excluded from default path)",
             "H1_covdir_weights (excluded from shipping models)",
             f"G03_P2_gomoku7 ({g03['P2_gomoku7_nn_evals_and_strength']['status']})",
-            f"L03_sign_test ({json.loads((RUN / 'attempt-4/L03/summary.json').read_text())['data_claim_status']})",
+            f"L03_sign_test ({json.loads((RUN / 'attempt-5/L03/summary.json').read_text())['data_claim_status']})",
         ],
     }
     (out_dir / "review.json").write_text(json.dumps(review, indent=2, sort_keys=True) + "\n")
