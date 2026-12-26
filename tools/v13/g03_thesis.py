@@ -35,7 +35,7 @@ def main() -> int:
     t0 = time.time()
     out_dir = RUN / "attempt-6/G03"
     out_dir.mkdir(parents=True, exist_ok=True)
-    freeze = json.loads((RUN / "attempt-13/F01/freeze.json").read_text())
+    freeze = json.loads((RUN / "attempt-14/F01/freeze.json").read_text())
     rc_bin = RUN / "bins/rc-v13"
     assert sha256_file(rc_bin) == freeze["rc_binary_sha256"]
     ckpt = ASSETS / "models/fit171_p0_s1711_alloc_spread.pt"

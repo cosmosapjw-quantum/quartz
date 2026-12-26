@@ -263,12 +263,18 @@ def generate_p8_selfplay_panel(
     n_games: int,
     base_seed: int,
     out_dir: Path,
+    openings_override: dict[str, list[dict[str, Any]]] | None = None,
 ) -> tuple[dict[str, list[list[dict[str, Any]]]], dict[str, Any]]:
     """Generate `n_games` per lane via real server P8 requests (request 8000us, reserve 1250us)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     cache_p = out_dir / f"p{panel_idx}_{arm_tag}.jsonl.gz"
     meta_p = out_dir / f"p{panel_idx}_{arm_tag}.meta.json"
     expected_bin_sha = sha256_file(bin_path)
+    override_sha = (
+        hashlib.sha256(json.dumps(openings_override, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+        if openings_override is not None
+        else None
+    )
     if cache_p.is_file() and meta_p.is_file():
         meta = json.loads(meta_p.read_text())
         if (
@@ -278,6 +284,7 @@ def generate_p8_selfplay_panel(
             and meta.get("budget_scope") == "request"
             and meta.get("budget_us") == 8000
             and meta.get("budget_reserve_us") == 1250
+            and meta.get("openings_override_sha256") == override_sha
             and meta.get("data_sha256") == sha256_file(cache_p)
         ):
             games_by_lane: dict[str, list[list[dict[str, Any]]]] = defaultdict(list)
@@ -317,8 +324,12 @@ def generate_p8_selfplay_panel(
                     "require_evaluator": True, "clear_cache": True,
                 })["response"]
                 assert cfg.get("configured") is True, cfg
-                ops_resp = srv.send({"cmd": "sample_openings", "lane": lane, "n_pairs": n_games, "seed": base_seed + panel_idx * 1000 + li})["response"]
-                openings = ops_resp["openings"]
+                if openings_override and lane in openings_override:
+                    openings = list(openings_override[lane])
+                    assert len(openings) == n_games, (lane, len(openings), n_games)
+                else:
+                    ops_resp = srv.send({"cmd": "sample_openings", "lane": lane, "n_pairs": n_games, "seed": base_seed + panel_idx * 1000 + li})["response"]
+                    openings = ops_resp["openings"]
                 # Warmup 2 moves
                 for w in range(2):
                     srv.send({"cmd": "configure_prod", "clear_cache": True})
@@ -398,6 +409,7 @@ def generate_p8_selfplay_panel(
         "total_finished_games": total_finished, "total_moves": total_moves,
         "p8_responses_verified": p8_verified, "max_rtt_ms": round(max_rtt_ms, 3),
         "gen_seconds": round(time.monotonic() - t_gen0, 2),
+        "openings_override_sha256": override_sha,
         "data_sha256": sha256_file(cache_p),
     }
     meta_p.write_text(json.dumps(meta, indent=2) + "\n")
