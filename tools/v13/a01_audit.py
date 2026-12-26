@@ -37,7 +37,7 @@ def main() -> int:
     out_dir = RUN / "attempt-1/A01"
     raw = out_dir / "raw"
     raw.mkdir(parents=True, exist_ok=True)
-    freeze = _read(RUN / "attempt-12/F01/freeze.json")
+    freeze = _read(RUN / "attempt-13/F01/freeze.json")
     spec_path = SRC / "docs/production/PRODUCTION_GATES_SPEC.json"
     assert _sha(spec_path) == SPEC_PIN
     spec = _read(spec_path)
@@ -70,8 +70,8 @@ def main() -> int:
             assert name not in table, f"dup {name}"
             table[name] = {**clauses[name], "measured": val, "sources": {str(p.relative_to(RUN)): _sha(p) for p in paths}}
 
-    c06_raw = RUN / "attempt-4/C06/raw"
-    c07_raw = RUN / "attempt-4/C07/raw"
+    c06_raw = RUN / "attempt-5/C06/raw"
+    c07_raw = RUN / "attempt-5/C07/raw"
     rel_log = (c06_raw / "release.log").read_text()
     fnd_log = (c06_raw / "foundry.log").read_text()
     ok_r, fail_r = map(int, re.findall(r"test result: ok\. (\d+) passed; (\d+) failed;", rel_log)[-1])
@@ -104,7 +104,7 @@ def main() -> int:
     chess_p = c07_raw / "chess_codec.json"
     t1 = c07_raw / "tier_Combo171.json"
     t2 = c07_raw / "tier_Gen2-174.json"
-    v01_p = RUN / "attempt-11/V01/compat.json"
+    v01_p = RUN / "attempt-12/V01/compat.json"
     v01 = _read(v01_p)
     add(4, {
         "chess_codec_500_games_mismatches": _read(chess_p)["mismatches"],
@@ -122,9 +122,9 @@ def main() -> int:
     assert srv["legacy_v5_eb_5lane_60rec_checked"] == 60
     add(5, {k: srv[k] for k in spec["gates"]["G_PROD_05"]["clauses"]}, srv_p)
 
-    g02_p = RUN / "attempt-6/G02/league.json"
+    g02_p = RUN / "attempt-7/G02/league.json"
     g02 = _read(g02_p)
-    l04_p = RUN / "attempt-6/L04/multigen.json"
+    l04_p = RUN / "attempt-7/L04/multigen.json"
     l04 = _read(l04_p)
     add(6, {
         "same_evaluator_verified_100pct": bool(g02["same_evaluator_verified_100pct"]),

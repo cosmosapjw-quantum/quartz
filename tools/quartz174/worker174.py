@@ -83,6 +83,16 @@ class SocketGpuServer174(SocketGpuServer170):
             + "\n"
         ).encode()
         pending = []
+        def _drop_peer(mux, p):
+            try:
+                mux.unregister(p)
+            except (KeyError, ValueError, OSError):
+                pass
+            try:
+                p.close()
+            except OSError:
+                pass
+
         while not self._stop.is_set():
             timeout = 0.002 if not pending else 0.0
             for key, _ in self.mux.select(timeout):
@@ -104,8 +114,7 @@ class SocketGpuServer174(SocketGpuServer170):
                 except OSError:
                     chunk = b""
                 if not chunk:
-                    self.mux.unregister(peer)
-                    peer.close()
+                    _drop_peer(self.mux, peer)
                     continue
                 now_ns = time.perf_counter_ns()
                 if st["t0"] is None:
@@ -148,8 +157,7 @@ class SocketGpuServer174(SocketGpuServer170):
                         except (BlockingIOError, OSError):
                             continue
                         if not chunk:
-                            self.mux.unregister(peer)
-                            peer.close()
+                            _drop_peer(self.mux, peer)
                             continue
                         now_ns = time.perf_counter_ns()
                         if st["t0"] is None:
@@ -168,19 +176,19 @@ class SocketGpuServer174(SocketGpuServer170):
             t_dispatch = time.perf_counter_ns()
             for peer, frame, t0_ns, t_recv_ns in pending:
                 t_p0 = time.perf_counter_ns()
-                if self.bin_in:
-                    cmd, items = parse_bin_request(frame, self.worker.lane_id, self.worker.n * self.worker.ch)
-                else:
-                    req = json.loads(frame)
-                    cmd = req.get("cmd")
-                    items = req.get("items", [])
+                try:
+                    if self.bin_in:
+                        cmd, items = parse_bin_request(frame, self.worker.lane_id, self.worker.n * self.worker.ch)
+                    else:
+                        req = json.loads(frame)
+                        cmd = req.get("cmd")
+                        items = req.get("items", [])
+                except Exception:
+                    _drop_peer(self.mux, peer)
+                    continue
                 t_p1 = time.perf_counter_ns()
                 if cmd == "quit":
-                    try:
-                        self.mux.unregister(peer)
-                    except Exception:
-                        pass
-                    peer.close()
+                    _drop_peer(self.mux, peer)
                     continue
                 rows = [it for it in items if len(it["legal"]) > 0]
                 batch_reqs.append((peer, items, len(rows), t_recv_ns - t0_ns, t_dispatch - t_recv_ns, t_p1 - t_p0))
@@ -212,7 +220,7 @@ class SocketGpuServer174(SocketGpuServer170):
                     peer.sendall(payload)
                     peer.setblocking(False)
                 except OSError:
-                    pass
+                    _drop_peer(self.mux, peer)
                 t_end = time.perf_counter_ns()
                 self.service_lat_ms.append((t_end - t_dispatch + queue_ns + recv_ns) / 1e6)
 

@@ -33,7 +33,7 @@ SRC = Path(__file__).resolve().parents[2]
 RUN = Path.home() / "quantum/research/quartz_v13_20261220_run"
 RUN12 = Path.home() / "quantum/research/quartz_v12_convergence_20261215_run"
 ASSETS = Path.home() / "quantum/research/quartz_v110_release_20261215_run/assets"
-EXT_G01 = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/G01_k8")
+EXT_G01 = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/G01_k9")
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
@@ -173,7 +173,7 @@ def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_op
     ready_f = s_dir / "ready.flag"
     if ready_f.exists():
         ready_f.unlink()
-    nvme_stage = RUN / "tmp/g01_k8_stage" / stratum
+    nvme_stage = RUN / "tmp/g01_k9_stage" / stratum
     if nvme_stage.exists():
         shutil.rmtree(nvme_stage)
     nvme_stage.mkdir(parents=True, exist_ok=True)
@@ -298,7 +298,7 @@ def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_op
                     for sw, rc_pl in swaps:
                         g, mvlogs = sess.play_game(
                             opening=op, rc_player=rc_pl,
-                            seed=2026440000 + ALL_LANES.index(lane) * 100000 + r_idx * 10 + sw,
+                            seed=2026540000 + ALL_LANES.index(lane) * 100000 + r_idx * 10 + sw,
                             budget_scope="request", budget_us=8000, budget_reserve_us=1250,
                             max_plies_cap=(900 if lane == "go9_cn" else None),
                             round_idx=r_idx, pair_idx=r_idx, swap_idx=sw, stratum=stratum, trial_id=f"g01_k{k}",
@@ -413,7 +413,7 @@ def main() -> int:
     out_dir = RUN / "attempt-8/G01"
     out_dir.mkdir(parents=True, exist_ok=True)
     EXT_G01.mkdir(parents=True, exist_ok=True)
-    freeze = json.loads((RUN / "attempt-12/F01/freeze.json").read_text())
+    freeze = json.loads((RUN / "attempt-13/F01/freeze.json").read_text())
     rc_bin = RUN / "bins/rc-v13"
     v12_bin = RUN12 / "bins/rc-v12"
     assert sha256_file(rc_bin) == freeze["rc_binary_sha256"]
@@ -449,7 +449,7 @@ def main() -> int:
             try:
                 for pi, op in enumerate(g01_ops[lane][:16]):
                     for sw, rc_pl in enumerate((1, -1)):
-                        g, _ = sess.play_game(opening=op, rc_player=rc_pl, seed=2026450000 + li * 100 + pi * 10 + sw, rc_ctrl="quartz_prod", ref_ctrl="fixed", budget_scope="request", budget_us=8000, budget_reserve_us=1250, max_plies_cap=(900 if lane == "go9_cn" else None), pair_idx=pi, swap_idx=sw, stratum="diag_pf")
+                        g, _ = sess.play_game(opening=op, rc_player=rc_pl, seed=2026550000 + li * 100 + pi * 10 + sw, rc_ctrl="quartz_prod", ref_ctrl="fixed", budget_scope="request", budget_us=8000, budget_reserve_us=1250, max_plies_cap=(900 if lane == "go9_cn" else None), pair_idx=pi, swap_idx=sw, stratum="diag_pf")
                         sc.append(g["score"])
             finally:
                 sess.close()
@@ -473,7 +473,7 @@ def main() -> int:
         "diag_rc_prod_vs_fixed_16pairs": diag_pf,
     }
     (out_dir / "joint.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
-    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "g01_joint_p8_k8", "argv": ["python", "tools/v13/g01_joint_p8.py"], "rc": 0 if joint_pass else 2}) + "\n")
+    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "g01_joint_p8_k9", "argv": ["python", "tools/v13/g01_joint_p8.py"], "rc": 0 if joint_pass else 2}) + "\n")
     (out_dir / "drift.md").write_text(
         f"# G01 Drift Audit (attempt-8, k={freeze['confirmation_k']})\n\n"
         f"- Sealed `k={freeze['confirmation_k']}`, `B_per_stratum={freeze['B_per_stratum']}`, 4 strata (`Combo171`/`Gen2-174` x `low`/`shared`).\n"

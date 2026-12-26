@@ -2495,6 +2495,11 @@ fn run_coevol_search_ex_vclock_deadline<G: GameState>(
     let engine = MctsEngine::new(root_state.clone(), ev_dyn, mcts_cfg);
 
     let block_sims = 16u32;
+    let max_wall_blocks: u32 = if is_prod && hard_budget && vclock.is_none() {
+        256
+    } else {
+        64
+    };
     let mut prev_snap: Option<RootSnapshot166> = None;
     let mut flips = 0u32;
     let mut emp_cov = 0.0f32;
@@ -2529,7 +2534,13 @@ fn run_coevol_search_ex_vclock_deadline<G: GameState>(
                 let rem_ns = rem_mono
                     .map(|m| m.min(budget_ns.saturating_sub(elapsed_ns)))
                     .unwrap_or_else(|| budget_ns.saturating_sub(elapsed_ns));
-                let pad = if is_prod && gpu_avail { 380_000 } else { 250_000 };
+                let pad = if is_prod && gpu_avail {
+                    if ctrl.blocks_done >= 64 { 650_000 } else { 380_000 }
+                } else if is_prod && ctrl.blocks_done >= 64 {
+                    650_000
+                } else {
+                    250_000
+                };
                 let min_guard = per_sim_ns_est.saturating_mul(2).saturating_add(pad);
                 if rem_ns <= min_guard {
                     break;
@@ -2626,7 +2637,13 @@ fn run_coevol_search_ex_vclock_deadline<G: GameState>(
         };
 
         let is_guarded = vclock.is_none() && hard_budget && ctrl.blocks_done >= 1;
-        let sim_pad = if is_prod && gpu_avail { 340_000 } else { 180_000 };
+        let sim_pad = if is_prod && gpu_avail {
+            if ctrl.blocks_done >= 64 { 600_000 } else { 340_000 }
+        } else if is_prod && ctrl.blocks_done >= 64 {
+            600_000
+        } else {
+            180_000
+        };
         let sim_guard = per_sim_ns_est.saturating_mul(2).saturating_add(sim_pad);
         let mut sims_done_this_blk = block_sims;
         match action {
@@ -2884,7 +2901,7 @@ fn run_coevol_search_ex_vclock_deadline<G: GameState>(
                 }
             }
         }
-        if ctrl.blocks_done >= 64 {
+        if ctrl.blocks_done >= max_wall_blocks {
             break;
         }
     }
@@ -5870,5 +5887,46 @@ mod origin170_tests {
         assert!(validate_batch_items_atomic173(&[], &[legal.clone()]).is_err());
         assert!(validate_batch_items_atomic173(&[(0.0, vec![1.0, 0.0, 0.0])], &[legal]).is_ok());
         assert!(mono_now_ns173() > 0);
+    }
+
+    #[test]
+    fn test_v13_zero_salvage_wall_clock_block_cap() {
+        let s = TicTacToe::initial();
+        let model = ObserverModel166::stat();
+        let mut st = ObserverState166::new(0, 0, 0, &model);
+        let gpu = BatchedGpuEval::new_cpu_only("tictactoe", 20261226);
+
+        let r_prod = run_coevol_search_ex_vclock_deadline(
+            &s, 0, 25_000, ControllerMode166::QuartzProd, &model, &mut st, &gpu,
+            1, 173, false, true, None, None, false,
+        ).expect("QuartzProd wall-clock search must succeed");
+        assert!(
+            r_prod.blocks > 64 && r_prod.blocks <= 256,
+            "QuartzProd under wall-clock HardBudget(25ms) must lift legacy 64-block cap up to 256, got {}",
+            r_prod.blocks
+        );
+        assert!(
+            r_prod.total_wall_ns <= 25_000_000,
+            "QuartzProd wall-clock search must respect 25ms budget, got {}ns",
+            r_prod.total_wall_ns
+        );
+
+        let r_fixed = run_coevol_search_ex_vclock_deadline(
+            &s, 0, 25_000, ControllerMode166::FixedV5Eb, &model, &mut st, &gpu,
+            2, 173, false, true, None, None, false,
+        ).expect("FixedV5Eb wall-clock search must succeed");
+        assert!(
+            r_fixed.blocks <= 64,
+            "FixedV5Eb must retain legacy 64-block cap, got {}",
+            r_fixed.blocks
+        );
+
+        let vc = VirtualClock174 { step_ns: 500_000, max_blocks: 6 };
+        let r_vc = run_coevol_search_ex_vclock_deadline(
+            &s, 0, 8_000, ControllerMode166::QuartzProd, &model, &mut st, &gpu,
+            3, 173, false, true, Some(vc), None, false,
+        ).expect("QuartzProd virtual-clock search must succeed");
+        assert_eq!(r_vc.blocks, 6);
+        assert_eq!(r_vc.sims_total, 96);
     }
 }

@@ -45,7 +45,7 @@ SRC = Path(__file__).resolve().parents[2]
 RUN = Path.home() / "quantum/research/quartz_v13_20261220_run"
 RUN12 = Path.home() / "quantum/research/quartz_v12_convergence_20261215_run"
 ASSETS = Path.home() / "quantum/research/quartz_v110_release_20261215_run/assets"
-EXT_L02 = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/L02_a3")
+EXT_L02 = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/L02_a4")
 DOC168 = SRC / "docs/research/quartz_origin168_switch_20261212"
 DOC169 = SRC / "docs/research/quartz_origin169_option_20261212"
 for p in (SRC, DOC168, DOC169):
@@ -518,7 +518,7 @@ def _train_fit(
 
 def main() -> int:
     t0 = time.time()
-    out_dir = RUN / "attempt-3/L02"
+    out_dir = RUN / "attempt-4/L02"
     out_dir.mkdir(parents=True, exist_ok=True)
     EXT_L02.mkdir(parents=True, exist_ok=True)
 
@@ -546,12 +546,12 @@ def main() -> int:
         ev_f, m_ev_f = generate_p8_selfplay_panel(
             arm_tag="eval_fixed", bin_path=v13_bin, proto_mode="v13", ctrl_mode="fixed", obs_kind="stat",
             net=net_gen, ckpt_path=ckpt, ckpt_sha=ckpt_sha, key=key, pos_enc=pos_enc,
-            panel_idx=99, n_games=8, base_seed=2026122600, out_dir=EXT_L02 / "data",
+            panel_idx=99, n_games=8, base_seed=2026123600, out_dir=EXT_L02 / "data",
         )
         ev_b, m_ev_b = generate_p8_selfplay_panel(
             arm_tag="eval_v12", bin_path=v12_bin, proto_mode="legacy170", ctrl_mode="quartz_prod", obs_kind="plastic_ctm",
             net=net_gen, ckpt_path=ckpt, ckpt_sha=ckpt_sha, key=key, pos_enc=pos_enc,
-            panel_idx=99, n_games=8, base_seed=2026122650, out_dir=EXT_L02 / "data",
+            panel_idx=99, n_games=8, base_seed=2026123650, out_dir=EXT_L02 / "data",
         )
         gen_metas.extend([m_ev_f, m_ev_b])
         for panel in (0, 1):
@@ -559,7 +559,7 @@ def main() -> int:
                 _data, meta = generate_p8_selfplay_panel(
                     arm_tag=arm_tag, bin_path=b_path, proto_mode=proto, ctrl_mode=ctrl, obs_kind=obs_k,
                     net=net_gen, ckpt_path=ckpt, ckpt_sha=ckpt_sha, key=key, pos_enc=pos_enc,
-                    panel_idx=panel, n_games=16, base_seed=2026122700, out_dir=EXT_L02 / "data",
+                    panel_idx=panel, n_games=16, base_seed=2026123700, out_dir=EXT_L02 / "data",
                 )
                 del _data
                 panel_paths[(panel, arm_tag)] = EXT_L02 / "data" / f"p{panel}_{arm_tag}.jsonl.gz"
@@ -660,7 +660,7 @@ def main() -> int:
     out = {
         "schema": "quartz_v13_l02_architectures/1",
         "node": "L02",
-        "attempt": 3,
+        "attempt": 4,
         "v13_binary_sha256": sha256_file(v13_bin),
         "v12_binary_sha256": sha256_file(v12_bin),
         "guide_checkpoint_sha256": ckpt_sha,
@@ -702,7 +702,7 @@ def main() -> int:
         f"- Delta MSE (H0-H1) = `{out['h1_vs_h0_overall']['delta_mse_h0_minus_h1']:.5f}`, Delta CE (H0-H1) = `{out['h1_vs_h0_overall']['delta_ce_h0_minus_h1']:.5f}`.\n"
         f"- Shipping `Combo171` & `Gen2-174` remain frozen.\n- Verdict: PASS.\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "L02", "attempt": 3, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"games": total_exp_games, "fits": len(fits_40), "h1_math": True}}, indent=2) + "\n")
+    (out_dir / "audit.json").write_text(json.dumps({"node": "L02", "attempt": 4, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"games": total_exp_games, "fits": len(fits_40), "h1_math": True}}, indent=2) + "\n")
     print(json.dumps({"ok": True, "games": total_exp_games, "fits": len(fits_40), "delta_mse_h0_minus_h1": round(out["h1_vs_h0_overall"]["delta_mse_h0_minus_h1"], 5), "elapsed_s": out["elapsed_s"]}))
     return 0
 

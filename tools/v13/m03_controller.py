@@ -56,7 +56,7 @@ def _find_v13_bin() -> Path:
 
 def main() -> int:
     t0 = time.time()
-    out_dir = RUN / "attempt-3/M03"
+    out_dir = RUN / "attempt-4/M03"
     out_dir.mkdir(parents=True, exist_ok=True)
     bin_path = _find_v13_bin()
     bin_sha = sha256_file(bin_path)
@@ -157,7 +157,7 @@ def main() -> int:
     out = {
         "schema": "quartz_v13_m03_controller/1",
         "node": "M03",
-        "attempt": 3,
+        "attempt": 4,
         "binary_sha256": bin_sha,
         "evaluator_sha256": ckpt_sha,
         "b_off_virtual_clock_mismatches": b_off_mismatches,
@@ -181,7 +181,7 @@ def main() -> int:
         f"- Observation/budget perturbation check passed (`perturbation_recovery_ok=true`).\n"
         f"- Decision: retain simpler default `quartz_prod` + `D02` deadline transport (no unverified predictor baked into default).\n- Verdict: PASS.\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "M03", "attempt": 3, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"b_off_parity": True, "perturbation_ok": True, "games": total_games}}, indent=2) + "\n")
+    (out_dir / "audit.json").write_text(json.dumps({"node": "M03", "attempt": 4, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"b_off_parity": True, "perturbation_ok": True, "games": total_games}}, indent=2) + "\n")
     print(json.dumps({"ok": True, "games": total_games, "macro_score": round(macro_score, 4), "max_rtt_ms": round(max(all_rc_rtts), 3)}))
     return 0
 

@@ -42,7 +42,7 @@ def run_step(name: str, cmd: list[str], log_path: Path, env: dict | None = None,
 
 
 def main() -> int:
-    attempt_dir = Path(os.environ.get("QUARTZ_OUT_DIR", str(RUN / "attempt-4/C06")))
+    attempt_dir = Path(os.environ.get("QUARTZ_OUT_DIR", str(RUN / "attempt-5/C06")))
     raw = attempt_dir / "raw"
     raw.mkdir(parents=True, exist_ok=True)
     EXT_TMP.mkdir(parents=True, exist_ok=True)
@@ -129,7 +129,7 @@ def main() -> int:
     out = {
         "schema": "quartz_v13_c06_regression/1",
         "node": attempt_dir.name,
-        "attempt": 4,
+        "attempt": 5,
         "binary_sha256": bin_sha,
         "cargo_release_passed": ok_r,
         "cargo_release_failed": fail_r,
@@ -156,7 +156,7 @@ def main() -> int:
         f"- G_PROD_05 server lifecycle: PASS; Clean rebuild bit-identical: PASS (`host_paths=0`).\n"
         f"- `src/games` frozen diff clean & skeleton files untouched.\n- Verdict: PASS.\n"
     )
-    (attempt_dir / "audit.json").write_text(json.dumps({"node": attempt_dir.name, "attempt": 4, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": out}, indent=2) + "\n")
+    (attempt_dir / "audit.json").write_text(json.dumps({"node": attempt_dir.name, "attempt": 5, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": out}, indent=2) + "\n")
     print(json.dumps({"ok": True, "cargo_passed": ok_r, "adv14": adv_passed, "pytest_tail": txt_p.splitlines()[-1]}))
     return 0
 

@@ -33,9 +33,9 @@ from tools.v13.worker_v13 import sha256_file  # noqa: E402
 
 def main() -> int:
     t0 = time.time()
-    out_dir = RUN / "attempt-5/G03"
+    out_dir = RUN / "attempt-6/G03"
     out_dir.mkdir(parents=True, exist_ok=True)
-    freeze = json.loads((RUN / "attempt-12/F01/freeze.json").read_text())
+    freeze = json.loads((RUN / "attempt-13/F01/freeze.json").read_text())
     rc_bin = RUN / "bins/rc-v13"
     assert sha256_file(rc_bin) == freeze["rc_binary_sha256"]
     ckpt = ASSETS / "models/fit171_p0_s1711_alloc_spread.pt"
@@ -59,7 +59,7 @@ def main() -> int:
             rc_b, ref_b = [], []
             for sw, rc_pl in enumerate((1, -1)):
                 g, mvlogs = sess.play_game(
-                    opening=op, rc_player=rc_pl, seed=2026170000 + pi * 10 + sw,
+                    opening=op, rc_player=rc_pl, seed=2026270000 + pi * 10 + sw,
                     rc_ctrl="quartz_prod", ref_ctrl="fixed",
                     budget_scope="request", budget_us=8000, budget_reserve_us=1250,
                     pair_idx=pi, swap_idx=sw, stratum="g03_p2_gomoku7",
@@ -106,14 +106,14 @@ def main() -> int:
         srv.close()
 
     # 3. Pull exact regret P1/P3 from C07 live check
-    c07 = json.loads((RUN / "attempt-4/C07/parity.json").read_text())
+    c07 = json.loads((RUN / "attempt-5/C07/parity.json").read_text())
     g2 = c07["g_prod_01_02"]["G_PROD_02"]
     p1_p3_ok = (g2["exact_regret_tictactoe_quartz_prod_le_fixed"] <= 0.002) and (g2["exact_regret_othello6_quartz_prod_le_fixed"] <= 0.002)
 
     out = {
         "schema": "quartz_v13_g03_thesis/1",
         "node": "G03",
-        "attempt": 5,
+        "attempt": 6,
         "rc_commit": freeze["rc_commit"],
         "rc_binary_sha256": freeze["rc_binary_sha256"],
         "P1_P3_exact_regret": {
@@ -146,7 +146,7 @@ def main() -> int:
         f"- `P2` Gomoku7 NN evals vs strength (128 games): `{out['P2_gomoku7_nn_evals_and_strength']['status']}` (`ratio_ucb95={ratio_ucb:.3f}`, `score_mean={score_mean:.4f}`, `gpu_calls={np.mean(rc_gpu_blocks):.2f} vs {np.mean(ref_gpu_blocks):.2f}`).\n"
         f"- `P4` short-visit breakdown recorded across 4 block counts.\n- Verdict: COMPLETED_HONESTLY.\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "G03", "attempt": 4, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"p1_p3": out["P1_P3_exact_regret"]["status"], "p2": out["P2_gomoku7_nn_evals_and_strength"]["status"]}}, indent=2) + "\n")
+    (out_dir / "audit.json").write_text(json.dumps({"node": "G03", "attempt": 6, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"p1_p3": out["P1_P3_exact_regret"]["status"], "p2": out["P2_gomoku7_nn_evals_and_strength"]["status"]}}, indent=2) + "\n")
     print(json.dumps({"ok": True, "p1_p3": out["P1_P3_exact_regret"]["status"], "p2": out["P2_gomoku7_nn_evals_and_strength"]["status"], "ratio_ucb95": round(ratio_ucb, 3), "score": round(score_mean, 4)}))
     return 0
 
