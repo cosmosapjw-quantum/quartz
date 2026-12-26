@@ -1,0 +1,28 @@
+{
+  "n_panels": 4,
+  "n_fits": 64,
+  "data_wins_mse": 1,
+  "arch_wins_mse": 2,
+  "p_data_one_sided": 0.9375,
+  "p_arch_one_sided": 0.6875,
+  "alpha_per_claim": 0.0005952381,
+  "data_claim_status": "UNRESOLVED_UNDERPOWERED",
+  "arch_claim_status": "UNRESOLVED_UNDERPOWERED",
+  "by_denominator": {
+    "matched_rows": {
+      "data_wins_mse": 1,
+      "arch_wins_mse": 2,
+      "p_data_one_sided": 0.9375,
+      "p_arch_one_sided": 0.6875
+    },
+    "equal_gen_time": {
+      "data_wins_mse": 1,
+      "p_data_one_sided": 0.9375
+    },
+    "equal_train_gpu_time": {
+      "arch_wins_mse": 2,
+      "p_arch_one_sided": 0.6875
+    }
+  },
+  "denominators_note": "All 3 LEARNING.md \u00a72.3 denominators kept strictly separate; primary claims use matched_rows."
+}
