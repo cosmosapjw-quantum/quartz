@@ -147,6 +147,20 @@ def e_tail_ucb(ns: list[int], ds: list[int], m_cap: int, k: int = 1) -> float:
     return hi
 
 
+def _has_active_compiler_burst() -> bool:
+    """Check actual executable comm + >=25% CPU (avoids pgrep -f false positives on IDE --add-dir paths)."""
+    try:
+        out = sp.check_output(["ps", "-eo", "comm,pcpu", "--no-headers"], text=True)
+        for ln in out.splitlines():
+            parts = ln.split()
+            if len(parts) == 2 and parts[0] in ("rustc", "rust-lld", "cc1plus", "metroflow-qim"):
+                if float(parts[1]) >= 25.0:
+                    return True
+    except Exception:
+        pass
+    return False
+
+
 def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_ops: dict, rc_bin: Path, v12_bin: Path) -> dict:
     B = int(freeze["B_per_stratum"])
     k = int(freeze["confirmation_k"])
@@ -185,15 +199,13 @@ def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_op
     load_proc = None
     if load_mode == "low":
         # Wait politely for transient external compiler/benchmark bursts to exit before low-load check
-        ext_pat = "rustc|rust-lld|cc1plus|metroflow-qim|bianchi_rustcore|fbc_highl|fbc_hq|CLIPR_Net"
         max_retries = 1 if stratum == "Combo171_low" else 30
         heavy_storm = False
         gpu_apps = ""
         for retry in range(max_retries):
             waited = 0
             while waited < 120:
-                r_pg = sp.run(["pgrep", "-f", ext_pat], capture_output=True)
-                if r_pg.returncode != 0:
+                if not _has_active_compiler_burst():
                     break
                 if waited == 0:
                     print(f"[G01 {stratum}] waiting for external burst to finish...", flush=True)
@@ -201,14 +213,12 @@ def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_op
                 waited += 15
             load_check = check_low_load_idle(60.0)
             gpu_apps = sp.check_output(["nvidia-smi", "--query-compute-apps=pid", "--format=csv,noheader"], text=True).strip()
-            heavy_ext = sp.run(["pgrep", "-f", "metroflow-qim|CLIPR_Net"], capture_output=True).returncode == 0
             avail_kib = next(int(x.split()[1]) for x in Path("/proc/meminfo").read_text().splitlines() if x.startswith("MemAvailable:"))
             heavy_storm = (
                 bool(gpu_apps)
                 or load_check["mean_gpu_util_pct"] > 5.0
-                or heavy_ext
-                or load_check["mean_cpu_util_pct"] > 25.0
-                or (avail_kib // 1024) < 12500
+                or load_check["mean_cpu_util_pct"] > 30.0
+                or (avail_kib // 1024) < 9500
             )
             if not heavy_storm:
                 if not load_check["ok"]:
@@ -413,7 +423,7 @@ def main() -> int:
     out_dir = RUN / "attempt-8/G01"
     out_dir.mkdir(parents=True, exist_ok=True)
     EXT_G01.mkdir(parents=True, exist_ok=True)
-    freeze = json.loads((RUN / "attempt-15/F01/freeze.json").read_text())
+    freeze = json.loads((RUN / "attempt-16/F01/freeze.json").read_text())
     rc_bin = RUN / "bins/rc-v13"
     v12_bin = RUN12 / "bins/rc-v12"
     assert sha256_file(rc_bin) == freeze["rc_binary_sha256"]

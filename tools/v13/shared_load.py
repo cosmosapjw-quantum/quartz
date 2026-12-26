@@ -20,12 +20,19 @@ import sys
 import time
 from pathlib import Path
 
+SRC = Path(__file__).resolve().parents[2]
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from tools.v13.worker_v13 import mlock_resident_pages  # noqa: E402
+
 
 def _cpu_worker(core_id: int, stop_ev, stats_queue) -> None:
     try:
         os.sched_setaffinity(0, {core_id})
     except OSError:
         pass
+    mlock_resident_pages(256)
     t0_wall = time.monotonic()
     t0_cpu = time.process_time()
     acc = 0.123456789
@@ -66,6 +73,7 @@ def _gpu_worker(stop_ev, ready_ev, stats_queue, *, n: int = 1024, period_ms: flo
     for _ in range(10):
         torch.mm(a, b, out=c)
     torch.cuda.synchronize()
+    mlock_resident_pages(2350)
 
     ev_start = torch.cuda.Event(enable_timing=True)
     ev_end = torch.cuda.Event(enable_timing=True)
