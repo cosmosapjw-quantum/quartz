@@ -54,7 +54,7 @@ from tools.v13.l02_architectures import (  # noqa: E402
     symmetry_orbit_key_v174,
     take,
 )
-from tools.v13.worker_v13 import load_checkpoint_file, sha256_file  # noqa: E402
+from tools.v13.worker_v13 import load_checkpoint_file, mlock_resident_pages, sha256_file  # noqa: E402
 
 
 def _train_fit_gpu_time_budget(
@@ -185,7 +185,7 @@ def _sample_ttt_override(pool: list[dict], n_games: int, seed: int) -> dict[str,
 def main() -> int:
     t0 = time.time()
     mode = sys.argv[1] if len(sys.argv) > 1 else "both"
-    freeze = json.loads((RUN / "attempt-14/F01/freeze.json").read_text())
+    freeze = json.loads((RUN / "attempt-15/F01/freeze.json").read_text())
     rc_bin = RUN / "bins/rc-v13"
     v12_bin = RUN12 / "bins/rc-v12"
     assert sha256_file(rc_bin) == freeze["rc_binary_sha256"]
@@ -200,6 +200,7 @@ def main() -> int:
         sp174.RUN171 = RUN12 / "restore171"
         ref_ttt3 = sp174.load_origin171_gen0_rows("tictactoe")
         net_g0, ckpt_sha, key = load_checkpoint_file(ckpt_g0)
+        mlock_resident_pages(2350)
         pos_enc = PlanesEncoder(rc_bin)
         try:
             ev_ttt_3, tr_ttt_3 = _build_ttt_3ply_disjoint_pools(pos_enc, ref_ttt3, seed=2026880001)
@@ -373,6 +374,7 @@ def main() -> int:
         # 1. Generate Gen1 panel + disjoint Gen0 eval panels (quartz_prod & fixed) using frozen Combo171 (Gen0)
         ref_ttt4 = sp174.load_origin171_gen0_rows("tictactoe")
         net_g0, g0_sha, g0_key = load_checkpoint_file(ckpt_g0)
+        mlock_resident_pages(2350)
         pos_enc = PlanesEncoder(rc_bin)
         try:
             ev_ttt_4, tr_ttt_4 = _build_ttt_3ply_disjoint_pools(pos_enc, ref_ttt4, seed=2026890001)

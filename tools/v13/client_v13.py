@@ -6,6 +6,7 @@ Also separately records JSON serialization time, JSON parse time, and schedule j
 """
 from __future__ import annotations
 
+import ctypes
 import json
 import os
 import select
@@ -25,6 +26,35 @@ class ServerProtocolError(RuntimeError):
     pass
 
 
+_LOCKED_BINARIES: dict[str, tuple[int, int]] = {}
+
+
+def _mlock_binary_best_effort(bin_path: Path) -> None:
+    """Pin mcts_demo executable pages (~30 MiB) in the Linux page cache once per process."""
+    try:
+        key = str(Path(bin_path).resolve())
+        if key in _LOCKED_BINARIES:
+            return
+        libc = ctypes.CDLL("libc.so.6", use_errno=True)
+        libc.mmap.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_long]
+        libc.mmap.restype = ctypes.c_void_p
+        libc.mlock.argtypes = [ctypes.c_void_p, ctypes.c_size_t]
+        libc.mlock.restype = ctypes.c_int
+        fd = os.open(key, os.O_RDONLY)
+        try:
+            sz = os.fstat(fd).st_size
+            if sz <= 0 or sz > 134217728:
+                return
+            ptr = libc.mmap(None, sz, 1, 1, fd, 0)  # PROT_READ=1, MAP_SHARED=1
+        finally:
+            os.close(fd)
+        if ptr and ptr != ctypes.c_void_p(-1).value:
+            if libc.mlock(ctypes.c_void_p(ptr), ctypes.c_size_t(sz)) == 0:
+                _LOCKED_BINARIES[key] = (int(ptr), int(sz))
+    except Exception:
+        pass
+
+
 class PersistentServerV13:
     def __init__(
         self,
@@ -34,6 +64,7 @@ class PersistentServerV13:
         stderr_cap_lines: int = 200,
     ):
         self.bin_path = Path(bin_path)
+        _mlock_binary_best_effort(self.bin_path)
         e = dict(os.environ)
         e.setdefault("OMP_NUM_THREADS", "1")
         e.setdefault("RAYON_NUM_THREADS", "1")

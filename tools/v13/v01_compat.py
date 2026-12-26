@@ -25,13 +25,13 @@ SRC = Path(__file__).resolve().parents[2]
 RUN = Path.home() / "quantum/research/quartz_v13_20261220_run"
 RUN12 = Path.home() / "quantum/research/quartz_v12_convergence_20261215_run"
 ASSETS = Path.home() / "quantum/research/quartz_v110_release_20261215_run/assets"
-EXT_V01 = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/V01_a13")
+EXT_V01 = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/V01_a14")
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 from tools.v13.arena_adapter import PairedArenaSession  # noqa: E402
 from tools.v13.client_v13 import PersistentServerV13  # noqa: E402
-from tools.v13.worker_v13 import DEFAULT_BATCH_TIERS_173, SocketGpuServerV13, SubprocessMultiLaneWorkerV13, load_checkpoint_file, load_sample_item, make_worker173, sha256_file  # noqa: E402
+from tools.v13.worker_v13 import DEFAULT_BATCH_TIERS_173, SocketGpuServerV13, SubprocessMultiLaneWorkerV13, load_checkpoint_file, load_sample_item, make_worker173, mlock_resident_pages, sha256_file  # noqa: E402
 
 ALL_LANES = (
     "tictactoe", "othello6", "othello8", "gravity_connect4", "hex5",
@@ -50,16 +50,16 @@ def _pct95(vals: list[float]) -> float:
 
 def main() -> int:
     t0 = time.time()
-    out_dir = RUN / "attempt-13/V01"
+    out_dir = RUN / "attempt-14/V01"
     raw = out_dir / "raw"
     raw.mkdir(parents=True, exist_ok=True)
     EXT_V01.mkdir(parents=True, exist_ok=True)
-    nvme_stage = RUN / "tmp/v01_a13_stage"
+    nvme_stage = RUN / "tmp/v01_a14_stage"
     if nvme_stage.exists():
         shutil.rmtree(nvme_stage)
     nvme_stage.mkdir(parents=True, exist_ok=True)
 
-    freeze = json.loads((RUN / "attempt-14/F01/freeze.json").read_text())
+    freeze = json.loads((RUN / "attempt-15/F01/freeze.json").read_text())
     rc_bin = RUN / "bins/rc-v13"
     v12_bin = RUN12 / "bins/rc-v12"
     assert sha256_file(rc_bin) == freeze["rc_binary_sha256"]
@@ -86,6 +86,7 @@ def main() -> int:
     # 2. G_PROD_04 standard `budget_scope="search"`, `budget_us=8000` latency & VRAM benchmark across 9 lanes
     torch.cuda.reset_peak_memory_stats()
     net, ckpt_sha, key = load_checkpoint_file(ckpt)
+    mlock_resident_pages(2350)
     search_lane_p95 = {}
     search_gt12 = 0
     search_block0 = 0
@@ -192,7 +193,7 @@ def main() -> int:
     out = {
         "schema": "quartz_v13_v01_compat/1",
         "node": "V01",
-        "attempt": 13,
+        "attempt": 14,
         "rc_commit": freeze["rc_commit"],
         "rc_binary_sha256": freeze["rc_binary_sha256"],
         "v12_binary_sha256": sha256_file(v12_bin),
@@ -222,14 +223,14 @@ def main() -> int:
         "elapsed_s": round(time.time() - t0, 2),
     }
     (out_dir / "compat.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
-    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "v01_compat_a13", "argv": ["python", "tools/v13/v01_compat.py"], "rc": 0}) + "\n")
+    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "v01_compat_a14", "argv": ["python", "tools/v13/v01_compat.py"], "rc": 0}) + "\n")
     (out_dir / "drift.md").write_text(
-        f"# V01 Drift Audit (attempt-13)\n\n"
+        f"# V01 Drift Audit (attempt-14)\n\n"
         f"- Clean RC binary `{freeze['rc_binary_sha256'][:16]}...` re-verified D03 fault matrix (`all_ok=true`).\n"
         f"- `G_PROD_04` standard `search` 8ms gate: `max_lane_p95_us={max_search_p95_us}`, `>12ms={search_gt12}`, `block0={search_block0}`, `VRAM={peak_vram_mib:.1f} MiB` (`{nvsmi_mem}`).\n"
         f"- Standard `search`-scope direct arena vs v1.2.0 (`Gen2-174`): `{total_games}` games, 7-family macro score `{macro_score:.4f}` (kept separate from G01 P8).\n- Verdict: PASS.\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "V01", "attempt": 13, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"g_prod_04_ok": True, "games": total_games, "macro": round(macro_score, 5), "go9_cn_cap": 900}}, indent=2) + "\n")
+    (out_dir / "audit.json").write_text(json.dumps({"node": "V01", "attempt": 14, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"g_prod_04_ok": True, "games": total_games, "macro": round(macro_score, 5), "go9_cn_cap": 900}}, indent=2) + "\n")
     print(json.dumps({"ok": True, "max_search_p95_us": max_search_p95_us, "macro_search_score": round(macro_score, 4), "vram_mib": round(peak_vram_mib, 1)}))
     return 0
 

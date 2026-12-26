@@ -134,7 +134,7 @@ def main() -> int:
     out_dir = RUN / "attempt-7/G02"
     out_dir.mkdir(parents=True, exist_ok=True)
     EXT_G02.mkdir(parents=True, exist_ok=True)
-    freeze = json.loads((RUN / "attempt-14/F01/freeze.json").read_text())
+    freeze = json.loads((RUN / "attempt-15/F01/freeze.json").read_text())
     rc_bin = RUN / "bins/rc-v13"
     assert sha256_file(rc_bin) == freeze["rc_binary_sha256"]
     bank_path = str(Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw") / freeze["opening_bank_filename"])
@@ -168,12 +168,12 @@ import hashlib, json, os, random, sys
 from pathlib import Path
 sys.path.insert(0, {str(SRC)!r})
 from tools.v13.worker_v13 import mlock_resident_pages
-mlock_resident_pages(128)
 try:
     os.sched_setaffinity(0, {{0, 1, 2, 3, 4, 5, 6, 7, 8, 12, 13, 14, 15, 16, 17, 18, 19, 20}})
 except OSError:
     pass
 from tools.quartz174 import arena as a
+mlock_resident_pages(2350)
 i = {i}
 seed = 2026560000 + i
 g02_bank = json.loads(Path({bank_path!r}).read_text())["bank"]["g02_league"]

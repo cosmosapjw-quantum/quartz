@@ -26,7 +26,7 @@ def _sha(p: Path) -> str:
 def main() -> int:
     out_dir = RUN / "attempt-1/C10"
     out_dir.mkdir(parents=True, exist_ok=True)
-    freeze = json.loads((RUN / "attempt-14/F01/freeze.json").read_text())
+    freeze = json.loads((RUN / "attempt-15/F01/freeze.json").read_text())
     review = json.loads((RUN / "attempt-1/C09/review.json").read_text())
     assert review["P0"] == [] and review["P1"] == [], "C09 has open P0/P1"
 

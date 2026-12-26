@@ -19,7 +19,7 @@ def _sha(p: Path) -> str:
 
 
 def main() -> int:
-    out_dir = RUN / "attempt-14/F01"
+    out_dir = RUN / "attempt-15/F01"
     out_dir.mkdir(parents=True, exist_ok=True)
     # Enforce 100% clean tracked/untracked $SRC before sealing!
     dirty = sp.check_output(["git", "-C", str(SRC), "status", "--porcelain", "--untracked-files=all"], text=True).strip()
@@ -48,7 +48,7 @@ def main() -> int:
     freeze = {
         "schema": "quartz_v13_f01_freeze/1",
         "node": "F01",
-        "attempt": 14,
+        "attempt": 15,
         "version": "1.3.0",
         "api_version": "1.1",
         "rc_commit": rc_commit,
@@ -92,7 +92,7 @@ def main() -> int:
         f"- Worker cores `{c08['worker_cpu_cores']}`, arena server cores `{c08['arena_cpu_cores']}`.\n"
         f"- No tracked source modifications permitted after F01.\n- Verdict: SEALED (`freeze.json` sha256=`{f_sha}`).\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "F01", "attempt": 14, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "rc_sha256": f_sha, "rc_commit": rc_commit}, indent=2) + "\n")
+    (out_dir / "audit.json").write_text(json.dumps({"node": "F01", "attempt": 15, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "rc_sha256": f_sha, "rc_commit": rc_commit}, indent=2) + "\n")
     print(json.dumps({"ok": True, "rc_commit": rc_commit, "rc_binary_sha256": rc_bin_sha, "rc_freeze_sha256": f_sha, "B_per_stratum": B_per_stratum}))
     return 0
 

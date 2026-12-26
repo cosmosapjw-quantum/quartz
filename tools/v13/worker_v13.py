@@ -167,14 +167,14 @@ def sha256_file(path: Path) -> str:
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def mlock_resident_pages(max_lock_mib: int = 1350) -> int:
-    """Best-effort mlock of dense anonymous VMAs and hot executable pages (<=64 MiB) to block HDD/swap eviction."""
+def mlock_resident_pages(max_lock_mib: int = 2350) -> int:
+    """Best-effort idempotent mlock of dense anonymous VMAs and hot executable/.so pages (<=700 MiB)
+    up to min(max_lock_mib, 3800 MiB) (< RLIMIT_MEMLOCK 4 GiB) to prevent kswapd0 eviction."""
     try:
         libc = ctypes.CDLL("libc.so.6", use_errno=True)
         libc.mlock.argtypes = [ctypes.c_void_p, ctypes.c_size_t]
         libc.mlock.restype = ctypes.c_int
-        budget_kb = max_lock_mib * 1024
-        locked_kb = 0
+        cap_kb = min(int(max_lock_mib) * 1024, 3800 * 1024)
         vmas = []
         cur = None
         for ln in Path("/proc/self/smaps").read_text().splitlines():
@@ -183,26 +183,35 @@ def mlock_resident_pages(max_lock_mib: int = 1350) -> int:
                     vmas.append(cur)
                 parts = ln.split()
                 lo, hi = (int(x, 16) for x in parts[0].split("-"))
-                cur = (lo, hi - lo, (hi - lo) // 1024, parts[1], parts[5] if len(parts) >= 6 else "", 0, 0)
+                cur = [lo, hi - lo, (hi - lo) // 1024, parts[1], parts[5] if len(parts) >= 6 else "", 0, 0, 0]
             elif cur is not None:
                 if ln.startswith("Rss:"):
-                    cur = (*cur[:5], int(ln.split()[1]), cur[6])
+                    cur[5] = int(ln.split()[1])
                 elif ln.startswith("Anonymous:"):
-                    cur = (*cur[:6], int(ln.split()[1]))
+                    cur[6] = int(ln.split()[1])
+                elif ln.startswith("Locked:"):
+                    cur[7] = int(ln.split()[1])
         if cur is not None:
             vmas.append(cur)
-        for lo, sz_b, sz_kb, perms, path, rss, anon in vmas:
-            if "r" not in perms or path.startswith("/dev/") or rss <= 0 or sz_kb <= 0:
+        cur_locked_kb = sum(v[7] for v in vmas)
+        for lo, sz_b, sz_kb, perms, path, rss, anon, lck in sorted(vmas, key=lambda v: (-int(v[6] > 0), -v[5])):
+            if "r" not in perms or path.startswith("/dev/") or rss <= 0 or sz_kb <= 0 or lck >= sz_kb:
                 continue
             is_dense_anon = anon > 0 and sz_kb <= 1048576 and (rss * 2 >= sz_kb)
-            is_hot_exec = ("x" in perms) and sz_kb <= 65536
-            if not (is_dense_anon or is_hot_exec):
+            is_hot_file = (
+                anon == 0
+                and (("x" in perms) or (".so" in path) or path.endswith(("python3.12", "mcts_demo")))
+                and sz_kb <= 716800
+                and rss >= 256
+            )
+            if not (is_dense_anon or is_hot_file):
                 continue
-            if locked_kb + sz_kb > budget_kb:
+            need_kb = sz_kb - lck
+            if cur_locked_kb + need_kb > cap_kb:
                 continue
             if libc.mlock(ctypes.c_void_p(lo), ctypes.c_size_t(sz_b)) == 0:
-                locked_kb += sz_kb
-        return locked_kb
+                cur_locked_kb += need_kb
+        return cur_locked_kb
     except Exception:
         return 0
 
@@ -700,7 +709,7 @@ def run_multilane_server_main(
                 os.sched_setaffinity(0, set(int(c) for c in cpu_cores))
             except OSError:
                 pass
-        locked_kib = mlock_resident_pages(1350)
+        locked_kib = mlock_resident_pages(2350)
         tmp_ready = ready_path.with_suffix(".tmp")
         tmp_ready.write_text(json.dumps({
             "pid": os.getpid(),
