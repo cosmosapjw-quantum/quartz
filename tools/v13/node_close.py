@@ -165,24 +165,34 @@ def refresh_external_backup(node_dir: Path, node: str, attempt: int, ev_sha: str
     staging.mkdir(parents=True)
     zip_new = staging / "latest.zip"
     env = os.environ.copy()
-    prev_zip = BACKUP / "latest.zip"
+    verified_hdd_root = Path(
+        sp.check_output([str(Path(HOME) / ".local/bin/research-backup-root")], text=True, timeout=10).strip()
+    )
+    run_ident = hashlib.sha256(os.fsencode(RUN.resolve())).hexdigest()[:16]
+    managed_hdd_zip = verified_hdd_root / "repositories" / run_ident / "quartz-v13-run" / "latest.zip"
+    prev_zip = managed_hdd_zip if managed_hdd_zip.exists() else (BACKUP / "latest.zip")
     if prev_zip.exists():
         env["REVIEWED_PREVIOUS_SHA256"] = sha256_file(prev_zip)
     if zip_candidates:
-        sp.run(
-            [str(Path(HOME) / ".local/bin/research-storage"), "zip", str(zip_new), *zip_candidates],
+        zres = sp.run(
+            [str(Path(HOME) / ".local/bin/research-storage"), "backup", "quartz-v13-run", *zip_candidates],
             cwd=RUN,
             env=env,
             check=True,
-            stdout=sp.DEVNULL,
+            capture_output=True,
+            text=True,
         )
+        z_sha, z_path_s = zres.stdout.strip().splitlines()[-1].split(None, 1)
+        z_path = Path(z_path_s)
+        assert z_path.is_file() and sha256_file(z_path) == z_sha, f"managed backup zip mismatch: {z_path}"
+        shutil.copy2(z_path, zip_new)
+        assert sha256_file(zip_new) == z_sha, "copied staging latest.zip sha mismatch"
     else:
         raise RuntimeError("no files to archive in RUN")
 
-    # Restore-verify in temp dir on EXT_ROOT/tmp (keeps / free)
-    tmp_parent = EXT_ROOT / "tmp"
-    tmp_parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=tmp_parent, prefix="restore_check_") as td:
+    # Restore-verify in temp dir on verified ext4 backup HDD (keeps / free and avoids FUSE bottlenecks)
+    tmp_parent = z_path.parent
+    with tempfile.TemporaryDirectory(dir=tmp_parent, prefix=".restore_check_") as td:
         tdir = Path(td)
         tree = tdir / "tree"
         tree.mkdir()
