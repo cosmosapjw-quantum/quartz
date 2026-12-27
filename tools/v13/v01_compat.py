@@ -83,23 +83,51 @@ def main() -> int:
     assert c06_reg["binary_sha256"] == freeze["rc_binary_sha256"], "C06 binary != F01 RC"
     assert c07_par["binary_sha256"] == freeze["rc_binary_sha256"], "C07 binary != F01 RC"
 
-    # Politely wait if heavy external compiler/EDA bursts are active before G_PROD_04 latency check
-    for _w in range(90):
-        busy = False
+    # Politely wait using general external CPU/RAM/PSI/GPU predicate before G_PROD_04 latency check
+    def _external_busy() -> bool:
+        my_pid = os.getpid()
+        sum_ge25 = 0.0
         try:
-            ps_out = sp.check_output(["ps", "-eo", "comm,pcpu", "--no-headers"], text=True)
+            ps_out = sp.check_output(["ps", "-eo", "pid,comm,pcpu", "--no-headers"], text=True)
             for ln in ps_out.splitlines():
                 parts = ln.split()
-                if len(parts) == 2 and parts[0] in ("rustc", "rust-lld", "cc1plus", "metroflow-qim", "metroflow-qim-r", "metroflow-q16-c", "vivado", "parallel_synth_", "vrs"):
-                    if float(parts[1]) >= 25.0:
-                        busy = True
-                        break
+                if len(parts) != 3:
+                    continue
+                pid, comm, pcpu = int(parts[0]), parts[1], float(parts[2])
+                if pid == my_pid or comm in ("ps", "cogweave-hook") or pcpu < 25.0:
+                    continue
+                try:
+                    cmd = Path(f"/proc/{pid}/cmdline").read_bytes().replace(b"\x00", b" ").decode("utf-8", errors="ignore")
+                except OSError:
+                    continue
+                if "/quartz_v13_20261220" in cmd or "/quartz_v12_convergence_20261215_run/bins/rc-v12" in cmd:
+                    continue
+                if pcpu >= 65.0:
+                    return True
+                sum_ge25 += pcpu
+                if sum_ge25 >= 100.0:
+                    return True
         except Exception:
             pass
-        if not busy:
+        avail_mib = next(int(x.split()[1]) for x in Path("/proc/meminfo").read_text().splitlines() if x.startswith("MemAvailable:")) // 1024
+        if avail_mib < 13000:
+            return True
+        for kind, thr in (("io", 1.5), ("memory", 1.0)):
+            try:
+                for ln in Path(f"/proc/pressure/{kind}").read_text().splitlines():
+                    if ln.startswith("full "):
+                        for tok in ln.split():
+                            if tok.startswith("avg60=") and float(tok.split("=", 1)[1]) >= thr:
+                                return True
+            except OSError:
+                pass
+        return False
+
+    for _w in range(90):
+        if not _external_busy():
             break
         if _w == 0:
-            print("[V01] waiting politely for external heavy CPU/EDA burst to finish...", flush=True)
+            print("[V01] waiting politely for external heavy CPU/RAM/PSI burst to finish...", flush=True)
         time.sleep(20.0)
 
     # 2. G_PROD_04 standard `budget_scope="search"`, `budget_us=8000` latency & VRAM benchmark across 9 lanes

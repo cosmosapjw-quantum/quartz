@@ -282,7 +282,11 @@ def mlock_resident_pages(max_lock_mib: int = 2050, *, include_files: bool = True
                     cur[7] = int(ln.split()[1])
         if cur is not None:
             vmas.append(cur)
-        cur_locked_kb = sum(v[7] for v in vmas)
+        _SKIP_GIANT_SOS = (
+            "libnccl", "libcusparse", "libcufft", "libcusolver",
+            "libnvshmem", "libnvrtc", "libnvJitLink", "libcudnn_engines_",
+        )
+        cur_locked_kb = self_vmlck_kb
         priv_vmas = []
         file_vmas = []
         for v in vmas:
@@ -292,7 +296,13 @@ def mlock_resident_pages(max_lock_mib: int = 2050, *, include_files: bool = True
             is_priv = (anon > 0) or ("w" in perms) or (not path) or path.startswith("[")
             if is_priv and sz_kb <= 1048576:
                 priv_vmas.append(v)
-            elif include_files and (("x" in perms) or (".so" in path) or path.endswith(("python3.12", "mcts_demo"))) and sz_kb <= 716800 and rss >= 64:
+            elif (
+                include_files
+                and (("x" in perms) or (".so" in path) or path.endswith(("python3.12", "mcts_demo")))
+                and not any(tag in path for tag in _SKIP_GIANT_SOS)
+                and sz_kb <= 716800
+                and rss >= 64
+            ):
                 file_vmas.append(v)
         # Pass 1: private/anon/writable VMAs via mincore runs
         for lo, sz_b, sz_kb, perms, path, rss, anon, lck in sorted(priv_vmas, key=lambda z: -z[5]):
@@ -300,9 +310,9 @@ def mlock_resident_pages(max_lock_mib: int = 2050, *, include_files: bool = True
             if rem_kb <= 0:
                 break
             cur_locked_kb += _mlock_mincore_runs(libc, lo, sz_b, rem_kb)
-        # Pass 2: executable .text segments first (full lock), then non-x .so resident runs
+        # Pass 2: executable .text segments first (smallest core libs first), then non-x .so resident runs
         if include_files:
-            for lo, sz_b, sz_kb, perms, path, rss, anon, lck in sorted(file_vmas, key=lambda z: (-int("x" in z[3]), -z[5])):
+            for lo, sz_b, sz_kb, perms, path, rss, anon, lck in sorted(file_vmas, key=lambda z: (-int("x" in z[3]), z[2])):
                 rem_kb = eff_cap_kb - cur_locked_kb
                 if rem_kb <= 0:
                     break
@@ -833,6 +843,8 @@ def run_multilane_server_main(
         gc.freeze()
         gc.disable()
         pending: list[tuple[socket.socket, Any, str, bytes, int, int, int]] = []
+        dispatched_batches = 0
+        post_warmup_relocked = False
         while not stop_flag:
             events = mux.select(0.250 if not pending else 0.0)
             if not events and not pending:
@@ -965,6 +977,10 @@ def run_multilane_server_main(
                     else:
                         payload = encode_bin_response(int(weights_key), items, sub, [recv_ns, pack_total, gpu_ns, 0, queue_ns])
                     queue_send(peer, payload)
+                dispatched_batches += 1
+                if not post_warmup_relocked and dispatched_batches >= 36:
+                    post_warmup_relocked = True
+                    mlock_resident_pages(eff_mlock_mib, include_files=False)
     finally:
         gc.unfreeze()
         gc.enable()

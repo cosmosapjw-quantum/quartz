@@ -147,23 +147,52 @@ def e_tail_ucb(ns: list[int], ds: list[int], m_cap: int, k: int = 1) -> float:
     return hi
 
 
-def _has_active_compiler_burst() -> bool:
-    """Check actual executable comm + >=25% CPU (avoids pgrep -f false positives on IDE --add-dir paths)."""
-    heavy_comms = (
-        "rustc", "rust-lld", "cc1plus",
-        "metroflow-qim", "metroflow-qim-r", "metroflow-q16-c",
-        "vivado", "parallel_synth_", "vrs",
-    )
+def _read_psi_full_avg60(kind: str) -> float:
     try:
-        out = sp.check_output(["ps", "-eo", "comm,pcpu", "--no-headers"], text=True)
+        for ln in Path(f"/proc/pressure/{kind}").read_text().splitlines():
+            if ln.startswith("full "):
+                for tok in ln.split():
+                    if tok.startswith("avg60="):
+                        return float(tok.split("=", 1)[1])
+    except OSError:
+        pass
+    return 0.0
+
+
+def _has_active_compiler_burst() -> bool:
+    """General external-CPU/PSI contention predicate (ignores QUARTZ processes, ps, cogweave-hook)."""
+    my_pid = os.getpid()
+    skip_comms = {"ps", "cogweave-hook"}
+    quartz_needles = (
+        "/quartz_v13_20261220",
+        "/quartz_v12_convergence_20261215_run/bins/rc-v12",
+    )
+    sum_ge25 = 0.0
+    try:
+        out = sp.check_output(["ps", "-eo", "pid,comm,pcpu", "--no-headers"], text=True)
         for ln in out.splitlines():
             parts = ln.split()
-            if len(parts) == 2 and parts[0] in heavy_comms:
-                if float(parts[1]) >= 25.0:
-                    return True
+            if len(parts) != 3:
+                continue
+            pid = int(parts[0])
+            comm = parts[1]
+            pcpu = float(parts[2])
+            if pid == my_pid or comm in skip_comms or pcpu < 25.0:
+                continue
+            try:
+                cmd = Path(f"/proc/{pid}/cmdline").read_bytes().replace(b"\x00", b" ").decode("utf-8", errors="ignore")
+            except OSError:
+                continue
+            if any(n in cmd for n in quartz_needles):
+                continue
+            if pcpu >= 65.0:
+                return True
+            sum_ge25 += pcpu
+            if sum_ge25 >= 100.0:
+                return True
     except Exception:
         pass
-    return False
+    return (_read_psi_full_avg60("io") >= 1.5) or (_read_psi_full_avg60("memory") >= 1.0)
 
 
 def _wait_for_external_heavy_jobs(stratum: str, max_wait_s: float = 5400.0) -> None:

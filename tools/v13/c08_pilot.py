@@ -33,7 +33,7 @@ if str(SRC) not in sys.path:
 
 from tools.v13.arena_adapter import PairedArenaSession  # noqa: E402
 from tools.v13.opening_bank import build_bank  # noqa: E402
-from tools.v13.worker_v13 import SubprocessMultiLaneWorkerV13, sha256_file  # noqa: E402
+from tools.v13.worker_v13 import SubprocessMultiLaneWorkerV13, mlock_resident_pages, sha256_file  # noqa: E402
 
 ALL_LANES = (
     "tictactoe", "othello6", "othello8", "gravity_connect4", "hex5",
@@ -195,6 +195,7 @@ def _run_pilot_stratum(rc_bin: Path, ref_bin: Path, ckpt: Path, rc_w: Subprocess
                 external_rc_sock=rc_w.sock_for(lane), external_ref_sock=ref_w.sock_for(lane),
                 ckpt_sha_override=rc_w.ckpt_sha,
             )
+        mlock_resident_pages(256, include_files=False)
         gc.collect()
         gc.disable()
         for r_idx in range(n_rounds):
@@ -266,6 +267,7 @@ def _run_pilot_stratum(rc_bin: Path, ref_bin: Path, ckpt: Path, rc_w: Subprocess
 
 def main() -> int:
     t0 = time.time()
+    mlock_resident_pages(256, include_files=False)
     out_dir = RUN / "attempt-12/C08"
     raw = out_dir / "raw"
     raw.mkdir(parents=True, exist_ok=True)
