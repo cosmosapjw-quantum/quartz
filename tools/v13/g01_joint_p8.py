@@ -33,7 +33,7 @@ SRC = Path(__file__).resolve().parents[2]
 RUN = Path.home() / "quantum/research/quartz_v13_20261220_run"
 RUN12 = Path.home() / "quantum/research/quartz_v12_convergence_20261215_run"
 ASSETS = Path.home() / "quantum/research/quartz_v110_release_20261215_run/assets"
-EXT_G01 = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/G01_k9")
+EXT_G01 = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/G01_k10")
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
@@ -149,16 +149,40 @@ def e_tail_ucb(ns: list[int], ds: list[int], m_cap: int, k: int = 1) -> float:
 
 def _has_active_compiler_burst() -> bool:
     """Check actual executable comm + >=25% CPU (avoids pgrep -f false positives on IDE --add-dir paths)."""
+    heavy_comms = (
+        "rustc", "rust-lld", "cc1plus",
+        "metroflow-qim", "metroflow-qim-r", "metroflow-q16-c",
+        "vivado", "parallel_synth_", "vrs",
+    )
     try:
         out = sp.check_output(["ps", "-eo", "comm,pcpu", "--no-headers"], text=True)
         for ln in out.splitlines():
             parts = ln.split()
-            if len(parts) == 2 and parts[0] in ("rustc", "rust-lld", "cc1plus", "metroflow-qim"):
+            if len(parts) == 2 and parts[0] in heavy_comms:
                 if float(parts[1]) >= 25.0:
                     return True
     except Exception:
         pass
     return False
+
+
+def _wait_for_external_heavy_jobs(stratum: str, max_wait_s: float = 5400.0) -> None:
+    """Wait politely (20s steps, up to 90 min) before starting low OR shared strata if external heavy jobs run."""
+    t_end = time.monotonic() + max_wait_s
+    waited = False
+    while time.monotonic() < t_end:
+        burst = _has_active_compiler_burst()
+        avail_mib = next(int(x.split()[1]) for x in Path("/proc/meminfo").read_text().splitlines() if x.startswith("MemAvailable:")) // 1024
+        gpu_apps = sp.check_output(["nvidia-smi", "--query-compute-apps=pid", "--format=csv,noheader"], text=True).strip()
+        if not burst and not gpu_apps and avail_mib >= 13000:
+            if waited:
+                print(f"[G01 {stratum}] external contention cleared (MemAvailable={avail_mib} MiB)", flush=True)
+            return
+        if not waited:
+            print(f"[G01 {stratum}] waiting politely for external heavy jobs (burst={burst}, gpu_apps={gpu_apps!r}, MemAvailable={avail_mib} MiB)...", flush=True)
+            waited = True
+        time.sleep(20.0)
+    raise AssertionError(f"External heavy jobs / low MemAvailable persisted past {max_wait_s:.0f}s before {stratum}")
 
 
 def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_ops: dict, rc_bin: Path, v12_bin: Path) -> dict:
@@ -187,7 +211,7 @@ def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_op
     ready_f = s_dir / "ready.flag"
     if ready_f.exists():
         ready_f.unlink()
-    nvme_stage = RUN / "tmp/g01_k9_stage" / stratum
+    nvme_stage = RUN / "tmp/g01_k10_stage" / stratum
     if nvme_stage.exists():
         shutil.rmtree(nvme_stage)
     nvme_stage.mkdir(parents=True, exist_ok=True)
@@ -195,6 +219,7 @@ def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_op
     st_moves_p = nvme_stage / "moves.jsonl.gz"
     st_sched_p = nvme_stage / "schedule.jsonl"
 
+    _wait_for_external_heavy_jobs(stratum)
     load_check = None
     load_proc = None
     if load_mode == "low":
@@ -288,6 +313,8 @@ def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_op
                 external_rc_sock=rc_w.sock_for(lane), external_ref_sock=ref_w.sock_for(lane),
                 ckpt_sha_override=rc_w.ckpt_sha,
             )
+        # Re-lock post-warmup client anonymous buffers within UID headroom
+        mlock_resident_pages(256, include_files=False)
         with st_games_p.open("w", encoding="utf-8") as gf, st_sched_p.open("w", encoding="utf-8") as sf, gzip.open(st_moves_p, "wt", encoding="utf-8", compresslevel=1) as mf:
             gc.collect()
             gc.freeze()
@@ -419,11 +446,11 @@ def run_stratum(stratum: str, ckpt_p: Path, load_mode: str, freeze: dict, g01_op
 
 
 def main() -> int:
-    mlock_resident_pages(512)
-    out_dir = RUN / "attempt-8/G01"
+    mlock_resident_pages(256, include_files=False)
+    out_dir = RUN / "attempt-9/G01"
     out_dir.mkdir(parents=True, exist_ok=True)
     EXT_G01.mkdir(parents=True, exist_ok=True)
-    freeze = json.loads((RUN / "attempt-16/F01/freeze.json").read_text())
+    freeze = json.loads((RUN / "attempt-17/F01/freeze.json").read_text())
     rc_bin = RUN / "bins/rc-v13"
     v12_bin = RUN12 / "bins/rc-v12"
     assert sha256_file(rc_bin) == freeze["rc_binary_sha256"]
@@ -444,7 +471,7 @@ def main() -> int:
     ckpt_c = ASSETS / "models/fit171_p0_s1711_alloc_spread.pt"
     w_cores = freeze.get("worker_cpu_cores", [0, 1, 2, 3, 4, 5, 6, 7, 8, 12, 13, 14, 15, 16, 17, 18, 19, 20])
     rc_w_d = SubprocessMultiLaneWorkerV13(ckpt_c, "v13", cpu_cores=w_cores)
-    ref_w_d = SubprocessMultiLaneWorkerV13(ckpt_c, "v13", cpu_cores=w_cores)
+    ref_w_d = SubprocessMultiLaneWorkerV13(ckpt_c, "v13", cpu_cores=w_cores, mlock_anon_only=True)
     diag_pf = {}
     try:
         for li, lane in enumerate(ALL_LANES):
@@ -472,7 +499,7 @@ def main() -> int:
     out = {
         "schema": "quartz_v13_g01_joint/1",
         "node": "G01",
-        "attempt": 8,
+        "attempt": 9,
         "rc_commit": freeze["rc_commit"],
         "rc_binary_sha256": freeze["rc_binary_sha256"],
         "v12_binary_sha256": sha256_file(v12_bin),
@@ -483,14 +510,14 @@ def main() -> int:
         "diag_rc_prod_vs_fixed_16pairs": diag_pf,
     }
     (out_dir / "joint.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
-    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "g01_joint_p8_k9", "argv": ["python", "tools/v13/g01_joint_p8.py"], "rc": 0 if joint_pass else 2}) + "\n")
+    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "g01_joint_p8_k10", "argv": ["python", "tools/v13/g01_joint_p8.py"], "rc": 0 if joint_pass else 2}) + "\n")
     (out_dir / "drift.md").write_text(
-        f"# G01 Drift Audit (attempt-8, k={freeze['confirmation_k']})\n\n"
+        f"# G01 Drift Audit (attempt-9, k={freeze['confirmation_k']})\n\n"
         f"- Sealed `k={freeze['confirmation_k']}`, `B_per_stratum={freeze['B_per_stratum']}`, 4 strata (`Combo171`/`Gen2-174` x `low`/`shared`).\n"
         + "\n".join(f"- `{k2}`: pass=`{v['stratum_pass']}`, mean=`{v['score_mean']:.4f}`, L=`{v['L_e_score']:.4f}`, gt100=`{v['rc_gt100ms']}`, cap_hits=`{v['cap_hits']}`" for k2, v in strata_res.items())
         + f"\n- Joint Pass: `{joint_pass}`.\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "G01", "attempt": 8, "status": "DONE" if joint_pass else "FAILED", "p0_findings": 0 if joint_pass else 1, "p1_findings": 0, "checks": {"joint_pass": joint_pass}}, indent=2) + "\n")
+    (out_dir / "audit.json").write_text(json.dumps({"node": "G01", "attempt": 9, "status": "DONE" if joint_pass else "FAILED", "p0_findings": 0 if joint_pass else 1, "p1_findings": 0, "checks": {"joint_pass": joint_pass}}, indent=2) + "\n")
     print(json.dumps({"joint_pass": joint_pass, "strata_pass": {k2: v["stratum_pass"] for k2, v in strata_res.items()}}))
     return 0 if joint_pass else 2
 

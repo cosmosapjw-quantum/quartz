@@ -96,8 +96,8 @@ def _e_tail_ucb(ns: list[int], ds: list[int], m_cap: int, inv_alpha: float = 40.
 
 WORKER_CORES = [0, 1, 2, 12, 13, 14]
 ARENA_CORES = [3, 4, 5, 6, 7, 8, 15, 16, 17, 18, 19, 20]
-CONFIRM_K = 9
-INV_ALPHA_K = 20.0 * CONFIRM_K * (CONFIRM_K + 1)  # 1800.0
+CONFIRM_K = 10
+INV_ALPHA_K = 20.0 * CONFIRM_K * (CONFIRM_K + 1)  # 2200.0
 
 
 def mc_joint_power(pilot_strata: dict, B_candidates: tuple[int, ...] = (900, 950, 1000, 1100, 1200, 1250, 1300, 1400), n_sim: int = 10000, inv_alpha: float = INV_ALPHA_K) -> dict:
@@ -266,7 +266,7 @@ def _run_pilot_stratum(rc_bin: Path, ref_bin: Path, ckpt: Path, rc_w: Subprocess
 
 def main() -> int:
     t0 = time.time()
-    out_dir = RUN / "attempt-11/C08"
+    out_dir = RUN / "attempt-12/C08"
     raw = out_dir / "raw"
     raw.mkdir(parents=True, exist_ok=True)
     rc_bin = Path(os.environ.get("QUARTZ_V13_BIN", str(RUN / "bins/rc-v13")))
@@ -282,8 +282,8 @@ def main() -> int:
     cal = json.loads(cal_p.read_text())
     k_burst = int(cal["k_burst"])
 
-    # 2. Build disjoint sealed opening bank for k=9 (excluding v1.2, k=1..8, and exposed schedules)
-    bank_p = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13_k9_a11.json")
+    # 2. Build disjoint sealed opening bank for k=10 (excluding v1.2, k=1..9, and exposed schedules)
+    bank_p = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13_k10_a12.json")
     bank_meta = build_bank(
         rc_bin,
         bank_p,
@@ -297,6 +297,7 @@ def main() -> int:
             Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13_k6_a8.json"),
             Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13_k7_a9.json"),
             Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13_k8_a10.json"),
+            Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13_k9_a11.json"),
         ],
         prev_v01_bank_paths=[
             Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13_k5.json"),
@@ -305,12 +306,17 @@ def main() -> int:
             Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13_k6_a8.json"),
             Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13_k7_a9.json"),
             Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13_k8_a10.json"),
+            Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13_k9_a11.json"),
         ],
         prev_exposed_schedules=[
             Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/G01_attempt3_failed/Combo171_low/schedule.jsonl"),
             Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/G01_k5_attempt5_failed/Combo171_low/schedule.jsonl"),
             Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/G01_k6_attempt6_failed/Combo171_low/schedule.jsonl"),
             Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/G01_k7_attempt7_failed/Combo171_low/schedule.jsonl"),
+            Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/G01_k9/Combo171_low/schedule.jsonl"),
+            Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/G01_k9_Combo171_shared_paused_20261227/schedule.jsonl"),
+            Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/G01_k9_Combo171_shared_vivado_abort_20261227_1216/schedule.jsonl"),
+            Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/G01_k9_Combo171_shared_metroflow_abort_20261227_1404/schedule.jsonl"),
         ],
     )
     assert sha256_file(bank_p) == bank_meta["sha256"]
@@ -362,9 +368,9 @@ def main() -> int:
     # Strip huge raw arrays from summary JSON
     strata_pub = {k: {fk: fv for fk, fv in v.items() if fk not in ("lane_n", "lane_d")} for k, v in pilot_strata.items()}
     out = {
-        "schema": "quartz_v13_c08_pilot/11",
+        "schema": "quartz_v13_c08_pilot/12",
         "node": "C08",
-        "attempt": 11,
+        "attempt": 12,
         "confirmation_k": CONFIRM_K,
         "inv_alpha": INV_ALPHA_K,
         "min_B_tail_margin15pct": min_B_tail,
@@ -391,16 +397,16 @@ def main() -> int:
         "elapsed_s": round(time.time() - t0, 2),
     }
     (out_dir / "pilot.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
-    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "c08_pilot_k9_a11", "argv": ["python", "tools/v13/c08_pilot.py"], "rc": 0}) + "\n")
+    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "c08_pilot_k10_a12", "argv": ["python", "tools/v13/c08_pilot.py"], "rc": 0}) + "\n")
     (out_dir / "drift.md").write_text(
-        f"# C08 Drift Audit (attempt-11, k=9, 256-block KKT QuartzProd, chess cap=680, go9_cn cap=900, mlock workers, disjoint cores)\n\n"
+        f"# C08 Drift Audit (attempt-12, k=10, 256-block KKT QuartzProd, chess cap=680, go9_cn cap=900, mincore+server mlock, disjoint cores)\n\n"
         f"- Calibrated `shared_load.py` (`k_burst={k_burst}`).\n"
         f"- Isolated worker cores `{WORKER_CORES}` vs arena server cores `{ARENA_CORES}` (disjoint from shared load `9` and `10,11`).\n"
         f"- Sealed 3-ply/4-ply `g02_league` role (32 distinct clusters/lane) alongside P8/search/thesis roles.\n"
-        f"- Piloted 4 P8 strata x 32 dev rounds each (128 rounds = 2,304 dev games) on repaired QZ173 (85ms mandatory root grace) with `gc.freeze()` workers vs v1.2.0.\n"
+        f"- Piloted 4 P8 strata x 32 dev rounds each (128 rounds = 2,304 dev games) on repaired QZ173 (85ms mandatory root grace) with role-separated mincore+server mlock workers vs v1.2.0.\n"
         f"- 10,000-run MC joint power at `k={CONFIRM_K}` (`1/alpha_{CONFIRM_K}={int(INV_ALPHA_K)}`, `min_B_tail={min_B_tail}`) recommends `B_per_stratum={chosen_B}` (`est_g01_hours={est_g01_hours:.2f}h`).\n- Verdict: PASS.\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "C08", "attempt": 11, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"strata": 4, "k_burst": k_burst, "confirmation_k": CONFIRM_K, "chosen_B": chosen_B, "chess_cap": 680, "go9_cn_cap": 900}}, indent=2) + "\n")
+    (out_dir / "audit.json").write_text(json.dumps({"node": "C08", "attempt": 12, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"strata": 4, "k_burst": k_burst, "confirmation_k": CONFIRM_K, "chosen_B": chosen_B, "chess_cap": 680, "go9_cn_cap": 900}}, indent=2) + "\n")
     print(json.dumps({"ok": True, "k_burst": k_burst, "chosen_B": chosen_B, "est_g01_hours": round(est_g01_hours, 2)}))
     return 0
 

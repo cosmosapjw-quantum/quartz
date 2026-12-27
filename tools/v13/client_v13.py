@@ -68,6 +68,7 @@ class PersistentServerV13:
         e = dict(os.environ)
         e.setdefault("OMP_NUM_THREADS", "1")
         e.setdefault("RAYON_NUM_THREADS", "1")
+        e.setdefault("QUARTZ_MLOCK_SERVER", "1")
         if env:
             e.update(env)
         self.proc = subprocess.Popen(

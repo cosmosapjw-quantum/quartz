@@ -3909,6 +3909,77 @@ fn handle_move_request_origin174(
     }
 }
 
+#[cfg(target_os = "linux")]
+fn mlock_server_vmas_best_effort(max_mib: usize) {
+    let Ok(smaps) = std::fs::read_to_string("/proc/self/smaps") else {
+        return;
+    };
+    let cap_kb = max_mib.saturating_mul(1024);
+    let mut vmas: Vec<(usize, usize, usize, usize, usize, bool)> = Vec::new();
+    let mut cur: Option<(usize, usize, usize, bool, bool, usize, usize, usize)> = None;
+    for ln in smaps.lines() {
+        let bytes = ln.as_bytes();
+        let is_hdr = !bytes.is_empty()
+            && bytes.iter().take_while(|&&b| b != b'-').all(|b| b.is_ascii_hexdigit())
+            && ln.contains('-');
+        if is_hdr {
+            if let Some((lo, sz_b, sz_kb, readable, is_dev, rss, anon, lck)) = cur.take() {
+                if readable && !is_dev && rss > 0 && sz_kb > 0 && sz_kb <= 65536 {
+                    vmas.push((lo, sz_b, sz_kb, rss, lck, anon > 0));
+                }
+            }
+            let mut it = ln.split_whitespace();
+            let Some(range) = it.next() else { continue };
+            let Some(perms) = it.next() else { continue };
+            let _ = (it.next(), it.next(), it.next());
+            let path = it.next().unwrap_or("");
+            let Some((lo_s, hi_s)) = range.split_once('-') else { continue };
+            let (Ok(lo), Ok(hi)) = (usize::from_str_radix(lo_s, 16), usize::from_str_radix(hi_s, 16)) else {
+                continue;
+            };
+            if hi > lo {
+                let readable = perms.contains('r');
+                let writable = perms.contains('w');
+                let is_dev = path.starts_with("/dev/");
+                cur = Some((lo, hi - lo, (hi - lo) / 1024, readable, is_dev, 0, usize::from(writable), 0));
+            }
+        } else if let Some(ref mut c) = cur {
+            if let Some(rest) = ln.strip_prefix("Rss:") {
+                c.5 = rest.split_whitespace().next().and_then(|s| s.parse().ok()).unwrap_or(0);
+            } else if let Some(rest) = ln.strip_prefix("Anonymous:") {
+                let a: usize = rest.split_whitespace().next().and_then(|s| s.parse().ok()).unwrap_or(0);
+                c.6 = c.6.max(a);
+            } else if let Some(rest) = ln.strip_prefix("Locked:") {
+                c.7 = rest.split_whitespace().next().and_then(|s| s.parse().ok()).unwrap_or(0);
+            }
+        }
+    }
+    if let Some((lo, sz_b, sz_kb, readable, is_dev, rss, anon, lck)) = cur.take() {
+        if readable && !is_dev && rss > 0 && sz_kb > 0 && sz_kb <= 65536 {
+            vmas.push((lo, sz_b, sz_kb, rss, lck, anon > 0));
+        }
+    }
+    let mut cur_locked_kb: usize = vmas.iter().map(|v| v.4).sum();
+    vmas.sort_by(|a, b| b.5.cmp(&a.5).then_with(|| b.3.cmp(&a.3)));
+    for (lo, sz_b, sz_kb, _rss, lck, _is_priv) in vmas {
+        if lck >= sz_kb {
+            continue;
+        }
+        let need_kb = sz_kb - lck;
+        if cur_locked_kb.saturating_add(need_kb) > cap_kb {
+            continue;
+        }
+        // SAFETY: `lo` and `sz_b` come from `/proc/self/smaps` of the current single-threaded server loop;
+        // `mlock` only pins already-mapped pages in RAM and does not alter memory contents or permissions.
+        if unsafe { libc::mlock(lo as *const libc::c_void, sz_b) } == 0 {
+            cur_locked_kb += need_kb;
+        }
+    }
+}
+
+#[cfg(not(target_os = "linux"))]
+fn mlock_server_vmas_best_effort(_max_mib: usize) {}
+
 pub fn serve() {
     let mut block_log = std::env::var_os("QUARTZ_V12_BLOCK_LOG").map(|path| {
         crate::mcts::coevol166::enable_block_samples();
@@ -3918,6 +3989,8 @@ pub fn serve() {
 
     eprintln!("MCTS server ready (selfplay + move + search_nn + configure_prod protocols)");
     let mut prod_runtime174 = ServerProdRuntime174::new();
+    let mlock_server_enabled = std::env::var_os("QUARTZ_MLOCK_SERVER").is_some();
+    let mut mlock_moves_done: u32 = 0;
     // NOTE: We do NOT hold stdin/stdout locks across the loop.
     // search_nn needs direct stdio access for bidirectional eval protocol.
     loop {
@@ -4166,6 +4239,19 @@ pub fn serve() {
             let mut out = io::stdout().lock();
             let _ = writeln!(out, "{}", resp);
             let _ = out.flush();
+        }
+        if mlock_server_enabled {
+            match parsed_obj.get("cmd").and_then(|v| v.as_str()) {
+                Some("configure_prod") if parsed_obj.get("lane").and_then(|v| v.as_str()).is_some() => {
+                    mlock_server_vmas_best_effort(64);
+                    mlock_moves_done = 0;
+                }
+                Some("move" | "search") if mlock_moves_done < 2 => {
+                    mlock_moves_done += 1;
+                    mlock_server_vmas_best_effort(64);
+                }
+                _ => {}
+            }
         }
         if let Some(file) = block_log.as_mut() {
             if matches!(parsed_obj.get("cmd").and_then(|v| v.as_str()), Some("move" | "search")) {

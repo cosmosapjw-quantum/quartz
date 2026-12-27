@@ -167,14 +167,103 @@ def sha256_file(path: Path) -> str:
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def mlock_resident_pages(max_lock_mib: int = 2350) -> int:
-    """Best-effort idempotent mlock of dense anonymous VMAs and hot executable/.so pages (<=700 MiB)
-    up to min(max_lock_mib, 3800 MiB) (< RLIMIT_MEMLOCK 4 GiB) to prevent kswapd0 eviction."""
+def _uid_vmlck_kib() -> tuple[int, int]:
+    """Return (total_uid_vmlck_kib, self_vmlck_kib) from /proc/*/status."""
+    my_uid = os.getuid()
+    my_pid = str(os.getpid())
+    tot = 0
+    me = 0
+    for entry in os.listdir("/proc"):
+        if not entry.isdigit():
+            continue
+        p = Path("/proc") / entry / "status"
+        try:
+            if p.stat().st_uid != my_uid:
+                continue
+            for ln in p.read_text(encoding="utf-8", errors="ignore").splitlines():
+                if ln.startswith("VmLck:"):
+                    kb = int(ln.split()[1])
+                    tot += kb
+                    if entry == my_pid:
+                        me = kb
+                    break
+        except OSError:
+            continue
+    return tot, me
+
+
+def munlockall_best_effort() -> None:
+    """Release all mlocked pages in the current process (e.g. before spawning a dedicated worker)."""
+    try:
+        libc = ctypes.CDLL("libc.so.6", use_errno=True)
+        libc.munlockall.argtypes = []
+        libc.munlockall.restype = ctypes.c_int
+        libc.munlockall()
+    except Exception:
+        pass
+
+
+def _mlock_mincore_runs(libc, lo: int, sz_b: int, rem_kb: int, *, bridge_gap_pages: int = 8) -> int:
+    """Lock only mincore-resident page runs (bridging small <=8-page gaps) within rem_kb."""
+    page_sz = 4096
+    npages = (sz_b + page_sz - 1) // page_sz
+    if npages <= 0 or rem_kb <= 0:
+        return 0
+    vec = ctypes.create_string_buffer(npages)
+    if libc.mincore(ctypes.c_void_p(lo), ctypes.c_size_t(sz_b), vec) != 0:
+        return 0
+    raw = vec.raw
+    locked_kb = 0
+    i = 0
+    while i < npages and locked_kb < rem_kb:
+        if not (raw[i] & 1):
+            i += 1
+            continue
+        start = i
+        end = i + 1
+        while end < npages:
+            if raw[end] & 1:
+                end += 1
+                continue
+            # Look ahead up to bridge_gap_pages
+            nxt = end + 1
+            while nxt < npages and nxt <= end + bridge_gap_pages and not (raw[nxt] & 1):
+                nxt += 1
+            if nxt < npages and nxt <= end + bridge_gap_pages and (raw[nxt] & 1):
+                end = nxt + 1
+            else:
+                break
+        run_pages = end - start
+        run_kb = run_pages * 4
+        if locked_kb + run_kb > rem_kb:
+            max_pages = (rem_kb - locked_kb) // 4
+            if max_pages <= 0:
+                break
+            run_pages = max_pages
+            run_kb = run_pages * 4
+        if libc.mlock(ctypes.c_void_p(lo + start * page_sz), ctypes.c_size_t(run_pages * page_sz)) == 0:
+            locked_kb += run_kb
+        i = end
+    return locked_kb
+
+
+def mlock_resident_pages(max_lock_mib: int = 2050, *, include_files: bool = True) -> int:
+    """UID-headroom-aware mincore(2)-guided mlock:
+    - Pass 1: lock resident runs of ALL private/anon/writable VMAs (sparse or dense).
+    - Pass 2 (only if include_files=True): lock executable .text segments first, then mincore-resident
+      runs of hot .so / binary VMAs within remaining per-UID RLIMIT_MEMLOCK headroom (3850 MiB ceiling).
+    """
     try:
         libc = ctypes.CDLL("libc.so.6", use_errno=True)
         libc.mlock.argtypes = [ctypes.c_void_p, ctypes.c_size_t]
         libc.mlock.restype = ctypes.c_int
-        cap_kb = min(int(max_lock_mib) * 1024, 3800 * 1024)
+        libc.mincore.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_char_p]
+        libc.mincore.restype = ctypes.c_int
+        uid_tot_kb, self_vmlck_kb = _uid_vmlck_kib()
+        uid_other_kb = max(0, uid_tot_kb - self_vmlck_kb)
+        eff_cap_kb = min(int(max_lock_mib) * 1024, max(0, 3850 * 1024 - uid_other_kb))
+        if eff_cap_kb <= 0:
+            return self_vmlck_kb
         vmas = []
         cur = None
         for ln in Path("/proc/self/smaps").read_text().splitlines():
@@ -194,23 +283,37 @@ def mlock_resident_pages(max_lock_mib: int = 2350) -> int:
         if cur is not None:
             vmas.append(cur)
         cur_locked_kb = sum(v[7] for v in vmas)
-        for lo, sz_b, sz_kb, perms, path, rss, anon, lck in sorted(vmas, key=lambda v: (-int(v[6] > 0), -v[5])):
+        priv_vmas = []
+        file_vmas = []
+        for v in vmas:
+            lo, sz_b, sz_kb, perms, path, rss, anon, lck = v
             if "r" not in perms or path.startswith("/dev/") or rss <= 0 or sz_kb <= 0 or lck >= sz_kb:
                 continue
-            is_dense_anon = anon > 0 and sz_kb <= 1048576 and (rss * 2 >= sz_kb)
-            is_hot_file = (
-                anon == 0
-                and (("x" in perms) or (".so" in path) or path.endswith(("python3.12", "mcts_demo")))
-                and sz_kb <= 716800
-                and rss >= 256
-            )
-            if not (is_dense_anon or is_hot_file):
-                continue
-            need_kb = sz_kb - lck
-            if cur_locked_kb + need_kb > cap_kb:
-                continue
-            if libc.mlock(ctypes.c_void_p(lo), ctypes.c_size_t(sz_b)) == 0:
-                cur_locked_kb += need_kb
+            is_priv = (anon > 0) or ("w" in perms) or (not path) or path.startswith("[")
+            if is_priv and sz_kb <= 1048576:
+                priv_vmas.append(v)
+            elif include_files and (("x" in perms) or (".so" in path) or path.endswith(("python3.12", "mcts_demo"))) and sz_kb <= 716800 and rss >= 64:
+                file_vmas.append(v)
+        # Pass 1: private/anon/writable VMAs via mincore runs
+        for lo, sz_b, sz_kb, perms, path, rss, anon, lck in sorted(priv_vmas, key=lambda z: -z[5]):
+            rem_kb = eff_cap_kb - cur_locked_kb
+            if rem_kb <= 0:
+                break
+            cur_locked_kb += _mlock_mincore_runs(libc, lo, sz_b, rem_kb)
+        # Pass 2: executable .text segments first (full lock), then non-x .so resident runs
+        if include_files:
+            for lo, sz_b, sz_kb, perms, path, rss, anon, lck in sorted(file_vmas, key=lambda z: (-int("x" in z[3]), -z[5])):
+                rem_kb = eff_cap_kb - cur_locked_kb
+                if rem_kb <= 0:
+                    break
+                if "x" in perms:
+                    need_kb = sz_kb - lck
+                    if need_kb <= rem_kb and libc.mlock(ctypes.c_void_p(lo), ctypes.c_size_t(sz_b)) == 0:
+                        cur_locked_kb += need_kb
+                    else:
+                        cur_locked_kb += _mlock_mincore_runs(libc, lo, sz_b, rem_kb)
+                else:
+                    cur_locked_kb += _mlock_mincore_runs(libc, lo, sz_b, rem_kb)
         return cur_locked_kb
     except Exception:
         return 0
@@ -601,6 +704,8 @@ def run_multilane_server_main(
     protocol_mode: str,
     ready_path: Path,
     cpu_cores: list[int] | None = None,
+    mlock_mib: int | None = None,
+    mlock_anon_only: bool = False,
 ) -> int:
     """Dedicated single-threaded subprocess serving all 9 lanes on one CUDA context (zero GIL contention)."""
     stop_flag = False
@@ -709,7 +814,9 @@ def run_multilane_server_main(
                 os.sched_setaffinity(0, set(int(c) for c in cpu_cores))
             except OSError:
                 pass
-        locked_kib = mlock_resident_pages(2350)
+        eff_include_files = (protocol_mode == "v13") and (not mlock_anon_only)
+        eff_mlock_mib = int(mlock_mib) if mlock_mib is not None else (2050 if eff_include_files else 450)
+        locked_kib = mlock_resident_pages(eff_mlock_mib, include_files=eff_include_files)
         tmp_ready = ready_path.with_suffix(".tmp")
         tmp_ready.write_text(json.dumps({
             "pid": os.getpid(),
@@ -717,6 +824,7 @@ def run_multilane_server_main(
             "weights_key": int(weights_key),
             "protocol_mode": protocol_mode,
             "mlocked_kib": locked_kib,
+            "mlock_include_files": eff_include_files,
             "socks": sock_paths,
         }) + "\n", encoding="utf-8")
         os.replace(tmp_ready, ready_path)
@@ -893,6 +1001,8 @@ class SubprocessMultiLaneWorkerV13:
         protocol_mode: str = "v13",
         startup_timeout_s: float = 180.0,
         cpu_cores: list[int] | None = None,
+        mlock_mib: int | None = None,
+        mlock_anon_only: bool = False,
     ):
         self.ckpt_path = Path(ckpt_path)
         self.protocol_mode = protocol_mode
@@ -911,6 +1021,10 @@ class SubprocessMultiLaneWorkerV13:
         ]
         if cpu_cores:
             cmd.extend(["--cpu-cores", ",".join(str(int(c)) for c in cpu_cores)])
+        if mlock_mib is not None:
+            cmd.extend(["--mlock-mib", str(int(mlock_mib))])
+        if mlock_anon_only:
+            cmd.append("--mlock-anon-only")
         self.proc = sp.Popen(cmd, cwd=str(SRC), env=env)
         t_end = time.monotonic() + startup_timeout_s
         while time.monotonic() < t_end:
@@ -956,6 +1070,7 @@ __all__ = [
     "load_sample_item",
     "make_worker173",
     "mlock_resident_pages",
+    "munlockall_best_effort",
     "sha256_file",
 ]
 
@@ -970,9 +1085,19 @@ if __name__ == "__main__":
     ap.add_argument("--protocol", default="v13")
     ap.add_argument("--ready", type=Path, required=True)
     ap.add_argument("--cpu-cores", type=str, default="")
+    ap.add_argument("--mlock-mib", type=int, default=None)
+    ap.add_argument("--mlock-anon-only", action="store_true")
     args = ap.parse_args()
     cores = [int(x) for x in args.cpu_cores.split(",") if x.strip()] or None
-    rc = run_multilane_server_main(args.ckpt, args.sock_dir, args.protocol, args.ready, cpu_cores=cores)
+    rc = run_multilane_server_main(
+        args.ckpt,
+        args.sock_dir,
+        args.protocol,
+        args.ready,
+        cpu_cores=cores,
+        mlock_mib=args.mlock_mib,
+        mlock_anon_only=bool(args.mlock_anon_only),
+    )
     sys.stdout.flush()
     sys.stderr.flush()
     os._exit(rc)

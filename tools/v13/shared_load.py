@@ -32,7 +32,7 @@ def _cpu_worker(core_id: int, stop_ev, stats_queue) -> None:
         os.sched_setaffinity(0, {core_id})
     except OSError:
         pass
-    mlock_resident_pages(256)
+    mlock_resident_pages(64, include_files=False)
     t0_wall = time.monotonic()
     t0_cpu = time.process_time()
     acc = 0.123456789
@@ -73,7 +73,7 @@ def _gpu_worker(stop_ev, ready_ev, stats_queue, *, n: int = 1024, period_ms: flo
     for _ in range(10):
         torch.mm(a, b, out=c)
     torch.cuda.synchronize()
-    mlock_resident_pages(2350)
+    mlock_resident_pages(450, include_files=False)
 
     ev_start = torch.cuda.Event(enable_timing=True)
     ev_end = torch.cuda.Event(enable_timing=True)
