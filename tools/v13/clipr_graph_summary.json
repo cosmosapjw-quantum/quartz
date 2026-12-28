@@ -1,0 +1,135 @@
+{
+  "engine": "5c1da2fcd75a913df0d5530deafc77d1de83ccef30b7791546bd4b0cea9fbad5",
+  "weights": "f264d9466ab00da607e33b5f837bd49ee29112a2506746e144ae01218fe98044",
+  "torch": "2.11.0+cu128",
+  "device": "NVIDIA GeForce RTX 3070 Ti",
+  "cuda": "12.8",
+  "pattern": {
+    "n": 945,
+    "max_abs": 0.0,
+    "stats": {
+      "replay": {
+        "3": 2,
+        "4": 2,
+        "5": 2,
+        "6": 2
+      },
+      "eager": {
+        "1": 2,
+        "8": 2,
+        "16": 2,
+        "17": 2
+      },
+      "capture_ns": 724652387,
+      "extra_allocated": 34619904
+    }
+  },
+  "larger": [
+    {
+      "shape": 7,
+      "cfg": {
+        "filters": 32,
+        "board": 7,
+        "ch": 17,
+        "blocks": 2,
+        "actions": 49,
+        "vh": 32
+      },
+      "n": 2700,
+      "max_abs": 0.0,
+      "stats": {
+        "replay": {
+          "1": 3,
+          "4": 3,
+          "8": 3
+        },
+        "eager": {
+          "5": 3
+        },
+        "capture_ns": 87389959,
+        "extra_allocated": 34653696
+      }
+    },
+    {
+      "shape": 15,
+      "cfg": {
+        "filters": 32,
+        "board": 15,
+        "ch": 17,
+        "blocks": 2,
+        "actions": 225,
+        "vh": 32
+      },
+      "n": 12204,
+      "max_abs": 0.0,
+      "stats": {
+        "replay": {
+          "1": 3,
+          "4": 3,
+          "8": 3
+        },
+        "eager": {
+          "5": 3
+        },
+        "capture_ns": 68026029,
+        "extra_allocated": 34820096
+      }
+    }
+  ],
+  "summary": {
+    "n": 384,
+    "arms": [
+      "eager",
+      "selective",
+      "full"
+    ],
+    "changed": 0,
+    "changed_visits": 0,
+    "max_abs_root": 0.0,
+    "capture_ms": [
+      0.0,
+      29.721737,
+      200.366488
+    ],
+    "extra_bytes": [
+      0,
+      34619904,
+      34708480
+    ],
+    "mean_ms": [
+      4.887555591145837,
+      4.059891111979167,
+      3.4187828567708283
+    ],
+    "median_ms": [
+      4.8131125,
+      3.7435685000000003,
+      3.2677449999999997
+    ],
+    "p90_ms": [
+      7.5126655,
+      6.3366267999999994,
+      4.7271933
+    ],
+    "warm_plus_capture_ms": [
+      1876.8213470000014,
+      1588.7199240000002,
+      1513.179104999998
+    ],
+    "break_even": [
+      null,
+      36,
+      137
+    ],
+    "graph_calls": [
+      0,
+      146,
+      257
+    ],
+    "eager_calls": [
+      257,
+      111,
+      0
+    ]
+  }
+}
