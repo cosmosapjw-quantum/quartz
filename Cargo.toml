@@ -5,6 +5,7 @@ edition = "2021"
 
 [features]
 default = []
+depth-study = []
 onnx = ["dep:ort", "dep:ndarray"]
 # Experimental Idea Foundry contracts and coordinator.  This is deliberately
 # excluded from `default` so the production search graph and semantics remain

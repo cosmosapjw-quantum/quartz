@@ -12,6 +12,8 @@ mod experiment;
 
 mod ffi;
 mod game;
+#[cfg(feature="depth-study")]
+mod depth_trial;
 mod games;
 #[allow(dead_code, unused_imports, unused_variables)]
 mod logger;
@@ -868,6 +870,8 @@ fn benchmark() {
 // ─────────────────────────────────────────────
 
 fn main() {
+    #[cfg(feature="depth-study")]
+    if std::env::args().nth(1).as_deref()==Some("--depth-study"){depth_trial::run(&std::env::args().skip(2).collect::<Vec<_>>());return;}
     mcts::memory152::memory153::memory154::apply_residency161();
     let args:Vec<String>=std::env::args().collect();
     if args.get(1).is_some_and(|a|a=="--version"||a=="-V"){
