@@ -51,3 +51,18 @@ For a cross-machine comparison remeasure the costs of the shared fit as well. Th
 ## Scope
 
 Ranks are computed by the existing learned view adapter. Scores and handles cross the choice boundary, with an optional game-supplied predicate for an immediate win. A new game needs a faithful legal-action and turn adapter, outcome semantics, calibrated score provider and fresh validation. The verified cases are deterministic alternating two-player public games with a signed terminal return and explicit forced passes where required. No general support for hidden information, stochastic turn order, multiplayer utilities or simultaneous actions follows from this experiment.
+
+## Joint correction with the same training replies
+
+JOINT.md records a separate test of a different target. Use the current source for the native commands. Keep the earlier evidence directories, or substitute two corresponding local replications. Run
+
+```sh
+taskset -c 5 python "$R/joint_run.py" "$B" "$A/tables" "$E" "$A/joint"
+python "$R/check_joint.py" "$D" "$E" "$G" "$A/joint" > "$A/joint.json"
+python "$R/check_joint.py" "$D" "$E" "$G" "$R/joint" | cmp - "$R/joint/summary.json"
+python "$R/independent.py" "$D" "$R/joint" | cmp - "$R/joint/independent.json"
+```
+
+All three independent experiments keep separate arenas. The gate needs only its own training examples for refitting. The checker reads previous evaluation histories to verify disjointness. Names Risk and Sham in the joint transcripts denote the new target and its conditional fifth control. The new rule spends no further neural evaluations during calibration. The measured extra CPU and elapsed include decoding the existing examples in memory, aggregating them and writing the new table. The engine pays for the same computations per selected edge, with a possibly different count. Joint loss is bounded above by the isolated loss. Neither is a bound on what deeper play will achieve.
+
+The 576 exploratory joint games had no clock failures. The direct comparison scores were 49/96 on Gomoku and 44.5/96 on Othello. Among the fresh diagnostic positions, recomputing the labels reduced admissions on Gomoku but also reduced useful captures from 31 to 10. In Othello both admissions and captures rose. Prediction error remained above the fitted constant for the joint label on both games. The fresh positions compare forecasts on identical inputs. Timed games across the studies use different openings and must remain separate.
