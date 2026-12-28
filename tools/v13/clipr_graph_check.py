@@ -106,18 +106,18 @@ def one_call(w, s, path, seed):
     return [m,z,response["sims_total"],response["blocks"],visits,elapsed]
 
 
-def live(binary, weights):
+def live(binary, weights, choices=((),SELECTIVE,FULL), sample=deck):
     with ExitStack() as stack:
         sessions = [stack.enter_context(session(binary,weights,sizes=sizes))
-                    for sizes in ((),SELECTIVE,FULL)]
+                    for sizes in choices]
         paths = [Path(w.sock_path) for w,s in sessions]
         for i in range(10):
             for w,s in sessions:
                 one_call(w,s,[],2800+i)
         before = [(w.worker.predictor.stats(),len(w.batch_sizes)) for w,s in sessions]
         records = []
-        for path,seed,order in deck():
-            calls = [None]*3
+        for path,seed,order in sample():
+            calls = [None]*len(choices)
             for j in order:
                 calls[j] = one_call(*sessions[j],path,seed)
             records.append([path,seed,order,calls])
@@ -134,14 +134,14 @@ def live(binary, weights):
     return dict(counters=counters, records=records, closed=True)
 
 
-def summarize(obj):
+def summarize(obj, choices=((),SELECTIVE,FULL), sample=deck, labels=("eager","selective","full")):
     require(obj["engine"]==ENGINE and obj["weights"]==MODEL and obj["live"]["closed"],"identity")
     rows = obj["live"]["records"]
-    require([tuple(r[:3]) for r in rows]==deck(),"paired states")
+    require([tuple(r[:3]) for r in rows]==sample(),"paired states")
     changed = changed_visits = 0
     max_error = 0.
     for p,seed,order,records in rows:
-        require(len(records)==3,"arms")
+        require(len(records)==len(choices),"arms")
         for m,z,s,b,visits,t in records:
             require(m not in p and 0<=m<9 and -1<=z<=1 and 0<=s<=64 and 0<=b<=4 and t>0,"work")
         for row in records[1:]:
@@ -150,17 +150,18 @@ def summarize(obj):
             changed_visits += int(row[4]!=records[0][4])
     t = np.array([[c[-1] for c in r[-1]] for r in rows])/1e6
     counters = obj["live"]["counters"]
+    require(len(counters)==len(choices)==len(labels),"arm count")
     for i, stats in enumerate(counters):
         require(not stats["expired"] and not stats["slow_drops"],"expiry")
         require(sum(stats["batches"].values())>0 and
                 Counter(stats["eager"])+Counter(stats["replay"])==Counter(stats["batches"]),"dispatch")
-        require(all((int(k) in ((),SELECTIVE,FULL)[i]) == (kind=="replay")
+        require(all((int(k) in choices[i]) == (kind=="replay")
                     for kind in ("replay","eager") for k in stats[kind]),"incorrect route")
-    require(counters[1]["replay"] and counters[1]["eager"] and counters[2]["replay"],"exposure")
+    require(counters[1]["eager"] and all(c["replay"] for c in counters[1:]),"exposure")
     require(not changed and not changed_visits and max_error<=1e-6,"non-preserving execution")
     setup = np.array([s["capture_ns"] for s in counters])/1e6
     savings = t.mean(axis=0)[0]-t.mean(axis=0)
-    return dict(n=len(rows),arms=["eager","selective","full"],changed=changed,
+    return dict(n=len(rows),arms=list(labels),changed=changed,
                 changed_visits=changed_visits,max_abs_root=max_error,
                 capture_ms=setup.tolist(), extra_bytes=[s["extra_allocated"] for s in counters],
                 mean_ms=t.mean(axis=0).tolist(), median_ms=np.median(t,axis=0).tolist(),

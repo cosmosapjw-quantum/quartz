@@ -90,3 +90,26 @@ def test_protocol():
         assert abs(score-ref[0][0])<=1e-6
         assert worker.worker.predictor.stats()["eager"]=={1:1}
     assert not Path(worker.sock_path).exists()
+
+
+@pytest.mark.parametrize("name",["clipr_graph","clipr_adaptive"])
+def test_recount(name):
+    import gzip
+    from tools.v13.clipr_recount import audit
+    path = Path(__file__).parents[1]/"tools"/"v13"/(name+".json.gz")
+    with gzip.open(path) as source:
+        data = json.load(source)
+    assert audit(data)["calls"]==(1152 if name=="clipr_graph" else 512)
+    data["live"]["records"][1][-1][1][1] = 2.0
+    with pytest.raises(ValueError):
+        audit(data)
+
+
+def test_slot_selector():
+    pytest.importorskip("clipr_net.quartz_gpu")
+    from tools.v13.clipr_adaptive import choose_sizes
+    assert choose_sizes({5:1,6:6,12:4,4:1},3)==(4,6,12)
+    assert choose_sizes({},4)==()
+    for hist,k in [({3:-4},3), ({-1:4},3), ({17:4},3), ({1:1},False)]:
+        with pytest.raises(ValueError):
+            choose_sizes(hist,k)

@@ -113,13 +113,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("binary", type=Path)
     parser.add_argument("weights", type=Path)
-    parser.add_argument("--graph", choices=("off", "selective", "full"), default="off")
+    plans = parser.add_mutually_exclusive_group()
+    plans.add_argument("--sizes", type=int, nargs="+", choices=FULL, help="capture these exact sizes")
+    plans.add_argument("--graph", choices=("off", "selective", "full"), default="off")
     parser.add_argument("--moves", type=int, nargs="*", default=[])
     parser.add_argument("--seed", type=int, default=7)
     args = parser.parse_args()
     configure_deterministic_runtime(args.seed, use_cuda=True)
     torch.set_num_threads(1)
-    sizes = {"off": (), "selective": SELECTIVE, "full": FULL}[args.graph]
+    sizes = tuple(args.sizes) if args.sizes else {"off": (), "selective": SELECTIVE, "full": FULL}[args.graph]
     with session(args.binary, args.weights, sizes=sizes) as (worker, server):
         reply = move(worker, server, args.moves, args.seed)
         print(json.dumps(dict(response=reply, stats=worker.worker.predictor.stats())))
