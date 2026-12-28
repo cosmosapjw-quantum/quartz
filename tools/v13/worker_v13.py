@@ -544,6 +544,13 @@ class SocketGpuServerV13:
                     else:
                         cmd, items = parse_bin_request(frame, self.worker.lane_id, self.worker.n * self.worker.ch)
                         wdig, req_epoch, call_seq, deadline_ns = self.weights_key, epoch, 0, 0
+                    # CLIPR requires a matched weight identifier in
+                    # the current protocol. Legacy adapters retain their contract.
+                    if getattr(self.worker, "require_v13_digest", False):
+                        if kind != "v13" or cmd != 1 or wdig != self.weights_key:
+                            self._drop_peer(peer)
+                            continue
+                        self.worker.validate_items(items)
                 except Exception:
                     self._drop_peer(peer)
                     continue
