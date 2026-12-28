@@ -134,3 +134,30 @@ fn correction_only_pays_for_rank_five_through_twelve() {
     assert!(base.1);
     assert_eq!(base.2, Some(keys[4]));
 }
+#[test]
+fn terminal_refutation_and_root_win() {
+    let mut b = Gomoku15::initial();
+    for m in [220, 0, 221, 16, 222, 32, 223, 48] {
+        b = b.apply_move(b.idx_to_move(m).unwrap());
+    }
+    let g = gate::Gate::default();
+    let scores = Ordered.scores(&b, &b.legal_moves(), false);
+    let mut h = TerminalAudit::default();
+    let (_, screen, chosen) =
+        replies::guarded_menu(&Ordered, &b, scores, &g, gate::Arm::Direct, true, &mut h);
+    assert_eq!(h.rescued, 1);
+    assert!(!screen && b.is_winning_move(chosen.unwrap()));
+    let t = choose_guarded(
+        &b,
+        &Ordered,
+        Mode::Cut,
+        4,
+        1,
+        32,
+        Plan::Layers,
+        Some((&g, gate::Arm::Direct)),
+        true,
+    );
+    assert!(t.extra.guard.unwrap().immediate);
+    assert!(b.is_winning_move(b.idx_to_move(t.action).unwrap()));
+}
