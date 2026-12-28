@@ -22,61 +22,9 @@ fn cpu() -> u64 {
     );
     t.tv_sec as u64 * 1_000_000_000 + t.tv_nsec as u64
 }
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
-enum Mode {
-    Wide,
-    Cut,
-    Restore,
-    Root,
-}
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
-enum Plan {
-    Native,
-    ValueTie,
-    Layers,
-}
-
-fn frontier_mode(mode: Mode, plan: Plan, distance: usize) -> Mode {
-    if plan == Plan::Layers && distance <= 2 && mode != Mode::Root {
-        mode
-    } else {
-        Mode::Wide
-    }
-}
-fn prefers_correction(mode: Mode) -> bool {
-    matches!(mode, Mode::Root | Mode::Restore)
-}
-
-// Opaque action keys. Neither geometric labels nor tactical rules are needed.
-fn retain<M: Copy>(mut x: Vec<(M, f32, f32)>, mode: Mode, width: usize) -> (Vec<(M, f32)>, bool) {
-    assert!(width > 0 && !x.is_empty());
-    assert!(x.iter().all(|t| t.1.is_finite() && t.2.is_finite()));
-    x.sort_by(|a, b| b.1.total_cmp(&a.1));
-    let mut changed = false;
-    if mode != Mode::Wide && x.len() > width {
-        if prefers_correction(mode) {
-            let mut best = width - 1;
-            for j in width..x.len() {
-                if x[j].2 > x[best].2 {
-                    best = j;
-                }
-            }
-            changed = best != width - 1;
-            x.swap(best, width - 1);
-        }
-        x.truncate(width);
-    }
-    let peak = x[0].1;
-    let mut row: Vec<_> = x
-        .into_iter()
-        .map(|(a, d, _)| (a, ((d - peak) * 1.5).exp()))
-        .collect();
-    let z = row.iter().map(|x| x.1).sum::<f32>();
-    for (_, p) in &mut row {
-        *p /= z;
-    }
-    (row, changed)
-}
+#[path = "depth_allocation.rs"]
+pub mod allocation;
+use allocation::{frontier_mode, prefers_correction, retain, Mode, Plan};
 
 trait Prior<G: GameState>: Send + Sync {
     fn scores(&self, b: &G, legal: &[G::Move], correct: bool) -> Vec<(G::Move, f32, f32)>;
