@@ -26,6 +26,10 @@ fn cpu() -> u64 {
 pub mod allocation;
 use allocation::{frontier_mode, prefers_correction, retain, Mode, Plan};
 
+#[path = "reply_gate.rs"]
+pub mod gate;
+#[path = "reply_trial.rs"]
+mod replies;
 trait Prior<G: GameState>: Send + Sync {
     fn scores(&self, b: &G, legal: &[G::Move], correct: bool) -> Vec<(G::Move, f32, f32)>;
 }
@@ -174,6 +178,8 @@ impl<G: GameState> Evaluator<G> for First<G::Move> {
 
 #[derive(Serialize, Debug)]
 struct Tick {
+    #[serde(flatten)]
+    extra: Supplement,
     player: i8,
     action: usize,
     legal: usize,
@@ -197,6 +203,14 @@ struct Tick {
     signature: u64,
 }
 
+#[derive(Default, Serialize, Debug)]
+struct Supplement {
+    eligible: u32,
+    screens: u32,
+    added: u32,
+    followed: u32,
+    extra_visits: u32,
+}
 fn choose<G: GameState, P: Prior<G>>(
     b: &G,
     net: &P,
@@ -206,8 +220,22 @@ fn choose<G: GameState, P: Prior<G>>(
     steps: u32,
     plan: Plan,
 ) -> Tick {
+    choose_inner(b, net, mode, width, limit, steps, plan, None)
+}
+fn choose_inner<G: GameState, P: Prior<G>>(
+    b: &G,
+    net: &P,
+    mode: Mode,
+    width: usize,
+    limit: u64,
+    steps: u32,
+    plan: Plan,
+    study: Option<(&gate::Gate, gate::Arm)>,
+) -> Tick {
     let sw = Instant::now();
     let sc = cpu();
+    let mut extra = Supplement::default();
+    let mut added_edges = Vec::new();
     assert!(!b.is_terminal());
     let legal = b.legal_moves();
     let scores = net.scores(b, &legal, prefers_correction(mode));
@@ -255,7 +283,23 @@ fn choose<G: GameState, P: Prior<G>>(
                 let local = frontier_mode(mode, plan, k);
                 let scores = net.scores(state, &actions, prefers_correction(local));
                 let peak = scores.iter().map(|v| v.1).fold(f32::NEG_INFINITY, f32::max);
-                let (policy, swap) = retain(scores, local, width);
+                let (policy, swap) = if let Some((g, arm)) =
+                    study.filter(|_| k == 1 && actions.len() > 4)
+                {
+                    let idx = p.path[0].edge_idx;
+                    let parent = p.path[0].parent.read_edges()[idx].mv;
+                    let (menu, screen, key) =
+                        replies::menu(net, state, scores, g, arm, parent == root.prior.policy[0].0);
+                    extra.eligible += 1;
+                    extra.screens += u32::from(screen);
+                    if let Some(m) = key {
+                        added_edges.push((idx, m));
+                        extra.added += 1;
+                    }
+                    (menu, false)
+                } else {
+                    retain(scores, local, width)
+                };
                 skipped_below += (actions.len() - policy.len()) as u64;
                 swaps_below += u32::from(swap);
                 tree.complete_iteration_async(
@@ -284,6 +328,20 @@ fn choose<G: GameState, P: Prior<G>>(
         sumsq += u64::from(v).pow(2);
         active += usize::from(v > 0);
     }
+    for (idx, m) in added_edges {
+        let e = &tree.root.read_edges()[idx];
+        let visits = e
+            .child
+            .read_edges()
+            .iter()
+            .find(|x| x.mv == m)
+            .expect("missing restored move")
+            .n
+            .load(Ordering::Acquire);
+        extra.extra_visits += visits;
+        extra.followed += u32::from(visits > 0);
+    }
+    assert!(extra.extra_visits <= sims);
     assert_eq!(sims, total);
     let max_visits = tree
         .root
@@ -322,6 +380,7 @@ fn choose<G: GameState, P: Prior<G>>(
     let service = cpu() - sc;
     let wall = sw.elapsed().as_nanos() as u64;
     Tick {
+        extra,
         player,
         action: id,
         legal: n,
@@ -426,6 +485,9 @@ fn play<G: GameState>(
 fn dispatch<G: GameState>(n: usize, a: &[String]) {
     let seed = a[2].parse().unwrap();
     let count = a[3].parse().unwrap();
+    if a[0].starts_with("reply-") {
+        return replies::dispatch::<G>(n, a, seed, count);
+    }
     if a[0] == "generate" {
         corpus::<G>(n, seed, count, &a[4]);
     } else if a[0] == "predict" {
