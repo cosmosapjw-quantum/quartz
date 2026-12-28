@@ -223,10 +223,11 @@ pub(super) fn dispatch<G: GameState>(n: usize, args: &[String], seed: u64, count
     if args[0] == "reply-audit" {
         diagnose::<G>(&net, &gate, seed, count);
     } else {
-        assert_eq!(args[0], "reply-arena");
+        assert!(args[0] == "reply-arena" || args[0] == "reply-guard");
+        let guarded = args[0] == "reply-guard";
         let micros: u64 = args[6].parse().unwrap();
         assert!((1..=1000000).contains(&micros));
-        arena::<G>(&net, &gate, n, seed, count, micros * 1000, load);
+        arena::<G>(&net, &gate, n, seed, count, micros * 1000, load, guarded);
     }
 }
 fn arena<G: GameState>(
@@ -237,6 +238,7 @@ fn arena<G: GameState>(
     rounds: usize,
     limit: u64,
     load: (u64, u64),
+    guarded: bool,
 ) {
     use Arm::*;
     let width = 4;
@@ -254,14 +256,25 @@ fn arena<G: GameState>(
             start = start.apply_move(a);
         }
         assert!(!start.is_terminal());
-        let mut games = [
-            (Risk, Direct),
-            (Direct, Risk),
-            (Risk, Fifth),
-            (Fifth, Risk),
-            (Risk, Sham),
-            (Sham, Risk),
-        ];
+        let mut games = if guarded {
+            [
+                (Risk, Direct),
+                (Direct, Risk),
+                (Risk, Fifth),
+                (Fifth, Risk),
+                (Direct, Fifth),
+                (Fifth, Direct),
+            ]
+        } else {
+            [
+                (Risk, Direct),
+                (Direct, Risk),
+                (Risk, Fifth),
+                (Fifth, Risk),
+                (Risk, Sham),
+                (Sham, Risk),
+            ]
+        };
         games.shuffle(&mut order);
         for (left, right) in games {
             let mut b = start.clone();
@@ -270,7 +283,7 @@ fn arena<G: GameState>(
             while !b.is_terminal() {
                 assert!(trace.len() < 2 * n * n);
                 let s = b.current_player();
-                let u = choose_inner(
+                let u = choose_guarded(
                     &b,
                     net,
                     Mode::Cut,
@@ -279,6 +292,7 @@ fn arena<G: GameState>(
                     0,
                     Plan::Layers,
                     Some((gate, if s == 1 { left } else { right })),
+                    guarded,
                 );
                 if u.late && first_late == 0 {
                     first_late = s;
@@ -291,9 +305,48 @@ fn arena<G: GameState>(
             }
             let result = b.outcome() as i8 * b.current_player();
             let scored = if first_late == 0 { result } else { -first_late };
-            let row = serde_json::json!({"n":n,"seed":seed,"index":i,"width":width,"time":limit,"fixed":steps,"opening":opening,"plus":left,"minus":right,"result":result,"scored":scored,"trace":trace,"load_cpu":load.0,"load_wall":load.1});
+            // The third arm checks for own wins only. Avoid exposing an internal selector as its name.
+            let label = |a| match (guarded, a) {
+                (true, Risk) => "GuardRisk",
+                (true, Direct) => "GuardDirect",
+                (true, Fifth) => "OwnOnly",
+                (_, Risk) => "Risk",
+                (_, Direct) => "Direct",
+                (_, Sham) => "Sham",
+                (_, Fifth) => "Fifth",
+            };
+            let row = serde_json::json!({"n":n,"seed":seed,"index":i,"width":width,"time":limit,"fixed":steps,"opening":opening,"plus":label(left),"minus":label(right),"result":result,"scored":scored,"trace":trace,"load_cpu":load.0,"load_wall":load.1});
             writeln!(file, "{}", row).unwrap();
         }
         file.flush().unwrap();
     }
+}
+
+pub(super) fn guarded_menu<G: GameState, P: Prior<G>>(
+    net: &P,
+    b: &G,
+    mut v: Vec<(G::Move, f32, f32)>,
+    g: &Gate,
+    arm: Arm,
+    first: bool,
+    log: &mut TerminalAudit,
+) -> (Vec<(G::Move, f32)>, bool, Option<G::Move>) {
+    assert!(matches!(arm, Arm::Direct | Arm::Risk));
+    v.sort_by(|a, b| b.1.total_cmp(&a.1));
+    if let Some(j) = v.iter().position(|x| {
+        log.reply_tests += 1;
+        b.is_winning_move(x.0)
+    }) {
+        let rescue = if j >= 4 {
+            log.rescued += 1;
+            v.swap(4, j);
+            Some(v[4].0)
+        } else {
+            log.represented += 1;
+            None
+        };
+        v.truncate(4 + usize::from(rescue.is_some()));
+        return (retain(v, Mode::Wide, 1).0, false, rescue);
+    }
+    menu(net, b, v, g, arm, first)
 }

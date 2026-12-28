@@ -205,6 +205,8 @@ struct Tick {
 
 #[derive(Default, Serialize, Debug)]
 struct Supplement {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    guard: Option<TerminalAudit>,
     eligible: u32,
     screens: u32,
     added: u32,
@@ -222,6 +224,14 @@ fn choose<G: GameState, P: Prior<G>>(
 ) -> Tick {
     choose_inner(b, net, mode, width, limit, steps, plan, None)
 }
+#[derive(Debug, Default, Serialize)]
+struct TerminalAudit {
+    immediate: bool,
+    inspected: usize,
+    reply_tests: usize,
+    represented: u32,
+    rescued: u32,
+}
 fn choose_inner<G: GameState, P: Prior<G>>(
     b: &G,
     net: &P,
@@ -232,6 +242,19 @@ fn choose_inner<G: GameState, P: Prior<G>>(
     plan: Plan,
     study: Option<(&gate::Gate, gate::Arm)>,
 ) -> Tick {
+    choose_guarded(b, net, mode, width, limit, steps, plan, study, false)
+}
+fn choose_guarded<G: GameState, P: Prior<G>>(
+    b: &G,
+    net: &P,
+    mode: Mode,
+    width: usize,
+    limit: u64,
+    steps: u32,
+    plan: Plan,
+    study: Option<(&gate::Gate, gate::Arm)>,
+    guarded: bool,
+) -> Tick {
     let sw = Instant::now();
     let sc = cpu();
     let mut extra = Supplement::default();
@@ -240,7 +263,29 @@ fn choose_inner<G: GameState, P: Prior<G>>(
     let legal = b.legal_moves();
     let scores = net.scores(b, &legal, prefers_correction(mode));
     assert!(legal.iter().map(|m| *m).eq(scores.iter().map(|x| x.0)));
-    let (policy, changed) = retain(scores, mode, width);
+    // A known winning move wins even when below the nominal cutoff.
+    let mut immediate = None;
+    let (policy, changed) = if guarded {
+        let mut g = TerminalAudit::default();
+        immediate = legal.iter().copied().find(|&a| {
+            g.inspected += 1;
+            b.is_winning_move(a)
+        });
+        g.immediate = immediate.is_some();
+        extra.guard = Some(g);
+        let mut ranked = scores;
+        ranked.sort_by(|a, b| b.1.total_cmp(&a.1));
+        if let Some(m) = immediate {
+            let j = ranked.iter().position(|x| x.0 == m).unwrap();
+            if j >= width {
+                ranked.swap(width - 1, j);
+            }
+        }
+        ranked.truncate(width);
+        retain(ranked, Mode::Wide, width)
+    } else {
+        retain(scores, mode, width)
+    };
     let last = policy.last().unwrap().0;
     let kept = policy.len();
     let root = Arc::new(First {
@@ -283,23 +328,41 @@ fn choose_inner<G: GameState, P: Prior<G>>(
                 let local = frontier_mode(mode, plan, k);
                 let scores = net.scores(state, &actions, prefers_correction(local));
                 let peak = scores.iter().map(|v| v.1).fold(f32::NEG_INFINITY, f32::max);
-                let (policy, swap) = if let Some((g, arm)) =
-                    study.filter(|_| k == 1 && actions.len() > 4)
-                {
-                    let idx = p.path[0].edge_idx;
-                    let parent = p.path[0].parent.read_edges()[idx].mv;
-                    let (menu, screen, key) =
-                        replies::menu(net, state, scores, g, arm, parent == root.prior.policy[0].0);
-                    extra.eligible += 1;
-                    extra.screens += u32::from(screen);
-                    if let Some(m) = key {
-                        added_edges.push((idx, m));
-                        extra.added += 1;
-                    }
-                    (menu, false)
-                } else {
-                    retain(scores, local, width)
-                };
+                let (policy, swap) =
+                    if let Some((g, arm)) = study.filter(|_| k == 1 && actions.len() > 4) {
+                        let idx = p.path[0].edge_idx;
+                        let parent = p.path[0].parent.read_edges()[idx].mv;
+                        let (menu, screen, key) = if guarded && arm != gate::Arm::Fifth {
+                            replies::guarded_menu(
+                                net,
+                                state,
+                                scores,
+                                g,
+                                arm,
+                                parent == root.prior.policy[0].0,
+                                extra.guard.as_mut().unwrap(),
+                            )
+                        } else {
+                            let use_arm = if guarded { gate::Arm::Direct } else { arm };
+                            replies::menu(
+                                net,
+                                state,
+                                scores,
+                                g,
+                                use_arm,
+                                parent == root.prior.policy[0].0,
+                            )
+                        };
+                        extra.eligible += 1;
+                        extra.screens += u32::from(screen);
+                        if let Some(m) = key {
+                            added_edges.push((idx, m));
+                            extra.added += 1;
+                        }
+                        (menu, false)
+                    } else {
+                        retain(scores, local, width)
+                    };
                 skipped_below += (actions.len() - policy.len()) as u64;
                 swaps_below += u32::from(swap);
                 tree.complete_iteration_async(
@@ -356,7 +419,9 @@ fn choose_inner<G: GameState, P: Prior<G>>(
         .iter()
         .filter(|e| e.n.load(Ordering::Relaxed) == max_visits)
         .count();
-    let a = if sims > 0 && plan != Plan::Native {
+    let a = if let Some(win) = immediate {
+        win
+    } else if sims > 0 && plan != Plan::Native {
         tree.root
             .read_edges()
             .iter()
