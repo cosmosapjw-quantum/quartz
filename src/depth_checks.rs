@@ -77,3 +77,60 @@ fn fresh_decisions_only_within_horizon() {
     assert!(a.deep == 0 && a.skipped_below == 0 && a.swaps_below == 0);
     assert_eq!(frontier_mode(Mode::Restore, Plan::Layers, 3), Mode::Wide);
 }
+#[test]
+fn restored_edge_is_used_and_base_is_unchanged() {
+    let b = Gomoku15::initial();
+    let mut g = gate::Gate::default();
+    for _ in 0..20 {
+        g.see(2, true, 0.7);
+        g.see(0, false, 0.);
+    }
+    let test = |arm| {
+        choose_inner(
+            &b,
+            &Ordered,
+            Mode::Cut,
+            4,
+            1,
+            128,
+            Plan::Layers,
+            Some((&g, arm)),
+        )
+    };
+    let d = test(gate::Arm::Direct);
+    let full = test(gate::Arm::Fifth);
+    let r = test(gate::Arm::Risk);
+    let placebo = test(gate::Arm::Sham);
+    assert_eq!(d.extra.eligible, 4);
+    assert_eq!(d.extra.added, 0);
+    assert_eq!(full.extra.added, 4);
+    assert_eq!(r.extra.added, 1);
+    assert_eq!(r.extra.screens, 1);
+    assert_eq!(r.extra.followed, 1);
+    assert_eq!(r.extra.added, placebo.extra.added);
+    let old = choose(&b, &Ordered, Mode::Cut, 4, 1, 128, Plan::Layers);
+    assert_eq!(
+        (d.action, d.plies, d.sumsq),
+        (old.action, old.plies, old.sumsq)
+    );
+}
+
+#[test]
+fn correction_only_pays_for_rank_five_through_twelve() {
+    let b = Gomoku15::initial();
+    let keys = b.legal_moves();
+    let v = Ordered.scores(&b, &keys, false);
+    let mut g = gate::Gate::default();
+    for _ in 0..20 {
+        g.see(2, true, 0.7);
+        g.see(0, false, 0.);
+    }
+    let (menu, paid, extra) = replies::menu(&Ordered, &b, v.clone(), &g, gate::Arm::Risk, true);
+    assert!(paid);
+    assert_eq!(extra, Some(keys[11]));
+    assert_eq!(menu.len(), 5);
+    assert_eq!(menu[..4].iter().map(|x| x.0).collect::<Vec<_>>(), keys[..4]);
+    let base = replies::menu(&Ordered, &b, v, &g, gate::Arm::Sham, true);
+    assert!(base.1);
+    assert_eq!(base.2, Some(keys[4]));
+}
