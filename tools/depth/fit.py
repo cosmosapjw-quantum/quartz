@@ -83,6 +83,7 @@ def fit(binary, folder, game, seed, steps, games):
     assert dev < 2.e-5,dev
     record=dict(game=game,seed=seed,steps=steps,games=games,rows=len(y),data=digest(data),model=digest(model),
                 loss=float(loss.detach()),clock=elapsed,cpu=bill,parity=dev)
+    record["weights"]={k:v.detach().tolist() for k,v in net.named_parameters()}
     data.unlink()
     print(json.dumps(record),flush=True)
 
