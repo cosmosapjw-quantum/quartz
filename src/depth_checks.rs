@@ -48,8 +48,8 @@ impl<G: GameState> Prior<G> for Ordered {
 #[test]
 fn actual_native_tree() {
     let b = Gomoku15::initial();
-    let f = choose(&b, &Ordered, Mode::Wide, 4, 1, 64);
-    let s = choose(&b, &Ordered, Mode::Restore, 4, 1, 64);
+    let f = choose(&b, &Ordered, Mode::Wide, 4, 1, 64, Plan::Native);
+    let s = choose(&b, &Ordered, Mode::Restore, 4, 1, 64, Plan::Native);
     assert_eq!((f.kept, s.kept, s.sims), (225, 4, 64));
     assert!(s.changed && !f.changed && s.active <= 4 && f.active > 4);
     assert!(s.plies > 64 && s.maxpath >= 2 && !s.late);
@@ -64,4 +64,16 @@ fn feature_perspective() {
     assert_eq!(&x[..3], &[1, 2, 0]);
     assert_eq!(x[225], 3);
     assert_eq!(m.encode(&x, 2)[1] & 255, 3 + 3 * 4 + 16 + 2 * 64);
+}
+
+#[test]
+fn fresh_decisions_only_within_horizon() {
+    let b = Gomoku15::initial();
+    let r = choose(&b, &Ordered, Mode::Restore, 4, 1, 96, Plan::Layers);
+    let c = choose(&b, &Ordered, Mode::Cut, 4, 1, 96, Plan::Layers);
+    let a = choose(&b, &Ordered, Mode::Root, 4, 1, 96, Plan::Layers);
+    assert!(r.deep > 0 && r.skipped_below > 0 && r.swaps_below > 0);
+    assert!(c.deep > 0 && c.skipped_below > 0 && c.swaps_below == 0);
+    assert!(a.deep == 0 && a.skipped_below == 0 && a.swaps_below == 0);
+    assert_eq!(frontier_mode(Mode::Restore, Plan::Layers, 3), Mode::Wide);
 }

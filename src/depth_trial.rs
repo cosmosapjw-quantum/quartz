@@ -27,6 +27,24 @@ enum Mode {
     Wide,
     Cut,
     Restore,
+    Root,
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+enum Plan {
+    Native,
+    ValueTie,
+    Layers,
+}
+
+fn frontier_mode(mode: Mode, plan: Plan, distance: usize) -> Mode {
+    if plan == Plan::Layers && distance <= 2 && mode != Mode::Root {
+        mode
+    } else {
+        Mode::Wide
+    }
+}
+fn prefers_correction(mode: Mode) -> bool {
+    matches!(mode, Mode::Root | Mode::Restore)
 }
 
 // Opaque action keys. Neither geometric labels nor tactical rules are needed.
@@ -36,7 +54,7 @@ fn retain<M: Copy>(mut x: Vec<(M, f32, f32)>, mode: Mode, width: usize) -> (Vec<
     x.sort_by(|a, b| b.1.total_cmp(&a.1));
     let mut changed = false;
     if mode != Mode::Wide && x.len() > width {
-        if mode == Mode::Restore {
+        if prefers_correction(mode) {
             let mut best = width - 1;
             for j in width..x.len() {
                 if x[j].2 > x[best].2 {
@@ -221,6 +239,9 @@ struct Tick {
     maxpath: usize,
     frontier: u32,
     deep: u32,
+    skipped_below: u64,
+    swaps_below: u32,
+    ties: usize,
     prep: u64,
     wall: u64,
     cpu: u64,
@@ -235,12 +256,13 @@ fn choose<G: GameState, P: Prior<G>>(
     width: usize,
     limit: u64,
     steps: u32,
+    plan: Plan,
 ) -> Tick {
     let sw = Instant::now();
     let sc = cpu();
     assert!(!b.is_terminal());
     let legal = b.legal_moves();
-    let scores = net.scores(b, &legal, mode == Mode::Restore);
+    let scores = net.scores(b, &legal, prefers_correction(mode));
     assert!(legal.iter().map(|m| *m).eq(scores.iter().map(|x| x.0)));
     let (policy, changed) = retain(scores, mode, width);
     let last = policy.last().unwrap().0;
@@ -263,6 +285,8 @@ fn choose<G: GameState, P: Prior<G>>(
     let mut sims = 0;
     let mut frontier = 0;
     let mut deep = 0;
+    let mut skipped_below = 0;
+    let mut swaps_below = 0;
     let mut maxpath = 0;
     while if steps > 0 {
         sims < steps
@@ -279,9 +303,13 @@ fn choose<G: GameState, P: Prior<G>>(
                 let k = p.path.len();
                 let state = &p.leaf_state;
                 let actions = state.legal_moves();
-                let scores = net.scores(state, &actions, false);
+                // Rebuild the list in the current player's frame. Never inherit a parent mask.
+                let local = frontier_mode(mode, plan, k);
+                let scores = net.scores(state, &actions, prefers_correction(local));
                 let peak = scores.iter().map(|v| v.1).fold(f32::NEG_INFINITY, f32::max);
-                let (policy, _) = retain(scores, Mode::Wide, 1);
+                let (policy, swap) = retain(scores, local, width);
+                skipped_below += (actions.len() - policy.len()) as u64;
+                swaps_below += u32::from(swap);
                 tree.complete_iteration_async(
                     p,
                     EvalResult {
@@ -309,7 +337,28 @@ fn choose<G: GameState, P: Prior<G>>(
         active += usize::from(v > 0);
     }
     assert_eq!(sims, total);
-    let a = if sims > 0 {
+    let max_visits = tree
+        .root
+        .read_edges()
+        .iter()
+        .map(|e| e.n.load(Ordering::Relaxed))
+        .max()
+        .unwrap();
+    let ties = tree
+        .root
+        .read_edges()
+        .iter()
+        .filter(|e| e.n.load(Ordering::Relaxed) == max_visits)
+        .count();
+    let a = if sims > 0 && plan != Plan::Native {
+        tree.root
+            .read_edges()
+            .iter()
+            .filter(|e| e.n.load(Ordering::Relaxed) == max_visits)
+            .max_by(|a, b| a.q().total_cmp(&b.q()).then(a.p.total_cmp(&b.p)))
+            .unwrap()
+            .mv
+    } else if sims > 0 {
         tree.best_move().unwrap()
     } else {
         root.prior.policy[0].0
@@ -338,6 +387,9 @@ fn choose<G: GameState, P: Prior<G>>(
         maxpath,
         frontier,
         deep,
+        skipped_below,
+        swaps_below,
+        ties,
         prep,
         wall,
         cpu: service,
@@ -354,6 +406,7 @@ fn play<G: GameState>(
     limit: u64,
     width: usize,
     steps: u32,
+    plan: Plan,
 ) {
     use rand::seq::SliceRandom;
     use Mode::*;
@@ -376,7 +429,7 @@ fn play<G: GameState>(
             start = start.apply_move(a);
         }
         assert!(!start.is_terminal());
-        let mut games = [
+        let mut games = vec![
             (Restore, Wide),
             (Wide, Restore),
             (Restore, Cut),
@@ -384,6 +437,9 @@ fn play<G: GameState>(
             (Cut, Wide),
             (Wide, Cut),
         ];
+        if plan == Plan::Layers {
+            games.extend([(Restore, Root), (Root, Restore)]);
+        }
         games.shuffle(&mut order);
         for (left, right) in games {
             let mut b = start.clone();
@@ -399,6 +455,7 @@ fn play<G: GameState>(
                     width,
                     limit,
                     steps,
+                    plan,
                 );
                 if u.late && first_late == 0 {
                     first_late = s;
@@ -411,7 +468,7 @@ fn play<G: GameState>(
             }
             let result = b.outcome() as i8 * b.current_player();
             let scored = if first_late == 0 { result } else { -first_late };
-            let row = serde_json::json!({"n":n,"seed":seed,"index":i,"width":width,"time":limit,"fixed":steps,"opening":opening,"plus":left,"minus":right,"result":result,"scored":scored,"trace":trace,"load_cpu":load,"load_wall":elapsed});
+            let row = serde_json::json!({"plan":plan,"n":n,"seed":seed,"index":i,"width":width,"time":limit,"fixed":steps,"opening":opening,"plus":left,"minus":right,"result":result,"scored":scored,"trace":trace,"load_cpu":load,"load_wall":elapsed});
             writeln!(file, "{}", row).unwrap();
         }
         file.flush().unwrap();
@@ -443,6 +500,12 @@ fn dispatch<G: GameState>(n: usize, a: &[String]) {
             lim * 1000,
             a[6].parse().unwrap(),
             a[7].parse().unwrap(),
+            match a.get(8).map(String::as_str) {
+                None | Some("native") => Plan::Native,
+                Some("value") => Plan::ValueTie,
+                Some("layers") => Plan::Layers,
+                _ => panic!("unknown plan"),
+            },
         );
     }
 }
