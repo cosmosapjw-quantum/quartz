@@ -454,3 +454,7 @@ pub fn run(a: &[String]) {
         _ => panic!("expected g15 or o8"),
     }
 }
+
+#[cfg(test)]
+#[path = "depth_checks.rs"]
+mod checks;
