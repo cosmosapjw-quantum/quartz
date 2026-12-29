@@ -54,7 +54,7 @@ MODELS = (
 
 
 def main() -> int:
-    bin_path = Path(os.environ.get("QUARTZ_V13_BIN", str(BIN_V12)))
+    bin_path = Path(os.environ.get("QUARTZ_V13_BIN", str(RUN / "bins/rc-v13")))
     attempt = int(os.environ.get("QUARTZ_C04_ATTEMPT", "2"))
     out_dir = RUN / f"attempt-{attempt}/C04"
     if out_dir.exists():

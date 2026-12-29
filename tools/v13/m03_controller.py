@@ -78,7 +78,7 @@ def main() -> int:
     if sha256_file(summary) != os.environ["QUARTZ_M02_SUMMARY_SHA256"]:
         raise ValueError("M02 digest mismatch")
     m02_sum = json.loads(summary.read_text())
-    m02_kb_p = Path(m02_sum["hdd_artifacts_dir"]) / "native_scripted/run/kb.sqlite"
+    m02_kb_p = Path(m02_sum["hdd_artifacts_dir"]) / "native_scripted/kb.sqlite"
     if (m02_sum["kb_info"].get("native_verified") is not True
             or sha256_file(m02_kb_p) != m02_sum["kb_info"]["kb_sha256"]):
         raise ValueError("M02 evidence missing or mismatched")

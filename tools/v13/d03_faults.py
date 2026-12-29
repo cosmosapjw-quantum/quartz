@@ -202,12 +202,7 @@ def _find_v13_bin() -> Path:
     env_b = os.environ.get("QUARTZ_V13_BIN")
     if env_b:
         return Path(env_b)
-    p = SRC / "target/release/mcts_demo"
-    if p.is_file():
-        return p
-    cands = sorted((Path.home() / ".cache/research-build").glob("*/*/release/mcts_demo"), key=lambda x: x.stat().st_mtime, reverse=True)
-    assert cands, "no v1.3 mcts_demo binary found"
-    return cands[0]
+    return RUN / "bins/rc-v13"
 
 
 def main() -> int:

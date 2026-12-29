@@ -36,7 +36,7 @@ from tools.v13.train_adapter import (  # noqa: E402
 
 def main() -> int:
     t0 = time.time()
-    bin_path = Path(os.environ.get("QUARTZ_V13_BIN", str(BIN_V12)))
+    bin_path = Path(os.environ.get("QUARTZ_V13_BIN", str(RUN / "bins/rc-v13")))
     proto = os.environ.get("QUARTZ_C05_PROTO", "v13")
     attempt = int(os.environ.get("QUARTZ_C05_ATTEMPT", "2"))
     out_dir = RUN / f"attempt-{attempt}/C05"

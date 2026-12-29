@@ -62,17 +62,7 @@ def _find_v13_bin() -> Path:
     env_b = os.environ.get("QUARTZ_V13_BIN")
     if env_b:
         return Path(env_b)
-    p = SRC / "target/release/mcts_demo"
-    if p.is_file():
-        return p
-    cands = sorted(
-        (Path.home() / ".cache/research-build").glob("*/*/release/mcts_demo"),
-        key=lambda x: x.stat().st_mtime,
-        reverse=True,
-    )
-    if not cands:
-        raise FileNotFoundError("no v1.3 binary")
-    return cands[0]
+    return RUN / "bins/rc-v13"
 
 
 def _pinball(diff: np.ndarray, tau: float) -> float:
@@ -255,7 +245,7 @@ def _validate_trace(y, labels, censored):
         raise ValueError("censored trajectory requires separate bounds, never score padded blocks")
 
 
-def _run_native(work, kb_path, agent_py, cands):
+def _run_native(work, kb_path, agent_py, cands, *, allow_adaptive_parents: bool = False):
     """Run only the installed native CLI with our local deterministic adapter.
 
     Verify every parent edge and candidate against the native event and SQLite.
@@ -291,8 +281,14 @@ def _run_native(work, kb_path, agent_py, cands):
     for i, ((event, path), (label, code, parents, _)) in enumerate(zip(events, cands, strict=True)):
         sid = f"{dataset}-v{i+1}"
         program = path / "candidate.py"
-        code_hash = hashlib.sha256(code.encode()).hexdigest()
-        declared = [f"{dataset}-v{n}" for n in parents]
+        if allow_adaptive_parents and parents == ["ADAPTIVE_BEST_RMSE"]:
+            best_id = min(records, key=lambda r: r["val_rmse_us"])["id"]
+            declared = [best_id]
+            expected_code = f"# PARENT: {best_id}\n" + code.strip()
+        else:
+            declared = [f"{dataset}-v{n}" for n in parents]
+            expected_code = code
+        code_hash = hashlib.sha256(expected_code.encode()).hexdigest()
         if (event["iteration"] != i or event["simulationId"] != sid
                 or event["datasetId"] != dataset or event["declaredParents"] != declared
                 or event["proposal"]["parentSimulationIds"] != declared
@@ -308,7 +304,7 @@ def _run_native(work, kb_path, agent_py, cands):
             raise RuntimeError(f"unverified native score at {sid}")
         records.append(dict(id=sid, parents=declared, code_sha256=code_hash,
                             val_rmse_us=val, admitted=event["decision"]["admitted"]))
-        expected_sql[sid] = code
+        expected_sql[sid] = expected_code
         edges.update((sid, parent) for parent in declared)
     src = sqlite3.connect(native_kb.as_uri() + "?mode=ro", uri=True)
     try:
@@ -493,23 +489,34 @@ def main() -> int:
     res_mean = float(np.mean(diff_tr))
     adaptive_work = hdd_m02 / "native_adaptive"
     adaptive_work.mkdir(parents=True, exist_ok=True)
-    (adaptive_work / "autosim_data.npz").write_bytes((hdd_m02 / "native_scripted/autosim_data.npz").read_bytes())
-    (adaptive_work / "draft.json").write_bytes((hdd_m02 / "native_scripted/draft.json").read_bytes())
+    (adaptive_work / "autosim_data.npz").write_bytes((hdd_m02 / "native_scripted/native_kb/autosim_data.npz").read_bytes())
+    (adaptive_work / "draft.json").write_bytes((hdd_m02 / "native_scripted/native_kb/draft.json").read_bytes())
     adapt_agent = adaptive_work / "adaptive_agent.py"
-    # Build adaptive agent that selects its parent based on observed evaluation errors from prompt/JSON
+    # Build adaptive agent that selects its parent based on observed evaluation errors from completed event.json files
     adapt_cands = [
         ("AD0_persistence", "import numpy as np\ndef rollout(initial_window, scalars, dt, n_steps):\n    return np.full((n_steps, 1), max(1.0, float(initial_window[-1, 0])))", [], "Adaptive root baseline (persistence)."),
-        ("AD1_median_residual", f"import numpy as np\ndef rollout(initial_window, scalars, dt, n_steps):\n    return np.full((n_steps, 1), max(1.0, float(initial_window[-1, 0]) + {res_p50!r}))", ["1"], "Adaptive child using train median innovation."),
-        ("AD2_mean_residual", f"import numpy as np\ndef rollout(initial_window, scalars, dt, n_steps):\n    return np.full((n_steps, 1), max(1.0, float(initial_window[-1, 0]) + {res_mean!r}))", ["1"], "Adaptive sibling using train mean innovation."),
-        ("AD3_hybrid_p95_selected", f"import numpy as np\ndef rollout(initial_window, scalars, dt, n_steps):\n    return np.full((n_steps, 1), max(1.0, float(initial_window[-1, 0]) + {res_p95!r}))", ["2"], "Adaptive grandchild selecting best-parent residual and repairing upper tail via p95 shift."),
+        ("AD1_median_residual", f"# PARENT: quartz_v13_gpu_cost-v1\nimport numpy as np\ndef rollout(initial_window, scalars, dt, n_steps):\n    return np.full((n_steps, 1), max(1.0, float(initial_window[-1, 0]) + {res_p50!r}))", ["1"], "Adaptive child using train median innovation."),
+        ("AD2_mean_residual", f"# PARENT: quartz_v13_gpu_cost-v1\nimport numpy as np\ndef rollout(initial_window, scalars, dt, n_steps):\n    return np.full((n_steps, 1), max(1.0, float(initial_window[-1, 0]) + {res_mean!r}))", ["1"], "Adaptive sibling using train mean innovation."),
+        ("AD3_hybrid_p95_selected", f"import numpy as np\ndef rollout(initial_window, scalars, dt, n_steps):\n    return np.full((n_steps, 1), max(1.0, float(initial_window[-1, 0]) + {res_p95!r}))", ["ADAPTIVE_BEST_RMSE"], "Adaptive grandchild selecting best-parent residual and repairing upper tail via p95 shift."),
     ]
     adapt_agent.write_text(f"""#!/usr/bin/env python3
 import json, os, re, sys
 from pathlib import Path
 CANDS = {adapt_cands!r}
+ADAPT_RUN = Path({str(adaptive_work / "run/attempts")!r})
 prompt = sys.stdin.read()
 call = os.environ.get("AUTOSIM_INTERNAL_AGENT_CALL")
-# Parse live valRmse observations emitted by AutoSim CLI to adaptively pick lowest-RMSE parent!
+# Read completed native attempt events deterministically to pick lowest valRmse parent!
+completed = []
+if ADAPT_RUN.is_dir():
+    for ep in ADAPT_RUN.glob("*/event.json"):
+        try:
+            ev = json.loads(ep.read_text())
+            if ev.get("eval", {{}}).get("finite"):
+                completed.append((int(ev["iteration"]), ev["simulationId"], float(ev["eval"]["valRmse"])))
+        except Exception:
+            pass
+completed.sort(key=lambda x: x[0])
 pairs = re.findall(r'(quartz_v13_gpu_cost-v[0-9]+)[^\\n]{{0,160}}?valRmse["\\'\\s:=]+([0-9]+\\.?[0-9]*)', prompt)
 seen = re.findall(r'quartz_v13_gpu_cost-v([0-9]+)', prompt)
 obs = re.findall(r'quartz_v13_gpu_cost-o-[0-9a-f]+', prompt)
@@ -518,19 +525,26 @@ if call == "summary":
     used = int(seen[0]) - 1 if seen else 0
 idx = max(0, min(used, len(CANDS) - 1))
 label, code, pvers, hyp = CANDS[idx]
-if idx == 3 and pairs:
-    best_id = min(pairs, key=lambda kv: float(kv[1]))[0]
-    parents = [best_id]
+if pvers == ["ADAPTIVE_BEST_RMSE"]:
+    if completed:
+        best_id = min(completed, key=lambda x: x[2])[1]
+        parents = [best_id]
+    elif pairs:
+        best_id = min(pairs, key=lambda kv: float(kv[1]))[0]
+        parents = [best_id]
+    else:
+        parents = ["quartz_v13_gpu_cost-v2"]
+    full_code = f"# PARENT: {{parents[0]}}\\n" + code.strip()
 else:
     parents = [f"quartz_v13_gpu_cost-v{{v}}" for v in pvers]
-p_hdr = f"# PARENT: {{parents[0]}}\\n" if parents else ""
+    full_code = code.strip()
 if call == "selection":
     p = parents[0] if parents else "none"
-    print(f"### DESCRIPTION\\n{{hyp}}\\n### SELECTION\\n{{label}}\\n### PARENT\\n{{p}}\\nAdaptive parent selection over {{len(pairs)}} observed valRmse score(s).")
+    print(f"### DESCRIPTION\\n{{hyp}}\\n### SELECTION\\n{{label}}\\n### PARENT\\n{{p}}\\nAdaptive parent selection over {{len(completed) or len(pairs)}} observed valRmse score(s).")
 elif call == "summary":
-    print(f"Adaptive observed {{len(pairs)}} score(s) -> {{label}} on disjoint v1.3 validation split.")
+    print(f"Adaptive observed {{len(completed) or len(pairs)}} score(s) -> {{label}} on disjoint v1.3 validation split.")
 else:
-    Path("simulation.py").write_text(p_hdr + code.strip() + "\\n")
+    Path("simulation.py").write_text(full_code)
     Path("proposal.json").write_text(json.dumps({{
         "parentSimulationIds": parents,
         "observationIds": obs[:1],
@@ -543,7 +557,8 @@ else:
     # Run native adaptive CLI with dynamic parent selection (best RMSE from observed scores!)
     # Pass adaptive_work / "kb.sqlite" (NOT run/kb.sqlite, which _run_native backs up FROM!)
     adapt_kb_out = adaptive_work / "kb.sqlite"
-    adapt_recs, adapt_kb = _run_native(adaptive_work, adapt_kb_out, adapt_agent, adapt_cands)
+    adapt_kb = _run_native(adaptive_work, adapt_kb_out, adapt_agent, adapt_cands, allow_adaptive_parents=True)
+    adapt_recs = adapt_kb["native_records"]
     # Evaluate adaptive candidates on holdout splits independently
     adapt_eval = []
     shifts = [0.0, res_p50, res_mean, res_p95]

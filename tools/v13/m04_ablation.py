@@ -34,8 +34,7 @@ def _find_v13_bin() -> Path:
     env_b = os.environ.get("QUARTZ_V13_BIN")
     if env_b:
         return Path(env_b)
-    p = RUN / "bins/dev-v13"
-    return p if p.is_file() else RUN / "bins/dev-d02"
+    return RUN / "bins/rc-v13"
 
 
 def run_ablation_arm(
