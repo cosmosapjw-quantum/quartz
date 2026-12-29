@@ -42,7 +42,8 @@ def run_step(name: str, cmd: list[str], log_path: Path, env: dict | None = None,
 
 
 def main() -> int:
-    attempt_dir = Path(os.environ.get("QUARTZ_OUT_DIR", str(RUN / "attempt-7/C06")))
+    attempt_dir = Path(os.environ.get("QUARTZ_OUT_DIR", str(RUN / "attempt-8/C06")))
+    attempt_num = int(attempt_dir.parent.name.split("-")[1]) if attempt_dir.parent.name.startswith("attempt-") else 8
     raw = attempt_dir / "raw"
     raw.mkdir(parents=True, exist_ok=False)
     EXT_TMP.mkdir(parents=True, exist_ok=True)
@@ -114,10 +115,15 @@ def main() -> int:
         sys.path.insert(0, str(SRC))
     from tools.v13 import rec_io
     rec_io.ensure_hdd_dirs()
+    head = sp.check_output(["git", "-C", str(SRC), "rev-parse", "HEAD"], text=True).strip()
     rb_dir = EXT_TMP / "c06_rebuild"
     rb_rep_p = rb_dir / "report.json"
     nvme_rb = rec_io.HDD_TMP / "c06_rebuild"
-    need_rb = (not rb_rep_p.is_file()) or (json.loads(rb_rep_p.read_text()).get("sha256_a") != bin_sha)
+    need_rb = (
+        (not rb_rep_p.is_file())
+        or (json.loads(rb_rep_p.read_text()).get("sha256_a") != bin_sha)
+        or (json.loads(rb_rep_p.read_text()).get("commit") != head)
+    )
     if need_rb:
         if nvme_rb.exists():
             shutil.rmtree(nvme_rb)
@@ -130,11 +136,10 @@ def main() -> int:
     assert rb_rep["bit_identical"] is True and rb_rep["absolute_host_paths_in_binary"] == 0 and rb_rep["matches_expected"] is True
     shutil.copyfile(rb_rep_p, raw / "rebuild_report.json")
 
-    head = sp.check_output(["git", "-C", str(SRC), "rev-parse", "HEAD"], text=True).strip()
     out = {
         "schema": "quartz_v13_c06_regression/1",
         "node": attempt_dir.name,
-        "attempt": 7,
+        "attempt": attempt_num,
         "binary_sha256": bin_sha,
         "cargo_release_passed": ok_r,
         "cargo_release_failed": fail_r,
@@ -163,7 +168,7 @@ def main() -> int:
         f"- `src/games` frozen diff clean & skeleton files untouched.\n- Verdict: VERIFIED.\n"
     )
     (attempt_dir / "node_review.json").write_text(json.dumps({"node": attempt_dir.name, "source": head, "P0": [], "P1": [], "independent_check": True, "result": "VERIFIED", "command_evidence": "commands.jsonl", "scope": "Cargo release & idea-foundry tests, adversarial 14 + full pytest, G_PROD_05 server lifecycle, 222-input replay, and 2-dir clean rebuild."}, indent=2) + "\n")
-    (attempt_dir / "audit.json").write_text(json.dumps({"node": attempt_dir.name, "attempt": 7, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": out}, indent=2).replace(home_s, "~") + "\n")
+    (attempt_dir / "audit.json").write_text(json.dumps({"node": attempt_dir.name, "attempt": attempt_num, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": out}, indent=2).replace(home_s, "~") + "\n")
     print(json.dumps({"ok": True, "cargo_passed": ok_r, "adv14": adv_passed, "pytest_tail": txt_p.splitlines()[-1]}))
     return 0
 

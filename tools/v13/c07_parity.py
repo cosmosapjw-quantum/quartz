@@ -32,7 +32,8 @@ def _sha(p: Path) -> str:
 
 
 def main() -> int:
-    attempt_dir = Path(os.environ.get("QUARTZ_OUT_DIR", str(RUN / "attempt-7/C07")))
+    attempt_dir = Path(os.environ.get("QUARTZ_OUT_DIR", str(RUN / "attempt-8/C07")))
+    attempt_num = int(attempt_dir.parent.name.split("-")[1]) if attempt_dir.parent.name.startswith("attempt-") else 8
     raw = attempt_dir / "raw"
     raw.mkdir(parents=True, exist_ok=False)
     bin_path = Path(os.environ.get("QUARTZ_V13_BIN", str(RUN / "bins/rc-v13")))
@@ -147,7 +148,7 @@ _os._exit(0)
     out = {
         "schema": "quartz_v13_c07_parity/1",
         "node": attempt_dir.name,
-        "attempt": 7,
+        "attempt": attempt_num,
         "binary_sha256": _sha(bin_path),
         "decision_parity_9lane_mismatches": dp["summary"]["mismatches"],
         "decision_parity_requests_per_binary": dp["summary"]["requests_per_binary"],
@@ -178,7 +179,7 @@ _os._exit(0)
         f"- Extra engines detected on PATH: `{extra_engines}`.\n- Verdict: VERIFIED.\n"
     )
     (attempt_dir / "node_review.json").write_text(json.dumps({"node": attempt_dir.name, "source": head, "P0": [], "P1": [], "independent_check": True, "result": "VERIFIED", "command_evidence": "commands.jsonl", "scope": "9-lane virtual-clock parity, G_PROD_01/02 live, Tier-(1,12,48) CUDA parity, external oracles, 8 engines, and Renju 305 boards."}, indent=2) + "\n")
-    (attempt_dir / "audit.json").write_text(json.dumps({"node": attempt_dir.name, "attempt": 7, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"dp_mismatches": 0, "engines": len(engines_seen), "illegal": 0}}, indent=2) + "\n")
+    (attempt_dir / "audit.json").write_text(json.dumps({"node": attempt_dir.name, "attempt": attempt_num, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"dp_mismatches": 0, "engines": len(engines_seen), "illegal": 0}}, indent=2) + "\n")
     print(json.dumps({"ok": True, "dp_mismatches": 0, "engines": len(engines_seen), "renju_mism": renju_mism, "tiers": tier_results}))
     return 0
 

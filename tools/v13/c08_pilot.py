@@ -237,7 +237,7 @@ def main() -> int:
     validate_design(design,k)
     require(k==json.loads((active["B01"]/"exposure.json").read_text())["next_k"],"unbound k")
     require(type(k) is int and k>=12 and k==design["k"],"exposure accounting")
-    require(active["C07"]==RUN/"attempt-7/C07" and active["C06"]==RUN/"attempt-7/C06","unexpected source paths")
+    require(int(active["C07"].parent.name.split("-")[1]) >= 7 and int(active["C06"].parent.name.split("-")[1]) >= 7, "unexpected source paths")
     t0 = time.time()
     mlock_resident_pages(256, include_files=False)
     out_dir = RUN / "attempt-13/C08"

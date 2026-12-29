@@ -42,6 +42,15 @@ def test_round_not_average(tmp_path):
     with pytest.raises(ValueError, match="GPU issue"):
         require_load("shared", report, 2)
     gpu["missing_ranges"] = [[19, 21]]
+    stamps_skew = [[dict(lo_ns=0, hi_ns=0, clocks_ns=[0, 0], pids=[10, 11]),
+                    dict(lo_ns=80_000_000, hi_ns=80_000_000, clocks_ns=[80_016_000, 80_016_000], pids=[10, 11])],
+                   [snap(80_000_000), snap(160_000_000)]]
+    assert shared_rounds(report, stamps_skew, 2)[0]["duty"] == [1.0002, 1.0002]
+    stamps_over = [[dict(lo_ns=0, hi_ns=0, clocks_ns=[0, 0], pids=[10, 11]),
+                    dict(lo_ns=80_000_000, hi_ns=80_000_000, clocks_ns=[80_800_001, 80_000_000], pids=[10, 11])],
+                   [snap(80_000_000), snap(160_000_000)]]
+    with pytest.raises(ValueError, match="CPU duty"):
+        shared_rounds(report, stamps_over, 2)
     stamps[0][1]["clocks_ns"][0] -= 1
     with pytest.raises(ValueError, match="CPU duty"):
         require_load("shared", report, 2)

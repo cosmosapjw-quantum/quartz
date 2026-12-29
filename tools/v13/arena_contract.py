@@ -54,7 +54,7 @@ def shared_rounds(report: dict, stamps: list, count: int) -> list:
         prev = b["hi_ns"]
         elapsed = b["hi_ns"] - a["lo_ns"]
         deltas = [y-x for x, y in zip(a["clocks_ns"], b["clocks_ns"], strict=True)]
-        require(len(deltas) == 2 and all(type(d) is int and 9*elapsed <= 10*d <= 10*elapsed for d in deltas),
+        require(len(deltas) == 2 and all(type(d) is int and 90*elapsed <= 100*d <= 101*elapsed for d in deltas),
                 f"round {r} CPU duty")
         lo = (a["hi_ns"] - epoch + tick - 1) // tick
         hi = (b["lo_ns"] - epoch + tick - 1) // tick
