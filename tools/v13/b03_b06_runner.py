@@ -200,9 +200,9 @@ def run_b05(attempt: int) -> None:
         "rtt_100000001ns_gt100": (100_000_001 > 100_000_000),
     }
     for name, mode, rep in (
-        ("low_18_40_pct_rejected", "low", {"ok": True, "mean_cpu_util_pct": 18.40, "mean_gpu_util_pct": 0.0, "cpu_samples": [18.40], "gpu_samples": [0.0]}),
-        ("low_15_66_pct_rejected", "low", {"ok": True, "mean_cpu_util_pct": 15.66, "mean_gpu_util_pct": 0.0, "cpu_samples": [15.66], "gpu_samples": [0.0]}),
-        ("shared_70_pct_duty_rejected", "shared", {"contract_ok": True, "gpu": {"issue_rate": 0.99}, "cpu": [{"duty": 0.70}, {"duty": 0.693}], "rounds": [{"ok": True}]}),
+        ("low_18_40_pct_rejected", "low", {"ok": True, "seconds": 60.0, "mean_cpu_util_pct": 18.40, "mean_gpu_util_pct": 0.0, "cpu_samples": [18.40], "gpu_samples": [0.0]}),
+        ("low_15_66_pct_rejected", "low", {"ok": True, "seconds": 60.0, "mean_cpu_util_pct": 15.66, "mean_gpu_util_pct": 0.0, "cpu_samples": [15.66], "gpu_samples": [0.0]}),
+        ("shared_70_pct_duty_rejected", "shared", {"contract_ok": True, "gpu": {"issue_rate": 0.99}, "cpu": [{"core": 10, "physical": [0, 10], "pid": 101, "duty": 0.70}, {"core": 11, "physical": [0, 11], "pid": 102, "duty": 0.693}], "rounds": [{"ok": True}]}),
     ):
         try:
             require_load(mode, rep, 1)
