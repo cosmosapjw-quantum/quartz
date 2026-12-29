@@ -1,0 +1,2004 @@
+{
+  "attempt": 8,
+  "cpu_observers": {
+    "avx2_fma": true,
+    "brier_lagged_seq_signal": 0.10925636505106993,
+    "brier_stat_baseline": 0.11005767012687426,
+    "cost_mae_us_persistence": 41.76111904761905,
+    "counterfactual_roots": 84,
+    "nonfinite_fallback_note": "observer166.rs clamps non-finite/Frobenius>0.5 and falls back to stat.",
+    "order_permutation_sensitive": true,
+    "rust_bench": {
+      "cmm_koopman": {
+        "le_25us": true,
+        "params": 1418,
+        "us_per_tick": 1.7168705
+      },
+      "lstm": {
+        "le_25us": true,
+        "params": 6986,
+        "us_per_tick": 2.317433
+      },
+      "plastic_ctm": {
+        "le_25us": true,
+        "params": 2154,
+        "us_per_tick": 1.0157085
+      },
+      "stat": {
+        "le_25us": true,
+        "params": 0,
+        "us_per_tick": 0.048406199999999996
+      }
+    },
+    "val_pairs": 84
+  },
+  "elapsed_s": 1509.73,
+  "eval_counts": {
+    "chess": {
+      "rows": 887,
+      "terminal_rows": 887
+    },
+    "go9_cn": {
+      "rows": 2589,
+      "terminal_rows": 675
+    },
+    "gomoku15_omok": {
+      "rows": 528,
+      "terminal_rows": 528
+    },
+    "gomoku7": {
+      "rows": 199,
+      "terminal_rows": 199
+    },
+    "gravity_connect4": {
+      "rows": 418,
+      "terminal_rows": 418
+    },
+    "hex5": {
+      "rows": 120,
+      "terminal_rows": 120
+    },
+    "othello6": {
+      "rows": 431,
+      "terminal_rows": 431
+    },
+    "othello8": {
+      "rows": 874,
+      "terminal_rows": 874
+    },
+    "tictactoe": {
+      "rows": 52,
+      "terminal_rows": 52
+    }
+  },
+  "exploration_games_total": 1440,
+  "generation_manifests": [
+    {
+      "arm": "eval_fixed",
+      "binary_sha256": "44517e397a3cd27f93f0c614133718f95b9cdcc614ba0e9cf6189695d6b1068b",
+      "budget_reserve_us": 1250,
+      "budget_scope": "request",
+      "budget_us": 8000,
+      "ckpt_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "contract": {
+        "arm": "eval_fixed",
+        "controller": "fixed",
+        "generator": "0d77abb24f16974e5418e1d5a1caad009c179d77d434ba8141a9690704824eaa",
+        "hard_budget": true,
+        "observer": "stat",
+        "observer_hashes": {},
+        "panel": 99,
+        "protocol": "v13",
+        "seed": 2046123600,
+        "version": 2,
+        "worker": "113e2562b226eef97c0893c084846279bb3e5c22cefa4cb31d1577c9f1b4bb0d"
+      },
+      "ctrl_mode": "fixed",
+      "data_sha256": "33edd8441d9476909dc57c2d6218164008518e40b4fb0e3dc6c6d328ef82defe",
+      "gen_seconds": 20.96,
+      "max_rtt_ms": 7.05,
+      "n_games_per_lane": 8,
+      "obs_kind": "stat",
+      "openings_override_sha256": "b773ad19f6531a9edd5ea6ab1c6b2dcb51d898b0d19d52f4d5098e7023cce78f",
+      "p8_responses_verified": 2950,
+      "panel": 99,
+      "total_finished_games": 66,
+      "total_games": 72,
+      "total_moves": 2950
+    },
+    {
+      "arm": "eval_v12",
+      "binary_sha256": "d39ed07be322b1e9259f9124e55086f6769605db40041ced6024ea705325f42e",
+      "budget_reserve_us": 1250,
+      "budget_scope": "request",
+      "budget_us": 8000,
+      "ckpt_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "contract": {
+        "arm": "eval_v12",
+        "controller": "quartz_prod",
+        "generator": "0d77abb24f16974e5418e1d5a1caad009c179d77d434ba8141a9690704824eaa",
+        "hard_budget": true,
+        "observer": "plastic_ctm",
+        "observer_hashes": {
+          "chess": "e54e21de81ee5abac502d0161ba29accf8c0780dbc83315a7431168f2d025dff",
+          "connect4": "df6effff26fb6159207c097d24d8df7b910ba29ccff21d353a377a3d87343901",
+          "go": "4e1d6187d5e4a5a91dc13e862e29e635078b184e5a9f7ce448928d7359416f77",
+          "gomoku": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+          "hex": "0bc2a2b433ed588e3549e9c40f7fc78dd66ba7fbe4bdc7f0ac386e6f3dc65855",
+          "othello": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+          "tictactoe": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7"
+        },
+        "panel": 99,
+        "protocol": "legacy170",
+        "seed": 2046123650,
+        "version": 2,
+        "worker": "113e2562b226eef97c0893c084846279bb3e5c22cefa4cb31d1577c9f1b4bb0d"
+      },
+      "ctrl_mode": "quartz_prod",
+      "data_sha256": "28c24065481b73a2910e540feb82351961db80b2370e08589f5c7ecad41c30f9",
+      "gen_seconds": 20.56,
+      "max_rtt_ms": 7.12,
+      "n_games_per_lane": 8,
+      "obs_kind": "plastic_ctm",
+      "openings_override_sha256": "7a566ace1137b744a9ad567addd5aad9a0a97441eec730d849896980b7fc6ebd",
+      "p8_responses_verified": 3183,
+      "panel": 99,
+      "total_finished_games": 67,
+      "total_games": 72,
+      "total_moves": 3183
+    },
+    {
+      "arm": "F_fixed_stat",
+      "binary_sha256": "44517e397a3cd27f93f0c614133718f95b9cdcc614ba0e9cf6189695d6b1068b",
+      "budget_reserve_us": 1250,
+      "budget_scope": "request",
+      "budget_us": 8000,
+      "ckpt_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "contract": {
+        "arm": "F_fixed_stat",
+        "controller": "fixed",
+        "generator": "0d77abb24f16974e5418e1d5a1caad009c179d77d434ba8141a9690704824eaa",
+        "hard_budget": true,
+        "observer": "stat",
+        "observer_hashes": {},
+        "panel": 0,
+        "protocol": "v13",
+        "seed": 2046123700,
+        "version": 2,
+        "worker": "113e2562b226eef97c0893c084846279bb3e5c22cefa4cb31d1577c9f1b4bb0d"
+      },
+      "ctrl_mode": "fixed",
+      "data_sha256": "c0343a5251b5f73676c6a46ff88f70c0f390eba237b09880ab5bdb8cf89fe81f",
+      "gen_seconds": 39.97,
+      "max_rtt_ms": 6.838,
+      "n_games_per_lane": 16,
+      "obs_kind": "stat",
+      "openings_override_sha256": "ce77193b28db2b35c62d1f37b9a3709bcbe8f947f12b6cdbfdde43aaedb7de20",
+      "p8_responses_verified": 6233,
+      "panel": 0,
+      "total_finished_games": 133,
+      "total_games": 144,
+      "total_moves": 6233
+    },
+    {
+      "arm": "B_v12_ctm",
+      "binary_sha256": "d39ed07be322b1e9259f9124e55086f6769605db40041ced6024ea705325f42e",
+      "budget_reserve_us": 1250,
+      "budget_scope": "request",
+      "budget_us": 8000,
+      "ckpt_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "contract": {
+        "arm": "B_v12_ctm",
+        "controller": "quartz_prod",
+        "generator": "0d77abb24f16974e5418e1d5a1caad009c179d77d434ba8141a9690704824eaa",
+        "hard_budget": true,
+        "observer": "plastic_ctm",
+        "observer_hashes": {
+          "chess": "e54e21de81ee5abac502d0161ba29accf8c0780dbc83315a7431168f2d025dff",
+          "connect4": "df6effff26fb6159207c097d24d8df7b910ba29ccff21d353a377a3d87343901",
+          "go": "4e1d6187d5e4a5a91dc13e862e29e635078b184e5a9f7ce448928d7359416f77",
+          "gomoku": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+          "hex": "0bc2a2b433ed588e3549e9c40f7fc78dd66ba7fbe4bdc7f0ac386e6f3dc65855",
+          "othello": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+          "tictactoe": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7"
+        },
+        "panel": 0,
+        "protocol": "legacy170",
+        "seed": 2046123700,
+        "version": 2,
+        "worker": "113e2562b226eef97c0893c084846279bb3e5c22cefa4cb31d1577c9f1b4bb0d"
+      },
+      "ctrl_mode": "quartz_prod",
+      "data_sha256": "31ac5188c4ad0aabec24680f4e2e7c2e9602c228094a5ca767b014b69cd35c75",
+      "gen_seconds": 46.65,
+      "max_rtt_ms": 6.993,
+      "n_games_per_lane": 16,
+      "obs_kind": "plastic_ctm",
+      "openings_override_sha256": "ce77193b28db2b35c62d1f37b9a3709bcbe8f947f12b6cdbfdde43aaedb7de20",
+      "p8_responses_verified": 7458,
+      "panel": 0,
+      "total_finished_games": 127,
+      "total_games": 144,
+      "total_moves": 7458
+    },
+    {
+      "arm": "S_v13_ctm",
+      "binary_sha256": "44517e397a3cd27f93f0c614133718f95b9cdcc614ba0e9cf6189695d6b1068b",
+      "budget_reserve_us": 1250,
+      "budget_scope": "request",
+      "budget_us": 8000,
+      "ckpt_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "contract": {
+        "arm": "S_v13_ctm",
+        "controller": "quartz_prod",
+        "generator": "0d77abb24f16974e5418e1d5a1caad009c179d77d434ba8141a9690704824eaa",
+        "hard_budget": true,
+        "observer": "plastic_ctm",
+        "observer_hashes": {
+          "chess": "e54e21de81ee5abac502d0161ba29accf8c0780dbc83315a7431168f2d025dff",
+          "connect4": "df6effff26fb6159207c097d24d8df7b910ba29ccff21d353a377a3d87343901",
+          "go": "4e1d6187d5e4a5a91dc13e862e29e635078b184e5a9f7ce448928d7359416f77",
+          "gomoku": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+          "hex": "0bc2a2b433ed588e3549e9c40f7fc78dd66ba7fbe4bdc7f0ac386e6f3dc65855",
+          "othello": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+          "tictactoe": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7"
+        },
+        "panel": 0,
+        "protocol": "v13",
+        "seed": 2046123700,
+        "version": 2,
+        "worker": "113e2562b226eef97c0893c084846279bb3e5c22cefa4cb31d1577c9f1b4bb0d"
+      },
+      "ctrl_mode": "quartz_prod",
+      "data_sha256": "f4c7c0a88982601ad9fc7e23288a1b9bbe0158732d136a1c1e86372087683d05",
+      "gen_seconds": 48.47,
+      "max_rtt_ms": 6.95,
+      "n_games_per_lane": 16,
+      "obs_kind": "plastic_ctm",
+      "openings_override_sha256": "ce77193b28db2b35c62d1f37b9a3709bcbe8f947f12b6cdbfdde43aaedb7de20",
+      "p8_responses_verified": 7014,
+      "panel": 0,
+      "total_finished_games": 130,
+      "total_games": 144,
+      "total_moves": 7014
+    },
+    {
+      "arm": "Q_v13_stat_ctrl",
+      "binary_sha256": "44517e397a3cd27f93f0c614133718f95b9cdcc614ba0e9cf6189695d6b1068b",
+      "budget_reserve_us": 1250,
+      "budget_scope": "request",
+      "budget_us": 8000,
+      "ckpt_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "contract": {
+        "arm": "Q_v13_stat_ctrl",
+        "controller": "quartz_prod",
+        "generator": "0d77abb24f16974e5418e1d5a1caad009c179d77d434ba8141a9690704824eaa",
+        "hard_budget": true,
+        "observer": "stat",
+        "observer_hashes": {},
+        "panel": 0,
+        "protocol": "v13",
+        "seed": 2046123700,
+        "version": 2,
+        "worker": "113e2562b226eef97c0893c084846279bb3e5c22cefa4cb31d1577c9f1b4bb0d"
+      },
+      "ctrl_mode": "quartz_prod",
+      "data_sha256": "51ae3ec496acee0c577795cafd120ce90e2508ddd804f152c0d5079f3caff211",
+      "gen_seconds": 50.09,
+      "max_rtt_ms": 6.964,
+      "n_games_per_lane": 16,
+      "obs_kind": "stat",
+      "openings_override_sha256": "ce77193b28db2b35c62d1f37b9a3709bcbe8f947f12b6cdbfdde43aaedb7de20",
+      "p8_responses_verified": 7272,
+      "panel": 0,
+      "total_finished_games": 134,
+      "total_games": 144,
+      "total_moves": 7272
+    },
+    {
+      "arm": "O_v13_budget_alloc",
+      "binary_sha256": "44517e397a3cd27f93f0c614133718f95b9cdcc614ba0e9cf6189695d6b1068b",
+      "budget_reserve_us": 1250,
+      "budget_scope": "request",
+      "budget_us": 8000,
+      "ckpt_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "contract": {
+        "arm": "O_v13_budget_alloc",
+        "controller": "budget_alloc",
+        "generator": "0d77abb24f16974e5418e1d5a1caad009c179d77d434ba8141a9690704824eaa",
+        "hard_budget": true,
+        "observer": "plastic_ctm",
+        "observer_hashes": {
+          "chess": "e54e21de81ee5abac502d0161ba29accf8c0780dbc83315a7431168f2d025dff",
+          "connect4": "df6effff26fb6159207c097d24d8df7b910ba29ccff21d353a377a3d87343901",
+          "go": "4e1d6187d5e4a5a91dc13e862e29e635078b184e5a9f7ce448928d7359416f77",
+          "gomoku": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+          "hex": "0bc2a2b433ed588e3549e9c40f7fc78dd66ba7fbe4bdc7f0ac386e6f3dc65855",
+          "othello": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+          "tictactoe": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7"
+        },
+        "panel": 0,
+        "protocol": "v13",
+        "seed": 2046123700,
+        "version": 2,
+        "worker": "113e2562b226eef97c0893c084846279bb3e5c22cefa4cb31d1577c9f1b4bb0d"
+      },
+      "ctrl_mode": "budget_alloc",
+      "data_sha256": "abfbb636180a7127ef03dd3ff2467d56eedfd546a17b626cc31da8ec5c1bf2a3",
+      "gen_seconds": 37.81,
+      "max_rtt_ms": 6.819,
+      "n_games_per_lane": 16,
+      "obs_kind": "plastic_ctm",
+      "openings_override_sha256": "ce77193b28db2b35c62d1f37b9a3709bcbe8f947f12b6cdbfdde43aaedb7de20",
+      "p8_responses_verified": 5911,
+      "panel": 0,
+      "total_finished_games": 133,
+      "total_games": 144,
+      "total_moves": 5911
+    },
+    {
+      "arm": "F_fixed_stat",
+      "binary_sha256": "44517e397a3cd27f93f0c614133718f95b9cdcc614ba0e9cf6189695d6b1068b",
+      "budget_reserve_us": 1250,
+      "budget_scope": "request",
+      "budget_us": 8000,
+      "ckpt_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "contract": {
+        "arm": "F_fixed_stat",
+        "controller": "fixed",
+        "generator": "0d77abb24f16974e5418e1d5a1caad009c179d77d434ba8141a9690704824eaa",
+        "hard_budget": true,
+        "observer": "stat",
+        "observer_hashes": {},
+        "panel": 1,
+        "protocol": "v13",
+        "seed": 2046123700,
+        "version": 2,
+        "worker": "113e2562b226eef97c0893c084846279bb3e5c22cefa4cb31d1577c9f1b4bb0d"
+      },
+      "ctrl_mode": "fixed",
+      "data_sha256": "6f03f7483b3b56e05beb4529aef09f7cb30b3037c54fc00cac9ee5f2085d473e",
+      "gen_seconds": 36.43,
+      "max_rtt_ms": 7.22,
+      "n_games_per_lane": 16,
+      "obs_kind": "stat",
+      "openings_override_sha256": "615ff97f54e5d430f2c9056aa34e2f22dba0d2da7cc614fad73766c1f315ba8c",
+      "p8_responses_verified": 5762,
+      "panel": 1,
+      "total_finished_games": 136,
+      "total_games": 144,
+      "total_moves": 5762
+    },
+    {
+      "arm": "B_v12_ctm",
+      "binary_sha256": "d39ed07be322b1e9259f9124e55086f6769605db40041ced6024ea705325f42e",
+      "budget_reserve_us": 1250,
+      "budget_scope": "request",
+      "budget_us": 8000,
+      "ckpt_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "contract": {
+        "arm": "B_v12_ctm",
+        "controller": "quartz_prod",
+        "generator": "0d77abb24f16974e5418e1d5a1caad009c179d77d434ba8141a9690704824eaa",
+        "hard_budget": true,
+        "observer": "plastic_ctm",
+        "observer_hashes": {
+          "chess": "e54e21de81ee5abac502d0161ba29accf8c0780dbc83315a7431168f2d025dff",
+          "connect4": "df6effff26fb6159207c097d24d8df7b910ba29ccff21d353a377a3d87343901",
+          "go": "4e1d6187d5e4a5a91dc13e862e29e635078b184e5a9f7ce448928d7359416f77",
+          "gomoku": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+          "hex": "0bc2a2b433ed588e3549e9c40f7fc78dd66ba7fbe4bdc7f0ac386e6f3dc65855",
+          "othello": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+          "tictactoe": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7"
+        },
+        "panel": 1,
+        "protocol": "legacy170",
+        "seed": 2046123700,
+        "version": 2,
+        "worker": "113e2562b226eef97c0893c084846279bb3e5c22cefa4cb31d1577c9f1b4bb0d"
+      },
+      "ctrl_mode": "quartz_prod",
+      "data_sha256": "2104abaeb0edff2a0fc3a9944ccac22a43c67d359c31175c65a092786ab522ab",
+      "gen_seconds": 47.57,
+      "max_rtt_ms": 7.283,
+      "n_games_per_lane": 16,
+      "obs_kind": "plastic_ctm",
+      "openings_override_sha256": "615ff97f54e5d430f2c9056aa34e2f22dba0d2da7cc614fad73766c1f315ba8c",
+      "p8_responses_verified": 7520,
+      "panel": 1,
+      "total_finished_games": 129,
+      "total_games": 144,
+      "total_moves": 7520
+    },
+    {
+      "arm": "S_v13_ctm",
+      "binary_sha256": "44517e397a3cd27f93f0c614133718f95b9cdcc614ba0e9cf6189695d6b1068b",
+      "budget_reserve_us": 1250,
+      "budget_scope": "request",
+      "budget_us": 8000,
+      "ckpt_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "contract": {
+        "arm": "S_v13_ctm",
+        "controller": "quartz_prod",
+        "generator": "0d77abb24f16974e5418e1d5a1caad009c179d77d434ba8141a9690704824eaa",
+        "hard_budget": true,
+        "observer": "plastic_ctm",
+        "observer_hashes": {
+          "chess": "e54e21de81ee5abac502d0161ba29accf8c0780dbc83315a7431168f2d025dff",
+          "connect4": "df6effff26fb6159207c097d24d8df7b910ba29ccff21d353a377a3d87343901",
+          "go": "4e1d6187d5e4a5a91dc13e862e29e635078b184e5a9f7ce448928d7359416f77",
+          "gomoku": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+          "hex": "0bc2a2b433ed588e3549e9c40f7fc78dd66ba7fbe4bdc7f0ac386e6f3dc65855",
+          "othello": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+          "tictactoe": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7"
+        },
+        "panel": 1,
+        "protocol": "v13",
+        "seed": 2046123700,
+        "version": 2,
+        "worker": "113e2562b226eef97c0893c084846279bb3e5c22cefa4cb31d1577c9f1b4bb0d"
+      },
+      "ctrl_mode": "quartz_prod",
+      "data_sha256": "035ab0b1ef44f9dfbd5c79bb75f7ac57fa86c11ff7f868a29c3b5c2ff6961a03",
+      "gen_seconds": 48.89,
+      "max_rtt_ms": 7.164,
+      "n_games_per_lane": 16,
+      "obs_kind": "plastic_ctm",
+      "openings_override_sha256": "615ff97f54e5d430f2c9056aa34e2f22dba0d2da7cc614fad73766c1f315ba8c",
+      "p8_responses_verified": 7067,
+      "panel": 1,
+      "total_finished_games": 130,
+      "total_games": 144,
+      "total_moves": 7067
+    },
+    {
+      "arm": "Q_v13_stat_ctrl",
+      "binary_sha256": "44517e397a3cd27f93f0c614133718f95b9cdcc614ba0e9cf6189695d6b1068b",
+      "budget_reserve_us": 1250,
+      "budget_scope": "request",
+      "budget_us": 8000,
+      "ckpt_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "contract": {
+        "arm": "Q_v13_stat_ctrl",
+        "controller": "quartz_prod",
+        "generator": "0d77abb24f16974e5418e1d5a1caad009c179d77d434ba8141a9690704824eaa",
+        "hard_budget": true,
+        "observer": "stat",
+        "observer_hashes": {},
+        "panel": 1,
+        "protocol": "v13",
+        "seed": 2046123700,
+        "version": 2,
+        "worker": "113e2562b226eef97c0893c084846279bb3e5c22cefa4cb31d1577c9f1b4bb0d"
+      },
+      "ctrl_mode": "quartz_prod",
+      "data_sha256": "ff1f82320b01177884903f381fe2fd5137df5bd1603198d94640bc30ff410583",
+      "gen_seconds": 50.09,
+      "max_rtt_ms": 6.962,
+      "n_games_per_lane": 16,
+      "obs_kind": "stat",
+      "openings_override_sha256": "615ff97f54e5d430f2c9056aa34e2f22dba0d2da7cc614fad73766c1f315ba8c",
+      "p8_responses_verified": 7254,
+      "panel": 1,
+      "total_finished_games": 132,
+      "total_games": 144,
+      "total_moves": 7254
+    },
+    {
+      "arm": "O_v13_budget_alloc",
+      "binary_sha256": "44517e397a3cd27f93f0c614133718f95b9cdcc614ba0e9cf6189695d6b1068b",
+      "budget_reserve_us": 1250,
+      "budget_scope": "request",
+      "budget_us": 8000,
+      "ckpt_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "contract": {
+        "arm": "O_v13_budget_alloc",
+        "controller": "budget_alloc",
+        "generator": "0d77abb24f16974e5418e1d5a1caad009c179d77d434ba8141a9690704824eaa",
+        "hard_budget": true,
+        "observer": "plastic_ctm",
+        "observer_hashes": {
+          "chess": "e54e21de81ee5abac502d0161ba29accf8c0780dbc83315a7431168f2d025dff",
+          "connect4": "df6effff26fb6159207c097d24d8df7b910ba29ccff21d353a377a3d87343901",
+          "go": "4e1d6187d5e4a5a91dc13e862e29e635078b184e5a9f7ce448928d7359416f77",
+          "gomoku": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+          "hex": "0bc2a2b433ed588e3549e9c40f7fc78dd66ba7fbe4bdc7f0ac386e6f3dc65855",
+          "othello": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+          "tictactoe": "0bce3b76e83db9871ebc9be50435617da0456ff2f6d50158749983c0a234faa7"
+        },
+        "panel": 1,
+        "protocol": "v13",
+        "seed": 2046123700,
+        "version": 2,
+        "worker": "113e2562b226eef97c0893c084846279bb3e5c22cefa4cb31d1577c9f1b4bb0d"
+      },
+      "ctrl_mode": "budget_alloc",
+      "data_sha256": "5225b676ba96d1f7f7a4d2f1313174dd5e225adc4fca2abe6e251a53e3546f62",
+      "gen_seconds": 39.58,
+      "max_rtt_ms": 7.265,
+      "n_games_per_lane": 16,
+      "obs_kind": "plastic_ctm",
+      "openings_override_sha256": "615ff97f54e5d430f2c9056aa34e2f22dba0d2da7cc614fad73766c1f315ba8c",
+      "p8_responses_verified": 6155,
+      "panel": 1,
+      "total_finished_games": 131,
+      "total_games": 144,
+      "total_moves": 6155
+    }
+  ],
+  "guide_checkpoint_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+  "h1_covdir_math_properties": {
+    "collapse_max_abs": 0.0,
+    "dup_max_err": 3.725290298461914e-09,
+    "explicit_matrix_max_err": 3.725290298461914e-09,
+    "ident_mean_var_diff": 0.0,
+    "max_norm_ratio_h_over_mu": 0.027312906458973885,
+    "opposite_cov_disc_norm": 1.1180340051651,
+    "params_h0_matched_mean": 1320292,
+    "params_h1_covdir": 1320292,
+    "perm_max_err": 3.725290298461914e-09,
+    "small_denom_grad_finite": true,
+    "zero_mu_max_abs": 1.3348893102005377e-09
+  },
+  "h1_vs_h0_overall": {
+    "delta_ce_h0_minus_h1": -0.024127807262464884,
+    "delta_mse_h0_minus_h1": 0.024805236093924488,
+    "h0_mean_ce": 2.517564349019163,
+    "h0_mean_mse": 0.9439425118389047,
+    "h1_mean_ce": 2.541692156281628,
+    "h1_mean_mse": 0.9191372757449802
+  },
+  "n_fits_total": 40,
+  "node": "L02",
+  "panel0_structural_ablations": [
+    {
+      "ckpt_sha256": null,
+      "family_mse": {
+        "chess": 1.0051612182354634,
+        "connect4": 0.9729908077441713,
+        "go": 0.9495409363930145,
+        "gomoku": 1.0552610889366987,
+        "hex": 0.9903695059406691,
+        "othello": 0.8677875773725507,
+        "tictactoe": 0.6773880626478543
+      },
+      "label": "mean",
+      "loss_first": 3.6676857471466064,
+      "loss_last": 3.229426622390747,
+      "macro_ce": 2.483319618528912,
+      "macro_mse": 0.9312141710386318,
+      "mode": "mean",
+      "peak_vram_mib": 1372.0,
+      "seed": 2026122801,
+      "steps": 570,
+      "train_s": 4.652,
+      "use_se": true,
+      "use_transformer": true
+    },
+    {
+      "ckpt_sha256": null,
+      "family_mse": {
+        "chess": 0.9634407514991554,
+        "connect4": 1.0056605864419177,
+        "go": 0.7862793701401606,
+        "gomoku": 1.3384586024769782,
+        "hex": 1.0421363810663251,
+        "othello": 0.47718081427216813,
+        "tictactoe": 0.616918258383909
+      },
+      "label": "spread",
+      "loss_first": 3.691437244415283,
+      "loss_last": 3.234999179840088,
+      "macro_ce": 2.561506479958095,
+      "macro_mse": 0.8900106806115163,
+      "mode": "spread",
+      "peak_vram_mib": 1372.0,
+      "seed": 2026122801,
+      "steps": 570,
+      "train_s": 4.725,
+      "use_se": true,
+      "use_transformer": true
+    },
+    {
+      "ckpt_sha256": null,
+      "family_mse": {
+        "chess": 1.019778377680614,
+        "connect4": 1.0535665070636155,
+        "go": 0.9670490568091124,
+        "gomoku": 1.0159590790118267,
+        "hex": 1.1343576074573836,
+        "othello": 0.44467084126471584,
+        "tictactoe": 0.5897499191007379
+      },
+      "label": "matched_mean",
+      "loss_first": 3.7304394245147705,
+      "loss_last": 3.261648178100586,
+      "macro_ce": 2.55863967283313,
+      "macro_mse": 0.8893044840554295,
+      "mode": "matched_mean",
+      "peak_vram_mib": 1372.0,
+      "seed": 2026122801,
+      "steps": 570,
+      "train_s": 4.686,
+      "use_se": true,
+      "use_transformer": true
+    },
+    {
+      "ckpt_sha256": null,
+      "family_mse": {
+        "chess": 1.2033774767021868,
+        "connect4": 1.040079038743838,
+        "go": 1.2231321421682853,
+        "gomoku": 1.354565231726393,
+        "hex": 1.1384888847430423,
+        "othello": 0.6780013636372196,
+        "tictactoe": 1.0603156395681435
+      },
+      "label": "covdir",
+      "loss_first": 3.755763530731201,
+      "loss_last": 3.2928121089935303,
+      "macro_ce": 2.503736764942085,
+      "macro_mse": 1.0997085396127297,
+      "mode": "covdir",
+      "peak_vram_mib": 1372.0,
+      "seed": 2026122801,
+      "steps": 570,
+      "train_s": 4.715,
+      "use_se": true,
+      "use_transformer": true
+    },
+    {
+      "ckpt_sha256": null,
+      "family_mse": {
+        "chess": 1.1934058092267097,
+        "connect4": 0.9075375337099085,
+        "go": 1.2201880328973975,
+        "gomoku": 1.285176454950144,
+        "hex": 1.0575503382102074,
+        "othello": 0.4657347724307735,
+        "tictactoe": 0.93448642280108
+      },
+      "label": "orth_covdir",
+      "loss_first": 3.7064075469970703,
+      "loss_last": 3.1616735458374023,
+      "macro_ce": 2.5462502993989107,
+      "macro_mse": 1.00915419488946,
+      "mode": "orth_covdir",
+      "peak_vram_mib": 1372.0,
+      "seed": 2026122801,
+      "steps": 570,
+      "train_s": 4.972,
+      "use_se": true,
+      "use_transformer": true
+    },
+    {
+      "ckpt_sha256": null,
+      "family_mse": {
+        "chess": 1.034878216606486,
+        "connect4": 1.029934633674951,
+        "go": 0.8173908582654437,
+        "gomoku": 1.2695080818817956,
+        "hex": 0.9842358197969846,
+        "othello": 0.40742583699946405,
+        "tictactoe": 0.6788013512408362
+      },
+      "label": "covdir_no_se",
+      "loss_first": 3.7332603931427,
+      "loss_last": 3.2000019550323486,
+      "macro_ce": 2.5204332947635395,
+      "macro_mse": 0.8888821140665658,
+      "mode": "covdir",
+      "peak_vram_mib": 1358.0,
+      "seed": 2026122801,
+      "steps": 570,
+      "train_s": 4.547,
+      "use_se": false,
+      "use_transformer": true
+    },
+    {
+      "ckpt_sha256": null,
+      "family_mse": {
+        "chess": 1.21326806041829,
+        "connect4": 1.1215298226744284,
+        "go": 0.9510976292980742,
+        "gomoku": 1.4622410669192518,
+        "hex": 0.991852553378425,
+        "othello": 0.7910292237895779,
+        "tictactoe": 0.5466699006377409
+      },
+      "label": "covdir_no_transformer",
+      "loss_first": 3.736058235168457,
+      "loss_last": 3.245893955230713,
+      "macro_ce": 2.52782765109784,
+      "macro_mse": 1.0110983224451127,
+      "mode": "covdir",
+      "peak_vram_mib": 1372.0,
+      "seed": 2026122801,
+      "steps": 570,
+      "train_s": 4.607,
+      "use_se": true,
+      "use_transformer": false
+    }
+  ],
+  "schema": "quartz_v13_l02_architectures/1",
+  "selected_for_f01_confirm": {
+    "baseline_H0": "matched_mean",
+    "candidate_H1": "covdir",
+    "generator_G": "S_v13_ctm"
+  },
+  "shipping_checkpoints_frozen": true,
+  "summary_by_arm_and_mode": {
+    "B_v12_ctm:covdir": {
+      "connect4_mse": 1.1259591521913022,
+      "go_mse": 0.9068466207692243,
+      "macro_ce": 2.596520239231104,
+      "macro_mse": 0.9040904414704563,
+      "n_fits": 4,
+      "peak_vram_mib": 1388.0
+    },
+    "B_v12_ctm:matched_mean": {
+      "connect4_mse": 1.1268606103094152,
+      "go_mse": 0.9100481016276554,
+      "macro_ce": 2.5626323368393615,
+      "macro_mse": 0.912543868810281,
+      "n_fits": 4,
+      "peak_vram_mib": 1386.0
+    },
+    "F_fixed_stat:covdir": {
+      "connect4_mse": 0.9993098763981378,
+      "go_mse": 0.9392619292284519,
+      "macro_ce": 2.5218905381770034,
+      "macro_mse": 0.85547213505617,
+      "n_fits": 4,
+      "peak_vram_mib": 1334.0
+    },
+    "F_fixed_stat:matched_mean": {
+      "connect4_mse": 1.0717369389509679,
+      "go_mse": 1.1446391698763632,
+      "macro_ce": 2.4976927264773408,
+      "macro_mse": 0.9509701286501613,
+      "n_fits": 4,
+      "peak_vram_mib": 1334.0
+    },
+    "O_v13_budget_alloc:covdir": {
+      "connect4_mse": 1.0054514182361862,
+      "go_mse": 1.0614801215564404,
+      "macro_ce": 2.5198129210098195,
+      "macro_mse": 0.9058286780392557,
+      "n_fits": 4,
+      "peak_vram_mib": 1350.0
+    },
+    "O_v13_budget_alloc:matched_mean": {
+      "connect4_mse": 1.0233099789833895,
+      "go_mse": 1.010250894577913,
+      "macro_ce": 2.5008918706108196,
+      "macro_mse": 0.9275606435388518,
+      "n_fits": 4,
+      "peak_vram_mib": 1350.0
+    },
+    "Q_v13_stat_ctrl:covdir": {
+      "connect4_mse": 1.153116996099941,
+      "go_mse": 1.4396132965154393,
+      "macro_ce": 2.535639675246662,
+      "macro_mse": 0.968296862577489,
+      "n_fits": 4,
+      "peak_vram_mib": 1378.0
+    },
+    "Q_v13_stat_ctrl:matched_mean": {
+      "connect4_mse": 1.118771836479132,
+      "go_mse": 1.3693752015044922,
+      "macro_ce": 2.526434227514062,
+      "macro_mse": 0.9705031085701473,
+      "n_fits": 4,
+      "peak_vram_mib": 1380.0
+    },
+    "S_v13_ctm:covdir": {
+      "connect4_mse": 1.0310651655365652,
+      "go_mse": 0.9719024785743355,
+      "macro_ce": 2.5345974077435494,
+      "macro_mse": 0.9619982615815295,
+      "n_fits": 4,
+      "peak_vram_mib": 1378.0
+    },
+    "S_v13_ctm:matched_mean": {
+      "connect4_mse": 1.1334076308689744,
+      "go_mse": 1.0435224895791797,
+      "macro_ce": 2.5001705836542327,
+      "macro_mse": 0.9581348096250809,
+      "n_fits": 4,
+      "peak_vram_mib": 1380.0
+    }
+  },
+  "v12_binary_sha256": "d39ed07be322b1e9259f9124e55086f6769605db40041ced6024ea705325f42e",
+  "v13_binary_sha256": "44517e397a3cd27f93f0c614133718f95b9cdcc614ba0e9cf6189695d6b1068b",
+  "whole_game_audits": [
+    {
+      "arm": "F_fixed_stat",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "tictactoe",
+      "panel": 0
+    },
+    {
+      "arm": "F_fixed_stat",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "othello6",
+      "panel": 0
+    },
+    {
+      "arm": "F_fixed_stat",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "othello8",
+      "panel": 0
+    },
+    {
+      "arm": "F_fixed_stat",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gravity_connect4",
+      "panel": 0
+    },
+    {
+      "arm": "F_fixed_stat",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "hex5",
+      "panel": 0
+    },
+    {
+      "arm": "F_fixed_stat",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "chess",
+      "panel": 0
+    },
+    {
+      "arm": "F_fixed_stat",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gomoku7",
+      "panel": 0
+    },
+    {
+      "arm": "F_fixed_stat",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gomoku15_omok",
+      "panel": 0
+    },
+    {
+      "arm": "F_fixed_stat",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "go9_cn",
+      "panel": 0
+    },
+    {
+      "arm": "B_v12_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "tictactoe",
+      "panel": 0
+    },
+    {
+      "arm": "B_v12_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "othello6",
+      "panel": 0
+    },
+    {
+      "arm": "B_v12_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "othello8",
+      "panel": 0
+    },
+    {
+      "arm": "B_v12_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gravity_connect4",
+      "panel": 0
+    },
+    {
+      "arm": "B_v12_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "hex5",
+      "panel": 0
+    },
+    {
+      "arm": "B_v12_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "chess",
+      "panel": 0
+    },
+    {
+      "arm": "B_v12_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gomoku7",
+      "panel": 0
+    },
+    {
+      "arm": "B_v12_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gomoku15_omok",
+      "panel": 0
+    },
+    {
+      "arm": "B_v12_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "go9_cn",
+      "panel": 0
+    },
+    {
+      "arm": "S_v13_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "tictactoe",
+      "panel": 0
+    },
+    {
+      "arm": "S_v13_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "othello6",
+      "panel": 0
+    },
+    {
+      "arm": "S_v13_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "othello8",
+      "panel": 0
+    },
+    {
+      "arm": "S_v13_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gravity_connect4",
+      "panel": 0
+    },
+    {
+      "arm": "S_v13_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "hex5",
+      "panel": 0
+    },
+    {
+      "arm": "S_v13_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "chess",
+      "panel": 0
+    },
+    {
+      "arm": "S_v13_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gomoku7",
+      "panel": 0
+    },
+    {
+      "arm": "S_v13_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gomoku15_omok",
+      "panel": 0
+    },
+    {
+      "arm": "S_v13_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "go9_cn",
+      "panel": 0
+    },
+    {
+      "arm": "Q_v13_stat_ctrl",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "tictactoe",
+      "panel": 0
+    },
+    {
+      "arm": "Q_v13_stat_ctrl",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "othello6",
+      "panel": 0
+    },
+    {
+      "arm": "Q_v13_stat_ctrl",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "othello8",
+      "panel": 0
+    },
+    {
+      "arm": "Q_v13_stat_ctrl",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gravity_connect4",
+      "panel": 0
+    },
+    {
+      "arm": "Q_v13_stat_ctrl",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "hex5",
+      "panel": 0
+    },
+    {
+      "arm": "Q_v13_stat_ctrl",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "chess",
+      "panel": 0
+    },
+    {
+      "arm": "Q_v13_stat_ctrl",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gomoku7",
+      "panel": 0
+    },
+    {
+      "arm": "Q_v13_stat_ctrl",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gomoku15_omok",
+      "panel": 0
+    },
+    {
+      "arm": "Q_v13_stat_ctrl",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "go9_cn",
+      "panel": 0
+    },
+    {
+      "arm": "O_v13_budget_alloc",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "tictactoe",
+      "panel": 0
+    },
+    {
+      "arm": "O_v13_budget_alloc",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "othello6",
+      "panel": 0
+    },
+    {
+      "arm": "O_v13_budget_alloc",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "othello8",
+      "panel": 0
+    },
+    {
+      "arm": "O_v13_budget_alloc",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gravity_connect4",
+      "panel": 0
+    },
+    {
+      "arm": "O_v13_budget_alloc",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "hex5",
+      "panel": 0
+    },
+    {
+      "arm": "O_v13_budget_alloc",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "chess",
+      "panel": 0
+    },
+    {
+      "arm": "O_v13_budget_alloc",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gomoku7",
+      "panel": 0
+    },
+    {
+      "arm": "O_v13_budget_alloc",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gomoku15_omok",
+      "panel": 0
+    },
+    {
+      "arm": "O_v13_budget_alloc",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "go9_cn",
+      "panel": 0
+    },
+    {
+      "arm": "F_fixed_stat",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "tictactoe",
+      "panel": 1
+    },
+    {
+      "arm": "F_fixed_stat",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "othello6",
+      "panel": 1
+    },
+    {
+      "arm": "F_fixed_stat",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "othello8",
+      "panel": 1
+    },
+    {
+      "arm": "F_fixed_stat",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gravity_connect4",
+      "panel": 1
+    },
+    {
+      "arm": "F_fixed_stat",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "hex5",
+      "panel": 1
+    },
+    {
+      "arm": "F_fixed_stat",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "chess",
+      "panel": 1
+    },
+    {
+      "arm": "F_fixed_stat",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gomoku7",
+      "panel": 1
+    },
+    {
+      "arm": "F_fixed_stat",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gomoku15_omok",
+      "panel": 1
+    },
+    {
+      "arm": "F_fixed_stat",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "go9_cn",
+      "panel": 1
+    },
+    {
+      "arm": "B_v12_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "tictactoe",
+      "panel": 1
+    },
+    {
+      "arm": "B_v12_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "othello6",
+      "panel": 1
+    },
+    {
+      "arm": "B_v12_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "othello8",
+      "panel": 1
+    },
+    {
+      "arm": "B_v12_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gravity_connect4",
+      "panel": 1
+    },
+    {
+      "arm": "B_v12_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "hex5",
+      "panel": 1
+    },
+    {
+      "arm": "B_v12_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "chess",
+      "panel": 1
+    },
+    {
+      "arm": "B_v12_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gomoku7",
+      "panel": 1
+    },
+    {
+      "arm": "B_v12_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gomoku15_omok",
+      "panel": 1
+    },
+    {
+      "arm": "B_v12_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "go9_cn",
+      "panel": 1
+    },
+    {
+      "arm": "S_v13_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "tictactoe",
+      "panel": 1
+    },
+    {
+      "arm": "S_v13_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "othello6",
+      "panel": 1
+    },
+    {
+      "arm": "S_v13_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "othello8",
+      "panel": 1
+    },
+    {
+      "arm": "S_v13_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gravity_connect4",
+      "panel": 1
+    },
+    {
+      "arm": "S_v13_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "hex5",
+      "panel": 1
+    },
+    {
+      "arm": "S_v13_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "chess",
+      "panel": 1
+    },
+    {
+      "arm": "S_v13_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gomoku7",
+      "panel": 1
+    },
+    {
+      "arm": "S_v13_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gomoku15_omok",
+      "panel": 1
+    },
+    {
+      "arm": "S_v13_ctm",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "go9_cn",
+      "panel": 1
+    },
+    {
+      "arm": "Q_v13_stat_ctrl",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "tictactoe",
+      "panel": 1
+    },
+    {
+      "arm": "Q_v13_stat_ctrl",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "othello6",
+      "panel": 1
+    },
+    {
+      "arm": "Q_v13_stat_ctrl",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "othello8",
+      "panel": 1
+    },
+    {
+      "arm": "Q_v13_stat_ctrl",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gravity_connect4",
+      "panel": 1
+    },
+    {
+      "arm": "Q_v13_stat_ctrl",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "hex5",
+      "panel": 1
+    },
+    {
+      "arm": "Q_v13_stat_ctrl",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "chess",
+      "panel": 1
+    },
+    {
+      "arm": "Q_v13_stat_ctrl",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gomoku7",
+      "panel": 1
+    },
+    {
+      "arm": "Q_v13_stat_ctrl",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gomoku15_omok",
+      "panel": 1
+    },
+    {
+      "arm": "Q_v13_stat_ctrl",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "go9_cn",
+      "panel": 1
+    },
+    {
+      "arm": "O_v13_budget_alloc",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "tictactoe",
+      "panel": 1
+    },
+    {
+      "arm": "O_v13_budget_alloc",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "othello6",
+      "panel": 1
+    },
+    {
+      "arm": "O_v13_budget_alloc",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "othello8",
+      "panel": 1
+    },
+    {
+      "arm": "O_v13_budget_alloc",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gravity_connect4",
+      "panel": 1
+    },
+    {
+      "arm": "O_v13_budget_alloc",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "hex5",
+      "panel": 1
+    },
+    {
+      "arm": "O_v13_budget_alloc",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "chess",
+      "panel": 1
+    },
+    {
+      "arm": "O_v13_budget_alloc",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gomoku7",
+      "panel": 1
+    },
+    {
+      "arm": "O_v13_budget_alloc",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gomoku15_omok",
+      "panel": 1
+    },
+    {
+      "arm": "O_v13_budget_alloc",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "go9_cn",
+      "panel": 1
+    },
+    {
+      "arm": "ablations",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "tictactoe",
+      "panel": 0
+    },
+    {
+      "arm": "ablations",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "othello6",
+      "panel": 0
+    },
+    {
+      "arm": "ablations",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "othello8",
+      "panel": 0
+    },
+    {
+      "arm": "ablations",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gravity_connect4",
+      "panel": 0
+    },
+    {
+      "arm": "ablations",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "hex5",
+      "panel": 0
+    },
+    {
+      "arm": "ablations",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "chess",
+      "panel": 0
+    },
+    {
+      "arm": "ablations",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gomoku7",
+      "panel": 0
+    },
+    {
+      "arm": "ablations",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "gomoku15_omok",
+      "panel": 0
+    },
+    {
+      "arm": "ablations",
+      "dropped": {
+        "exact": 0,
+        "opening": 0,
+        "orbit": 0
+      },
+      "input_games": 16,
+      "kept_games": 16,
+      "lane": "go9_cn",
+      "panel": 0
+    }
+  ]
+}
