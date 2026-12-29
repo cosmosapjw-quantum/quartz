@@ -1,0 +1,6 @@
+{"check": "sha256sum --quiet --check MANIFEST.sha256 (NVMe and extracted external tar)", "rc": 0}
+{"check": "git clone --bare quartz.bundle, no alternates", "rc": 0}
+{"check": "git fsck --full", "rc": 0}
+{"check": "compare original, evidence branch, restored bundle & extracted journal bytes", "rc": 0}
+{"check": "compare all linked observers, remap 70 links in isolated copy", "rc": 0}
+{"check": "immutable SQLite PRAGMA integrity_check", "rc": 0}
