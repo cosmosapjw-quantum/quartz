@@ -1,0 +1,56 @@
+{
+  "attempt": 3,
+  "fixtures": [
+    {
+      "L": "12/25",
+      "id": "FALS-SCORE-EXACT-TIE",
+      "strict_gt_048": false
+    },
+    {
+      "U": "1/20",
+      "id": "FALS-TAIL-EXACT-TIE",
+      "le_005": true
+    },
+    {
+      "id": "FALS-COST-ZERO",
+      "rule": "division by cost=0 must guard/reject, never emit inf/NaN"
+    },
+    {
+      "id": "FALS-DOMINATED-CHOICE",
+      "rule": "strictly dominated arm with higher cost and lower gain must never beat persistence"
+    },
+    {
+      "id": "FALS-TIE-BREAK",
+      "rule": "deterministic lowest legal action index on exact Q/U ties"
+    },
+    {
+      "id": "FALS-OBSERVER-SILENT-NAN",
+      "rule": "zero or NaN observer output deterministically falls back to Stat"
+    },
+    {
+      "id": "FALS-TT-COLLISION-REUSE",
+      "rule": "Key169 6-component perturbation yields 0 false hits; TT reset between P8 blocks"
+    },
+    {
+      "id": "FALS-V12-1620MS-SPIKE",
+      "prefetch0_ms": 1619.628,
+      "rtt_ms": 1620.66
+    },
+    {
+      "id": "FALS-CENTERING-SHRINKAGE",
+      "raw_var": 0.22666666666666666,
+      "rule": "B10 must check variance inflation/shrinkage when shifting pilot scores to null/alt mean; never shrink variance silently",
+      "shifted_clipped_var": 0.19762962962962966
+    },
+    {
+      "U_burst_1x10": 1.0,
+      "U_spread_10x1": 1.0,
+      "id": "FALS-COMMON-BURST",
+      "rule": "Cross-lane common host bursts invalidate i.i.d. tail sizing; B10 must verify common_burst_supported",
+      "same_total_d": 10
+    }
+  ],
+  "independent_checks_ok": true,
+  "node": "R07",
+  "schema": "quartz_v13_falsifiers/2"
+}
