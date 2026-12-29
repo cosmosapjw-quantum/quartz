@@ -1,0 +1,538 @@
+{
+  "allocations": {
+    "coreset": 4,
+    "lifetime_gate": 4,
+    "pc_cache": 4,
+    "primary": 4,
+    "proof_to_shadow": 4,
+    "retain_named_component": 4,
+    "typed_guard": 4,
+    "variance_allocation": 4
+  },
+  "audit": {
+    "credit": "one_per_signature_split_equally_over_distinct_operators",
+    "distinct_physical_sigs": 479,
+    "excluded_teacher_rows": 309,
+    "excluded_withdrawn_rows": 0,
+    "multi_operator_sigs": 116,
+    "per_operator": {
+      "coreset": {
+        "l": 0.0,
+        "m_raw": 0.9532163742690059,
+        "mean_gain": 0.011733750960061441,
+        "mean_us": 287.58916976946523,
+        "t": 0.0,
+        "w": 19.375,
+        "weight": 0.1287745639230349
+      },
+      "lifetime_gate": {
+        "l": 4.833333333333333,
+        "m_raw": 0.9280205655526992,
+        "mean_gain": 0.01129794341629641,
+        "mean_us": 264.8823507628057,
+        "t": 0.0,
+        "w": 74.20833333333333,
+        "weight": 0.12537074148805127
+      },
+      "pc_cache": {
+        "l": 0.3333333333333333,
+        "m_raw": 0.8483412322274881,
+        "mean_gain": 0.01100152004820333,
+        "mean_us": 339.4453928143487,
+        "t": 0.0,
+        "w": 6.458333333333333,
+        "weight": 0.11460647885093406
+      },
+      "primary": {
+        "l": 1.8333333333333333,
+        "m_raw": 0.9301130524152107,
+        "mean_gain": 0.011788429054054052,
+        "mean_us": 303.6484315863295,
+        "t": 0.0,
+        "w": 36.708333333333336,
+        "weight": 0.1256534255569661
+      },
+      "proof_to_shadow": {
+        "l": 0.8333333333333334,
+        "m_raw": 0.9627434377646062,
+        "mean_gain": 0.010234020378892945,
+        "mean_us": 262.0340047822133,
+        "t": 0.0,
+        "w": 46.375,
+        "weight": 0.13006162054546633
+      },
+      "retain_named_component": {
+        "l": 4.833333333333333,
+        "m_raw": 0.946257197696737,
+        "mean_gain": 0.0094218525142525,
+        "mean_us": 234.87202852565707,
+        "t": 1.0,
+        "w": 101.70833333333333,
+        "weight": 0.1278344154399116
+      },
+      "typed_guard": {
+        "l": 11.333333333333334,
+        "m_raw": 0.929135743356476,
+        "mean_gain": 0.010337716348648928,
+        "mean_us": 301.7660755195044,
+        "t": 0.0,
+        "w": 160.70833333333334,
+        "weight": 0.12552139619694475
+      },
+      "variance_allocation": {
+        "l": 0.0,
+        "m_raw": 0.9043824701195219,
+        "mean_gain": 0.011522200475017593,
+        "mean_us": 288.6486794827036,
+        "t": 0.0,
+        "w": 8.458333333333334,
+        "weight": 0.12217735799869102
+      }
+    },
+    "physical_mass": 479
+  },
+  "binary_replay": {
+    "candidate_sha256": "5d6cb7ca782a3a4853673a508b5b0680581dd3e179a9f72c7e53c63bd321b3b5",
+    "intervention_identified": false,
+    "mismatches": {},
+    "reference_sha256": "d39ed07be322b1e9259f9124e55086f6769605db40041ced6024ea705325f42e",
+    "requests_per_binary": 9
+  },
+  "historical_cpu": {
+    "ols_scale": 0.8508006456009385,
+    "q99_mult": 2.146692152188356,
+    "source_npz_sha256": "660034ecadfb944d8a1180995edd0fb45aa8963984d928d881151ec3bdefbc60",
+    "test_ols_child": {
+      "mae_us": 111.8731204825321,
+      "pinball95_us": 104.03798602418767,
+      "pinball99_us": 108.31366831600292,
+      "rmse_us": 269.88493755806456,
+      "underpred_rate": 0.7619047619047619
+    },
+    "test_persistence": {
+      "mae_us": 74.92117460317462,
+      "pinball95_us": 61.7348015873016,
+      "pinball99_us": 63.89250952380954,
+      "rmse_us": 193.8234237543879,
+      "underpred_rate": 0.49206349206349204
+    },
+    "test_q99_tail": {
+      "mae_us": 353.0068794774272,
+      "pinball95_us": 17.650343973871376,
+      "pinball99_us": 3.5300687947742757,
+      "rmse_us": 581.196472370092,
+      "underpred_rate": 0.0
+    },
+    "val_ols_child": {
+      "mae_us": 105.02690562173385,
+      "pinball95_us": 94.27832527119067,
+      "pinball99_us": 97.990758378775,
+      "rmse_us": 262.3515562962629,
+      "underpred_rate": 0.6825396825396826
+    },
+    "val_persistence": {
+      "mae_us": 84.36,
+      "pinball95_us": 54.619485714285716,
+      "pinball99_us": 55.725217777777786,
+      "rmse_us": 186.78447213146114,
+      "underpred_rate": 0.42857142857142855
+    },
+    "val_q99_tail": {
+      "mae_us": 473.2106803888765,
+      "pinball95_us": 23.66053401944384,
+      "pinball99_us": 4.732106803888769,
+      "rmse_us": 819.9246572453894,
+      "underpred_rate": 0.0
+    }
+  },
+  "online": {
+    "eligible_for_deployment": false,
+    "families": {
+      "chess": {
+        "n_target": 2,
+        "n_train": 16,
+        "scores": {
+          "center": {
+            "mae_us": 79.21467857142856,
+            "pinball95_us": 50.34509464285715,
+            "pinball99_us": 51.29956178571429,
+            "rmse_us": 113.02026918125603,
+            "underpred_rate": 0.7142857142857143
+          },
+          "first": {
+            "mae_us": 232.19585714285714,
+            "pinball95_us": 11.609792857142866,
+            "pinball99_us": 2.3219585714285733,
+            "rmse_us": 243.80310983426182,
+            "underpred_rate": 0.0
+          },
+          "previous": {
+            "mae_us": 44.59685714285714,
+            "pinball95_us": 6.251235714285721,
+            "pinball99_us": 4.824818571428577,
+            "rmse_us": 80.99286575989271,
+            "underpred_rate": 0.35714285714285715
+          },
+          "tail95": {
+            "mae_us": 195.28996428571432,
+            "pinball95_us": 9.764498214285723,
+            "pinball99_us": 1.952899642857145,
+            "rmse_us": 278.99958301872965,
+            "underpred_rate": 0.0
+          }
+        }
+      },
+      "connect4": {
+        "n_target": 2,
+        "n_train": 16,
+        "scores": {
+          "center": {
+            "mae_us": 4.4016785714285716,
+            "pinball95_us": 3.404123214285714,
+            "pinball99_us": 3.5110817857142855,
+            "rmse_us": 5.61175946912247,
+            "underpred_rate": 0.6428571428571429
+          },
+          "first": {
+            "mae_us": 3.414857142857143,
+            "pinball95_us": 0.28292142857142855,
+            "pinball99_us": 0.15629857142857131,
+            "rmse_us": 4.378849718492615,
+            "underpred_rate": 0.21428571428571427
+          },
+          "previous": {
+            "mae_us": 2.695214285714286,
+            "pinball95_us": 1.2046678571428573,
+            "pinball99_us": 1.191962142857143,
+            "rmse_us": 3.514371870314401,
+            "underpred_rate": 0.35714285714285715
+          },
+          "tail95": {
+            "mae_us": 217.08039285714287,
+            "pinball95_us": 10.854019642857153,
+            "pinball99_us": 2.170803928571431,
+            "rmse_us": 337.85921360126895,
+            "underpred_rate": 0.0
+          }
+        }
+      },
+      "go": {
+        "n_target": 2,
+        "n_train": 16,
+        "scores": {
+          "center": {
+            "mae_us": 241.79007142857145,
+            "pinball95_us": 101.78803571428571,
+            "pinball99_us": 100.0896357142857,
+            "rmse_us": 557.9368886089242,
+            "underpred_rate": 0.5714285714285714
+          },
+          "first": {
+            "mae_us": 110.82749999999997,
+            "pinball95_us": 99.88419642857141,
+            "pinball99_us": 103.83712500000001,
+            "rmse_us": 326.79776835343546,
+            "underpred_rate": 0.5714285714285714
+          },
+          "previous": {
+            "mae_us": 191.02785714285716,
+            "pinball95_us": 95.33097142857142,
+            "pinball99_us": 95.31470857142857,
+            "rmse_us": 438.54179342403773,
+            "underpred_rate": 0.42857142857142855
+          },
+          "tail95": {
+            "mae_us": 309.98335714285713,
+            "pinball95_us": 37.26643928571429,
+            "pinball99_us": 26.80197357142857,
+            "rmse_us": 556.5228200579469,
+            "underpred_rate": 0.21428571428571427
+          }
+        }
+      },
+      "gomoku": {
+        "n_target": 4,
+        "n_train": 14,
+        "scores": {
+          "center": {
+            "mae_us": 77.30028571428572,
+            "pinball95_us": 45.457196428571436,
+            "pinball99_us": 46.06226785714288,
+            "rmse_us": 120.64689028716941,
+            "underpred_rate": 0.5714285714285714
+          },
+          "first": {
+            "mae_us": 48.87282142857144,
+            "pinball95_us": 27.612655357142877,
+            "pinball99_us": 27.894988214285735,
+            "rmse_us": 72.63628147218954,
+            "underpred_rate": 0.35714285714285715
+          },
+          "previous": {
+            "mae_us": 54.81642857142858,
+            "pinball95_us": 30.279117857142865,
+            "pinball99_us": 30.5343092857143,
+            "rmse_us": 85.04684459797102,
+            "underpred_rate": 0.5714285714285714
+          },
+          "tail95": {
+            "mae_us": 154.68603571428574,
+            "pinball95_us": 14.205800000000021,
+            "pinball99_us": 8.593602857142871,
+            "rmse_us": 269.31462952402103,
+            "underpred_rate": 0.17857142857142858
+          }
+        }
+      },
+      "hex": {
+        "n_target": 2,
+        "n_train": 16,
+        "scores": {
+          "center": {
+            "mae_us": 278.92492857142855,
+            "pinball95_us": 118.12941071428574,
+            "pinball99_us": 116.2331392857143,
+            "rmse_us": 519.7490247603371,
+            "underpred_rate": 0.7857142857142857
+          },
+          "first": {
+            "mae_us": 121.94914285714287,
+            "pinball95_us": 102.31491428571431,
+            "pinball99_us": 105.98961142857142,
+            "rmse_us": 283.4611348363551,
+            "underpred_rate": 0.14285714285714285
+          },
+          "previous": {
+            "mae_us": 222.3817857142857,
+            "pinball95_us": 110.47118214285716,
+            "pinball99_us": 110.40720785714286,
+            "rmse_us": 407.3413254561304,
+            "underpred_rate": 0.42857142857142855
+          },
+          "tail95": {
+            "mae_us": 292.5812857142856,
+            "pinball95_us": 44.16655000000001,
+            "pinball99_us": 35.08885285714285,
+            "rmse_us": 487.2002111994102,
+            "underpred_rate": 0.14285714285714285
+          }
+        }
+      },
+      "othello": {
+        "n_target": 4,
+        "n_train": 14,
+        "scores": {
+          "center": {
+            "mae_us": 4.901285714285714,
+            "pinball95_us": 3.5895125,
+            "pinball99_us": 3.690745357142857,
+            "rmse_us": 6.816409119596203,
+            "underpred_rate": 0.6071428571428571
+          },
+          "first": {
+            "mae_us": 2.7727857142857144,
+            "pinball95_us": 0.5173785714285715,
+            "pinball99_us": 0.44013285714285705,
+            "rmse_us": 3.1620682426899926,
+            "underpred_rate": 0.21428571428571427
+          },
+          "previous": {
+            "mae_us": 2.832678571428571,
+            "pinball95_us": 1.2574410714285715,
+            "pinball99_us": 1.2433167857142855,
+            "rmse_us": 3.4760905123428536,
+            "underpred_rate": 0.39285714285714285
+          },
+          "tail95": {
+            "mae_us": 214.30810714285715,
+            "pinball95_us": 10.715405357142867,
+            "pinball99_us": 2.1430810714285733,
+            "rmse_us": 341.50202013847695,
+            "underpred_rate": 0.0
+          }
+        }
+      },
+      "tictactoe": {
+        "n_target": 2,
+        "n_train": 16,
+        "scores": {
+          "center": {
+            "mae_us": 11.815249999999995,
+            "pinball95_us": 8.51809107142857,
+            "pinball99_us": 8.750132499999998,
+            "rmse_us": 14.272845638659447,
+            "underpred_rate": 0.6428571428571429
+          },
+          "first": {
+            "mae_us": 13.458214285714288,
+            "pinball95_us": 0.9434250000000006,
+            "pinball99_us": 0.4291421428571428,
+            "rmse_us": 15.367945570941764,
+            "underpred_rate": 0.07142857142857142
+          },
+          "previous": {
+            "mae_us": 9.091499999999996,
+            "pinball95_us": 3.852717857142857,
+            "pinball99_us": 3.791114999999999,
+            "rmse_us": 11.318042526994548,
+            "underpred_rate": 0.5
+          },
+          "tail95": {
+            "mae_us": 213.95332142857146,
+            "pinball95_us": 10.697666071428582,
+            "pinball99_us": 2.1395332142857164,
+            "rmse_us": 334.5994277422579,
+            "underpred_rate": 0.0
+          }
+        }
+      }
+    },
+    "family_macro": {
+      "center": {
+        "mae_us": 99.76402551020408,
+        "pinball95_us": 47.31878061224491,
+        "pinball99_us": 47.09093775510205,
+        "rmse_us": 191.1505838664378,
+        "underpred_rate": 0.6479591836734694
+      },
+      "first": {
+        "mae_us": 76.21302551020408,
+        "pinball95_us": 34.73789770408164,
+        "pinball99_us": 34.438465255102045,
+        "rmse_us": 135.65816543262375,
+        "underpred_rate": 0.22448979591836732
+      },
+      "previous": {
+        "mae_us": 75.34890306122449,
+        "pinball95_us": 35.52104770408164,
+        "pinball99_us": 35.32963403061224,
+        "rmse_us": 147.17590487824052,
+        "underpred_rate": 0.4336734693877551
+      },
+      "tail95": {
+        "mae_us": 228.26892346938774,
+        "pinball95_us": 19.667196938775522,
+        "pinball99_us": 11.27010673469388,
+        "rmse_us": 372.2854150403017,
+        "underpred_rate": 0.07653061224489796
+      }
+    },
+    "forecast": "one_step_prefix",
+    "unit": "us"
+  },
+  "scope": "historical_diagnostics_only",
+  "source_sha256": "5bafdbd4f9d69ac09eecff6042b79f32b0419b999db610c3160548e438163590",
+  "trace_sha256": "8ff5e021a4da11ce3f5870ecbd0d86d5ba566963ba0452a02d8eeee592f196dd",
+  "virtual_only": {
+    "gomoku7": {
+      "requested_blocks_1": {
+        "fixed": {
+          "blocks": 1,
+          "chosen": 0,
+          "sims": 16
+        },
+        "quartz_prod": {
+          "blocks": 1,
+          "chosen": 0,
+          "sims": 16
+        }
+      },
+      "requested_blocks_2": {
+        "fixed": {
+          "blocks": 2,
+          "chosen": 25,
+          "sims": 32
+        },
+        "quartz_prod": {
+          "blocks": 2,
+          "chosen": 0,
+          "sims": 32
+        }
+      },
+      "requested_blocks_4": {
+        "fixed": {
+          "blocks": 4,
+          "chosen": 25,
+          "sims": 64
+        },
+        "quartz_prod": {
+          "blocks": 4,
+          "chosen": 0,
+          "sims": 64
+        }
+      },
+      "requested_blocks_8": {
+        "fixed": {
+          "blocks": 8,
+          "chosen": 25,
+          "sims": 128
+        },
+        "quartz_prod": {
+          "blocks": 8,
+          "chosen": 0,
+          "sims": 128
+        }
+      }
+    },
+    "tictactoe": {
+      "requested_blocks_1": {
+        "fixed": {
+          "blocks": 1,
+          "chosen": 8,
+          "sims": 16
+        },
+        "quartz_prod": {
+          "blocks": 1,
+          "chosen": 8,
+          "sims": 16
+        }
+      },
+      "requested_blocks_2": {
+        "fixed": {
+          "blocks": 2,
+          "chosen": 8,
+          "sims": 32
+        },
+        "quartz_prod": {
+          "blocks": 2,
+          "chosen": 8,
+          "sims": 32
+        }
+      },
+      "requested_blocks_4": {
+        "fixed": {
+          "blocks": 4,
+          "chosen": 8,
+          "sims": 64
+        },
+        "quartz_prod": {
+          "blocks": 4,
+          "chosen": 8,
+          "sims": 64
+        }
+      },
+      "requested_blocks_8": {
+        "fixed": {
+          "blocks": 8,
+          "chosen": 8,
+          "sims": 128
+        },
+        "quartz_prod": {
+          "blocks": 8,
+          "chosen": 8,
+          "sims": 128
+        }
+      }
+    }
+  },
+  "weights": {
+    "coreset": 0.1287745639230349,
+    "lifetime_gate": 0.12537074148805127,
+    "pc_cache": 0.11460647885093406,
+    "primary": 0.1256534255569661,
+    "proof_to_shadow": 0.13006162054546633,
+    "retain_named_component": 0.1278344154399116,
+    "typed_guard": 0.12552139619694475,
+    "variance_allocation": 0.12217735799869102
+  }
+}

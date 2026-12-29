@@ -1,0 +1,92 @@
+{
+  "date_kst": "2026-12-29",
+  "source": "041fcc670bc1b422b0d69556d885a6485be4d5b8",
+  "release": "HOLD",
+  "training": "historical_exploratory",
+  "C08_started": false,
+  "formal_receipts": [
+    "B00",
+    "N00"
+  ],
+  "next_node": "N01",
+  "diagnostic_binary_sha256": "5d6cb7ca782a3a4853673a508b5b0680581dd3e179a9f72c7e53c63bd321b3b5",
+  "prior_diagnostic_sha256": "011e11abbfeee4e2609e35cd4613662fa79d7c53d18006273482a8af03b3f05b",
+  "tests": {
+    "rust.log": {
+      "sha256": "4c9dcf388529c22405a2512b49f87df275489d47aa33eb3bb85e377abbb992af",
+      "result": "test result: FAILED. 938 passed; 4 failed; 89 ignored; 0 measured; 0 filtered out; finished in 5.33s"
+    },
+    "pintest.log": {
+      "sha256": "740d0e58ed3773b24ff564505a4fdaaa061d0e8cd44cb9557373ffb63b577d5c",
+      "result": "test result: ok. 942 passed; 0 failed; 89 ignored; 0 measured; 0 filtered out; finished in 1.82s"
+    },
+    "pinfoundry.log": {
+      "sha256": "71391694d59959dd8eca4623f1206667acd0623cb4d0282174b80a7618a3f1ab",
+      "result": "test result: ok. 983 passed; 0 failed; 89 ignored; 0 measured; 0 filtered out; finished in 1.62s"
+    },
+    "pytestfinal.log": {
+      "sha256": "3282ca0bb60970213118a2dacf8d3489539b09ca8aef17904e3f3825a11f8b5b",
+      "result": "123 passed in 6.60s"
+    }
+  },
+  "scripted_worker_runs": [
+    {
+      "test": 1,
+      "log_sha256": "b4ea54e122fe88fa4157dc46f3a67ef9badd3ef625c088ed4df66c91af68625b",
+      "outcome": "AssertionError: case root_trickle_100ms failed: expect_err=True rtt=101.08ms"
+    },
+    {
+      "test": 2,
+      "log_sha256": "b3416e572e94b82f12923d50738bded7edbf5c1560c81dce236c01fdca1927fb",
+      "outcome": "AssertionError: RSS drift exceeded: 37.82 MiB"
+    },
+    {
+      "test": 3,
+      "log_sha256": "eef67dc335ece9a533c0dae7f57c92f47a4c7cca50053389887d2f22363b88e9",
+      "outcome": "AssertionError: RSS drift exceeded: 44.73 MiB"
+    },
+    {
+      "test": 4,
+      "log_sha256": "0b4a64136fdd77497f1d8499464c0d84e34bdf45e24e31988fe5eda29ed7be88",
+      "outcome": "AssertionError: RSS drift exceeded: 35.49 MiB"
+    },
+    {
+      "test": 5,
+      "log_sha256": "432f9028080a05ded6c2301555799b7ce616fc0fe6b9cb59ab3883bc33d4b08a",
+      "outcome": "AssertionError: RSS drift exceeded: 21.65 MiB"
+    },
+    {
+      "test": 6,
+      "log_sha256": "0cd67e5d23ac37ba31a68cefa3dc05df436903ac118b95552331579f34c43ca6",
+      "outcome": "AssertionError: RSS drift exceeded: 21.12 MiB"
+    },
+    {
+      "test": 7,
+      "log_sha256": "9dd1a224cf459b4f15160a484eeb2bbbf8e811a2885fa11217c41b2f33651954",
+      "outcome": "AssertionError: RSS drift exceeded: 18.65 MiB"
+    },
+    {
+      "test": 8,
+      "log_sha256": "757e1ad0f835cfe6381b47bf60f8d239036215c8425b80df124f13de93313513",
+      "outcome": "{\"ok\": true, \"cases\": 21, \"fd_drift\": 0}"
+    },
+    {
+      "test": 9,
+      "log_sha256": "757e1ad0f835cfe6381b47bf60f8d239036215c8425b80df124f13de93313513",
+      "outcome": "{\"ok\": true, \"cases\": 21, \"fd_drift\": 0}"
+    },
+    {
+      "test": 10,
+      "log_sha256": "757e1ad0f835cfe6381b47bf60f8d239036215c8425b80df124f13de93313513",
+      "outcome": "{\"ok\": true, \"cases\": 21, \"fd_drift\": 0}"
+    }
+  ],
+  "device": "RTX 3070 Ti, 8192 MiB, driver 620.73.04",
+  "open_items": [
+    "P0 cumulative exposure and old hardware provenance",
+    "P0 real multi-peer GPU fault isolation, load compliance and baseline stack equivalence",
+    "P0 fresh disjoint populations, power and model assumptions",
+    "P1 adaptive operator trial and causal ablations, native independent A1, O1-O6, full 7-family training",
+    "release qualification and independent fixture/package/rollback rehearsals"
+  ]
+}

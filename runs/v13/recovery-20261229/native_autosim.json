@@ -1,0 +1,447 @@
+{
+  "kb_info": {
+    "native_verified": true,
+    "mode": "native_scripted",
+    "version": "0.1.2",
+    "adaptive_mutation_verified": false,
+    "cli_sha256": "f80eed63dce9ae121b1f8d4ec31ed321b3bf3b9939623feef0c391c3f634166b",
+    "agent_sha256": "2923e280d3df204de700b58a71b91e105f7fba8c0b083cb9594c0399871c2dbc",
+    "input_sha256": "ab06959ac775426639e69627139f52f6d1a758747dfc1e8e170a8798db79b3b9",
+    "calls": [
+      {
+        "stage": "version",
+        "rc": 0,
+        "log_sha256": "f4fe7c0d011a343e2633b0028b3ccb4ddbe33343dcb640df18330d37eb121858"
+      },
+      {
+        "stage": "problem",
+        "rc": 0,
+        "log_sha256": "4890857095ea721483cf7f256cba34bd7623c6eee24e0e5bd6fa571763e5955f"
+      },
+      {
+        "stage": "run",
+        "rc": 0,
+        "log_sha256": "c3bb3190fae3e0454ddfd78a69a9d9541461e0fa22a2816961f0630dbd81762f"
+      },
+      {
+        "stage": "evaluate-1",
+        "rc": 0,
+        "log_sha256": "417cb15bf619272151c8845fe163a5cb87183eb40aff6f1379e3ba36810b4072"
+      },
+      {
+        "stage": "evaluate-2",
+        "rc": 0,
+        "log_sha256": "399ba9673ebfcccb3d5ec16fa1f0d7d8635094a33205fcf9f335dd666b9324ea"
+      },
+      {
+        "stage": "evaluate-3",
+        "rc": 0,
+        "log_sha256": "e1e60335c8648edced8a9142ebe4d4b081970b32d1509bfcae20684b12fece93"
+      },
+      {
+        "stage": "evaluate-4",
+        "rc": 0,
+        "log_sha256": "44417180a2319d10b41601321d7501c3b794e30f5334ae6ce79ba148e18dd2ee"
+      },
+      {
+        "stage": "evaluate-5",
+        "rc": 0,
+        "log_sha256": "25b638fe3c6ac19ce22e66623423fa514cfc6c14aa3bf1efadbe15ad55039e4e"
+      },
+      {
+        "stage": "evaluate-6",
+        "rc": 0,
+        "log_sha256": "3aa160e6e67df66d9b300137ca19d65a6246595d5cbf9b9a408e170cc92987d9"
+      }
+    ],
+    "native_records": [
+      {
+        "id": "quartz_v13_gpu_cost-v1",
+        "parents": [],
+        "code_sha256": "8f32bbbefe2508d2c97f1227ef27e71a7fbb5597c20eb5cbab28f83e57dbd075",
+        "val_rmse_us": 45.422810630192835,
+        "admitted": true
+      },
+      {
+        "id": "quartz_v13_gpu_cost-v2",
+        "parents": [
+          "quartz_v13_gpu_cost-v1"
+        ],
+        "code_sha256": "09c4cdb818b07a7d3cf0835b778b97e36307e63074a63232f761360dfd490714",
+        "val_rmse_us": 33.4335265689426,
+        "admitted": true
+      },
+      {
+        "id": "quartz_v13_gpu_cost-v3",
+        "parents": [
+          "quartz_v13_gpu_cost-v2"
+        ],
+        "code_sha256": "2b1ce3b0169407ace57a3a217047dd4f2b7daf3cb1de1744951f6bae030bc68b",
+        "val_rmse_us": 94.42186010451543,
+        "admitted": true
+      },
+      {
+        "id": "quartz_v13_gpu_cost-v4",
+        "parents": [
+          "quartz_v13_gpu_cost-v1"
+        ],
+        "code_sha256": "c7caa5240d0ef3b3364a1e7d518686cce7902de465b684164c7f6dca072b9833",
+        "val_rmse_us": 45.422810630192835,
+        "admitted": true
+      },
+      {
+        "id": "quartz_v13_gpu_cost-v5",
+        "parents": [
+          "quartz_v13_gpu_cost-v4"
+        ],
+        "code_sha256": "a1644941d4d502f52d8f0af02f167847c1ce412609d835f3dfcb3db34ee8e1ba",
+        "val_rmse_us": 39.41530021788582,
+        "admitted": true
+      },
+      {
+        "id": "quartz_v13_gpu_cost-v6",
+        "parents": [
+          "quartz_v13_gpu_cost-v5"
+        ],
+        "code_sha256": "5fe088a5278b054c4c900f344e2772ad8e17b426de24cc4e2375d594e173d4a2",
+        "val_rmse_us": 73.95216539171007,
+        "admitted": true
+      }
+    ],
+    "independent_only": [
+      "A3_q99_mult_ref"
+    ],
+    "kb_sha256": "ed4fe9e0f732aa5fbbb9331a2e1aac45e7b09c3650f9e3bb1d9043a3124d9046",
+    "fitted_stats": {
+      "ols_scale": 0.8212052492700221,
+      "q95_mult": 1.4453336208183372,
+      "q99_mult": 7.156306693402081,
+      "add_shift": -26.68567460317461,
+      "add_q95": 45.03500000000001,
+      "n_train_trajs": 18,
+      "n_uncensored_pairs": 126
+    }
+  },
+  "rows": [
+    {
+      "id": "quartz_v13_gpu_cost-v1",
+      "label": "A0_persistence_parent",
+      "lineage": "A_multiplicative",
+      "parents": [],
+      "code_sha256": "8f32bbbefe2508d2c97f1227ef27e71a7fbb5597c20eb5cbab28f83e57dbd075",
+      "params": {
+        "scale": 1.0
+      },
+      "hypothesis": "Persistence baseline: next block cost equals observed block-0 cost.",
+      "overhead_ns_per_call": 5995.1155,
+      "scores": {
+        "val": {
+          "mae_us": 45.422809523809505,
+          "rmse_us": 111.46104214043461,
+          "pinball95_us": 13.46226904761905,
+          "pinball99_us": 12.640123650793651,
+          "underpred_rate": 0.14285714285714285
+        },
+        "test": {
+          "mae_us": 55.78400000000001,
+          "rmse_us": 143.63242354020122,
+          "pinball95_us": 35.43397142857143,
+          "pinball99_us": 36.104368888888885,
+          "underpred_rate": 0.1746031746031746
+        },
+        "val_gen2": {
+          "mae_us": 40.35928571428572,
+          "rmse_us": 69.25379921914546,
+          "pinball95_us": 15.831585714285717,
+          "pinball99_us": 15.445091746031748,
+          "underpred_rate": 0.3412698412698413
+        },
+        "test_gen2": {
+          "mae_us": 65.01519841269842,
+          "rmse_us": 169.12006153671578,
+          "pinball95_us": 30.14392420634921,
+          "pinball99_us": 29.933819761904765,
+          "underpred_rate": 0.23809523809523808
+        }
+      },
+      "adopted_default": false,
+      "search_effect_note": "Cost prediction accuracy evaluated independently from M03 downstream search strength/RTT."
+    },
+    {
+      "id": "quartz_v13_gpu_cost-v2",
+      "label": "A1_ols_mult_child",
+      "lineage": "A_multiplicative",
+      "parents": [
+        "quartz_v13_gpu_cost-v1"
+      ],
+      "code_sha256": "09c4cdb818b07a7d3cf0835b778b97e36307e63074a63232f761360dfd490714",
+      "params": {
+        "scale": 0.8212052492700221
+      },
+      "hypothesis": "Multiplicative OLS residual correction on uncensored train pairs.",
+      "overhead_ns_per_call": 2431.9377,
+      "scores": {
+        "val": {
+          "mae_us": 33.43352933698688,
+          "rmse_us": 105.05404698666054,
+          "pinball95_us": 28.19158547551887,
+          "pinball99_us": 29.21156954725447,
+          "underpred_rate": 0.6031746031746031
+        },
+        "test": {
+          "mae_us": 67.8170853682679,
+          "rmse_us": 173.91365413430313,
+          "pinball95_us": 59.05671928868747,
+          "pinball99_us": 61.29211276464778,
+          "underpred_rate": 0.6349206349206349
+        },
+        "val_gen2": {
+          "mae_us": 51.97905898196796,
+          "rmse_us": 99.92630361305355,
+          "pinball95_us": 40.44028321016555,
+          "pinball99_us": 41.72479465187059,
+          "underpred_rate": 0.6428571428571429
+        },
+        "test_gen2": {
+          "mae_us": 72.50269941784781,
+          "rmse_us": 177.43255981484623,
+          "pinball95_us": 54.08526395395477,
+          "pinball99_us": 55.6705007757353,
+          "underpred_rate": 0.6746031746031746
+        }
+      },
+      "adopted_default": false,
+      "search_effect_note": "Cost prediction accuracy evaluated independently from M03 downstream search strength/RTT."
+    },
+    {
+      "id": "quartz_v13_gpu_cost-v3",
+      "label": "A2_q95_mult_grandchild",
+      "lineage": "A_multiplicative",
+      "parents": [
+        "quartz_v13_gpu_cost-v2"
+      ],
+      "code_sha256": "2b1ce3b0169407ace57a3a217047dd4f2b7daf3cb1de1744951f6bae030bc68b",
+      "params": {
+        "scale": 1.4453336208183372
+      },
+      "hypothesis": "Upper-quantile (q95) tail repair for conservative deadline gating.",
+      "overhead_ns_per_call": 2573.914,
+      "scores": {
+        "val": {
+          "mae_us": 157.5431474031969,
+          "rmse_us": 266.58839387354044,
+          "pinball95_us": 17.904174265155945,
+          "pinball99_us": 12.49373875969439,
+          "underpred_rate": 0.015873015873015872
+        },
+        "test": {
+          "mae_us": 111.18672640984148,
+          "rmse_us": 169.82979877372367,
+          "pinball95_us": 19.282620457717197,
+          "pinball99_us": 16.05499888018799,
+          "underpred_rate": 0.031746031746031744
+        },
+        "val_gen2": {
+          "mae_us": 117.07365764787772,
+          "rmse_us": 174.22185485809058,
+          "pinball95_us": 7.365570921043249,
+          "pinball99_us": 2.817014663008079,
+          "underpred_rate": 0.031746031746031744
+        },
+        "test_gen2": {
+          "mae_us": 155.8778535094758,
+          "rmse_us": 257.344130943998,
+          "pinball95_us": 25.268039078929778,
+          "pinball99_us": 20.586182396635714,
+          "underpred_rate": 0.023809523809523808
+        }
+      },
+      "adopted_default": false,
+      "search_effect_note": "Cost prediction accuracy evaluated independently from M03 downstream search strength/RTT."
+    },
+    {
+      "id": "quartz_v13_gpu_cost-v4",
+      "label": "B0_additive_parent",
+      "lineage": "B_additive",
+      "parents": [
+        "quartz_v13_gpu_cost-v1"
+      ],
+      "code_sha256": "c7caa5240d0ef3b3364a1e7d518686cce7902de465b684164c7f6dca072b9833",
+      "params": {
+        "shift_us": 0.0
+      },
+      "hypothesis": "Zero additive shift equivalent to persistence. Shared control, no independent evidence.",
+      "overhead_ns_per_call": 2458.8615,
+      "scores": {
+        "val": {
+          "mae_us": 45.422809523809505,
+          "rmse_us": 111.46104214043461,
+          "pinball95_us": 13.46226904761905,
+          "pinball99_us": 12.640123650793651,
+          "underpred_rate": 0.14285714285714285
+        },
+        "test": {
+          "mae_us": 55.78400000000001,
+          "rmse_us": 143.63242354020122,
+          "pinball95_us": 35.43397142857143,
+          "pinball99_us": 36.104368888888885,
+          "underpred_rate": 0.1746031746031746
+        },
+        "val_gen2": {
+          "mae_us": 40.35928571428572,
+          "rmse_us": 69.25379921914546,
+          "pinball95_us": 15.831585714285717,
+          "pinball99_us": 15.445091746031748,
+          "underpred_rate": 0.3412698412698413
+        },
+        "test_gen2": {
+          "mae_us": 65.01519841269842,
+          "rmse_us": 169.12006153671578,
+          "pinball95_us": 30.14392420634921,
+          "pinball99_us": 29.933819761904765,
+          "underpred_rate": 0.23809523809523808
+        }
+      },
+      "adopted_default": false,
+      "search_effect_note": "Cost prediction accuracy evaluated independently from M03 downstream search strength/RTT."
+    },
+    {
+      "id": "quartz_v13_gpu_cost-v5",
+      "label": "B1_add_shift_child",
+      "lineage": "B_additive",
+      "parents": [
+        "quartz_v13_gpu_cost-v4"
+      ],
+      "code_sha256": "a1644941d4d502f52d8f0af02f167847c1ce412609d835f3dfcb3db34ee8e1ba",
+      "params": {
+        "shift_us": -26.68567460317461
+      },
+      "hypothesis": "Additive mean residual shift learned from train pairs.",
+      "overhead_ns_per_call": 2502.7495,
+      "scores": {
+        "val": {
+          "mae_us": 43.710080120937256,
+          "rmse_us": 109.700017561363,
+          "pinball95_us": 24.57217418745276,
+          "pinball99_us": 24.813697220962464,
+          "underpred_rate": 0.6031746031746031
+        },
+        "test": {
+          "mae_us": 58.73801889644746,
+          "rmse_us": 149.09405444291332,
+          "pinball95_us": 48.849200718065006,
+          "pinball99_us": 50.58077327538424,
+          "underpred_rate": 0.746031746031746
+        },
+        "val_gen2": {
+          "mae_us": 45.9357450239355,
+          "rmse_us": 70.65777608774901,
+          "pinball95_us": 30.62836894053918,
+          "pinball99_us": 31.309301956412202,
+          "underpred_rate": 0.7698412698412699
+        },
+        "test_gen2": {
+          "mae_us": 71.10708188460569,
+          "rmse_us": 170.39184693333422,
+          "pinball95_us": 45.19841951373143,
+          "pinball99_us": 46.05574205341396,
+          "underpred_rate": 0.8253968253968254
+        }
+      },
+      "adopted_default": false,
+      "search_effect_note": "Cost prediction accuracy evaluated independently from M03 downstream search strength/RTT."
+    },
+    {
+      "id": "quartz_v13_gpu_cost-v6",
+      "label": "B2_add_q95_grandchild",
+      "lineage": "B_additive",
+      "parents": [
+        "quartz_v13_gpu_cost-v5"
+      ],
+      "code_sha256": "5fe088a5278b054c4c900f344e2772ad8e17b426de24cc4e2375d594e173d4a2",
+      "params": {
+        "shift_us": 45.03500000000001
+      },
+      "hypothesis": "Additive q95 upper residual shift guarding tail exceedance.",
+      "overhead_ns_per_call": 2560.4896,
+      "scores": {
+        "val": {
+          "mae_us": 88.08126984126986,
+          "rmse_us": 127.68312745752016,
+          "pinball95_us": 14.525749206349209,
+          "pinball99_us": 11.90220380952381,
+          "underpred_rate": 0.015873015873015872
+        },
+        "test": {
+          "mae_us": 90.62452380952382,
+          "rmse_us": 145.42646538976976,
+          "pinball95_us": 32.58848333333335,
+          "pinball99_us": 31.4574807936508,
+          "underpred_rate": 0.1111111111111111
+        },
+        "val_gen2": {
+          "mae_us": 71.56293650793653,
+          "rmse_us": 87.71845714729363,
+          "pinball95_us": 11.167661111111116,
+          "pinball99_us": 8.979767142857146,
+          "underpred_rate": 0.1111111111111111
+        },
+        "test_gen2": {
+          "mae_us": 98.65411904761906,
+          "rmse_us": 176.3599986447049,
+          "pinball95_us": 26.697634523809523,
+          "pinball99_us": 24.68613007936508,
+          "underpred_rate": 0.0873015873015873
+        }
+      },
+      "adopted_default": false,
+      "search_effect_note": "Cost prediction accuracy evaluated independently from M03 downstream search strength/RTT."
+    },
+    {
+      "id": "quartz_v13_gpu_cost-ref-q99",
+      "label": "A3_q99_mult_ref",
+      "lineage": "A_multiplicative",
+      "parents": [
+        "quartz_v13_gpu_cost-v3"
+      ],
+      "code_sha256": "38f9a2d53928e79913316c81cfceeafef93887d8450a47bbb95fa11c75b31f08",
+      "params": {
+        "scale": 7.156306693402081
+      },
+      "hypothesis": "Conservative 0.99 empirical upper-quantile tail guard.",
+      "overhead_ns_per_call": 310.9367,
+      "scores": {
+        "val": {
+          "mae_us": 1607.5205934761948,
+          "rmse_us": 2793.643190708369,
+          "pinball95_us": 80.93857723693131,
+          "pinball99_us": 16.687757725716484,
+          "underpred_rate": 0.015873015873015872
+        },
+        "test": {
+          "mae_us": 1334.5963240289846,
+          "rmse_us": 2049.996405188836,
+          "pinball95_us": 68.61876325305136,
+          "pinball99_us": 15.402816696478787,
+          "underpred_rate": 0.015873015873015872
+        },
+        "val_gen2": {
+          "mae_us": 1448.0745156767439,
+          "rmse_us": 2286.015935292764,
+          "pinball95_us": 72.40372578383723,
+          "pinball99_us": 14.480745156767451,
+          "underpred_rate": 0.0
+        },
+        "test_gen2": {
+          "mae_us": 1553.4727329671612,
+          "rmse_us": 2493.1129407505964,
+          "pinball95_us": 78.92412069440853,
+          "pinball99_us": 16.896365513148712,
+          "underpred_rate": 0.015873015873015872
+        }
+      },
+      "adopted_default": false,
+      "search_effect_note": "Candidate input for optional M03 deadline gating (evaluated separately in M03)."
+    }
+  ]
+}

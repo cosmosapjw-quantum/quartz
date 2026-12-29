@@ -1,0 +1,86 @@
+{
+  "eligible_for_confirmation": false,
+  "actual_fits": 16,
+  "total_optimizer_steps": 5800,
+  "max_reserved_mib": 766.0,
+  "reload_max_abs_err": 0.0,
+  "cells": {
+    "B_v12_ctm_SE_False": {
+      "macro_mse": 1.058622066328084,
+      "macro_ce": 2.8828422864740064,
+      "panels": [
+        {
+          "macro_mse": 1.0845056479739874,
+          "macro_ce": 2.8589724804374
+        },
+        {
+          "macro_mse": 1.0327384846821812,
+          "macro_ce": 2.906712092510613
+        }
+      ]
+    },
+    "B_v12_ctm_SE_True": {
+      "macro_mse": 1.030811035624199,
+      "macro_ce": 2.8903357644466214,
+      "panels": [
+        {
+          "macro_mse": 1.0664937300376778,
+          "macro_ce": 2.851846377173441
+        },
+        {
+          "macro_mse": 0.9951283412107204,
+          "macro_ce": 2.928825151719802
+        }
+      ]
+    },
+    "S_v13_ctm_SE_False": {
+      "macro_mse": 0.9632218788141894,
+      "macro_ce": 2.860875847038467,
+      "panels": [
+        {
+          "macro_mse": 1.0645883574194972,
+          "macro_ce": 2.839442790918312
+        },
+        {
+          "macro_mse": 0.8618554002088814,
+          "macro_ce": 2.8823089031586218
+        }
+      ]
+    },
+    "S_v13_ctm_SE_True": {
+      "macro_mse": 0.9641000296948194,
+      "macro_ce": 2.8911352098989003,
+      "panels": [
+        {
+          "macro_mse": 1.0546502557517272,
+          "macro_ce": 2.8407842270875556
+        },
+        {
+          "macro_mse": 0.8735498036379117,
+          "macro_ce": 2.9414861927102445
+        }
+      ]
+    }
+  },
+  "mean_family_difference_S_minus_B": {
+    "connect4": {
+      "mse": -0.2828940974617662,
+      "ce": 0.001217693479099946
+    },
+    "hex": {
+      "mse": 0.00922421109959326,
+      "ce": -0.012865627762060239
+    },
+    "gomoku": {
+      "mse": -0.026605043538648898,
+      "ce": -0.062386432165004724
+    },
+    "go": {
+      "mse": -0.023947456985726978,
+      "ce": 0.03170037848144425
+    }
+  },
+  "panels": 2,
+  "seeds_per_panel": 2,
+  "estimand": "Within previously viewed development data only. No new selfplay. Metric errors lower is better. SE and generator comparisons exploratory."
+}
