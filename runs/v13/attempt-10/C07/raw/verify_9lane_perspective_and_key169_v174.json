@@ -1,0 +1,58 @@
+{
+  "sb4_chess_codec": {
+    "games": 500,
+    "plies": 177214,
+    "legal_actions": 3904334,
+    "underpromotions": 20778,
+    "seed": 167,
+    "mismatches": 0
+  },
+  "lane_perspective_checks": {
+    "tictactoe": {
+      "samples": 24,
+      "mismatches": 0
+    },
+    "othello6": {
+      "samples": 24,
+      "mismatches": 0
+    },
+    "othello8": {
+      "samples": 24,
+      "mismatches": 0
+    },
+    "gravity_connect4": {
+      "samples": 24,
+      "mismatches": 0
+    },
+    "hex5": {
+      "samples": 24,
+      "mismatches": 0
+    },
+    "chess": {
+      "samples": 24,
+      "mismatches": 0
+    },
+    "gomoku7": {
+      "samples": 24,
+      "mismatches": 0
+    },
+    "gomoku15_omok": {
+      "samples": 24,
+      "mismatches": 0
+    },
+    "go9_cn": {
+      "samples": 24,
+      "mismatches": 0
+    }
+  },
+  "live_odd_ply_perspective_test": {
+    "test": "tests/test_adversarial_audit_20261213.py::test_odd_ply_fair_opening_value_sign_and_pre_history_planes",
+    "passed": true
+  },
+  "live_rust_key169_test": {
+    "test": "mcts::controller166::tests::two_tier_cache_zero_false_hits_under_collision_and_mutations",
+    "passed": true
+  },
+  "all_9_lanes_perspective_and_odd_ply_mismatches": 0,
+  "key169_six_component_perturbation_false_hits": 0
+}
