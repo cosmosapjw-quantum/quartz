@@ -1,0 +1,171 @@
+{
+  "all_ok": true,
+  "attempt": 8,
+  "binary_sha256": "44517e397a3cd27f93f0c614133718f95b9cdcc614ba0e9cf6189695d6b1068b",
+  "cases": {
+    "opt_t12_bad_digest": {
+      "error_code": null,
+      "ok": true,
+      "optional_skipped": 1,
+      "recovery_ok": true,
+      "rtt_ms": 6.357705
+    },
+    "opt_t12_delay_100ms": {
+      "error_code": null,
+      "ok": true,
+      "optional_skipped": 1,
+      "recovery_ok": true,
+      "rtt_ms": 9.40256
+    },
+    "opt_t12_delay_12ms": {
+      "error_code": null,
+      "ok": true,
+      "optional_skipped": 1,
+      "recovery_ok": true,
+      "rtt_ms": 9.21665
+    },
+    "opt_t12_delay_1620ms": {
+      "error_code": null,
+      "ok": true,
+      "optional_skipped": 1,
+      "recovery_ok": true,
+      "rtt_ms": 9.24847
+    },
+    "opt_t12_expired_skip": {
+      "error_code": null,
+      "ok": true,
+      "optional_skipped": 1,
+      "recovery_ok": true,
+      "rtt_ms": 6.37631
+    },
+    "real_multi_cuda_peer_isolation": {
+      "ok": true,
+      "peer_a_sigkill_rtt_ms": 0.132,
+      "peer_a_sigstop_rtt_ms": 85.205,
+      "peer_b_64_burst_ok": 64,
+      "peer_b_during_hang_max_ms": 4.849
+    },
+    "recovery_vs_fresh_exact_parity": {
+      "ok": true
+    },
+    "root_bad_digest": {
+      "error_code": "evaluator_call_failed",
+      "ok": true,
+      "optional_skipped": 0,
+      "recovery_ok": true,
+      "rtt_ms": 0.137188
+    },
+    "root_bad_epoch": {
+      "error_code": "evaluator_call_failed",
+      "ok": true,
+      "optional_skipped": 0,
+      "recovery_ok": true,
+      "rtt_ms": 0.135134
+    },
+    "root_bad_order_hash": {
+      "error_code": "evaluator_call_failed",
+      "ok": true,
+      "optional_skipped": 0,
+      "recovery_ok": true,
+      "rtt_ms": 0.130596
+    },
+    "root_bad_seq": {
+      "error_code": "evaluator_call_failed",
+      "ok": true,
+      "optional_skipped": 0,
+      "recovery_ok": true,
+      "rtt_ms": 0.103505
+    },
+    "root_bad_sum": {
+      "error_code": "evaluator_call_failed",
+      "ok": true,
+      "optional_skipped": 0,
+      "recovery_ok": true,
+      "rtt_ms": 0.140084
+    },
+    "root_delay_100ms": {
+      "error_code": "evaluator_call_failed",
+      "ok": true,
+      "optional_skipped": 0,
+      "recovery_ok": true,
+      "rtt_ms": 85.178185
+    },
+    "root_delay_12ms": {
+      "error_code": null,
+      "ok": true,
+      "optional_skipped": 1,
+      "recovery_ok": true,
+      "rtt_ms": 14.862093
+    },
+    "root_delay_1620ms": {
+      "error_code": "evaluator_call_failed",
+      "ok": true,
+      "optional_skipped": 0,
+      "recovery_ok": true,
+      "rtt_ms": 85.173224
+    },
+    "root_eof": {
+      "error_code": "evaluator_call_failed",
+      "ok": true,
+      "optional_skipped": 0,
+      "recovery_ok": true,
+      "rtt_ms": 0.132099
+    },
+    "root_expired_skip": {
+      "error_code": "evaluator_call_failed",
+      "ok": true,
+      "optional_skipped": 0,
+      "recovery_ok": true,
+      "rtt_ms": 0.143871
+    },
+    "root_nan_value": {
+      "error_code": "evaluator_call_failed",
+      "ok": true,
+      "optional_skipped": 0,
+      "recovery_ok": true,
+      "rtt_ms": 0.136327
+    },
+    "root_neg_prob": {
+      "error_code": "evaluator_call_failed",
+      "ok": true,
+      "optional_skipped": 0,
+      "recovery_ok": true,
+      "rtt_ms": 0.126489
+    },
+    "root_short_policy": {
+      "error_code": "evaluator_call_failed",
+      "ok": true,
+      "optional_skipped": 0,
+      "recovery_ok": true,
+      "rtt_ms": 0.140134
+    },
+    "root_trickle_100ms": {
+      "error_code": "evaluator_call_failed",
+      "ok": true,
+      "optional_skipped": 0,
+      "recovery_ok": true,
+      "rtt_ms": 85.226074
+    },
+    "soak_80_cycles": {
+      "fd0": 4,
+      "fd1": 4,
+      "fd_drift": 0,
+      "ok": true,
+      "rss_drift_mib": 6.81640625
+    }
+  },
+  "multi_cuda_worker": {
+    "executed": true,
+    "vram_after_mib": 86,
+    "vram_before_mib": 86,
+    "vram_drift_mib": 0
+  },
+  "n_cases": 22,
+  "node": "D03",
+  "resource_scope": "parent fd growth, joined worker threads, separate server soak, live multi-CUDA VRAM reclamation",
+  "retained_cache_recovery": true,
+  "schema": "quartz_v13_d03_faults/3",
+  "stale_commit": 0,
+  "unreclaimed_resources": 0,
+  "wrong_success": 0
+}
