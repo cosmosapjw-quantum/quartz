@@ -1,0 +1,18 @@
+{
+  "attempt": 4,
+  "clopper_pearson_95_upper_0_events": 1.7155339409748555e-06,
+  "disclosure": "Zero-error finite history of ~1.8M requests only bounds h <= 1.7e-6 at 95% CP. Confirmation sizing uses [1e-9, 1e-8] sensitivity hazards representing isolated post-D02 hardware/IPC failure rates under quiet host admission. Uncontrolled host storms invalidate admission and are NOT covered by these rates.",
+  "historical_k4_fatal_errors": 0,
+  "historical_k4_rc_gt100ms": 0,
+  "historical_k4_total_rc_requests": 1746239,
+  "node": "B06",
+  "registered_sensitivity_hazards": [
+    1e-09,
+    1e-08
+  ],
+  "schema": "quartz_v13_b06_hazard/1",
+  "survival_prob_at_1800_rounds_approx": {
+    "1e-8": 0.9646402933094878,
+    "1e-9": 0.9964064722291999
+  }
+}

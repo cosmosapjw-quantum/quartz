@@ -1,0 +1,56 @@
+{
+  "M_per_1round_block": {
+    "chess": 400,
+    "go9_cn": 640,
+    "gomoku15_omok": 225,
+    "gomoku7": 49,
+    "gravity_connect4": 42,
+    "hex5": 25,
+    "othello6": 64,
+    "othello8": 120,
+    "tictactoe": 9
+  },
+  "attempt": 4,
+  "available_hours": 16.0,
+  "blocks_per_stratum": [
+    192,
+    1200,
+    1800,
+    2100
+  ],
+  "elapsed_s": 0.069,
+  "fatal_per_request": [
+    1e-09,
+    1e-08
+  ],
+  "hazard_basis_sha256": "9f86b86a014838ab350550dabc3b9c22481785617c4cb1cf50fdf9430aa23bd3",
+  "inference_rounds_per_block": 1,
+  "k": 17,
+  "max_ply_truncation_cap": {
+    "chess": 680,
+    "go9_cn": 900
+  },
+  "naive_marginal_vs_joint_counterexample": {
+    "joint": 0.7224999999999999,
+    "min_marginal": 0.85,
+    "p_a": 0.85,
+    "p_b": 0.85,
+    "rejected_wrong_impl": true
+  },
+  "node": "B06",
+  "r08_k9_chess_bound_ref": {
+    "B": 1800,
+    "expected_sum": 4335.1875,
+    "k": 9,
+    "necessary_sum": 5376.416463610082,
+    "power_upper": 1.980945508378607e-27
+  },
+  "replications": 10000,
+  "resample_lengths": [
+    1,
+    4
+  ],
+  "schema": "quartz_v13_b06_power/1",
+  "seed": 20261229,
+  "supermartingale_note": "If any confirmation block exceeds M_l (chess=400, go9_cn=640), the run fails closed (Y_b=0 <= 1), strictly preserving E_{H0}[Y_b|F_{b-1}] <= 1."
+}
