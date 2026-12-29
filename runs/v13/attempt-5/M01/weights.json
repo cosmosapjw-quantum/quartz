@@ -1,0 +1,249 @@
+{
+  "attempt": 5,
+  "confirmation_data_read": false,
+  "downstream_effect": "HONEST_NEUTRAL_NO_32SEAT_CLAIM",
+  "elapsed_s": 0.03,
+  "equal_compute_holdout_80_20": {
+    "delta_v13_minus_uniform": 0.00013107555239494015,
+    "expected_gain_uniform": 0.009574770469287534,
+    "expected_gain_v13_paired_sign": 0.009705846021682474,
+    "holdout_sigs": 96,
+    "note": "Honest offline held-out physical-signature comparison; no discrete 32-seat superiority claimed.",
+    "train_sigs": 383
+  },
+  "idempotence_max_drift": 0.0,
+  "matched_allocation_differs_32_seats": false,
+  "next_gen_32_seats": {
+    "uniform": {
+      "coreset": 4,
+      "lifetime_gate": 4,
+      "pc_cache": 4,
+      "primary": 4,
+      "proof_to_shadow": 4,
+      "retain_named_component": 4,
+      "typed_guard": 4,
+      "variance_allocation": 4
+    },
+    "v12_convergence": {
+      "coreset": 2,
+      "lifetime_gate": 5,
+      "pc_cache": 1,
+      "primary": 3,
+      "proof_to_shadow": 3,
+      "retain_named_component": 6,
+      "typed_guard": 10,
+      "variance_allocation": 2
+    },
+    "v13_paired_sign": {
+      "coreset": 4,
+      "lifetime_gate": 4,
+      "pc_cache": 4,
+      "primary": 4,
+      "proof_to_shadow": 4,
+      "retain_named_component": 4,
+      "typed_guard": 4,
+      "variance_allocation": 4
+    }
+  },
+  "next_gen_64_seats": {
+    "uniform": {
+      "coreset": 8,
+      "lifetime_gate": 8,
+      "pc_cache": 8,
+      "primary": 8,
+      "proof_to_shadow": 8,
+      "retain_named_component": 8,
+      "typed_guard": 8,
+      "variance_allocation": 8
+    },
+    "v13_paired_sign": {
+      "coreset": 8,
+      "lifetime_gate": 8,
+      "pc_cache": 8,
+      "primary": 8,
+      "proof_to_shadow": 8,
+      "retain_named_component": 8,
+      "typed_guard": 8,
+      "variance_allocation": 8
+    }
+  },
+  "node": "M01",
+  "paired_sign_detail": {
+    "credit": "one_per_signature_split_equally_over_distinct_operators",
+    "distinct_physical_sigs": 479,
+    "excluded_teacher_rows": 309,
+    "excluded_withdrawn_rows": 0,
+    "multi_operator_sigs": 116,
+    "per_operator": {
+      "coreset": {
+        "l": 0.0,
+        "m_raw": 0.9532163742690059,
+        "mean_gain": 0.011733750960061441,
+        "mean_us": 287.58916976946523,
+        "t": 0.0,
+        "w": 19.375,
+        "weight": 0.1287745639230349
+      },
+      "lifetime_gate": {
+        "l": 4.833333333333333,
+        "m_raw": 0.9280205655526992,
+        "mean_gain": 0.01129794341629641,
+        "mean_us": 264.8823507628057,
+        "t": 0.0,
+        "w": 74.20833333333333,
+        "weight": 0.12537074148805127
+      },
+      "pc_cache": {
+        "l": 0.3333333333333333,
+        "m_raw": 0.8483412322274881,
+        "mean_gain": 0.01100152004820333,
+        "mean_us": 339.4453928143487,
+        "t": 0.0,
+        "w": 6.458333333333333,
+        "weight": 0.11460647885093406
+      },
+      "primary": {
+        "l": 1.8333333333333333,
+        "m_raw": 0.9301130524152107,
+        "mean_gain": 0.011788429054054052,
+        "mean_us": 303.6484315863295,
+        "t": 0.0,
+        "w": 36.708333333333336,
+        "weight": 0.1256534255569661
+      },
+      "proof_to_shadow": {
+        "l": 0.8333333333333334,
+        "m_raw": 0.9627434377646062,
+        "mean_gain": 0.010234020378892945,
+        "mean_us": 262.0340047822133,
+        "t": 0.0,
+        "w": 46.375,
+        "weight": 0.13006162054546633
+      },
+      "retain_named_component": {
+        "l": 4.833333333333333,
+        "m_raw": 0.946257197696737,
+        "mean_gain": 0.0094218525142525,
+        "mean_us": 234.87202852565707,
+        "t": 1.0,
+        "w": 101.70833333333333,
+        "weight": 0.1278344154399116
+      },
+      "typed_guard": {
+        "l": 11.333333333333334,
+        "m_raw": 0.929135743356476,
+        "mean_gain": 0.010337716348648928,
+        "mean_us": 301.7660755195044,
+        "t": 0.0,
+        "w": 160.70833333333334,
+        "weight": 0.12552139619694475
+      },
+      "variance_allocation": {
+        "l": 0.0,
+        "m_raw": 0.9043824701195219,
+        "mean_gain": 0.011522200475017593,
+        "mean_us": 288.6486794827036,
+        "t": 0.0,
+        "w": 8.458333333333334,
+        "weight": 0.12217735799869102
+      }
+    },
+    "physical_mass": 479
+  },
+  "permutation_invariant": true,
+  "ranks": {
+    "v12_convergence": [
+      "typed_guard",
+      "retain_named_component",
+      "lifetime_gate",
+      "proof_to_shadow",
+      "primary",
+      "coreset",
+      "variance_allocation",
+      "pc_cache"
+    ],
+    "v12_frozen": [
+      "typed_guard",
+      "retain_named_component",
+      "teacher_transfer",
+      "lifetime_gate",
+      "proof_to_shadow",
+      "primary",
+      "coreset",
+      "variance_allocation",
+      "pc_cache"
+    ],
+    "v13_paired_sign": [
+      "proof_to_shadow",
+      "coreset",
+      "retain_named_component",
+      "primary",
+      "typed_guard",
+      "lifetime_gate",
+      "variance_allocation",
+      "pc_cache"
+    ]
+  },
+  "replay_idempotent": true,
+  "rules_total": 1392,
+  "schema": "quartz_v13_m01_weights/3",
+  "seats_128_differs": true,
+  "seats_64_differs": false,
+  "source_sha256": "5bafdbd4f9d69ac09eecff6042b79f32b0419b999db610c3160548e438163590",
+  "uniform_weights": {
+    "coreset": 0.125,
+    "lifetime_gate": 0.125,
+    "pc_cache": 0.125,
+    "primary": 0.125,
+    "proof_to_shadow": 0.125,
+    "retain_named_component": 0.125,
+    "typed_guard": 0.125,
+    "variance_allocation": 0.125
+  },
+  "v12_convergence_replay_weights": {
+    "coreset": 0.03899285538608876,
+    "lifetime_gate": 0.16021584145230838,
+    "pc_cache": 0.013425183897676484,
+    "primary": 0.07504537102889317,
+    "proof_to_shadow": 0.09310780208687175,
+    "retain_named_component": 0.21961927827133937,
+    "typed_guard": 0.3827347071477189,
+    "variance_allocation": 0.016858960729103183
+  },
+  "v12_frozen_weights_incl_teacher": {
+    "coreset": 0.03257126803664168,
+    "lifetime_gate": 0.14697687137011586,
+    "pc_cache": 0.010513099369426229,
+    "primary": 0.06170132974593074,
+    "proof_to_shadow": 0.08355120800406067,
+    "retain_named_component": 0.20103752512183637,
+    "teacher_transfer": 0.15219981448892794,
+    "typed_guard": 0.29942703952353156,
+    "variance_allocation": 0.012021844339529051
+  },
+  "v12_m01_ref_files": [
+    "autosim.jsonl",
+    "drift.md",
+    "fit.json",
+    "information.json",
+    "method.md",
+    "raw_manifest.sha256",
+    "receipt.json"
+  ],
+  "v13_paired_sign_weights": {
+    "coreset": 0.1287745639230349,
+    "lifetime_gate": 0.12537074148805127,
+    "pc_cache": 0.11460647885093406,
+    "primary": 0.1256534255569661,
+    "proof_to_shadow": 0.13006162054546633,
+    "retain_named_component": 0.1278344154399116,
+    "typed_guard": 0.12552139619694475,
+    "variance_allocation": 0.12217735799869102
+  },
+  "withdrawal_keys_applied": [
+    "29e139cb",
+    "C14",
+    "c14",
+    "c14_vs_v110"
+  ]
+}
