@@ -1,0 +1,89 @@
+{
+  "B": 1800,
+  "attempt": 1,
+  "common_burst_supported": true,
+  "elapsed_s": 272.91,
+  "hazard_supported": true,
+  "independence_supported": true,
+  "independent_runs": [
+    {
+      "block": 1,
+      "hazard": 1e-09,
+      "scenarios": {
+        "burst02": 0.9959,
+        "empirical": 0.9959,
+        "p02": 0.9959
+      }
+    },
+    {
+      "block": 4,
+      "hazard": 1e-09,
+      "scenarios": {
+        "burst02": 0.996,
+        "empirical": 0.996,
+        "p02": 0.996
+      }
+    },
+    {
+      "block": 1,
+      "hazard": 1e-08,
+      "scenarios": {
+        "burst02": 0.9692,
+        "empirical": 0.9692,
+        "p02": 0.9692
+      }
+    },
+    {
+      "block": 4,
+      "hazard": 1e-08,
+      "scenarios": {
+        "burst02": 0.9634,
+        "empirical": 0.9634,
+        "p02": 0.9634
+      }
+    }
+  ],
+  "joint_lower": 0.9448703841317988,
+  "k": 15,
+  "lag1_autocorr": {
+    "Combo171_low": 0.03686953214055117,
+    "Combo171_shared": -0.19940666194827358,
+    "Gen2-174_low": -0.1482641970437375,
+    "Gen2-174_shared": -0.08267828676388467
+  },
+  "mc_hoeffding_penalty": 0.01852961586820121,
+  "multi_lane_burst_rounds": {
+    "Combo171_low": 0,
+    "Combo171_shared": 0,
+    "Gen2-174_low": 0,
+    "Gen2-174_shared": 0
+  },
+  "node": "B10",
+  "passed": true,
+  "pilot_sha256": "4a7f1e09b94931f2680e4f8430067b666480f462ebde460b81e585252ed94ed2",
+  "replications": 10000,
+  "schema": "quartz_v13_b10_power_review/1",
+  "score_variance_diag": {
+    "Combo171_low": {
+      "centered_var": 0.005613,
+      "ratio": 0.8275,
+      "raw_var": 0.006784
+    },
+    "Combo171_shared": {
+      "centered_var": 0.007924,
+      "ratio": 0.9144,
+      "raw_var": 0.008666
+    },
+    "Gen2-174_low": {
+      "centered_var": 0.0041,
+      "ratio": 0.9589,
+      "raw_var": 0.004276
+    },
+    "Gen2-174_shared": {
+      "centered_var": 0.00681,
+      "ratio": 1.0,
+      "raw_var": 0.00681
+    }
+  },
+  "score_variance_supported": true
+}
