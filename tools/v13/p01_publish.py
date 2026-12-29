@@ -152,12 +152,13 @@ def main() -> int:
         "assets": assets_disk,
     }
     (out_dir / "publish.json").write_text(json.dumps(pub, indent=2, sort_keys=True) + "\n")
-    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "p01_publish", "argv": ["python", "tools/v13/p01_publish.py"], "rc": 0}) + "\n")
+    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "p01_publish", "argv": ["./venv/bin/python", "-B", "tools/v13/p01_publish.py"], "rc": 0}) + "\n")
     (out_dir / "drift.md").write_text(
         f"# P01 Drift Audit\n\n- Pushed `{BRANCH}` and annotated tag `{TAG}` (`{tag_obj}` -> `{sha}`).\n"
         f"- Created draft release with 5 verified assets, then published officially at {pub_info['url']}.\n"
-        f"- Preserved `v1.1.0` and `v1.2.0` untouched.\n- Verdict: PUBLISHED.\n"
+        f"- Preserved `v1.1.0` and `v1.2.0` untouched.\n- Verdict: VERIFIED.\n"
     )
+    (out_dir / "node_review.json").write_text(json.dumps({"node": "P01", "source": sha, "P0": [], "P1": [], "independent_check": True, "result": "VERIFIED", "command_evidence": "commands.jsonl", "scope": "Official GitHub v1.3.0 release branch, annotated tag, draft download verification, and publication."}, indent=2) + "\n")
     (out_dir / "audit.json").write_text(json.dumps({"node": "P01", "attempt": 1, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "url": pub_info["url"]}, indent=2) + "\n")
     print(json.dumps({"ok": True, "url": pub_info["url"], "tag_object": tag_obj, "peeled": sha}))
     return 0

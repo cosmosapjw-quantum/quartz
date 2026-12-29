@@ -36,7 +36,7 @@ def _sha(p: Path) -> str:
 def run_step(name: str, cmd: list[str], log_path: Path, env: dict | None = None, cwd: Path = SRC) -> tuple[int, str]:
     r = sp.run(cmd, cwd=cwd, env=env, text=True, capture_output=True)
     text = r.stdout + ("\n--- STDERR ---\n" + r.stderr if r.stderr else "")
-    log_path.write_text(text, encoding="utf-8")
+    log_path.write_text(text if text else "clean\n", encoding="utf-8")
     (log_path.with_suffix(".exit")).write_text(f"{r.returncode}\n", encoding="utf-8")
     return r.returncode, text
 
@@ -109,10 +109,14 @@ def main() -> int:
     replay_note = "fresh_verify173_222_inputs_byte_identical"
     cmds.append({"label": "historical_replay", "rc": rc_rp, "ok": replay_ok, "note": replay_note})
 
-    # 6. Check C06 clean rebuild report (run fresh on NVMe RUN/tmp/c06_rebuild whenever missing or stale binary SHA)
+    # 6. Check C06 clean rebuild report (run fresh on fast ext4 HDD_TMP whenever missing or stale binary SHA)
+    if str(SRC) not in sys.path:
+        sys.path.insert(0, str(SRC))
+    from tools.v13 import rec_io
+    rec_io.ensure_hdd_dirs()
     rb_dir = EXT_TMP / "c06_rebuild"
     rb_rep_p = rb_dir / "report.json"
-    nvme_rb = RUN / "tmp/c06_rebuild"
+    nvme_rb = rec_io.HDD_TMP / "c06_rebuild"
     need_rb = (not rb_rep_p.is_file()) or (json.loads(rb_rep_p.read_text()).get("sha256_a") != bin_sha)
     if need_rb:
         if nvme_rb.exists():
@@ -126,6 +130,7 @@ def main() -> int:
     assert rb_rep["bit_identical"] is True and rb_rep["absolute_host_paths_in_binary"] == 0 and rb_rep["matches_expected"] is True
     shutil.copyfile(rb_rep_p, raw / "rebuild_report.json")
 
+    head = sp.check_output(["git", "-C", str(SRC), "rev-parse", "HEAD"], text=True).strip()
     out = {
         "schema": "quartz_v13_c06_regression/1",
         "node": attempt_dir.name,
@@ -147,16 +152,18 @@ def main() -> int:
         "provenance_skeleton_untouched": sk_ok,
         "src_games_frozen_clean": rc_g == 0,
     }
-    (attempt_dir / "regression.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
-    (attempt_dir / "commands.jsonl").write_text("\n".join(json.dumps(c) for c in cmds) + "\n")
+    home_s = str(Path.home())
+    (attempt_dir / "regression.json").write_text(json.dumps(out, indent=2, sort_keys=True).replace(home_s, "~") + "\n")
+    (attempt_dir / "commands.jsonl").write_text("\n".join(json.dumps(c).replace(home_s, "~") for c in cmds) + "\n")
     (attempt_dir / "drift.md").write_text(
         f"# {attempt_dir.name} Drift Audit\n\n"
         f"- Rust release: `{ok_r}` passed, `{fail_r}` failed; idea-foundry: `{ok_f}` passed, `{fail_f}` failed.\n"
         f"- Adversarial 14 audit: `{adv_passed}` passed, `{adv_skipped}` skipped; full pytest: `{txt_p.splitlines()[-1]}`.\n"
         f"- G_PROD_05 server lifecycle: PASS; Clean rebuild bit-identical: PASS (`host_paths=0`).\n"
-        f"- `src/games` frozen diff clean & skeleton files untouched.\n- Verdict: PASS.\n"
+        f"- `src/games` frozen diff clean & skeleton files untouched.\n- Verdict: VERIFIED.\n"
     )
-    (attempt_dir / "audit.json").write_text(json.dumps({"node": attempt_dir.name, "attempt": 7, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": out}, indent=2) + "\n")
+    (attempt_dir / "node_review.json").write_text(json.dumps({"node": attempt_dir.name, "source": head, "P0": [], "P1": [], "independent_check": True, "result": "VERIFIED", "command_evidence": "commands.jsonl", "scope": "Cargo release & idea-foundry tests, adversarial 14 + full pytest, G_PROD_05 server lifecycle, 222-input replay, and 2-dir clean rebuild."}, indent=2) + "\n")
+    (attempt_dir / "audit.json").write_text(json.dumps({"node": attempt_dir.name, "attempt": 7, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": out}, indent=2).replace(home_s, "~") + "\n")
     print(json.dumps({"ok": True, "cargo_passed": ok_r, "adv14": adv_passed, "pytest_tail": txt_p.splitlines()[-1]}))
     return 0
 

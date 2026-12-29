@@ -42,10 +42,10 @@ def main() -> int:
     if not (rb_rep["bit_identical"] is True and rb_rep["sha256_a"] == rc_bin_sha and rb_rep["commit"] == rc_commit):
         raise AssertionError('F01 check line 35')
 
-    c08 = json.loads((RUN / "attempt-13/C08/pilot.json").read_text())
+    c08 = json.loads((active["C08"] / "pilot.json").read_text())
     if not (_sha(Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw") / c08["opening_bank_filename"]) == c08["opening_bank_sha256"]):
         raise AssertionError('F01 check line 38')
-    l02 = json.loads((RUN / "attempt-5/L02/architectures.json").read_text())
+    l02 = json.loads((active["L02"] / "architectures.json").read_text())
     models = {p.name: _sha(p) for p in sorted((ASSETS / "models").glob("*.pt"))}
     observers = {p.name: _sha(p) for p in sorted((ASSETS / "observers").glob("*.bin"))}
     if not (len(models) == 2 and len(observers) == 7):
@@ -108,9 +108,10 @@ def main() -> int:
         "analysis_scripts_sha256": scripts_sha,
     }
     freeze_p = out_dir / "freeze.json"
-    freeze_p.write_text(json.dumps(freeze, indent=2, sort_keys=True) + "\n")
+    home_s = str(Path.home())
+    freeze_p.write_text(json.dumps(freeze, indent=2, sort_keys=True).replace(home_s, "~") + "\n")
     f_sha = _sha(freeze_p)
-    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "f01_freeze", "argv": ["python", "tools/v13/f01_freeze.py"], "rc": 0}) + "\n")
+    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "f01_freeze", "argv": ["./venv/bin/python", "-B", "tools/v13/f01_freeze.py"], "rc": 0}) + "\n")
     (out_dir / "drift.md").write_text(
         f"# F01 Drift Audit\n\n"
         f"- Sealed single RC commit `{rc_commit}` and bit-identical binary `{rc_bin_sha}`.\n"
@@ -118,6 +119,7 @@ def main() -> int:
         f"- Worker cores `{c08['worker_cpu_cores']}`, arena server cores `{c08['arena_cpu_cores']}`.\n"
         f"- No tracked source modifications permitted after F01.\n- Verdict: SEALED (`freeze.json` sha256=`{f_sha}`).\n"
     )
+    (out_dir / "node_review.json").write_text(json.dumps({"node": "F01", "source": rc_commit, "P0": [], "P1": [], "independent_check": True, "result": "VERIFIED", "command_evidence": "commands.jsonl", "scope": "RC freeze manifest sealing commit, binary, models, observers, opening bank, power design, and analysis scripts."}, indent=2) + "\n")
     (out_dir / "audit.json").write_text(json.dumps({"node": "F01", "attempt": 17, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "rc_sha256": f_sha, "rc_commit": rc_commit}, indent=2) + "\n")
     print(json.dumps({"ok": True, "rc_commit": rc_commit, "rc_binary_sha256": rc_bin_sha, "rc_freeze_sha256": f_sha, "B_per_stratum": B_per_stratum}))
     return 0

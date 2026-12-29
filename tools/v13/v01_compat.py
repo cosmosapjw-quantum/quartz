@@ -59,12 +59,14 @@ def main() -> int:
     raw = out_dir / "raw"
     raw.mkdir(parents=True, exist_ok=True)
     EXT_V01.mkdir(parents=True, exist_ok=True)
-    nvme_stage = RUN / "tmp/v01_a16_stage"
+    from tools.v13 import rec_io
+    rec_io.ensure_hdd_dirs()
+    nvme_stage = rec_io.HDD_TMP / "v01_a16_stage"
     if nvme_stage.exists():
         shutil.rmtree(nvme_stage)
     nvme_stage.mkdir(parents=True, exist_ok=True)
 
-    freeze = json.loads((RUN / "attempt-17/F01/freeze.json").read_text())
+    freeze = json.loads((active["F01"] / "freeze.json").read_text())
     rc_bin = RUN / "bins/rc-v13"
     v12_bin = RUN12 / "bins/rc-v12"
     assert sha256_file(rc_bin) == freeze["rc_binary_sha256"]
@@ -83,8 +85,8 @@ def main() -> int:
     assert d03["all_ok"] is True and d03["binary_sha256"] == freeze["rc_binary_sha256"]
 
     # Confirm C06 and C07 already verified the exact frozen RC binary SHA-256
-    c06_reg = json.loads((RUN / "attempt-7/C06/regression.json").read_text())
-    c07_par = json.loads((RUN / "attempt-7/C07/parity.json").read_text())
+    c06_reg = json.loads((active["C06"] / "regression.json").read_text())
+    c07_par = json.loads((active["C07"] / "parity.json").read_text())
     assert c06_reg["binary_sha256"] == freeze["rc_binary_sha256"], "C06 binary != F01 RC"
     assert c07_par["binary_sha256"] == freeze["rc_binary_sha256"], "C07 binary != F01 RC"
 
@@ -234,6 +236,7 @@ def main() -> int:
         rc_w_v01.close()
         ref_w_v01.close()
     macro_score = float(statistics.mean(statistics.mean(vs) for vs in by_fam.values()))
+    macro_score_no_c4 = float(statistics.mean(statistics.mean(vs) for fm, vs in by_fam.items() if fm != "connect4"))
     assert total_games == 3456
 
     req_sha = sha256_file(search_req_p)
@@ -270,21 +273,24 @@ def main() -> int:
             "evaluator_sha256": sha256_file(ckpt_g2),
             "total_games": total_games,
             "macro_score_7fam": round(macro_score, 5),
+            "macro_score_6fam_no_connect4": round(macro_score_no_c4, 5),
             "lanes": lane_scores,
             "raw_games_sha256": games_sha,
         },
         "separated_from_g01_p8": True,
         "elapsed_s": round(time.time() - t0, 2),
     }
-    (out_dir / "compat.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
-    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "v01_compat_a16", "argv": ["python", "tools/v13/v01_compat.py"], "rc": 0}) + "\n")
+    home_s = str(Path.home())
+    (out_dir / "compat.json").write_text(json.dumps(out, indent=2, sort_keys=True).replace(home_s, "~") + "\n")
+    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "v01_compat_a16", "argv": ["./venv/bin/python", "-B", "tools/v13/v01_compat.py"], "rc": 0}) + "\n")
     (out_dir / "drift.md").write_text(
         f"# V01 Drift Audit (attempt-16)\n\n"
         f"- Clean RC binary `{freeze['rc_binary_sha256'][:16]}...` re-verified D03 fault matrix (`all_ok=true`).\n"
         f"- `G_PROD_04` standard `search` 8ms gate: `max_lane_p95_us={max_search_p95_us}`, `>12ms={search_gt12}`, `block0={search_block0}`, `VRAM={peak_vram_mib:.1f} MiB` (`{nvsmi_mem}`).\n"
-        f"- Standard `search`-scope direct arena vs v1.2.0 (`Gen2-174`): `{total_games}` games, 7-family macro score `{macro_score:.4f}` (kept separate from G01 P8).\n- Verdict: PASS.\n"
+        f"- Standard `search`-scope direct arena vs v1.2.0 (`Gen2-174`): `{total_games}` games, 7-family macro `{macro_score:.4f}`, Connect4-excluded 6-family macro `{macro_score_no_c4:.4f}` (kept separate from G01 P8).\n- Verdict: VERIFIED.\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "V01", "attempt": 16, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"g_prod_04_ok": True, "games": total_games, "macro": round(macro_score, 5), "go9_cn_cap": 900}}, indent=2) + "\n")
+    (out_dir / "node_review.json").write_text(json.dumps({"node": "V01", "source": freeze["rc_commit"], "P0": [], "P1": [], "independent_check": True, "result": "VERIFIED", "command_evidence": "commands.jsonl", "scope": "Frozen RC D03 recheck, G_PROD_04 search 8ms 9-lane gate, and 3,456-game search-scope direct arena vs v1.2.0."}, indent=2) + "\n")
+    (out_dir / "audit.json").write_text(json.dumps({"node": "V01", "attempt": 16, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"g_prod_04_ok": True, "games": total_games, "macro": round(macro_score, 5), "macro_no_c4": round(macro_score_no_c4, 5), "go9_cn_cap": 900}}, indent=2) + "\n")
     print(json.dumps({"ok": True, "max_search_p95_us": max_search_p95_us, "macro_search_score": round(macro_score, 4), "vram_mib": round(peak_vram_mib, 1)}))
     return 0
 

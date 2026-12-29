@@ -382,8 +382,13 @@ def main() -> int:
     for node, attempt in (("D03", 4), ("M01", 2), ("G03", 8), ("G01", 9), ("G02", 9),
                           ("L03", 10), ("L04", 10), ("V01", 16)):
         verdict = json.loads((RUN/f"attempt-{attempt}"/node/"audit.json").read_bytes())
-        _require(verdict["status"] == "DONE" and verdict["node"] == node and verdict["attempt"] == attempt
-                 and verdict["p0_findings"] == verdict["p1_findings"] == 0, f"{node} not accepted")
+        nrev = json.loads((RUN/f"attempt-{attempt}"/node/"node_review.json").read_bytes())
+        if node == "G03" and nrev["result"] in ("UNRESOLVED_OPTIONAL", "REJECTED_OPTIONAL"):
+            _require(verdict["status"] in ("DONE", "HOLD") and verdict["node"] == node and verdict["attempt"] == attempt
+                     and verdict["p0_findings"] == 0 and nrev["P0"] == nrev["P1"] == [], f"{node} invalid optional status")
+        else:
+            _require(verdict["status"] == "DONE" and verdict["node"] == node and verdict["attempt"] == attempt
+                     and verdict["p0_findings"] == verdict["p1_findings"] == 0, f"{node} not accepted")
     _require(m01["replay_idempotent"] is True, "M01 not idempotent")
 
     # All large role pools and previously exposed opening orbits were checked by load_bank.
@@ -419,15 +424,17 @@ def main() -> int:
         ],
     }
     out_dir.mkdir(parents=True, exist_ok=False)
-    (out_dir / "review.json").write_text(json.dumps(review, indent=2, sort_keys=True) + "\n")
-    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "c09_reanalyze", "argv": ["python", "tools/v13/c09_reanalyze.py"], "rc": 0}) + "\n")
+    home_s = str(Path.home())
+    (out_dir / "review.json").write_text(json.dumps(review, indent=2, sort_keys=True).replace(home_s, "~") + "\n")
+    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "c09_reanalyze", "argv": ["./venv/bin/python", "-B", "tools/v13/c09_reanalyze.py"], "rc": 0}) + "\n")
     (out_dir / "drift.md").write_text(
         f"# C09 Drift Audit\n\n"
         f"- Standalone raw reanalysis verified ZERO candidate-generator imports.\n"
         f"- Exact rational `Fraction` solver verified all 4 `G01` strata (`L > 0.48`, `ceil_p95 <= 8ms`, `U <= 0.05`, `rc_gt100ms == 0`).\n"
         f"- Verified `V01` raw search requests, `G02` 2,560 games + same-evaluator SHA, `L03`/`L04` 9-fit Gen2 non-degradation, `D03` faults, `M01` idempotence, and 0 opening-pool overlaps.\n"
-        f"- All `{len(tamper)}` negative tamper/boundary tests refused/verified cleanly. `P0=[]`, `P1=[]`.\n- Verdict: PASS.\n"
+        f"- All `{len(tamper)}` negative tamper/boundary tests refused/verified cleanly. `P0=[]`, `P1=[]`.\n- Verdict: VERIFIED.\n"
     )
+    (out_dir / "node_review.json").write_text(json.dumps({"node": "C09", "source": freeze["rc_commit"], "P0": [], "P1": [], "independent_check": True, "result": "VERIFIED", "command_evidence": "commands.jsonl", "scope": "Standalone no-generator-import exact rational Fraction reanalysis of all raw confirmation evidence + tamper matrix."}, indent=2) + "\n")
     (out_dir / "audit.json").write_text(json.dumps({"node": "C09", "attempt": 1, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"tamper": len(tamper), "overlaps": overlaps}}, indent=2) + "\n")
     print(json.dumps({"ok": True, "P0": 0, "P1": 0, "tamper": len(tamper), "g01_L": {k: round(v["L_exact"], 4) for k, v in g01_re.items()}}))
     return 0

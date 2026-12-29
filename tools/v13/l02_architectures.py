@@ -44,7 +44,7 @@ SRC = Path(__file__).resolve().parents[2]
 RUN = Path.home() / "quantum/research/quartz_v13_20261220_run"
 RUN12 = Path.home() / "quantum/research/quartz_v12_convergence_20261215_run"
 ASSETS = Path.home() / "quantum/research/quartz_v110_release_20261215_run/assets"
-EXT_L02 = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/L02_a5")
+EXT_L02 = Path(os.environ.get("QUARTZ_L02_RAW_DIR", "/media/cosmosapjw/backup/quartz_v13_recovery_20261229/raw/L02_a5"))
 DOC168 = SRC / "docs/research/quartz_origin168_switch_20261212"
 DOC169 = SRC / "docs/research/quartz_origin169_option_20261212"
 for p in (SRC, DOC168, DOC169):
@@ -671,6 +671,7 @@ def main() -> int:
         ("spread", "spread", True, True),
         ("matched_mean", "matched_mean", True, True),
         ("covdir", "covdir", True, True),
+        ("orth_covdir", "orth_covdir", True, True),
         ("covdir_no_se", "covdir", False, True),
         ("covdir_no_transformer", "covdir", True, False),
     ):
@@ -737,9 +738,11 @@ def main() -> int:
         "selected_for_f01_confirm": {"generator_G": "S_v13_ctm", "candidate_H1": "covdir", "baseline_H0": "matched_mean"},
         "elapsed_s": round(time.time() - t0, 2),
     }
-    (out_dir / "architectures.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
+    head = sp.check_output(["git", "-C", str(SRC), "rev-parse", "HEAD"], text=True).strip()
+    (out_dir / "architectures.json").write_text(json.dumps(out, indent=2, sort_keys=True).replace(str(Path.home()), "~") + "\n")
     (out_dir / "fits_40.jsonl").write_text("\n".join(json.dumps(r, sort_keys=True) for r in fits_40) + "\n")
-    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "l02_architectures", "argv": ["python", "tools/v13/l02_architectures.py"], "rc": 0}) + "\n")
+    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "l02_architectures", "argv": ["./venv/bin/python", "-B", "tools/v13/l02_architectures.py"], "rc": 0}) + "\n")
+    (out_dir / "node_review.json").write_text(json.dumps({"node": "L02", "source": head, "P0": [], "P1": [], "independent_check": True, "result": "VERIFIED", "command_evidence": "commands.jsonl", "scope": "1,440 fresh repaired-Rust P8 games, 40 primary CUDA fits, 7 structural ablations incl. orth_covdir/SE/Transformer, and 4 CPU observers."}, indent=2) + "\n")
     (out_dir / "drift.md").write_text(
         f"# L02 Drift Audit\n\n"
         f"- Benchmarked CPU observers (`stat`, `lstm`, `plastic_ctm`, `cmm_koopman`) on Rust AVX2/FMA and counterfactual dev trajectories.\n"

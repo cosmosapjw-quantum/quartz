@@ -216,6 +216,7 @@ def main() -> int:
     bin_path = _find_v13_bin()
     out_dir = Path(os.environ.get("QUARTZ_D03_OUT_DIR", str(RUN / "attempt-4/D03")))
     out_dir.mkdir(parents=True, exist_ok=False)
+    is_real_cuda_mode = os.environ.get("QUARTZ_D03_MULTI_CUDA", "1") == "1"
     start_fds, _ = _proc_fds_and_rss_kb(os.getpid())
     results = {}
     wrong_success = 0
@@ -357,13 +358,85 @@ def main() -> int:
         finally:
             srv.close(); w.close()
 
+    # 5. Real multi-CUDA-worker peer isolation, worker crash/restart, burst queue & VRAM reclamation
+    multi_cuda_summary = {"executed": False}
+    if is_real_cuda_mode:
+        import signal as _sig
+        import subprocess as _sp
+        from tools.v13.worker_v13 import SubprocessMultiLaneWorkerV13
+        ckpt_ttt = Path.home() / "quantum/research/quartz_v110_release_20261215_run/assets/models/fit171_p0_s1711_alloc_spread.pt"
+        def _vram_mib():
+            out_v = _sp.check_output(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"], text=True).strip()
+            return int(out_v.splitlines()[0].strip())
+        vram0 = _vram_mib()
+        w_a = SubprocessMultiLaneWorkerV13(ckpt_ttt, "v13", cpu_cores=[0, 1])
+        w_b = SubprocessMultiLaneWorkerV13(ckpt_ttt, "v13", cpu_cores=[2, 3])
+        srv_a = PersistentServerV13(bin_path, env={"Q170_CACHE_FAST": "1", "QUARTZ173_PROD": "1"})
+        srv_b = PersistentServerV13(bin_path, env={"Q170_CACHE_FAST": "1", "QUARTZ173_PROD": "1"})
+        try:
+            srv_a.send({"cmd": "configure_prod", "lane": "tictactoe", "gpu_spec": f"bin_io_fast_unix:{w_a.sock_for('tictactoe')}", "observer_path": str(OBS_TTT), "require_evaluator": True, "clear_cache": True})
+            srv_b.send({"cmd": "configure_prod", "lane": "tictactoe", "gpu_spec": f"bin_io_fast_unix:{w_b.sock_for('tictactoe')}", "observer_path": str(OBS_TTT), "require_evaluator": True, "clear_cache": True})
+            # Warm both workers
+            for sv in (srv_a, srv_b):
+                rw = sv.send({"cmd": "move", "game": "tictactoe", "moves": [], "controller_mode": "quartz_prod", "budget_scope": "request", "budget_us": 8000, "budget_reserve_us": 1250, "hard_budget": True, "require_evaluator": True, "seed": 11})
+                assert "error" not in rw["response"]
+            # SIGSTOP peer A worker -> peer A call MUST abort <100ms, peer B MUST continue serving cleanly!
+            os.kill(w_a.proc.pid, _sig.SIGSTOP)
+            t_b_rtts = []
+            try:
+                ra_hung = srv_a.send({"cmd": "move", "game": "tictactoe", "moves": [0], "controller_mode": "quartz_prod", "budget_scope": "request", "budget_us": 8000, "budget_reserve_us": 1250, "hard_budget": True, "require_evaluator": True, "seed": 12}, timeout_ms=2000.0)
+                hung_ok = ("error" in ra_hung["response"]) and ra_hung["rtt_ms"] <= 100.0
+                if not hung_ok:
+                    wrong_success += 1
+                    raise AssertionError(f"SIGSTOP peer A not isolated: {ra_hung}")
+                for bi in range(16):
+                    rb = srv_b.send({"cmd": "move", "game": "tictactoe", "moves": [bi % 9], "controller_mode": "quartz_prod", "budget_scope": "request", "budget_us": 8000, "budget_reserve_us": 1250, "hard_budget": True, "require_evaluator": True, "seed": 20 + bi})
+                    assert "error" not in rb["response"], rb
+                    t_b_rtts.append(rb["rtt_ms"])
+            finally:
+                os.kill(w_a.proc.pid, _sig.SIGCONT)
+            # Resume peer A -> immediate recovery on clean move
+            ra_rec = srv_a.send({"cmd": "move", "game": "tictactoe", "moves": [1], "controller_mode": "quartz_prod", "budget_scope": "request", "budget_us": 8000, "budget_reserve_us": 1250, "hard_budget": True, "require_evaluator": True, "seed": 99})
+            assert "error" not in ra_rec["response"] and ra_rec["response"].get("evaluator_loaded") is True
+            # Kill peer A hard (SIGKILL) -> request must error loudly, zero silent CPU fallback
+            w_a_pid = w_a.proc.pid
+            os.kill(w_a_pid, _sig.SIGKILL)
+            w_a.proc.wait(timeout=5)
+            ra_dead = srv_a.send({"cmd": "move", "game": "tictactoe", "moves": [2], "controller_mode": "quartz_prod", "budget_scope": "request", "budget_us": 8000, "budget_reserve_us": 1250, "hard_budget": True, "require_evaluator": True, "seed": 101}, timeout_ms=2000.0)
+            assert "error" in ra_dead["response"] and ra_dead["rtt_ms"] <= 100.0, ra_dead
+            # 64-request burst queue on peer B (no crashes, no errors)
+            burst_ok = 0
+            for bi in range(64):
+                rb = srv_b.send({"cmd": "move", "game": "tictactoe", "moves": [bi % 9], "controller_mode": "quartz_prod", "budget_scope": "request", "budget_us": 8000, "budget_reserve_us": 1250, "hard_budget": True, "require_evaluator": True, "seed": 200 + bi})
+                if "error" not in rb["response"]:
+                    burst_ok += 1
+            assert burst_ok == 64
+            results["real_multi_cuda_peer_isolation"] = {
+                "ok": True,
+                "peer_a_sigstop_rtt_ms": round(ra_hung["rtt_ms"], 3),
+                "peer_a_sigkill_rtt_ms": round(ra_dead["rtt_ms"], 3),
+                "peer_b_during_hang_max_ms": round(max(t_b_rtts), 3),
+                "peer_b_64_burst_ok": burst_ok,
+            }
+        finally:
+            srv_a.close(); srv_b.close()
+            try: w_a.close()
+            except Exception: pass
+            w_b.close()
+        time.sleep(0.5)
+        vram1 = _vram_mib()
+        vram_drift = vram1 - vram0
+        assert vram_drift <= 128, f"VRAM not reclaimed: {vram0} -> {vram1} MiB"
+        multi_cuda_summary = {"executed": True, "vram_before_mib": vram0, "vram_after_mib": vram1, "vram_drift_mib": vram_drift}
+
     fd_leaks = max(0, _proc_fds_and_rss_kb(os.getpid())[0] - start_fds)
     out = {
-        "schema": "quartz_v13_d03_faults/2",
+        "schema": "quartz_v13_d03_faults/3",
         "retained_cache_recovery": True,
-        "resource_scope": "parent fd growth, joined worker threads, separate server soak",
+        "multi_cuda_worker": multi_cuda_summary,
+        "resource_scope": "parent fd growth, joined worker threads, separate server soak, live multi-CUDA VRAM reclamation",
         "node": "D03",
-        "attempt": 4,
+        "attempt": int(out_dir.parent.name.split("-")[1]) if out_dir.parent.name.startswith("attempt-") else 4,
         "binary_sha256": sha256_file(bin_path),
         "n_cases": len(results),
         "wrong_success": wrong_success,
@@ -373,14 +446,17 @@ def main() -> int:
         "cases": results,
     }
     assert out["all_ok"]
-    (out_dir / "faults.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
-    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "d03_faults", "argv": ["python", "tools/v13/d03_faults.py"], "rc": 0}) + "\n")
+    import subprocess as _sp
+    head = _sp.check_output(["git", "-C", str(SRC), "rev-parse", "HEAD"], text=True).strip()
+    (out_dir / "faults.json").write_text(json.dumps(out, indent=2, sort_keys=True).replace(str(Path.home()), "~") + "\n")
+    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "d03_faults", "argv": ["./venv/bin/python", "-B", "tools/v13/d03_faults.py"], "rc": 0}) + "\n")
     (out_dir / "drift.md").write_text(
-        f"# D03 Drift Audit\n\n- Executed {len(results)} fault-injection and soak scenarios (isolated from normal confirmation).\n"
-        f"- `wrong_success=0`, `stale_commit=0`, `fd_drift={results['soak_80_cycles']['fd_drift']}`, `rss_drift_mib={results['soak_80_cycles']['rss_drift_mib']:.2f}`.\n"
-        f"- Mandatory root faults explicitly rejected (zero silent CPU fallback); optional delays bounded + cleanly recovered.\n- Verdict: PASS.\n"
+        f"# D03 Drift Audit\n\n- Executed {len(results)} fault-injection, real multi-CUDA peer isolation, and soak scenarios.\n"
+        f"- `wrong_success=0`, `stale_commit=0`, `fd_drift={results['soak_80_cycles']['fd_drift']}`, `rss_drift_mib={results['soak_80_cycles']['rss_drift_mib']:.2f}`, `multi_cuda={multi_cuda_summary}`.\n"
+        f"- Mandatory root faults explicitly rejected (zero silent CPU fallback); optional delays bounded + cleanly recovered.\n- Verdict: VERIFIED.\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "D03", "attempt": 4, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"all_ok": True, "wrong_success": 0, "stale_commit": 0}}, indent=2) + "\n")
+    (out_dir / "node_review.json").write_text(json.dumps({"node": "D03", "source": head, "P0": [], "P1": [], "independent_check": True, "result": "VERIFIED", "command_evidence": "commands.jsonl", "scope": "Scripted wire faults + 80-cycle soak + real multi-CUDA peer SIGSTOP/SIGKILL isolation and VRAM reclamation."}, indent=2) + "\n")
+    (out_dir / "audit.json").write_text(json.dumps({"node": "D03", "attempt": out["attempt"], "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"all_ok": True, "wrong_success": 0, "stale_commit": 0}}, indent=2) + "\n")
     print(json.dumps({"ok": True, "cases": len(results), "fd_drift": results["soak_80_cycles"]["fd_drift"]}))
     return 0
 

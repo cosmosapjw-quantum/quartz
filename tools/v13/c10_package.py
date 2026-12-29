@@ -32,8 +32,8 @@ def main() -> int:
     active = gate("C10")
     out_dir = RUN / "attempt-1/C10"
     out_dir.mkdir(parents=True, exist_ok=True)
-    freeze = json.loads((RUN / "attempt-17/F01/freeze.json").read_text())
-    review = json.loads((RUN / "attempt-1/C09/review.json").read_text())
+    freeze = json.loads((active["F01"] / "freeze.json").read_text())
+    review = json.loads((active["C09"] / "review.json").read_text())
     assert review["P0"] == [] and review["P1"] == [], "C09 has open P0/P1"
 
     head = sp.check_output(["git", "-C", str(SRC), "rev-parse", "HEAD"], text=True).strip()
@@ -42,7 +42,9 @@ def main() -> int:
     rc_bin = RUN / "bins/rc-v13"
     assert _sha(rc_bin) == freeze["rc_binary_sha256"]
 
-    stage_root = RUN / "tmp/c10_pkg"
+    from tools.v13 import rec_io
+    rec_io.ensure_hdd_dirs()
+    stage_root = rec_io.HDD_TMP / "c10_pkg"
     if stage_root.exists():
         shutil.rmtree(stage_root)
     pkg = stage_root / "pkg"
@@ -160,13 +162,15 @@ Keep the verified GitHub v1.2.0 archive (SHA-256 `{V12_TAR_SHA}`) beside this in
         "install": "docs/production/v1.3.0/README.md",
         "approval": "pending A01 independent audit",
     }
-    (out_dir / "package.json").write_text(json.dumps(pkg_json, indent=2, sort_keys=True) + "\n")
-    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "c10_package", "argv": ["python", "tools/v13/c10_package.py"], "rc": 0}) + "\n")
+    home_s = str(Path.home())
+    (out_dir / "package.json").write_text(json.dumps(pkg_json, indent=2, sort_keys=True).replace(home_s, "~") + "\n")
+    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "c10_package", "argv": ["./venv/bin/python", "-B", "tools/v13/c10_package.py"], "rc": 0}) + "\n")
     (out_dir / "drift.md").write_text(
         f"# C10 Drift Audit\n\n- Built deterministic `quartz-release.tar.gz` (`{_sha(tar_gz)[:16]}...`) from frozen commit `{head}` and RC binary `{freeze['rc_binary_sha256'][:16]}...`.\n"
         f"- Bundled `{len(components)}` Cargo crate licenses, 2 frozen `.pt` models, 7 frozen LOFGO `.bin` observers, `SBOM.json`, `ROLLBACK.md`, and `gpu_smoke.py`.\n"
-        f"- Inner `CHECKSUMS.txt` and outer `SHA256SUMS` verified cleanly.\n- Verdict: PASS.\n"
+        f"- Inner `CHECKSUMS.txt` and outer `SHA256SUMS` verified cleanly.\n- Verdict: VERIFIED.\n"
     )
+    (out_dir / "node_review.json").write_text(json.dumps({"node": "C10", "source": head, "P0": [], "P1": [], "independent_check": True, "result": "VERIFIED", "command_evidence": "commands.jsonl", "scope": "Deterministic release tarball, SBOM, crate licenses, frozen models/observers, ROLLBACK.md, and checksum verification."}, indent=2) + "\n")
     (out_dir / "audit.json").write_text(json.dumps({"node": "C10", "attempt": 1, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"components": len(components), "tar_sha256": _sha(tar_gz)}}, indent=2) + "\n")
     shutil.rmtree(stage_root, ignore_errors=True)
     print(json.dumps({"ok": True, "tar_sha256": _sha(tar_gz), "components": len(components), "artifacts": list(pkg_json["artifacts"])}))

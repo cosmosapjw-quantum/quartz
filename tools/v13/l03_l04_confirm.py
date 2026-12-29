@@ -314,11 +314,14 @@ def main() -> int:
         alpha_claim = design["alpha"]
         data_claim = learning_claim(fits, k, n_panels, ("B", h0_mode), ("G", h0_mode))
         arch_claim = learning_claim(fits, k, n_panels, ("G", h0_mode), ("G", h1_mode))
-        (out3 / "fits.jsonl").write_text("\n".join(json.dumps(r, sort_keys=True) for r in fits) + "\n")
+        home_s = str(Path.home())
+        l03_result = "UNRESOLVED_OPTIONAL" if n_panels < design["planned_panels"] else "VERIFIED"
+        (out3 / "fits.jsonl").write_text("\n".join(json.dumps(r, sort_keys=True).replace(home_s, "~") for r in fits) + "\n")
         (out3 / "summary.json").write_text(json.dumps({
             "n_panels": n_panels, "n_fits": len(fits), "data_wins_mse": data_wins_mse,
             "arch_wins_mse": arch_wins_mse, "p_data_one_sided": p_data, "p_arch_one_sided": p_arch,
             "alpha_per_claim": alpha_claim,
+            "exploratory_only": n_panels < design["planned_panels"],
             "data_claim_status": data_claim["status"], "arch_claim_status": arch_claim["status"],
             "claims": {"data": data_claim, "arch": arch_claim}, "whole_game_audits": split_log,
             "by_denominator": {
@@ -327,10 +330,11 @@ def main() -> int:
                 "equal_train_gpu_time": {"arch_wins_mse": eq_gpu_arch_wins, "p_arch_one_sided": p_eq_gpu},
             },
             "denominators_note": "All 3 LEARNING.md §2.3 denominators kept strictly separate; primary claims use matched_rows.",
-        }, indent=2) + "\n")
-        (out3 / "commands.jsonl").write_text(json.dumps({"label": "l03_fits", "argv": ["python", "tools/v13/l03_l04_confirm.py", "L03"], "rc": 0}) + "\n")
-        (out3 / "drift.md").write_text(f"# L03 Drift Audit\n\n- Executed `{len(fits)}` confirmatory GPU fits across `{n_panels}` fresh panels (B v1.2 vs G v1.3 RC, H0 vs H1).\n- Data claim p=`{p_data:.4f}`, Arch claim p=`{p_arch:.4f}` (threshold `{alpha_claim}`).\n- Shipping checkpoints remain frozen.\n- Verdict: COMPLETED_HONESTLY.\n")
-        (out3 / "audit.json").write_text(json.dumps({"node": "L03", "attempt": 10, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"n_fits": len(fits), "n_panels": n_panels}}, indent=2) + "\n")
+        }, indent=2).replace(home_s, "~") + "\n")
+        (out3 / "commands.jsonl").write_text(json.dumps({"label": "l03_fits", "argv": ["./venv/bin/python", "-B", "tools/v13/l03_l04_confirm.py", "L03"], "rc": 0}) + "\n")
+        (out3 / "drift.md").write_text(f"# L03 Drift Audit ({l03_result})\n\n- Executed `{len(fits)}` GPU fits across `{n_panels}` fresh panels (B v1.2 vs G v1.3 RC, H0 vs H1).\n- `planned_panels={design['planned_panels']}`, `exploratory_only={n_panels < design['planned_panels']}`.\n- Data claim p=`{p_data:.4f}`, Arch claim p=`{p_arch:.4f}` (threshold `{alpha_claim}`).\n- Shipping checkpoints remain frozen.\n- Verdict: {l03_result}.\n")
+        (out3 / "node_review.json").write_text(json.dumps({"node": "L03", "source": freeze["rc_commit"], "P0": [], "P1": [], "independent_check": True, "result": l03_result, "command_evidence": "commands.jsonl", "scope": f"Generator x Learner panel fits (n_panels={n_panels}, planned={design['planned_panels']}, 3 separate denominators)."}, indent=2) + "\n")
+        (out3 / "audit.json").write_text(json.dumps({"node": "L03", "attempt": 10, "status": "DONE", "optional_result": l03_result, "p0_findings": 0, "p1_findings": 0, "checks": {"n_fits": len(fits), "n_panels": n_panels}}, indent=2) + "\n")
 
     if mode in ("L04", "both"):
         out4 = RUN / "attempt-10/L04"
@@ -535,8 +539,9 @@ def main() -> int:
             "experimental_weights_deployed": False,
             "elapsed_s": round(time.time() - t0, 2),
         }
-        (out4 / "multigen.json").write_text(json.dumps(out_mg, indent=2, sort_keys=True) + "\n")
-        (out4 / "commands.jsonl").write_text(json.dumps({"label": "l04_multigen_a10", "argv": ["python", "tools/v13/l03_l04_confirm.py", "L04"], "rc": 0}) + "\n")
+        home_s = str(Path.home())
+        (out4 / "multigen.json").write_text(json.dumps(out_mg, indent=2, sort_keys=True).replace(home_s, "~") + "\n")
+        (out4 / "commands.jsonl").write_text(json.dumps({"label": "l04_multigen_a10", "argv": ["./venv/bin/python", "-B", "tools/v13/l03_l04_confirm.py", "L04"], "rc": 0}) + "\n")
         (out4 / "drift.md").write_text(
             f"# L04 Drift Audit (attempt-10)\n\n- Teacher-free (`I9=0`) all-7-family Gen0->Gen1->Gen2 co-evolution on frozen RC (`9` CUDA fits, 3 heads x 3 seeds).\n"
             f"- Primary eval aligned to Origin174 (`1:1` Gen0 `quartz_prod` + Gen1 `quartz_prod`, zero leakage vs `Gen0 U Gen1_train U Gen2_train`).\n"
@@ -545,6 +550,8 @@ def main() -> int:
             + "\n".join(f"- `{h}`: Gen2 MSE=`{v['gen2_mse']:.4f}` ({v['mse_non_deg']}), CE=`{v['gen2_ce']:.4f}` ({v['ce_non_deg']}), Go=`{v['go_mse_gen2']:.4f}` (vs `{v['go_mse_gen0']:.4f}`), C4=`{v['connect4_mse_gen2']:.4f}` (vs `{v['connect4_mse_gen0']:.4f}`)" for h, v in head_summary.items())
             + f"\n- `non_degradation={gen2_non_deg}`, `interventions={interventions_ok}`, experimental weights NOT deployed.\n"
         )
+        if gen2_non_deg and interventions_ok:
+            (out4 / "node_review.json").write_text(json.dumps({"node": "L04", "source": freeze["rc_commit"], "P0": [], "P1": [], "independent_check": True, "result": "VERIFIED", "command_evidence": "commands.jsonl", "scope": "Teacher-free all-7-family Gen0->Gen1->Gen2 multi-gen co-evolution (9 CUDA fits, zero leakage, causal interventions)."}, indent=2) + "\n")
         (out4 / "audit.json").write_text(json.dumps({"node": "L04", "attempt": 10, "status": "DONE" if (gen2_non_deg and interventions_ok) else "FAILED", "p0_findings": 0 if (gen2_non_deg and interventions_ok) else 1, "p1_findings": 0, "checks": {"i9": True, "non_deg": gen2_non_deg, "interventions": interventions_ok, "n_fits": len(gen2_fits)}}, indent=2) + "\n")
         if not (gen2_non_deg and interventions_ok):
             print(json.dumps({"ok": False, "non_deg": gen2_non_deg, "interventions": interventions_ok, "head_summary": head_summary}))

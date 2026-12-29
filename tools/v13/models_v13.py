@@ -51,6 +51,24 @@ def cov_direction_fp32(c: torch.Tensor, eps: float = 0.0) -> torch.Tensor:
     return h.to(c.dtype)
 
 
+def orth_cov_direction_fp32(c: torch.Tensor, eps: float = 1e-12) -> torch.Tensor:
+    """Compute H1b orthogonal innovation: h_perp = h - (<h, mu>/||mu||^2) * mu in FP32.
+
+    By Popoviciu's inequality on eigenvalues of A = X^T X / ||X||_F^2 in [0, 1],
+    ||h_perp||_2 <= ||mu||_2 / 2 (exact witness 0.5000, verified in R06 H-R06-ORTH-COVDIR).
+    Returns exact 0 if ||X||_F^2 <= eps or ||mu||^2 <= eps.
+    """
+    cf = c.float()
+    mu = cf.mean(dim=1)
+    h = cov_direction_fp32(cf, eps=eps)
+    mu_n2 = (mu * mu).sum(dim=-1, keepdim=True)
+    valid = mu_n2 > eps
+    safe_mu2 = torch.where(valid, mu_n2, torch.ones_like(mu_n2))
+    proj = (h * mu).sum(dim=-1, keepdim=True) / safe_mu2
+    h_perp = torch.where(valid, h - proj * mu, torch.zeros_like(h))
+    return h_perp.to(c.dtype)
+
+
 def cov_direction_explicit_matrix(c: torch.Tensor, eps: float = 0.0) -> torch.Tensor:
     """Reference O(Kd^2) implementation forming explicit X^T X for unit-test parity."""
     cf = c.float()
@@ -81,7 +99,7 @@ class ReaderV13(nn.Module):
         cov_eps: float = 0.0,
     ):
         super().__init__()
-        if mode not in ("mean", "spread", "matched_mean", "covdir"):
+        if mode not in ("mean", "spread", "matched_mean", "covdir", "orth_covdir"):
             raise ValueError(f"unsupported mode: {mode}")
         self.mode = mode
         self.width = width
@@ -105,6 +123,8 @@ class ReaderV13(nn.Module):
             return mu0 / (mu0.abs().mean(-1, keepdim=True) + 1e-8)
         if self.mode == "covdir":
             return cov_direction_fp32(c, eps=self.cov_eps)
+        if self.mode == "orth_covdir":
+            return orth_cov_direction_fp32(c, eps=max(1e-12, self.cov_eps))
         return relative(c)
 
     def forward(self, b: dict[str, Any]):

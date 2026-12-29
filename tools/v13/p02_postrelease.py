@@ -45,8 +45,10 @@ def main() -> int:
     if not (remote_peeled == approval["commit"]):
         raise AssertionError('P02 check line 39')
 
-    dl = RUN / "tmp/p02_download"
-    unpack = RUN / "tmp/p02_unpack"
+    from tools.v13 import rec_io
+    rec_io.ensure_hdd_dirs()
+    dl = rec_io.HDD_TMP / "p02_download"
+    unpack = rec_io.HDD_TMP / "p02_unpack"
     for d in (dl, unpack):
         if d.exists():
             shutil.rmtree(d)
@@ -118,12 +120,13 @@ def main() -> int:
             "switch_sequence_binaries": [x["binary_sha256"] for x in seq],
         }
         (out_dir / "postrelease.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
-        (out_dir / "commands.jsonl").write_text(json.dumps({"label": "p02_postrelease", "argv": ["python", "tools/v13/p02_postrelease.py"], "rc": 0}) + "\n")
+        (out_dir / "commands.jsonl").write_text(json.dumps({"label": "p02_postrelease", "argv": ["./venv/bin/python", "-B", "tools/v13/p02_postrelease.py"], "rc": 0}) + "\n")
         (out_dir / "drift.md").write_text(
             f"# P02 Drift Audit\n\n- Re-downloaded all 5 GitHub Release assets for `{TAG}` ({pub['url']}) into empty dir; byte-identical to approved release.\n"
             f"- Verified outer/inner checksums, `git archive`, `--version` (`{ver_out}`), live dual-model GPU smoke, and `v1.3.0 -> v1.2.0 -> v1.3.0` rollback.\n"
             f"- Status: `RELEASE_VERIFIED`.\n"
         )
+        (out_dir / "node_review.json").write_text(json.dumps({"node": "P02", "source": approval["commit"], "P0": [], "P1": [], "independent_check": True, "result": "VERIFIED", "command_evidence": "commands.jsonl", "scope": "Post-release clean GitHub re-download, checksum verification, git archive match, dual-model GPU smoke, and rollback."}, indent=2) + "\n")
         (out_dir / "audit.json").write_text(json.dumps({"node": "P02", "attempt": 1, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "release_status": "RELEASE_VERIFIED", "url": pub["url"]}, indent=2) + "\n")
         print(json.dumps({"ok": True, "status": "RELEASE_VERIFIED", "url": pub["url"]}))
         return 0

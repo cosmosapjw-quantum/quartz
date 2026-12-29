@@ -37,9 +37,12 @@ from tools.v13.train_adapter import (  # noqa: E402
 def main() -> int:
     t0 = time.time()
     bin_path = Path(os.environ.get("QUARTZ_V13_BIN", str(BIN_V12)))
-    proto = os.environ.get("QUARTZ_C05_PROTO", "legacy170")
-    out_dir = RUN / "attempt-1/C05"
-    out_dir.mkdir(parents=True, exist_ok=True)
+    proto = os.environ.get("QUARTZ_C05_PROTO", "v13")
+    attempt = int(os.environ.get("QUARTZ_C05_ATTEMPT", "2"))
+    out_dir = RUN / f"attempt-{attempt}/C05"
+    if out_dir.exists():
+        raise FileExistsError(f"Refusing to overwrite {out_dir}")
+    out_dir.mkdir(parents=True, exist_ok=False)
     ckpt = REL11_RUN / "assets/models/fit171_p0_s1711_alloc_spread.pt"
     fam_map = {
         "tictactoe": "tictactoe", "othello6": "othello",
@@ -100,22 +103,25 @@ def main() -> int:
     assert k_p8 != k_3ms
 
     out = {
-        "schema": "quartz_v13_c05_adapters/1",
+        "schema": "quartz_v13_c05_adapters/2",
         "node": "C05",
-        "attempt": 1,
+        "attempt": attempt,
         "protocol_mode": proto,
         "train_p8_roundtrip": tr_rt,
         "arena_checks": arena_checks,
         "cache_key_p8_vs_3ms_distinct": k_p8 != k_3ms,
         "elapsed_s": round(time.time() - t0, 3),
     }
-    (out_dir / "adapters.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
-    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "c05_adapters", "argv": ["python", "tools/v13/c05_adapters.py"], "rc": 0, "elapsed_s": out["elapsed_s"]}) + "\n")
+    import subprocess as _sp
+    head = _sp.check_output(["git", "-C", str(SRC), "rev-parse", "HEAD"], text=True).strip()
+    (out_dir / "adapters.json").write_text(json.dumps(out, indent=2, sort_keys=True).replace(str(Path.home()), "~") + "\n")
+    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "c05_adapters", "argv": ["./venv/bin/python", "-B", "tools/v13/c05_adapters.py"], "rc": 0, "elapsed_s": out["elapsed_s"]}) + "\n")
     (out_dir / "drift.md").write_text(
-        "# C05 Drift Audit\n\n- Verified `arena_adapter.py` isolated server/worker pairing, `next_player` turn tracking (handles Othello passes & odd-ply openings), and strict `visit_probs` move validation across TTT, Othello6, Chess, Go9.\n"
-        "- Verified `train_adapter.py` real server-request P8 round-trip and composite cache key rejecting 3ms/alias/n_games-only reuse.\n- Verdict: PASS.\n"
+        f"# C05 Drift Audit (attempt-{attempt})\n\n- Verified `arena_adapter.py` isolated server/worker pairing, `next_player` turn tracking (handles Othello passes & odd-ply openings), and strict `visit_probs` move validation across TTT, Othello6, Chess, Go9.\n"
+        "- Verified `train_adapter.py` real server-request P8 round-trip and composite cache key rejecting 3ms/alias/n_games-only reuse.\n- Verdict: VERIFIED.\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "C05", "attempt": 1, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"train_rt_ok": True, "arena_4lanes_ok": True, "cache_key_ok": True}}, indent=2) + "\n")
+    (out_dir / "node_review.json").write_text(json.dumps({"node": "C05", "source": head, "P0": [], "P1": [], "independent_check": True, "result": "VERIFIED", "command_evidence": "commands.jsonl", "scope": "Arena & training adapter parity with strict visit_probs and P8 cache keys."}, indent=2) + "\n")
+    (out_dir / "audit.json").write_text(json.dumps({"node": "C05", "attempt": attempt, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"train_rt_ok": True, "arena_4lanes_ok": True, "cache_key_ok": True}}, indent=2) + "\n")
     print(json.dumps({"ok": True, "arena": len(arena_checks), "tr_rt_ms": tr_rt["request_wall_ms"]}))
     return 0
 

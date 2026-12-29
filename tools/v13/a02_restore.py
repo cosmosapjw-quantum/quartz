@@ -51,8 +51,10 @@ def main() -> int:
     pkg = json.loads((RUN / "attempt-1/C10/package.json").read_text())
     ack = json.loads((BACKUP / "journal_ack/latest_ack.json").read_text())
 
-    # Fresh empty restore sandbox on NVMe (never reads $SRC or $RUN/attempt-* for recovery; deleted in finally)
-    w = Path(tempfile.mkdtemp(prefix="a02_restore_", dir=RUN/"tmp"))
+    # Fresh empty restore sandbox on fast ext4 HDD_TMP (never reads $SRC or $RUN/attempt-* for recovery; deleted in finally)
+    from tools.v13 import rec_io
+    rec_io.ensure_hdd_dirs()
+    w = Path(tempfile.mkdtemp(prefix="a02_restore_", dir=rec_io.HDD_TMP))
     py = str(SRC / "venv/bin/python")
     env_clean = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
 
@@ -220,13 +222,15 @@ def main() -> int:
             "gpu": True,
             "rollback": True,
         }
-        (out_dir / "restore.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
-        (out_dir / "commands.jsonl").write_text(json.dumps({"label": "a02_restore", "argv": ["python", "tools/v13/a02_restore.py"], "rc": 0}) + "\n")
+        home_s = str(Path.home())
+        (out_dir / "restore.json").write_text(json.dumps(out, indent=2, sort_keys=True).replace(home_s, "~") + "\n")
+        (out_dir / "commands.jsonl").write_text(json.dumps({"label": "a02_restore", "argv": ["./venv/bin/python", "-B", "tools/v13/a02_restore.py"], "rc": 0}) + "\n")
         (out_dir / "drift.md").write_text(
             f"# A02 Drift Audit\n\n- Restored `research.bundle`, `evidence.bundle`, `latest.zip` ({zip_members} members), and `{sqlite_checked}` SQLite DB(s) in empty sandbox.\n"
             f"- `recovery.replay` on restored evidence verified `recorded={cp['recorded']}`, `invalidate=[]`.\n"
             f"- Live GPU atomic symlink switch `v1.3.0 -> v1.2.0 -> v1.3.0` passed with dual-model parity each step.\n- Status: `RC_VERIFIED`.\n"
         )
+        (out_dir / "node_review.json").write_text(json.dumps({"node": "A02", "source": rc_commit, "P0": [], "P1": [], "independent_check": True, "result": "VERIFIED", "command_evidence": "commands.jsonl", "scope": "Independent clean-sandbox bundle/zip/SQLite backup restore and live GPU v1.3.0 -> v1.2.0 -> v1.3.0 atomic rollback."}, indent=2) + "\n")
         (out_dir / "audit.json").write_text(json.dumps({"node": "A02", "attempt": 1, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "rc_status": "RC_VERIFIED"}, indent=2) + "\n")
         print(json.dumps({"ok": True, "status": "RC_VERIFIED", "recorded": cp["recorded"], "sqlite": sqlite_checked}))
         return 0

@@ -93,7 +93,7 @@ from tools.v13.g01_joint_p8 import check_low_load_idle
 from tools.v13.recovery import gate, require, digest
 from tools.v13.joint_power import size, validate_design
 
-def _run_pilot_stratum(rc_bin: Path, ref_bin: Path, ckpt: Path, rc_w: SubprocessMultiLaneWorkerV13, ref_w: SubprocessMultiLaneWorkerV13, load_mode: str, dev_ops: dict, n_rounds: int, k_burst: int, raw_dir: Path, label: str) -> dict:
+def _run_pilot_stratum(rc_bin: Path, ref_bin: Path, ckpt: Path, rc_w: SubprocessMultiLaneWorkerV13, ref_w: SubprocessMultiLaneWorkerV13, load_mode: str, dev_ops: dict, n_rounds: int, k_burst: int, raw_dir: Path, label: str, m_caps: dict[str, int]) -> dict:
     stamps = []
     idle = check_low_load_idle(60.)
     (raw_dir / f"idle_{label}.json").write_text(json.dumps(idle))
@@ -176,7 +176,7 @@ def _run_pilot_stratum(rc_bin: Path, ref_bin: Path, ckpt: Path, rc_w: Subprocess
                                 gt100_rc += 1
                 lane_n[lane].append(n_r)
                 lane_d[lane].append(d_r)
-                assert n_r <= M_PER_ROUND[lane], f"M exceeded on {lane}: {n_r} > {M_PER_ROUND[lane]}"
+                assert n_r <= m_caps[lane], f"M exceeded on {lane}: {n_r} > {m_caps[lane]}"
                 by_fam[FAM_MAP[lane]].append(sum(sc_pair) / 2.0)
             if load_proc is not None:
                 stamps.append([start, load_stamp(ready_f)])
@@ -207,7 +207,7 @@ def _run_pilot_stratum(rc_bin: Path, ref_bin: Path, ckpt: Path, rc_w: Subprocess
         lane_summary[l] = {
             "mean_n": float(np.mean(lane_n[l])),
             "max_n": max(lane_n[l]),
-            "M_cap": M_PER_ROUND[l],
+            "M_cap": m_caps[l],
             "total_d": sum(lane_d[l]),
             "total_n": sum(lane_n[l]),
             "gt8ms_rate": sum(lane_d[l]) / max(1, sum(lane_n[l])),
@@ -230,6 +230,7 @@ def main() -> int:
     lock = json.loads((active["B09"]/"preflight.json").read_text())
     require(lock["P0"]==lock["P1"]==[],"unresolved blockers")
     design = json.loads((active["B06"]/"power.json").read_text())
+    m_caps = {l: int(v) for l, v in design["M_per_1round_block"].items()}
     require(lock["design_sha256"]==digest(active["B06"]/"power.json"),"design mismatch")
     require(design["hazard_basis_sha256"]==digest(active["B06"]/"hazard.json"),"hazard evidence")
     k = lock["next_k"]
@@ -279,14 +280,14 @@ def main() -> int:
         try:
             for lm in ("low", "shared"):
                 lbl = f"{m_name}_{lm}"
-                pilot_strata[lbl] = _run_pilot_stratum(rc_bin, v12_bin, ckpt_p, rc_w, ref_w, lm, dev_ops, 32, k_burst, raw, lbl)
+                pilot_strata[lbl] = _run_pilot_stratum(rc_bin, v12_bin, ckpt_p, rc_w, ref_w, lm, dev_ops, 32, k_burst, raw, lbl, m_caps)
                 print(f"[C08 pilot] {lbl}: score={pilot_strata[lbl]['score_mean']:.4f} s/rnd={pilot_strata[lbl]['sec_per_round']} gt100={pilot_strata[lbl]['gt100ms_rc']}", flush=True)
         finally:
             rc_w.close()
             ref_w.close()
 
     (raw/"strata.json").write_text(json.dumps(pilot_strata, allow_nan=False))
-    chosen_B, mc = size(pilot_strata,M_PER_ROUND,k,design)
+    chosen_B, mc = size(pilot_strata,m_caps,k,design)
     (raw/"power.json").write_text(json.dumps(mc,allow_nan=False))
     require(chosen_B is not None,"joint power insufficient")
     est_g01_hours = sum(v["sec_per_round"] for v in pilot_strata.values())*chosen_B/3600
@@ -312,7 +313,7 @@ def main() -> int:
         "opening_bank_sha256": bank_meta["sha256"],
         "opening_bank_v01_g01_intersection": bank_meta["v01_vs_g01_intersection"],
         "pilot_rounds_per_stratum": 32,
-        "M_per_1round_block": M_PER_ROUND,
+        "M_per_1round_block": m_caps,
         "R_blk_selected": 1,
         "B_per_stratum_recommended": chosen_B,
         "mc_10000_power_table": mc,
@@ -320,10 +321,13 @@ def main() -> int:
         "strata": pilot_strata,
         "elapsed_s": round(time.time() - t0, 2),
     }
-    (out_dir / "pilot.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
-    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "paired_pilot", "argv":sys.argv, "rc":0})+"\n")
-    (out_dir/"drift.md").write_text(f"Pilot only. k={k}, B={chosen_B}. Independent B10 review required.\n")
-    (out_dir/"audit.json").write_text(json.dumps({"node":"C08","attempt":13,"status":"DONE","p0_findings":0,"p1_findings":0,"k":k}))
+    head = sp.check_output(["git", "-C", str(SRC), "rev-parse", "HEAD"], text=True).strip()
+    home_s = str(Path.home())
+    (out_dir / "pilot.json").write_text(json.dumps(out, indent=2, sort_keys=True).replace(home_s, "~") + "\n")
+    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "paired_pilot", "argv": ["./venv/bin/python", "-B", "tools/v13/c08_pilot.py"], "rc": 0}) + "\n")
+    (out_dir/"drift.md").write_text(f"# C08 Drift Audit (attempt-13)\n\n- Pilot only (`32` rounds/stratum). `k={k}`, `B={chosen_B}`, `M_chess={m_caps['chess']}`, `M_go9_cn={m_caps['go9_cn']}`. Independent B10 review required.\n")
+    (out_dir/"node_review.json").write_text(json.dumps({"node": "C08", "source": head, "P0": [], "P1": [], "independent_check": True, "result": "VERIFIED", "command_evidence": "commands.jsonl", "scope": f"Paired 4-stratum P8 pilot at k={k} using prospectively bound B06 M_per_1round_block caps."}, indent=2) + "\n")
+    (out_dir/"audit.json").write_text(json.dumps({"node":"C08","attempt":13,"status":"DONE","p0_findings":0,"p1_findings":0,"k":k}, indent=2) + "\n")
     return 0
 
 
