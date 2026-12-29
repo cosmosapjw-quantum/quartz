@@ -19,7 +19,9 @@ import math
 import random
 import sys
 import time
-from collections import Counter, defaultdict
+from collections import defaultdict
+from fractions import Fraction
+import os
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parents[2]
@@ -29,14 +31,17 @@ EV12 = Path.home() / "quantum/research/quartz_v12_convergence_evidence_20261215"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from tools.quartz174.mutate import compute_clone_normalized_mathharness_weights  # noqa: E402
-
-
 def largest_remainder_seats(weights: dict[str, float], total: int, ensure_min_one: bool = True) -> dict[str, int]:
     ops = sorted(weights.keys())
+    if not ops or total < 0 or any(w < 0 or not math.isfinite(w) for w in weights.values()):
+        raise ValueError("bad proposal weights or budget")
+    if ensure_min_one and total < len(ops):
+        raise ValueError("insufficient proposal seats")
     seats = {k: 1 for k in ops} if (ensure_min_one and total >= len(ops)) else {k: 0 for k in ops}
     rem_budget = total - sum(seats.values())
-    w_sum = sum(weights.values())
+    w_sum = math.fsum(weights.values())
+    if w_sum <= 0:
+        raise ValueError("empty proposal mass")
     exact = {k: rem_budget * (weights[k] / w_sum) for k in ops}
     for k in ops:
         seats[k] += int(math.floor(exact[k]))
@@ -44,69 +49,83 @@ def largest_remainder_seats(weights: dict[str, float], total: int, ensure_min_on
     order = sorted(ops, key=lambda k: (exact[k] - math.floor(exact[k]), k), reverse=True)
     for k in order[:leftover]:
         seats[k] += 1
-    assert sum(seats.values()) == total
+    if sum(seats.values()) != total:
+        raise ValueError("allocation drift")
     return seats
 
 
 def paired_sign_weights(rows: list[dict], withdrawn_ids: set[str]) -> tuple[dict[str, float], dict]:
-    """Group by distinct physical signature (alias-deduplicated), exclude teacher_transfer & withdrawals,
-    compute m = (w + 1) / (w + l + 2) per operator."""
-    by_sig: dict[str, dict] = {}
-    excluded_teacher = 0
-    excluded_withdrawn = 0
-    for r in rows:
-        op = str(r.get("operator", ""))
+    """One physical vote split equally over its distinct eligible mechanisms.
+
+    The credit is exploratory.  An alias cannot multiply a vote. Conflicting
+    measurements require a more precise experiment identity, never first-wins.
+    Withdrawal of an identified measurement also removes its aliases.
+    """
+    banned = {r["signature"] for r in rows if r.get("operator") != "teacher_transfer"
+              and (str(r.get("id", "")) in withdrawn_ids or r["signature"] in withdrawn_ids)}
+    groups, effects = defaultdict(set), {}
+    teacher = withdrawn = 0
+    for row in rows:
+        sig, op = row["signature"], row["operator"]
         if op == "teacher_transfer":
-            excluded_teacher += 1
+            teacher += 1
             continue
-        rid = str(r.get("id", r.get("signature", "")))
-        if rid in withdrawn_ids:
-            excluded_withdrawn += 1
+        if sig in banned:
+            withdrawn += 1
             continue
-        sig = str(r["signature"])
-        if sig not in by_sig:
-            by_sig[sig] = {"operator": op, "gain": float(r.get("gain", 0.0)), "us": float(r.get("us", 0.0))}
-    counts = defaultdict(lambda: {"w": 0, "l": 0, "t": 0, "mean_gain": [], "mean_us": []})
-    for info in by_sig.values():
-        op = info["operator"]
-        g = info["gain"]
-        if g > 1e-9:
-            counts[op]["w"] += 1
-        elif g < -1e-9:
-            counts[op]["l"] += 1
-        else:
-            counts[op]["t"] += 1
-        counts[op]["mean_gain"].append(g)
-        counts[op]["mean_us"].append(info["us"])
-    raw_m = {op: (c["w"] + 1.0) / (c["w"] + c["l"] + 2.0) for op, c in sorted(counts.items())}
-    tot = sum(raw_m.values())
-    norm_w = {op: v / tot for op, v in raw_m.items()}
-    detail = {
-        op: {
-            "w": c["w"], "l": c["l"], "t": c["t"],
-            "m_raw": raw_m[op],
-            "weight": norm_w[op],
-            "mean_gain": sum(c["mean_gain"]) / len(c["mean_gain"]),
-            "mean_us": sum(c["mean_us"]) / len(c["mean_us"]),
-        }
-        for op, c in sorted(counts.items())
-    }
-    return norm_w, {
-        "distinct_physical_sigs": len(by_sig),
-        "excluded_teacher_rows": excluded_teacher,
-        "excluded_withdrawn_rows": excluded_withdrawn,
-        "per_operator": detail,
+        gain, cost = float(row["gain"]), float(row["us"])
+        if not sig or not op or not math.isfinite(gain) or not math.isfinite(cost) or cost < 0:
+            raise ValueError("invalid M01 measurement")
+        if effects.setdefault(sig, (gain, cost)) != (gain, cost):
+            raise ValueError(f"conflicting alias for {sig}")
+        groups[sig].add(op)
+    if not groups:
+        raise ValueError("no eligible physical evidence")
+
+    votes = defaultdict(lambda: dict.fromkeys(("w", "l", "t"), Fraction(0)))
+    sums = defaultdict(lambda: [0., 0.])
+    for sig in sorted(groups):
+        gain, cost = effects[sig]
+        share = Fraction(1, len(groups[sig]))
+        kind = "w" if gain > 0 else "l" if gain < 0 else "t"
+        for op in sorted(groups[sig]):
+            votes[op][kind] += share
+            sums[op][0] += float(share) * gain
+            sums[op][1] += float(share) * cost
+    charge = sum(sum(v.values()) for v in votes.values())
+    if charge != len(groups):
+        raise ValueError("physical mass drift")
+    scores = {k: (v["w"] + 1) / (v["w"] + v["l"] + 2) for k, v in sorted(votes.items())}
+    z = sum(scores.values())
+    weights = {k: float(score/z) for k, score in scores.items()}
+    details = {}
+    for k in weights:
+        n = float(sum(votes[k].values()))
+        details[k] = dict(**{kind: float(v) for kind, v in votes[k].items()},
+                          m_raw=float(scores[k]), weight=weights[k],
+                          mean_gain=sums[k][0]/n, mean_us=sums[k][1]/n)
+    return weights, {
+        "distinct_physical_sigs": len(groups), "physical_mass": int(charge),
+        "multi_operator_sigs": sum(len(g)>1 for g in groups.values()),
+        "excluded_teacher_rows": teacher, "excluded_withdrawn_rows": withdrawn,
+        "credit": "one_per_signature_split_equally_over_distinct_operators",
+        "per_operator": details,
     }
 
 
 def main() -> int:
+    from tools.quartz174.mutate import compute_clone_normalized_mathharness_weights
     t0 = time.time()
-    out_dir = RUN / "attempt-1/M01"
-    out_dir.mkdir(parents=True, exist_ok=True)
+    attempt = int(os.environ["QUARTZ_M01_ATTEMPT"])
+    if attempt < 2:
+        raise ValueError("M01 requires fresh attempt")
+    out_dir = RUN / f"attempt-{attempt}/M01"
+    out_dir.mkdir(parents=True, exist_ok=False)
     rows = [json.loads(l) for l in (DOC173 / "descendants173.jsonl").read_text().splitlines() if l.strip()]
-    assert len(rows) == 1392
+    if len(rows) != 1392:
+        raise ValueError("invalid M01 source count")
 
-    # Idempotent withdrawal replay (C14 x2 + M03 29e139cb)
+    # Legacy key filter. Matching counts are reported, never infer withdrawal coverage.
     withdrawn = {"C14", "c14", "c14_vs_v110", "29e139cb"}
     old_res = compute_clone_normalized_mathharness_weights(convergence=False)
     conv_res = compute_clone_normalized_mathharness_weights(convergence=True)
@@ -114,7 +133,11 @@ def main() -> int:
     # Check idempotence: duplicating rows & re-applying withdrawals yields identical weights!
     w_sign_dup, _ = paired_sign_weights(rows + rows[:200], withdrawn | {"C14"})
     max_idem_drift = max(abs(w_sign[k] - w_sign_dup[k]) for k in w_sign)
-    assert max_idem_drift < 1e-12, max_idem_drift
+    shuffled = list(rows)
+    random.Random(20261229).shuffle(shuffled)
+    if max_idem_drift or any(paired_sign_weights(x, withdrawn) != (w_sign, sign_meta)
+                              for x in (rows[::-1], shuffled)):
+        raise RuntimeError("alias or order sensitivity")
 
     ops = sorted(w_sign.keys())
     w_uniform = {k: 1.0 / len(ops) for k in ops}
@@ -129,12 +152,16 @@ def main() -> int:
     v12_w_note = sorted(p.name for p in v12_hist_w.iterdir()) if v12_hist_w.is_dir() else []
 
     out = {
-        "schema": "quartz_v13_m01_weights/1",
+        "schema": "quartz_v13_m01_weights/2",
         "node": "M01",
-        "attempt": 1,
+        "attempt": attempt,
         "rules_total": len(rows),
         "confirmation_data_read": False,
-        "withdrawals_replayed": sorted(withdrawn),
+        "withdrawal_keys_applied": sorted(withdrawn),
+        "replay_idempotent": True, "permutation_invariant": True,
+        "source_sha256": hashlib.sha256((DOC173 / "descendants173.jsonl").read_bytes()).hexdigest(),
+        "matched_allocation_differs": seats["v13_paired_sign"] != seats["uniform"],
+        "downstream_effect": "UNRESOLVED",
         "idempotence_max_drift": max_idem_drift,
         "v12_frozen_weights_incl_teacher": old_res["clone_normalized_weights"],
         "v12_convergence_replay_weights": conv_res["clone_normalized_weights"],
@@ -151,16 +178,16 @@ def main() -> int:
         "elapsed_s": round(time.time() - t0, 3),
     }
     (out_dir / "weights.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
-    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "m01_mathharness", "argv": ["python", "tools/v13/mathharness_v13.py"], "rc": 0}) + "\n")
+    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "m01_mathharness", "argv": ["python", "tools/v13/mathharness_v13.py"], "rc": 2}) + "\n")
     (out_dir / "drift.md").write_text(
         f"# M01 Drift Audit\n\n- Fixed `F-R02-1` (`us/400.0` cost key) and `F-R02-2` (excluded {sign_meta['excluded_teacher_rows']} `teacher_transfer` rows under `I9`).\n"
         f"- Verified alias-dedup + withdrawal replay idempotence (`max_drift={max_idem_drift:.2e}`).\n"
         f"- Paired-sign mass `m=(w+1)/(w+l+2)` keeps negative evidence and reserves >=1 seat per unused operator via largest-remainder.\n"
-        f"- Zero confirmation data read.\n- Verdict: PASS.\n"
+        f"- Zero confirmation data read.\n- Verdict: HOLD. Proposal effect and physical withdrawal coverage need new evidence.\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "M01", "attempt": 1, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"idempotent": True, "teacher_excluded": sign_meta["excluded_teacher_rows"] == 309, "no_confirm_data": True}}, indent=2) + "\n")
-    print(json.dumps({"ok": True, "excluded_teacher": sign_meta["excluded_teacher_rows"], "distinct_sigs": sign_meta["distinct_physical_sigs"], "top_v13": out["ranks"]["v13_paired_sign"][:3]}))
-    return 0
+    (out_dir / "audit.json").write_text(json.dumps({"node": "M01", "attempt": attempt, "status": "HOLD", "p0_findings": 0, "p1_findings": 1, "checks": {"idempotent": True, "teacher_excluded": sign_meta["excluded_teacher_rows"] == 309, "no_confirm_data": True}}, indent=2) + "\n")
+    print(json.dumps({"status": "HOLD", "excluded_teacher": sign_meta["excluded_teacher_rows"], "distinct_sigs": sign_meta["distinct_physical_sigs"], "top_v13": out["ranks"]["v13_paired_sign"][:3]}))
+    return 2
 
 
 if __name__ == "__main__":

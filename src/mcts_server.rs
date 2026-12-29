@@ -3961,7 +3961,7 @@ fn mlock_server_vmas_best_effort(max_mib: usize) {
     }
     let mut cur_locked_kb: usize = vmas.iter().map(|v| v.4).sum();
     vmas.sort_by(|a, b| b.5.cmp(&a.5).then_with(|| b.3.cmp(&a.3)));
-    for (lo, sz_b, sz_kb, _rss, lck, _is_priv) in vmas {
+    for (lo, sz_b, sz_kb, rss, lck, is_priv) in vmas {
         if lck >= sz_kb {
             continue;
         }
@@ -3969,9 +3969,18 @@ fn mlock_server_vmas_best_effort(max_mib: usize) {
         if cur_locked_kb.saturating_add(need_kb) > cap_kb {
             continue;
         }
-        // SAFETY: `lo` and `sz_b` come from `/proc/self/smaps` of the current single-threaded server loop;
-        // `mlock` only pins already-mapped pages in RAM and does not alter memory contents or permissions.
-        if unsafe { libc::mlock(lo as *const libc::c_void, sz_b) } == 0 {
+        // SAFETY: The current process owns these VMAs. Do not populate unused
+        // capacity in sparse writable mappings just to pin their resident pages.
+        // Linux mlock2(MLOCK_ONFAULT) still charges the entire range to the cap.
+        // A failed best-effort pin must not fall back to faulting in cold pages.
+        let locked = unsafe {
+            if is_priv && rss < sz_kb {
+                libc::syscall(libc::SYS_mlock2, lo as *const libc::c_void, sz_b, 1u32) == 0
+            } else {
+                libc::mlock(lo as *const libc::c_void, sz_b) == 0
+            }
+        };
+        if locked {
             cur_locked_kb += need_kb;
         }
     }
@@ -4235,6 +4244,14 @@ pub fn serve() {
             }
             other => server_err_json("unknown_cmd", &format!("unknown cmd: {}", other)),
         };
+        // configure_prod acknowledges a server ready for the next request.
+        if mlock_server_enabled
+            && parsed_obj.get("cmd").and_then(|v| v.as_str()) == Some("configure_prod")
+            && parsed_obj.get("lane").and_then(|v| v.as_str()).is_some()
+        {
+            mlock_server_vmas_best_effort(64);
+            mlock_moves_done = 0;
+        }
         {
             let mut out = io::stdout().lock();
             let _ = writeln!(out, "{}", resp);
@@ -4242,10 +4259,6 @@ pub fn serve() {
         }
         if mlock_server_enabled {
             match parsed_obj.get("cmd").and_then(|v| v.as_str()) {
-                Some("configure_prod") if parsed_obj.get("lane").and_then(|v| v.as_str()).is_some() => {
-                    mlock_server_vmas_best_effort(64);
-                    mlock_moves_done = 0;
-                }
                 Some("move" | "search") if mlock_moves_done < 2 => {
                     mlock_moves_done += 1;
                     mlock_server_vmas_best_effort(64);

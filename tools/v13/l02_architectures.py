@@ -29,7 +29,6 @@ import gzip
 import hashlib
 import json
 import os
-import random
 import subprocess as sp
 import sys
 import tempfile
@@ -45,7 +44,7 @@ SRC = Path(__file__).resolve().parents[2]
 RUN = Path.home() / "quantum/research/quartz_v13_20261220_run"
 RUN12 = Path.home() / "quantum/research/quartz_v12_convergence_20261215_run"
 ASSETS = Path.home() / "quantum/research/quartz_v110_release_20261215_run/assets"
-EXT_L02 = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/L02_a4")
+EXT_L02 = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/L02_a5")
 DOC168 = SRC / "docs/research/quartz_origin168_switch_20261212"
 DOC169 = SRC / "docs/research/quartz_origin169_option_20261212"
 for p in (SRC, DOC168, DOC169):
@@ -53,10 +52,12 @@ for p in (SRC, DOC168, DOC169):
         sys.path.insert(0, str(p))
 
 from model168 import batch as build_batch, contrast, take  # noqa: E402
-from tools.quartz174.split import symmetry_orbit_key_v174  # noqa: E402
+from tools.quartz174 import split as sp174
+from tools.quartz174.split import symmetry_orbit_key_v174
+from tools.v13.learning_guard import (Exclusion, LearningHold, balanced_eval,
+                                      evaluation_weights, flatten, opening_pools, sample_pool)  # noqa: E402
 from tools.v13.client_v13 import PersistentServerV13  # noqa: E402
 from tools.v13.models_v13 import ReaderV13, cov_direction_explicit_matrix, cov_direction_fp32  # noqa: E402
-from tools.v13.train_adapter import check_ce_normalization, exact_rules_state_key, split_whole_games_disjoint  # noqa: E402
 from tools.v13.worker_v13 import DEFAULT_BATCH_TIERS_173, SocketGpuServerV13, load_checkpoint_file, load_sample_item, make_worker173, sha256_file  # noqa: E402
 
 ALL_LANES = (
@@ -270,15 +271,33 @@ def generate_p8_selfplay_panel(
     cache_p = out_dir / f"p{panel_idx}_{arm_tag}.jsonl.gz"
     meta_p = out_dir / f"p{panel_idx}_{arm_tag}.meta.json"
     expected_bin_sha = sha256_file(bin_path)
+    if not openings_override or set(openings_override) != set(ALL_LANES):
+        raise LearningHold("explicit partition required for all lanes")
+    observer_hashes = {
+        fam: sha256_file(ASSETS / "observers" / f"obs_lofgo_no_{fam}_plastic_ctm.bin")
+        for fam in ALL_FAMILIES
+    } if obs_kind != "stat" else {}
+    # Reserve a fresh seed namespace for the corrected split. Paired arms
+    # provide the same base seed and panel ID by design.
+    base_seed += 20_000_000
+    contract = {
+        "version": 2, "panel": panel_idx, "arm": arm_tag, "seed": base_seed,
+        "protocol": proto_mode, "controller": ctrl_mode, "observer": obs_kind,
+        "observer_hashes": observer_hashes, "worker": sha256_file(SRC / "tools/v13/worker_v13.py"),
+        "generator": sha256_file(Path(__file__)), "hard_budget": True,
+    }
     override_sha = (
         hashlib.sha256(json.dumps(openings_override, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
         if openings_override is not None
         else None
     )
+    if cache_p.exists() != meta_p.exists():
+        raise LearningHold(f"incomplete panel, preserve for audit: {cache_p.name}")
     if cache_p.is_file() and meta_p.is_file():
         meta = json.loads(meta_p.read_text())
         if (
             meta.get("binary_sha256") == expected_bin_sha
+            and meta.get("contract") == contract
             and meta.get("ckpt_sha256") == ckpt_sha
             and meta.get("n_games_per_lane") == n_games
             and meta.get("budget_scope") == "request"
@@ -287,15 +306,8 @@ def generate_p8_selfplay_panel(
             and meta.get("openings_override_sha256") == override_sha
             and meta.get("data_sha256") == sha256_file(cache_p)
         ):
-            games_by_lane: dict[str, list[list[dict[str, Any]]]] = defaultdict(list)
-            cur_g: dict[tuple[str, int], list[dict[str, Any]]] = defaultdict(list)
-            with gzip.open(cache_p, "rt", encoding="utf-8") as fh:
-                for line in fh:
-                    r = json.loads(line)
-                    cur_g[(r["lane"], int(r["game_id"]))].append(r)
-            for (l, _gid), rows in cur_g.items():
-                games_by_lane[l].append(rows)
-            return dict(games_by_lane), meta
+            return load_panel_gz(cache_p), meta
+        raise LearningHold(f"panel mismatch, preserve for audit: {cache_p.name}")
 
     games_by_lane = {}
     t_gen0 = time.monotonic()
@@ -324,28 +336,22 @@ def generate_p8_selfplay_panel(
                     "require_evaluator": True, "clear_cache": True,
                 })["response"]
                 assert cfg.get("configured") is True, cfg
-                if openings_override and lane in openings_override:
-                    openings = list(openings_override[lane])
-                    assert len(openings) == n_games, (lane, len(openings), n_games)
-                else:
-                    ops_resp = srv.send({"cmd": "sample_openings", "lane": lane, "n_pairs": n_games, "seed": base_seed + panel_idx * 1000 + li})["response"]
-                    openings = ops_resp["openings"]
+                openings = list(openings_override[lane])
+                if len(openings) != n_games:
+                    raise LearningHold(f"{lane}: incorrect opening count")
                 # Warmup 2 moves
                 for w in range(2):
                     srv.send({"cmd": "configure_prod", "clear_cache": True})
                     srv.send({"cmd": "move", "game": lane, "moves": [], "controller_mode": ctrl_mode, "budget_scope": "request", "budget_us": 8000, "budget_reserve_us": 1250, "hard_budget": True, "require_evaluator": True, "seed": 8000 + w})
-                # Pre-resolve opening indices by playing sample moves via server legal probe
+                lane_start = time.monotonic()
                 for gid, op in enumerate(openings):
                     srv.send({"cmd": "configure_prod", "clear_cache": True})
                     moves = list(op["moves"])
-                    indices: list[int] = []
-                    # Convert chess opening UCI strings if needed using server or skip opening prefix for chess planes
-                    if lane == "chess" and moves:
-                        # Use empty start for chess so exact indices align with PlanesEncoder (zero string-UCI mismatch)
-                        moves = []
-                    elif lane != "chess":
-                        indices = [int(m) for m in moves]
+                    indices = list(op["indices"])
                     state = pos_enc.read(lane, indices)
+                    if (len(moves) != len(indices) or not indices or
+                            symmetry_orbit_key_v174(lane, state)[2] != op["opening_hash"]):
+                        raise LearningHold(f"{lane}: opening replay mismatch")
                     hist = []
                     cap = SELFPLAY_MAX_PLIES[lane]
                     while not state["finished"] and state["legal"] and len(moves) < cap:
@@ -358,15 +364,19 @@ def generate_p8_selfplay_panel(
                         r = res["response"]
                         if "error" in r:
                             raise RuntimeError(f"L02 selfplay err arm={arm_tag} lane={lane} g={gid}: {r}")
-                        assert r["budget_scope"] == "request" and r["budget_us"] == 8000 and r["budget_reserve_us"] == 1250
-                        assert r["evaluator_sha256"] == ckpt_sha and r["clock"] == "wall"
+                        if (r["budget_scope"] != "request" or r["budget_us"] != 8000
+                                or r["budget_reserve_us"] != 1250 or r["clock"] != "wall"
+                                or r["evaluator_sha256"] != ckpt_sha or r["chosen_idx"] not in state["legal"]
+                                or (obs_kind != "stat" and r["observer_sha256"] != observer_hashes[fam])):
+                            raise LearningHold(f"{lane}: incompatible P8 response")
                         p8_verified += 1
                         max_rtt_ms = max(max_rtt_ms, res["rtt_ms"])
                         vp = r.get("visit_probs", [])
                         if not vp:
-                            break
+                            raise LearningHold(f"{lane}: missing policy target")
                         hist.append({
                             "lane": lane, "game_id": gid, "ply": len(moves), "player": state["player"],
+                            "move_indices": list(indices), "chosen_idx": r["chosen_idx"],
                             "legal": state["legal"], "n_actions": state["n_actions"], "planes": state["planes"],
                             "visit_probs": vp, "opening_hash": op["opening_hash"], "arm": arm_tag, "panel": panel_idx,
                         })
@@ -377,7 +387,9 @@ def generate_p8_selfplay_panel(
                     if hist:
                         fin = bool(state["finished"] or not state["legal"])
                         op1 = float(state["outcome_p1"]) if state["finished"] else 0.0
+                        elapsed = time.monotonic() - lane_start
                         for row in hist:
+                            row["lane_elapsed_s"] = elapsed
                             z = op1 * float(row["player"]) if fin else 0.0
                             row["finished"] = fin
                             row["z"] = z
@@ -394,6 +406,8 @@ def generate_p8_selfplay_panel(
                 if gc_was_enabled:
                     gc.enable()
                 gc.collect()
+        if len(lane_games) != n_games:
+            raise LearningHold(f"{lane}: incomplete generated panel")
         games_by_lane[lane] = lane_games
 
     with gzip.open(cache_p, "wt", encoding="utf-8", compresslevel=1) as fh:
@@ -402,7 +416,7 @@ def generate_p8_selfplay_panel(
                 for r in g_rows:
                     fh.write(json.dumps(r, separators=(",", ":")) + "\n")
     meta = {
-        "arm": arm_tag, "panel": panel_idx, "binary_sha256": expected_bin_sha,
+        "contract": contract, "arm": arm_tag, "panel": panel_idx, "binary_sha256": expected_bin_sha,
         "ckpt_sha256": ckpt_sha, "ctrl_mode": ctrl_mode, "obs_kind": obs_kind,
         "budget_scope": "request", "budget_us": 8000, "budget_reserve_us": 1250,
         "n_games_per_lane": n_games, "total_games": total_games,
@@ -418,6 +432,9 @@ def generate_p8_selfplay_panel(
 
 
 def load_panel_gz(cache_p: Path) -> dict[str, list[list[dict[str, Any]]]]:
+    meta = json.loads(cache_p.with_name(cache_p.name.removesuffix(".jsonl.gz") + ".meta.json").read_text())
+    if meta["data_sha256"] != sha256_file(cache_p):
+        raise LearningHold(f"changed after generation: {cache_p.name}")
     games_by_lane: dict[str, list[list[dict[str, Any]]]] = defaultdict(list)
     cur_g: dict[tuple[str, int], list[dict[str, Any]]] = defaultdict(list)
     with gzip.open(cache_p, "rt", encoding="utf-8") as fh:
@@ -426,7 +443,18 @@ def load_panel_gz(cache_p: Path) -> dict[str, list[list[dict[str, Any]]]]:
             cur_g[(r["lane"], int(r["game_id"]))].append(r)
     for (l, _gid), rows in cur_g.items():
         games_by_lane[l].append(rows)
+    if set(games_by_lane) != set(ALL_LANES) or any(
+            len(games) != meta["n_games_per_lane"] for games in games_by_lane.values()):
+        raise LearningHold("incomplete panel")
     return dict(games_by_lane)
+
+
+def evaluation_batch(rows):
+    weights = evaluation_weights(rows)
+    batch = build_batch(rows)
+    for key, values in zip(("mse_weight", "ce_weight"), weights):
+        batch[key] = torch.as_tensor(values, device="cuda", dtype=torch.float64)
+    return batch
 
 
 def _eval_reader(net: ReaderV13, test_batches: dict[str, dict[str, Any]]) -> dict[str, Any]:
@@ -446,8 +474,8 @@ def _eval_reader(net: ReaderV13, test_batches: dict[str, dict[str, Any]]) -> dic
                 ranks.append(contrast(c)[1])
             pred_t = torch.cat(preds)
             end = b["end"]
-            mse = float((pred_t[end] - b["z"][end]).square().mean()) if end.any() else None
-            ce = float(torch.cat(ces).mean())
+            mse = float(((pred_t - b["z"]).square() * b["mse_weight"]).sum())
+            ce = float((torch.cat(ces) * b["ce_weight"]).sum())
             lanes[lane] = {"mse": mse, "ce": ce, "rank": float(torch.cat(ranks).mean()), "n": n, "n_end": int(end.sum())}
     by_fam_mse = defaultdict(list)
     by_fam_ce = defaultdict(list)
@@ -529,10 +557,12 @@ def _train_fit(
 
 
 def main() -> int:
+    if not __debug__:
+        raise LearningHold("research runner requires active validation assertions")
     t0 = time.time()
-    out_dir = RUN / "attempt-4/L02"
-    out_dir.mkdir(parents=True, exist_ok=True)
-    EXT_L02.mkdir(parents=True, exist_ok=True)
+    out_dir = RUN / "attempt-5/L02"
+    out_dir.mkdir(parents=True, exist_ok=False)
+    EXT_L02.mkdir(parents=True, exist_ok=False)
 
     v13_bin = _find_v13_bin()
     v12_bin = RUN12 / "bins/rc-v12"
@@ -555,15 +585,18 @@ def main() -> int:
     gen_metas = []
     panel_paths: dict[tuple[int, str], Path] = {}
     try:
+        pools = opening_pools(pos_enc, v13_bin, ALL_LANES, "L02")
         ev_f, m_ev_f = generate_p8_selfplay_panel(
             arm_tag="eval_fixed", bin_path=v13_bin, proto_mode="v13", ctrl_mode="fixed", obs_kind="stat",
             net=net_gen, ckpt_path=ckpt, ckpt_sha=ckpt_sha, key=key, pos_enc=pos_enc,
             panel_idx=99, n_games=8, base_seed=2026123600, out_dir=EXT_L02 / "data",
+            openings_override=sample_pool(pools, "eval", 8, 2026123600),
         )
         ev_b, m_ev_b = generate_p8_selfplay_panel(
             arm_tag="eval_v12", bin_path=v12_bin, proto_mode="legacy170", ctrl_mode="quartz_prod", obs_kind="plastic_ctm",
             net=net_gen, ckpt_path=ckpt, ckpt_sha=ckpt_sha, key=key, pos_enc=pos_enc,
             panel_idx=99, n_games=8, base_seed=2026123650, out_dir=EXT_L02 / "data",
+            openings_override=sample_pool(pools, "eval", 8, 2026123650),
         )
         gen_metas.extend([m_ev_f, m_ev_b])
         for panel in (0, 1):
@@ -572,6 +605,7 @@ def main() -> int:
                     arm_tag=arm_tag, bin_path=b_path, proto_mode=proto, ctrl_mode=ctrl, obs_kind=obs_k,
                     net=net_gen, ckpt_path=ckpt, ckpt_sha=ckpt_sha, key=key, pos_enc=pos_enc,
                     panel_idx=panel, n_games=16, base_seed=2026123700, out_dir=EXT_L02 / "data",
+                    openings_override=sample_pool(pools, "train", 16, 2026123700 + panel),
                 )
                 del _data
                 panel_paths[(panel, arm_tag)] = EXT_L02 / "data" / f"p{panel}_{arm_tag}.jsonl.gz"
@@ -584,14 +618,13 @@ def main() -> int:
 
     # Build frozen 1:1 eval batches & forbidden leak-free key sets (exact + symmetry orbit)
     eval_batches = {}
-    forb_exact: dict[str, set] = {}
-    forb_sym: dict[str, set] = {}
+    exclusions = {}
     eval_counts = {}
+    sp174.RUN171 = RUN12 / "restore171"
     for lane in ALL_LANES:
-        rows_ev = [r for g in (ev_f[lane] + ev_b[lane]) for r in g]
-        forb_exact[lane] = {exact_rules_state_key(lane, r) for r in rows_ev}
-        forb_sym[lane] = {symmetry_orbit_key_v174(lane, r) for r in rows_ev}
-        eval_batches[lane] = build_batch(rows_ev)
+        rows_ev = balanced_eval(lane, [ev_f[lane], ev_b[lane]], sp174.load_origin171_gen0_rows(lane))
+        exclusions[lane] = Exclusion(lane, rows_ev)
+        eval_batches[lane] = evaluation_batch(rows_ev)
         eval_counts[lane] = {"rows": len(rows_ev), "terminal_rows": sum(1 for r in rows_ev if r["finished"])}
     del ev_f, ev_b
     gc.collect()
@@ -606,13 +639,9 @@ def main() -> int:
             p_data = load_panel_gz(panel_paths[(panel, arm_tag)])
             train_batches = {}
             for lane in ALL_LANES:
-                kept_games, aud = split_whole_games_disjoint(lane, p_data[lane], forb_exact[lane], forb_sym[lane])
+                kept_games, aud = exclusions[lane].select(p_data[lane])
+                train_batches[lane] = exclusions[lane].batch(flatten(kept_games), build_batch)
                 leak_audits.append({"panel": panel, "arm": arm_tag, **aud})
-                flat = [r for g in kept_games for r in g]
-                # Fallback if small board (e.g. tictactoe) exhausts all unique openings against eval set
-                if not flat:
-                    flat = [r for g in p_data[lane] for r in g]
-                train_batches[lane] = build_batch(flat)
             del p_data
             gc.collect()
             for s_idx, seed in enumerate((2026122801, 2026122802)):
@@ -629,7 +658,11 @@ def main() -> int:
 
     # 4. Panel-0 structural ablations on S_v13_ctm (mean, spread, matched_mean, covdir, -SE, -Transformer)
     s0_data = load_panel_gz(panel_paths[(0, "S_v13_ctm")])
-    abl_batches = {lane: build_batch([r for g in s0_data[lane] for r in g]) for lane in ALL_LANES}
+    abl_batches = {}
+    for lane in ALL_LANES:
+        games, audit = exclusions[lane].select(s0_data[lane])
+        abl_batches[lane] = exclusions[lane].batch(flatten(games), build_batch)
+        leak_audits.append({"panel": 0, "arm": "ablations", **audit})
     del s0_data
     gc.collect()
     ablations = []
@@ -672,7 +705,7 @@ def main() -> int:
     out = {
         "schema": "quartz_v13_l02_architectures/1",
         "node": "L02",
-        "attempt": 4,
+        "attempt": 5,
         "v13_binary_sha256": sha256_file(v13_bin),
         "v12_binary_sha256": sha256_file(v12_bin),
         "guide_checkpoint_sha256": ckpt_sha,
@@ -682,6 +715,7 @@ def main() -> int:
         "exploration_games_total": total_exp_games,
         "n_fits_total": len(fits_40),
         "eval_counts": eval_counts,
+        "whole_game_audits": leak_audits,
         "generation_manifests": gen_metas,
         "summary_by_arm_and_mode": summary_table,
         "h1_vs_h0_overall": {
@@ -714,7 +748,7 @@ def main() -> int:
         f"- Delta MSE (H0-H1) = `{out['h1_vs_h0_overall']['delta_mse_h0_minus_h1']:.5f}`, Delta CE (H0-H1) = `{out['h1_vs_h0_overall']['delta_ce_h0_minus_h1']:.5f}`.\n"
         f"- Shipping `Combo171` & `Gen2-174` remain frozen.\n- Verdict: PASS.\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "L02", "attempt": 4, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"games": total_exp_games, "fits": len(fits_40), "h1_math": True}}, indent=2) + "\n")
+    (out_dir / "audit.json").write_text(json.dumps({"node": "L02", "attempt": 5, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"games": total_exp_games, "fits": len(fits_40), "h1_math": True}}, indent=2) + "\n")
     print(json.dumps({"ok": True, "games": total_exp_games, "fits": len(fits_40), "delta_mse_h0_minus_h1": round(out["h1_vs_h0_overall"]["delta_mse_h0_minus_h1"], 5), "elapsed_s": out["elapsed_s"]}))
     return 0
 

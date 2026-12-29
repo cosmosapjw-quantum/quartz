@@ -18,7 +18,6 @@ import gc
 import json
 import math
 import os
-import random
 import sys
 import time
 from collections import defaultdict
@@ -37,23 +36,23 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 from tools.v13.l02_architectures import (  # noqa: E402
-    ALL_FAMILIES,
     ALL_LANES,
     BATCH_SZ,
     EPOCHS,
-    FAM_MAP,
     LR,
     PlanesEncoder,
     ReaderV13,
     _eval_reader,
     _train_fit,
     build_batch,
-    exact_rules_state_key,
+    evaluation_batch,
+    load_panel_gz,
     generate_p8_selfplay_panel,
-    split_whole_games_disjoint,
-    symmetry_orbit_key_v174,
+
     take,
 )
+from tools.v13.learning_guard import (Exclusion, LearningHold, balanced_eval, flatten, learning_claim,
+                                      opening_pools, panel_design, sample_pool)
 from tools.v13.worker_v13 import load_checkpoint_file, mlock_resident_pages, sha256_file  # noqa: E402
 
 
@@ -133,85 +132,58 @@ def exact_binom_p_one_sided(wins: int, n: int) -> float:
     return sum(math.comb(n, k) * (0.5 ** n) for k in range(wins, n + 1))
 
 
-def _build_ttt_3ply_disjoint_pools(
-    pos_enc: PlanesEncoder,
-    ref_rows_ttt: list[dict],
-    seed: int,
-) -> tuple[list[dict], list[dict]]:
-    """Partition non-Gen0 3-ply tictactoe D4 symmetry orbits into disjoint eval(24)/train(32+) pools."""
-    from tools.quartz174 import split as sp174
-
-    ref_sym = {sp174.symmetry_orbit_key_v174("tictactoe", r) for r in ref_rows_ttt}
-    orbits: dict[tuple[str, int, str], list[int]] = {}
-    stack: list[list[int]] = [[]]
-    while stack:
-        mvs = stack.pop()
-        st = pos_enc.read("tictactoe", mvs)
-        if st["finished"] or not st["legal"]:
-            continue
-        if len(mvs) == 3:
-            key = sp174.symmetry_orbit_key_v174("tictactoe", st)
-            if key in ref_sym:
-                continue
-            prev = orbits.get(key)
-            if prev is None or mvs < prev:
-                orbits[key] = mvs
-            continue
-        for a in st["legal"]:
-            stack.append(mvs + [int(a)])
-    items = sorted(orbits.items(), key=lambda kv: kv[0][2])
-    random.Random(seed).shuffle(items)
-    eval_ops = [
-        {"pair_id": idx, "moves": mvs, "opening_hash": key[2], "open_plies": 3}
-        for idx, (key, mvs) in enumerate(items[:24])
-    ]
-    train_ops = [
-        {"pair_id": idx, "moves": mvs, "opening_hash": key[2], "open_plies": 3}
-        for idx, (key, mvs) in enumerate(items[24:])
-    ]
-    assert len(eval_ops) == 24 and len(train_ops) >= 32, (len(eval_ops), len(train_ops))
-    return eval_ops, train_ops
-
-
-def _sample_ttt_override(pool: list[dict], n_games: int, seed: int) -> dict[str, list[dict]]:
-    assert n_games <= len(pool), (n_games, len(pool))
-    picked = list(pool)
-    random.Random(seed).shuffle(picked)
-    return {
-        "tictactoe": [dict(op, pair_id=idx) for idx, op in enumerate(picked[:n_games])]
-    }
-
-
 def main() -> int:
+    if not __debug__:
+        raise LearningHold("research runner requires active validation assertions")
     t0 = time.time()
     mode = sys.argv[1] if len(sys.argv) > 1 else "both"
-    freeze = json.loads((RUN / "attempt-17/F01/freeze.json").read_text())
+    from tools.v13.recovery import gate
+    if mode not in ("L03", "L04"):
+        raise LearningHold("run L03 and L04 separately with independent receipts")
+    active = gate(mode)
+    freeze = json.loads((active["F01"]/"freeze.json").read_text())
     rc_bin = RUN / "bins/rc-v13"
     v12_bin = RUN12 / "bins/rc-v12"
-    assert sha256_file(rc_bin) == freeze["rc_binary_sha256"]
+    if sha256_file(rc_bin) != freeze["rc_binary_sha256"]:
+        raise LearningHold("binary mismatch")
     ckpt_g0 = ASSETS / "models/fit171_p0_s1711_alloc_spread.pt"
     n_panels = int(freeze["learning_confirmatory_panels"])
 
+    if mode not in ("L03", "L04", "both"):
+        raise LearningHold("unknown learning node")
     if mode in ("L03", "both"):
+        k = freeze["learning_confirmation_k"]
+        design = panel_design(k)
+        if (n_panels <= 0 or not math.isclose(design["alpha"], freeze["alpha_k1_learning_per_claim"],
+                                             rel_tol=0, abs_tol=5e-11)):
+            raise LearningHold("invalid panel budget or claim alpha")
         out3 = RUN / "attempt-10/L03"
-        out3.mkdir(parents=True, exist_ok=True)
-        EXT_L03.mkdir(parents=True, exist_ok=True)
+        out3.mkdir(parents=True, exist_ok=False)
+        EXT_L03.mkdir(parents=True, exist_ok=False)
         from tools.quartz174 import split as sp174
         sp174.RUN171 = RUN12 / "restore171"
-        ref_ttt3 = sp174.load_origin171_gen0_rows("tictactoe")
         net_g0, ckpt_sha, key = load_checkpoint_file(ckpt_g0)
         mlock_resident_pages(2050)
         pos_enc = PlanesEncoder(rc_bin)
         try:
-            ev_ttt_3, tr_ttt_3 = _build_ttt_3ply_disjoint_pools(pos_enc, ref_ttt3, seed=2026985001)
-            ev_f, _ = generate_p8_selfplay_panel(arm_tag="c_eval_fixed", bin_path=rc_bin, proto_mode="v13", ctrl_mode="fixed", obs_kind="stat", net=net_g0, ckpt_path=ckpt_g0, ckpt_sha=ckpt_sha, key=key, pos_enc=pos_enc, panel_idx=270, n_games=8, base_seed=2026985000, out_dir=EXT_L03 / "data", openings_override=_sample_ttt_override(ev_ttt_3, 8, 2026985010))
-            ev_b, _ = generate_p8_selfplay_panel(arm_tag="c_eval_v12", bin_path=v12_bin, proto_mode="legacy170", ctrl_mode="quartz_prod", obs_kind="plastic_ctm", net=net_g0, ckpt_path=ckpt_g0, ckpt_sha=ckpt_sha, key=key, pos_enc=pos_enc, panel_idx=270, n_games=8, base_seed=2026985050, out_dir=EXT_L03 / "data", openings_override=_sample_ttt_override(ev_ttt_3, 8, 2026985020))
-            panel_data = {}
+            pools = opening_pools(pos_enc, rc_bin, ALL_LANES, "L03")
+            ev_f, _ = generate_p8_selfplay_panel(arm_tag="c_eval_fixed", bin_path=rc_bin, proto_mode="v13", ctrl_mode="fixed", obs_kind="stat", net=net_g0, ckpt_path=ckpt_g0, ckpt_sha=ckpt_sha, key=key, pos_enc=pos_enc, panel_idx=270, n_games=8, base_seed=2026985000, out_dir=EXT_L03 / "data", openings_override=sample_pool(pools, "eval", 8, 2026985010))
+            ev_b, _ = generate_p8_selfplay_panel(arm_tag="c_eval_v12", bin_path=v12_bin, proto_mode="legacy170", ctrl_mode="quartz_prod", obs_kind="plastic_ctm", net=net_g0, ckpt_path=ckpt_g0, ckpt_sha=ckpt_sha, key=key, pos_enc=pos_enc, panel_idx=270, n_games=8, base_seed=2026985050, out_dir=EXT_L03 / "data", openings_override=sample_pool(pools, "eval", 8, 2026985020))
             panel_meta = {}
             for p in range(n_panels):
-                ov_p = _sample_ttt_override(tr_ttt_3, 16, 2026986010 + p)
-                panel_data[(p, "B")], panel_meta[(p, "B")] = generate_p8_selfplay_panel(arm_tag="B_v12", bin_path=v12_bin, proto_mode="legacy170", ctrl_mode="quartz_prod", obs_kind="plastic_ctm", net=net_g0, ckpt_path=ckpt_g0, ckpt_sha=ckpt_sha, key=key, pos_enc=pos_enc, panel_idx=170 + p, n_games=16, base_seed=2026986000, out_dir=EXT_L03 / "data", openings_override=ov_p)
-                panel_data[(p, "G")], panel_meta[(p, "G")] = generate_p8_selfplay_panel(arm_tag="G_v13", bin_path=rc_bin, proto_mode="v13", ctrl_mode="quartz_prod", obs_kind="plastic_ctm", net=net_g0, ckpt_path=ckpt_g0, ckpt_sha=ckpt_sha, key=key, pos_enc=pos_enc, panel_idx=170 + p, n_games=16, base_seed=2026986000, out_dir=EXT_L03 / "data", openings_override=ov_p)
+                ov_p = sample_pool(pools, "train", 16, 2026986010 + p)
+                order = (("B", v12_bin, "legacy170"), ("G", rc_bin, "v13"))
+                if np.random.default_rng(2046987000 + p).integers(2):
+                    order = order[::-1]
+                for order_idx, (arm, binary, protocol) in enumerate(order):
+                    data, meta = generate_p8_selfplay_panel(
+                        arm_tag={"B": "B_v12", "G": "G_v13"}[arm], bin_path=binary,
+                        proto_mode=protocol, ctrl_mode="quartz_prod", obs_kind="plastic_ctm",
+                        net=net_g0, ckpt_path=ckpt_g0, ckpt_sha=ckpt_sha, key=key, pos_enc=pos_enc,
+                        panel_idx=170+p, n_games=16, base_seed=2026986000, out_dir=EXT_L03 / "data",
+                        openings_override=ov_p)
+                    panel_meta[p, arm] = dict(meta, order=order_idx)
+                    del data
         finally:
             pos_enc.close()
             del net_g0
@@ -219,12 +191,12 @@ def main() -> int:
             torch.cuda.empty_cache()
 
         eval_batches = {}
-        forb_ex, forb_sy = {}, {}
+        exclusions = {}
+        split_log = []
         for lane in ALL_LANES:
-            rows_ev = [r for g in (ev_f[lane] + ev_b[lane]) for r in g]
-            forb_ex[lane] = {exact_rules_state_key(lane, r) for r in rows_ev}
-            forb_sy[lane] = {symmetry_orbit_key_v174(lane, r) for r in rows_ev}
-            eval_batches[lane] = build_batch(rows_ev)
+            rows_ev = balanced_eval(lane, [ev_f[lane], ev_b[lane]], sp174.load_origin171_gen0_rows(lane))
+            exclusions[lane] = Exclusion(lane, rows_ev)
+            eval_batches[lane] = evaluation_batch(rows_ev)
 
         fits = []
         data_wins_mse = 0
@@ -240,17 +212,15 @@ def main() -> int:
             eq_time_B, eq_time_G = {}, {}
             t_B = float(panel_meta[(p, "B")]["gen_seconds"])
             t_G = float(panel_meta[(p, "G")]["gen_seconds"])
-            min_t = max(1e-6, min(t_B, t_G))
-            frac_B = min(1.0, min_t / max(1e-6, t_B))
-            frac_G = min(1.0, min_t / max(1e-6, t_G))
+            b_data = load_panel_gz(EXT_L03 / "data" / f"p{170+p}_B_v12.jsonl.gz")
+            g_data = load_panel_gz(EXT_L03 / "data" / f"p{170+p}_G_v13.jsonl.gz")
+            seeds = (2046982001 + 2*p, 2046982002 + 2*p)
             for li, lane in enumerate(ALL_LANES):
                 rng_m = np.random.default_rng(2026983000 + p * 100 + li)
-                kb, _ = split_whole_games_disjoint(lane, panel_data[(p, "B")][lane], forb_ex[lane], forb_sy[lane])
-                kg, _ = split_whole_games_disjoint(lane, panel_data[(p, "G")][lane], forb_ex[lane], forb_sy[lane])
-                games_b = kb if kb else panel_data[(p, "B")][lane]
-                games_g = kg if kg else panel_data[(p, "G")][lane]
-                fb = [r for g in games_b for r in g]
-                fg = [r for g in games_g for r in g]
+                guard = exclusions[lane]
+                games_b, audit_b = guard.select(b_data[lane])
+                games_g, audit_g = guard.select(g_data[lane])
+                fb, fg = flatten(games_b), flatten(games_g)
                 # Exact matched finished=True and finished=False row counts per lane
                 fb_t = [r for r in fb if r.get("finished")]
                 fb_f = [r for r in fb if not r.get("finished")]
@@ -274,16 +244,20 @@ def main() -> int:
                     sel_b_f, sel_g_f = [], []
                 sel_b = sel_b_t + sel_b_f
                 sel_g = sel_g_t + sel_g_f
-                if not sel_b or not sel_g:
-                    m_k = min(len(fb), len(fg))
-                    sel_b, sel_g = fb[:m_k], fg[:m_k]
-                matched_B[lane] = build_batch(sel_b)
-                matched_G[lane] = build_batch(sel_g)
-                # Equal generation-time denominator: keep whole games proportionally for the slower arm
-                nb_eq = max(1, int(round(len(games_b) * frac_B)))
-                ng_eq = max(1, int(round(len(games_g) * frac_G)))
-                eq_time_B[lane] = build_batch([r for g in games_b[:nb_eq] for r in g])
-                eq_time_G[lane] = build_batch([r for g in games_g[:ng_eq] for r in g])
+                if not mt:
+                    raise LearningHold(f"{lane}: no matched terminal targets")
+                matched_B[lane] = guard.batch(sel_b, build_batch)
+                matched_G[lane] = guard.batch(sel_g, build_batch)
+                # Only games completed inside both measured lane windows count.
+                limit = min(b_data[lane][-1][-1]["lane_elapsed_s"], g_data[lane][-1][-1]["lane_elapsed_s"])
+                def in_window(games):
+                    return flatten([g for g in games if g[-1]["lane_elapsed_s"] <= limit])
+                eq_time_B[lane] = guard.batch(in_window(games_b), build_batch)
+                eq_time_G[lane] = guard.batch(in_window(games_g), build_batch)
+                split_log.append({"panel": p, "lane": lane, "B": audit_b, "G": audit_g,
+                                  "B_generated_first": panel_meta[p, "B"]["order"] == 0,
+                                  "matched_terminal": mt, "matched_unfinished": mf, "lane_budget_s": limit})
+            del b_data, g_data
 
             # 1) Primary denominator: matched_rows
             p_res = {}
@@ -291,7 +265,7 @@ def main() -> int:
             for arm_lbl, tb in (("B", matched_B), ("G", matched_G)):
                 for h_mode in (h0_mode, h1_mode):
                     s_mses, s_ces = [], []
-                    for s_i, seed in enumerate((2026982001, 2026982002)):
+                    for s_i, seed in enumerate(seeds):
                         r = _train_fit(tb, eval_batches, mode=h_mode, use_se=True, use_transformer=True, seed=seed, batch_order_seed=seed + p * 100, save_path=ckpts_dir / f"p{p}_{arm_lbl}_{h_mode}_s{s_i}.pt")
                         r.update({"panel": p, "arm": arm_lbl, "denominator": "matched_rows"})
                         fits.append(r)
@@ -309,7 +283,7 @@ def main() -> int:
             eq_gen_mses = {}
             for arm_lbl, tb in (("B", eq_time_B), ("G", eq_time_G)):
                 s_mses = []
-                for s_i, seed in enumerate((2026982001, 2026982002)):
+                for s_i, seed in enumerate(seeds):
                     r = _train_fit(tb, eval_batches, mode=h0_mode, use_se=True, use_transformer=True, seed=seed, batch_order_seed=seed + p * 100)
                     r.update({"panel": p, "arm": arm_lbl, "denominator": "equal_gen_time", "gen_elapsed_B_s": t_B, "gen_elapsed_G_s": t_G})
                     fits.append(r)
@@ -320,12 +294,12 @@ def main() -> int:
 
             # 3) Separate denominator: equal_train_gpu_time (G/H1 capped at G/H0 synchronized GPU time)
             gpu_h0_mses, gpu_h1_mses = [], []
-            for s_i, seed in enumerate((2026982001, 2026982002)):
+            for s_i, seed in enumerate(seeds):
                 r0 = _train_fit_gpu_time_budget(matched_G, eval_batches, mode=h0_mode, use_se=True, use_transformer=True, seed=seed, batch_order_seed=seed + p * 100, max_gpu_s=max(1e-3, h0_sync_train_s[s_i]))
                 r0.update({"panel": p, "arm": "G", "denominator": "equal_train_gpu_time"})
                 fits.append(r0)
                 gpu_h0_mses.append(r0["metrics"]["macro_mse"])
-                r1 = _train_fit_gpu_time_budget(matched_G, eval_batches, mode=h1_mode, use_se=True, use_transformer=True, seed=seed, batch_order_seed=seed + p * 100, max_gpu_s=max(1e-3, float(r0["train_s"])))
+                r1 = _train_fit_gpu_time_budget(matched_G, eval_batches, mode=h1_mode, use_se=True, use_transformer=True, seed=seed, batch_order_seed=seed + p * 100, max_gpu_s=max(1e-3, h0_sync_train_s[s_i]))
                 r1.update({"panel": p, "arm": "G", "denominator": "equal_train_gpu_time"})
                 fits.append(r1)
                 gpu_h1_mses.append(r1["metrics"]["macro_mse"])
@@ -337,14 +311,16 @@ def main() -> int:
         p_arch = exact_binom_p_one_sided(arch_wins_mse, n_panels)
         p_eq_gen = exact_binom_p_one_sided(eq_gen_data_wins, n_panels)
         p_eq_gpu = exact_binom_p_one_sided(eq_gpu_arch_wins, n_panels)
-        alpha_claim = float(freeze["alpha_k1_learning_per_claim"])
+        alpha_claim = design["alpha"]
+        data_claim = learning_claim(fits, k, n_panels, ("B", h0_mode), ("G", h0_mode))
+        arch_claim = learning_claim(fits, k, n_panels, ("G", h0_mode), ("G", h1_mode))
         (out3 / "fits.jsonl").write_text("\n".join(json.dumps(r, sort_keys=True) for r in fits) + "\n")
         (out3 / "summary.json").write_text(json.dumps({
             "n_panels": n_panels, "n_fits": len(fits), "data_wins_mse": data_wins_mse,
             "arch_wins_mse": arch_wins_mse, "p_data_one_sided": p_data, "p_arch_one_sided": p_arch,
             "alpha_per_claim": alpha_claim,
-            "data_claim_status": "SUPPORTED" if p_data <= alpha_claim else "UNRESOLVED_UNDERPOWERED",
-            "arch_claim_status": "SUPPORTED" if p_arch <= alpha_claim else "UNRESOLVED_UNDERPOWERED",
+            "data_claim_status": data_claim["status"], "arch_claim_status": arch_claim["status"],
+            "claims": {"data": data_claim, "arch": arch_claim}, "whole_game_audits": split_log,
             "by_denominator": {
                 "matched_rows": {"data_wins_mse": data_wins_mse, "arch_wins_mse": arch_wins_mse, "p_data_one_sided": p_data, "p_arch_one_sided": p_arch},
                 "equal_gen_time": {"data_wins_mse": eq_gen_data_wins, "p_data_one_sided": p_eq_gen},
@@ -358,8 +334,8 @@ def main() -> int:
 
     if mode in ("L04", "both"):
         out4 = RUN / "attempt-10/L04"
-        out4.mkdir(parents=True, exist_ok=True)
-        EXT_L04.mkdir(parents=True, exist_ok=True)
+        out4.mkdir(parents=True, exist_ok=False)
+        EXT_L04.mkdir(parents=True, exist_ok=False)
         # Leak-free teacher-free (I9=0) Gen0 -> Gen1 -> Gen2 all-7-family co-evolution on frozen RC
         # reusing Origin174 `tools/quartz174/train.py` + `split.py` for exact G_PROD_06 checks.
         # Primary G_PROD_06 eval matches Origin174 (`1:1` Gen0 quartz_prod + Gen1 quartz_prod),
@@ -372,15 +348,14 @@ def main() -> int:
         ckpt_dir4.mkdir(parents=True, exist_ok=True)
 
         # 1. Generate Gen1 panel + disjoint Gen0 eval panels (quartz_prod & fixed) using frozen Combo171 (Gen0)
-        ref_ttt4 = sp174.load_origin171_gen0_rows("tictactoe")
         net_g0, g0_sha, g0_key = load_checkpoint_file(ckpt_g0)
         mlock_resident_pages(2050)
         pos_enc = PlanesEncoder(rc_bin)
         try:
-            ev_ttt_4, tr_ttt_4 = _build_ttt_3ply_disjoint_pools(pos_enc, ref_ttt4, seed=2026995001)
-            g0_ev, _ = generate_p8_selfplay_panel(arm_tag="mg_eval_g0_qtz", bin_path=rc_bin, proto_mode="v13", ctrl_mode="quartz_prod", obs_kind="plastic_ctm", net=net_g0, ckpt_path=ckpt_g0, ckpt_sha=g0_sha, key=g0_key, pos_enc=pos_enc, panel_idx=910, n_games=12, base_seed=2026995000, out_dir=data_dir4, openings_override=_sample_ttt_override(ev_ttt_4, 12, 2026995010))
-            g0_ev_fix, _ = generate_p8_selfplay_panel(arm_tag="mg_eval_g0_fixed", bin_path=rc_bin, proto_mode="v13", ctrl_mode="fixed", obs_kind="stat", net=net_g0, ckpt_path=ckpt_g0, ckpt_sha=g0_sha, key=g0_key, pos_enc=pos_enc, panel_idx=910, n_games=12, base_seed=2026995050, out_dir=data_dir4, openings_override=_sample_ttt_override(ev_ttt_4, 12, 2026995010))
-            g1_data, _ = generate_p8_selfplay_panel(arm_tag="mg_gen1", bin_path=rc_bin, proto_mode="v13", ctrl_mode="quartz_prod", obs_kind="plastic_ctm", net=net_g0, ckpt_path=ckpt_g0, ckpt_sha=g0_sha, key=g0_key, pos_enc=pos_enc, panel_idx=911, n_games=16, base_seed=2026996000, out_dir=data_dir4, openings_override=_sample_ttt_override(tr_ttt_4, 16, 2026996010))
+            pools = opening_pools(pos_enc, rc_bin, ALL_LANES, "L04")
+            g0_ev, _ = generate_p8_selfplay_panel(arm_tag="mg_eval_g0_qtz", bin_path=rc_bin, proto_mode="v13", ctrl_mode="quartz_prod", obs_kind="plastic_ctm", net=net_g0, ckpt_path=ckpt_g0, ckpt_sha=g0_sha, key=g0_key, pos_enc=pos_enc, panel_idx=910, n_games=12, base_seed=2026995000, out_dir=data_dir4, openings_override=sample_pool(pools, "eval", 12, 2026995010))
+            g0_ev_fix, _ = generate_p8_selfplay_panel(arm_tag="mg_eval_g0_fixed", bin_path=rc_bin, proto_mode="v13", ctrl_mode="fixed", obs_kind="stat", net=net_g0, ckpt_path=ckpt_g0, ckpt_sha=g0_sha, key=g0_key, pos_enc=pos_enc, panel_idx=910, n_games=12, base_seed=2026995050, out_dir=data_dir4, openings_override=sample_pool(pools, "eval", 12, 2026995010))
+            g1_data, _ = generate_p8_selfplay_panel(arm_tag="mg_gen1", bin_path=rc_bin, proto_mode="v13", ctrl_mode="quartz_prod", obs_kind="plastic_ctm", net=net_g0, ckpt_path=ckpt_g0, ckpt_sha=g0_sha, key=g0_key, pos_enc=pos_enc, panel_idx=911, n_games=16, base_seed=2026996000, out_dir=data_dir4, openings_override=sample_pool(pools, "train", 16, 2026996010))
         finally:
             pos_enc.close()
             del net_g0
@@ -388,18 +363,17 @@ def main() -> int:
             torch.cuda.empty_cache()
 
         # Build leak-free Gen1 training & disjoint Gen0 quartz_prod eval batches
-        g1_flat = {l: [r for g in g1_data[l] for r in g] for l in ALL_LANES}
-        g0_ev_qtz_flat = {l: [r for g in g0_ev[l] for r in g] for l in ALL_LANES}
-        g0_ev_fix_flat = {l: [r for g in g0_ev_fix[l] for r in g] for l in ALL_LANES}
-        tr_g1_b = {l: tr174.batch(g1_flat[l]) for l in ALL_LANES}
-        test_b = {}
-        split_audit = {}
-        for li, l in enumerate(ALL_LANES):
-            ref_rows = sp174.load_origin171_gen0_rows(l)
-            keep, idx, rec = sp174.build_leak_free_eval_subset(l, g1_flat[l], g0_ev_qtz_flat[l], ref_rows, seed=2026995500 + li, exclude_opening_groups=False)
-            assert len(keep) >= 2 and rec["zero_leakage_verified"], (l, rec)
-            split_audit[l] = rec
-            test_b[l] = tr174.batch(keep)
+        g0_ev_qtz_flat, g0_ev_fix_flat = {}, {}
+        g1_flat, tr_g1_b, test_b = {}, {}, {}
+        for l in ALL_LANES:
+            prior = sp174.load_origin171_gen0_rows(l)
+            g0_ev_qtz_flat[l] = balanced_eval(l, [g0_ev[l]], prior)
+            g0_ev_fix_flat[l] = balanced_eval(l, [g0_ev_fix[l]], prior)
+            guard = Exclusion(l, g0_ev_qtz_flat[l] + g0_ev_fix_flat[l])
+            kept, _ = guard.select(g1_data[l])
+            g1_flat[l] = flatten(kept)
+            tr_g1_b[l] = guard.batch(g1_flat[l], tr174.batch)
+            test_b[l] = tr174.batch(g0_ev_qtz_flat[l])
 
         # 2. Train Gen1 teacher-free checkpoint (mean head), then generate Gen2 self-play + Gen1 quartz_prod eval panel
         g1_ckpt = ckpt_dir4 / "gen1_mean_s2026997001.pt"
@@ -410,8 +384,8 @@ def main() -> int:
         net_g1, g1_sha, g1_key = load_checkpoint_file(g1_ckpt)
         pos_enc = PlanesEncoder(rc_bin)
         try:
-            g2_data, _ = generate_p8_selfplay_panel(arm_tag="mg_gen2", bin_path=rc_bin, proto_mode="v13", ctrl_mode="quartz_prod", obs_kind="plastic_ctm", net=net_g1, ckpt_path=g1_ckpt, ckpt_sha=g1_sha, key=g1_key, pos_enc=pos_enc, panel_idx=912, n_games=16, base_seed=2026998000, out_dir=data_dir4, openings_override=_sample_ttt_override(tr_ttt_4, 16, 2026998010))
-            g1_ev, _ = generate_p8_selfplay_panel(arm_tag="mg_eval_g1_qtz", bin_path=rc_bin, proto_mode="v13", ctrl_mode="quartz_prod", obs_kind="plastic_ctm", net=net_g1, ckpt_path=g1_ckpt, ckpt_sha=g1_sha, key=g1_key, pos_enc=pos_enc, panel_idx=913, n_games=12, base_seed=2026998500, out_dir=data_dir4, openings_override=_sample_ttt_override(ev_ttt_4, 12, 2026998510))
+            g2_data, _ = generate_p8_selfplay_panel(arm_tag="mg_gen2", bin_path=rc_bin, proto_mode="v13", ctrl_mode="quartz_prod", obs_kind="plastic_ctm", net=net_g1, ckpt_path=g1_ckpt, ckpt_sha=g1_sha, key=g1_key, pos_enc=pos_enc, panel_idx=912, n_games=16, base_seed=2026998000, out_dir=data_dir4, openings_override=sample_pool(pools, "train", 16, 2026998010))
+            g1_ev, _ = generate_p8_selfplay_panel(arm_tag="mg_eval_g1_qtz", bin_path=rc_bin, proto_mode="v13", ctrl_mode="quartz_prod", obs_kind="plastic_ctm", net=net_g1, ckpt_path=g1_ckpt, ckpt_sha=g1_sha, key=g1_key, pos_enc=pos_enc, panel_idx=913, n_games=12, base_seed=2026998500, out_dir=data_dir4, openings_override=sample_pool(pools, "eval", 12, 2026998510))
         finally:
             pos_enc.close()
             del net_g1
@@ -419,43 +393,25 @@ def main() -> int:
             torch.cuda.empty_cache()
 
         # Re-verify zero leakage across cumulative Gen1 + Gen2 vs Origin174-aligned Gen0+Gen1 quartz_prod eval pool
-        g1_ev_qtz_flat = {l: [r for g in g1_ev[l] for r in g] for l in ALL_LANES}
-        cum_flat = {l: g1_flat[l] + [r for g in g2_data[l] for r in g] for l in ALL_LANES}
-        ev_pool_mg = {l: g0_ev_qtz_flat[l] + g1_ev_qtz_flat[l] for l in ALL_LANES}
-        ev_pool_qtz_fix = {l: g0_ev_qtz_flat[l] + g0_ev_fix_flat[l] for l in ALL_LANES}
-
-        test_b_final = {}
-        eval_sources = {
-            "g0_qtz_only": {},
-            "g1_qtz_only": {},
-            "g0_fixed_only": {},
-            "g0_qtz_plus_fixed_1to1": {},
-        }
-        split_audit_final = {}
-        for li, l in enumerate(ALL_LANES):
-            ref_rows = sp174.load_origin171_gen0_rows(l)
-            keep, _idx, rec = sp174.build_leak_free_eval_subset(l, cum_flat[l], ev_pool_mg[l], ref_rows, seed=2026990500 + li, exclude_opening_groups=False)
-            assert len(keep) >= 2 and rec["zero_leakage_verified"], (l, rec)
-            split_audit_final[l] = rec
-            test_b_final[l] = tr174.batch(keep)
-            for s_name, s_rows in (
-                ("g0_qtz_only", g0_ev_qtz_flat[l]),
-                ("g1_qtz_only", g1_ev_qtz_flat[l]),
-                ("g0_fixed_only", g0_ev_fix_flat[l]),
-                ("g0_qtz_plus_fixed_1to1", ev_pool_qtz_fix[l]),
-            ):
-                try:
-                    k_s, _i_s, r_s = sp174.build_leak_free_eval_subset(
-                        l, cum_flat[l], s_rows, ref_rows, seed=2026990500 + li, exclude_opening_groups=False
-                    )
-                except ValueError as exc:
-                    if str(exc).startswith("empty_rows:"):
-                        continue
-                    raise
-                assert r_s["zero_leakage_verified"], (s_name, l, r_s)
-                if k_s:
-                    eval_sources[s_name][l] = tr174.batch(k_s)
-        tr_cum_b = {l: tr174.batch(cum_flat[l]) for l in ALL_LANES}
+        g1_ev_qtz_flat, cum_flat, tr_cum_b = {}, {}, {}
+        test_b_final, split_audit_final = {}, {}
+        eval_sources = {name: {} for name in (
+            "g0_qtz_only", "g1_qtz_only", "g0_fixed_only", "g0_qtz_plus_fixed_1to1"
+        )}
+        for l in ALL_LANES:
+            prior = sp174.load_origin171_gen0_rows(l) + g1_flat[l]
+            g1_ev_qtz_flat[l] = balanced_eval(l, [g1_ev[l]], prior)
+            primary = balanced_eval(l, [g0_ev[l], g1_ev[l]], prior)
+            aux = balanced_eval(l, [g0_ev[l], g0_ev_fix[l]], prior)
+            guard = Exclusion(l, g0_ev_qtz_flat[l] + g0_ev_fix_flat[l] + g1_ev_qtz_flat[l])
+            kept, audit = guard.select(g2_data[l])
+            cum_flat[l] = g1_flat[l] + flatten(kept)
+            tr_cum_b[l] = guard.batch(cum_flat[l], tr174.batch)
+            test_b_final[l] = tr174.batch(primary)
+            split_audit_final[l] = dict(audit, kept_rows=len(primary), zero_leakage_verified=True)
+            for name, rows in (("g0_qtz_only", g0_ev_qtz_flat[l]), ("g1_qtz_only", g1_ev_qtz_flat[l]),
+                               ("g0_fixed_only", g0_ev_fix_flat[l]), ("g0_qtz_plus_fixed_1to1", aux)):
+                eval_sources[name][l] = tr174.batch(rows)
 
         # Widening support ratio diagnostic per source & lane (`mean(len(visit_probs)/len(legal))`)
         widening_support = {}
@@ -572,7 +528,7 @@ def main() -> int:
             "gen1_fit_summary": {"mse": fit_g1["metrics"]["all_active_mse"], "ce": fit_g1["metrics"]["ce"]},
             "conditional_eval_by_source": conditional_eval_by_source,
             "widening_support_ratio_by_source": widening_support,
-            "eval_zero_leakage_audit": {l: {k2: v2 for k2, v2 in rec.items() if k2 in ("kept_rows", "eval_pool_rows", "zero_leakage_verified")} for l, rec in split_audit_final.items()},
+            "eval_zero_leakage_audit": split_audit_final,
             "gen2_fits_jsonl_sha256": sha256_file(EXT_L04 / "gen2_fits.jsonl"),
             "base_json_sha256": sha256_file(EXT_L04 / "base.json"),
             "ply_decomposition_fresh": ply_decomp,

@@ -257,6 +257,52 @@ fn parse_bin_response173(frame: &[u8]) -> Result<BinResp173, String> {
     })
 }
 
+// A full AF_UNIX queue must not block P8. Reject EAGAIN without retry.
+#[cfg(target_os = "linux")]
+fn connect_bounded173(path: &str) -> io::Result<UnixStream> {
+    use std::os::fd::{AsRawFd, FromRawFd};
+    let bytes = path.as_bytes();
+    // SAFETY: sockaddr_un contains only integers. Keep a trailing null.
+    let mut addr: libc::sockaddr_un = unsafe { std::mem::zeroed() };
+    if bytes.is_empty() || bytes.contains(&0) || bytes.len() >= addr.sun_path.len() {
+        return Err(io::ErrorKind::InvalidInput.into());
+    }
+    addr.sun_family = libc::AF_UNIX as _;
+    for (dst, src) in addr.sun_path.iter_mut().zip(bytes) {
+        *dst = *src as _;
+    }
+    // SAFETY: successful socket() returns a new fd owned solely by stream.
+    let fd = unsafe {
+        libc::socket(libc::AF_UNIX, libc::SOCK_STREAM | libc::SOCK_NONBLOCK | libc::SOCK_CLOEXEC, 0)
+    };
+    if fd < 0 {
+        return Err(io::Error::last_os_error());
+    }
+    let stream = unsafe { UnixStream::from_raw_fd(fd) };
+    // SAFETY: initialized sockaddr_un remains live through connect.
+    let rc = unsafe {
+        libc::connect(stream.as_raw_fd(), (&addr as *const libc::sockaddr_un).cast(),
+                      std::mem::size_of_val(&addr) as libc::socklen_t)
+    };
+    if rc < 0 {
+        return Err(io::Error::last_os_error());
+    }
+    Ok(stream)
+}
+
+#[test]
+#[cfg(target_os = "linux")]
+fn bounded173_connect_uses_nonblocking_descriptor() {
+    use std::os::unix::net::UnixListener;
+    let d = tempfile::tempdir().unwrap();
+    let p = d.path().join("worker.sock");
+    let listener = UnixListener::bind(&p).unwrap();
+    let mut client = connect_bounded173(p.to_str().unwrap()).unwrap();
+    let (_server, _) = listener.accept().unwrap();
+    assert_eq!(std::io::Read::read(&mut client, &mut [0]).unwrap_err().kind(), io::ErrorKind::WouldBlock);
+    assert!(connect_bounded173("").is_err());
+}
+
 fn poll_wait_fd173(fd: i32, events: i16, deadline_mono_ns: Option<u64>) -> io::Result<()> {
     loop {
         let timeout_ms: i32 = match deadline_mono_ns {
@@ -321,7 +367,15 @@ impl UnixConn173 {
                 return Err("connect deadline already expired".to_string());
             }
         }
-        let stream = UnixStream::connect(sock_path)
+        #[cfg(target_os = "linux")]
+        let connection = if deadline_mono_ns.is_some() {
+            connect_bounded173(sock_path)
+        } else {
+            UnixStream::connect(sock_path)
+        };
+        #[cfg(not(target_os = "linux"))]
+        let connection = UnixStream::connect(sock_path);
+        let stream = connection
             .map_err(|e| format!("connect gpu unix socket {sock_path}: {e}"))?;
         stream
             .set_nonblocking(true)
@@ -1045,7 +1099,18 @@ impl BatchedGpuEval {
         if states.is_empty() {
             return Err("empty eval_state_batch".to_string());
         }
-        let mut pipe = pipe_arc.lock();
+        let mut pipe = match poll_deadline_mono_ns {
+            None => pipe_arc.lock(),
+            Some(dl) => {
+                let wait_ns = dl.saturating_sub(mono_now_ns173());
+                let guard = pipe_arc.try_lock_for(std::time::Duration::from_nanos(wait_ns))
+                    .ok_or_else(|| "gpu lock deadline exceeded".to_string())?;
+                if mono_now_ns173() >= dl {
+                    return Err("gpu lock deadline exceeded".to_string());
+                }
+                guard
+            }
+        };
         let wdig = pipe.cache.active_weights_digest;
         let proto = pipe.proto;
         let fast_pre = pipe.fast_cache_precheck;
@@ -1328,6 +1393,10 @@ impl BatchedGpuEval {
                 resp_parse_cache_ns = t_parse.elapsed().as_nanos() as u64;
             }
 
+            if poll_deadline_mono_ns.is_some_and(|dl| mono_now_ns173() >= dl) {
+                pipe.transport.dispose_unix_conn();
+                return Err("gpu deadline expired before cache commit".to_string());
+            }
             // Atomic commit: ONLY reached after full response batch passed every check!
             for (pos, &idx) in miss_indices.iter().enumerate() {
                 let mut k_ins = keys[idx].clone();

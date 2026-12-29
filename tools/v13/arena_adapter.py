@@ -207,6 +207,7 @@ class PairedArenaSession:
         swap_idx: int = 0,
         stratum: str = "default",
         trial_id: str = "t0",
+        evidence_sink=None,
     ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
         assert rc_player in (-1, 1), f"invalid rc_player: {rc_player}"
         self._reset_game(self.rc_srv)
@@ -253,7 +254,20 @@ class PairedArenaSession:
                 req["virtual_clock_blocks"] = int(virtual_clock_blocks)
                 req["virtual_clock_step_ns"] = int(virtual_clock_step_ns or 500_000)
 
-            res = srv.send(req, timeout_ms=5000.0)
+            if evidence_sink is None:
+                res = srv.send(req, timeout_ms=5000.0)
+            else:
+                prefix = f"{trial_id}/{stratum}/{round_idx}/{self.lane}/{pair_idx}/{swap_idx}/{step}/{side}"
+                try:
+                    res = srv.send(req, timeout_ms=5000.0, keep_wire=True)
+                except Exception as exc:
+                    evidence_sink(dict(k=f"{prefix}/{srv.seq}", error=type(exc).__name__,
+                                       failed=srv.last_failed_wire, rtt_ns="infinite"))
+                    raise
+                # Preserve failed replies too. Write before checking the server response.
+                evidence_sink(dict(k=f"{prefix}/{res['seq']}", s=side, l=self.lane, r=round_idx, sw=swap_idx,
+                                   ev=self.ckpt_sha, obs=self.obs_sha, binary=bin_sha,
+                                   **{key: val for key, val in res.items() if key != "response"}))
             resp = res["response"]
             if "error" in resp:
                 raise RuntimeError(f"arena move error lane={self.lane} side={side} step={step}: {resp}")
@@ -306,9 +320,15 @@ class PairedArenaSession:
                 rc_moves += 1
             else:
                 ref_moves += 1
+            if evidence_sink is not None and (resp.get("budget_scope") != "request"
+                    or resp.get("budget_us") != 8000 or resp.get("budget_reserve_us") != 1250):
+                raise ValueError("inconsistent P8 response")
             tok = resp["move_str"] if self.lane == "chess" else int(resp["chosen_idx"])
             moves.append(tok)
             if resp.get("next_is_terminal") is True or int(resp.get("next_legal_count", 1)) == 0:
+                if evidence_sink is not None and (resp.get("next_is_terminal") is not True
+                        or resp.get("next_outcome_p1") not in (-1, 0, 1)):
+                    raise ValueError("terminal result missing")
                 terminal = True
                 outcome_p1 = float(resp.get("next_outcome_p1", 0.0)) if resp.get("next_is_terminal") is True else 0.0
                 break

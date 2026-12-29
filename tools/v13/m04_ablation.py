@@ -1,14 +1,5 @@
 #!/usr/bin/env python3
-"""QUARTZ v1.3 M04 Dev-Only Factorial Ablation (Transport x Controller x Observer).
-
-Separates effects of:
-- Transport (`v1.2 legacy QZ170` vs `v1.3 repaired QZ173`)
-- Controller (`fixed` vs `quartz_prod`)
-- Observer (`stat` vs `LOFGO plastic_ctm`)
-under both equal wall-time (P8: request 8000us, reserve 1250us) and equal virtual-clock work
-(`virtual_clock_blocks=6, step_ns=500_000`) on dev openings (Combo171, 9 lanes x 4 pairs/cell).
-Retains only elements with justified benefit in default shipping path while preserving all results.
-"""
+"""Exploratory single-component contrasts plus a confounded version comparison."""
 from __future__ import annotations
 
 import json
@@ -95,7 +86,8 @@ def run_ablation_arm(
                         kwargs["budget_scope"] = "search"
                         kwargs["budget_reserve_us"] = None
                     g, mvlogs = sess.play_game(**kwargs)
-                    assert g["terminal"], g
+                    if not g["terminal"] or g["cap_hit"]:
+                        raise ValueError("incomplete game")
                     sc.append(g["score"])
                     total_games += 1
                     for m in mvlogs:
@@ -111,6 +103,9 @@ def run_ablation_arm(
     macro = statistics.mean(statistics.mean(vs) for vs in by_fam.values())
     return {
         "label": label,
+        "controllers": [rc_ctrl, ref_ctrl],
+        "observers": ["stat" if x else "plastic_ctm" for x in (rc_use_stat, ref_use_stat)],
+        "protocols": [rc_proto, ref_proto],
         "games": total_games,
         "clock": "virtual" if virtual_clock_blocks is not None else "wall_p8",
         "macro_score": round(macro, 4),
@@ -125,44 +120,47 @@ def run_ablation_arm(
 
 def main() -> int:
     t0 = time.time()
-    out_dir = RUN / "attempt-4/M04"
-    out_dir.mkdir(parents=True, exist_ok=True)
+    attempt = int(os.environ["QUARTZ_M04_ATTEMPT"])
+    if attempt < 5:
+        raise ValueError("fresh M04 attempt required")
+    out_dir = RUN / f"attempt-{attempt}/M04"
+    out_dir.mkdir(parents=True, exist_ok=False)
     v13_bin = _find_v13_bin()
     v12_bin = RUN12 / "bins/rc-v12"
     ckpt = ASSETS / "models/fit171_p0_s1711_alloc_spread.pt"
     shared = load_checkpoint_file(ckpt)
     try:
         arms = [
-            run_ablation_arm("transport_v13_vs_v12_prod", v13_bin, v12_bin, "v13", "legacy170", "quartz_prod", "quartz_prod", False, False, shared, ckpt, n_pairs=2),
-            run_ablation_arm("controller_prod_vs_fixed_v13", v13_bin, v13_bin, "v13", "v13", "quartz_prod", "fixed", False, True, shared, ckpt, n_pairs=2),
+            run_ablation_arm("version_v13_vs_v12_includes_controller_and_transport", v13_bin, v12_bin, "v13", "legacy170", "quartz_prod", "quartz_prod", False, False, shared, ckpt, n_pairs=2),
+            run_ablation_arm("controller_prod_vs_fixed_v13", v13_bin, v13_bin, "v13", "v13", "quartz_prod", "fixed", True, True, shared, ckpt, n_pairs=2),
             run_ablation_arm("observer_ctm_vs_stat_v13_prod", v13_bin, v13_bin, "v13", "v13", "quartz_prod", "quartz_prod", False, True, shared, ckpt, n_pairs=2),
-            run_ablation_arm("virtual_clock_prod_vs_fixed_v13", v13_bin, v13_bin, "v13", "v13", "quartz_prod", "fixed", False, True, shared, ckpt, n_pairs=2, virtual_clock_blocks=6),
+            run_ablation_arm("virtual_clock_prod_vs_fixed_v13", v13_bin, v13_bin, "v13", "v13", "quartz_prod", "fixed", True, True, shared, ckpt, n_pairs=2, virtual_clock_blocks=6),
         ]
     finally:
         del shared
 
     out = {
-        "schema": "quartz_v13_m04_ablation/1",
+        "schema": "quartz_v13_m04_ablation/2",
         "node": "M04",
-        "attempt": 4,
+        "attempt": attempt,
         "v13_binary_sha256": sha256_file(v13_bin),
         "v12_binary_sha256": sha256_file(v12_bin),
         "evaluator_sha256": sha256_file(ckpt),
-        "arms": arms,
+        "arms": arms, "transport_only": "UNRESOLVED",
         "pruned_from_default": ["M02_predictor_gate (unproven net gain over D02 deadline)", "H1_covdir_weight_swap (held for separate approval)"],
         "retained_default_path": ["D02_QZ173_deadline_transport", "quartz_prod_mathematical_controller", "frozen_Combo171_Gen2_174", "frozen_LOFGO_plastic_ctm_observers"],
         "elapsed_s": round(time.time() - t0, 2),
     }
     (out_dir / "ablation.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
-    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "m04_ablation", "argv": ["python", "tools/v13/m04_ablation.py"], "rc": 0}) + "\n")
+    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "m04_ablation", "argv": ["python", "tools/v13/m04_ablation.py"], "rc": 2}) + "\n")
     (out_dir / "drift.md").write_text(
         "# M04 Drift Audit\n\n"
         + "\n".join(f"- `{a['label']}`: games={a['games']}, macro={a['macro_score']}, p95={a['rc_p95_ms']}ms, max={a['rc_max_ms']}ms, gt8ms={a['rc_gt8ms_rate']:.4f}, sims={a['rc_mean_sims']} vs {a['ref_mean_sims']}" for a in arms)
-        + "\n- Default shipping path pruned to D02 repaired QZ173 transport + mathematical `quartz_prod` + frozen models/observers.\n- Verdict: PASS.\n"
+        + "\n- Default shipping path pruned to D02 repaired QZ173 transport + mathematical `quartz_prod` + frozen models/observers.\n- Verdict: HOLD for isolated transport and controller tests.\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "M04", "attempt": 4, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"arms": len(arms)}}, indent=2) + "\n")
-    print(json.dumps({"ok": True, "arms": arms}))
-    return 0
+    (out_dir / "audit.json").write_text(json.dumps({"node": "M04", "attempt": attempt, "status": "HOLD", "p0_findings": 0, "p1_findings": 1, "checks": {"arms": len(arms)}}, indent=2) + "\n")
+    print(json.dumps({"status": "HOLD", "arms": arms}))
+    return 2
 
 
 if __name__ == "__main__":

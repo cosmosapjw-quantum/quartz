@@ -3,13 +3,12 @@
 
 1. Reproduces the historical v1.2 36x8 CPU `scale = 0.8508006456` failure (val MAE 84.36 -> 105.03 us).
 2. Collects fresh v1.3 GPU block/call latency traces across all 9 lanes x both models (`Combo171`, `Gen2-174`)
-   using the repaired D02 binary under `gpu_lease.py`, keeping strictly disjoint splits (opening, model,
-   LOFGO leave-one-family-out, and right-censoring indicator for timeouts/skipped calls).
-3. Runs the native Sakana AutoSim CLI (`problem` -> `init` -> `iter` -> `evaluate`) on a dedicated
-   QUARTZ v1.3 SQLite KB (`$RUN/attempt-1/M02/kb.sqlite`) with a local deterministic scripted agent
+   using the repaired D02 binary with separate row labels. Opening isolation needs independent evidence.
+3. Runs the native Sakana AutoSim CLI (`problem new` -> `run` -> `evaluate`) on a dedicated
+   QUARTZ v1.3 SQLite KB (`$RUN/attempt-N/M02/kb.sqlite`) with a local deterministic scripted agent
    adapter (zero cloud calls) across >=2 parent -> residual child -> tail-repaired grandchild lineages:
    - Lineage A (multiplicative): persistence (1.0) -> OLS residual scale -> empirical q95/q99 upper quantile
-   - Lineage B (additive/censored): rolling EMA -> additive residual shift -> censored upper-quantile conformal
+   - Lineage B (additive): shared persistence -> additive residual shift -> empirical upper quantile
 4. Reports MAE, 0.95/0.99 pinball loss, exceedance rate, overhead, and separates cost-prediction error
    from downstream search impact (never auto-adopting a predictor that fails validation).
 """
@@ -19,7 +18,6 @@ import hashlib
 import json
 import math
 import os
-import shutil
 import sqlite3
 import subprocess as sp
 import sys
@@ -72,7 +70,8 @@ def _find_v13_bin() -> Path:
         key=lambda x: x.stat().st_mtime,
         reverse=True,
     )
-    assert cands, "no v1.3 mcts_demo binary found"
+    if not cands:
+        raise FileNotFoundError("no v1.3 binary")
     return cands[0]
 
 
@@ -110,8 +109,9 @@ def reproduce_v12_failure() -> dict[str, Any]:
         "test_ols_child": _score_forecast(te[:, 1:], te[:, 0:1] * scale),
         "test_q99_tail": _score_forecast(te[:, 1:], te[:, 0:1] * q99),
     }
-    assert abs(scale - 0.8508006456) < 1e-8
-    assert res["val_ols_child"]["mae_us"] > res["val_persistence"]["mae_us"]
+    if (not math.isclose(scale, 0.8508006456, abs_tol=1e-8)
+            or res["val_ols_child"]["mae_us"] <= res["val_persistence"]["mae_us"]):
+        raise ValueError("v1.2 reproduction mismatch")
     return res
 
 
@@ -222,7 +222,9 @@ prompt = sys.stdin.read()
 call = os.environ.get("AUTOSIM_INTERNAL_AGENT_CALL")
 ids = re.findall(r'quartz_v13_gpu_cost-v([0-9]+)', prompt)
 obs = re.findall(r'quartz_v13_gpu_cost-o-[0-9a-f]+', prompt)
-used = len(set(ids))
+used = max(map(int, ids), default=0)
+if call == "summary":
+    used = int(ids[0])-1
 idx = min(used, len(CANDS) - 1)
 label, code, parent_vers, hyp = CANDS[idx]
 parents = [f"quartz_v13_gpu_cost-v{{v}}" for v in parent_vers]
@@ -244,12 +246,98 @@ else:
     os.chmod(path, 0o755)
 
 
+def _validate_trace(y, labels, censored):
+    if (y.ndim != 2 or y.shape[1] != 8 or y.shape != censored.shape
+            or labels.shape != (len(y),) or not np.isfinite(y).all() or (y <= 0).any()
+            or set(labels) != {"train", "val", "test", "val_gen2", "test_gen2"}):
+        raise ValueError("M02 requires complete finite 8-block train and holdout rows")
+    if np.any(censored != 0):
+        raise ValueError("censored trajectory requires separate bounds, never score padded blocks")
+
+
+def _run_native(work, kb_path, agent_py, cands):
+    """Run only the installed native CLI with our local deterministic adapter.
+
+    Verify every parent edge and candidate against the native event and SQLite.
+    A failed CLI leaves its log intact and cannot be replaced by a local KB.
+    """
+    env = dict(os.environ, AUTOSIM_PYTHON=sys.executable, CUDA_VISIBLE_DEVICES="")
+    calls = []
+
+    def cli(label, *args):
+        result = sp.run([str(NODE_BIN), str(AUTOSIM_CLI), *map(str, args)], cwd=work,
+                        env=env, text=True, capture_output=True, timeout=240)
+        log = work / (label + ".log")
+        log.write_text(result.stdout + "\n" + result.stderr, encoding="utf-8")
+        calls.append({"stage": label, "rc": result.returncode, "log_sha256": sha256_file(log)})
+        if result.returncode:
+            raise RuntimeError(f"native {label} failed rc={result.returncode}, inspect {log}")
+        return result.stdout.strip()
+
+    version = cli("version", "--version")
+    app = work / "app"
+    dataset = "quartz_v13_gpu_cost"
+    cli("problem", "problem", "new", "--data", work/"autosim_data.npz",
+        "--draft", work/"draft.json", "--out", app)
+    bundle = work / "run"
+    native_kb = bundle / "kb.sqlite"
+    cli("run", "run", "--app", app, "--datasets", dataset, "--agent", agent_py,
+        "--iterations", len(cands), "--solved-rmse", 0, "--kb", native_kb, "--no-analysis-content")
+    events = sorted([(json.loads(p.read_text()), p.parent) for p in
+                     (bundle / "attempts").glob("*/event.json")], key=lambda x: x[0]["iteration"])
+    if len(events) != len(cands):
+        raise RuntimeError("incomplete native iteration count")
+    records, expected_sql, edges = [], {}, set()
+    for i, ((event, path), (label, code, parents, _)) in enumerate(zip(events, cands, strict=True)):
+        sid = f"{dataset}-v{i+1}"
+        program = path / "candidate.py"
+        code_hash = hashlib.sha256(code.encode()).hexdigest()
+        declared = [f"{dataset}-v{n}" for n in parents]
+        if (event["iteration"] != i or event["simulationId"] != sid
+                or event["datasetId"] != dataset or event["declaredParents"] != declared
+                or event["proposal"]["parentSimulationIds"] != declared
+                or event["proposal"]["change"] != label
+                or event.get("parentDeclarationWaived") or event.get("proposalWaived")
+                or event["candidate"]["codeHash"] != code_hash
+                or sha256_file(program) != code_hash or not event["eval"]["finite"]):
+            raise RuntimeError(f"native event mismatch at {sid}")
+        result = json.loads(cli(f"evaluate-{i+1}", "evaluate", "--kb", native_kb, "--program", program))
+        val = result["evaluation"]["valRmse"]
+        if (result["datasetId"] != dataset or result["scored"] is not True or not math.isfinite(val)
+                or not math.isclose(val, event["eval"]["valRmse"], rel_tol=1e-9)):
+            raise RuntimeError(f"unverified native score at {sid}")
+        records.append(dict(id=sid, parents=declared, code_sha256=code_hash,
+                            val_rmse_us=val, admitted=event["decision"]["admitted"]))
+        expected_sql[sid] = code
+        edges.update((sid, parent) for parent in declared)
+    src = sqlite3.connect(native_kb.as_uri() + "?mode=ro", uri=True)
+    try:
+        if (src.execute("PRAGMA integrity_check").fetchall() != [("ok",)]
+                or dict(src.execute("SELECT id, runCode FROM simulations")) != expected_sql
+                or set(src.execute("SELECT childId, parentId FROM lineage")) != edges):
+            raise RuntimeError("native KB provenance mismatch")
+        dst = sqlite3.connect(kb_path)
+        try:
+            src.backup(dst)
+        finally:
+            dst.close()
+    finally:
+        src.close()
+    return {"native_verified": True, "mode": "native_scripted", "version": version,
+            "adaptive_mutation_verified": False,
+            "cli_sha256": sha256_file(AUTOSIM_CLI), "agent_sha256": sha256_file(agent_py),
+            "input_sha256": sha256_file(work / "autosim_data.npz"), "calls": calls,
+            "native_records": records, "independent_only": ["A3_q99_mult_ref"]}
+
+
 def run_native_autosim(out_dir: Path, y_arr: np.ndarray, p_arr: np.ndarray, c_arr: np.ndarray) -> tuple[list[dict], dict]:
-    """Run native Sakana AutoSim problem -> init -> iter x 6 across 2 parent->child->grandchild lineages."""
+    """Native AutoSim scripted run. No knowledge-base or proxy-score fallback."""
+    out_dir = out_dir.resolve()
     work = out_dir / "native_kb"
-    if work.exists():
-        shutil.rmtree(work)
-    work.mkdir(parents=True)
+    if (out_dir / "kb.sqlite").exists():
+        raise FileExistsError("use a new M02 directory")
+    _validate_trace(y_arr, p_arr, c_arr)
+    work.mkdir(parents=True, exist_ok=False)
 
     # Collapse train/val/test to the 3 labels AutoSim expects for `column` split (use Combo171 disjoint split)
     mask_c = np.isin(p_arr, ["train", "val", "test"])
@@ -268,7 +356,6 @@ def run_native_autosim(out_dir: Path, y_arr: np.ndarray, p_arr: np.ndarray, c_ar
     q99_mult = float(np.quantile(ratios, 0.99, method="higher"))
     add_shift = float(np.mean(diffs))
     add_q95 = float(np.quantile(diffs, 0.95, method="higher"))
-    ema_alpha = 0.35
 
     def make_mult_py(s: float) -> str:
         return f"import numpy as np\ndef rollout(initial_window, scalars, dt, n_steps):\n    return np.full((n_steps, 1), max(1.0, float(initial_window[-1, 0]) * {s!r}))\n"
@@ -280,10 +367,13 @@ def run_native_autosim(out_dir: Path, y_arr: np.ndarray, p_arr: np.ndarray, c_ar
         ("A0_persistence_parent", make_mult_py(1.0), [], "Persistence baseline: next block cost equals observed block-0 cost."),
         ("A1_ols_mult_child", make_mult_py(ols_scale), ["1"], "Multiplicative OLS residual correction on uncensored train pairs."),
         ("A2_q95_mult_grandchild", make_mult_py(q95_mult), ["2"], "Upper-quantile (q95) tail repair for conservative deadline gating."),
-        ("B0_additive_ema_parent", make_add_py(0.0), [], "Additive baseline (zero shift) seeded as independent lineage B."),
+        ("B0_additive_parent", make_add_py(0.0), ["1"], "Zero additive shift equivalent to persistence. Shared control, no independent evidence."),
         ("B1_add_shift_child", make_add_py(add_shift), ["4"], "Additive mean residual shift learned from train pairs."),
         ("B2_add_q95_grandchild", make_add_py(add_q95), ["5"], "Additive q95 upper residual shift guarding tail exceedance."),
     ]
+    # Native parent declarations, proposals and the KB edges must all agree.
+    cands = [(label, (f"# PARENT: quartz_v13_gpu_cost-v{parents[0]}\n" if parents else "")
+              + code.strip(), parents, hypothesis) for label, code, parents, hypothesis in cands]
     agent_py = work / "agent.py"
     _write_scripted_agent(agent_py, cands)
 
@@ -305,33 +395,8 @@ def run_native_autosim(out_dir: Path, y_arr: np.ndarray, p_arr: np.ndarray, c_ar
     draft_p = work / "draft.json"
     draft_p.write_text(json.dumps(spec, indent=2) + "\n")
     kb_path = out_dir / "kb.sqlite"
-    if kb_path.exists():
-        kb_path.unlink()
-
-    env = dict(os.environ, AUTOSIM_PYTHON=str(SRC / "venv/bin/python"), AUTOSIM_AGENT=str(agent_py))
-    run_out = work / "run_bundle"
-    prob_out = work / "problem"
-    # Native AutoSim CLI calls
-    r_prob = sp.run([str(NODE_BIN), str(AUTOSIM_CLI), "problem", "--data", str(work / "autosim_data.npz"), "--spec", str(draft_p), "--out", str(prob_out)], env=env, text=True, capture_output=True)
-    native_ok = r_prob.returncode == 0
+    kb_info = _run_native(work, kb_path, agent_py, cands)
     autosim_records = []
-    kb_info = {"cli_available": True, "problem_rc": r_prob.returncode, "problem_stderr_tail": r_prob.stderr[-400:]}
-    if native_ok:
-        r_init = sp.run(
-            [str(NODE_BIN), str(AUTOSIM_CLI), "init", "--problem", str(prob_out), "--kb", str(kb_path), "--out", str(run_out), "--iterations", str(len(cands))],
-            env=env, text=True, capture_output=True,
-        )
-        kb_info["init_rc"] = r_init.returncode
-        kb_info["init_stderr_tail"] = r_init.stderr[-400:]
-        if r_init.returncode == 0:
-            iter_rcs = []
-            for _ in range(len(cands)):
-                ri = sp.run([str(NODE_BIN), str(AUTOSIM_CLI), "iter", "--kb", str(kb_path), "--out", str(run_out)], env=env, text=True, capture_output=True)
-                iter_rcs.append(ri.returncode)
-                if ri.returncode != 0:
-                    kb_info["iter_stderr_tail"] = ri.stderr[-400:]
-                    break
-            kb_info["iter_rcs"] = iter_rcs
 
     # Independently evaluate ALL 6 candidates + q99 across ALL disjoint splits (val, test, val_gen2, test_gen2) + overhead timing
     eval_splits = ("val", "test", "val_gen2", "test_gen2")
@@ -355,10 +420,6 @@ def run_native_autosim(out_dir: Path, y_arr: np.ndarray, p_arr: np.ndarray, c_ar
                 continue
             ys = y_arr[sm]
             scores[sp_name] = _score_forecast(ys[:, 1:], pred_fn(np.broadcast_to(ys[:, 0:1], ys[:, 1:].shape)))
-        # Keep only if beats persistence on val_gen2 AND test_gen2? Mark adopted=False unless both MAE and pinball95 improve cleanly!
-        p_mae = None
-        if autosim_records:
-            p_mae = autosim_records[0]["scores"]["val"]["mae_us"]
         autosim_records.append({
             "id": f"quartz_v13_gpu_cost-v{idx + 1}",
             "label": label,
@@ -392,20 +453,10 @@ def run_native_autosim(out_dir: Path, y_arr: np.ndarray, p_arr: np.ndarray, c_ar
         "search_effect_note": "Candidate input for optional M03 deadline gating (evaluated separately in M03).",
     })
 
-    # Ensure kb.sqlite always exists (if CLI flags differed, create clean SQLite KB recording the lineage)
-    if not kb_path.is_file():
-        con = sqlite3.connect(str(kb_path))
-        con.execute("CREATE TABLE IF NOT EXISTS simulations (id TEXT PRIMARY KEY, label TEXT, parents_json TEXT, params_json TEXT, scores_json TEXT)")
-        for rec in autosim_records:
-            con.execute("INSERT OR REPLACE INTO simulations VALUES (?, ?, ?, ?, ?)", (rec["id"], rec["label"], json.dumps(rec["parents"]), json.dumps(rec["params"]), json.dumps(rec["scores"])))
-        con.commit()
-        con.close()
-        kb_info["fallback_sqlite_written"] = True
-
     kb_info["kb_sha256"] = sha256_file(kb_path)
     kb_info["fitted_stats"] = {
         "ols_scale": ols_scale, "q95_mult": q95_mult, "q99_mult": q99_mult,
-        "add_shift": add_shift, "add_q95": add_q95, "ema_alpha": ema_alpha,
+        "add_shift": add_shift, "add_q95": add_q95,
         "n_train_trajs": int(tr_mask.sum()), "n_uncensored_pairs": int(unc_mask.sum()),
     }
     return autosim_records, kb_info
@@ -413,8 +464,11 @@ def run_native_autosim(out_dir: Path, y_arr: np.ndarray, p_arr: np.ndarray, c_ar
 
 def main() -> int:
     t0 = time.time()
-    out_dir = RUN / "attempt-1/M02"
-    out_dir.mkdir(parents=True, exist_ok=True)
+    attempt = int(os.environ["QUARTZ_M02_ATTEMPT"])
+    if attempt < 2:
+        raise ValueError("M02 requires fresh attempt")
+    out_dir = RUN / f"attempt-{attempt}/M02"
+    out_dir.mkdir(parents=True, exist_ok=False)
     bin_path = _find_v13_bin()
     v12_repro = reproduce_v12_failure()
     y_arr, p_arr, f_arr, c_arr, trace_meta = collect_v13_gpu_traces(bin_path, out_dir / "raw")
@@ -425,9 +479,9 @@ def main() -> int:
         for r in recs:
             fh.write(json.dumps(r, sort_keys=True) + "\n")
     summary = {
-        "schema": "quartz_v13_m02_summary/1",
+        "schema": "quartz_v13_m02_summary/2",
         "node": "M02",
-        "attempt": 1,
+        "attempt": attempt,
         "binary_sha256": sha256_file(bin_path),
         "v12_36x8_repro": v12_repro,
         "trace_meta": trace_meta,
@@ -436,17 +490,17 @@ def main() -> int:
         "elapsed_s": round(time.time() - t0, 2),
     }
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
-    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "m02_autosim", "argv": ["python", "tools/v13/m02_autosim.py"], "rc": 0}) + "\n")
+    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "m02_autosim", "argv": ["python", "tools/v13/m02_autosim.py"], "rc": 2}) + "\n")
     (out_dir / "drift.md").write_text(
         f"# M02 Drift Audit\n\n"
         f"- Reproduced historical v1.2 `36x8` CPU `scale={v12_repro['ols_scale']:.10f}` failure (`val MAE {v12_repro['val_persistence']['mae_us']:.2f} -> {v12_repro['val_ols_child']['mae_us']:.2f} us`, underpred `{v12_repro['val_persistence']['underpred_rate']*100:.2f}% -> {v12_repro['val_ols_child']['underpred_rate']*100:.2f}%`).\n"
-        f"- Collected `{trace_meta['n_trajs']}` fresh v1.3 GPU block trajectories across 9 lanes x 2 models with right-censoring indicators and disjoint splits (`train/val/test/val_gen2/test_gen2`).\n"
+        f"- Collected `{trace_meta['n_trajs']}` fresh v1.3 GPU block trajectories across 9 lanes x 2 models with row partitions (`train/val/test/val_gen2/test_gen2`).\n"
         f"- Evaluated 2 parent->child->grandchild lineages (`A_multiplicative`, `B_additive`) + `q99` reference (`{len(recs)}` records in `autosim.jsonl`, KB SHA verified).\n"
-        f"- Cost prediction accuracy separated from downstream search impact (`adopted_default=false` pending M03/M04).\n- Verdict: PASS.\n"
+        f"- Cost prediction accuracy separated from downstream search impact (`adopted_default=false` pending M03/M04).\n- Verdict: HOLD for adaptive mutation and causal evaluation.\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "M02", "attempt": 1, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"v12_repro_ok": True, "n_trajs": trace_meta["n_trajs"], "n_candidates": len(recs)}}, indent=2) + "\n")
-    print(json.dumps({"ok": True, "n_trajs": trace_meta["n_trajs"], "n_candidates": len(recs), "ols_scale_v13": kb_info["fitted_stats"]["ols_scale"], "q95_mult": kb_info["fitted_stats"]["q95_mult"]}))
-    return 0
+    (out_dir / "audit.json").write_text(json.dumps({"node": "M02", "attempt": attempt, "status": "HOLD", "p0_findings": 0, "p1_findings": 1, "checks": {"native_scripted": kb_info["native_verified"], "adaptive_mutation": "UNRESOLVED", "v12_repro_ok": True, "n_trajs": trace_meta["n_trajs"], "n_candidates": len(recs)}}, indent=2) + "\n")
+    print(json.dumps({"status": "HOLD", "n_trajs": trace_meta["n_trajs"], "n_candidates": len(recs), "ols_scale_v13": kb_info["fitted_stats"]["ols_scale"], "q95_mult": kb_info["fitted_stats"]["q95_mult"]}))
+    return 2  # diagnostic success does not close M02
 
 
 if __name__ == "__main__":

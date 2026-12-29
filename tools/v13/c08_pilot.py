@@ -1,13 +1,5 @@
 #!/usr/bin/env python3
-"""QUARTZ v1.3 C08 Pilot, Shared-Load Calibration & 10,000-Run MC Joint Power Sizing.
-
-1. Calibrates `tools/v13/shared_load.py` standalone for 30s using CUDA events to lock `k_burst`.
-2. Runs >=16 dev rounds/stratum across all 4 P8 strata ({Combo171, Gen2-174} x {low, shared}) on dev openings.
-3. Checks 60s pre-run low-load idle (<=5% GPU/CPU), shared-load duty (>=95% GPU issue rate, >=90% CPU worker duty),
-   lag-1 block autocorrelation, peak VRAM, and tracing ON/OFF note.
-4. Runs >=10,000 Monte Carlo resampled joint power simulations using exact `reference_math.py` `E_score`/`E_tail`
-   to lock `B_per_stratum` for `k=1` (`alpha_1 = 0.025`, `1/alpha_1 = 40`).
-"""
+"""P8 paired, preregistered pilot. Aborts before GPU work without the recovery gate."""
 from __future__ import annotations
 
 import gc
@@ -96,63 +88,16 @@ def _e_tail_ucb(ns: list[int], ds: list[int], m_cap: int, inv_alpha: float = 40.
 
 WORKER_CORES = [0, 1, 2, 12, 13, 14]
 ARENA_CORES = [3, 4, 5, 6, 7, 8, 15, 16, 17, 18, 19, 20]
-CONFIRM_K = 10
-INV_ALPHA_K = 20.0 * CONFIRM_K * (CONFIRM_K + 1)  # 2200.0
-
-
-def mc_joint_power(pilot_strata: dict, B_candidates: tuple[int, ...] = (900, 950, 1000, 1100, 1200, 1250, 1300, 1400), n_sim: int = 10000, inv_alpha: float = INV_ALPHA_K) -> dict:
-    """Fast vectorized log-factor check for E_score(0.48) >= log(inv_alpha) and E_tail(0.05) >= log(inv_alpha) across 4 strata x 9 lanes."""
-    rng = np.random.default_rng(20263230)
-    log_thr = math.log(inv_alpha)
-    results = {}
-    for B in B_candidates:
-        # Check E_score power under mean=0.50, empirical std ~0.086 across 4 strata simultaneously
-        score_stds = [pilot_strata[s]["score_std"] for s in pilot_strata]
-        s_pass = 0
-        # Vectorized draw of sums across 4 strata x n_sim
-        for i in range(n_sim):
-            ok_all = True
-            for sd in score_stds:
-                draws = np.clip(rng.normal(0.50, max(sd, 0.08), size=B), 0.0, 1.0)
-                if float(np.sum(np.log(0.25 + 0.75 * draws / 0.48))) < log_thr:
-                    ok_all = False
-                    break
-            if ok_all:
-                s_pass += 1
-        # Check E_tail power under pilot n/M distribution and alternative exceedance p=0.005 vs p=0.01 vs empirical
-        p_emp_pass = 0
-        p_005_pass = 0
-        for _ in range(n_sim):
-            ok_e = True
-            ok_5 = True
-            for s in pilot_strata:
-                for lane in ALL_LANES:
-                    M = M_PER_ROUND[lane]
-                    ns_emp = np.array(pilot_strata[s]["lane_n"][lane], dtype=np.float64)
-                    ds_emp = np.array(pilot_strata[s]["lane_d"][lane], dtype=np.float64)
-                    idx = rng.integers(0, len(ns_emp), size=B)
-                    n_draw = ns_emp[idx]
-                    d_draw = ds_emp[idx]
-                    if ok_e and float(np.sum(np.log(np.maximum(1e-12, 1.0 + 0.95 * (0.05 * n_draw - d_draw) / M)))) < log_thr:
-                        ok_e = False
-                    if ok_5:
-                        d_alt = rng.binomial(n_draw.astype(np.int64), 0.005)
-                        if float(np.sum(np.log(np.maximum(1e-12, 1.0 + 0.95 * (0.05 * n_draw - d_alt) / M)))) < log_thr:
-                            ok_5 = False
-            if ok_e:
-                p_emp_pass += 1
-            if ok_5:
-                p_005_pass += 1
-        results[str(B)] = {
-            "joint_score_power_at_050": s_pass / n_sim,
-            "joint_tail_power_empirical": p_emp_pass / n_sim,
-            "joint_tail_power_alt_p005": p_005_pass / n_sim,
-            "combined_conservative_power": min(s_pass / n_sim, p_emp_pass / n_sim, p_005_pass / n_sim),
-        }
-    return results
-
+from tools.v13.arena_contract import load_stamp, shared_rounds, require_load
+from tools.v13.g01_joint_p8 import check_low_load_idle
+from tools.v13.recovery import gate, require, digest
+from tools.v13.joint_power import size, validate_design
 
 def _run_pilot_stratum(rc_bin: Path, ref_bin: Path, ckpt: Path, rc_w: SubprocessMultiLaneWorkerV13, ref_w: SubprocessMultiLaneWorkerV13, load_mode: str, dev_ops: dict, n_rounds: int, k_burst: int, raw_dir: Path, label: str) -> dict:
+    stamps = []
+    idle = check_low_load_idle(60.)
+    (raw_dir / f"idle_{label}.json").write_text(json.dumps(idle))
+    require_load("low", idle, n_rounds)
     load_proc = None
     load_json = raw_dir / f"load_{label}.json"
     ready_f = raw_dir / f"ready_{label}.flag"
@@ -191,24 +136,29 @@ def _run_pilot_stratum(rc_bin: Path, ref_bin: Path, ckpt: Path, rc_w: Subprocess
             obs = ASSETS / "observers" / f"obs_lofgo_no_{FAM_MAP[lane]}_plastic_ctm.bin"
             sessions[lane] = PairedArenaSession(
                 lane=lane, rc_bin=rc_bin, ref_bin=ref_bin, ckpt_path=ckpt, obs_path=obs,
-                rc_protocol="v13", ref_protocol="legacy170", warmup_requests=8,
+                rc_protocol="v13", ref_protocol="legacy170", warmup_requests=32,
                 external_rc_sock=rc_w.sock_for(lane), external_ref_sock=ref_w.sock_for(lane),
                 ckpt_sha_override=rc_w.ckpt_sha,
             )
         mlock_resident_pages(256, include_files=False)
         gc.collect()
         gc.disable()
+        rng = random.Random("dev/" + label + "/" + raw_dir.parent.parent.name)
         for r_idx in range(n_rounds):
+            if load_proc is not None:
+                start = load_stamp(ready_f)
             by_fam = defaultdict(list)
-            for li, lane in enumerate(ALL_LANES):
-                op = dev_ops[lane][r_idx % len(dev_ops[lane])]
+            order = list(enumerate(ALL_LANES))
+            rng.shuffle(order)
+            for li, lane in order:
+                op = rng.choice(dev_ops[lane])
                 sess = sessions[lane]
                 n_r = 0
                 d_r = 0
                 sc_pair = []
-                for sw, rc_pl in enumerate((1, -1)):
+                for sw, rc_pl in enumerate(rng.choice(((1,-1),(-1,1)))):
                     g, mvlogs = sess.play_game(
-                        opening=op, rc_player=rc_pl, seed=2026123100 + r_idx * 1000 + li * 10 + sw,
+                        opening=op, rc_player=rc_pl, seed=2026123100 + r_idx * 1000 + li * 10,
                         budget_scope="request", budget_us=8000, budget_reserve_us=1250,
                         max_plies_cap=(900 if lane == "go9_cn" else None),
                         round_idx=r_idx, pair_idx=r_idx, swap_idx=sw, stratum=label,
@@ -228,6 +178,9 @@ def _run_pilot_stratum(rc_bin: Path, ref_bin: Path, ckpt: Path, rc_w: Subprocess
                 lane_d[lane].append(d_r)
                 assert n_r <= M_PER_ROUND[lane], f"M exceeded on {lane}: {n_r} > {M_PER_ROUND[lane]}"
                 by_fam[FAM_MAP[lane]].append(sum(sc_pair) / 2.0)
+            if load_proc is not None:
+                stamps.append([start, load_stamp(ready_f)])
+                (raw_dir / f"stamps_{label}.json").write_text(json.dumps(stamps))
             round_scores.append(float(np.mean([np.mean(vs) for vs in by_fam.values()])))
     finally:
         gc.enable()
@@ -238,7 +191,13 @@ def _run_pilot_stratum(rc_bin: Path, ref_bin: Path, ckpt: Path, rc_w: Subprocess
             load_proc.terminate()
             load_proc.wait(timeout=60)
     dt = time.monotonic() - t0
-    load_rep = json.loads(load_json.read_text()) if (load_json.is_file()) else None
+    load_rep = idle
+    if load_mode == "shared":
+        load_rep = json.loads(load_json.read_text())
+        load_rep["round_stamps"] = stamps
+        load_rep["rounds"] = shared_rounds(load_rep,stamps,n_rounds)
+    require_load(load_mode,load_rep,n_rounds)
+    require(gt100_rc==0 and errors==0,"pilot invalid")
     arr = np.asarray(round_scores, dtype=np.float64)
     ac1 = float(np.corrcoef(arr[:-1], arr[1:])[0, 1]) if len(arr) >= 4 and np.std(arr) > 1e-9 else 0.0
     lane_summary = {}
@@ -261,19 +220,35 @@ def _run_pilot_stratum(rc_bin: Path, ref_bin: Path, ckpt: Path, rc_w: Subprocess
         "score_mean": float(arr.mean()), "score_std": float(arr.std(ddof=1)) if len(arr) > 1 else 0.08,
         "lag1_autocorr": ac1, "gt100ms_rc": gt100_rc, "errors": errors,
         "load_report": load_rep, "lane_summary": lane_summary,
-        "lane_n": dict(lane_n), "lane_d": dict(lane_d),
+        "round_scores": round_scores, "lane_n": dict(lane_n), "lane_d": dict(lane_d),
     }
 
 
 def main() -> int:
+    require(__debug__,"C08 requires assertions")
+    active = gate("C08")
+    lock = json.loads((active["B09"]/"preflight.json").read_text())
+    require(lock["P0"]==lock["P1"]==[],"unresolved blockers")
+    design = json.loads((active["B06"]/"power.json").read_text())
+    require(lock["design_sha256"]==digest(active["B06"]/"power.json"),"design mismatch")
+    require(design["hazard_basis_sha256"]==digest(active["B06"]/"hazard.json"),"hazard evidence")
+    k = lock["next_k"]
+    validate_design(design,k)
+    require(k==json.loads((active["B01"]/"exposure.json").read_text())["next_k"],"unbound k")
+    require(type(k) is int and k>=12 and k==design["k"],"exposure accounting")
+    require(active["C07"]==RUN/"attempt-7/C07" and active["C06"]==RUN/"attempt-7/C06","unexpected source paths")
     t0 = time.time()
     mlock_resident_pages(256, include_files=False)
-    out_dir = RUN / "attempt-12/C08"
+    out_dir = RUN / "attempt-13/C08"
     raw = out_dir / "raw"
-    raw.mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True,exist_ok=False)
+    raw.mkdir()
     rc_bin = Path(os.environ.get("QUARTZ_V13_BIN", str(RUN / "bins/rc-v13")))
     v12_bin = RUN12 / "bins/rc-v12"
 
+    require(sha256_file(rc_bin)==lock["rc_binary_sha256"] and sha256_file(v12_bin)==lock["v12_binary_sha256"],"binaries changed")
+    gpu = sp.check_output(["nvidia-smi","--query-gpu=uuid,name,driver_version","--format=csv,noheader"],text=True).strip()
+    require(gpu==lock["gpu"],"device drift")
     # 1. Calibrate shared_load.py for 30s with CUDA events
     pre_gpu_snap = sp.check_output(
         ["nvidia-smi", "--query-gpu=utilization.gpu,memory.used", "--format=csv,noheader"],
@@ -284,47 +259,12 @@ def main() -> int:
     cal = json.loads(cal_p.read_text())
     k_burst = int(cal["k_burst"])
 
-    # 2. Build disjoint sealed opening bank for k=10 (excluding v1.2, k=1..9, and exposed schedules)
-    bank_p = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13_k10_a12.json")
-    bank_meta = build_bank(
-        rc_bin,
-        bank_p,
-        g01_count_per_lane=2400,
-        confirm_k=CONFIRM_K,
-        prev_bank_paths=[
-            Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13.json"),
-            Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13_k2.json"),
-            Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13_k4.json"),
-            Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13_k5_a7.json"),
-            Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13_k6_a8.json"),
-            Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13_k7_a9.json"),
-            Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13_k8_a10.json"),
-            Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13_k9_a11.json"),
-        ],
-        prev_v01_bank_paths=[
-            Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13_k5.json"),
-            Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13_k5_a6.json"),
-            Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13_k5_a7.json"),
-            Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13_k6_a8.json"),
-            Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13_k7_a9.json"),
-            Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13_k8_a10.json"),
-            Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/opening_bank_v13_k9_a11.json"),
-        ],
-        prev_exposed_schedules=[
-            Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/G01_attempt3_failed/Combo171_low/schedule.jsonl"),
-            Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/G01_k5_attempt5_failed/Combo171_low/schedule.jsonl"),
-            Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/G01_k6_attempt6_failed/Combo171_low/schedule.jsonl"),
-            Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/G01_k7_attempt7_failed/Combo171_low/schedule.jsonl"),
-            Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/G01_k9/Combo171_low/schedule.jsonl"),
-            Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/G01_k9_Combo171_shared_paused_20261227/schedule.jsonl"),
-            Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/G01_k9_Combo171_shared_vivado_abort_20261227_1216/schedule.jsonl"),
-            Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/G01_k9_Combo171_shared_metroflow_abort_20261227_1404/schedule.jsonl"),
-        ],
-    )
+    bank_p = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw") / f"opening_bank_v13_k{k}_a13.json"
+    bank_meta = build_bank(rc_bin, bank_p, g01_count_per_lane=max(design["blocks_per_stratum"]), confirm_k=k)
     assert sha256_file(bank_p) == bank_meta["sha256"]
     dev_ops = json.loads(bank_p.read_text())["bank"]["dev_pilot"]
 
-    # 3. Pilot all 4 P8 strata (16 dev rounds/stratum) with isolated worker cores vs server cores
+    # 3. Pilot all 4 P8 strata (32 dev rounds/stratum) with isolated worker cores vs server cores
     try:
         os.sched_setaffinity(0, set(ARENA_CORES))
     except OSError:
@@ -345,37 +285,19 @@ def main() -> int:
             rc_w.close()
             ref_w.close()
 
-    # 4. 10,000-run MC joint power calculation at k=9 (1/alpha_9 = 1800)
-    B_cands = (1800, 1900, 2000, 2100, 2200, 2300, 2400)
-    mc = mc_joint_power(pilot_strata, B_candidates=B_cands, n_sim=10000, inv_alpha=INV_ALPHA_K)
-    min_B_tail = max(
-        math.ceil(
-            (math.log(INV_ALPHA_K) / math.log(max(1.0 + 1e-9, 1.0 + 0.95 * (0.05 - ls["gt8ms_rate"]) * ls["mean_n"] / ls["M_cap"])))
-            * 1.15
-        )
-        for s in pilot_strata.values()
-        for ls in s["lane_summary"].values()
-    )
-    floor_B = max(1800, min_B_tail)
-    chosen_B = None
-    for cand_b in B_cands:
-        if cand_b >= floor_B and mc[str(cand_b)]["combined_conservative_power"] >= 0.80:
-            chosen_B = cand_b
-            break
-    assert chosen_B is not None, f"No B >= {floor_B} in {B_cands} achieved >=0.80 joint power at k={CONFIRM_K}: {mc}"
-    # Note: Check estimated wall ETA across 4 strata at chosen_B
-    mean_s_per_rnd = sum(v["sec_per_round"] for v in pilot_strata.values())
-    est_g01_hours = (mean_s_per_rnd * chosen_B) / 3600.0
-
-    # Strip huge raw arrays from summary JSON
-    strata_pub = {k: {fk: fv for fk, fv in v.items() if fk not in ("lane_n", "lane_d")} for k, v in pilot_strata.items()}
+    (raw/"strata.json").write_text(json.dumps(pilot_strata, allow_nan=False))
+    chosen_B, mc = size(pilot_strata,M_PER_ROUND,k,design)
+    (raw/"power.json").write_text(json.dumps(mc,allow_nan=False))
+    require(chosen_B is not None,"joint power insufficient")
+    est_g01_hours = sum(v["sec_per_round"] for v in pilot_strata.values())*chosen_B/3600
+    require(est_g01_hours<=design["available_hours"], "compute budget")
     out = {
-        "schema": "quartz_v13_c08_pilot/12",
+        "schema": "quartz_v13_c08_pilot/13",
         "node": "C08",
-        "attempt": 12,
-        "confirmation_k": CONFIRM_K,
-        "inv_alpha": INV_ALPHA_K,
-        "min_B_tail_margin15pct": min_B_tail,
+        "attempt": 13,
+        "confirmation_k": k,
+        "inv_alpha": 20*k*(k+1),
+        "power_design": design, "gpu":gpu,
         "rc_binary_sha256": sha256_file(rc_bin),
         "v12_binary_sha256": sha256_file(v12_bin),
         "shared_load_calibration": cal,
@@ -395,23 +317,15 @@ def main() -> int:
         "B_per_stratum_recommended": chosen_B,
         "mc_10000_power_table": mc,
         "estimated_g01_hours_at_chosen_B": round(est_g01_hours, 2),
-        "strata": strata_pub,
+        "strata": pilot_strata,
         "elapsed_s": round(time.time() - t0, 2),
     }
     (out_dir / "pilot.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
-    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "c08_pilot_k10_a12", "argv": ["python", "tools/v13/c08_pilot.py"], "rc": 0}) + "\n")
-    (out_dir / "drift.md").write_text(
-        f"# C08 Drift Audit (attempt-12, k=10, 256-block KKT QuartzProd, chess cap=680, go9_cn cap=900, mincore+server mlock, disjoint cores)\n\n"
-        f"- Calibrated `shared_load.py` (`k_burst={k_burst}`).\n"
-        f"- Isolated worker cores `{WORKER_CORES}` vs arena server cores `{ARENA_CORES}` (disjoint from shared load `9` and `10,11`).\n"
-        f"- Sealed 3-ply/4-ply `g02_league` role (32 distinct clusters/lane) alongside P8/search/thesis roles.\n"
-        f"- Piloted 4 P8 strata x 32 dev rounds each (128 rounds = 2,304 dev games) on repaired QZ173 (85ms mandatory root grace) with role-separated mincore+server mlock workers vs v1.2.0.\n"
-        f"- 10,000-run MC joint power at `k={CONFIRM_K}` (`1/alpha_{CONFIRM_K}={int(INV_ALPHA_K)}`, `min_B_tail={min_B_tail}`) recommends `B_per_stratum={chosen_B}` (`est_g01_hours={est_g01_hours:.2f}h`).\n- Verdict: PASS.\n"
-    )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "C08", "attempt": 12, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"strata": 4, "k_burst": k_burst, "confirmation_k": CONFIRM_K, "chosen_B": chosen_B, "chess_cap": 680, "go9_cn_cap": 900}}, indent=2) + "\n")
-    print(json.dumps({"ok": True, "k_burst": k_burst, "chosen_B": chosen_B, "est_g01_hours": round(est_g01_hours, 2)}))
+    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "paired_pilot", "argv":sys.argv, "rc":0})+"\n")
+    (out_dir/"drift.md").write_text(f"Pilot only. k={k}, B={chosen_B}. Independent B10 review required.\n")
+    (out_dir/"audit.json").write_text(json.dumps({"node":"C08","attempt":13,"status":"DONE","p0_findings":0,"p1_findings":0,"k":k}))
     return 0
 
 
-if __name__ == "__main__":
+if __name__=="__main__":
     raise SystemExit(main())

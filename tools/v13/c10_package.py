@@ -2,6 +2,7 @@
 """QUARTZ v1.3 C10 Deterministic Release Packaging (`quartz-release.tar.gz`, `SBOM.json`, `SHA256SUMS`)."""
 from __future__ import annotations
 
+import sys
 import hashlib
 import json
 import os
@@ -24,6 +25,11 @@ def _sha(p: Path) -> str:
 
 
 def main() -> int:
+    if not __debug__:
+        raise RuntimeError("recovery refuses optimized interpreter")
+    sys.path.insert(0, str(SRC))
+    from tools.v13.recovery import gate
+    active = gate("C10")
     out_dir = RUN / "attempt-1/C10"
     out_dir.mkdir(parents=True, exist_ok=True)
     freeze = json.loads((RUN / "attempt-17/F01/freeze.json").read_text())

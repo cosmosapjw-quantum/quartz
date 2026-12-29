@@ -130,6 +130,11 @@ def _newton_bt_elo(edges: list[list]) -> tuple[float, float]:
 
 
 def main() -> int:
+    if not __debug__:
+        raise RuntimeError("recovery refuses optimized interpreter")
+    sys.path.insert(0, str(SRC))
+    from tools.v13.recovery import gate
+    active = gate("G02")
     t0 = time.time()
     out_dir = RUN / "attempt-9/G02"
     out_dir.mkdir(parents=True, exist_ok=True)

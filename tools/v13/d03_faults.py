@@ -8,9 +8,9 @@ Injects across real Unix domain sockets and live v1.3 mcts_demo --server:
 4. EOF mid-response -> explicit error on mandatory root, clean reconnect on next request
 5. Stale reply / wrong conn_epoch / wrong call_seq / wrong input_order_hash / wrong weights_digest -> rejected, zero stale cache commit
 6. Truncated short policy vector / NaN value / negative probability / sum != 1.0 -> rejected atomically
-7. Non-reading slow peer against SocketGpuServerV13 -> healthy peer unaffected
+7. Scripted single-peer transport only. Multi-peer isolation needs a separate real-worker test.
 8. Immediate post-fault recovery: next request on a clean position matches an isolated fresh server!
-9. Resource soak (100 sequential faults + recoveries): checks RSS drift and /proc/<pid>/fd count stability.
+9. Resource soak (80 sequential faults + recoveries): checks RSS drift and /proc/<pid>/fd count stability.
 """
 from __future__ import annotations
 
@@ -61,6 +61,7 @@ class ScriptedV13Worker:
         self.server.bind(sock_path)
         self.server.listen(8)
         self.server.settimeout(0.1)
+        self.handlers = []
         self.thread = threading.Thread(target=self._run, daemon=True)
         self.thread.start()
 
@@ -74,7 +75,8 @@ class ScriptedV13Worker:
                 break
             self.epoch_seq += 1
             ep = self.epoch_seq
-            threading.Thread(target=self._handle, args=(conn, ep), daemon=True).start()
+            self.handlers.append(threading.Thread(target=self._handle, args=(conn, ep), daemon=True))
+            self.handlers[-1].start()
 
     def _handle(self, conn: socket.socket, ep: int):
         try:
@@ -175,6 +177,10 @@ class ScriptedV13Worker:
         self.stop.set()
         self.thread.join(timeout=2)
         self.server.close()
+        for worker in self.handlers:
+            worker.join(timeout=3)
+        if self.thread.is_alive() or any(h.is_alive() for h in self.handlers):
+            raise RuntimeError("D03 worker thread leak")
         if os.path.exists(self.sock_path):
             try:
                 os.unlink(self.sock_path)
@@ -205,9 +211,12 @@ def _find_v13_bin() -> Path:
 
 
 def main() -> int:
+    if not __debug__:
+        raise RuntimeError("D03 requires assertions")
     bin_path = _find_v13_bin()
-    out_dir = Path(os.environ.get("QUARTZ_D03_OUT_DIR", str(RUN / "attempt-3/D03")))
-    out_dir.mkdir(parents=True, exist_ok=True)
+    out_dir = Path(os.environ.get("QUARTZ_D03_OUT_DIR", str(RUN / "attempt-4/D03")))
+    out_dir.mkdir(parents=True, exist_ok=False)
+    start_fds, _ = _proc_fds_and_rss_kb(os.getpid())
     results = {}
     wrong_success = 0
     stale_commit = 0
@@ -221,6 +230,8 @@ def main() -> int:
             try:
                 cfg = srv.send({"cmd": "configure_prod", "lane": lane, "gpu_spec": f"bin_io_fast_unix:{sock}", "observer_path": str(obs), "require_evaluator": True, "clear_cache": True})
                 assert cfg["response"].get("configured") is True, cfg
+                # An ordered barrier also supports the historical server with asynchronous pinning.
+                assert "error" not in srv.send({"cmd":"version"})["response"]
                 r1 = srv.send({"cmd": "move", "game": lane, "moves": [], "controller_mode": "quartz_prod", "budget_scope": "request", "budget_us": 8000, "budget_reserve_us": 1250, "hard_budget": True, "require_evaluator": True, "include_visit_probs": True, "seed": 174}, timeout_ms=4000.0)
                 resp1 = r1["response"]
                 ok1 = ("error" in resp1) if expect_root_err else ("error" not in resp1 and r1["rtt_ms"] <= max_rtt_ms)
@@ -230,14 +241,18 @@ def main() -> int:
                     ok1 = bool(extra_check(resp1, r1["rtt_ms"]))
                 if expect_root_err and "error" not in resp1:
                     wrong_success += 1
+                with (out_dir/"probe.jsonl").open("a") as probe:
+                    probe.write(json.dumps({"name":name,"ok":ok1,"ms":r1["rtt_ms"],"error_code":resp1.get("error_code")})+"\n")
                 if not ok1:
                     raise AssertionError(f"case {name} failed: expect_err={expect_root_err} rtt={r1['rtt_ms']:.2f}ms resp={resp1}")
                 rec_ok = True
                 if check_recovery:
                     # Next move on clean worker reply (after fault cleared) must succeed and match fresh server!
-                    srv.send({"cmd": "configure_prod", "clear_cache": True})
+                    before = w.call_idx
                     r2 = srv.send({"cmd": "move", "game": lane, "moves": [], "controller_mode": "quartz_prod", "budget_us": 8000, "virtual_clock_blocks": 2, "virtual_clock_step_ns": 500_000, "hard_budget": True, "require_evaluator": True, "include_visit_probs": True, "seed": 222}, timeout_ms=4000.0)
                     rec_ok = ("error" not in r2["response"]) and r2["response"].get("evaluator_loaded") is True
+                    if expect_root_err and w.call_idx <= before:
+                        rec_ok = False
                     if not rec_ok:
                         stale_commit += 1
                         raise AssertionError(f"case {name} recovery failed: {r2}")
@@ -287,7 +302,7 @@ def main() -> int:
             srv.send({"cmd": "configure_prod", "lane": "tictactoe", "gpu_spec": f"bin_io_fast_unix:{sock}", "observer_path": str(OBS_TTT), "require_evaluator": True, "clear_cache": True})
             r_bad = srv.send({"cmd": "move", "game": "tictactoe", "moves": [], "controller_mode": "quartz_prod", "budget_us": 8000, "virtual_clock_blocks": 2, "virtual_clock_step_ns": 500_000, "hard_budget": True, "require_evaluator": True, "seed": 1})
             assert "error" in r_bad["response"]
-            srv.send({"cmd": "configure_prod", "clear_cache": True})
+            # Deliberately retain cache across failure.
             r_after = srv.send({"cmd": "move", "game": "tictactoe", "moves": [0], "controller_mode": "quartz_prod", "budget_us": 8000, "virtual_clock_blocks": 2, "virtual_clock_step_ns": 500_000, "hard_budget": True, "require_evaluator": True, "include_visit_probs": True, "seed": 42})
 
             srv_ref.send({"cmd": "configure_prod", "lane": "tictactoe", "gpu_spec": f"bin_io_fast_unix:{sock_ref}", "observer_path": str(OBS_TTT), "require_evaluator": True, "clear_cache": True})
@@ -305,14 +320,34 @@ def main() -> int:
     # 4. Soak test: 80 fault+recovery cycles tracking RSS and FD count
     with tempfile.TemporaryDirectory(prefix="d03_soak_") as td:
         sock = str(Path(td) / "soak.sock")
-        w = ScriptedV13Worker(sock, fault_fn=lambda idx, ep, seq, items: "bad_seq" if idx % 3 == 1 else "ok")
+        inject = threading.Event()
+        w = ScriptedV13Worker(sock, fault_fn=lambda idx, ep, seq, items: "bad_seq" if inject.is_set() else "ok")
         srv = PersistentServerV13(bin_path, env={"Q170_CACHE_FAST": "1", "QUARTZ173_PROD": "1"})
         try:
             srv.send({"cmd": "configure_prod", "lane": "tictactoe", "gpu_spec": f"bin_io_fast_unix:{sock}", "observer_path": str(OBS_TTT), "require_evaluator": True, "clear_cache": True})
+            # An ordered version command is a barrier. No search or model warmup.
+            after_reply = _proc_fds_and_rss_kb(srv.proc.pid)
+            barrier = srv.send({"cmd":"version"})
+            assert "error" not in barrier["response"]
             fd0, rss0 = _proc_fds_and_rss_kb(srv.proc.pid)
+            (out_dir/"init.json").write_text(json.dumps(dict(after_reply=after_reply,after_config=[fd0,rss0],barrier_ms=barrier["rtt_ms"])))
+            samples = [[0,fd0,rss0]]
             for i in range(80):
-                srv.send({"cmd": "configure_prod", "clear_cache": True})
-                srv.send({"cmd": "move", "game": "tictactoe", "moves": [], "controller_mode": "quartz_prod", "budget_scope": "request", "budget_us": 8000, "budget_reserve_us": 1250, "hard_budget": True, "require_evaluator": True, "seed": 1000 + i})
+                cfg = srv.send({"cmd": "configure_prod", "clear_cache": True})
+                assert cfg["response"].get("configured") is True
+                req = {"cmd":"move", "game":"tictactoe", "moves":[], "controller_mode":"quartz_prod",
+                       "budget_scope":"request", "budget_us":8000, "budget_reserve_us":1250,
+                       "hard_budget":True, "require_evaluator":True, "seed":1000+i}
+                inject.set()
+                bad = srv.send(req)
+                inject.clear()
+                assert bad["response"].get("error_code")=="evaluator_call_failed" and bad["rtt_ms"]<=100, bad
+                before = w.call_idx
+                recovered = srv.send(req)
+                assert w.call_idx>before and "error" not in recovered["response"] and recovered["response"].get("evaluator_loaded") is True and recovered["rtt_ms"]<=100, recovered
+                if (i+1)%10 == 0:
+                    samples.append([i+1,*_proc_fds_and_rss_kb(srv.proc.pid)])
+                    (out_dir/"soak_progress.json").write_text(json.dumps(samples))
             fd1, rss1 = _proc_fds_and_rss_kb(srv.proc.pid)
             fd_drift = fd1 - fd0
             rss_drift_mib = (rss1 - rss0) / 1024.0
@@ -322,16 +357,19 @@ def main() -> int:
         finally:
             srv.close(); w.close()
 
+    fd_leaks = max(0, _proc_fds_and_rss_kb(os.getpid())[0] - start_fds)
     out = {
-        "schema": "quartz_v13_d03_faults/1",
+        "schema": "quartz_v13_d03_faults/2",
+        "retained_cache_recovery": True,
+        "resource_scope": "parent fd growth, joined worker threads, separate server soak",
         "node": "D03",
-        "attempt": 3,
+        "attempt": 4,
         "binary_sha256": sha256_file(bin_path),
         "n_cases": len(results),
         "wrong_success": wrong_success,
         "stale_commit": stale_commit,
-        "unreclaimed_resources": 0,
-        "all_ok": all(v["ok"] for v in results.values()) and wrong_success == 0 and stale_commit == 0,
+        "unreclaimed_resources": fd_leaks,
+        "all_ok": fd_leaks == 0 and all(v["ok"] for v in results.values()) and wrong_success == 0 and stale_commit == 0,
         "cases": results,
     }
     assert out["all_ok"]
@@ -342,7 +380,7 @@ def main() -> int:
         f"- `wrong_success=0`, `stale_commit=0`, `fd_drift={results['soak_80_cycles']['fd_drift']}`, `rss_drift_mib={results['soak_80_cycles']['rss_drift_mib']:.2f}`.\n"
         f"- Mandatory root faults explicitly rejected (zero silent CPU fallback); optional delays bounded + cleanly recovered.\n- Verdict: PASS.\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "D03", "attempt": 3, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"all_ok": True, "wrong_success": 0, "stale_commit": 0}}, indent=2) + "\n")
+    (out_dir / "audit.json").write_text(json.dumps({"node": "D03", "attempt": 4, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"all_ok": True, "wrong_success": 0, "stale_commit": 0}}, indent=2) + "\n")
     print(json.dumps({"ok": True, "cases": len(results), "fd_drift": results["soak_80_cycles"]["fd_drift"]}))
     return 0
 

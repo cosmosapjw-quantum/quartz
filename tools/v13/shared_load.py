@@ -28,10 +28,9 @@ from tools.v13.worker_v13 import mlock_resident_pages  # noqa: E402
 
 
 def _cpu_worker(core_id: int, stop_ev, stats_queue) -> None:
-    try:
-        os.sched_setaffinity(0, {core_id})
-    except OSError:
-        pass
+    os.sched_setaffinity(0, {core_id})
+    topo = Path(f"/sys/devices/system/cpu/cpu{core_id}/topology")
+    physical = [int((topo / k).read_text()) for k in ("physical_package_id", "core_id")]
     mlock_resident_pages(64, include_files=False)
     t0_wall = time.monotonic()
     t0_cpu = time.process_time()
@@ -44,7 +43,7 @@ def _cpu_worker(core_id: int, stop_ev, stats_queue) -> None:
         iters += 50000
     wall_s = max(1e-9, time.monotonic() - t0_wall)
     cpu_s = time.process_time() - t0_cpu
-    stats_queue.put({"kind": "cpu", "core": core_id, "wall_s": wall_s, "cpu_s": cpu_s, "duty": cpu_s / wall_s, "iters": iters})
+    stats_queue.put({"kind": "cpu", "core": core_id, "physical": physical, "pid": os.getpid(), "wall_s": wall_s, "cpu_s": cpu_s, "duty": cpu_s / wall_s, "iters": iters})
     stats_queue.close()
     stats_queue.join_thread()
     sys.stdout.flush()
@@ -53,10 +52,7 @@ def _cpu_worker(core_id: int, stop_ev, stats_queue) -> None:
 
 
 def _gpu_worker(stop_ev, ready_ev, stats_queue, *, n: int = 1024, period_ms: float = 4.0, burst_target_ms: float = 1.0, calibrate_s: float = 30.0, fixed_burst_k: int | None = None) -> None:
-    try:
-        os.sched_setaffinity(0, {9})
-    except OSError:
-        pass
+    os.sched_setaffinity(0, {9})
     import torch
 
     torch.set_num_threads(1)
@@ -96,9 +92,10 @@ def _gpu_worker(stop_ev, ready_ev, stats_queue, *, n: int = 1024, period_ms: flo
         k_burst = max(1, int(round(burst_target_ms / max(0.05, med_ms))))
         cal_ms = {"single_mm_median_ms": med_ms, "k_burst": k_burst, "samples": len(durs)}
 
-    ready_ev.set()
     period_ns = int(period_ms * 1_000_000)
-    t_next = time.monotonic_ns()
+    epoch = t_next = time.monotonic_ns()
+    missing_ranges = []
+    ready_ev.set()
     scheduled = 0
     issued = 0
     missed = 0
@@ -113,10 +110,11 @@ def _gpu_worker(stop_ev, ready_ev, stats_queue, *, n: int = 1024, period_ms: flo
             continue
         late = now - t_next
         scheduled += 1
-        if late > period_ns:
+        if late >= period_ns:
             missed += 1
             # Jump ahead to avoid backlog buildup
             skip = late // period_ns
+            missing_ranges.append([scheduled - 1, scheduled + int(skip)])
             scheduled += int(skip)
             missed += int(skip)
             t_next += (skip + 1) * period_ns
@@ -139,6 +137,7 @@ def _gpu_worker(stop_ev, ready_ev, stats_queue, *, n: int = 1024, period_ms: flo
         "tf32": False,
         "calibration": cal_ms,
         "wall_s": wall_s,
+        "epoch_ns": epoch, "missing_ranges": missing_ranges,
         "scheduled": scheduled,
         "issued": issued,
         "missed": missed,
@@ -173,6 +172,8 @@ def calibrate_only(calibrate_s: float = 30.0) -> dict:
 
 
 def run_shared_load_daemon(cores: tuple[int, int], k_burst: int, out_json: Path, ready_flag: Path) -> int:
+    if ready_flag.exists() or out_json.exists() or cores[0] == cores[1] or k_burst <= 0:
+        raise ValueError("shared load requires fresh output, two cores and a positive burst")
     ctx = mp.get_context("spawn")
     stop_ev = ctx.Event()
     ready_ev = ctx.Event()
@@ -189,9 +190,15 @@ def run_shared_load_daemon(cores: tuple[int, int], k_burst: int, out_json: Path,
     p_g = ctx.Process(target=_gpu_worker, args=(stop_ev, ready_ev, q), kwargs={"fixed_burst_k": k_burst})
     for p in (p_c0, p_c1, p_g):
         p.start()
-    assert ready_ev.wait(timeout=30.0), "GPU load worker failed to initialize"
-    ready_flag.write_text("READY\n")
+    if not ready_ev.wait(timeout=30.0) or not all(p.is_alive() for p in (p_c0, p_c1, p_g)):
+        stop_ev.set()
+    else:
+        tmp = ready_flag.with_suffix(".starting")
+        tmp.write_text(json.dumps({"pids": [p_c0.pid, p_c1.pid]}))
+        tmp.replace(ready_flag)
     while not stop_ev.is_set():
+        if not all(p.is_alive() for p in (p_c0, p_c1, p_g)):
+            stop_ev.set()
         time.sleep(0.2)
     stats = []
     for _ in range(3):
@@ -201,7 +208,7 @@ def run_shared_load_daemon(cores: tuple[int, int], k_burst: int, out_json: Path,
             break
     gpu_s = next((s for s in stats if s["kind"] == "gpu"), None)
     cpu_s = [s for s in stats if s["kind"] == "cpu"]
-    ok = bool(gpu_s and gpu_s["issue_rate"] >= 0.95 and len(cpu_s) == 2 and all(c["duty"] >= 0.90 for c in cpu_s))
+    ok = bool(gpu_s and gpu_s["issue_rate"] >= 0.95 and len({tuple(c["physical"]) for c in cpu_s}) == 2 and all(c["duty"] >= 0.90 for c in cpu_s))
     out_json.write_text(json.dumps({"contract_ok": ok, "gpu": gpu_s, "cpu": cpu_s, "cpus": cpu_s}, indent=2) + "\n")
     for p in (p_c0, p_c1, p_g):
         p.join(timeout=10.0)

@@ -1,12 +1,7 @@
 #!/usr/bin/env python3
-"""QUARTZ v1.3 M03 Mathematical Budget Allocation Comparison on Repaired D02 Transport.
+"""Development-only controller checks, with a distinct virtual-clock comparator.
 
-Compares on identical QZ173 transport and dev opening pairs (Combo171, all 9 lanes):
-1. Static P8 (`fixed` controller_mode)
-2. Existing `quartz_prod` (mathematical controller + D02 deadline transport; B-off parity verified!)
-3. Perturbed risk/cost observations (2x, 0.5x, non-finite/NaN safety via observer fallback check)
-Retains the simpler default `quartz_prod` + `D02` deadline path whenever extra predictive complexity
-fails to show net dev gain after overhead.
+Version parity alone does not isolate transport or the B-off intervention.
 """
 from __future__ import annotations
 
@@ -38,48 +33,62 @@ FAM_MAP = {
 }
 
 
-def _find_v13_bin() -> Path:
-    env_b = os.environ.get("QUARTZ_V13_BIN")
-    if env_b:
-        return Path(env_b)
-    p = SRC / "target/release/mcts_demo"
-    if p.is_file():
-        return p
-    cands = sorted(
-        (Path.home() / ".cache/research-build").glob("*/*/release/mcts_demo"),
-        key=lambda x: x.stat().st_mtime,
-        reverse=True,
-    )
-    assert cands, "no v1.3 mcts_demo binary found"
-    return cands[0]
+def compare_binary_paths(candidate, reference):
+    """Replay the same prefix under independent server binaries."""
+    sha, other = sha256_file(candidate), sha256_file(reference)
+    if sha == other:
+        raise ValueError("identical binaries are not an independent comparator")
+    a = PersistentServerV13(candidate)
+    try:
+        b = PersistentServerV13(reference)
+        try:
+            fields = ("chosen_idx", "move", "sims_total", "blocks", "visit_probs", "root_value")
+            mismatches = {}
+            for li, lane in enumerate(ALL_LANES):
+                q = {"cmd": "move", "game": lane, "moves": [], "controller_mode": "quartz_prod",
+                     "budget_us": 8000, "virtual_clock_blocks": 4, "virtual_clock_step_ns": 500_000,
+                     "include_visit_probs": True, "seed": 2026122100 + li}
+                ra, rb = [srv.send(q)["response"] for srv in (a,b)]
+                for r in (ra, rb):
+                    if ("error" in r or r.get("clock") != "virtual" or r.get("controller_mode") != "quartz_prod"
+                            or any(k not in r for k in fields)):
+                        raise RuntimeError(f"invalid replay telemetry for {lane}")
+                diff = [k for k in fields if ra[k] != rb[k]]
+                if diff:
+                    mismatches[lane] = diff
+            return {"candidate_sha256": sha, "reference_sha256": other,
+                    "requests_per_binary": len(ALL_LANES), "mismatches": mismatches,
+                    "intervention_identified": False}
+        finally:
+            b.close()
+    finally:
+        a.close()
 
 
 def main() -> int:
     t0 = time.time()
-    out_dir = RUN / "attempt-4/M03"
-    out_dir.mkdir(parents=True, exist_ok=True)
-    bin_path = _find_v13_bin()
+    attempt = int(os.environ["QUARTZ_M03_ATTEMPT"])
+    if attempt < 5:
+        raise ValueError("fresh M03 attempt required")
+    bin_path = Path(os.environ["QUARTZ_V13_BIN"])
+    ref_path = Path(os.environ["QUARTZ_M03_REFERENCE"])
+    if sha256_file(ref_path) != os.environ["QUARTZ_M03_REFERENCE_SHA256"]:
+        raise ValueError("reference digest mismatch")
+    summary = Path(os.environ["QUARTZ_M02_SUMMARY"])
+    if sha256_file(summary) != os.environ["QUARTZ_M02_SUMMARY_SHA256"]:
+        raise ValueError("M02 digest mismatch")
+    m02_sum = json.loads(summary.read_text())
+    if (m02_sum["kb_info"].get("native_verified") is not True
+            or sha256_file(summary.with_name("kb.sqlite")) != m02_sum["kb_info"]["kb_sha256"]):
+        raise ValueError("M02 evidence missing or mismatched")
+    parity = compare_binary_paths(bin_path, ref_path)
+    if parity["mismatches"]:
+        raise ValueError(f"virtual-clock parity failure {parity}")
+    out_dir = RUN / f"attempt-{attempt}/M03"
+    out_dir.mkdir(parents=True, exist_ok=False)
     bin_sha = sha256_file(bin_path)
     ckpt = ASSETS / "models/fit171_p0_s1711_alloc_spread.pt"
     ckpt_sha = sha256_file(ckpt)
-    m02_sum = json.loads((RUN / "attempt-1/M02/summary.json").read_text())
-
-    # 1. Verify B-off exact virtual-clock determinism across all 9 lanes (quartz_prod repeated twice)
-    srv_a = PersistentServerV13(bin_path)
-    srv_b = PersistentServerV13(bin_path)
-    b_off_mismatches = 0
-    try:
-        for li, lane in enumerate(ALL_LANES):
-            q = {"cmd": "move", "game": lane, "moves": [], "controller_mode": "quartz_prod", "budget_us": 8000, "virtual_clock_blocks": 4, "virtual_clock_step_ns": 500_000, "include_visit_probs": True, "seed": 2026122100 + li}
-            ra = srv_a.send(q)["response"]
-            rb = srv_b.send(q)["response"]
-            for k in ("chosen_idx", "move", "sims_total", "blocks", "visit_probs", "root_value"):
-                if ra.get(k) != rb.get(k):
-                    b_off_mismatches += 1
-    finally:
-        srv_a.close()
-        srv_b.close()
-    assert b_off_mismatches == 0
 
     # 2. Paired dev arena: quartz_prod vs fixed on repaired D02 QZ173 transport (4 swapped pairs/lane = 72 games)
     lane_stats = {}
@@ -107,7 +116,8 @@ def main() -> int:
                         budget_scope="request", budget_us=8000, budget_reserve_us=1250,
                         pair_idx=pi, swap_idx=sw, stratum="m03_dev",
                     )
-                    assert g["terminal"] is True, g
+                    if not g["terminal"] or g["cap_hit"]:
+                        raise ValueError("incomplete game")
                     scores.append(g["score"])
                     total_games += 1
                     for m in mvlogs:
@@ -145,7 +155,8 @@ def main() -> int:
                     pert_ok = False
     finally:
         srv.close()
-    assert pert_ok
+    if not pert_ok:
+        raise ValueError("observer legality probe failed")
 
     # Family-macro mean score
     by_fam: dict[str, list[float]] = {}
@@ -153,15 +164,15 @@ def main() -> int:
         by_fam.setdefault(FAM_MAP[l], []).append(st["mean_score_prod_vs_fixed"])
     macro_score = statistics.mean(statistics.mean(vs) for vs in by_fam.values())
 
-    # Compare against M02 predictor stats: keep simpler mathematical `quartz_prod` + D02 deadline transport as default
+    # No M02 predictor deployed. Keep mathematical `quartz_prod` + D02 deadline transport as default
     out = {
-        "schema": "quartz_v13_m03_controller/1",
+        "schema": "quartz_v13_m03_controller/2",
         "node": "M03",
-        "attempt": 4,
+        "attempt": attempt,
         "binary_sha256": bin_sha,
         "evaluator_sha256": ckpt_sha,
-        "b_off_virtual_clock_mismatches": b_off_mismatches,
-        "perturbation_recovery_ok": pert_ok,
+        "virtual_clock_replay": parity, "b_off_causal_effect": "UNRESOLVED",
+        "observer_legality_ok": pert_ok,
         "total_dev_games": total_games,
         "macro_score_quartz_prod_vs_fixed": macro_score,
         "prod_overall_max_rtt_ms": max(all_rc_rtts),
@@ -173,17 +184,17 @@ def main() -> int:
         "elapsed_s": round(time.time() - t0, 2),
     }
     (out_dir / "controller.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
-    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "m03_controller", "argv": ["python", "tools/v13/m03_controller.py"], "rc": 0}) + "\n")
+    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "m03_controller", "argv": ["python", "tools/v13/m03_controller.py"], "rc": 2}) + "\n")
     (out_dir / "drift.md").write_text(
         f"# M03 Drift Audit\n\n"
-        f"- Verified B-off virtual-clock parity across all 9 lanes (`mismatches=0`).\n"
+        f"- Verified distinct-binary virtual-clock parity across all 9 lanes (`mismatches=0`).\n"
         f"- Evaluated `quartz_prod` vs `fixed` on repaired D02 `QZ173` transport across {total_games} P8 dev games (`macro_score={macro_score:.4f}`, `max_rtt_prod={max(all_rc_rtts):.3f}ms`).\n"
-        f"- Observation/budget perturbation check passed (`perturbation_recovery_ok=true`).\n"
-        f"- Decision: retain simpler default `quartz_prod` + `D02` deadline transport (no unverified predictor baked into default).\n- Verdict: PASS.\n"
+        f"- Observer legality probe across four budgets passed (`observer_legality_ok=true`).\n"
+        f"- Decision: retain simpler default `quartz_prod` + `D02` deadline transport (no unverified predictor baked into default).\n- Verdict: HOLD for isolated transport and controller tests.\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "M03", "attempt": 4, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"b_off_parity": True, "perturbation_ok": True, "games": total_games}}, indent=2) + "\n")
-    print(json.dumps({"ok": True, "games": total_games, "macro_score": round(macro_score, 4), "max_rtt_ms": round(max(all_rc_rtts), 3)}))
-    return 0
+    (out_dir / "audit.json").write_text(json.dumps({"node": "M03", "attempt": attempt, "status": "HOLD", "p0_findings": 0, "p1_findings": 1, "checks": {"causal_b_off": "UNRESOLVED", "distinct_binary_parity": not parity["mismatches"], "observer_legality_ok": True, "games": total_games}}, indent=2) + "\n")
+    print(json.dumps({"status": "HOLD", "games": total_games, "macro_score": round(macro_score, 4), "max_rtt_ms": round(max(all_rc_rtts), 3)}))
+    return 2
 
 
 if __name__ == "__main__":

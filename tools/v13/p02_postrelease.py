@@ -27,16 +27,23 @@ def _sha(p: Path) -> str:
 
 
 def main() -> int:
+    if not __debug__:
+        raise RuntimeError("recovery refuses optimized interpreter")
+    sys.path.insert(0, str(SRC))
+    from tools.v13.recovery import gate
+    active = gate("P02")
     out_dir = RUN / "attempt-1/P02"
     raw = out_dir / "raw"
     raw.mkdir(parents=True, exist_ok=True)
     pub = json.loads((RUN / "attempt-1/P01/publish.json").read_text())
     approval = json.loads((RUN / "attempt-1/A01/approval.json").read_text())
     restore = json.loads((RUN / "attempt-1/A02/restore.json").read_text())
-    assert approval["verdict"] == "PRODUCTION_RELEASE_APPROVED" and restore["status"] == "RC_VERIFIED"
+    if not (approval["verdict"] == "PRODUCTION_RELEASE_APPROVED" and restore["status"] == "RC_VERIFIED"):
+        raise AssertionError('P02 check line 36')
 
     remote_peeled = sp.check_output(["git", "-C", str(SRC), "ls-remote", "origin", f"refs/tags/{TAG}^{{}}"], text=True).strip().split()[0]
-    assert remote_peeled == approval["commit"]
+    if not (remote_peeled == approval["commit"]):
+        raise AssertionError('P02 check line 39')
 
     dl = RUN / "tmp/p02_download"
     unpack = RUN / "tmp/p02_unpack"
@@ -51,7 +58,8 @@ def main() -> int:
     try:
         sp.run(["gh", "release", "download", TAG, "-R", REPO, "--dir", str(dl)], check=True)
         dl_files = {f.name: _sha(f) for f in sorted(dl.iterdir()) if f.is_file()}
-        assert len(dl_files) == 5 and dl_files == pub["assets"] == restore["assets"], dl_files
+        if not (len(dl_files) == 5 and dl_files == pub["assets"] == restore["assets"]):
+            raise AssertionError(dl_files)
         sp.run(["sha256sum", "--quiet", "-c", "release-assets.sha256"], cwd=dl, check=True)
         sp.run(["sha256sum", "--quiet", "-c", "SHA256SUMS"], cwd=dl, check=True)
         for fn in dl_files:
@@ -67,10 +75,12 @@ def main() -> int:
             sp.run(["tar", "-xf", str(d / "source/quartz-source.tar"), "-C", str(d / "tree")], check=True)
             p_ga = sp.Popen(["git", "-C", str(SRC), "archive", exp_commit], stdout=sp.PIPE)
             p_cmp = sp.run(["cmp", "-", str(d / "source/quartz-source.tar")], stdin=p_ga.stdout)
-            assert p_ga.wait() == 0 and p_cmp.returncode == 0
+            if not (p_ga.wait() == 0 and p_cmp.returncode == 0):
+                raise AssertionError('P02 check line 70')
 
         ver_out = sp.check_output([str(unpack / "1.3.0/bin/mcts_demo"), "--version"], text=True).strip()
-        assert "1.3.0" in ver_out and "1.1" in ver_out, ver_out
+        if not ("1.3.0" in ver_out and "1.1" in ver_out):
+            raise AssertionError(ver_out)
 
         seq = []
         for idx, ver in enumerate(("1.3.0", "1.2.0", "1.3.0"), 1):
@@ -80,9 +90,11 @@ def main() -> int:
             )
             (raw / f"post_smoke_{idx}_{ver}.json").write_text(r_out)
             seq.append(json.loads(r_out))
-        assert [x["binary_sha256"] for x in seq] == [approval["binary"], V12_BIN_SHA, approval["binary"]]
+        if not ([x["binary_sha256"] for x in seq] == [approval["binary"], V12_BIN_SHA, approval["binary"]]):
+            raise AssertionError('P02 check line 83')
         for x in seq:
-            assert {m["sha256"] for m in x["gpu"]} == set(approval["models"].values())
+            if not ({m["sha256"] for m in x["gpu"]} == set(approval["models"].values())):
+                raise AssertionError('P02 check line 85')
 
         out = {
             "schema": "quartz_v13_p02_postrelease/1",

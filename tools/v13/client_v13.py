@@ -151,10 +151,12 @@ class PersistentServerV13:
         *,
         timeout_ms: float = 10_000.0,
         scheduled_ns: int | None = None,
+        keep_wire: bool = False,
     ) -> dict[str, Any]:
         if self.poisoned:
             raise ServerProtocolError("server session is poisoned and must be replaced")
         self.seq += 1
+        self.last_failed_wire = None
         t_ser0 = time.monotonic_ns()
         line = (json.dumps(obj, separators=(",", ":")) + "\n").encode("utf-8")
         t_send = time.monotonic_ns()
@@ -163,6 +165,9 @@ class PersistentServerV13:
             self._write_all_deadline(line, deadline_ns)
             raw_resp = self._readline_deadline(deadline_ns)
         except Exception:
+            if keep_wire:
+                self.last_failed_wire = dict(request=line.decode(), seq=self.seq, t_send_mono_ns=t_send,
+                                             t_error_mono_ns=time.monotonic_ns(), rtt_ns="infinite")
             self.poisoned = True
             self.kill()
             raise
@@ -172,6 +177,7 @@ class PersistentServerV13:
         return {
             "seq": self.seq,
             "response": resp,
+            **({"request_wire": line.decode(), "response_wire": raw_resp.decode()} if keep_wire else {}),
             "rtt_ns": t_recv - t_send,
             "rtt_ms": (t_recv - t_send) / 1e6,
             "ser_ns": t_send - t_ser0,

@@ -49,6 +49,11 @@ def _pct95(vals: list[float]) -> float:
 
 
 def main() -> int:
+    if not __debug__:
+        raise RuntimeError("recovery refuses optimized interpreter")
+    sys.path.insert(0, str(SRC))
+    from tools.v13.recovery import gate
+    active = gate("V01")
     t0 = time.time()
     out_dir = RUN / "attempt-16/V01"
     raw = out_dir / "raw"
@@ -78,8 +83,8 @@ def main() -> int:
     assert d03["all_ok"] is True and d03["binary_sha256"] == freeze["rc_binary_sha256"]
 
     # Confirm C06 and C07 already verified the exact frozen RC binary SHA-256
-    c06_reg = json.loads((RUN / "attempt-6/C06/regression.json").read_text())
-    c07_par = json.loads((RUN / "attempt-6/C07/parity.json").read_text())
+    c06_reg = json.loads((RUN / "attempt-7/C06/regression.json").read_text())
+    c07_par = json.loads((RUN / "attempt-7/C07/parity.json").read_text())
     assert c06_reg["binary_sha256"] == freeze["rc_binary_sha256"], "C06 binary != F01 RC"
     assert c07_par["binary_sha256"] == freeze["rc_binary_sha256"], "C07 binary != F01 RC"
 

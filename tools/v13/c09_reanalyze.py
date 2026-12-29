@@ -12,6 +12,8 @@ import gzip
 import hashlib
 import json
 import math
+import os
+import random
 import statistics
 import sys
 from collections import Counter
@@ -27,6 +29,11 @@ SRC = Path(__file__).resolve().parents[2]
 RUN = Path.home() / "quantum/research/quartz_v13_20261220_run"
 ASSETS = Path.home() / "quantum/research/quartz_v110_release_20261215_run/assets"
 EXT = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220")
+
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+from tools.v13.opening_contract import FINITE, load_bank
+from tools.v13.replay_contract import rules, transcripts, verified_load
 
 ALL_LANES = (
     "tictactoe", "othello6", "othello8", "gravity_connect4", "hex5",
@@ -138,50 +145,13 @@ def _run_tamper_tests() -> dict[str, bool]:
     except ValueError:
         res["empty_lane_rejected"] = True
 
-    # 7. Wrong observer SHA rejected
-    def _check_obs(got: str, exp: str) -> None:
-        _require(got == exp, "wrong observer sha")
-    try:
-        _check_obs("0" * 64, "1" * 64)
-        res["wrong_observer_sha_rejected"] = False
-    except ValueError:
-        res["wrong_observer_sha_rejected"] = True
-
-    # 8. Duplicate move key rejected
-    try:
-        ks = ["m1", "m1"]
-        _require(len(ks) == len(set(ks)), "duplicate key")
-        res["duplicate_key_rejected"] = False
-    except ValueError:
-        res["duplicate_key_rejected"] = True
-
-    # 9. Swapped schedule order mismatch detected
-    try:
-        _require(["a", "b"] == ["b", "a"], "swapped order")
-        res["swapped_order_rejected"] = False
-    except ValueError:
-        res["swapped_order_rejected"] = True
-
-    # 10. Forged non-terminal game rejected
-    try:
-        _require({"terminal": False, "cap_hit": True}["terminal"] is True, "forged terminal")
-        res["forged_terminal_rejected"] = False
-    except ValueError:
-        res["forged_terminal_rejected"] = True
-
-    # 11. Omitted >100ms row count mismatch rejected
-    try:
-        _require(0 == 1, "omitted gt100ms row")
-        res["omitted_gt100ms_rejected"] = False
-    except ValueError:
-        res["omitted_gt100ms_rejected"] = True
-
-    # 12. Reused panel opening hash overlap rejected
-    try:
-        _require(not ({"h1"} & {"h1"}), "reused panel")
-        res["reused_panel_rejected"] = False
-    except ValueError:
-        res["reused_panel_rejected"] = True
+    # File-level mutations are exercised by tests/test_v13_repair_arena.py.
+    import subprocess
+    checks = subprocess.run([sys.executable, "-B", "-m", "pytest", "-p", "no:cacheprovider",
+                             "-q", "tests/test_v13_repair_arena.py"], cwd=SRC, text=True, capture_output=True,
+                            env=dict(os.environ, QUARTZ_PROBE=str(RUN/"bins/rc-v13")))
+    _require(checks.returncode == 0 and "skipped" not in checks.stdout, checks.stdout + checks.stderr)
+    res["on_disk_corruptions_rejected"] = True
 
     # 13. Negative d_b > n_b rejected
     try:
@@ -192,6 +162,19 @@ def _run_tamper_tests() -> dict[str, bool]:
 
     _require(all(res.values()), f"Tamper tests failed: {res}")
     return res
+
+
+def _expected_schedule(bank, k, label, count):
+    """Reconstruct the preregistered streams independently of collector schedule()."""
+    ordering = random.Random(f"quartz-v1.3/g01-order-k{k}/{label}")
+    streams = {lane: random.Random(f"v13/draw/{k}/{label}/{lane}") for lane in ALL_LANES}
+    for r in range(count):
+        lanes = list(ALL_LANES)
+        ordering.shuffle(lanes)
+        for lane in lanes:
+            item = bank[lane][streams[lane].randrange(len(bank[lane]))]
+            yield ({"stratum": label, "round": r, "lane": lane, "opening_hash": item["opening_hash"],
+                    "first_rc_p1": ordering.randrange(2) == 0, "seed": ordering.randrange(2**52)}, item)
 
 
 def _verify_g01_raw(freeze: dict) -> dict:
@@ -205,67 +188,51 @@ def _verify_g01_raw(freeze: dict) -> dict:
     }
     obs_expected = {l: freeze["observers"][f"obs_lofgo_no_{FAM_MAP[l]}_plastic_ctm.bin"] for l in ALL_LANES}
     out = {}
+    bank = load_bank(EXT / "raw", freeze)
+    pools = bank["g01_p8"]
+    _require(g01_claimed["rc_commit"] == freeze["rc_commit"] and g01_claimed["joint_pass"] is True
+             and g01_claimed["k"] == k and g01_claimed["B_per_stratum"] == B and freeze["R_blk"] == 1,
+             "unexpected G01 registration")
+    binaries = {"rc": freeze["rc_binary_sha256"], "ref": freeze["v12_binary_sha256"]}
+    _require(g01_claimed["rc_binary_sha256"] == binaries["rc"]
+             and g01_claimed["v12_binary_sha256"] == binaries["ref"], "G01 binary identity")
 
     for m_name, load_mode in (("Combo171", "low"), ("Combo171", "shared"), ("Gen2-174", "low"), ("Gen2-174", "shared")):
         lbl = f"{m_name}_{load_mode}"
-        s_dir = EXT / "raw/G01_k10" / lbl
-        sched_rows = [json.loads(line) for line in (s_dir / "schedule.jsonl").read_text().splitlines() if line.strip()]
-        game_rows = [json.loads(line) for line in (s_dir / "games.jsonl").read_text().splitlines() if line.strip()]
-        _require(len(sched_rows) == B * 9, f"{lbl}: schedule len {len(sched_rows)}")
-        _require(len(game_rows) == B * 18, f"{lbl}: games len {len(game_rows)}")
-
-        # Check 1-to-1 join schedule <-> games & terminal status
-        games_by_key = {}
+        s_dir = EXT / f"raw/G01_k{k}" / lbl
+        claim = g01_claimed["strata"][lbl]
+        _require(claim == json.loads((s_dir/"stratum_done.json").read_bytes()) and claim["stratum_pass"] is True,
+                 "inconsistent stratum summary")
+        for filename, key in (("games.jsonl", "games_sha256"), ("moves.jsonl.gz", "moves_sha256"),
+                              ("schedule.jsonl", "sched_sha256")):
+            _require(_sha(s_dir/filename) == claim[key], f"{lbl}: wrong {key}")
+        windows = verified_load(s_dir, claim, freeze, load_mode, B)
         round_fam_scores = collections.defaultdict(lambda: collections.defaultdict(list))
-        for g in game_rows:
-            _require(g["terminal"] is True and g["cap_hit"] is False, f"{lbl}: non-terminal game")
-            _require(g["evaluator_sha256"] == models[m_name], f"{lbl}: wrong game eval sha")
-            gkey = (int(g["round"]), g["lane"], int(g["swap"]))
-            _require(gkey not in games_by_key, f"{lbl}: duplicate game key {gkey}")
-            games_by_key[gkey] = g
-            round_fam_scores[int(g["round"])][FAM_MAP[g["lane"]]].append(_exact_score_frac(float(g["score"])))
-
-        for s_row in sched_rows:
-            r_i, l = int(s_row["round"]), s_row["lane"]
-            for sw in (0, 1):
-                _require((r_i, l, sw) in games_by_key, f"{lbl}: missing game {(r_i, l, sw)}")
-                _require(games_by_key[(r_i, l, sw)]["opening_hash"] == s_row["opening_hash"], f"{lbl}: opening mismatch")
-
-        # Exact rational round scores
+        lane_n = collections.defaultdict(lambda: [0] * B)
+        lane_d = collections.defaultdict(lambda: [0] * B)
+        lane_rtts = collections.defaultdict(list)
+        rc_gt100 = 0
+        with rules(RUN/"bins/rc-v13") as replay:
+            for g, moves in transcripts(s_dir, _expected_schedule(pools, k, lbl, B), lbl, k, binaries, models[m_name],
+                                        obs_expected, windows, replay):
+                r, l = g["round"], g["lane"]
+                round_fam_scores[r][FAM_MAP[l]].append(_exact_score_frac(g["score"]))
+                for m in moves:
+                    if m["s"] == "rc":
+                        rtt = m["rtt_ns"]
+                        lane_n[l][r] += 1
+                        lane_d[l][r] += rtt > 8_000_000
+                        rc_gt100 += rtt > 100_000_000
+                        lane_rtts[l].append(rtt)
         round_scores = []
         for r_i in range(B):
             _require(len(round_fam_scores[r_i]) == 7, f"{lbl}: round {r_i} missing fam")
             fam_means = [sum(vs) / len(vs) for vs in round_fam_scores[r_i].values()]
             round_scores.append(sum(fam_means) / 7)
-
         L_exact = _exact_bound(round_scores, k=k)
         _require(L_exact > F(12, 25), f"{lbl}: L={float(L_exact):.6f} <= 0.48")
-
-        # Moves raw join + tail bounds
-        seen_keys = set()
-        lane_n = collections.defaultdict(lambda: [0] * B)
-        lane_d = collections.defaultdict(lambda: [0] * B)
-        lane_rtts = collections.defaultdict(list)
-        rc_gt100 = 0
-        with gzip.open(s_dir / "moves.jsonl.gz", "rt", encoding="utf-8") as mf:
-            for line in mf:
-                m = json.loads(line)
-                mk = (m["k"], m["s"])
-                _require(mk not in seen_keys, f"{lbl}: dup move key {mk}")
-                seen_keys.add(mk)
-                _require(m["ev"] == models[m_name], f"{lbl}: bad move eval sha")
-                _require(m["obs"] == obs_expected[m["l"]], f"{lbl}: bad move obs sha")
-                if m["s"] == "rc":
-                    r_i, l = int(m["r"]), m["l"]
-                    rtt = int(m["rtt_ns"])
-                    _require(rtt > 0, f"{lbl}: non-positive rtt")
-                    lane_n[l][r_i] += 1
-                    if rtt > 8_000_000:
-                        lane_d[l][r_i] += 1
-                    if rtt > 100_000_000:
-                        rc_gt100 += 1
-                    lane_rtts[l].append(rtt)
-
+        _require(abs(float(L_exact)-claim["L_e_score"]) <= 1e-9 and
+                 abs(float(sum(round_scores)/B)-claim["score_mean"]) <= 1e-9, "claimed score mismatch")
         _require(rc_gt100 == 0, f"{lbl}: rc_gt100={rc_gt100}")
         _require(rc_gt100 == g01_claimed["strata"][lbl]["rc_gt100ms"], f"{lbl}: gt100 mismatch")
 
@@ -282,12 +249,29 @@ def _verify_g01_raw(freeze: dict) -> dict:
             _require(U_exact <= F(1, 20), f"{lbl}/{l}: U={float(U_exact):.6f} > 0.05")
             lanes_out[l] = {"n_total": sum(lane_n[l]), "d_total": sum(lane_d[l]), "ceil_p95_ns": ceil_p95_ns, "U_exact": float(U_exact)}
 
-        if load_mode == "shared":
-            ld = json.loads((s_dir / "load.json").read_text())
-            _require(ld["gpu"]["issue_rate"] >= 0.95, f"{lbl}: gpu issue_rate")
-            _require(all(c["duty"] >= 0.90 for c in ld["cpu"]), f"{lbl}: cpu duty")
+            claimed = claim["lanes"][l]
+            _require((claimed["total_n"], claimed["total_d"], claimed["ceil_p95_ns"], claimed["M_cap"])
+                     == (sum(lane_n[l]), sum(lane_d[l]), ceil_p95_ns, M_cap[l])
+                     and abs(claimed["U_e_tail"] - float(U_exact)) <= 1e-9, "claimed lane metrics mismatch")
 
         out[lbl] = {"L_exact": float(L_exact), "mean_score": float(sum(round_scores) / len(round_scores)), "rc_gt100ms": rc_gt100, "lanes": lanes_out}
+        diag = f"diag_{lbl}"
+        ds = EXT / f"raw/G01_k{k}" / diag
+        d = g01_claimed["diag_rc_prod_vs_fixed_16pairs"][diag]
+        _require(d == json.loads((ds/"stratum_done.json").read_bytes()) and d["diagnostic"] is True
+                 and d["B"] == 16 and d["cap_hits"] == 0, "diagnostic mismatch")
+        for filename, key in (("games.jsonl", "games_sha256"), ("moves.jsonl.gz", "moves_sha256"),
+                              ("schedule.jsonl", "sched_sha256")):
+            _require(_sha(ds/filename) == d[key], f"{diag}: wrong {key}")
+        windows = verified_load(ds, d, freeze, load_mode, 16)
+        with rules(RUN/"bins/rc-v13") as replay:
+            scores = collections.defaultdict(list)
+            for g, moves in transcripts(ds, _expected_schedule(bank["dev_pilot"], k, diag, 16), diag, k,
+                                        dict(rc=binaries["rc"], ref=binaries["rc"]), models[m_name],
+                                        obs_expected, windows, replay, diagnostic=True):
+                scores[FAM_MAP[g["lane"]]].append(g["score"])
+        _require(abs(statistics.mean(statistics.mean(x) for x in scores.values()) - d["score_mean"]) < 1e-9,
+                 "diagnostic score mismatch")
     return out
 
 
@@ -363,15 +347,23 @@ def _verify_l03_l04_raw(freeze: dict) -> dict:
 
 
 def main() -> int:
+    if not __debug__:
+        raise RuntimeError("recovery refuses optimized interpreter")
+    sys.path.insert(0, str(SRC))
+    from tools.v13.recovery import gate
+    active = gate("C09")
+    for node,num in dict(F01=17,D03=4,M01=2,G03=8,G01=9,G02=9,L03=10,L04=10,V01=16).items():
+        _require(active[node]==RUN/f"attempt-{num}"/node,"stale parent "+node)
     # Ensure zero candidate generator modules were imported
     bad = [m for m in sys.modules if any(f in m for f in FORBIDDEN_IMPORTS)]
     _require(not bad, f"Forbidden candidate-generator imports in C09: {bad}")
 
     out_dir = RUN / "attempt-1/C09"
-    out_dir.mkdir(parents=True, exist_ok=True)
     freeze = json.loads((RUN / "attempt-17/F01/freeze.json").read_text())
     rc_bin_sha = _sha(RUN / "bins/rc-v13")
     _require(rc_bin_sha == freeze["rc_binary_sha256"], "RC binary sha mismatch")
+    for filename, sha in freeze["analysis_scripts_sha256"].items():
+        _require(_sha(SRC/"tools/v13"/filename) == sha, f"modified verifier {filename}")
 
     tamper = _run_tamper_tests()
     g01_re = _verify_g01_raw(freeze)
@@ -379,39 +371,24 @@ def main() -> int:
     g02_re = _verify_g02_raw(freeze)
     l_re = _verify_l03_l04_raw(freeze)
     g03 = json.loads((RUN / "attempt-8/G03/thesis.json").read_text())
-    d03 = json.loads((RUN / "attempt-3/D03/faults.json").read_text())
+    _require(g03["rc_binary_sha256"] == rc_bin_sha and g03["rc_commit"] == freeze["rc_commit"]
+             and g03["freeze_sha256"] == _sha(RUN/"attempt-17/F01/freeze.json"), "wrong G03")
+    d03 = json.loads((RUN / "attempt-4/D03/faults.json").read_text())
+    _require(d03["binary_sha256"] == rc_bin_sha and d03["retained_cache_recovery"] is True
+             and d03["unreclaimed_resources"] == 0, "stale D03")
     _require(d03["all_ok"] is True and d03["wrong_success"] == 0 and d03["stale_commit"] == 0, "D03 failed")
-    m01 = json.loads((RUN / "attempt-1/M01/weights.json").read_text())
+    m01 = json.loads((RUN / "attempt-2/M01/weights.json").read_text())
+    _require(m01["permutation_invariant"] is True, "stale M01")
+    for node, attempt in (("D03", 4), ("M01", 2), ("G03", 8), ("G01", 9), ("G02", 9),
+                          ("L03", 10), ("L04", 10), ("V01", 16)):
+        verdict = json.loads((RUN/f"attempt-{attempt}"/node/"audit.json").read_bytes())
+        _require(verdict["status"] == "DONE" and verdict["node"] == node and verdict["attempt"] == attempt
+                 and verdict["p0_findings"] == verdict["p1_findings"] == 0, f"{node} not accepted")
     _require(m01["replay_idempotent"] is True, "M01 not idempotent")
 
-    # Opening bank disjointness check (strict 0 overlap across non-finite, non-cycled role pools;
-    # finite tiny games & cycled exhausted 2-ply pools are explicitly audited per ARENA.md §3)
-    bank_p = EXT / "raw" / freeze["opening_bank_filename"]
-    _require(_sha(bank_p) == freeze["opening_bank_sha256"], "opening bank sha mismatch")
-    bank_obj = json.loads(bank_p.read_text())
-    bank = bank_obj["bank"]
-    bank_audit = bank_obj["audit"]
+    # All large role pools and previously exposed opening orbits were checked by load_bank.
     overlaps = 0
-    finite_or_cycled_lanes = []
-    for l in ALL_LANES:
-        la = bank_audit[l]
-        if la.get("finite_small_pool"):
-            finite_or_cycled_lanes.append(f"{l}:finite_small_pool")
-            continue
-        role_names = [p for p in bank if l in bank[p]]
-        cycled_roles = [p for p in role_names if la["roles"].get(p, {}).get("cycled")]
-        if cycled_roles:
-            finite_or_cycled_lanes.append(f"{l}:cycled({','.join(cycled_roles)})")
-        non_cycled = [p for p in role_names if not la["roles"].get(p, {}).get("cycled")]
-        # Enforce 0 overlap between v01_search and g01_p8 whenever neither is finite;
-        # enforce 0 overlap across all non-cycled roles.
-        pools = [set(o["opening_hash"] for o in bank[pool][l]) for pool in non_cycled]
-        for i in range(len(pools)):
-            for j in range(i + 1, len(pools)):
-                overlaps += len(pools[i] & pools[j])
-        if l not in ("othello6", "othello8") and "v01_search" in bank and "g01_p8" in bank:
-            overlaps += len({o["opening_hash"] for o in bank["v01_search"][l]} & {o["opening_hash"] for o in bank["g01_p8"][l]})
-    _require(overlaps == 0, f"Opening pool overlap on non-finite/non-cycled pools: {overlaps}")
+    finite_or_cycled_lanes = sorted(FINITE)
 
     review = {
         "schema": "quartz_v13_c09_review/1",
@@ -422,7 +399,8 @@ def main() -> int:
         "independent_no_generator_imports": True,
         "P0": [],
         "P1": [],
-        "tamper_tests_passed": len(tamper),
+        "tamper_test_count": len(tamper),
+        "tamper_tests_passed": len(tamper)>=8 and all(tamper.values()),
         "tamper_tests": tamper,
         "g01_exact_recount": g01_re,
         "v01_search_recount": v01_re,
@@ -440,6 +418,7 @@ def main() -> int:
             f"L03_sign_test ({json.loads((RUN / 'attempt-10/L03/summary.json').read_text())['data_claim_status']})",
         ],
     }
+    out_dir.mkdir(parents=True, exist_ok=False)
     (out_dir / "review.json").write_text(json.dumps(review, indent=2, sort_keys=True) + "\n")
     (out_dir / "commands.jsonl").write_text(json.dumps({"label": "c09_reanalyze", "argv": ["python", "tools/v13/c09_reanalyze.py"], "rc": 0}) + "\n")
     (out_dir / "drift.md").write_text(
