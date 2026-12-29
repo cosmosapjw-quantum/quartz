@@ -1,0 +1,60 @@
+{
+  "attempt": 10,
+  "exception": "LearningHold: go9_cn: no matched terminal targets",
+  "exclusion_drops_all_9_lanes": 0,
+  "go9_cn_finished_counts": {
+    "p170_B_v12.jsonl.gz": {
+      "finished_games": 2,
+      "finished_rows": 293,
+      "total_games": 16,
+      "total_rows": 2715
+    },
+    "p170_G_v13.jsonl.gz": {
+      "finished_games": 0,
+      "finished_rows": 0,
+      "total_games": 16,
+      "total_rows": 2768
+    },
+    "p171_B_v12.jsonl.gz": {
+      "finished_games": 3,
+      "finished_rows": 475,
+      "total_games": 16,
+      "total_rows": 2724
+    },
+    "p171_G_v13.jsonl.gz": {
+      "finished_games": 7,
+      "finished_rows": 1006,
+      "total_games": 16,
+      "total_rows": 2563
+    },
+    "p270_c_eval_fixed.jsonl.gz": {
+      "finished_games": 4,
+      "finished_rows": 564,
+      "total_games": 8,
+      "total_rows": 1256
+    },
+    "p270_c_eval_v12.jsonl.gz": {
+      "finished_games": 3,
+      "finished_rows": 384,
+      "total_games": 8,
+      "total_rows": 1249
+    }
+  },
+  "learning_confirmation_k": 10,
+  "location": "tools/v13/l03_l04_confirm.py:248",
+  "node": "L03",
+  "preserved_raw_dir": "/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/L03_a10/data",
+  "raw_jsonl_gz_sha256": {
+    "p170_B_v12.jsonl.gz": "23b7baeb15fe3c1e638350e0106d6c6caa4f0b5e3b3adb7aae5ef59e5c67782e",
+    "p170_G_v13.jsonl.gz": "65a9b17a458cf581bd91bbbc93868379efc44ad25b0503ef1d9b1e6df0bf7f87",
+    "p171_B_v12.jsonl.gz": "a4cf132ddee3417c37019bb8c245c9cc9f167bbb99c3131fb74d4a726d12edd3",
+    "p171_G_v13.jsonl.gz": "247c4c61d92d29c023a02f761e8d683a48fe8bf9abc26ac274b761251b833f17",
+    "p270_c_eval_fixed.jsonl.gz": "a47b9b99f36e64a25252c0a2a4f0881f7d62912a23d05f94c8cca9b53d920571",
+    "p270_c_eval_v12.jsonl.gz": "4135b705503ffc7ff591aed2072bf926b35a3508884086de30b32d772de073b0"
+  },
+  "rc_binary_sha256": "44517e397a3cd27f93f0c614133718f95b9cdcc614ba0e9cf6189695d6b1068b",
+  "rc_commit": "cfc44f482d289cf658dd95fa85b8377ccb7c77d9",
+  "root_cause": "SELFPLAY_MAX_PLIES['go9_cn']=180 truncated all 16 p170_G_v13 go9_cn games (2768/16=173 moves after 7-ply opening=180; V01 median natural go9_cn length=187 plies, <=180 is only 41.7%). Zero Exclusion drops across all 9 lanes.",
+  "schema": "quartz_v13_l03_failure_summary/1",
+  "state": "FAILED"
+}
