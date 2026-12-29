@@ -1,0 +1,26 @@
+{
+  "version": {
+    "api_version": "1.1",
+    "binary": "mcts_demo",
+    "name": "quartz-mcts",
+    "version": "1.3.0"
+  },
+  "binary_sha256": "5d6cb7ca782a3a4853673a508b5b0680581dd3e179a9f72c7e53c63bd321b3b5",
+  "cpu_move": 1,
+  "gpu": [
+    {
+      "model": "fit171_p0_s1711_alloc_spread.pt",
+      "sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "search_move": 5,
+      "p8_move": 6,
+      "p8_req_wall_ms": 4.8554
+    },
+    {
+      "model": "fit174_gen2_s1941_mean.pt",
+      "sha256": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+      "search_move": 4,
+      "p8_move": 4,
+      "p8_req_wall_ms": 4.127849
+    }
+  ]
+}
