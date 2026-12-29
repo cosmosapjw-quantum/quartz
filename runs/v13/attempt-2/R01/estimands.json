@@ -1,0 +1,50 @@
+{
+  "attempt": 2,
+  "base_estimands": {
+    "direct_search_compat": {
+      "multiplicity_family": "LEGACY_PRODUCTION_GATES_SPEC",
+      "note": "Never substitutes for P8."
+    },
+    "fixed_and_rapfi_league": {
+      "multiplicity_family": "LEGACY_PRODUCTION_GATES_SPEC",
+      "note": "Same-evaluator weights SHA required."
+    },
+    "gomoku7_p2_original_thesis": {
+      "metric": "dispatched_rows_per_move vs A1_legacy_base (never Fixed alone, never CPU insns)"
+    },
+    "implementation_efficiency": {
+      "multiplicity_family": "LEGACY_PRODUCTION_GATES_SPEC",
+      "note": "Class A & B-off parity."
+    },
+    "learning_data_and_architecture": {
+      "learning_k": 10,
+      "multiplicity_family": "LEARNING_FAMILY",
+      "note": "16-endpoint Bonferroni sign + positive arithmetic mean."
+    },
+    "p8_joint_confirmation": {
+      "arms": "v1.3.0 RC vs v1.2.0 (2cf67f9b / d39ed07be...), identical Combo171 or Gen2-174 & matching LOFGO observer SHA",
+      "k": 15,
+      "margin": "L > 0.48 AND empirical ceil(0.95*N) <= 8000us AND U <= 0.05 AND rc_gt100ms == 0 AND errors == 0 AND cap_hit == 0",
+      "multiplicity_family": "P8_JOINT",
+      "population": "Paired swapped-color games on 9 lanes / 7 families, bin_io_fast_unix, budget_scope=request, budget_us=8000, reserve_us=1250, hard_budget=true, require_evaluator=true, wall clock",
+      "unit": "Block b = 1 round (R_blk=1); TT/cache/observer reset between blocks"
+    }
+  },
+  "current_learning_alpha_per_claim_exact": "1/4400",
+  "current_p8_alpha_exact": "1/4800",
+  "exposure_learning_k": 10,
+  "exposure_next_k": 15,
+  "forbidden_transfers": [
+    "Same binary with different worker/weights_digest scores",
+    "Non-A1 Elo substituted for original THESIS P2 baseline",
+    "Historical v1.3 DONE entries (k4 18.40% CPU, k9 15.66% CPU)",
+    "CPU instruction count reduction substituted for NN evaluation reduction",
+    "Search-scope direct192 substituted for request-scope P8"
+  ],
+  "new_hypothesis": "Outcome-blind pre-run environmental admission (idle CPU/GPU <= 5% before opening games) preserves supermartingale filtration F_0 validity without spending alpha_k, whereas ANY opened confirmation round or unverified restart permanently consumes k under telescoping alpha_k = 0.05 / (k*(k+1)). Remaining P8 alpha sum from k=15 is 0.05/15.",
+  "new_hypothesis_id": "H-R01-FILTRATION-STOP",
+  "node": "R01",
+  "remaining_p8_alpha_exact": "1/300",
+  "remaining_p8_alpha_sum": 0.0033333333333333335,
+  "schema": "quartz_v13_estimands/2"
+}
