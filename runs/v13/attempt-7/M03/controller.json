@@ -1,0 +1,118 @@
+{
+  "attempt": 7,
+  "b_off_1block_equivalence": {
+    "gomoku7": {
+      "blocks_eq_1": true,
+      "chosen_equal": true,
+      "sims_equal": true
+    },
+    "tictactoe": {
+      "blocks_eq_1": true,
+      "chosen_equal": true,
+      "sims_equal": true
+    }
+  },
+  "binary_sha256": "44517e397a3cd27f93f0c614133718f95b9cdcc614ba0e9cf6189695d6b1068b",
+  "default_decision": "RETAIN_QUARTZ_PROD_PLUS_D02_DEADLINE_TRANSPORT",
+  "elapsed_s": 26.92,
+  "evaluator_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+  "fixed_overall_max_rtt_ms": 7.095799,
+  "lane_stats": {
+    "chess": {
+      "fixed_mean_sims": 226.65816326530611,
+      "fixed_p95_ms": 6.756821,
+      "games": 8,
+      "mean_score_prod_vs_fixed": 1.0,
+      "prod_max_ms": 6.660048,
+      "prod_mean_sims": 251.55,
+      "prod_p95_ms": 6.578876
+    },
+    "go9_cn": {
+      "fixed_mean_sims": 194.9452229299363,
+      "fixed_p95_ms": 6.779924,
+      "games": 8,
+      "mean_score_prod_vs_fixed": 0.875,
+      "prod_max_ms": 6.916752,
+      "prod_mean_sims": 203.79516539440203,
+      "prod_p95_ms": 6.635102
+    },
+    "gomoku15_omok": {
+      "fixed_mean_sims": 68.77241379310345,
+      "fixed_p95_ms": 6.7775,
+      "games": 8,
+      "mean_score_prod_vs_fixed": 1.0,
+      "prod_max_ms": 7.773054,
+      "prod_mean_sims": 100.63758389261746,
+      "prod_p95_ms": 6.674857
+    },
+    "gomoku7": {
+      "fixed_mean_sims": 1004.0175438596491,
+      "fixed_p95_ms": 6.908747,
+      "games": 8,
+      "mean_score_prod_vs_fixed": 0.625,
+      "prod_max_ms": 6.870414,
+      "prod_mean_sims": 892.3965517241379,
+      "prod_p95_ms": 6.781908
+    },
+    "gravity_connect4": {
+      "fixed_mean_sims": 999.8110236220473,
+      "fixed_p95_ms": 3.679788,
+      "games": 8,
+      "mean_score_prod_vs_fixed": 0.9375,
+      "prod_max_ms": 6.437289,
+      "prod_mean_sims": 2391.083969465649,
+      "prod_p95_ms": 6.3416
+    },
+    "hex5": {
+      "fixed_mean_sims": 1020.7560975609756,
+      "fixed_p95_ms": 6.777559,
+      "games": 8,
+      "mean_score_prod_vs_fixed": 0.625,
+      "prod_max_ms": 6.838033,
+      "prod_mean_sims": 1052.3333333333333,
+      "prod_p95_ms": 6.667973
+    },
+    "othello6": {
+      "fixed_mean_sims": 854.7438016528926,
+      "fixed_p95_ms": 2.919707,
+      "games": 8,
+      "mean_score_prod_vs_fixed": 0.75,
+      "prod_max_ms": 6.735941,
+      "prod_mean_sims": 3064.3934426229507,
+      "prod_p95_ms": 6.404558
+    },
+    "othello8": {
+      "fixed_mean_sims": 955.4476987447699,
+      "fixed_p95_ms": 4.122762,
+      "games": 8,
+      "mean_score_prod_vs_fixed": 0.25,
+      "prod_max_ms": 6.622958,
+      "prod_mean_sims": 2302.5147679324896,
+      "prod_p95_ms": 6.481191
+    },
+    "tictactoe": {
+      "fixed_mean_sims": 891.8709677419355,
+      "fixed_p95_ms": 1.486198,
+      "games": 8,
+      "mean_score_prod_vs_fixed": 0.5625,
+      "prod_max_ms": 3.471636,
+      "prod_mean_sims": 1593.2903225806451,
+      "prod_p95_ms": 3.432923
+    }
+  },
+  "m02_predictor_ref_kb_sha256": "6ce352e718448c2c778edac83f105236a977e915f7b778446abb08e9e96d9eeb",
+  "macro_score_quartz_prod_vs_fixed": 0.7589285714285714,
+  "node": "M03",
+  "observer_legality_ok": true,
+  "prod_overall_max_rtt_ms": 7.773054,
+  "rationale": "Zero-tunable analytical mathematical controller + repaired QZ173 deadline propagation stays clean; M02 predictor not adopted into default path.",
+  "schema": "quartz_v13_m03_controller/3",
+  "total_dev_games": 72,
+  "virtual_clock_replay": {
+    "candidate_sha256": "44517e397a3cd27f93f0c614133718f95b9cdcc614ba0e9cf6189695d6b1068b",
+    "intervention_identified": false,
+    "mismatches": {},
+    "reference_sha256": "d39ed07be322b1e9259f9124e55086f6769605db40041ced6024ea705325f42e",
+    "requests_per_binary": 9
+  }
+}
