@@ -1,0 +1,188 @@
+{
+  "adaptive_records": 4,
+  "adopted_default": false,
+  "attempt": 2,
+  "binary_sha256": "44517e397a3cd27f93f0c614133718f95b9cdcc614ba0e9cf6189695d6b1068b",
+  "elapsed_s": 64.59,
+  "hdd_artifacts_dir": "/media/cosmosapjw/backup/quartz_v13_recovery_20261229/raw/M02_a2",
+  "kb_info": {
+    "adaptive_kb_sha256": "f50c5217a0c7c9d703be619f05789cf8eec2e7b383eb9f5b20d5bd7ae2919286",
+    "adaptive_mutation_verified": true,
+    "agent_sha256": "eaf1b92d3ac0dc34ae6afe310998223e238f2061eadf82732918ca7e1418d0d4",
+    "calls": [
+      {
+        "log_sha256": "3ac5205de9c1ec4b022d53b557e4a6703fdd6cf7fb174382bfbfb1ff51a71ca5",
+        "rc": 0,
+        "stage": "version"
+      },
+      {
+        "log_sha256": "ed9b9a4c96744b76ecd257acd84715bcd4bf9e84ffdebf2fe7d8c05156685f31",
+        "rc": 0,
+        "stage": "problem"
+      },
+      {
+        "log_sha256": "b03b4f327eb9b11157af39f08a4a606cbc8b721047749cf7d2685057a67784b6",
+        "rc": 0,
+        "stage": "run"
+      },
+      {
+        "log_sha256": "e283182d9a9d46169e30319e92dbb769b10baa3b56558f6e70827208f3c7a440",
+        "rc": 0,
+        "stage": "evaluate-1"
+      },
+      {
+        "log_sha256": "23d0c62fe23fd9fc824c1d5d15948a4f0c62a48d98dc8b54c5d2c6ff7cfa9f44",
+        "rc": 0,
+        "stage": "evaluate-2"
+      },
+      {
+        "log_sha256": "8ed398ba59d4763a3f5780f1faff5c964fe715d8db6a4361010f8669265b2b01",
+        "rc": 0,
+        "stage": "evaluate-3"
+      },
+      {
+        "log_sha256": "ab983d151861a1315c97d2f62b924485c795aa332e9f6cf12b8e5bad2fcec895",
+        "rc": 0,
+        "stage": "evaluate-4"
+      },
+      {
+        "log_sha256": "c5505e5a094ca3383ad75d7a06d13160b00abd5c2c51a52c3538fc2369f9840a",
+        "rc": 0,
+        "stage": "evaluate-5"
+      },
+      {
+        "log_sha256": "83d23354c9701855162b04371ac092783a58dae429aebdf7aaa2c5c4cf4a55c9",
+        "rc": 0,
+        "stage": "evaluate-6"
+      }
+    ],
+    "cli_sha256": "f80eed63dce9ae121b1f8d4ec31ed321b3bf3b9939623feef0c391c3f634166b",
+    "fitted_stats": {
+      "add_q95": 81.10199999999998,
+      "add_shift": -5.713142857142859,
+      "n_train_trajs": 18,
+      "n_uncensored_pairs": 126,
+      "ols_scale": 0.9851668303900635,
+      "q95_mult": 1.1417875913754376,
+      "q99_mult": 8.052434258695671
+    },
+    "independent_only": [
+      "A3_q99_mult_ref"
+    ],
+    "input_sha256": "53e875a905d1499bfa4847bf06d5044db66b6af665c52ca76b1b62fc2674db6c",
+    "kb_sha256": "30dc2601c634739ddf3e899ed8f3982f3ba93d821d309905bf7ff7ab0f58bc03",
+    "mode": "native_scripted",
+    "native_records": [
+      {
+        "admitted": true,
+        "code_sha256": "8f32bbbefe2508d2c97f1227ef27e71a7fbb5597c20eb5cbab28f83e57dbd075",
+        "id": "quartz_v13_gpu_cost-v1",
+        "parents": [],
+        "val_rmse_us": 37.51071185157412
+      },
+      {
+        "admitted": true,
+        "code_sha256": "674c344ee12f4b3a60c2e7af7ea42bfb88a389a4c3fc731f45986614699b47b2",
+        "id": "quartz_v13_gpu_cost-v2",
+        "parents": [
+          "quartz_v13_gpu_cost-v1"
+        ],
+        "val_rmse_us": 37.72044094025142
+      },
+      {
+        "admitted": true,
+        "code_sha256": "9e369b546f73c6ece51194896398fdc857bd2e6c1a942159d2c7e7499da217d9",
+        "id": "quartz_v13_gpu_cost-v3",
+        "parents": [
+          "quartz_v13_gpu_cost-v2"
+        ],
+        "val_rmse_us": 50.42098796178424
+      },
+      {
+        "admitted": true,
+        "code_sha256": "c7caa5240d0ef3b3364a1e7d518686cce7902de465b684164c7f6dca072b9833",
+        "id": "quartz_v13_gpu_cost-v4",
+        "parents": [
+          "quartz_v13_gpu_cost-v1"
+        ],
+        "val_rmse_us": 37.51071185157412
+      },
+      {
+        "admitted": true,
+        "code_sha256": "0395612c7d75cfcd3ffd6a64a4719315e8c3591e409c6019634248c500e2561b",
+        "id": "quartz_v13_gpu_cost-v5",
+        "parents": [
+          "quartz_v13_gpu_cost-v4"
+        ],
+        "val_rmse_us": 36.41399534921797
+      },
+      {
+        "admitted": true,
+        "code_sha256": "2ea7bc3e8df3fdfea64d6861c912ee23468c0eaee7cfc7f51ac01d9f951358b3",
+        "id": "quartz_v13_gpu_cost-v6",
+        "parents": [
+          "quartz_v13_gpu_cost-v5"
+        ],
+        "val_rmse_us": 61.50396501450311
+      }
+    ],
+    "native_verified": true,
+    "version": "0.1.2"
+  },
+  "n_candidates": 11,
+  "node": "M02",
+  "schema": "quartz_v13_m02_summary/3",
+  "scripted_best_val_pinball95": "quartz_v13_gpu_cost-v3",
+  "scripted_best_val_rmse": "quartz_v13_gpu_cost-v2",
+  "trace_meta": {
+    "meta_count": 72,
+    "n_trajs": 72
+  },
+  "v12_36x8_repro": {
+    "ols_scale": 0.8508006456009385,
+    "q99_mult": 2.146692152188356,
+    "source_npz_sha256": "660034ecadfb944d8a1180995edd0fb45aa8963984d928d881151ec3bdefbc60",
+    "test_ols_child": {
+      "mae_us": 111.8731204825321,
+      "pinball95_us": 104.03798602418767,
+      "pinball99_us": 108.31366831600292,
+      "rmse_us": 269.88493755806456,
+      "underpred_rate": 0.7619047619047619
+    },
+    "test_persistence": {
+      "mae_us": 74.92117460317462,
+      "pinball95_us": 61.7348015873016,
+      "pinball99_us": 63.89250952380954,
+      "rmse_us": 193.8234237543879,
+      "underpred_rate": 0.49206349206349204
+    },
+    "test_q99_tail": {
+      "mae_us": 353.0068794774272,
+      "pinball95_us": 17.650343973871376,
+      "pinball99_us": 3.5300687947742757,
+      "rmse_us": 581.196472370092,
+      "underpred_rate": 0.0
+    },
+    "val_ols_child": {
+      "mae_us": 105.02690562173385,
+      "pinball95_us": 94.27832527119067,
+      "pinball99_us": 97.990758378775,
+      "rmse_us": 262.3515562962629,
+      "underpred_rate": 0.6825396825396826
+    },
+    "val_persistence": {
+      "mae_us": 84.36,
+      "pinball95_us": 54.619485714285716,
+      "pinball99_us": 55.725217777777786,
+      "rmse_us": 186.78447213146114,
+      "underpred_rate": 0.42857142857142855
+    },
+    "val_q99_tail": {
+      "mae_us": 473.2106803888765,
+      "pinball95_us": 23.66053401944384,
+      "pinball99_us": 4.732106803888769,
+      "rmse_us": 819.9246572453894,
+      "underpred_rate": 0.0
+    }
+  }
+}
