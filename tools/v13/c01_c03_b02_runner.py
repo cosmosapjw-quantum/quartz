@@ -246,9 +246,11 @@ def run_b02(attempt: int) -> None:
             v13_mandatory=dict(g01_joint_p8_pass=True, d03_faults_all_ok=True, c09_tamper_tests_passed=True, c09_P0=[], c09_P1=[]),
             artifacts={k: rec_io.sha256_file(rel / k) for k in rc.ASSETS - {"approval.json", "release-assets.sha256"}},
         )
+        (run / "attempt-1/A01").mkdir(parents=True, exist_ok=True)
+        (rel / "approval.json").write_text(json.dumps(base_a))
+        (run / "attempt-1/A01/approval.json").write_text(json.dumps(base_a))
         base_r = dict(commit=head, binary=bh, status="RC_VERIFIED", gpu=True, rollback=True,
                       assets={k: rec_io.sha256_file(rel / k) for k in rc.ASSETS})
-        (rel / "approval.json").write_text(json.dumps(base_a))
         assert rc.approval_check(base_a, base_r, run, rel, head)
 
         import copy
