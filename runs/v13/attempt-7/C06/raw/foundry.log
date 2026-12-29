@@ -1,0 +1,2037 @@
+
+running 1072 tests
+test ablation_flip_rate::flip_rate_comparison ... ignored
+test ablation_g2_g5::g2_g5_pw_nn ... ignored
+test ablation_h3::tests::cpuct_sweep ... ignored
+test ablation_h3::tests::h3_adaptive_benchmark ... ignored
+test ablation_h3::tests::observe_d_values ... ignored
+test ablation_pflip::tests::adaptive_stopping_validation ... ignored
+test ablation_pflip::tests::pflip_convergence_curves ... ignored
+test ablation_pflip::tests::quartz_mode_comparison ... ignored
+test ablation_phase1b::tests::phase_1b_comprehensive ... ignored
+test ablation_pw_nn::pw_nn_ablation ... ignored
+test ablation_refresh::tests::phase_0a_ttt_ci ... ignored
+test ablation_refresh::tests::phase_0b_gomoku_ci ... ignored
+test ablation_refresh::tests::phase_1a_extended_n200 ... ignored
+test ablation_refresh::tests::phase_1a_penalty_only ... ignored
+test ablation_refresh::tests::test_ci_overlap ... ok
+test ablation_refresh_v2::tests::exp_a_biased_prior_ttt ... ignored
+test ablation_refresh_v2::tests::exp_b_low_budget_ttt ... ignored
+test ablation_refresh_v2::tests::exp_c_gomoku_refresh ... ignored
+test ablation_refresh_v2::tests::exp_d_sa_refresh_isolation ... ignored
+test ablation_round1::round1_g7_g8_ablation ... ignored
+test ablation_round2::round2_g1_g2_ablation ... ignored
+test ablation_round3::round3_g4_g5_g9 ... ignored
+test ablation_vl::tests::vl_ablation_gomoku7 ... ignored
+test bench::nps_baseline ... ignored
+test budget_scaling::budget_scale_test ... ignored
+test calibration::tests::cross_game_sigma_calibration ... ignored
+test calibration::tests::cross_game_sigma_with_rollout ... ignored
+test calibration::tests::test_q9_recommend_sigma_0_picks_minimum_hbar_distance ... ok
+test calibration::tests::test_q9_write_sigma_recommendation_serializes_per_game_and_cross_game ... ok
+test calibration_exp1::exp1_pflip_calibration ... ignored
+test controller_nn_exp9b::exp9b_nn_adaptive_stopping ... ignored
+test controller_onoff_exp9::exp9_controller_comparison ... ignored
+test experiment::tests::test_tournament_result_jeffreys_elo_and_ci ... ok
+test experiment_chess::tests::bench_chess_nps ... ignored
+test experiment_chess::tests::selfplay_chess ... ignored
+test ablation_refresh::tests::test_bootstrap_ci_all_true ... ok
+test ablation_refresh::tests::test_bootstrap_ci_half ... ok
+test experiment_go::tests::bench_go_nps ... ignored
+test experiment_go::tests::selfplay_go_9x9 ... ignored
+test ablation_refresh::tests::test_bootstrap_ci_none ... ok
+test experiment_gomoku15::tests::test_nps_benchmark ... ignored
+test experiment_gomoku15::tests::test_sigma0_scan ... ignored
+test experiment_gomoku15::tests::test_tournament_omok ... ignored
+test experiment_gomoku15::tests::test_tournament_standard ... ignored
+test final_validation::v091_final ... ignored
+test games::chess::tests::bench_chess_hotpaths ... ignored
+test experiment_gomoku15::tests::test_gomoku15_quartz_preset_smoke ... ok
+test games::chess::tests::test_960_castling ... ok
+test games::chess::tests::test_960_castling_execution ... ok
+test games::chess::tests::test_960_fen_roundtrip_preserves_castling_files ... ok
+test games::chess::tests::test_960_all_valid ... ok
+test games::chess::tests::test_960_position_518_is_standard ... ok
+test games::chess::tests::test_960_unique_positions ... ok
+test games::chess::tests::test_apply_move_pure ... ok
+test experiment_chess::tests::test_chess_quartz_preset_smoke ... ok
+test games::chess::tests::test_back_rank_mate ... ok
+test games::chess::tests::test_board_history_ring_keeps_last_seven_positions ... ok
+test games::chess::tests::test_castle_blocked_by_piece ... ok
+test games::chess::tests::test_castle_execute_kingside ... ok
+test games::chess::tests::test_castle_execute_queenside ... ok
+test games::chess::tests::test_castle_out_of_check ... ok
+test games::chess::tests::test_castle_rights_removed_on_king_move ... ok
+test games::chess::tests::test_castle_rights_removed_on_rook_move ... ok
+test games::chess::tests::test_castle_through_check ... ok
+test games::chess::tests::test_castling_kingside ... ok
+test games::chess::tests::test_discovered_check_legal ... ok
+test games::chess::tests::test_double_check_only_king_moves ... ok
+test games::chess::tests::test_en_passant ... ok
+test games::chess::tests::test_encode_planes_matches_reference_and_reuse_on_edge_cases ... ok
+test games::chess::tests::test_ep_execute_and_verify ... ok
+test games::chess::tests::test_ep_expires ... ok
+test games::chess::tests::test_fen_parse ... ok
+test games::chess::tests::test_fast_legal_filter_matches_full_apply_reference_on_edge_cases ... ok
+test games::chess::tests::test_fen_roundtrip ... ok
+test games::chess::tests::test_fide_922_ep_hash_and_threefold_repetition ... ok
+test games::chess::tests::test_fifty_move ... ok
+test games::chess::tests::test_fivefold_repetition_auto_draw ... ok
+test games::chess::tests::test_fools_mate ... ok
+test games::chess::tests::test_from_fen_sanitizes_invalid_castling_without_rook_and_idx_to_move_terminal ... ok
+test games::chess::tests::test_hash_consistency ... ok
+test games::chess::tests::test_hash_different_positions ... ok
+test games::chess::tests::test_hash_incremental_vs_full ... ok
+test games::chess::tests::test_history_always_tracks_current_hash_on_edge_cases ... ok
+test games::chess::tests::test_initial_position ... ok
+test games::chess::tests::test_insufficient_kbk ... ok
+test games::chess::tests::test_insufficient_kbkb_same_color ... ok
+test games::chess::tests::test_insufficient_kk ... ok
+test games::chess::tests::test_insufficient_knk ... ok
+test games::chess::tests::test_kiwipete_perft_1 ... ok
+test games::chess::tests::test_kiwipete_perft_2 ... ok
+test experiment_go::tests::test_go_quartz_preset_smoke ... ok
+test games::chess::tests::test_negamax_black_wins ... ok
+test games::chess::tests::test_not_insufficient_kbk_vs_knk_and_checkmate_witness ... ok
+test games::chess::tests::test_not_insufficient_kbkb_diff_color ... ok
+test games::chess::tests::test_not_insufficient_kn_vs_kn_checkmate_witness ... ok
+test games::chess::tests::test_not_insufficient_knnk_and_checkmate_witness ... ok
+test games::chess::tests::test_not_insufficient_krk ... ok
+test games::chess::tests::test_not_threefold_after_one_cycle ... ok
+test games::chess::tests::test_perft_1 ... ok
+test games::chess::tests::test_perft_2 ... ok
+test games::chess::tests::test_perft_3 ... ok
+test games::chess::tests::test_kiwipete_perft_3 ... ok
+test games::chess::tests::test_mcts_integration ... ok
+test games::chess::tests::test_pinned_piece ... ok
+test games::chess::tests::test_policy_index_roundtrip_for_quiet_promotions ... ok
+test games::chess::tests::test_position3_perft_1 ... ok
+test games::chess::tests::test_promotion ... ok
+test games::chess::tests::test_promotion_capture ... ok
+test games::chess::tests::test_scholars_mate ... ok
+test games::chess::tests::test_send_sync ... ok
+test games::chess::tests::test_seventy_five_move_auto_draw ... ok
+test games::chess::tests::test_960_mcts_integration ... ok
+test games::chess::tests::test_stalemate ... ok
+test games::chess::tests::test_stalemate_kqk ... ok
+test games::chess::tests::test_struct_size ... ok
+test games::chess::tests::test_threefold_repetition ... ok
+test games::chess::tests::test_tt_hash_distinguishes_halfmove_clock ... ok
+test games::chess::tests::test_tt_hash_distinguishes_same_board_with_different_repetition_histories ... ok
+test games::go::tests::bench_go_hotpaths ... ignored
+test games::go::tests::test_19x19_play_and_capture ... ok
+test games::chess::tests::test_perft_4 ... ok
+test games::go::tests::test_all_occupied_illegal ... ok
+test games::go::tests::test_apply_move_in_place_roundtrip_matches_pure ... ok
+test games::go::tests::test_apply_move_in_place_roundtrip_with_capture ... ok
+test games::go::tests::test_apply_move_pure ... ok
+test games::go::tests::test_basic_19x19 ... ok
+test games::go::tests::test_basic_9x9 ... ok
+test games::go::tests::test_board_13x13 ... ok
+test games::go::tests::test_cant_play_occupied ... ok
+test games::go::tests::test_capture_not_suicide ... ok
+test games::go::tests::test_capture_trumps_suicide ... ok
+test games::go::tests::test_center_stone ... ok
+test games::go::tests::test_chinese_ruleset_rejects_repeated_position_hash ... ok
+test games::go::tests::test_chinese_superko_rejects_capture_with_empty_neighbor_repeating_hash ... ok
+test games::go::tests::test_connected_group_liberties ... ok
+test games::go::tests::test_corner_stone ... ok
+test games::go::tests::test_double_pass_terminal ... ok
+test games::go::tests::test_edge_stone ... ok
+test games::go::tests::test_encode_planes_matches_reference_and_board_ring_on_edge_cases ... ok
+test games::go::tests::test_go_quartz_preset ... ok
+test games::go::tests::test_hash_changes ... ok
+test games::go::tests::test_ko_cleared_after_play_elsewhere ... ok
+test games::go::tests::test_ko_cleared_on_pass ... ok
+test games::go::tests::test_ko_rule ... ok
+test games::go::tests::test_korean_ruleset_marks_repetition_as_draw ... ok
+test games::go::tests::test_large_group_capture ... ok
+test games::chess::tests::test_sliding_attack_tables_match_reference ... ok
+test games::go::tests::test_move_count ... ok
+test games::go::tests::test_multi_capture ... ok
+test games::go::tests::test_negamax_convention ... ok
+test games::go::tests::test_pass_preserves_board ... ok
+test games::go::tests::test_scoring_empty_board ... ok
+test games::go::tests::test_scoring_one_stone ... ok
+test games::go::tests::test_scoring_territory ... ok
+test games::go::tests::test_self_atari_legal ... ok
+test games::go::tests::test_send_sync ... ok
+test games::go::tests::test_single_capture ... ok
+test games::go::tests::test_single_pass_not_terminal ... ok
+test games::go::tests::test_suicide_forbidden ... ok
+test games::go::tests::test_territory_cleanup_removes_surrounded_one_eye_group ... ok
+test games::go::tests::test_tt_hash_distinguishes_ko_point_on_same_board ... ok
+test games::go::tests::test_tt_hash_distinguishes_pass_count_on_same_board ... ok
+test games::go::tests::test_tt_hash_distinguishes_superko_history_on_same_board ... ok
+test games::gomoku15::tests::bench_gomoku15_hotpaths ... ignored
+test games::gomoku15::tests::bench_gomoku15_renju_hotpaths ... ignored
+test games::gomoku15::tests::bench_gomoku_hotpaths ... ignored
+test games::gomoku15::tests::bench_tictactoe_hotpaths ... ignored
+test games::gomoku15::tests::test_all_directions_diagonal_dr ... ok
+test games::gomoku15::tests::test_all_directions_diagonal_ur ... ok
+test games::gomoku15::tests::test_all_directions_vertical ... ok
+test games::gomoku15::tests::test_apply_move_in_place_roundtrip_matches_pure ... ok
+test games::gomoku15::tests::test_apply_move_pure ... ok
+test games::gomoku15::tests::test_caro_blocked_five_is_not_win ... ok
+test games::gomoku15::tests::test_caro_edge_and_open_five_wins ... ok
+test games::gomoku15::tests::test_caro_edge_and_opponent_blocked_five_is_not_win ... ok
+test games::gomoku15::tests::test_caro_exact_six_is_not_win ... ok
+test games::gomoku15::tests::test_caro_open_five_wins ... ok
+test games::gomoku15::tests::test_caro_seven_is_not_win ... ok
+test games::gomoku15::tests::test_corner_diagonal ... ok
+test games::gomoku15::tests::test_draw_not_terminal_at_start ... ok
+test games::gomoku15::tests::test_edge_bottom ... ok
+test games::gomoku15::tests::test_edge_right ... ok
+test games::gomoku15::tests::test_encode_planes ... ok
+test games::gomoku15::tests::test_encode_planes_matches_reference_and_occupied_consistency_across_variants ... ok
+test games::gomoku15::tests::test_four_no_win ... ok
+test games::gomoku15::tests::test_freestyle_overline_wins ... ok
+test games::gomoku15::tests::test_freestyle_overline_wins_legacy_path ... ok
+test games::gomoku15::tests::test_gomocup_standard_overline_does_not_win ... ok
+test games::go::tests::test_mcts_integration ... ok
+test games::gomoku15::tests::test_hash_transposition ... ok
+test games::gomoku15::tests::test_initial_state ... ok
+test games::gomoku15::tests::test_is_winning_move ... ok
+test games::gomoku15::tests::test_legal_move_count_matches ... ok
+test games::gomoku15::tests::test_gomoku15_quartz_preset ... ok
+test games::gomoku15::tests::test_mcts_integration_omok ... ok
+test games::gomoku15::tests::test_mcts_integration_standard ... ok
+test games::gomoku15::tests::test_move_to_idx_roundtrip ... ok
+test games::gomoku15::tests::test_negamax_convention ... ok
+test games::gomoku15::tests::test_num_actions ... ok
+test games::gomoku15::tests::test_omok_double_three_forbidden ... ok
+test games::gomoku15::tests::test_omok_exactly_five_wins ... ok
+test games::gomoku15::tests::test_omok_gap_three_double ... ok
+test games::gomoku15::tests::test_omok_kr_variant_preserved ... ok
+test games::gomoku15::tests::test_omok_overline_forbidden ... ok
+test games::gomoku15::tests::test_omok_overline_not_forbidden_for_white ... ok
+test games::gomoku15::tests::test_omok_single_three_ok ... ok
+test games::gomoku15::tests::test_omok_three_not_open_if_blocked ... ok
+test games::gomoku15::tests::test_omok_vs_renju_double_three_with_white_blocking ... ok
+test games::gomoku15::tests::test_omok_white_no_restrictions ... ok
+test games::gomoku15::tests::test_omok_winning_move_overrides_forbidden ... ok
+test games::gomoku15::tests::test_mcts_integration_renju ... ok
+test games::gomoku15::tests::test_renju_200_move_limit_is_draw ... ok
+test games::gomoku15::tests::test_renju_and_omok_overline_off_by_five_not_clipped_bug_g2 ... ok
+test games::gomoku15::tests::test_renju_dead_three_is_not_forbidden_bug_g1 ... ok
+test games::gomoku15::tests::test_renju_diagonal_double_four ... ok
+test games::gomoku15::tests::test_renju_double_four_broken ... ok
+test games::gomoku15::tests::test_renju_double_four_straight_x_broken ... ok
+test games::gomoku15::tests::test_renju_double_four_straight_x_straight ... ok
+test games::gomoku15::tests::test_renju_double_three_forbidden ... ok
+test games::gomoku15::tests::test_renju_double_three_with_open_ends ... ok
+test games::gomoku15::tests::test_renju_exactly_five_wins ... ok
+test games::gomoku15::tests::test_renju_five_overrides_double_four ... ok
+test games::gomoku15::tests::test_renju_five_overrides_double_three ... ok
+test games::gomoku15::tests::test_renju_five_overrides_overline ... ok
+test games::gomoku15::tests::test_renju_four_at_edge_not_double ... ok
+test games::gomoku15::tests::test_renju_overline_blocks_four_count ... ok
+test games::gomoku15::tests::test_renju_overline_forbidden ... ok
+test games::gomoku15::tests::test_renju_overline_not_forbidden_for_white ... ok
+test games::gomoku15::tests::test_renju_recursive_false_three_is_legal_rif_9_3 ... ok
+test games::gomoku15::tests::test_renju_rif93_promotion_square_immediate_five_other_dir_not_active_three ... ok
+test games::gomoku15::tests::test_renju_single_broken_four_ok ... ok
+test games::gomoku15::tests::test_renju_single_four_ok ... ok
+test games::gomoku15::tests::test_renju_single_line_double_four_is_forbidden ... ok
+test games::gomoku15::tests::test_renju_single_three_ok ... ok
+test games::gomoku15::tests::test_renju_variant_preserved ... ok
+test games::gomoku15::tests::test_renju_vs_omok_double_four_difference ... ok
+test games::gomoku15::tests::test_renju_white_can_make_overline ... ok
+test games::gomoku15::tests::test_renju_white_double_four_ok ... ok
+test games::gomoku15::tests::test_send_sync ... ok
+test games::gomoku15::tests::test_standard_five_horizontal ... ok
+test games::gomoku15::tests::test_variant_preserved_after_apply ... ok
+test games::gomoku15::tests::test_white_freestyle_overline_wins ... ok
+test games::gomoku15::tests::test_white_wins ... ok
+test games::gomoku15::tests::test_would_win_rejects_occupied_and_from_opening_moves_preserves_history ... ok
+test games::gomoku::tests::semantics_audit_apply_in_place_undo_equivalence ... ok
+test games::gomoku::tests::semantics_audit_board_state_record_bounded_to_size ... ok
+test games::gomoku::tests::semantics_audit_from_board_12_no_phantom_winner ... ok
+test games::gomoku::tests::semantics_audit_legal_moves_bounded_to_size ... ok
+test games::gomoku::tests::semantics_audit_random_legal_move_inside_board ... ok
+test games::gomoku::tests::test_4a1_gomoku15_after_moves ... ok
+test games::gomoku::tests::test_4a1_gomoku15_legal_moves ... ok
+test games::gomoku::tests::test_4a2_gomoku15_diagonal_win ... ok
+test games::gomoku::tests::test_4a2_gomoku15_four_no_win ... ok
+test games::gomoku::tests::test_4a2_gomoku15_horizontal_win ... ok
+test games::gomoku::tests::test_4a2_gomoku15_vertical_win ... ok
+test games::gomoku15::tests::test_quartz_integration ... ok
+test games::gomoku::tests::test_4a_gomoku15_hash ... ok
+test games::gomoku::tests::test_7x4_four_in_row_wins ... ok
+test games::gomoku::tests::test_7x4_three_no_win ... ok
+test games::gomoku::tests::test_9x5_four_no_win ... ok
+test games::gomoku::tests::test_apply_move_pure ... ok
+test games::gomoku::tests::test_diagonal_win ... ok
+test games::gomoku::tests::test_encode_planes ... ok
+test games::gomoku::tests::test_encode_planes_matches_reference_and_occupied_consistency ... ok
+test games::gomoku::tests::test_from_board_12 ... ok
+test games::gomoku::tests::test_hash_transposition ... ok
+test games::gomoku::tests::test_horizontal_win ... ok
+test games::gomoku::tests::test_initial_state ... ok
+test games::gomoku::tests::test_no_win_four_in_row ... ok
+test games::gomoku::tests::test_wins_if ... ok
+test games::gomoku::tests::test_4a3_gomoku15_engine_integration ... ok
+test games::gomoku_openings::tests::test_gomoku7_fair_opening ... ok
+test games::gomoku_openings::tests::test_pro_and_long_pro_geometry ... ok
+test games::gomoku_openings::tests::test_renju_rejects_fair_opening_while_all_other_variants_allowed ... ok
+test games::othello::tests::othello6_d4_equivariance ... ok
+test games::othello::tests::othello6_exact_endgame_solver ... ok
+test games::othello::tests::othello8_d4_equivariance ... ok
+test games::othello::tests::othello8_initial_matches_openspiel ... ok
+test games::othello::tests::othello_absolute_cells ... ok
+test games::othello::tests::othello_apply_undo_exact ... ok
+test games::othello::tests::othello_forced_pass ... ok
+test games::othello::tests::othello_hash_distinguishes_side_and_openings ... ok
+test games::othello::tests::othello_illegal_pass_in_release - should panic ... ok
+test games::othello::tests::othello_multidirectional_flip ... ok
+test games::othello::tests::othello_no_file_wrap ... ok
+test games::othello::tests::othello_no_terminal_pass - should panic ... ok
+test games::othello::tests::othello_random_move_matches_vector_order ... ok
+test games::othello::tests::othello_terminal_has_no_policy ... ok
+test games::othello::tests::othello_uniform_policy_matches_default ... ok
+test games::tictactoe::tests::test_apply_move_pure ... ok
+test games::tictactoe::tests::test_draw ... ok
+test games::tictactoe::tests::test_hash_transposition ... ok
+test games::tictactoe::tests::test_negamax_outcome ... ok
+test gated_refresh_exp7::exp7_gated_refresh ... ignored
+test gomocup_brain::tests::test_about_format ... ok
+test gomocup_brain::tests::test_begin_returns_center_on_empty_board ... ok
+test games::gomoku_openings::tests::test_fair_opening_book_is_d4_unique_and_deterministic ... ok
+test gomocup_brain::tests::test_budget_respects_timeout_turn ... ok
+test gomocup_brain::tests::test_budget_uses_time_increment ... ok
+test gomocup_brain::tests::test_info_parses_folder_and_thread_num ... ok
+test gomocup_brain::tests::test_rule_code_mapping ... ok
+test gomocup_brain::tests::test_should_run_gomocup_mode_detects_pbrain_name ... ok
+test gomocup_brain::tests::test_start_rejects_invalid_size_rule_combo ... ok
+test gomocup_brain::tests::test_takeback_clears_cell ... ok
+test games::go::tests::test_fast_rollout_mcts ... ok
+test gomocup_bundle::tests::test_apply_bundle_search_config_respects_manifest_overrides ... ok
+test gomocup_bundle::tests::test_bundle_supports_exact_variant_only ... ok
+test gomocup_bundle::tests::test_load_bundle_uses_default_onnx_name_without_manifest ... ok
+test gomoku_nn_experiments::exp_gomoku_nn_penalty_and_calibration ... ignored
+test mcts::adaptive116::tests::nonmyopic_witness_and_gate ... ok
+test mcts::adaptive117::tests::dynamic123_state_and_mask ... ok
+test mcts::adaptive117::tests::feasible_argmax_and_overlay ... ok
+test mcts::adaptive117::tests::intervention122_masks_and_draw ... ok
+test mcts::adaptive117::tests::preservation124_early_win_and_ties ... ok
+test mcts::causal115::tests::exact_readout_and_raw_ties ... ok
+test mcts::coevol166::bounded173_connect_uses_nonblocking_descriptor ... ok
+test mcts::coevol166::cache_tests169::full_identity ... ok
+test mcts::coevol166::cache_tests169::ply_and_perspective ... ok
+test mcts::coevol166::gravity::tests::hetero139_gravity_rules ... ok
+test mcts::coevol166::hex::tests::hetero139_hex_win ... ok
+test mcts::coevol166::origin170_tests::binary_request_and_response_frame_roundtrip_and_length_reject ... ok
+test mcts::coevol166::origin170_tests::budget_alloc_gpu_hard_budget_never_early_stops_on_connect4 ... ok
+test mcts::coevol166::origin170_tests::budget_alloc_hard_budget_never_early_stops_on_connect4 ... ok
+test mcts::coevol166::origin170_tests::hard_budget_search_respects_deadline_on_tictactoe ... ok
+test games::chess::tests::test_perft_5 ... ok
+test mcts::coevol166::origin170_tests::test_origin174_stage0_and_slack_gpu_dispatch_under_contention ... ok
+test mcts::coevol166::origin170_tests::test_v13_qz173_codec_and_atomic_validation ... ok
+test mcts::coevol166::origin170_tests::quartz_prod_hard_budget_and_game_agnostic_tactical_shield ... ok
+test mcts::coevol166::origin170_tests::test_v13_zero_salvage_wall_clock_block_cap ... ok
+test mcts::coevol166::regression167::counterfactual_queries_isolated_and_commit_chosen_action ... ok
+test mcts::coevol166::pipe_tests169::same_bytes_one_write ... ok
+test mcts::coevol166::regression167::event_driven_tv_nonzero_and_no_duplicate_feedback ... ok
+test mcts::coevol166::regression167::joseph_rls_psd_f32_ill_conditioned_and_forced_move_short_circuit ... ok
+test mcts::contract129::tests::contract129_bounds_and_ties ... ok
+test mcts::contract129::tests::contract129_key_transition ... ok
+test mcts::controller166::budget_alloc_enforces_maturity_focus_cap_and_snr_band ... ok
+test mcts::controller166::budget_alloc_falls_back_to_cpu_fast_under_conformal_ood ... ok
+test mcts::controller166::budget_alloc_gpu_triggers_voi_gpu_and_respects_majority_gate ... ok
+test mcts::controller166::budget_alloc_never_forfeits_remaining_budget_when_signed_switch_stops ... ok
+test mcts::controller166::quartz_prod_parses_respects_majority_and_cost_guards ... ok
+test mcts::controller166::signed_switch_preserves_losses_and_abstains ... ok
+test mcts::controller166::test_origin174_quartz_voi_lc174_counterexamples ... ok
+test mcts::controller166::tests::conformal_fallback_protects_against_corrupted_observer ... ok
+test mcts::controller166::tests::nonmyopic_continues_when_myopic_stops ... ok
+test mcts::controller166::tests::static_gpu_cache_invalidates_on_weight_update ... ok
+test mcts::controller166::tests::two_tier_cache_zero_false_hits_under_collision_and_mutations ... ok
+test mcts::eval::tests::test_batch_config_default ... ok
+test mcts::eval::tests::test_build_policy_from_dense_bytes_matches_dense ... ok
+test mcts::eval::tests::test_channel_concurrent_requests ... ok
+test mcts::eval::tests::test_distribute_binary_batch_falls_back_uniform_on_truncated_payload ... ok
+test mcts::eval::tests::test_distribute_binary_batch_parses_dense_payload_without_intermediate_batch_vec ... ok
+test mcts::eval::tests::test_encode_eval_req_payload_includes_fingerprint_header ... ok
+test mcts::eval::tests::test_parse_empty_policy_fallback ... ok
+test mcts::eval::tests::test_parse_malformed_response_fallback ... ok
+test mcts::eval::tests::test_parse_multi_response ... ok
+test mcts::eval::tests::test_parse_negative_value ... ok
+test mcts::eval::tests::test_parse_single_response ... ok
+test mcts::eval::tests::test_parse_zero_sum_policy_normalized ... ok
+test mcts::eval::tests::test_retune_adaptive_timeout_prefers_lower_latency_for_low_concurrency ... ok
+test mcts::eval::tests::test_send_uniform_fallback ... ok
+test mcts::foundry::coordinator::tests::a24_root_budget_candidates_are_strict_offline_noops ... ok
+test mcts::foundry::coordinator::tests::coordinator_rejects_active_action_from_inactive_axis_even_when_authorized ... ok
+test mcts::foundry::coordinator::tests::coordinator_rejects_invalid_score_vector_before_arbitration ... ok
+test mcts::foundry::coordinator::tests::coordinator_rejects_stale_observation_extras_before_axes_run ... ok
+test mcts::foundry::coordinator::tests::coordinator_selects_at_most_one_proposal ... ok
+test mcts::foundry::coordinator::tests::every_non_system_control_action_requires_exact_freshness ... ok
+test mcts::contract129::tests::contract129_bitwise_replay ... ok
+test mcts::foundry::coordinator::tests::evidence_status_never_grants_live_action_authority ... ok
+test mcts::foundry::coordinator::tests::executor_api_consumes_one_shot_selected_capability ... ok
+test mcts::foundry::coordinator::tests::executor_dispatches_fresh_stop_once ... ok
+test mcts::foundry::coordinator::tests::executor_rejects_active_decision_without_coordinator_authority ... ok
+test mcts::foundry::coordinator::tests::executor_rejects_invalid_manually_constructed_proposal ... ok
+test mcts::foundry::coordinator::tests::executor_rejects_missing_selection_proof ... ok
+test mcts::foundry::coordinator::tests::executor_rejects_stale_sample_without_dispatch ... ok
+test mcts::foundry::coordinator::tests::executor_rejects_stale_stop_and_prove_without_dispatch ... ok
+test mcts::foundry::coordinator::tests::explicitly_identity_independent_system_actions_allow_stale_root ... ok
+test mcts::foundry::coordinator::tests::noop_requires_no_live_authorization ... ok
+test mcts::foundry::coordinator::tests::score_vector_bridge_cas_preserves_concurrent_observe_publish ... ok
+test mcts::foundry::coordinator::tests::score_vector_bridge_publishes_only_through_immutable_policy_cache ... ok
+test mcts::foundry::coordinator::tests::normal_store_reservation_cannot_overwrite_foundry_cas_or_regress_epoch ... ok
+test mcts::foundry::coordinator::tests::score_vector_bridge_rejects_analysis_axis_even_with_explicit_allowlist ... ok
+test mcts::foundry::coordinator::tests::score_vector_bridge_rejects_invalid_shape_values_and_stale_cache ... ok
+test mcts::foundry::coordinator::tests::score_vector_bridge_rejects_post_selection_vector_substitution ... ok
+test mcts::foundry::coordinator::tests::score_vector_bridge_rejects_selected_decision_from_other_axis ... ok
+test mcts::foundry::coordinator::tests::score_vector_bridge_rejects_stale_identity_without_publish ... ok
+test mcts::foundry::coordinator::tests::score_vector_bridge_rejects_unselected_direct_publish ... ok
+test mcts::foundry::coordinator::tests::score_vector_bridge_reloads_live_identity_after_cas_interleaving ... ok
+test mcts::foundry::coordinator::tests::score_vector_bridge_requires_explicit_live_axis_authority ... ok
+test mcts::foundry::coordinator::tests::stop_freshness_compares_every_identity_dimension ... ok
+test mcts::foundry::policy::tests::active_executes_selected_fresh_stop ... ok
+test mcts::foundry::policy::tests::shadow_observes_but_never_executes ... ok
+test mcts::foundry::policy::tests::trace_stability_variant_rejected_by_live_search_config ... ok
+test mcts::foundry::types::tests::action_schema_matches_generic_cross_language_shape ... ok
+test mcts::foundry::types::tests::action_schema_rejects_non_canonical_unused_fields ... ok
+test mcts::foundry::types::tests::action_schema_rejects_position_width_overflow ... ok
+test mcts::foundry::types::tests::arbiter_rejects_negative_prices_and_costs ... ok
+test mcts::foundry::types::tests::cost_prices_use_plural_nn_evals_key ... ok
+test mcts::foundry::types::tests::edge_position_and_action_id_remain_distinct_in_wire_contract ... ok
+test mcts::foundry::types::tests::cross_language_golden_fixture_round_trips_exactly ... ok
+test mcts::foundry::types::tests::labeled_action_round_trips_without_becoming_control_input ... ok
+test mcts::foundry::types::tests::root_observation_uses_versioned_python_compatible_envelope ... ok
+test mcts::gate142::tests::origin142_gate_threshold ... ok
+test mcts::gate142::tests::origin142_scope_clears ... ok
+test mcts::gvoc::tests::test_gvoc_contract_on_low_voc ... ok
+test mcts::gvoc::tests::test_gvoc_expand_on_high_voc ... ok
+test mcts::gvoc::tests::test_q6_gvoc_update_with_real_root_respects_bounds_and_advances_iters ... ok
+test mcts::gvoc::tests::test_routing_mode ... ok
+test mcts::hetero138::gravity::tests::hetero138_gravity_rules ... ok
+test mcts::gvoc::tests::test_q6_gvoc_disabled_when_below_score_interval ... ok
+test mcts::hetero138::tests::hetero138_gate_bounds_purchase ... ok
+test mcts::hetero138::tests::hetero138_truncation_not_loss ... ok
+test mcts::hetero138::tests::hetero138_witness_requires_all_rivals_bounded ... ok
+test mcts::hetero139::gravity::tests::hetero139_gravity_rules ... ok
+test mcts::hetero139::hex::tests::hetero139_hex_win ... ok
+test mcts::hetero139::tests::hetero139_linear_ties ... ok
+test mcts::hetero138::tests::hetero138_exact_witness_and_authentic_memory ... ok
+test mcts::hetero139::tests::hetero139_teacher_correction ... ok
+test mcts::hetero140::gravity::tests::hetero139_gravity_rules ... ok
+test mcts::hetero140::hex::tests::hetero139_hex_win ... ok
+test mcts::hetero140::tests::hetero140_calibrated_gate ... ok
+test mcts::hetero140::tests::hetero140_linear_ties ... ok
+test mcts::hetero140::tests::hetero140_sparse_native_parity ... ok
+test mcts::hetero140::tests::hetero140_teacher_correction ... ok
+test mcts::hetero141::gravity::tests::hetero139_gravity_rules ... ok
+test mcts::hetero141::hex::tests::hetero139_hex_win ... ok
+test mcts::hetero139::tests::hetero139_sparse_native_parity ... ok
+test mcts::hetero141::tests::hetero141_beta_kg ... ok
+test mcts::hetero141::tests::hetero141_calibrated_gate ... ok
+test mcts::hetero141::tests::hetero141_linear_ties ... ok
+test mcts::hetero141::tests::hetero141_actual_frontier ... ok
+test mcts::hetero141::tests::hetero141_teacher_correction ... ok
+test mcts::hetero142::gravity::tests::hetero139_gravity_rules ... ok
+test mcts::hetero142::hex::tests::hetero139_hex_win ... ok
+test mcts::hetero142::tests::hetero142_actual_frontier ... ok
+test mcts::hetero142::tests::hetero142_beta_kg ... ok
+test mcts::hetero142::tests::hetero142_block_gain ... ok
+test mcts::hetero142::tests::hetero142_calibrated_gate ... ok
+test mcts::hetero142::tests::hetero142_linear_ties ... ok
+test mcts::hetero142::tests::hetero142_packed_native ... ok
+test mcts::hetero141::tests::hetero141_sparse_native_parity ... ok
+test mcts::hetero142::tests::hetero142_teacher_correction ... ok
+test mcts::hetero143::gravity::tests::hetero139_gravity_rules ... ok
+test mcts::hetero143::hex::tests::hetero139_hex_win ... ok
+test mcts::hetero143::tests::hetero143_actual_frontier ... ok
+test mcts::hetero143::tests::hetero143_beta_kg ... ok
+test mcts::hetero143::tests::hetero143_block_gain ... ok
+test mcts::hetero143::tests::hetero143_calibrated_gate ... ok
+test mcts::hetero143::tests::hetero143_linear_ties ... ok
+test mcts::hetero142::tests::hetero142_sparse_native_parity ... ok
+test mcts::hetero143::tests::hetero143_online_parity ... ok
+test mcts::hetero143::tests::hetero143_packed_native ... ok
+test mcts::hetero143::tests::hetero143_strict_ties ... ok
+test mcts::hetero143::tests::hetero143_teacher_correction ... ok
+test mcts::hetero144::gravity::tests::hetero139_gravity_rules ... ok
+test mcts::hetero144::hex::tests::hetero139_hex_win ... ok
+test mcts::hetero144::tests::hetero144_actual_frontier ... ok
+test mcts::hetero144::tests::hetero144_beta_kg ... ok
+test mcts::hetero144::tests::hetero144_block_gain ... ok
+test mcts::hetero144::tests::hetero144_calibrated_gate ... ok
+test mcts::hetero144::tests::hetero144_linear_ties ... ok
+test mcts::hetero143::tests::hetero143_sparse_native_parity ... ok
+test mcts::hetero144::tests::hetero144_online_parity ... ok
+test mcts::hetero144::tests::hetero144_manual_and_interior ... ok
+test mcts::hetero144::tests::hetero144_packed_native ... ok
+test mcts::hetero144::tests::hetero144_strict_ties ... ok
+test mcts::hetero144::tests::hetero144_support ... ok
+test mcts::hetero144::tests::hetero144_teacher_correction ... ok
+test mcts::hetero145::gravity::tests::hetero139_gravity_rules ... ok
+test mcts::hetero145::hex::tests::hetero139_hex_win ... ok
+test mcts::hetero145::tests::hetero145_actual_frontier ... ok
+test mcts::hetero145::tests::hetero145_beta_kg ... ok
+test mcts::hetero145::tests::hetero145_block_gain ... ok
+test mcts::hetero145::tests::hetero145_calibrated_gate ... ok
+test mcts::hetero144::tests::hetero144_sparse_native_parity ... ok
+test mcts::hetero145::tests::hetero145_feedback ... ok
+test mcts::hetero145::tests::hetero145_linear_ties ... ok
+test mcts::hetero145::tests::hetero145_capture_parity ... ok
+test mcts::hetero145::tests::hetero145_manual_and_interior ... ok
+test mcts::hetero145::tests::hetero145_online_parity ... ok
+test mcts::hetero145::tests::hetero145_packed_native ... ok
+test mcts::hetero145::tests::hetero145_strict_ties ... ok
+test mcts::hetero145::tests::hetero145_support ... ok
+test mcts::hetero145::tests::hetero145_teacher_correction ... ok
+test mcts::hetero146::gravity::tests::hetero139_gravity_rules ... ok
+test mcts::hetero146::hex::tests::hetero139_hex_win ... ok
+test mcts::hetero146::tests::hetero146_actual_frontier ... ok
+test mcts::hetero146::tests::hetero146_beta_kg ... ok
+test mcts::hetero146::tests::hetero146_block_gain ... ok
+test mcts::hetero146::tests::hetero146_calibrated_gate ... ok
+test mcts::hetero145::tests::hetero145_sparse_native_parity ... ok
+test mcts::hetero146::tests::hetero146_feedback ... ok
+test mcts::hetero146::tests::hetero146_lazy_order ... ok
+test mcts::hetero146::tests::hetero146_lazy_parity ... ok
+test mcts::hetero146::tests::hetero146_linear_ties ... ok
+test mcts::hetero146::tests::hetero146_capture_parity ... ok
+test mcts::hetero146::tests::hetero146_online_parity ... ok
+test mcts::hetero146::tests::hetero146_packed_native ... ok
+test mcts::hetero146::tests::hetero146_manual_and_interior ... ok
+test mcts::hetero146::tests::hetero146_strict_ties ... ok
+test mcts::hetero146::tests::hetero146_support ... ok
+test mcts::hetero146::tests::hetero146_teacher_correction ... ok
+test mcts::hetero147::gravity::tests::hetero139_gravity_rules ... ok
+test mcts::hetero147::hex::tests::hetero139_hex_win ... ok
+test mcts::hetero147::tests::hetero147_actual_frontier ... ok
+test mcts::hetero147::tests::hetero147_beta_kg ... ok
+test mcts::hetero147::tests::hetero147_block_gain ... ok
+test mcts::hetero147::tests::hetero147_calibrated_gate ... ok
+test mcts::hetero146::tests::hetero146_sparse_native_parity ... ok
+test mcts::hetero147::tests::hetero147_feedback ... ok
+test mcts::hetero147::tests::hetero147_lazy_order ... ok
+test mcts::hetero147::tests::hetero147_lazy_parity ... ok
+test mcts::hetero147::tests::hetero147_linear_ties ... ok
+test mcts::hetero147::tests::hetero147_capture_parity ... ok
+test mcts::hetero147::tests::hetero147_manual_and_interior ... ok
+test mcts::hetero147::tests::hetero147_packed_native ... ok
+test mcts::hetero147::tests::hetero147_sparse_native_parity ... ok
+test mcts::hetero147::tests::hetero147_strict_ties ... ok
+test mcts::hetero147::tests::hetero147_support ... ok
+test mcts::hetero147::tests::hetero147_teacher_correction ... ok
+test mcts::hetero147::tests::hetero147_online_parity ... ok
+test mcts::hetero147::tests::hetero147_validation_token ... ok
+test mcts::hetero148::gravity::tests::hetero139_gravity_rules ... ok
+test mcts::hetero148::hex::tests::hetero139_hex_win ... ok
+test mcts::hetero148::tests::hetero148_actual_frontier ... ok
+test mcts::hetero148::tests::hetero148_beta_kg ... ok
+test mcts::hetero148::tests::hetero148_block_gain ... ok
+test mcts::hetero148::tests::hetero148_calibrated_gate ... ok
+test mcts::hetero147::tests::hetero147_token_parity ... ok
+test mcts::hetero148::tests::hetero148_capture_parity ... ok
+test mcts::hetero148::tests::hetero148_feedback ... ok
+test mcts::hetero148::tests::hetero148_lazy_order ... ok
+test mcts::hetero148::tests::hetero148_compact_parity ... ok
+test mcts::hetero148::tests::hetero148_linear_ties ... ok
+test mcts::hetero148::tests::hetero148_lazy_parity ... ok
+test mcts::hetero148::tests::hetero148_manual_and_interior ... ok
+test mcts::hetero148::tests::hetero148_online_parity ... ok
+test mcts::hetero148::tests::hetero148_span ... ok
+test mcts::hetero148::tests::hetero148_packed_native ... ok
+test mcts::hetero148::tests::hetero148_strict_ties ... ok
+test mcts::hetero148::tests::hetero148_support ... ok
+test mcts::hetero148::tests::hetero148_teacher_correction ... ok
+test mcts::hetero148::tests::hetero148_sparse_native_parity ... ok
+test mcts::hetero148::tests::hetero148_validation_token ... ok
+test mcts::hetero149::gravity::tests::hetero139_gravity_rules ... ok
+test mcts::hetero149::hex::tests::hetero139_hex_win ... ok
+test mcts::hetero149::tests::hetero149_actual_frontier ... ok
+test mcts::hetero149::tests::hetero149_beta_kg ... ok
+test mcts::hetero149::tests::hetero149_block_gain ... ok
+test mcts::hetero149::tests::hetero149_borrowed_parity ... ok
+test mcts::hetero149::tests::hetero149_calibrated_gate ... ok
+test mcts::hetero148::tests::hetero148_token_parity ... ok
+test mcts::hetero149::tests::hetero149_capture_parity ... ok
+test mcts::hetero149::tests::hetero149_feedback ... ok
+test mcts::hetero149::tests::hetero149_lazy_order ... ok
+test mcts::hetero149::tests::hetero149_compact_parity ... ok
+test mcts::hetero149::tests::hetero149_legacy_count ... ok
+test mcts::hetero149::tests::hetero149_linear_ties ... ok
+test mcts::hetero149::tests::hetero149_manual_and_interior ... ok
+test mcts::hetero149::tests::hetero149_lazy_parity ... ok
+test mcts::hetero149::tests::hetero149_online_parity ... ok
+test mcts::hetero149::tests::hetero149_span ... ok
+test mcts::hetero149::tests::hetero149_packed_native ... ok
+test mcts::hetero149::tests::hetero149_strict_ties ... ok
+test mcts::hetero149::tests::hetero149_sparse_native_parity ... ok
+test mcts::hetero149::tests::hetero149_support ... ok
+test mcts::hetero149::tests::hetero149_teacher_correction ... ok
+test mcts::hetero149::tests::hetero149_validation_token ... ok
+test mcts::hetero149::tests::hetero150_lean_contract ... ok
+test mcts::hetero149::tests::hetero149_token_parity ... ok
+test mcts::identity127::tests::typed_identity127_actual_tt_and_undo ... ok
+test mcts::memory152::memory153::memory154::tests154::memory154_actual_tiny_cpu_budget_returns_evaluated_root_without_simulation ... ok
+test mcts::memory152::memory153::memory154::tests154::memory154_clock_keeps_start_quantum_and_simultaneous_stop_flags ... ok
+test mcts::memory152::memory153::memory154::tests154::memory154_gate_off_preserves_every_resident_field_and_later_recall ... ok
+test mcts::memory152::memory153::memory154::tests154::memory154_request_parser_rejects_incomplete_and_contradictory_contracts ... ok
+test mcts::memory152::memory153::memory154::tests154::memory154_root_edge_scores_have_parent_sign_and_two_ply_backup ... ok
+test mcts::memory152::memory153::memory154::tests154::memory154_scores_keep_typed_aliases_and_explicit_unvisited_values ... ok
+test mcts::memory152::memory153::memory154::tests154::memory154_zero_cost_quanta_have_logical_stop_and_physical_precedence ... ok
+test mcts::memory152::memory153::memory154::tests154::memory160_deadline_cpu_budget_overshoot_within_one_simulation_and_few_reads ... ok
+test mcts::memory152::memory153::memory154::tests154::memory160_deadline_fixed_logical_reads_clock_at_entry_and_stop_only ... ok
+test mcts::memory152::memory153::memory154::tests154::memory160_root_minimum_runs_one_simulation_after_exhausted_entry ... ok
+test mcts::memory152::memory153::memory154::tests154::memory161_model_family_accepts_upward_widths ... ok
+test mcts::memory152::memory153::memory154::tests154::memory161_robust_cheap_first_simulation_does_not_set_qbar ... ok
+test mcts::memory152::memory153::memory154::tests154::memory161_robust_constant_cost_stops_like_every_poll_with_logarithmic_reads ... ok
+test mcts::memory152::memory153::memory154::tests154::memory161_robust_fixed_logical_stops_at_the_counter ... ok
+test mcts::memory152::memory153::memory155::tests155::memory155_gate_contract_rejects_shape_schema_units_nonfinite_and_unknown_parameters ... ok
+test mcts::memory152::memory153::memory155::tests155::memory155_gate_signed_score_matches_known_affine_tanh_calculation ... ok
+test mcts::hetero149::tests::hetero150_resource_contract ... ok
+test mcts::memory152::memory153::memory155::tests155::memory155_request_and_model_validation_do_not_accept_implicit_overrides ... ok
+test mcts::memory152::memory153::memory156::tests156::memory156_bound_static_uses_identical155_predictor ... ok
+test mcts::memory152::memory153::memory156::tests156::memory156_strict_trace_artifact_and_arithmetic ... ok
+test mcts::memory152::memory153::memory156::tests156::memory156_trace_is_lagged_bounded_and_counter_checked ... ok
+test mcts::memory152::memory153::tests::memory153_actual_offpath_drop_exclusion_and_natural_first_touch ... ok
+test mcts::memory152::memory153::memory155::tests155::memory155_header_is_deeply_readonly_and_sensitive_to_actual_identity_and_prefix ... ok
+test mcts::memory152::memory153::tests::memory153_history_and_origin_survive_forced_native_hash_collision ... ok
+test mcts::memory152::memory153::tests::memory153_diagnostic_quota_miss_is_not_a_structural_failure_or_success ... ok
+test mcts::memory152::memory153::tests::memory153_merge_and_changed_epoch_require_current_forward ... ok
+test mcts::memory152::memory153::tests::memory153_ordered_duplicate_conflict_is_not_silently_merged ... ok
+test mcts::memory152::memory153::tests::memory153_physical_caps_include_root_and_share_terminal_safety_stop ... ok
+test mcts::memory152::memory153::tests::memory153_record_byte_and_two_tier_caps_are_post_transaction_bounds ... ok
+test mcts::memory152::memory153::tests::memory153_repeated_queries_promote_from_measured_marginal_cpu ... ok
+test mcts::memory152::memory153::tests::memory153_lazy_matches_every_logical_graph_trace_and_ordered_payload ... ok
+test mcts::memory152::tests::history152_equal_board_different_transcripts_are_distinct ... ok
+test mcts::memory152::tests::memory152_limits_bound_charged_owned_storage ... ok
+test mcts::memory152::memory153::tests::memory153_wide_late_first_touch_requires_sufficient_diagnostic_recall_quota ... ok
+test mcts::memory152::tests::memory152_owned_multilevel_cut_survives_actual_tt_drop ... ok
+test mcts::memory152::tests::memory152_same_root_soft_retire_really_excludes_then_restores ... ok
+test mcts::meta::tests::block_certificate_is_unique_safe_move ... ok
+test mcts::meta::tests::decided_value_cases ... ok
+test mcts::meta::tests::exact_lock_is_strict ... ok
+test mcts::memory152::tests::memory152_repeated_merge_and_epoch_fork_do_not_import_visits ... ok
+test mcts::meta::tests::internal_certificates_make_search_block ... ok
+test mcts::meta::tests::lost_certificate_when_double_threat ... ok
+test mcts::meta::tests::quiet_position_has_no_certificate ... ok
+test mcts::meta::tests::win3_certificate_is_a_proof ... ok
+test mcts::meta::tests::win_certificate_matches_first_winning_move ... ok
+test mcts::observer166::tests::avx2_fma_dot_matches_scalar ... ok
+test mcts::observer166::tests::dot_f32_avx2_equals_scalar_for_lengths_0_to_129 ... ok
+test mcts::observer166::tests::dot_f32_mismatched_len_panics_in_release - should panic ... ok
+test mcts::observer166::tests::observer167_rejects_bad_param_count_and_nan_triggers_conformal_fallback ... ok
+test mcts::observer166::tests::plastic_ctm_frobenius_stability_under_shocks ... ok
+test mcts::observer166::tests::root_reset_and_worker_isolation ... ok
+test mcts::observer166::tests::runtime_avx2_dispatch_matches_scalar_and_no_native_cpu_flag ... ok
+test mcts::observer166::tests::selective_transfer_resets_resid_ema_and_checks_digest ... ok
+test mcts::observer166::tests::sherman_morrison_initial_zero_and_symmetry ... ok
+test mcts::parallel::tests::bench_parallel_vl_hot_path ... ignored
+test mcts::parallel::tests::test_adaptive_depth_decay ... ok
+test mcts::parallel::tests::test_adaptive_sigma_scaling ... ok
+test mcts::parallel::tests::test_auto_threads_caps_tiny_budgets ... ok
+test mcts::parallel::tests::test_auto_threads_quality_caps_low_branching ... ok
+test mcts::parallel::tests::test_auto_threads_respects_caller_cap ... ok
+test mcts::parallel::tests::test_auto_threads_throughput_uses_host_when_budget_allows ... ok
+test mcts::parallel::tests::test_cached_entropy_factor_matches_reference_formula ... ok
+test mcts::parallel::tests::test_disabled_vl ... ok
+test mcts::parallel::tests::test_entropy_modulation ... ok
+test mcts::parallel::tests::test_fixed_vl ... ok
+test mcts::parallel::tests::test_telemetry ... ok
+test mcts::parallel::tests::test_telemetry_reset ... ok
+test mcts::parallel::tests::test_telemetry_vvalue_accumulates_under_concurrency ... ok
+test mcts::policy::cache::tests::test_phase2_cache_epoch_monotone ... ok
+test mcts::policy::cache::tests::test_phase2_cache_fresh_when_both_match ... ok
+test mcts::policy::cache::tests::test_phase2_cache_publish_visible_to_concurrent_reader ... ok
+test mcts::policy::cache::tests::test_phase2_cache_stale_edge_hash_rejected ... ok
+test mcts::policy::cache::tests::test_phase2_cache_stale_root_visits_rejected ... ok
+test mcts::policy::cache::tests::test_phase2_edge_pos_distinct_from_action_id ... ok
+test mcts::policy::cache::tests::test_phase2_empty_cache_has_zero_arrays ... ok
+test mcts::policy::gumbel_sh::tests::test_phase3_gumbel_sample_mean ... ok
+test mcts::policy::gumbel_sh::tests::test_phase3_gumbel_top_m_concentrates_on_strong_prior ... ok
+test mcts::policy::gumbel_sh::tests::test_phase3_gumbel_top_m_count ... ok
+test mcts::policy::gumbel_sh::tests::test_phase3_gumbel_top_m_empty_input ... ok
+test mcts::policy::gumbel_sh::tests::test_phase3_gumbel_top_m_uniform_distributes ... ok
+test mcts::policy::gumbel_sh::tests::test_phase3_sh_advance_halves_candidates ... ok
+test mcts::policy::gumbel_sh::tests::test_phase3_sh_advance_round_keeps_ceiling_half_on_odd_count ... ok
+test mcts::policy::gumbel_sh::tests::test_phase3_sh_bracket_n_total_rounds ... ok
+test mcts::policy::gumbel_sh::tests::test_phase3_sh_new_does_not_shrink_when_budget_is_affordable ... ok
+test mcts::policy::gumbel_sh::tests::test_phase3_sh_new_shrinks_initial_candidates_to_avoid_budget_overshoot ... ok
+test mcts::policy::gumbel_sh::tests::test_phase3_sh_resumable_property ... ok
+test mcts::policy::gumbel_sh::tests::test_phase3_sh_round_budget_at_least_one ... ok
+test mcts::policy::gumbel_sh::tests::test_phase3_sh_select_winner ... ok
+test mcts::policy::kg_stop::tests::test_phase4_ei_at_delta_zero ... ok
+test mcts::policy::kg_stop::tests::test_phase4_ei_at_large_delta_decays ... ok
+test mcts::policy::kg_stop::tests::test_phase4_ei_at_zero_uncertainty_is_zero ... ok
+test mcts::policy::kg_stop::tests::test_phase4_ei_decreases_with_delta ... ok
+test mcts::policy::kg_stop::tests::test_phase4_ei_negative_delta_clamped ... ok
+test mcts::policy::kg_stop::tests::test_phase4_kg_cross_check_with_python ... ok
+test mcts::policy::kg_stop::tests::test_phase4_kg_monotone_in_inverse_n_a ... ok
+test mcts::policy::kg_stop::tests::test_phase4_kg_monotone_in_sigma_a ... ok
+test mcts::policy::kg_stop::tests::test_phase4_kg_positive_for_subopt_arms ... ok
+test mcts::policy::kg_stop::tests::test_phase4_kg_stop_does_not_fire_at_high_kg ... ok
+test mcts::policy::kg_stop::tests::test_phase4_kg_stop_fires_at_low_kg ... ok
+test mcts::policy::kg_stop::tests::test_phase4_kg_stop_respects_min_total ... ok
+test mcts::policy::kg_stop::tests::test_phase4_kg_zero_at_empirical_best ... ok
+test mcts::policy::kg_stop::tests::test_phase4_phi_at_zero ... ok
+test mcts::policy::kg_stop::tests::test_phase4_phi_cdf_symmetry ... ok
+test mcts::policy::kg_stop::tests::test_s7_kg_stop_below_min_total_continues ... ok
+test mcts::policy::kg_stop::tests::test_s7_kg_stop_default_for_budget_clamps_min_total ... ok
+test mcts::policy::kg_stop::tests::test_s7_kg_stop_derives_best_arm_ignores_stubbed_snapshot_best ... ok
+test mcts::policy::kg_stop::tests::test_s7_kg_stop_halt_at_max_visits ... ok
+test mcts::policy::kg_stop::tests::test_s7_kg_stop_no_halt_before_first_observe ... ok
+test mcts::policy::kg_stop::tests::test_s7_kg_stop_resolved_root_halts_policy_converged ... ok
+test mcts::policy::kg_stop::tests::test_s7_kg_stop_score_adjustment_is_identity ... ok
+test mcts::policy::kg_stop::tests::test_s7_kg_stop_telemetry_exposes_max_kg_as_bayes_voi ... ok
+test mcts::policy::kg_stop::tests::test_s7_kg_stop_underpulled_arm_blocks_halt ... ok
+test mcts::policy::kl_helpers::tests::bernoulli_kl_non_negative ... ok
+test mcts::policy::kl_helpers::tests::bernoulli_kl_zero_on_diagonal ... ok
+test mcts::policy::kl_helpers::tests::kl_lower_inverts_bisection ... ok
+test mcts::policy::kl_helpers::tests::kl_lucb_beta_kk13_sanity ... ok
+test mcts::policy::kl_helpers::tests::kl_upper_inverts_bisection ... ok
+test mcts::policy::kl_lucb::tests::test_p08_kl_lucb_stop_a1a_underpulled_arm_blocks_premature_stop ... ok
+test mcts::policy::kl_lucb::tests::test_p08_kl_lucb_stop_below_min_total_continues ... ok
+test mcts::policy::kl_lucb::tests::test_p08_kl_lucb_stop_empty_edges_no_op ... ok
+test mcts::policy::kl_lucb::tests::test_p08_kl_lucb_stop_halt_at_max_visits ... ok
+test mcts::policy::kl_lucb::tests::test_p08_kl_lucb_stop_min_pulls_guard ... ok
+test mcts::policy::kl_lucb::tests::test_p08_kl_lucb_stop_q_mapping_preserves_ranking ... ok
+test mcts::policy::kl_lucb::tests::test_p08_kl_lucb_stop_score_adjustment_is_identity ... ok
+test mcts::policy::kl_lucb::tests::test_p08_kl_lucb_stop_telemetry ... ok
+test mcts::policy::kl_lucb::tests::test_p08_kl_lucb_stop_tight_gap_does_not_halt ... ok
+test mcts::policy::kl_lucb::tests::test_p08_kl_lucb_stop_wide_gap_halts ... ok
+test mcts::policy::legacy_az::tests::test_p07_legacy_az_halt_at_budget ... ok
+test mcts::policy::legacy_az::tests::test_p07_legacy_az_score_adjustment_is_identity ... ok
+test mcts::policy::legacy_az::tests::test_p07_legacy_az_telemetry ... ok
+test mcts::policy::legacy_quartz::tests::test_p07_legacy_quartz_continue_below_budget ... ok
+test mcts::policy::legacy_quartz::tests::test_p07_legacy_quartz_halt_fixed_budget ... ok
+test mcts::policy::legacy_quartz::tests::test_p07_legacy_quartz_halt_max_visits ... ok
+test mcts::policy::legacy_quartz::tests::test_p07_legacy_quartz_score_adjustment_none_mode ... ok
+test mcts::policy::legacy_quartz::tests::test_p07_legacy_quartz_telemetry_shape ... ok
+test mcts::policy::ments::tests::test_phase7_kl_positive_on_divergence ... ok
+test mcts::policy::ments::tests::test_phase7_kl_visit_to_soft_convergence ... ok
+test mcts::policy::ments::tests::test_phase7_kl_zero_on_match ... ok
+test mcts::policy::ments::tests::test_phase7_kl_zero_visit_arm ... ok
+test mcts::policy::ments::tests::test_phase7_soft_policy_delta_at_zero_tau ... ok
+test mcts::policy::ments::tests::test_phase7_soft_policy_high_epsilon_is_near_uniform ... ok
+test mcts::policy::ments::tests::test_phase7_soft_policy_sums_to_one ... ok
+test mcts::policy::ments::tests::test_phase7_soft_value_at_unit_tau ... ok
+test mcts::policy::ments::tests::test_phase7_soft_value_at_zero_tau ... ok
+test mcts::policy::ments::tests::test_phase7_soft_value_empty ... ok
+test mcts::policy::ments::tests::test_phase7_soft_value_entropy_bonus ... ok
+test mcts::policy::reservoir::tests::test_phase6_lambda_score_components ... ok
+test mcts::policy::reservoir::tests::test_phase6_quantile_clean_25th ... ok
+test mcts::policy::reservoir::tests::test_phase6_quantile_empty ... ok
+test mcts::policy::reservoir::tests::test_phase6_quantile_single_value ... ok
+test mcts::policy::reservoir::tests::test_phase6_quantile_two_values ... ok
+test mcts::policy::reservoir::tests::test_phase6_reservoir_add_respects_max_size ... ok
+test mcts::policy::reservoir::tests::test_phase6_reservoir_empty_prune_noop ... ok
+test mcts::policy::reservoir::tests::test_phase6_reservoir_missing_score_pruned ... ok
+test mcts::policy::reservoir::tests::test_phase6_reservoir_no_thrashing ... ok
+test mcts::policy::reservoir::tests::test_phase6_reservoir_quantile_pruning ... ok
+test mcts::policy::reservoir::tests::test_phase6_reservoir_remove_starts_cooldown ... ok
+test mcts::policy::tactical::tests::test_a4a_tactical_sentinel_is_generic_over_tictactoe ... ok
+test mcts::policy::tactical::tests::test_a4a_tactical_sentinel_no_false_positive_when_multiple_moves_are_safe ... ok
+test mcts::policy::tactical::tests::test_phase5_gomoku_empty_board_no_forced ... ok
+test mcts::policy::tactical::tests::test_phase5_gomoku_forced_block_detected ... ok
+test mcts::policy::tactical::tests::test_phase5_gomoku_immediate_four_detected ... ok
+test mcts::policy::tactical::tests::test_phase5_gomoku_immediate_win_priority_over_block ... ok
+test mcts::policy::tactical::tests::test_phase5_gomoku_terminal_state_no_forced ... ok
+test mcts::policy::tactical::tests::test_phase5_gomoku_two_in_row_not_forced ... ok
+test mcts::policy::tactical::tests::test_phase5_tactical_result_api ... ok
+test mcts::policy::tests::test_a1c_edge_view_sigma_a_matches_prototype_formula_across_n ... ok
+test mcts::policy::tests::test_p06_default_bridge_no_op ... ok
+test mcts::policy::tests::test_p06_edge_view_sigma_a_smoothing_after_one_observation ... ok
+test mcts::policy::tests::test_p06_edge_view_sigma_a_smoothing_at_zero_visits ... ok
+test mcts::policy::tests::test_p06_halt_decision_carries_reason ... ok
+test mcts::prefix125::tests::prefix125_ties_and_exact_overlay ... ok
+test mcts::profiling::tests::test_hot_path_metrics_override_disable_blocks_timer_records ... ok
+test mcts::profiling::tests::test_hot_path_metrics_override_enable_records_timer ... ok
+test mcts::proof111::tests::origin111_matches_old_and_reference ... ok
+test mcts::proof111::tests::origin112_delta_and_cache ... ok
+test mcts::proof111::tests::origin113_sibling_and_sparse_exact ... ok
+test mcts::proof111::tests::origin117_local_proof_bounds ... ok
+test mcts::proof111::tests::origin118_goal_polarity_bounds ... ok
+test mcts::proof111::tests::origin119_frontier_resume ... ok
+test gomocup_brain::tests::test_board_done_returns_valid_move ... ok
+test mcts::proof111::tests::origin120_obligation_resume ... ok
+test mcts::proof111::tests::origin121_cache_exact_identity ... ok
+test mcts::proof130::graph133::tests::proof133_prune_orbit_memory ... ok
+test mcts::proof130::graph133::tests::proof133_shared_cone ... ok
+test mcts::proof130::graph133::tests::proof134_index_materialization_and_refinement ... ok
+test mcts::proof130::graph133::tests::proof134_topology_and_shared_ancestor_invalidate ... ok
+test mcts::proof130::graph133::tests::proof135_banded_seed_discards_unqueryable_rank ... ok
+test mcts::proof130::graph133::tests::proof135_priced_gate_before_query ... ok
+test mcts::proof130::graph133::tests::proof136_epoch_cache_fresh_topology ... ok
+test mcts::proof130::graph133::tests::proof136_intervention_caps_and_model ... ok
+test mcts::proof130::graph133::tests::proof137_conditional_witness_gate ... ok
+test mcts::proof130::graph133::tests::proof138_direct_root_witness ... ok
+test mcts::proof130::proof137_memory_tests::proof137_authentic_deletion_only ... ok
+test mcts::proof130::tests::proof130_reverse_dag_and_decision ... ok
+test mcts::proof130::tests::proof131_relevance_and_entropy_disagree ... ok
+test mcts::proof130::tests::proof131_typed_memory_and_external_meet ... ok
+test mcts::proof130::tests::proof132_native_rule_orbit_memory ... ok
+test mcts::proof132::tests::proof132_regret_exhaustive ... ok
+test mcts::proof132::tests::proof132_symmetry_and_nonmyopic ... ok
+test mcts::proof133::tests::proof133_prune_containment ... ok
+test mcts::quartz::tests::test_1a_degenerate_sigma_no_panic ... ok
+test mcts::quartz::tests::test_1a_fixed_halt_exhausts_budget ... ok
+test mcts::quartz::tests::test_1a_fixed_ignores_convergence ... ok
+test mcts::quartz::tests::test_1a_halt_mode_builder ... ok
+test mcts::quartz::tests::test_1a_halt_mode_default_is_voc ... ok
+test mcts::quartz::tests::test_1a_voc_default_unchanged ... ok
+test mcts::quartz::tests::test_1b_all_off_equals_puct ... ok
+test mcts::quartz::tests::test_1b_all_off_still_computes_pflip ... ok
+test mcts::quartz::tests::test_1b_defaults_all_true ... ok
+test mcts::quartz::tests::test_1b_expand_off_forces_zero ... ok
+test mcts::quartz::tests::test_1b_fisher_switch_affects_score ... ok
+test mcts::quartz::tests::test_1b_merge_off_forces_zero ... ok
+test mcts::quartz::tests::test_3a1_constant_cost_baseline ... ok
+test mcts::quartz::tests::test_3a2_time_driven_cost_profile ... ok
+test mcts::quartz::tests::test_3a2_time_driven_no_budget ... ok
+test mcts::quartz::tests::test_3a3_termination_guarantee ... ok
+test mcts::proof111::tests::origin124_incremental_and_bounds ... ok
+test mcts::quartz::tests::test_3a_cost_mode_builder ... ok
+test mcts::quartz::tests::test_3a_cost_mode_default_is_legacy ... ok
+test mcts::quartz::tests::test_3a_cost_modes_differ ... ok
+test mcts::quartz::tests::test_6a1_conf_formula_values ... ok
+test mcts::quartz::tests::test_6a2_conf_monotone ... ok
+test mcts::quartz::tests::test_6a3_theta_conf_adaptation ... ok
+test mcts::quartz::tests::test_6a4_conf_adaptive_no_panic ... ok
+test mcts::quartz::tests::test_6a5_p_hidden_dormant ... ok
+test mcts::quartz::tests::test_6b1_saddlepoint_gaussian_limit ... ok
+test mcts::quartz::tests::test_6b1_various_mu ... ok
+test mcts::quartz::tests::test_6b2_kurtosis_effect ... ok
+test mcts::quartz::tests::test_6b2_saddlepoint_skewed ... ok
+test mcts::quartz::tests::test_6b3_gated_insufficient_data ... ok
+test mcts::quartz::tests::test_6b3_saddlepoint_gated ... ok
+test mcts::quartz::tests::test_6b4_stability ... ok
+test mcts::quartz::tests::test_6b_diagnostic_fields ... ok
+test mcts::quartz::tests::test_6c1_initial_kappa ... ok
+test mcts::quartz::tests::test_6c1_three_buckets ... ok
+test mcts::quartz::tests::test_6c2_kappa_update ... ok
+test mcts::quartz::tests::test_6c3_calibrate_sigma ... ok
+test mcts::quartz::tests::test_6d1_wimp_root_is_one ... ok
+test mcts::quartz::tests::test_6d4_root_only_equivalent ... ok
+test mcts::quartz::tests::test_6e1_mom_gaussian ... ok
+test mcts::quartz::tests::test_6e2_mom_outlier_robust ... ok
+test mcts::quartz::tests::test_6e3_circular_buffer ... ok
+test mcts::quartz::tests::test_6e_insufficient_data ... ok
+test mcts::quartz::tests::test_6f1_ns_gate_all_false ... ok
+test mcts::quartz::tests::test_6f2_ns_gate_heavy_tail ... ok
+test mcts::quartz::tests::test_6f3_ns_gate_multimodal ... ok
+test mcts::quartz::tests::test_6f4_ns_gate_surprise ... ok
+test mcts::quartz::tests::test_6f_gate_reset ... ok
+test mcts::quartz::tests::test_6a_conf_in_engine_stats ... ok
+test mcts::quartz::tests::test_cdf_pdf ... ok
+test mcts::quartz::tests::test_cost_derived_from_hbar ... ok
+test mcts::quartz::tests::test_envariance_is_pinsker_bound ... ok
+test mcts::quartz::tests::test_epsilon_envariance_adaptive ... ok
+test mcts::quartz::tests::test_fisher_alpha_fixed ... ok
+test mcts::quartz::tests::test_flip_thresh_one_sigma ... ok
+test mcts::quartz::tests::test_hbar_eff_scale ... ok
+test mcts::quartz::tests::test_one_loop_penalty_diagonal ... ok
+test mcts::quartz::tests::test_p05_with_calibration_applies_per_game_recommendation ... ok
+test mcts::quartz::tests::test_p05_with_calibration_falls_back_to_cross_game ... ok
+test mcts::quartz::tests::test_p05_with_calibration_missing_file_keeps_default ... ok
+test mcts::quartz::tests::test_p05_with_calibration_skips_unknown_schema_version ... ok
+test mcts::quartz::tests::test_p05_with_calibration_strength_stratified_file_wins ... ok
+test mcts::quartz::tests::test_p05_with_calibration_warns_on_large_divergence ... ok
+test mcts::quartz::tests::test_p6_halt_check_serializes_with_schema_version_2 ... ok
+test mcts::quartz::tests::test_p6_halt_telemetry_records_fixed_budget ... ok
+test mcts::quartz::tests::test_p6_halt_telemetry_records_max_visits_terminal ... ok
+test mcts::quartz::tests::test_q3_voc_argmax_channel_helper ... ok
+test mcts::quartz::tests::test_rho_hat_off_diagonal_oneloop ... ok
+test mcts::quartz::tests::test_rtt_welford ... ok
+test mcts::quartz::tests::test_voc_channel_cost_ordering ... ok
+test mcts::reinvest114::tests::endpoint_and_known_values ... ok
+test mcts::resident128::tests::resident128_budget_and_ties ... ok
+test mcts::search::tests::test_0b1_stop_reason_always_set_after_stop ... ok
+test mcts::search::tests::test_0b1_stop_reason_default ... ok
+test mcts::search::tests::test_0b2_fixed_iterations_reason ... ok
+test mcts::search::tests::test_0b2_stop_reason_categories ... ok
+test mcts::search::tests::test_0b2_time_manager_reason ... ok
+test mcts::search::tests::test_0b4_stop_reason_deterministic ... ok
+test mcts::search::tests::test_fixed_iterations_hints ... ok
+test mcts::search::tests::test_search_stats_has_stop_reason ... ok
+test mcts::select::tests::bench_linear_scan_vs_reference ... ignored
+test mcts::select::tests::test_fpu_improves_unvisited_child_score_without_affecting_visited_edge ... ok
+test mcts::select::tests::test_gated_refresh_ignores_pflip_when_other_state_matches ... ok
+test mcts::select::tests::test_gated_refresh_opens_on_prior_divergence ... ok
+test mcts::select::tests::test_legacy_gated_refresh_depends_on_pflip ... ok
+test mcts::select::tests::test_legacy_profile_can_shape_shallow_nonroot_nodes ... ok
+test mcts::select::tests::test_linear_scan_matches_reference_puct ... ok
+test mcts::select::tests::test_linear_scan_matches_reference_quartz_root ... ok
+test mcts::select::tests::test_q8_pflip_mixture_divergence_gate_default_off_is_noop ... ok
+test mcts::select::tests::test_q8_pflip_mixture_divergence_gate_on_masks_below_threshold ... ok
+test mcts::select::tests::test_quartz_scoring_is_root_only ... ok
+test mcts::select::tests::test_should_replace_best_keeps_lower_index_on_tie_and_nan ... ok
+test mcts::select::tests::test_snapshot_edge_skips_vvalue_without_reservation_except_vvalue_only ... ok
+test mcts::state151::gravity::tests::hetero139_gravity_rules ... ok
+test mcts::state151::hex::tests::hetero139_hex_win ... ok
+test mcts::state151::tests::c4_hex_terminal_replay ... ok
+test gomocup_brain::tests::test_yxboard_done_returns_valid_move ... ok
+test mcts::state151::tests::typed_chess960_alias_survives ... ok
+test mcts::state151::tests::typed_terminal_and_atomic_rejection ... ok
+test mcts::state152::gravity::tests::hetero139_gravity_rules ... ok
+test mcts::state152::hex::tests::hetero139_hex_win ... ok
+test mcts::state151::tests::losing_second_pass_is_not_win ... ok
+test mcts::state152::tests::c4_hex_terminal_replay ... ok
+test mcts::state152::tests::losing_second_pass_is_not_win ... ok
+test mcts::state152::tests::state153_terminal_arms_keep_root_inclusive_contract_without_model_load ... ok
+test mcts::state152::tests::state154_terminal_and_budget_errors_precede_model_loading ... ok
+test mcts::state151::tests::all_lanes_open_and_illegal_go_is_atomic ... ok
+test mcts::state152::tests::all_lanes_open_and_illegal_go_is_atomic ... ok
+test mcts::state152::tests::state155_ordinal_exhaustion_rejects_before_model_or_gate_access ... ok
+test mcts::state152::tests::state155_all_six_arms_and_old154_have_equal_fixed_logical_outputs ... ok
+test mcts::state152::tests::state155_terminal_skips_model_and_gate_but_validates_budgets_and_consumes_ordinal ... ok
+test mcts::state152::tests::state155_invalid_and_legacy_queries_do_not_advance_step_preserves_and_open_resets ... ok
+test mcts::meta::tests::exact_lock_preserves_serial_quartz_decision ... ok
+test mcts::state152::tests::state155_same_search_seed_has_periodic_ordinal_revival_and_blind_paid_parity ... ok
+test mcts::state152::tests::state156_failed_bind_and_preflight_preserve_identity_trace_and_ordinals ... ok
+test mcts::state152::tests::state156_existing_trace_survives_terminal_and_failed_gate_inference ... ok
+test mcts::state152::tests::state156_scope_factorial_matches155_and_rejects_path_overrides ... ok
+test mcts::state152::tests::state156_snapshots_survive_file_changes_and_rebind_forks_exact_model_identity ... ok
+test mcts::state152::tests::state156_terminal_skips_bind_files_handle_and_trace_but_consumes_ordinal ... ok
+test mcts::state152::tests::state156_all_nine_arms_preserve_fixed_logical_search_and_fresh_statistics ... ok
+test mcts::state152::tests::typed_chess960_alias_survives ... ok
+test mcts::state152::tests::typed_terminal_and_atomic_rejection ... ok
+test mcts::tests::bench_fpu_accuracy_tradeoff ... ignored
+test mcts::tests::bench_search_controller_fixed_iterations_fast_path ... ignored
+test mcts::tests::bench_terminal_child_accuracy_tradeoff ... ignored
+test mcts::tests::bench_terminal_child_forced_win_hit_rate ... ignored
+test mcts::state152::tests::state156_trace_lag_blind_cost_rebind_reset_and_step_preservation ... ok
+test mcts::state152::tests::state156_same_seed_revival_at_zero_and_sixteen_not_reset_by_binding ... ok
+test mcts::tests::test_advance_root_resets_parallel_telemetry ... ok
+test mcts::tests::test_apply_action_idx_root_advances_and_restarts_from_new_root ... ok
+test mcts::tests::test_async_prepare_forces_virtual_loss_reservation ... ok
+test mcts::tests::test_advance_root_clears_quartz_cache_epoch ... ok
+test mcts::tests::test_auto_thread_decision_uses_remaining_fixed_budget ... ok
+test mcts::tests::test_best_effort_materialization_skips_busy_lock_after_first_edge ... ok
+test mcts::tests::test_best_move_prefers_immediate_root_win ... ok
+test mcts::tests::test_best_effort_materialization_skips_duplicate_preparation_claim ... ok
+test mcts::tests::test_a0a_policy_halt_check_feeds_real_root_edges ... ok
+test mcts::tests::test_greedy_root_selection_matches_edge_snapshot_reference ... ok
+test mcts::tests::test_parallel_run_uses_virtual_loss_reservations ... ok
+test mcts::tests::test_materialize_edges_concurrent_preserves_order_and_uniqueness ... ok
+test mcts::tests::test_fixed_iterations_fast_path_matches_reference ... ok
+test mcts::tests::test_phase8b_search_policy_halt_signal_is_honored ... ok
+test mcts::tests::test_phase8b_no_search_policy_is_back_compat ... ok
+test mcts::tests::test_phase8b_with_search_policy_builder ... ok
+test mcts::tests::test_phase8c_policy_halt_counts_increment_via_direct_assignment ... ok
+test mcts::tests::test_phase8c_run_par_honors_search_policy_halt ... ok
+test mcts::tests::test_run_auto_fixed_budget_is_exact ... ok
+test mcts::tests::test_phase8c_run_par_quartz_honors_search_policy_halt ... ok
+test mcts::tests::test_root_priors_matches_edge_snapshot_priors ... ok
+test mcts::tests::test_run_par_fixed_budget_chunking_is_exact_when_not_divisible ... ok
+test mcts::tests::test_run_par_quartz_basic ... ok
+test mcts::tests::test_run_par_quartz_budget_one ... ok
+test mcts::tests::test_run_par_quartz_fixed_budget_chunking_is_exact_when_not_divisible ... ok
+test mcts::tests::test_run_par_quartz_fixed_budget_reservation_is_exact ... ok
+test mcts::state152::tests::state156_all23_native_lanes_bind_model_with_fresh155_logical_parity ... ok
+test mcts::tests::test_run_par_quartz_high_threads_no_panic ... ok
+test mcts::tests::test_run_par_quartz_four_threads ... ok
+test mcts::tests::test_run_par_quartz_single_thread ... ok
+test mcts::tests::test_run_quartz_auto_fixed_budget_is_exact ... ok
+test mcts::tests::test_run_quartz_fixed_budget_fast_path_is_exact ... ok
+test mcts::tests::test_run_quartz_fixed_budget_polls_foundry_policy ... ok
+test mcts::tests::test_s7_kg_stop_engine_halts_before_budget_on_resolved_root ... ok
+test mcts::tests::test_run_par_quartz_stats_updated ... ok
+test mcts::tests::test_s7_kg_stop_engine_respects_min_total ... ok
+test mcts::tests::test_set_n_threads ... ok
+test mcts::tests::test_sync_run_reuses_select_scratch_for_compact_undo_games ... ok
+test mcts::tests::test_visit_distribution_matches_edge_snapshot_reference ... ok
+test mcts::tests::tt_uses_exact_tt_hash_for_child_transpositions ... ok
+test mcts::tie162::tests162::engine_override_is_kept_by_every_rule ... ok
+test mcts::tie162::tests162::equal_values_fall_to_prior_then_id ... ok
+test mcts::tie162::tests162::multi_visit_tie_goes_to_value_under_q_and_hybrid ... ok
+test mcts::tie162::tests162::one_visit_fan_out_goes_to_prior_under_hybrid ... ok
+test mcts::tie162::tests162::only_edges_at_the_top_count_compete ... ok
+test mcts::tie162::tests162::parser_accepts_the_contract_values_only ... ok
+test mcts::tie162::tests162::tie162_v4_flags_parse_and_rollback ... ok
+test mcts::tie162::tests162::tie164_eb_precision_arbitration_and_invariants ... ok
+test mcts::tie162::tests162::tie164_tristate_rollback_overrides_v4_and_v5 ... ok
+test mcts::tie162::tests162::tie165_v5_eb_defaults_and_overrides ... ok
+test mcts::tie162::tests162::tie173_prod_defaults_and_rollback ... ok
+test mcts::tie162::tests162::unique_top_is_the_engine_answer_for_every_rule ... ok
+test mcts::tie162::tests162::zero_visits_answer_the_prior_argmax ... ok
+test mcts::tests::test_serial_run_skips_virtual_loss_reservations ... ok
+test mcts::tt::tests::batch_get_or_create_matches_sequential_duplicate_semantics ... ok
+test mcts::tt::tests::batch_get_or_create_uses_existing_nodes ... ok
+test mcts::tt::tests::bucket_and_slot_indices_use_disjoint_hash_bits ... ok
+test mcts::tt::tests::concurrent_get_or_create_same_hash_publishes_one_node ... ok
+test mcts::tt::tests::disabled_table_does_not_merge_or_store_nodes ... ok
+test mcts::tt::tests::identity_hasher_preserves_distinct_u64_keys ... ok
+test mcts::tt::tests::lazy_and_eager_tables_agree_on_a_colliding_operation_sequence ... ok
+test mcts::tt::tests::lazy_bucket_probe_is_a_miss_and_first_insert_materializes_one_bucket ... ok
+test mcts::tt::tests::tt_lazy_prefetch_matches_eager ... ok
+test mcts::tt::tests::tt_pool164_homeostatic_cross_typeid_cap_and_clear ... ok
+test mcts::tests::test_run_par_fixed_budget_reservation_is_exact ... ok
+test mcts::tt::tests::tt_reuse_concurrent_read_write_and_prefetch ... ok
+test mcts::tests::test_run_auto_quality_caps_low_branching_game ... ok
+test mcts_server::contract110_tests::alternating_parity_gives_side_to_move ... ok
+test mcts_server::contract110_tests::board_requires_consistent_player ... ok
+test mcts_server::contract110_tests::explicit_player_must_match_history ... ok
+test mcts_server::contract110_tests::request_timing_scopes ... ok
+test mcts_server::contract110_tests::setup_position_skips_only_the_parity_check ... ok
+test mcts_server::history126_replay_and_reject ... ok
+test mcts_server::tests::test_attach_search_metadata_preserves_auto_thread_manifest ... ok
+test mcts_server::tests::test_baseline_strict_forces_batched_eval_even_single_thread ... ok
+test mcts_server::tests::test_chess960 ... ok
+test mcts_server::tests::test_chess ... ok
+test mcts_server::tests::test_chess_apply_advances_fen ... ok
+test mcts_server::tests::test_chess_session_updates_apply_action_and_deactivate ... ok
+test mcts_server::tests::test_chess_state_lists_legal_moves ... ok
+test mcts_server::tests::test_controller_summary_extended_block_has_all_keys ... ok
+test mcts_server::tests::test_controller_summary_extended_handles_zero_eligible ... ok
+test mcts_server::tests::test_controller_summary_marks_inert_prior_refresh_rate ... ok
+test mcts_server::tests::test_credit_permit_raii_on_panic ... ok
+test mcts_server::tests::test_decode_arena_eval_request_payload_v1_restores_board_session ... ok
+test mcts_server::tests::test_decode_arena_eval_request_payload_v2_restores_typed_options_and_board_session ... ok
+test mcts_server::tests::test_credits_in_equals_credits_out ... ok
+test mcts_server::tests::test_encode_search_response_payload_supports_single_result_wrapper ... ok
+test mcts::tt::tests::tt_reuse_recycles_cleanly_across_searches ... ok
+test mcts_server::tests::test_engine_session_compact_matches_json_reference ... ok
+test mcts_server::tests::test_engine_session_compact_step_iters_are_delta_not_absolute ... ok
+test mcts_server::tests::test_engine_session_delta_rebases_after_root_transition ... ok
+test mcts_server::tests::test_engine_session_insert_rebases_to_replacement_root_visits ... ok
+test mcts_server::tests::test_execute_search_auto_threads_records_metadata ... ok
+test mcts_server::tests::test_global_inflight_credit_basic ... ok
+test mcts_server::tests::test_go13 ... ok
+test mcts_server::tests::test_go9 ... ok
+test mcts_server::tests::test_engine_session_step_iters_are_delta_not_absolute ... ok
+test mcts_server::tests::test_json ... ok
+test mcts_server::tests::test_gomoku15 ... ok
+test mcts_server::tests::test_p7_apply_search_overrides_pins_halt_mode ... ok
+test mcts_server::tests::test_p7_parse_halt_mode_override_fixed ... ok
+test mcts_server::tests::test_p7_parse_halt_mode_override_unknown_returns_none ... ok
+test mcts_server::tests::test_p7_parse_halt_mode_override_voc ... ok
+test mcts_server::tests::test_parse_chess_job_preserves_history_hashes_for_exact_tt ... ok
+test mcts_server::tests::test_parse_go_game_aliases ... ok
+test mcts_server::tests::test_parse_gomoku15_variant_aliases ... ok
+test mcts_server::tests::test_parse_search_thread_spec_auto_with_cap ... ok
+test mcts_server::tests::test_parse_search_thread_spec_explicit ... ok
+test mcts_server::tests::test_parse_search_thread_spec_quality_alias ... ok
+test mcts_server::tests::test_parse_sparse_policy_value_accepts_legacy_and_numeric_pairs ... ok
+test mcts_server::tests::test_search_overrides_apply_seed_to_mcts_config ... ok
+test mcts_server::tests::test_tagged_shared_evaluator_switches_model_by_atomic_tag ... ok
+test mcts_server::tests::test_tictactoe ... ok
+test mcts_server_parsers::tests::test_origin174_strict_parser_rfc8259_whitespace_and_duplicate_rejection ... ok
+test mcts_server_parsers::tests::test_q10_jarr_returns_empty_for_missing_or_malformed ... ok
+test mcts_server_parsers::tests::test_q10_jbool_strict_literal_match ... ok
+test mcts_server_parsers::tests::test_q10_jfloat_with_decimal_and_negative ... ok
+test mcts_server_parsers::tests::test_q10_jint_signed_and_missing ... ok
+test mcts_server_parsers::tests::test_q10_jstr_round_trips_simple_string_value ... ok
+test nn_parallel_verify::v6_parallel_nn ... ignored
+test nn_parallel_verify::v7_selfplay_game ... ignored
+test nn_pw_experiment::pw_nn_ablation ... ignored
+test penalty_ablation_exp5::exp5_penalty_ablation_ttt ... ignored
+test penalty_fix_test::penalty_cap_flip_test ... ignored
+test profile_all_games::profile_mcts_all_supported_games ... ignored
+test profile_all_games::profile_mcts_chess ... ignored
+test profile_all_games::profile_mcts_go13 ... ignored
+test profile_all_games::profile_mcts_go19 ... ignored
+test profile_all_games::profile_mcts_go9 ... ignored
+test profile_all_games::profile_mcts_gomoku15_caro ... ignored
+test profile_all_games::profile_mcts_gomoku15_freestyle ... ignored
+test profile_all_games::profile_mcts_gomoku15_omok ... ignored
+test profile_all_games::profile_mcts_gomoku15_renju ... ignored
+test profile_all_games::profile_mcts_gomoku15_standard ... ignored
+test profile_all_games::profile_mcts_gomoku7 ... ignored
+test profile_all_games::profile_mcts_parallel_all_supported_games ... ignored
+test profile_all_games::profile_mcts_parallel_chess ... ignored
+test profile_all_games::profile_mcts_parallel_go13 ... ignored
+test profile_all_games::profile_mcts_parallel_go19 ... ignored
+test profile_all_games::profile_mcts_parallel_go9 ... ignored
+test profile_all_games::profile_mcts_parallel_gomoku15_caro ... ignored
+test profile_all_games::profile_mcts_parallel_gomoku15_freestyle ... ignored
+test profile_all_games::profile_mcts_parallel_gomoku15_omok ... ignored
+test profile_all_games::profile_mcts_parallel_gomoku15_renju ... ignored
+test profile_all_games::profile_mcts_parallel_gomoku15_standard ... ignored
+test profile_all_games::profile_mcts_parallel_gomoku7 ... ignored
+test profile_all_games::profile_mcts_parallel_tictactoe ... ignored
+test profile_all_games::profile_mcts_tictactoe ... ignored
+test self_adaptive_exp8::exp8_self_adaptive ... ignored
+test simd_utils::tests::normalize_clamps_and_scales ... ok
+test simd_utils::tests::normalize_zero_sum_stays_zero ... ok
+test tests::q_eft_gate ... ok
+test mcts_server::tests::test_origin173_controller_mode_quartz_prod_and_baseline_rollback ... ok
+test tests::q_normal_cdf ... ok
+test tests::q_p_flip_eq ... ok
+test mcts_server::tests::test_engine_session_multi_engine_matches_serial_reference ... ok
+test tests::q_stats_ranges ... ok
+test tests::r_ttt_win ... ok
+test theory_v5_ablation::exp6_gomoku_nn_ablation ... ignored
+test theory_v5_ablation::exp6_ttt_full_ablation ... ignored
+test voc_debug::voc_halt_debug ... ignored
+test voc_halt_shortrollout::voc_halt_sr_budget500 ... ignored
+test voc_halt_test::voc_adaptive_halt ... ignored
+test voc_halt_v2::voc_halt_easy_hard ... ignored
+test tests::r_ttt_block ... ok
+test zobrist_tt_parallel_verify::v1_zobrist_collision_rate ... ok
+test zobrist_tt_parallel_verify::v2_virtual_loss_balance ... ok
+test zobrist_tt_parallel_verify::v4_tt_nn_integrity ... ignored
+test zobrist_tt_parallel_verify::v3_parallel_vs_sequential ... ok
+test zobrist_tt_parallel_verify::v5_stress_parallel ... ok
+test tests::q_gomoku_no_crash ... ok
+test mcts::tt::tests::batch_grouping_matches_v11_sequence ... ok
+
+test result: ok. 983 passed; 0 failed; 89 ignored; 0 measured; 0 filtered out; finished in 1.49s
+
+
+--- STDERR ---
+/home/cosmosapjw/.cache/research-build/4f490d1654efa48d/9aca62777dbe34b2 pins 0
+warning: unused import: `control::*`
+  --> src/mcts/foundry/mod.rs:15:9
+   |
+15 | pub use control::*;
+   |         ^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `coordinator::*`
+  --> src/mcts/foundry/mod.rs:16:9
+   |
+16 | pub use coordinator::*;
+   |         ^^^^^^^^^^^^^^
+
+warning: unused import: `search::*`
+  --> src/mcts/foundry/mod.rs:18:9
+   |
+18 | pub use search::*;
+   |         ^^^^^^^^^
+
+warning: unused import: `systems::*`
+  --> src/mcts/foundry/mod.rs:19:9
+   |
+19 | pub use systems::*;
+   |         ^^^^^^^^^^
+
+warning: unused import: `types::*`
+  --> src/mcts/foundry/mod.rs:20:9
+   |
+20 | pub use types::*;
+   |         ^^^^^^^^
+
+warning: unnecessary parentheses around assigned value
+   --> src/mcts/adaptive117.rs:871:19
+    |
+871 |         let idx = ((((usize::from(g == -1) * 2 + usize::from(occ > 8)) * 3
+    |                   ^
+...
+888 |             + usize::from(-(g as f64) * q >= 0.0));
+    |                                                  ^
+    |
+    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+    |
+871 ~         let idx = (((usize::from(g == -1) * 2 + usize::from(occ > 8)) * 3
+872 |             + if before == 0 {
+...
+887 |             * 2
+888 ~             + usize::from(-(g as f64) * q >= 0.0);
+    |
+
+warning: unused import: `super::*`
+   --> src/mcts/identity127.rs:187:9
+    |
+187 |     use super::*;
+    |         ^^^^^^^^
+
+warning: unused import: `crate::mcts::quartz::HaltReason`
+  --> src/mcts/policy/cache.rs:35:9
+   |
+35 | pub use crate::mcts::quartz::HaltReason;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `std::sync::atomic::AtomicBool`
+   --> src/mcts/policy/cache.rs:265:9
+    |
+265 |     use std::sync::atomic::AtomicBool;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `bernoulli_kl`
+  --> src/mcts/policy/kl_lucb.rs:26:25
+   |
+26 | use super::kl_helpers::{bernoulli_kl, kl_lower, kl_lucb_beta, kl_upper};
+   |                         ^^^^^^^^^^^^
+
+warning: unused import: `EdgeRef`
+  --> src/mcts/policy/mod.rs:30:17
+   |
+30 | pub use cache::{EdgeRef, PolicyCache, PolicyCachePublisher};
+   |                 ^^^^^^^
+
+warning: unused imports: `SequentialHalvingBracket`, `gumbel_top_m`, `initial_bracket`, and `sample_gumbel`
+  --> src/mcts/policy/mod.rs:31:21
+   |
+31 | ...::{gumbel_top_m, initial_bracket, sample_gumbel, SequentialHalvingBracket};
+   |       ^^^^^^^^^^^^  ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `compute_kg_array`, `expected_improvement`, `kg_per_arm`, and `should_halt_by_kg`
+  --> src/mcts/policy/mod.rs:33:5
+   |
+33 |     compute_kg_array, expected_improvement, kg_per_arm, should_halt_by_kg, K...
+   |     ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^  ^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `bernoulli_kl`, `kl_lower`, `kl_lucb_beta`, and `kl_upper`
+  --> src/mcts/policy/mod.rs:35:22
+   |
+35 | pub use kl_helpers::{bernoulli_kl, kl_lower, kl_lucb_beta, kl_upper};
+   |                      ^^^^^^^^^^^^  ^^^^^^^^  ^^^^^^^^^^^^  ^^^^^^^^
+
+warning: unused import: `legacy_quartz::LegacyQuartz`
+  --> src/mcts/policy/mod.rs:38:9
+   |
+38 | pub use legacy_quartz::LegacyQuartz;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `kl_visit_to_soft`, `soft_policy`, and `soft_value`
+  --> src/mcts/policy/mod.rs:39:17
+   |
+39 | pub use ments::{kl_visit_to_soft, soft_policy, soft_value};
+   |                 ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^  ^^^^^^^^^^
+
+warning: unused imports: `Reservoir`, `lambda_score`, and `quantile`
+  --> src/mcts/policy/mod.rs:40:21
+   |
+40 | pub use reservoir::{lambda_score, quantile, Reservoir};
+   |                     ^^^^^^^^^^^^  ^^^^^^^^  ^^^^^^^^^
+
+warning: unused imports: `TacticalResult` and `tactical_sentinel`
+  --> src/mcts/policy/mod.rs:41:20
+   |
+41 | pub use tactical::{tactical_sentinel, TacticalResult};
+   |                    ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^
+
+warning: unused import: `EffectivePrior`
+  --> src/mcts/policy/mod.rs:43:49
+   |
+43 |     BoxedPolicy, ControllerTelemetry, EdgeView, EffectivePrior, HaltDeci...
+   |                                                 ^^^^^^^^^^^^^^
+
+warning: unused import: `select_in_place`
+  --> src/mcts/mod.rs:82:13
+   |
+82 |     select, select_in_place, SelectResult, SelectScratch, SelectionTelem...
+   |             ^^^^^^^^^^^^^^^
+
+warning: use of deprecated constant `std::f32::NEG_INFINITY`: replaced by the `NEG_INFINITY` associated constant on `f32`
+  --> src/mcts/policy/ments.rs:33:21
+   |
+33 |         return f32::NEG_INFINITY;
+   |                     ^^^^^^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated constant `std::f32::NEG_INFINITY`: replaced by the `NEG_INFINITY` associated constant on `f32`
+  --> src/mcts/policy/ments.rs:36:51
+   |
+36 |         return q_values.iter().cloned().fold(f32::NEG_INFINITY, f32::max);
+   |                                                   ^^^^^^^^^^^^
+
+warning: use of deprecated constant `std::f32::NEG_INFINITY`: replaced by the `NEG_INFINITY` associated constant on `f32`
+  --> src/mcts/policy/ments.rs:38:52
+   |
+38 |     let max_q = q_values.iter().cloned().fold(f32::NEG_INFINITY, f32::max);
+   |                                                    ^^^^^^^^^^^^
+
+warning: use of deprecated constant `std::f32::NEG_INFINITY`: replaced by the `NEG_INFINITY` associated constant on `f32`
+  --> src/mcts/policy/ments.rs:82:52
+   |
+82 |     let max_q = q_values.iter().cloned().fold(f32::NEG_INFINITY, f32::max);
+   |                                                    ^^^^^^^^^^^^
+
+warning: use of deprecated constant `std::f32::NEG_INFINITY`: replaced by the `NEG_INFINITY` associated constant on `f32`
+   --> src/mcts/policy/ments.rs:163:47
+    |
+163 |         assert_eq!(soft_value(&[], 1.0), f32::NEG_INFINITY);
+    |                                               ^^^^^^^^^^^^
+
+warning: variable does not need to be mutable
+    --> src/mcts_server.rs:6984:13
+     |
+6984 |         let mut engine=if let Some(mut s)=prior.filter(|_|mode!=0){
+     |             ----^^^^^^
+     |             |
+     |             help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: associated items `from_board`, `group_stones_and_liberties_on_board`, and `remove_group` are never used
+   --> src/games/go.rs:394:12
+    |
+305 | impl Go {
+    | ------- associated items in this implementation
+...
+394 |     pub fn from_board(size: usize, komi: f32, board: &[u8], side: u8) -...
+    |            ^^^^^^^^^^
+...
+700 |     fn group_stones_and_liberties_on_board(
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+716 |     fn remove_group(&mut self, pos: usize) -> u16 {
+    |        ^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `size_dim`, `win_len_dim`, `cell_is_empty`, and `cell_is_player` are never used
+   --> src/games/gomoku.rs:464:12
+    |
+443 | impl Gomoku {
+    | ----------- methods in this implementation
+...
+464 |     pub fn size_dim(&self) -> usize {
+    |            ^^^^^^^^
+...
+471 |     pub fn win_len_dim(&self) -> usize {
+    |            ^^^^^^^^^^^
+...
+483 |     pub fn cell_is_empty(&self, pos: usize) -> bool {
+    |            ^^^^^^^^^^^^^
+...
+492 |     pub fn cell_is_player(&self, pos: usize, player: i8) -> bool {
+    |            ^^^^^^^^^^^^^^
+
+warning: associated items `caro` and `board_as_12` are never used
+   --> src/games/gomoku15.rs:260:12
+    |
+164 | impl Gomoku15 {
+    | ------------- associated items in this implementation
+...
+260 |     pub fn caro() -> Self {
+    |            ^^^^
+...
+886 |     pub fn board_as_12(&self) -> &[u8; N2] {
+    |            ^^^^^^^^^^^
+
+warning: method `as_str` is never used
+  --> src/games/gomoku_openings.rs:57:12
+   |
+47 | impl FairOpeningStyle {
+   | --------------------- method in this implementation
+...
+57 |     pub fn as_str(self) -> &'static str {
+   |            ^^^^^^
+
+warning: field `canonical_signature` is never read
+   --> src/games/gomoku_openings.rs:631:9
+    |
+626 | pub struct GeneratedOpening7 {
+    |            ----------------- field in this struct
+...
+631 |     pub canonical_signature: Vec<i8>,
+    |         ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `GeneratedOpening7` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: method `with_tt_enabled` is never used
+   --> src/mcts/mod.rs:355:12
+    |
+272 | impl MctsConfig {
+    | --------------- method in this implementation
+...
+355 |     pub fn with_tt_enabled(mut self, tt_enabled: bool) -> Self {
+    |            ^^^^^^^^^^^^^^^
+
+warning: methods `root_entropy`, `root_value`, and `print_stats` are never used
+    --> src/mcts/mod.rs:2057:12
+     |
+ 428 | impl<G: GameState> MctsEngine<G> {
+     | -------------------------------- methods in this implementation
+...
+2057 |     pub fn root_entropy(&self) -> f32 {
+     |            ^^^^^^^^^^^^
+...
+2069 |     pub fn root_value(&self) -> f32 {
+     |            ^^^^^^^^^^
+...
+2095 |     pub fn print_stats(&self, label: &str) {
+     |            ^^^^^^^^^^^
+
+warning: constant `SHM_DIR_TO_RUST` is never used
+   --> src/mcts/eval.rs:499:7
+    |
+499 | const SHM_DIR_TO_RUST: u8 = 1;
+    |       ^^^^^^^^^^^^^^^
+
+warning: struct `A02StaticAnchorRpo` is never constructed
+  --> src/mcts/foundry/control.rs:87:12
+   |
+87 | pub struct A02StaticAnchorRpo {
+   |            ^^^^^^^^^^^^^^^^^^
+
+warning: method `solve` is never used
+   --> src/mcts/foundry/control.rs:104:12
+    |
+103 | impl A02StaticAnchorRpo {
+    | ----------------------- method in this implementation
+104 |     pub fn solve(&self, observation: &FoundryObservation<'_>, lower: &[...
+    |            ^^^^^
+
+warning: struct `A03UncertaintyDecomposition` is never constructed
+   --> src/mcts/foundry/control.rs:172:12
+    |
+172 | pub struct A03UncertaintyDecomposition;
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `total` and `bounds` are never used
+   --> src/mcts/foundry/control.rs:175:12
+    |
+174 | impl A03UncertaintyDecomposition {
+    | -------------------------------- methods in this implementation
+175 |     pub fn total(&self, channels: UncertaintyChannels) -> f32 {
+    |            ^^^^^
+...
+179 |     pub fn bounds(&self, q: f32, channels: UncertaintyChannels) -> (f32...
+    |            ^^^^^^
+
+warning: struct `A04KgVocAllocator` is never constructed
+   --> src/mcts/foundry/control.rs:217:12
+    |
+217 | pub struct A04KgVocAllocator {
+    |            ^^^^^^^^^^^^^^^^^
+
+warning: method `proxy` is never used
+   --> src/mcts/foundry/control.rs:232:8
+    |
+231 | impl A04KgVocAllocator {
+    | ---------------------- method in this implementation
+232 |     fn proxy(&self, q: f32, sigma: f32, best_q: f32, best_sigma: f32) -...
+    |        ^^^^^
+
+warning: struct `A05CounterfactualMetaTeacher` is never constructed
+   --> src/mcts/foundry/control.rs:285:12
+    |
+285 | pub struct A05CounterfactualMetaTeacher;
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `proposal` and `evidence_identity` are never used
+   --> src/mcts/foundry/coordinator.rs:116:12
+    |
+115 | impl CoordinatedProposal {
+    | ------------------------ methods in this implementation
+116 |     pub fn proposal(&self) -> &MetaProposal {
+    |            ^^^^^^^^
+...
+120 |     pub fn evidence_identity(&self) -> &FreshnessIdentity {
+    |            ^^^^^^^^^^^^^^^^^
+
+warning: method `push_axis` is never used
+   --> src/mcts/foundry/coordinator.rs:166:12
+    |
+137 | impl<A: FoundryArbiter> FoundryCoordinator<A> {
+    | --------------------------------------------- method in this implementation
+...
+166 |     pub fn push_axis(&mut self, axis: Box<dyn FoundryAxis>) {
+    |            ^^^^^^^^^
+
+warning: methods `inner_mut` and `into_inner` are never used
+   --> src/mcts/foundry/coordinator.rs:522:12
+    |
+513 | impl<E> GuardedMetaActionExecutor<E> {
+    | ------------------------------------ methods in this implementation
+...
+522 |     pub fn inner_mut(&mut self) -> &mut E {
+    |            ^^^^^^^^^
+...
+526 |     pub fn into_inner(self) -> E {
+    |            ^^^^^^^^^^
+
+warning: function `best_q_and_lower` is never used
+  --> src/mcts/foundry/search.rs:10:4
+   |
+10 | fn best_q_and_lower(observation: &FoundryObservation<'_>) -> Option<(f32...
+   |    ^^^^^^^^^^^^^^^^
+
+warning: struct `A06GumbelSequentialHalving` is never constructed
+  --> src/mcts/foundry/search.rs:19:12
+   |
+19 | pub struct A06GumbelSequentialHalving {
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `A07ResidualEvidenceWidening` is never constructed
+  --> src/mcts/foundry/search.rs:76:12
+   |
+76 | pub struct A07ResidualEvidenceWidening {
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `bound` is never used
+  --> src/mcts/foundry/search.rs:93:12
+   |
+92 | impl A07ResidualEvidenceWidening {
+   | -------------------------------- method in this implementation
+93 |     pub fn bound(&self, observation: &FoundryObservation<'_>) -> f32 {
+   |            ^^^^^
+
+warning: struct `A08TacticalProofBackend` is never constructed
+   --> src/mcts/foundry/search.rs:160:12
+    |
+160 | pub struct A08TacticalProofBackend {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `A09H3ChangePointRouter` is never constructed
+   --> src/mcts/foundry/search.rs:186:12
+    |
+186 | pub struct A09H3ChangePointRouter {
+    |            ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `A10PriorRefreshSpecialist` is never constructed
+   --> src/mcts/foundry/search.rs:239:12
+    |
+239 | pub struct A10PriorRefreshSpecialist {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `A11DynamicLiveSetParticles` is never constructed
+   --> src/mcts/foundry/search.rs:284:12
+    |
+284 | pub struct A11DynamicLiveSetParticles {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `A12JsdLocallyBalancedSampler` is never constructed
+   --> src/mcts/foundry/search.rs:345:12
+    |
+345 | pub struct A12JsdLocallyBalancedSampler {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `A13PendingFlowWuUct` is never constructed
+   --> src/mcts/foundry/search.rs:377:12
+    |
+377 | pub struct A13PendingFlowWuUct;
+    |            ^^^^^^^^^^^^^^^^^^^
+
+warning: struct `A14SemanticPathLsh` is never constructed
+   --> src/mcts/foundry/search.rs:411:12
+    |
+411 | pub struct A14SemanticPathLsh {
+    |            ^^^^^^^^^^^^^^^^^^
+
+warning: struct `A15ServiceCurveScheduler` is never constructed
+   --> src/mcts/foundry/search.rs:459:12
+    |
+459 | pub struct A15ServiceCurveScheduler {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `A16MonteCarloGraphSharing` is never constructed
+   --> src/mcts/foundry/search.rs:512:12
+    |
+512 | pub struct A16MonteCarloGraphSharing;
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `A25MentsSoftBackup` is never constructed
+   --> src/mcts/foundry/search.rs:531:12
+    |
+531 | pub struct A25MentsSoftBackup {
+    |            ^^^^^^^^^^^^^^^^^^
+
+warning: struct `A26NestedContourExactLab` is never constructed
+   --> src/mcts/foundry/search.rs:559:12
+    |
+559 | pub struct A26NestedContourExactLab {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `A17B13CurvatureReadout` is never constructed
+  --> src/mcts/foundry/systems.rs:11:12
+   |
+11 | pub struct A17B13CurvatureReadout {
+   |            ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `A18DiffusionRegularizedEvaluator` is never constructed
+  --> src/mcts/foundry/systems.rs:51:12
+   |
+51 | pub struct A18DiffusionRegularizedEvaluator {
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `A19RwRestLiteEvaluator` is never constructed
+  --> src/mcts/foundry/systems.rs:83:12
+   |
+83 | pub struct A19RwRestLiteEvaluator {
+   |            ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `A20RegretStateArchive` is never constructed
+   --> src/mcts/foundry/systems.rs:128:12
+    |
+128 | pub struct A20RegretStateArchive;
+    |            ^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `A21CoherenceSignedPathShadow` is never constructed
+   --> src/mcts/foundry/systems.rs:163:12
+    |
+163 | pub struct A21CoherenceSignedPathShadow {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `A22PhysicsFalsificationDashboard` is never constructed
+   --> src/mcts/foundry/systems.rs:203:12
+    |
+203 | pub struct A22PhysicsFalsificationDashboard;
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `A23CpuIncrementalPatternStudent` is never constructed
+   --> src/mcts/foundry/systems.rs:245:12
+    |
+245 | pub struct A23CpuIncrementalPatternStudent {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated function `noop` is never used
+   --> src/mcts/foundry/types.rs:450:12
+    |
+430 | impl MetaProposal {
+    | ----------------- associated function in this implementation
+...
+450 |     pub fn noop(axis_id: &'static str, explanation: impl Into<String>) ...
+    |            ^^^^
+
+warning: struct `UncertaintyChannels` is never constructed
+   --> src/mcts/foundry/types.rs:617:12
+    |
+617 | pub struct UncertaintyChannels {
+    |            ^^^^^^^^^^^^^^^^^^^
+
+warning: methods `conservative_sum` and `rss` are never used
+   --> src/mcts/foundry/types.rs:625:12
+    |
+624 | impl UncertaintyChannels {
+    | ------------------------ methods in this implementation
+625 |     pub fn conservative_sum(self) -> f32 {
+    |            ^^^^^^^^^^^^^^^^
+...
+629 |     pub fn rss(self) -> f32 {
+    |            ^^^
+
+warning: fields `board`, `side`, and `d` are never read
+  --> src/mcts/hetero138_rapfi.rs:15:5
+   |
+14 | struct Output {
+   |        ------ fields in this struct
+15 |     board: String,
+   |     ^^^^^
+16 |     side: i8,
+   |     ^^^^
+...
+19 |     d: f32,
+   |     ^
+   |
+   = note: `Output` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: method `json` is never used
+  --> src/mcts/hetero138_rapfi.rs:23:8
+   |
+22 | impl Output {
+   | ----------- method in this implementation
+23 |     fn json(&self) -> Value {
+   |        ^^^^
+
+warning: associated function `from_board_checked` is never used
+  --> src/mcts/hetero139_gravity.rs:12:19
+   |
+11 | impl Gravity {
+   | ------------ associated function in this implementation
+12 |     pub(crate) fn from_board_checked(board: &[i8], player: i8) -> Result...
+   |                   ^^^^^^^^^^^^^^^^^^
+
+warning: fields `board`, `side`, and `d` are never read
+  --> src/mcts/hetero139_rapfi.rs:15:5
+   |
+14 | struct Output {
+   |        ------ fields in this struct
+15 |     board: String,
+   |     ^^^^^
+16 |     side: i8,
+   |     ^^^^
+...
+19 |     d: f32,
+   |     ^
+   |
+   = note: `Output` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: method `json` is never used
+  --> src/mcts/hetero139_rapfi.rs:23:8
+   |
+22 | impl Output {
+   | ----------- method in this implementation
+23 |     fn json(&self) -> Value {
+   |        ^^^^
+
+warning: associated function `from_board_checked` is never used
+  --> src/mcts/hetero139_hex.rs:10:19
+   |
+ 9 | impl Hex {
+   | -------- associated function in this implementation
+10 |     pub(crate) fn from_board_checked(board: &[i8], player: i8) -> Result...
+   |                   ^^^^^^^^^^^^^^^^^^
+
+warning: function `read_gate` is never used
+   --> src/mcts/hetero143.rs:150:4
+    |
+150 | fn read_gate() -> Option<(u32, f64)> {
+    |    ^^^^^^^^^
+
+warning: function `read_gate` is never used
+   --> src/mcts/hetero144.rs:174:4
+    |
+174 | fn read_gate() -> Option<(u32, f64)> {
+    |    ^^^^^^^^^
+
+warning: function `read_gate` is never used
+   --> src/mcts/hetero145.rs:174:4
+    |
+174 | fn read_gate() -> Option<(u32, f64)> {
+    |    ^^^^^^^^^
+
+warning: function `kgm` is never used
+   --> src/mcts/hetero145.rs:228:4
+    |
+228 | fn kgm(n: u32, q: f64, o: f64, m: usize) -> f64 {
+    |    ^^^
+
+warning: function `read_gate` is never used
+   --> src/mcts/hetero146.rs:174:4
+    |
+174 | fn read_gate() -> Option<(u32, f64)> {
+    |    ^^^^^^^^^
+
+warning: function `kgm` is never used
+   --> src/mcts/hetero146.rs:228:4
+    |
+228 | fn kgm(n: u32, q: f64, o: f64, m: usize) -> f64 {
+    |    ^^^
+
+warning: function `read_gate` is never used
+   --> src/mcts/hetero147.rs:174:4
+    |
+174 | fn read_gate() -> Option<(u32, f64)> {
+    |    ^^^^^^^^^
+
+warning: function `kgm` is never used
+   --> src/mcts/hetero147.rs:228:4
+    |
+228 | fn kgm(n: u32, q: f64, o: f64, m: usize) -> f64 {
+    |    ^^^
+
+warning: function `read_gate` is never used
+   --> src/mcts/hetero148.rs:174:4
+    |
+174 | fn read_gate() -> Option<(u32, f64)> {
+    |    ^^^^^^^^^
+
+warning: function `kgm` is never used
+   --> src/mcts/hetero148.rs:228:4
+    |
+228 | fn kgm(n: u32, q: f64, o: f64, m: usize) -> f64 {
+    |    ^^^
+
+warning: function `read_gate` is never used
+   --> src/mcts/hetero149.rs:174:4
+    |
+174 | fn read_gate() -> Option<(u32, f64)> {
+    |    ^^^^^^^^^
+
+warning: function `kgm` is never used
+   --> src/mcts/hetero149.rs:228:4
+    |
+228 | fn kgm(n: u32, q: f64, o: f64, m: usize) -> f64 {
+    |    ^^^
+
+warning: method `predict` is never used
+   --> src/mcts/hetero139_nn.rs:258:19
+    |
+173 | impl SmallNet {
+    | ------------- method in this implementation
+...
+258 |     pub(super) fn predict<G: GameState>(&self, s: &G) -> (Vec<f32>, f32) {
+    |                   ^^^^^^^
+
+warning: associated items `load` and `predict` are never used
+   --> src/mcts/hetero139_nn.rs:174:19
+    |
+173 | impl SmallNet {
+    | ------------- associated items in this implementation
+174 |     pub(super) fn load(p: &Path, n: usize) -> Self {
+    |                   ^^^^
+...
+258 |     pub(super) fn predict<G: GameState>(&self, s: &G) -> (Vec<f32>, f32) {
+    |                   ^^^^^^^
+
+warning: fields `virtual_losses` and `virtual_value` are never read
+   --> src/mcts/node.rs:329:9
+    |
+322 | pub struct MctsEdgeSnapshot<M> {
+    |            ---------------- fields in this struct
+...
+329 |     pub virtual_losses: i32,
+    |         ^^^^^^^^^^^^^^
+330 |     pub virtual_value: f64,
+    |         ^^^^^^^^^^^^^
+    |
+    = note: `MctsEdgeSnapshot` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: method `q_eff` is never used
+   --> src/mcts/node.rs:343:12
+    |
+333 | impl<M: Copy + Send + Sync + 'static> MctsEdgeSnapshot<M> {
+    | --------------------------------------------------------- method in this implementation
+...
+343 |     pub fn q_eff(&self) -> f32 {
+    |            ^^^^^
+
+warning: fields `max_kg_per_ms` and `prior_surprise` are never read
+  --> src/mcts/policy/cache.rs:80:9
+   |
+45 | pub struct PolicyCache {
+   |            ----------- fields in this struct
+...
+80 |     pub max_kg_per_ms: f32,
+   |         ^^^^^^^^^^^^^
+...
+83 |     pub prior_surprise: f32,
+   |         ^^^^^^^^^^^^^^
+   |
+   = note: `PolicyCache` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: field `n_total_at_observe` is never read
+   --> src/mcts/policy/kg_stop.rs:221:5
+    |
+207 | struct KgCache {
+    |        ------- field in this struct
+...
+221 |     n_total_at_observe: u32,
+    |     ^^^^^^^^^^^^^^^^^^
+    |
+    = note: `KgCache` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `best_mu` and `second_ucb` are never read
+  --> src/mcts/policy/kl_lucb.rs:44:5
+   |
+36 | struct Cache {
+   |        ----- fields in this struct
+...
+44 |     best_mu: f32,
+   |     ^^^^^^^
+...
+47 |     second_ucb: f32,
+   |     ^^^^^^^^^^
+   |
+   = note: `Cache` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: associated function `default_for_budget` is never used
+  --> src/mcts/policy/reservoir.rs:86:12
+   |
+74 | impl Reservoir {
+   | -------------- associated function in this implementation
+...
+86 |     pub fn default_for_budget(_budget: u32) -> Self {
+   |            ^^^^^^^^^^^^^^^^^^
+
+warning: fields `depth_max`, `mean_q_root`, `sigma_eval`, `best_idx`, and `second_idx` are never read
+  --> src/mcts/policy/trait_def.rs:42:9
+   |
+30 | pub struct SearchSnapshot {
+   |            -------------- fields in this struct
+...
+42 |     pub depth_max: u16,
+   |         ^^^^^^^^^
+...
+45 |     pub mean_q_root: f32,
+   |         ^^^^^^^^^^^
+...
+52 |     pub sigma_eval: Option<f32>,
+   |         ^^^^^^^^^^
+...
+61 |     pub best_idx: u16,
+   |         ^^^^^^^^
+...
+64 |     pub second_idx: u16,
+   |         ^^^^^^^^^^
+   |
+   = note: `SearchSnapshot` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: fields `n_virtual`, `q_sum`, `depth`, `last_value`, and `envar_partial` are never read
+  --> src/mcts/policy/trait_def.rs:82:9
+   |
+77 | pub struct EdgeView<'a> {
+   |            -------- fields in this struct
+...
+82 |     pub n_virtual: u32,
+   |         ^^^^^^^^^
+...
+88 |     pub q_sum: f32,
+   |         ^^^^^
+...
+93 |     pub depth: u16,
+   |         ^^^^^
+94 |     /// Last leaf value backed up through this edge.
+95 |     pub last_value: f32,
+   |         ^^^^^^^^^^
+...
+98 |     pub envar_partial: f32,
+   |         ^^^^^^^^^^^^^
+   |
+   = note: `EdgeView` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: struct `EffectivePrior` is never constructed
+   --> src/mcts/policy/trait_def.rs:173:12
+    |
+173 | pub struct EffectivePrior {
+    |            ^^^^^^^^^^^^^^
+
+warning: method `refresh_prior` is never used
+   --> src/mcts/policy/trait_def.rs:266:8
+    |
+245 | pub trait SearchPolicy: Send + Sync {
+    |           ------------ method in this trait
+...
+266 |     fn refresh_prior(&self, _e: EdgeView<'_>) -> Option<EffectivePrior> {
+    |        ^^^^^^^^^^^^^
+
+warning: associated function `from_value_loss` is never used
+   --> src/mcts/quartz.rs:401:12
+    |
+391 | impl EvalStrength {
+    | ----------------- associated function in this implementation
+...
+401 |     pub fn from_value_loss(vl: f32) -> Self {
+    |            ^^^^^^^^^^^^^^^
+
+warning: field `elapsed_ms` is never read
+  --> src/mcts/search.rs:60:9
+   |
+58 | pub struct SearchStats {
+   |            ----------- field in this struct
+59 |     pub iterations: u32,
+60 |     pub elapsed_ms: u64,
+   |         ^^^^^^^^^^
+   |
+   = note: `SearchStats` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: field `budget_ms` is never read
+   --> src/mcts/search.rs:130:5
+    |
+129 | pub struct TimeManager {
+    |            ----------- field in this struct
+130 |     budget_ms: u64,
+    |     ^^^^^^^^^
+
+warning: method `with_hard_cap` is never used
+   --> src/mcts/search.rs:144:12
+    |
+136 | impl TimeManager {
+    | ---------------- method in this implementation
+...
+144 |     pub fn with_hard_cap(mut self, cap_ms: u64) -> Self {
+    |            ^^^^^^^^^^^^^
+
+warning: function `root_entropy` is never used
+   --> src/mcts/search.rs:173:8
+    |
+173 | pub fn root_entropy(visit_counts: &[u32]) -> f32 {
+    |        ^^^^^^^^^^^^
+
+warning: function `root_entropy_from_node` is never used
+   --> src/mcts/search.rs:191:8
+    |
+191 | pub fn root_entropy_from_node<M: Copy + Send + Sync + 'static>(
+    |        ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `select_in_place` is never used
+    --> src/mcts/select.rs:1295:8
+     |
+1295 | pub fn select_in_place<G: GameState>(
+     |        ^^^^^^^^^^^^^^^
+
+warning: field `worker_id` is never read
+   --> src/mcts/observer166.rs:318:9
+    |
+317 | pub struct ObserverState166 {
+    |            ---------------- field in this struct
+318 |     pub worker_id: u32,
+    |         ^^^^^^^^^
+    |
+    = note: `ObserverState166` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: function `run_arena_rapfi170` is never used
+    --> src/mcts/coevol166.rs:4644:4
+     |
+4644 | fn run_arena_rapfi170(
+     |    ^^^^^^^^^^^^^^^^^^
+
+warning: field `0` is never read
+    --> src/mcts/tt.rs:1754:28
+     |
+1754 |         struct TestMove163(u16);
+     |                ----------- ^^^
+     |                |
+     |                field in this struct
+     |
+     = help: consider removing this field
+     = note: `TestMove163` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: field `0` is never read
+    --> src/mcts/tt.rs:1797:28
+     |
+1797 |         struct ConcMove163(u8);
+     |                ----------- ^^
+     |                |
+     |                field in this struct
+     |
+     = help: consider removing this field
+     = note: `ConcMove163` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: field `0` is never read
+    --> src/mcts/tt.rs:1832:22
+     |
+1832 |         struct M164A(u16);
+     |                ----- ^^^
+     |                |
+     |                field in this struct
+     |
+     = help: consider removing this field
+     = note: `M164A` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: field `0` is never read
+    --> src/mcts/tt.rs:1834:22
+     |
+1834 |         struct M164B(u32);
+     |                ----- ^^^
+     |                |
+     |                field in this struct
+     |
+     = help: consider removing this field
+     = note: `M164B` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: field `0` is never read
+    --> src/mcts/tt.rs:1836:22
+     |
+1836 |         struct M164C(u64);
+     |                ----- ^^^
+     |                |
+     |                field in this struct
+     |
+     = help: consider removing this field
+     = note: `M164C` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: variable `N` should have a snake case name
+  --> src/mcts/contract129.rs:88:28
+   |
+88 | fn explore(c: f32, p: f32, N: u32, n: u32) -> f32 {
+   |                            ^ help: convert the identifier to snake case: `n`
+   |
+   = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: variable `N` should have a snake case name
+   --> src/mcts/contract129.rs:131:13
+    |
+131 |         let N = p.parent.n_total.load(Relaxed);
+    |             ^ help: convert the identifier to snake case: `n`
+
+warning: variable `N` should have a snake case name
+   --> src/mcts/select.rs:984:13
+    |
+984 |         let N=node.n_total.load(Ordering::Acquire);
+    |             ^ help: convert the identifier to snake case: `n`
+
+warning: variable `N` should have a snake case name
+    --> src/mcts/select.rs:2099:13
+     |
+2099 |         let N=node.n_total.load(Ordering::Acquire);
+     |             ^ help: convert the identifier to snake case: `n`
+
+warning: `mcts_demo` (bin "mcts_demo" test) generated 117 warnings (run `cargo fix --bin "mcts_demo" -p mcts_demo --tests` to apply 21 suggestions)
+    Finished `release` profile [optimized] target(s) in 0.03s
+     Running unittests src/main.rs (/home/cosmosapjw/.cache/research-build/4f490d1654efa48d/9aca62777dbe34b2/release/build/mcts_demo/b5c6dddcd3f425cf/out/mcts_demo-b5c6dddcd3f425cf)

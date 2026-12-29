@@ -1,0 +1,95 @@
+{
+  "server_1200_query_tt_pool_peak_mib_max": 31.9683837890625,
+  "server_steady_state_rss_drift_mib_max": 4.03515625,
+  "server_rss_samples_mib": {
+    "100": 39.4921875,
+    "200": 43.7890625,
+    "600": 47.39453125,
+    "1200": 47.82421875
+  },
+  "server_tt_stats_live_prod": {
+    "cap_bytes": 33554432,
+    "live_bytes": 33521280,
+    "peak_bytes": 33521280,
+    "hits": 99682,
+    "puts": 146056,
+    "drops": 0,
+    "cap_evicts": 45984
+  },
+  "server_tt_profile_prod": {
+    "cap_bytes": 33554432,
+    "live_bytes": 0,
+    "peak_bytes": 33521280,
+    "hits": 99682,
+    "puts": 146056,
+    "drops": 0,
+    "cap_evicts": 45984
+  },
+  "rollback_tt_reuse_0_peak_bytes": 0,
+  "rollback_tt_stats_live": {
+    "cap_bytes": 33554432,
+    "live_bytes": 0,
+    "peak_bytes": 0,
+    "hits": 0,
+    "puts": 0,
+    "drops": 0,
+    "cap_evicts": 0
+  },
+  "rollback_tt_profile": {
+    "cap_bytes": 0,
+    "live_bytes": 0,
+    "hits": 0,
+    "puts": 0,
+    "drops": 0,
+    "cap_evicts": 0,
+    "missing_dump": true
+  },
+  "cap_eviction_4mib_check": {
+    "cap_mib": 4,
+    "peak_mib": 3.9345703125,
+    "cap_evicts": 20952,
+    "tt_stats_live": {
+      "cap_bytes": 4194304,
+      "live_bytes": 4125696,
+      "peak_bytes": 4125696,
+      "hits": 1440,
+      "puts": 22440,
+      "drops": 0,
+      "cap_evicts": 20952
+    },
+    "passed": true
+  },
+  "legacy_v5_eb_5lane_60rec_checked": 60,
+  "legacy_v5_eb_5lane_60rec_mismatches": 0,
+  "legacy_v5_eb_lanes": {
+    "tictactoe": {
+      "records": 12,
+      "mismatches": 0,
+      "ref_sha256": "c396b45de639495dded1db6d1d60991ee9890644d5b392548e8e8229185457fd"
+    },
+    "gravity_connect4": {
+      "records": 12,
+      "mismatches": 0,
+      "ref_sha256": "6185d846cc1cde4054e6196c221f02f6f9a32cfa4302169c421367ecc8fea854"
+    },
+    "hex5": {
+      "records": 12,
+      "mismatches": 0,
+      "ref_sha256": "c9ea922654c5da3c69071737296c728b548fd43d78a904a4ca49fb5b7f575550"
+    },
+    "gomoku7": {
+      "records": 12,
+      "mismatches": 0,
+      "ref_sha256": "0cbefc6cdcf2b78b5f460f28ee82dc12bc2f074a2baa41e4eae50b6bc983e9fa"
+    },
+    "go9_cn": {
+      "records": 12,
+      "mismatches": 0,
+      "ref_sha256": "11ec7914eed8fbc1e26628251f932b88134dcd34497061af0bfcceeec33c3b31"
+    }
+  },
+  "server_quartz_prod_and_baseline_modes_ok": true,
+  "server_malformed_and_renju_fair_rejection_panics": 0,
+  "stress_seconds": 0.9495188699802384,
+  "passed": true
+}
