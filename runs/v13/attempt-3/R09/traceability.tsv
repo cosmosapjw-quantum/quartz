@@ -1,0 +1,14 @@
+id	formula_or_invariant	code_ref	event_or_field	consumer_node	theory_node	falsifier_id
+THESIS_P1_RISK	g_t(c)=E[max mu_{t+c}]-max mu_t	src/mcts/controller166.rs:ControllerState166	move.blocks	G03/M03	R03/R07	FALS-SCORE-EXACT-TIE
+R03_CONCAVE_HULL	max(g1/c1, g2/(c1+c2)) > lambda	tools/v13/m03_controller.py	cloned_root_eval	M03	R03	XOR_2BLOCK_STOP
+R04_DEADLINE_WORK	D_work=t_recv+(8000-1250)us	src/mcts/coevol166.rs:BatchedGpuEval	QZ173.deadline_mono_ns	D02/D03	R04	FALS-V12-1620MS-SPIKE
+R04_PEER_ISOLATION	O_NONBLOCK+try_lock_for+pre_commit_dl	src/mcts/coevol166.rs:connect_bounded173	per_lane_unix_sock	D02/D03	R04	PEER_HANG_ISOLATION
+R04_SPARSE_MLOCK	SYS_mlock2(MLOCK_ONFAULT) on sparse priv	src/mcts_server.rs:mlock_server_vmas_best_effort	VmRSS/VmLck	D03	D01	SOAK_80_RSS_DRIFT
+R05_OBSERVER_ROLE	16-in/10-out stats only, rho(K)<=1	src/mcts/observer166.rs:ObserverModel166	observer_ms	L02/B07	R05	FALS-OBSERVER-SILENT-NAN
+R06_ORTH_COVDIR	h_perp=h-(<h,mu>/||mu||^2)mu, ||h_perp||<=||mu||/2	tools/v13/l02_architectures.py:ReaderV13	eval_rows	L02/L03	R06	FALS-CAP-ZERO-NORM
+R08_ESCORE	E_score(x)=prod(0.25+0.75*s_b/x)	tools/v13/c09_reanalyze.py:_exact_bound	games.jsonl:score	G01/C09	R08	FALS-SCORE-EXACT-TIE
+R08_ETAIL	E_tail(q)=prod(1+0.95*(q*n_b-d_b)/M_l)	tools/v13/c09_reanalyze.py:_exact_bound	moves.jsonl.gz:rtt_ns	G01/C09	R08	FALS-TAIL-EXACT-TIE
+R09_DIM_ROWS	dispatched_rows == sum(non_empty_batch_sizes) [NN states]	tools/v13/worker_v13.py:batch_sizes	worker.batch_sizes	G03/B07	R09	CONFLATION_GPU_BLOCKS
+R09_DIM_BATCHES	batches == count(batch_size > 0) [worker calls]	tools/v13/g03_thesis.py:worker_counts	worker.batches	G03/B07	R09	CONFLATION_GPU_BLOCKS
+R09_DIM_BLOCKS	gpu_blocks == controller MCTS GPU blocks (NOT states!)	src/mcts/coevol166.rs:gpu_blocks	resp.gpu_blocks	G03/M04	R09	CONFLATION_GPU_BLOCKS
+R09_DIM_PADDED	padded_slots >= dispatched_rows [CUDA graph capacity]	tools/v13/worker_v13.py:tier_1_12_48	graph_tier	C07/B07	R09	CONFLATION_PADDING
