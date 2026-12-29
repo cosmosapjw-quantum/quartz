@@ -23,9 +23,10 @@ def main() -> int:
     if not __debug__:
         raise RuntimeError("recovery refuses optimized interpreter")
     sys.path.insert(0, str(SRC))
+    from tools.v13 import rec_io
     from tools.v13.recovery import gate
     active = gate("F01")
-    attempt = int(os.environ.get("QUARTZ_F01_ATTEMPT", "18"))
+    attempt = int(os.environ.get("QUARTZ_F01_ATTEMPT", str(rec_io.next_free_attempt("F01", 17))))
     out_dir = RUN / f"attempt-{attempt}/F01"
     out_dir.mkdir(parents=True, exist_ok=False)
     # Enforce 100% clean tracked/untracked $SRC before sealing!

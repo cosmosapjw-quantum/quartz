@@ -160,7 +160,8 @@ def opening_pools(encoder, binary, lanes, stage):
     from tools.quartz174.split import symmetry_orbit_key_v174
     from tools.v13.client_v13 import PersistentServerV13
     from contextlib import closing
-    index = ("L02", "L03", "L04").index(stage)
+    base_stage = stage.split("_", 1)[0]
+    index = ("L02", "L03", "L04").index(base_stage)
     banks = {"eval": {}, "train": {}}
     with closing(PersistentServerV13(binary, env={"QUARTZ_V12_RULES_PROBE": "1"})) as probe:
         for lane in lanes:

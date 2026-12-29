@@ -7,7 +7,7 @@
 - B08 (`budget.json`): Locks `learning_k = 10`, `planned_panels = 80`, measured GPU panel
   runtime from `L01`/`L02`, and honest `exploratory_only` flag when `panels < planned_panels`.
 - B09 (`preflight.json`): Live `nvidia-smi` UUID/name/driver binding, `P0=P1=[]` across ALL
-  active ancestors, `next_k = 15`, `B06` `design_sha256`, binary SHAs, clean `HEAD`.
+  active ancestors, dynamic `next_k` via `rec_io.live_next_k`, `B06` `design_sha256`, binary SHAs, clean `HEAD`.
 - B10 (`power_review.json`): Standalone 2nd-implementation `>=10,000`-rep paired block
   bootstrap checking `empirical`, `p02`, `burst02`, centering variance, common host burst,
   lag autocorrelation, hazard basis, and `joint_lower >= 0.80`.
@@ -173,7 +173,7 @@ def run_b08(attempt: int) -> None:
     t0 = time.time()
     exp = json.loads((active["B01"] / "exposure.json").read_text())
     l02 = json.loads((active["L02"] / "architectures.json").read_text())
-    lk = int(exp["learning_k"])
+    lk = rec_io.live_learning_k(exp)
     design = lg.panel_design(lk)
     # Measured cost per panel from L02 (gen + 4 fits = ~1 panel)
     l02_elapsed = float(l02.get("elapsed_s", 180.0))
@@ -241,7 +241,7 @@ def run_b09(attempt: int) -> None:
         "source": rec_io.git_head(),
         "gpu": gpu_csv,
         "next_k": next_k,
-        "learning_k": int(exp["learning_k"]),
+        "learning_k": rec_io.live_learning_k(exp),
         "design_sha256": _sha(power_p),
         "hazard_sha256": _sha(hazard_p),
         "rc_binary_sha256": rc_sha,

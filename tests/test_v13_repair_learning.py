@@ -116,3 +116,53 @@ def test_actual_rust_opening_orbits():
                         actions = probe.send({"cmd": "move", "game": lane, "moves": names,
                                               "diagnostic_legal_only": True})["response"]["actions"]
                         assert sorted(dict(actions)) == sorted(enc.read(lane, op["indices"])["legal"])
+
+
+def test_selfplay_max_plies_prevents_go9_chess_omok_premature_truncation():
+    from tools.v13.l02_architectures import SELFPLAY_MAX_PLIES
+    assert SELFPLAY_MAX_PLIES["go9_cn"] == 300
+    assert SELFPLAY_MAX_PLIES["chess"] == 300
+    assert SELFPLAY_MAX_PLIES["gomoku15_omok"] == 225
+
+
+def test_live_next_k_and_live_learning_k_advance_past_exposed_runs_and_prior_f01(tmp_path):
+    import json
+    from tools.v13 import rec_io
+    raw_root = tmp_path / "raw"
+    run_dir = tmp_path / "run"
+    (raw_root / "G01_k15" / "Combo171_low").mkdir(parents=True)
+    (raw_root / "G01_k15" / "Combo171_low" / "schedule.jsonl").write_text("{}\n")
+    (raw_root / "L03_a10" / "data").mkdir(parents=True)
+    (raw_root / "L03_a10" / "data" / "p170_G_v13.jsonl.gz").write_bytes(b"gz")
+    f18 = run_dir / "attempt-18" / "F01"
+    f18.mkdir(parents=True)
+    (f18 / "freeze.json").write_text(json.dumps({
+        "rc_commit": "oldcommit" + "0" * 31,
+        "confirmation_k": 16,
+        "learning_confirmation_k": 10,
+    }))
+    exp = {"next_k": 15, "learning_k": 10}
+    cur_head = "newcommit" + "1" * 31
+    assert rec_io.live_next_k(exp, raw_root=raw_root, run_dir=run_dir, current_head=cur_head) == 17
+    assert rec_io.live_next_k(exp, raw_root=raw_root, run_dir=run_dir, current_head="oldcommit" + "0" * 31) == 16
+    assert rec_io.live_learning_k(exp, raw_root=raw_root, run_dir=run_dir, current_head=cur_head) == 11
+    f19 = run_dir / "attempt-19" / "F01"
+    f19.mkdir(parents=True)
+    (f19 / "freeze.json").write_text(json.dumps({
+        "rc_commit": cur_head,
+        "confirmation_k": 17,
+        "learning_confirmation_k": 11,
+    }))
+    assert rec_io.live_next_k(exp, raw_root=raw_root, run_dir=run_dir, current_head=cur_head) == 17
+    assert rec_io.live_learning_k(exp, raw_root=raw_root, run_dir=run_dir, current_head=cur_head) == 11
+
+
+def test_opening_pools_stage_k_suffix_preserves_depth_and_separates_rng():
+    import random
+    import inspect
+    from tools.v13 import learning_guard as lg
+    src = inspect.getsource(lg.opening_pools)
+    assert 'base_stage = stage.split("_", 1)[0]' in src
+    assert 'index = ("L02", "L03", "L04").index(base_stage)' in src
+    assert random.Random("quartz/learning/v2/L03/go9_cn").random() != random.Random("quartz/learning/v2/L03_k11/go9_cn").random()
+

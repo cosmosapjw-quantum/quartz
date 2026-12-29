@@ -429,10 +429,11 @@ def main() -> int:
     if not __debug__:
         raise RuntimeError("recovery refuses optimized interpreter")
     sys.path.insert(0, str(SRC))
+    from tools.v13 import rec_io
     from tools.v13.recovery import gate
     active = gate("G01")
     mlock_resident_pages(256, include_files=False)
-    attempt = int(os.environ.get("QUARTZ_G01_ATTEMPT", "10"))
+    attempt = int(os.environ.get("QUARTZ_G01_ATTEMPT", str(rec_io.next_free_attempt("G01", 9))))
     out_dir = RUN / f"attempt-{attempt}/G01"
     freeze = json.loads((active["F01"] / "freeze.json").read_text())
     rc_bin = RUN / "bins/rc-v13"

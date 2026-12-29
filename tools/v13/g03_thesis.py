@@ -69,10 +69,11 @@ def main() -> int:
     if not __debug__:
         raise RuntimeError("recovery refuses optimized interpreter")
     sys.path.insert(0, str(SRC))
+    from tools.v13 import rec_io
     from tools.v13.recovery import gate
     active = gate("G03")
     t0 = time.time()
-    attempt = int(os.environ.get("QUARTZ_G03_ATTEMPT", "8"))
+    attempt = int(os.environ.get("QUARTZ_G03_ATTEMPT", str(rec_io.next_free_attempt("G03", 8))))
     if attempt < 8:
         raise ValueError("new G03 attempt required")
     freeze_p = Path(os.environ.get("QUARTZ_G03_FREEZE", str(active["F01"] / "freeze.json")))

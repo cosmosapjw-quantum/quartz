@@ -78,17 +78,61 @@ def next_free_attempt(node: str, min_attempt: int = 1, run_dir: Path = RUN, ev_d
     return max([min_attempt - 1, *used]) + 1
 
 
-def live_next_k(b01_exp: dict[str, Any], raw_root: Path = EXT_RAW) -> int:
-    """Conservatively advance k past any exposed G01_k* schedule preserved on disk."""
+def live_next_k(
+    b01_exp: dict[str, Any],
+    raw_root: Path = EXT_RAW,
+    run_dir: Path = RUN,
+    current_head: str | None = None,
+) -> int:
+    """Conservatively advance k past any exposed G01_k* schedule and prior-commit F01 freeze."""
     base_k = int(b01_exp["next_k"])
-    exposed_ks = []
+    head = current_head or git_head(SRC)
+    candidates: list[int] = []
     if raw_root.is_dir():
         for d in raw_root.glob("G01_k*"):
             if d.is_dir() and any(d.glob("*/schedule.jsonl")):
                 tok = d.name.removeprefix("G01_k").split("_")[0]
                 if tok.isdigit():
-                    exposed_ks.append(int(tok))
-    return max([base_k, *(ek + 1 for ek in exposed_ks)])
+                    candidates.append(int(tok) + 1)
+    if run_dir.is_dir():
+        for fp in run_dir.glob("attempt-*/F01/freeze.json"):
+            if fp.is_file():
+                try:
+                    fr = json.loads(fp.read_text(encoding="utf-8"))
+                except Exception:
+                    continue
+                if fr.get("rc_commit") != head and "confirmation_k" in fr:
+                    candidates.append(int(fr["confirmation_k"]) + 1)
+    return max([base_k, *candidates])
+
+
+def live_learning_k(
+    b01_exp: dict[str, Any],
+    raw_root: Path = EXT_RAW,
+    run_dir: Path = RUN,
+    current_head: str | None = None,
+) -> int:
+    """Conservatively advance learning_k past any exposed L03_a* panels and prior-commit F01 freeze."""
+    base_lk = int(b01_exp["learning_k"])
+    head = current_head or git_head(SRC)
+    candidates: list[int] = []
+    if raw_root.is_dir():
+        for d in raw_root.glob("L03_a*"):
+            data_dir = d / "data"
+            if d.is_dir() and data_dir.is_dir() and any(data_dir.glob("*.jsonl.gz")):
+                tok = d.name.removeprefix("L03_a").split("_")[0]
+                if tok.isdigit():
+                    candidates.append(int(tok) + 1)
+    if run_dir.is_dir():
+        for fp in run_dir.glob("attempt-*/F01/freeze.json"):
+            if fp.is_file():
+                try:
+                    fr = json.loads(fp.read_text(encoding="utf-8"))
+                except Exception:
+                    continue
+                if fr.get("rc_commit") != head and "learning_confirmation_k" in fr:
+                    candidates.append(int(fr["learning_confirmation_k"]) + 1)
+    return max([base_lk, *candidates])
 
 
 def ensure_hdd_dirs() -> None:

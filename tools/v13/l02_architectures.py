@@ -72,7 +72,7 @@ FAM_MAP = {
 }
 SELFPLAY_MAX_PLIES = {
     "tictactoe": 9, "othello6": 40, "othello8": 68, "gravity_connect4": 42,
-    "hex5": 25, "gomoku7": 49, "gomoku15_omok": 140, "chess": 180, "go9_cn": 180,
+    "hex5": 25, "gomoku7": 49, "gomoku15_omok": 225, "chess": 300, "go9_cn": 300,
 }
 BATCH_SZ = 64
 EPOCHS = 5
@@ -557,10 +557,12 @@ def main() -> int:
     if not __debug__:
         raise LearningHold("research runner requires active validation assertions")
     t0 = time.time()
-    attempt = int(os.environ.get("QUARTZ_L02_ATTEMPT", "6"))
+    from tools.v13 import rec_io
+    attempt = int(os.environ.get("QUARTZ_L02_ATTEMPT", str(rec_io.next_free_attempt("L02", 6))))
+    ext_l02 = Path(os.environ.get("QUARTZ_L02_RAW_DIR", f"/media/cosmosapjw/backup/quartz_v13_recovery_20261229/raw/L02_a{attempt}"))
     out_dir = RUN / f"attempt-{attempt}/L02"
     out_dir.mkdir(parents=True, exist_ok=False)
-    EXT_L02.mkdir(parents=True, exist_ok=False)
+    ext_l02.mkdir(parents=True, exist_ok=False)
 
     v13_bin = _find_v13_bin()
     v12_bin = RUN12 / "bins/rc-v12"
@@ -587,13 +589,13 @@ def main() -> int:
         ev_f, m_ev_f = generate_p8_selfplay_panel(
             arm_tag="eval_fixed", bin_path=v13_bin, proto_mode="v13", ctrl_mode="fixed", obs_kind="stat",
             net=net_gen, ckpt_path=ckpt, ckpt_sha=ckpt_sha, key=key, pos_enc=pos_enc,
-            panel_idx=99, n_games=8, base_seed=2026123600, out_dir=EXT_L02 / "data",
+            panel_idx=99, n_games=8, base_seed=2026123600, out_dir=ext_l02 / "data",
             openings_override=sample_pool(pools, "eval", 8, 2026123600),
         )
         ev_b, m_ev_b = generate_p8_selfplay_panel(
             arm_tag="eval_v12", bin_path=v12_bin, proto_mode="legacy170", ctrl_mode="quartz_prod", obs_kind="plastic_ctm",
             net=net_gen, ckpt_path=ckpt, ckpt_sha=ckpt_sha, key=key, pos_enc=pos_enc,
-            panel_idx=99, n_games=8, base_seed=2026123650, out_dir=EXT_L02 / "data",
+            panel_idx=99, n_games=8, base_seed=2026123650, out_dir=ext_l02 / "data",
             openings_override=sample_pool(pools, "eval", 8, 2026123650),
         )
         gen_metas.extend([m_ev_f, m_ev_b])
@@ -602,11 +604,11 @@ def main() -> int:
                 _data, meta = generate_p8_selfplay_panel(
                     arm_tag=arm_tag, bin_path=b_path, proto_mode=proto, ctrl_mode=ctrl, obs_kind=obs_k,
                     net=net_gen, ckpt_path=ckpt, ckpt_sha=ckpt_sha, key=key, pos_enc=pos_enc,
-                    panel_idx=panel, n_games=16, base_seed=2026123700, out_dir=EXT_L02 / "data",
+                    panel_idx=panel, n_games=16, base_seed=2026123700, out_dir=ext_l02 / "data",
                     openings_override=sample_pool(pools, "train", 16, 2026123700 + panel),
                 )
                 del _data
-                panel_paths[(panel, arm_tag)] = EXT_L02 / "data" / f"p{panel}_{arm_tag}.jsonl.gz"
+                panel_paths[(panel, arm_tag)] = ext_l02 / "data" / f"p{panel}_{arm_tag}.jsonl.gz"
                 gen_metas.append(meta)
     finally:
         pos_enc.close()
@@ -630,7 +632,7 @@ def main() -> int:
     # 3. 40 CUDA fits: 5 arms x 2 panels x [H0 matched_mean, H1 covdir] x 2 shared-batch-order seeds
     fits_40 = []
     leak_audits = []
-    ckpts_dir = EXT_L02 / "ckpts"
+    ckpts_dir = ext_l02 / "ckpts"
     ckpts_dir.mkdir(parents=True, exist_ok=True)
     for panel in (0, 1):
         for arm_tag, *_ in arm_specs:
@@ -745,7 +747,7 @@ def main() -> int:
         f"# L02 Drift Audit\n\n"
         f"- Benchmarked CPU observers (`stat`, `lstm`, `plastic_ctm`, `cmm_koopman`) on Rust AVX2/FMA and counterfactual dev trajectories.\n"
         f"- Verified all H1 `covdir` mathematical invariants (opposite-covariance discrimination, explicit matrix parity, `||h||<=||mu||`, permutation/dup/collapse/mu=0, small-denom grad, exact param parity with `matched_mean`).\n"
-        f"- Generated **{total_exp_games} real server P8 self-play games** (`budget_scope=request, 8000us, reserve=1250us`) across 5 arms x 9 lanes x 16 x 2 panels, verified whole-game leak-free against frozen 1:1 eval set, and trained **{len(fits_40)} CUDA fits** + 6 structural ablations.\n"
+        f"- Generated **{total_exp_games} real server P8 self-play games** (`budget_scope=request, 8000us, reserve=1250us`) across 5 arms x 9 lanes x 16 x 2 panels, verified whole-game leak-free against frozen 1:1 eval set, and trained **{len(fits_40)} CUDA fits** + {len(ablations)} structural ablations.\n"
         f"- Delta MSE (H0-H1) = `{out['h1_vs_h0_overall']['delta_mse_h0_minus_h1']:.5f}`, Delta CE (H0-H1) = `{out['h1_vs_h0_overall']['delta_ce_h0_minus_h1']:.5f}`.\n"
         f"- Shipping `Combo171` & `Gen2-174` remain frozen.\n- Verdict: PASS.\n"
     )

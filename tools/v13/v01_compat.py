@@ -25,7 +25,8 @@ SRC = Path(__file__).resolve().parents[2]
 RUN = Path.home() / "quantum/research/quartz_v13_20261220_run"
 RUN12 = Path.home() / "quantum/research/quartz_v12_convergence_20261215_run"
 ASSETS = Path.home() / "quantum/research/quartz_v110_release_20261215_run/assets"
-ATTEMPT_V01 = int(os.environ.get("QUARTZ_V01_ATTEMPT", "17"))
+from tools.v13 import rec_io  # noqa: E402
+ATTEMPT_V01 = int(os.environ.get("QUARTZ_V01_ATTEMPT", str(rec_io.next_free_attempt("V01", 16))))
 EXT_V01 = Path(f"/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/V01_a{ATTEMPT_V01}")
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))

@@ -242,7 +242,7 @@ def main() -> int:
     require(int(active["C07"].parent.name.split("-")[1]) >= 7 and int(active["C06"].parent.name.split("-")[1]) >= 7, "unexpected source paths")
     t0 = time.time()
     mlock_resident_pages(256, include_files=False)
-    attempt = int(os.environ.get("QUARTZ_C08_ATTEMPT", "14"))
+    attempt = int(os.environ.get("QUARTZ_C08_ATTEMPT", str(rec_io.next_free_attempt("C08", 13))))
     out_dir = RUN / f"attempt-{attempt}/C08"
     raw = out_dir / "raw"
     out_dir.mkdir(parents=True,exist_ok=False)

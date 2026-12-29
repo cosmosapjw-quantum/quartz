@@ -32,8 +32,11 @@ def _sha(p: Path) -> str:
 
 
 def main() -> int:
-    attempt_dir = Path(os.environ.get("QUARTZ_OUT_DIR", str(RUN / "attempt-9/C07")))
-    attempt_num = int(attempt_dir.parent.name.split("-")[1]) if attempt_dir.parent.name.startswith("attempt-") else 9
+    if str(SRC) not in sys.path:
+        sys.path.insert(0, str(SRC))
+    from tools.v13 import rec_io
+    attempt_dir = Path(os.environ.get("QUARTZ_OUT_DIR", str(RUN / f"attempt-{rec_io.next_free_attempt('C07', 7)}/C07")))
+    attempt_num = int(attempt_dir.parent.name.split("-")[1]) if attempt_dir.parent.name.startswith("attempt-") else rec_io.next_free_attempt("C07", 7)
     raw = attempt_dir / "raw"
     raw.mkdir(parents=True, exist_ok=False)
     bin_path = Path(os.environ.get("QUARTZ_V13_BIN", str(RUN / "bins/rc-v13")))
