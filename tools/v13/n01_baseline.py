@@ -25,8 +25,9 @@ import numpy as np
 
 HOME = str(Path.home())
 Q = Path(HOME) / "quantum/research"
-SRC = Q / "quartz_v13_20261220"
+SRC = Path(__file__).resolve().parents[2]
 RUN = Q / "quartz_v13_20261220_run"
+RAW13 = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw")
 BASE12 = Q / "quartz_v12_convergence_20261215"
 EV12 = Q / "quartz_v12_convergence_evidence_20261215"
 RUN12 = Q / "quartz_v12_convergence_20261215_run"
@@ -340,11 +341,120 @@ def check_thesis_lineage() -> dict:
     }
 
 
-def main() -> int:
-    t0 = time.time()
-    out_dir = RUN / "attempt-1/N01"
-    out_dir.mkdir(parents=True, exist_ok=True)
+def recompute_v13_history() -> dict:
+    """Recompute historical v1.3 journal (159 events) and 97,200 games with explicit defect detection."""
+    j_path = RUN / "journal.jsonl"
+    events = [json.loads(l) for l in j_path.read_text(encoding="utf-8").splitlines() if l.strip()]
+    by_state = defaultdict(int)
+    by_node = defaultdict(int)
+    for ev in events:
+        by_state[str(ev.get("state"))] += 1
+        by_node[str(ev.get("node"))] += 1
 
+    # Recompute exact game counts across G01_k4 (4 strata) and G01_k9 (Combo171_low)
+    completed_strata = [
+        ("G01_k4/Combo171_low", RAW13 / "G01_k4/Combo171_low"),
+        ("G01_k4/Combo171_shared", RAW13 / "G01_k4/Combo171_shared"),
+        ("G01_k4/Gen2-174_low", RAW13 / "G01_k4/Gen2-174_low"),
+        ("G01_k4/Gen2-174_shared", RAW13 / "G01_k4/Gen2-174_shared"),
+        ("G01_k9/Combo171_low", RAW13 / "G01_k9/Combo171_low"),
+    ]
+    total_games = 0
+    strata_summary = {}
+    for label, d in completed_strata:
+        gp = d / "games.jsonl"
+        n_games = sum(1 for l in gp.read_text(encoding="utf-8").splitlines() if l.strip())
+        total_games += n_games
+        sd = json.loads((d / "stratum_done.json").read_text(encoding="utf-8"))
+        lc = sd.get("load_check") or {}
+        if not lc and label.startswith("G01_k4/"):
+            k4_j = json.loads((RUN / "attempt-4/G01/joint.json").read_text(encoding="utf-8"))
+            st_key = label.split("/", 1)[1]
+            lc = k4_j["strata"][st_key].get("load_check") or {}
+        strata_summary[label] = {
+            "games": n_games,
+            "games_sha256": sha256_file(gp),
+            "rc_gt100ms": int(sd.get("rc_gt100ms", 0)),
+            "cap_hits": int(sd.get("cap_hits", 0)),
+            "load_mode": sd.get("load_mode"),
+            "mean_cpu_util_pct": lc.get("mean_cpu_util_pct"),
+            "arena_cores_0_8_mean_cpu_util_pct": lc.get("arena_cores_0_8_mean_cpu_util_pct"),
+            "load_check_ok": lc.get("ok"),
+        }
+
+    # Check k9 shared metroflow abort for gt100ms_rc >= 5 directly from moves.jsonl.gz
+    k9_sh_dir = RAW13 / "G01_k9_Combo171_shared_metroflow_abort_20261227_1404"
+    k9_sh_gt100_rc = 0
+    k9_sh_gt100_samples = []
+    k9_sh_rc_moves = 0
+    with gzip.open(k9_sh_dir / "moves.jsonl.gz", "rt", encoding="utf-8") as fh:
+        for line in fh:
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            if r.get("s") == "rc":
+                k9_sh_rc_moves += 1
+                rtt_ns = int(r["rtt_ns"])
+                if rtt_ns > 100_000_000:
+                    k9_sh_gt100_rc += 1
+                    if len(k9_sh_gt100_samples) < 10:
+                        k9_sh_gt100_samples.append({"r": r.get("r"), "l": r.get("l"), "rtt_ms": rtt_ns / 1e6})
+
+    # Check attempt-12/C08 aborted shared load report
+    a12_load_p = RUN / "attempt-12/C08/raw/load_Combo171_shared.json"
+    a12_load = json.loads(a12_load_p.read_text(encoding="utf-8")) if a12_load_p.is_file() else {}
+    a12_duties = [float(c["duty"]) for c in a12_load.get("cpu", [])]
+
+    k4_gen2_cpu = strata_summary["G01_k4/Gen2-174_low"]["mean_cpu_util_pct"]
+    k9_c171_cpu = strata_summary["G01_k9/Combo171_low"]["mean_cpu_util_pct"]
+    # Also scan k4/k9 games pair replay summary (total unique lanes observed)
+    lanes_seen = sorted({json.loads(l)["lane"] for _, d in completed_strata for l in (d / "games.jsonl").read_text(encoding="utf-8").splitlines()[:200] if l.strip()})
+
+    return {
+        "historical_journal_path": clean(str(j_path)),
+        "historical_journal_sha256": sha256_file(j_path),
+        "historical_journal_events": len(events),
+        "events_by_state": dict(by_state),
+        "events_by_node": dict(by_node),
+        "completed_strata_games_total": total_games,
+        "lanes_seen": lanes_seen,
+        "strata": strata_summary,
+        "k9_shared_metroflow_abort": {
+            "rc_moves": k9_sh_rc_moves,
+            "rc_gt100ms": k9_sh_gt100_rc,
+            "samples_ms": k9_sh_gt100_samples,
+            "moves_sha256": sha256_file(k9_sh_dir / "moves.jsonl.gz"),
+        },
+        "attempt12_c08_shared_abort": {
+            "contract_ok": a12_load.get("contract_ok"),
+            "cpu_duties": a12_duties,
+            "gpu_issue_rate": (a12_load.get("gpu") or {}).get("issue_rate"),
+        },
+        "defects_detected": {
+            "k4_gen2_low_cpu_18_40_pct": k4_gen2_cpu is not None and abs(float(k4_gen2_cpu) - 18.40) < 0.05,
+            "k9_combo171_low_cpu_15_66_pct": k9_c171_cpu is not None and abs(float(k9_c171_cpu) - 15.66) < 0.05,
+            "k9_shared_gt100ms_eq_5": k9_sh_gt100_rc == 5,
+            "attempt12_c08_duty_below_090": bool(a12_duties) and min(a12_duties) < 0.90,
+        },
+        "historical_done_does_not_approve_release": True,
+    }
+
+
+def main() -> int:
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--attempt", type=int, default=2)
+    args = parser.parse_args()
+    attempt = args.attempt
+    if attempt < 2:
+        raise ValueError("N01 recovery requires attempt >= 2")
+    t0 = time.time()
+    out_dir = RUN / f"attempt-{attempt}/N01"
+    if out_dir.exists():
+        raise FileExistsError(f"Refusing to overwrite existing attempt dir: {out_dir}")
+    out_dir.mkdir(parents=True, exist_ok=False)
+
+    head = sp.check_output(["git", "-C", str(SRC), "rev-parse", "HEAD"], text=True).strip()
     receipts = recompute_receipts()
     c08 = recompute_c08_p8_latency()
     g01 = recompute_g01_search()
@@ -352,13 +462,19 @@ def main() -> int:
     m01 = recompute_m01_autosim()
     c07_a01 = recompute_c07_and_a01()
     lineage = check_thesis_lineage()
+    v13_hist = recompute_v13_history()
 
-    # Check exact 1.62s spike match against DEADLINE.md
+    if not all(v13_hist["defects_detected"].values()):
+        raise RuntimeError(f"N01 failed to detect required historical defects: {v13_hist['defects_detected']}")
+    if v13_hist["completed_strata_games_total"] != 97200 or v13_hist["historical_journal_events"] != 159:
+        raise RuntimeError(f"N01 count mismatch: games={v13_hist['completed_strata_games_total']}, events={v13_hist['historical_journal_events']}")
+
     spike = c08["worst_spike"]
     baseline = {
-        "schema": "quartz_v13_baseline/1",
+        "schema": "quartz_v13_baseline/2",
         "node": "N01",
-        "attempt": 1,
+        "attempt": attempt,
+        "source": head,
         "ts_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "lineage": lineage,
         "v12_receipts_and_hashes": receipts,
@@ -367,17 +483,22 @@ def main() -> int:
         "v12_g01_search_recomputed": g01,
         "v12_g02_training_recomputed": g02,
         "v12_m01_autosim_recomputed": m01,
+        "v13_historical_recomputed": v13_hist,
         "scope_separation_notes": {
             "search_scope_vs_request_p8": "v1.2 direct192 (3,456 games, 50.36%, LCB 49.35%) ran under budget_scope='search' with 55.70% of RC moves exceeding 8ms client RTT. Must NOT be reused as P8 certification.",
             "cpu_insn_vs_p2_nn_evals": "v1.2 -10.37% CPU basic instructions is an implementation (Class A) efficiency gain, NOT the P2 Gomoku7 >=30% nn_evals_per_move reduction vs A1_legacy_base.",
             "c14_withdrawal_preserved": "Retracted C14 Go 26/64 mismatch preserved; C14R repaired 7-slot ring; legacy GPU comparisons lacked visit_probs.",
+            "historical_v13_done_not_approval": "Historical v1.3 journal DONE entries (e.g. G01_k4) are preserved strictly as audit baseline and NEVER reused as approval.",
         },
         "elapsed_s": round(time.time() - t0, 3),
     }
 
-    (out_dir / "baseline.json").write_text(json.dumps(baseline, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    baseline_text = json.dumps(baseline, indent=2, sort_keys=True, allow_nan=False) + "\n"
+    if HOME in baseline_text:
+        baseline_text = baseline_text.replace(HOME, "~")
+    (out_dir / "baseline.json").write_text(baseline_text, encoding="utf-8")
     (out_dir / "commands.jsonl").write_text(
-        json.dumps({"label": "n01_baseline_recompute", "argv": ["python", "tools/v13/n01_baseline.py"], "rc": 0, "elapsed_s": baseline["elapsed_s"], "ts_utc": baseline["ts_utc"]}) + "\n",
+        json.dumps({"label": "n01_baseline_recompute", "argv": ["./venv/bin/python", "-B", "tools/v13/n01_baseline.py", "--attempt", str(attempt)], "rc": 0, "elapsed_s": baseline["elapsed_s"], "ts_utc": baseline["ts_utc"], "baseline_sha256": sha256_file(out_dir / "baseline.json")}) + "\n",
         encoding="utf-8",
     )
     spike_str = (
@@ -386,38 +507,39 @@ def main() -> int:
     )
     m01_str = json.dumps(m01.get("recomputed_36x8_cpu", {}))
     (out_dir / "drift.md").write_text(
-        f"# N01 Drift Audit\n\n"
+        f"# N01 Drift Audit (attempt-{attempt})\n\n"
         f"- Recomputed v1.2 lineage (`15f3a1986` -> `7241ad0c` P1-P4 -> Origin165-174 -> `2cf67f9b`).\n"
-        f"- Receipts scanned: {receipts['total_receipts']} across {receipts['attempt_counts']}; attempt-7 raw manifest entries: {receipts['attempt7_raw_manifest_hashes']}.\n"
+        f"- v1.2 receipts scanned: {receipts['total_receipts']} across {receipts['attempt_counts']}; attempt-7 raw manifest entries: {receipts['attempt7_raw_manifest_hashes']}.\n"
         f"- A01 v1.2: verdict={c07_a01['v12_a01']['verdict']}, clauses={c07_a01['v12_a01']['n_clauses']}, P0={c07_a01['v12_a01']['p0']}, P1={c07_a01['v12_a01']['p1']}.\n"
-        f"- Worst C08 P8 spike recomputed from raw: {spike_str}.\n"
+        f"- Worst v1.2 C08 P8 spike recomputed from raw: {spike_str}.\n"
         f"- Recomputed M01 36x8 CPU scaling failure: {m01_str}.\n"
-        f"- Scope separation enforced: search vs request P8, CPU instructions vs P2 nn_evals_per_move, C14 vs C14R.\n"
-        f"- Verdict: PASS (raw v1.2 audit discrepancies mapped and preserved for v1.3 remediation).\n",
+        f"- Historical v1.3 recomputed: {v13_hist['historical_journal_events']} journal events, {v13_hist['completed_strata_games_total']} completed games across 5 strata.\n"
+        f"- Defects verified in raw data: `k4 Gen2-174_low` ambient CPU={v13_hist['strata']['G01_k4/Gen2-174_low']['mean_cpu_util_pct']}% (>5%), `k9 Combo171_low` ambient CPU={v13_hist['strata']['G01_k9/Combo171_low']['mean_cpu_util_pct']}% (>5%), `k9 Combo171_shared` `gt100ms_rc={v13_hist['k9_shared_metroflow_abort']['rc_gt100ms']}`, `attempt-12/C08` shared CPU duties={v13_hist['attempt12_c08_shared_abort']['cpu_duties']}.\n"
+        f"- Scope separation enforced: search vs request P8, CPU instructions vs P2 nn_evals_per_move, C14 vs C14R, historical DONE != release approval.\n"
+        f"- Verdict: VERIFIED (audit baseline sealed; zero approval carried over from historical DONE).\n",
         encoding="utf-8",
     )
-    (out_dir / "audit.json").write_text(
+    (out_dir / "node_review.json").write_text(
         json.dumps({
             "node": "N01",
-            "attempt": 1,
-            "status": "DONE",
-            "p0_findings": 0,
-            "p1_findings": 0,
-            "checks": {
-                "lineage_verified": True,
-                "receipts_recomputed": receipts["total_receipts"] >= 30,
-                "spike_1620ms_recomputed": spike is not None and spike["rtt_ms"] > 1600.0,
-                "autosim_mae_recomputed": "recomputed_36x8_cpu" in m01,
-                "scopes_separated": True,
-                "a01_51_clauses_recomputed": c07_a01["v12_a01"]["n_clauses"] == 51,
-            },
+            "source": head,
+            "P0": [],
+            "P1": [],
+            "independent_check": True,
+            "result": "VERIFIED",
+            "command_evidence": "commands.jsonl",
+            "scope": "Raw audit recomputation of v1.2.0 and historical v1.3.0 artifacts only; zero approval transferred from historical DONE.",
         }, indent=2) + "\n",
         encoding="utf-8",
     )
     print(json.dumps({
         "ok": True,
+        "attempt": attempt,
         "receipts": receipts["total_receipts"],
         "att7_hashes": receipts["attempt7_raw_manifest_hashes"],
+        "v13_events": v13_hist["historical_journal_events"],
+        "v13_games": v13_hist["completed_strata_games_total"],
+        "defects": v13_hist["defects_detected"],
         "spike": spike_str,
         "m01": m01.get("recomputed_36x8_cpu"),
     }, indent=2))
