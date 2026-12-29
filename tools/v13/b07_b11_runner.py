@@ -34,6 +34,7 @@ SRC = Path(__file__).resolve().parents[2]
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
+from tools.v13 import joint_power as jp  # noqa: E402
 from tools.v13 import learning_guard as lg  # noqa: E402
 from tools.v13 import rec_io  # noqa: E402
 from tools.v13 import release_contract as rc_mod  # noqa: E402
@@ -116,7 +117,7 @@ def run_b07(attempt: int) -> None:
         "protocol": "QZ173",
         "zero_tunable_controller": True,
     }
-    for lane in rc_mod.LANES:
+    for lane in jp.LANES:
         lanes_arch[lane] = {
             "controller": "quartz_prod",
             "observer_role": "feedback_only",

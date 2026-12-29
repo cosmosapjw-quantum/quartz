@@ -209,7 +209,7 @@ def main() -> int:
     if not __debug__:
         raise RuntimeError("D03 requires assertions")
     bin_path = _find_v13_bin()
-    out_dir = Path(os.environ.get("QUARTZ_D03_OUT_DIR", str(RUN / "attempt-4/D03")))
+    out_dir = Path(os.environ.get("QUARTZ_D03_OUT_DIR", str(RUN / "attempt-5/D03")))
     out_dir.mkdir(parents=True, exist_ok=False)
     is_real_cuda_mode = os.environ.get("QUARTZ_D03_MULTI_CUDA", "1") == "1"
     start_fds, _ = _proc_fds_and_rss_kb(os.getpid())

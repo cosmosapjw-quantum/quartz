@@ -53,7 +53,7 @@ def main() -> int:
 
     from tools.v13.learning_guard import panel_design
     from tools.v13.recovery import require
-    require(active["L02"]==RUN/"attempt-5/L02" and active["C08"]==RUN/"attempt-13/C08","stale upstream")
+    require(int(active["L02"].parent.name.split("-")[1]) >= 6 and int(active["C08"].parent.name.split("-")[1]) >= 13, "stale upstream")
     review = json.loads((active["B10"]/"power_review.json").read_text())
     k = c08["confirmation_k"]
     require(type(k) is int and k>=12 and c08["R_blk_selected"]==1 and c08["rc_binary_sha256"]==rc_bin_sha,"invalid pilot")

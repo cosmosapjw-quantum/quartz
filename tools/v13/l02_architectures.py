@@ -44,7 +44,7 @@ SRC = Path(__file__).resolve().parents[2]
 RUN = Path.home() / "quantum/research/quartz_v13_20261220_run"
 RUN12 = Path.home() / "quantum/research/quartz_v12_convergence_20261215_run"
 ASSETS = Path.home() / "quantum/research/quartz_v110_release_20261215_run/assets"
-EXT_L02 = Path(os.environ.get("QUARTZ_L02_RAW_DIR", "/media/cosmosapjw/backup/quartz_v13_recovery_20261229/raw/L02_a5"))
+EXT_L02 = Path(os.environ.get("QUARTZ_L02_RAW_DIR", f"/media/cosmosapjw/backup/quartz_v13_recovery_20261229/raw/L02_a{os.environ.get('QUARTZ_L02_ATTEMPT', '6')}"))
 DOC168 = SRC / "docs/research/quartz_origin168_switch_20261212"
 DOC169 = SRC / "docs/research/quartz_origin169_option_20261212"
 for p in (SRC, DOC168, DOC169):
@@ -557,7 +557,8 @@ def main() -> int:
     if not __debug__:
         raise LearningHold("research runner requires active validation assertions")
     t0 = time.time()
-    out_dir = RUN / "attempt-5/L02"
+    attempt = int(os.environ.get("QUARTZ_L02_ATTEMPT", "6"))
+    out_dir = RUN / f"attempt-{attempt}/L02"
     out_dir.mkdir(parents=True, exist_ok=False)
     EXT_L02.mkdir(parents=True, exist_ok=False)
 
@@ -703,7 +704,7 @@ def main() -> int:
     out = {
         "schema": "quartz_v13_l02_architectures/1",
         "node": "L02",
-        "attempt": 5,
+        "attempt": attempt,
         "v13_binary_sha256": sha256_file(v13_bin),
         "v12_binary_sha256": sha256_file(v12_bin),
         "guide_checkpoint_sha256": ckpt_sha,
@@ -748,7 +749,7 @@ def main() -> int:
         f"- Delta MSE (H0-H1) = `{out['h1_vs_h0_overall']['delta_mse_h0_minus_h1']:.5f}`, Delta CE (H0-H1) = `{out['h1_vs_h0_overall']['delta_ce_h0_minus_h1']:.5f}`.\n"
         f"- Shipping `Combo171` & `Gen2-174` remain frozen.\n- Verdict: PASS.\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "L02", "attempt": 5, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"games": total_exp_games, "fits": len(fits_40), "h1_math": True}}, indent=2) + "\n")
+    (out_dir / "audit.json").write_text(json.dumps({"node": "L02", "attempt": attempt, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"games": total_exp_games, "fits": len(fits_40), "h1_math": True}}, indent=2) + "\n")
     print(json.dumps({"ok": True, "games": total_exp_games, "fits": len(fits_40), "delta_mse_h0_minus_h1": round(out["h1_vs_h0_overall"]["delta_mse_h0_minus_h1"], 5), "elapsed_s": out["elapsed_s"]}))
     return 0
 

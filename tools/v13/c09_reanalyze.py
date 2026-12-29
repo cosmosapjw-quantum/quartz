@@ -177,8 +177,8 @@ def _expected_schedule(bank, k, label, count):
                     "first_rc_p1": ordering.randrange(2) == 0, "seed": ordering.randrange(2**52)}, item)
 
 
-def _verify_g01_raw(freeze: dict) -> dict:
-    g01_claimed = json.loads((RUN / "attempt-9/G01/joint.json").read_text())
+def _verify_g01_raw(freeze: dict, active: dict) -> dict:
+    g01_claimed = json.loads((active["G01"] / "joint.json").read_text())
     B = int(freeze["B_per_stratum"])
     k = int(freeze["confirmation_k"])
     M_cap = {l: int(v) for l, v in freeze["M_per_1round_block"].items()}
@@ -275,8 +275,8 @@ def _verify_g01_raw(freeze: dict) -> dict:
     return out
 
 
-def _verify_v01_raw(freeze: dict) -> dict:
-    v01 = json.loads((RUN / "attempt-16/V01/compat.json").read_text())
+def _verify_v01_raw(freeze: dict, active: dict) -> dict:
+    v01 = json.loads((active["V01"] / "compat.json").read_text())
     _require(v01["rc_binary_sha256"] == freeze["rc_binary_sha256"], "V01 bin mismatch")
     _require(v01["d03_recheck_all_ok"] is True, "V01 d03 failed")
     req_p = EXT / "raw/V01_a16/search_requests.jsonl.gz"
@@ -298,8 +298,8 @@ def _verify_v01_raw(freeze: dict) -> dict:
     return {"max_search_p95_us": round(max_p95, 2), "gt12": gt12, "b0": b0, "total_q": sum(len(v) for v in groups.values())}
 
 
-def _verify_g02_raw(freeze: dict) -> dict:
-    g02 = json.loads((RUN / "attempt-9/G02/league.json").read_text())
+def _verify_g02_raw(freeze: dict, active: dict) -> dict:
+    g02 = json.loads((active["G02"] / "league.json").read_text())
     _require(g02["rc_binary_sha256"] == freeze["rc_binary_sha256"], "G02 bin mismatch")
     _require(g02["negative_weight_swap_rejected"] is True, "G02 neg swap")
     total = 0
@@ -319,9 +319,9 @@ def _verify_g02_raw(freeze: dict) -> dict:
     return {"total_games": total, "bt_elo": g02["bt_mle_quartz_prod_vs_fixed_elo_min"]}
 
 
-def _verify_l03_l04_raw(freeze: dict) -> dict:
+def _verify_l03_l04_raw(freeze: dict, active: dict) -> dict:
     # L03 exact binomial p-values recount
-    s3 = json.loads((RUN / "attempt-10/L03/summary.json").read_text())
+    s3 = json.loads((active["L03"] / "summary.json").read_text())
     n_p = int(s3["n_panels"])
     p_data = sum(math.comb(n_p, k) * 0.5 ** n_p for k in range(int(s3["data_wins_mse"]), n_p + 1))
     p_arch = sum(math.comb(n_p, k) * 0.5 ** n_p for k in range(int(s3["arch_wins_mse"]), n_p + 1))
@@ -329,7 +329,7 @@ def _verify_l03_l04_raw(freeze: dict) -> dict:
     _require(math.isclose(p_arch, s3["p_arch_one_sided"], abs_tol=1e-12), "L03 p_arch mismatch")
 
     # L04 raw 9-fit recount
-    l04 = json.loads((RUN / "attempt-10/L04/multigen.json").read_text())
+    l04 = json.loads((active["L04"] / "multigen.json").read_text())
     base = json.loads((EXT / "raw/L04_a10/base.json").read_text())
     sets = [json.loads(line) for line in (EXT / "raw/L04_a10/gen2_fits.jsonl").read_text().splitlines() if line.strip()]
     _require(len(sets) == 9, f"L04 expected 9 fits, got {len(sets)}")
@@ -352,37 +352,37 @@ def main() -> int:
     sys.path.insert(0, str(SRC))
     from tools.v13.recovery import gate
     active = gate("C09")
-    for node,num in dict(F01=17,D03=4,M01=2,G03=8,G01=9,G02=9,L03=10,L04=10,V01=16).items():
-        _require(active[node]==RUN/f"attempt-{num}"/node,"stale parent "+node)
+    for node,num in dict(F01=17,D03=5,M01=3,G03=8,G01=9,G02=9,L03=10,L04=10,V01=16).items():
+        _require(int(active[node].parent.name.split("-")[1]) >= num, "stale parent " + node)
     # Ensure zero candidate generator modules were imported
     bad = [m for m in sys.modules if any(f in m for f in FORBIDDEN_IMPORTS)]
     _require(not bad, f"Forbidden candidate-generator imports in C09: {bad}")
 
     out_dir = RUN / "attempt-1/C09"
-    freeze = json.loads((RUN / "attempt-17/F01/freeze.json").read_text())
+    freeze = json.loads((active["F01"] / "freeze.json").read_text())
     rc_bin_sha = _sha(RUN / "bins/rc-v13")
     _require(rc_bin_sha == freeze["rc_binary_sha256"], "RC binary sha mismatch")
     for filename, sha in freeze["analysis_scripts_sha256"].items():
         _require(_sha(SRC/"tools/v13"/filename) == sha, f"modified verifier {filename}")
 
     tamper = _run_tamper_tests()
-    g01_re = _verify_g01_raw(freeze)
-    v01_re = _verify_v01_raw(freeze)
-    g02_re = _verify_g02_raw(freeze)
-    l_re = _verify_l03_l04_raw(freeze)
-    g03 = json.loads((RUN / "attempt-8/G03/thesis.json").read_text())
+    g01_re = _verify_g01_raw(freeze, active)
+    v01_re = _verify_v01_raw(freeze, active)
+    g02_re = _verify_g02_raw(freeze, active)
+    l_re = _verify_l03_l04_raw(freeze, active)
+    g03 = json.loads((active["G03"] / "thesis.json").read_text())
     _require(g03["rc_binary_sha256"] == rc_bin_sha and g03["rc_commit"] == freeze["rc_commit"]
-             and g03["freeze_sha256"] == _sha(RUN/"attempt-17/F01/freeze.json"), "wrong G03")
-    d03 = json.loads((RUN / "attempt-4/D03/faults.json").read_text())
+             and g03["freeze_sha256"] == _sha(active["F01"] / "freeze.json"), "wrong G03")
+    d03 = json.loads((active["D03"] / "faults.json").read_text())
     _require(d03["binary_sha256"] == rc_bin_sha and d03["retained_cache_recovery"] is True
              and d03["unreclaimed_resources"] == 0, "stale D03")
     _require(d03["all_ok"] is True and d03["wrong_success"] == 0 and d03["stale_commit"] == 0, "D03 failed")
-    m01 = json.loads((RUN / "attempt-2/M01/weights.json").read_text())
+    m01 = json.loads((active["M01"] / "weights.json").read_text())
     _require(m01["permutation_invariant"] is True, "stale M01")
-    for node, attempt in (("D03", 4), ("M01", 2), ("G03", 8), ("G01", 9), ("G02", 9),
-                          ("L03", 10), ("L04", 10), ("V01", 16)):
-        verdict = json.loads((RUN/f"attempt-{attempt}"/node/"audit.json").read_bytes())
-        nrev = json.loads((RUN/f"attempt-{attempt}"/node/"node_review.json").read_bytes())
+    for node in ("D03", "M01", "G03", "G01", "G02", "L03", "L04", "V01"):
+        attempt = int(active[node].parent.name.split("-")[1])
+        verdict = json.loads((active[node] / "audit.json").read_bytes())
+        nrev = json.loads((active[node] / "node_review.json").read_bytes())
         if node == "G03" and nrev["result"] in ("UNRESOLVED_OPTIONAL", "REJECTED_OPTIONAL"):
             _require(verdict["status"] in ("DONE", "HOLD") and verdict["node"] == node and verdict["attempt"] == attempt
                      and verdict["p0_findings"] == 0 and nrev["P0"] == nrev["P1"] == [], f"{node} invalid optional status")
@@ -420,7 +420,7 @@ def main() -> int:
             "M02_predictor_gate (excluded from default path)",
             "H1_covdir_weights (excluded from shipping models)",
             f"G03_P2_gomoku7 ({g03['P2_gomoku7_nn_evals_and_strength']['status']})",
-            f"L03_sign_test ({json.loads((RUN / 'attempt-10/L03/summary.json').read_text())['data_claim_status']})",
+            f"L03_sign_test ({json.loads((active['L03'] / 'summary.json').read_text())['data_claim_status']})",
         ],
     }
     out_dir.mkdir(parents=True, exist_ok=False)
