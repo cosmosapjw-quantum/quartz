@@ -1,0 +1,77 @@
+{
+  "contract_ok": true,
+  "gpu": {
+    "kind": "gpu",
+    "n": 1024,
+    "scratch_mib": 12.0,
+    "k_burst": 6,
+    "period_ms": 4.0,
+    "tf32": false,
+    "calibration": null,
+    "wall_s": 167.09995073400205,
+    "epoch_ns": 299405569875087,
+    "missing_ranges": [],
+    "scheduled": 41775,
+    "issued": 41775,
+    "missed": 0,
+    "issue_rate": 1.0,
+    "lateness_p95_ms": 0.000626,
+    "lateness_max_ms": 3.136953
+  },
+  "cpu": [
+    {
+      "kind": "cpu",
+      "core": 11,
+      "physical": [
+        0,
+        13
+      ],
+      "pid": 3226871,
+      "wall_s": 167.4294815940084,
+      "cpu_s": 167.42306036699998,
+      "duty": 0.9999616481700399,
+      "iters": 5139850000
+    },
+    {
+      "kind": "cpu",
+      "core": 10,
+      "physical": [
+        0,
+        12
+      ],
+      "pid": 3226870,
+      "wall_s": 167.42708200699417,
+      "cpu_s": 167.42620859500002,
+      "duty": 0.9999947833290548,
+      "iters": 5195400000
+    }
+  ],
+  "cpus": [
+    {
+      "kind": "cpu",
+      "core": 11,
+      "physical": [
+        0,
+        13
+      ],
+      "pid": 3226871,
+      "wall_s": 167.4294815940084,
+      "cpu_s": 167.42306036699998,
+      "duty": 0.9999616481700399,
+      "iters": 5139850000
+    },
+    {
+      "kind": "cpu",
+      "core": 10,
+      "physical": [
+        0,
+        12
+      ],
+      "pid": 3226870,
+      "wall_s": 167.42708200699417,
+      "cpu_s": 167.42620859500002,
+      "duty": 0.9999947833290548,
+      "iters": 5195400000
+    }
+  ]
+}
