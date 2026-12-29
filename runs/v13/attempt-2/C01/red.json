@@ -1,0 +1,27 @@
+{
+  "attempt": 2,
+  "elapsed_s": 10.494,
+  "node": "C01",
+  "pytest_summary": "49 passed, 1 skipped in 7.56s",
+  "red_findings": [
+    {
+      "id": "RED-1620MS-SPIKE",
+      "prefetch0_ms": 1619.62803,
+      "reproduced": true,
+      "v12_observed_ms": 1620.659714
+    },
+    {
+      "id": "RED-MISSING-VISIT-PROBS",
+      "rejected": true
+    },
+    {
+      "id": "RED-EVAL-SWAP",
+      "rejected": true
+    },
+    {
+      "distinct_from_p8": true,
+      "id": "RED-3MS-CACHE-KEY"
+    }
+  ],
+  "schema": "quartz_v13_red/2"
+}
