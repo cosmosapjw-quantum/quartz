@@ -235,7 +235,7 @@ def run_b06(attempt: int) -> None:
     t0 = time.time()
     exp = json.loads((active["B01"] / "exposure.json").read_text())
     r08 = json.loads((active["R08"] / "design.json").read_text())
-    k = int(exp["next_k"])
+    k = rec_io.live_next_k(exp)
     assert k >= 12
 
     # 1. Build hazard.json from empirical historical post-isolation counts (explicitly conservative bounds)

@@ -78,6 +78,19 @@ def next_free_attempt(node: str, min_attempt: int = 1, run_dir: Path = RUN, ev_d
     return max([min_attempt - 1, *used]) + 1
 
 
+def live_next_k(b01_exp: dict[str, Any], raw_root: Path = EXT_RAW) -> int:
+    """Conservatively advance k past any exposed G01_k* schedule preserved on disk."""
+    base_k = int(b01_exp["next_k"])
+    exposed_ks = []
+    if raw_root.is_dir():
+        for d in raw_root.glob("G01_k*"):
+            if d.is_dir() and any(d.glob("*/schedule.jsonl")):
+                tok = d.name.removeprefix("G01_k").split("_")[0]
+                if tok.isdigit():
+                    exposed_ks.append(int(tok))
+    return max([base_k, *(ek + 1 for ek in exposed_ks)])
+
+
 def ensure_hdd_dirs() -> None:
     for d in (HDD_TMP, HDD_RAW, HDD_BACKUPS):
         d.mkdir(parents=True, exist_ok=True)

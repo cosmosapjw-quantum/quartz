@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import subprocess as sp
 import sys
 from pathlib import Path
@@ -24,7 +25,8 @@ def main() -> int:
     sys.path.insert(0, str(SRC))
     from tools.v13.recovery import gate
     active = gate("F01")
-    out_dir = RUN / "attempt-17/F01"
+    attempt = int(os.environ.get("QUARTZ_F01_ATTEMPT", "18"))
+    out_dir = RUN / f"attempt-{attempt}/F01"
     out_dir.mkdir(parents=True, exist_ok=False)
     # Enforce 100% clean tracked/untracked $SRC before sealing!
     dirty = sp.check_output(["git", "-C", str(SRC), "status", "--porcelain", "--untracked-files=all"], text=True).strip()
@@ -74,7 +76,7 @@ def main() -> int:
     freeze = {
         "schema": "quartz_v13_f01_freeze/1",
         "node": "F01",
-        "attempt": 17,
+        "attempt": attempt,
         "version": "1.3.0",
         "api_version": "1.1",
         "rc_commit": rc_commit,
@@ -120,7 +122,7 @@ def main() -> int:
         f"- No tracked source modifications permitted after F01.\n- Verdict: SEALED (`freeze.json` sha256=`{f_sha}`).\n"
     )
     (out_dir / "node_review.json").write_text(json.dumps({"node": "F01", "source": rc_commit, "P0": [], "P1": [], "independent_check": True, "result": "VERIFIED", "command_evidence": "commands.jsonl", "scope": "RC freeze manifest sealing commit, binary, models, observers, opening bank, power design, and analysis scripts."}, indent=2) + "\n")
-    (out_dir / "audit.json").write_text(json.dumps({"node": "F01", "attempt": 17, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "rc_sha256": f_sha, "rc_commit": rc_commit}, indent=2) + "\n")
+    (out_dir / "audit.json").write_text(json.dumps({"node": "F01", "attempt": attempt, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "rc_sha256": f_sha, "rc_commit": rc_commit}, indent=2) + "\n")
     print(json.dumps({"ok": True, "rc_commit": rc_commit, "rc_binary_sha256": rc_bin_sha, "rc_freeze_sha256": f_sha, "B_per_stratum": B_per_stratum}))
     return 0
 

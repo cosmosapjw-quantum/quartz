@@ -42,8 +42,8 @@ def run_step(name: str, cmd: list[str], log_path: Path, env: dict | None = None,
 
 
 def main() -> int:
-    attempt_dir = Path(os.environ.get("QUARTZ_OUT_DIR", str(RUN / "attempt-8/C06")))
-    attempt_num = int(attempt_dir.parent.name.split("-")[1]) if attempt_dir.parent.name.startswith("attempt-") else 8
+    attempt_dir = Path(os.environ.get("QUARTZ_OUT_DIR", str(RUN / "attempt-9/C06")))
+    attempt_num = int(attempt_dir.parent.name.split("-")[1]) if attempt_dir.parent.name.startswith("attempt-") else 9
     raw = attempt_dir / "raw"
     raw.mkdir(parents=True, exist_ok=False)
     EXT_TMP.mkdir(parents=True, exist_ok=True)
@@ -119,11 +119,8 @@ def main() -> int:
     rb_dir = EXT_TMP / "c06_rebuild"
     rb_rep_p = rb_dir / "report.json"
     nvme_rb = rec_io.HDD_TMP / "c06_rebuild"
-    need_rb = (
-        (not rb_rep_p.is_file())
-        or (json.loads(rb_rep_p.read_text()).get("sha256_a") != bin_sha)
-        or (json.loads(rb_rep_p.read_text()).get("commit") != head)
-    )
+    rb_existing = json.loads(rb_rep_p.read_text()) if rb_rep_p.is_file() else {}
+    need_rb = (rb_existing.get("sha256_a") != bin_sha) or (rb_existing.get("commit") != head)
     if need_rb:
         if nvme_rb.exists():
             shutil.rmtree(nvme_rb)

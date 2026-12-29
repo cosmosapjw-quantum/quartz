@@ -279,7 +279,8 @@ def _verify_v01_raw(freeze: dict, active: dict) -> dict:
     v01 = json.loads((active["V01"] / "compat.json").read_text())
     _require(v01["rc_binary_sha256"] == freeze["rc_binary_sha256"], "V01 bin mismatch")
     _require(v01["d03_recheck_all_ok"] is True, "V01 d03 failed")
-    req_p = EXT / "raw/V01_a16/search_requests.jsonl.gz"
+    v01_att = int(active["V01"].parent.name.split("-")[1])
+    req_p = EXT / f"raw/V01_a{v01_att}/search_requests.jsonl.gz"
     _require(_sha(req_p) == v01["g_prod_04_search"]["raw_requests_sha256"], "V01 raw sha mismatch")
     groups = collections.defaultdict(list)
     gt12 = b0 = 0
@@ -303,8 +304,9 @@ def _verify_g02_raw(freeze: dict, active: dict) -> dict:
     _require(g02["rc_binary_sha256"] == freeze["rc_binary_sha256"], "G02 bin mismatch")
     _require(g02["negative_weight_swap_rejected"] is True, "G02 neg swap")
     total = 0
+    g02_att = int(active["G02"].parent.name.split("-")[1])
     for i in range(1, 7):
-        p = EXT / f"raw/G02_a9/suite_{i}/result.json"
+        p = EXT / f"raw/G02_a{g02_att}/suite_{i}/result.json"
         _require(_sha(p) == g02["suite_raw_sha256"][str(i)], f"G02 suite_{i} sha")
         s = json.loads(p.read_text())
         for pair in s["pairs"]:
@@ -330,8 +332,9 @@ def _verify_l03_l04_raw(freeze: dict, active: dict) -> dict:
 
     # L04 raw 9-fit recount
     l04 = json.loads((active["L04"] / "multigen.json").read_text())
-    base = json.loads((EXT / "raw/L04_a10/base.json").read_text())
-    sets = [json.loads(line) for line in (EXT / "raw/L04_a10/gen2_fits.jsonl").read_text().splitlines() if line.strip()]
+    l04_att = int(active["L04"].parent.name.split("-")[1])
+    base = json.loads((EXT / f"raw/L04_a{l04_att}/base.json").read_text())
+    sets = [json.loads(line) for line in (EXT / f"raw/L04_a{l04_att}/gen2_fits.jsonl").read_text().splitlines() if line.strip()]
     _require(len(sets) == 9, f"L04 expected 9 fits, got {len(sets)}")
     _require(all(x["metrics"]["n_active_value_families"] == 7 for x in sets), "L04 active families != 7")
     _require(all(x["metrics"]["slot_perm_max_dv"] <= 1e-4 and x["metrics"]["zero_variance_finite"] for x in sets), "L04 interventions")

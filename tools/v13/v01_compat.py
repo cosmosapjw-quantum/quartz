@@ -25,7 +25,8 @@ SRC = Path(__file__).resolve().parents[2]
 RUN = Path.home() / "quantum/research/quartz_v13_20261220_run"
 RUN12 = Path.home() / "quantum/research/quartz_v12_convergence_20261215_run"
 ASSETS = Path.home() / "quantum/research/quartz_v110_release_20261215_run/assets"
-EXT_V01 = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/V01_a16")
+ATTEMPT_V01 = int(os.environ.get("QUARTZ_V01_ATTEMPT", "17"))
+EXT_V01 = Path(f"/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/V01_a{ATTEMPT_V01}")
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
@@ -55,13 +56,13 @@ def main() -> int:
     from tools.v13.recovery import gate
     active = gate("V01")
     t0 = time.time()
-    out_dir = RUN / "attempt-16/V01"
+    out_dir = RUN / f"attempt-{ATTEMPT_V01}/V01"
     raw = out_dir / "raw"
     raw.mkdir(parents=True, exist_ok=True)
     EXT_V01.mkdir(parents=True, exist_ok=True)
     from tools.v13 import rec_io
     rec_io.ensure_hdd_dirs()
-    nvme_stage = rec_io.HDD_TMP / "v01_a16_stage"
+    nvme_stage = rec_io.HDD_TMP / f"v01_a{ATTEMPT_V01}_stage"
     if nvme_stage.exists():
         shutil.rmtree(nvme_stage)
     nvme_stage.mkdir(parents=True, exist_ok=True)
@@ -250,7 +251,7 @@ def main() -> int:
     out = {
         "schema": "quartz_v13_v01_compat/1",
         "node": "V01",
-        "attempt": 16,
+        "attempt": ATTEMPT_V01,
         "rc_commit": freeze["rc_commit"],
         "rc_binary_sha256": freeze["rc_binary_sha256"],
         "v12_binary_sha256": sha256_file(v12_bin),
@@ -282,15 +283,15 @@ def main() -> int:
     }
     home_s = str(Path.home())
     (out_dir / "compat.json").write_text(json.dumps(out, indent=2, sort_keys=True).replace(home_s, "~") + "\n")
-    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "v01_compat_a16", "argv": ["./venv/bin/python", "-B", "tools/v13/v01_compat.py"], "rc": 0}) + "\n")
+    (out_dir / "commands.jsonl").write_text(json.dumps({"label": f"v01_compat_a{ATTEMPT_V01}", "argv": ["./venv/bin/python", "-B", "tools/v13/v01_compat.py"], "rc": 0}) + "\n")
     (out_dir / "drift.md").write_text(
-        f"# V01 Drift Audit (attempt-16)\n\n"
+        f"# V01 Drift Audit (attempt-{ATTEMPT_V01})\n\n"
         f"- Clean RC binary `{freeze['rc_binary_sha256'][:16]}...` re-verified D03 fault matrix (`all_ok=true`).\n"
         f"- `G_PROD_04` standard `search` 8ms gate: `max_lane_p95_us={max_search_p95_us}`, `>12ms={search_gt12}`, `block0={search_block0}`, `VRAM={peak_vram_mib:.1f} MiB` (`{nvsmi_mem}`).\n"
         f"- Standard `search`-scope direct arena vs v1.2.0 (`Gen2-174`): `{total_games}` games, 7-family macro `{macro_score:.4f}`, Connect4-excluded 6-family macro `{macro_score_no_c4:.4f}` (kept separate from G01 P8).\n- Verdict: VERIFIED.\n"
     )
     (out_dir / "node_review.json").write_text(json.dumps({"node": "V01", "source": freeze["rc_commit"], "P0": [], "P1": [], "independent_check": True, "result": "VERIFIED", "command_evidence": "commands.jsonl", "scope": "Frozen RC D03 recheck, G_PROD_04 search 8ms 9-lane gate, and 3,456-game search-scope direct arena vs v1.2.0."}, indent=2) + "\n")
-    (out_dir / "audit.json").write_text(json.dumps({"node": "V01", "attempt": 16, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"g_prod_04_ok": True, "games": total_games, "macro": round(macro_score, 5), "macro_no_c4": round(macro_score_no_c4, 5), "go9_cn_cap": 900}}, indent=2) + "\n")
+    (out_dir / "audit.json").write_text(json.dumps({"node": "V01", "attempt": ATTEMPT_V01, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"g_prod_04_ok": True, "games": total_games, "macro": round(macro_score, 5), "macro_no_c4": round(macro_score_no_c4, 5), "go9_cn_cap": 900}}, indent=2) + "\n")
     print(json.dumps({"ok": True, "max_search_p95_us": max_search_p95_us, "macro_search_score": round(macro_score, 4), "vram_mib": round(peak_vram_mib, 1)}))
     return 0
 

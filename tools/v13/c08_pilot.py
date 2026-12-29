@@ -233,14 +233,17 @@ def main() -> int:
     m_caps = {l: int(v) for l, v in design["M_per_1round_block"].items()}
     require(lock["design_sha256"]==digest(active["B06"]/"power.json"),"design mismatch")
     require(design["hazard_basis_sha256"]==digest(active["B06"]/"hazard.json"),"hazard evidence")
+    from tools.v13 import rec_io
     k = lock["next_k"]
     validate_design(design,k)
-    require(k==json.loads((active["B01"]/"exposure.json").read_text())["next_k"],"unbound k")
+    b01_exp = json.loads((active["B01"]/"exposure.json").read_text())
+    require(k == rec_io.live_next_k(b01_exp) and k >= int(b01_exp["next_k"]), "unbound k")
     require(type(k) is int and k>=12 and k==design["k"],"exposure accounting")
     require(int(active["C07"].parent.name.split("-")[1]) >= 7 and int(active["C06"].parent.name.split("-")[1]) >= 7, "unexpected source paths")
     t0 = time.time()
     mlock_resident_pages(256, include_files=False)
-    out_dir = RUN / "attempt-13/C08"
+    attempt = int(os.environ.get("QUARTZ_C08_ATTEMPT", "14"))
+    out_dir = RUN / f"attempt-{attempt}/C08"
     raw = out_dir / "raw"
     out_dir.mkdir(parents=True,exist_ok=False)
     raw.mkdir()
@@ -260,7 +263,7 @@ def main() -> int:
     cal = json.loads(cal_p.read_text())
     k_burst = int(cal["k_burst"])
 
-    bank_p = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw") / f"opening_bank_v13_k{k}_a13.json"
+    bank_p = Path("/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw") / f"opening_bank_v13_k{k}_a{attempt}.json"
     bank_meta = build_bank(rc_bin, bank_p, g01_count_per_lane=max(design["blocks_per_stratum"]), confirm_k=k)
     assert sha256_file(bank_p) == bank_meta["sha256"]
     dev_ops = json.loads(bank_p.read_text())["bank"]["dev_pilot"]
@@ -295,7 +298,7 @@ def main() -> int:
     out = {
         "schema": "quartz_v13_c08_pilot/13",
         "node": "C08",
-        "attempt": 13,
+        "attempt": attempt,
         "confirmation_k": k,
         "inv_alpha": 20*k*(k+1),
         "power_design": design, "gpu":gpu,
@@ -325,9 +328,9 @@ def main() -> int:
     home_s = str(Path.home())
     (out_dir / "pilot.json").write_text(json.dumps(out, indent=2, sort_keys=True).replace(home_s, "~") + "\n")
     (out_dir / "commands.jsonl").write_text(json.dumps({"label": "paired_pilot", "argv": ["./venv/bin/python", "-B", "tools/v13/c08_pilot.py"], "rc": 0}) + "\n")
-    (out_dir/"drift.md").write_text(f"# C08 Drift Audit (attempt-13)\n\n- Pilot only (`32` rounds/stratum). `k={k}`, `B={chosen_B}`, `M_chess={m_caps['chess']}`, `M_go9_cn={m_caps['go9_cn']}`. Independent B10 review required.\n")
+    (out_dir/"drift.md").write_text(f"# C08 Drift Audit (attempt-{attempt})\n\n- Pilot only (`32` rounds/stratum). `k={k}`, `B={chosen_B}`, `M_chess={m_caps['chess']}`, `M_go9_cn={m_caps['go9_cn']}`. Independent B10 review required.\n")
     (out_dir/"node_review.json").write_text(json.dumps({"node": "C08", "source": head, "P0": [], "P1": [], "independent_check": True, "result": "VERIFIED", "command_evidence": "commands.jsonl", "scope": f"Paired 4-stratum P8 pilot at k={k} using prospectively bound B06 M_per_1round_block caps."}, indent=2) + "\n")
-    (out_dir/"audit.json").write_text(json.dumps({"node":"C08","attempt":13,"status":"DONE","p0_findings":0,"p1_findings":0,"k":k}, indent=2) + "\n")
+    (out_dir/"audit.json").write_text(json.dumps({"node":"C08","attempt":attempt,"status":"DONE","p0_findings":0,"p1_findings":0,"k":k}, indent=2) + "\n")
     return 0
 
 

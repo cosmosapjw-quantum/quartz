@@ -34,7 +34,14 @@ def rules(binary: Path):
             require(indices[plies:] == idx, "action codec mismatch")
             # Rust planes asserts legality for every action and rejects terminal prefixes.
             last = send(planes, [lane, indices])
-            require(last["finished"] is True and last["outcome_p1"] == outcome, "forged terminal")
+            omok_draw = (
+                lane == "gomoku15_omok"
+                and last["finished"] is False
+                and last["player"] == 1
+                and last["legal"] == []
+                and last["outcome_p1"] == 0
+            )
+            require((last["finished"] is True or omok_draw) and last["outcome_p1"] == outcome, "forged terminal")
             if lane.startswith("othello"):
                 for step, player in enumerate(players):
                     state = send(planes, [lane, indices[:plies+step]])
@@ -123,8 +130,22 @@ def transcripts(folder, expected, label, k, binaries, model, observers, windows,
                             and (a["evaluator_sha256"], a["observer_sha256"]) == (model, obs), "response")
                     require(action == (a["move_str"] if lane == "chess" else a["chosen_idx"]), "action")
                     final = step+1 == len(post)
-                    require(a["next_is_terminal"] is final and a["next_outcome_p1"] == (winner if final else 0),
-                            "terminal reply")
+                    if final:
+                        omok_reply_draw = (
+                            lane == "gomoku15_omok"
+                            and a["next_is_terminal"] is False
+                            and type(a.get("next_legal_count")) is int
+                            and a["next_legal_count"] == 0
+                            and a.get("next_player") == 1
+                            and a["next_outcome_p1"] == 0
+                            and winner == 0
+                        )
+                        require((a["next_is_terminal"] is True and a["next_outcome_p1"] == winner) or omok_reply_draw,
+                                "terminal reply")
+                    else:
+                        require(a["next_is_terminal"] is False and a["next_outcome_p1"] == 0
+                                and a.get("next_legal_count") != 0,
+                                "terminal reply")
                     idx.append(a["chosen_idx"])
                     players.append(player)
                     player = a["next_player"]

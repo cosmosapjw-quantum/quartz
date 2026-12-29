@@ -432,7 +432,8 @@ def main() -> int:
     from tools.v13.recovery import gate
     active = gate("G01")
     mlock_resident_pages(256, include_files=False)
-    out_dir = RUN / "attempt-9/G01"
+    attempt = int(os.environ.get("QUARTZ_G01_ATTEMPT", "10"))
+    out_dir = RUN / f"attempt-{attempt}/G01"
     freeze = json.loads((active["F01"] / "freeze.json").read_text())
     rc_bin = RUN / "bins/rc-v13"
     v12_bin = RUN12 / "bins/rc-v12"
@@ -470,7 +471,7 @@ def main() -> int:
     out = {
         "schema": "quartz_v13_g01_joint/1",
         "node": "G01",
-        "attempt": 9,
+        "attempt": attempt,
         "rc_commit": freeze["rc_commit"],
         "rc_binary_sha256": freeze["rc_binary_sha256"],
         "v12_binary_sha256": sha256_file(v12_bin),
@@ -484,14 +485,14 @@ def main() -> int:
     (out_dir / "joint.json").write_text(json.dumps(out, indent=2, sort_keys=True).replace(home_s, "~") + "\n")
     (out_dir / "commands.jsonl").write_text(json.dumps({"label": f"g01_joint_p8_k{freeze['confirmation_k']}", "argv": ["./venv/bin/python", "-B", "tools/v13/g01_joint_p8.py"], "rc": 0 if joint_pass else 2}) + "\n")
     (out_dir / "drift.md").write_text(
-        f"# G01 Drift Audit (attempt-9, k={freeze['confirmation_k']})\n\n"
+        f"# G01 Drift Audit (attempt-{attempt}, k={freeze['confirmation_k']})\n\n"
         f"- Sealed `k={freeze['confirmation_k']}`, `B_per_stratum={freeze['B_per_stratum']}`, 4 strata (`Combo171`/`Gen2-174` x `low`/`shared`).\n"
         + "\n".join(f"- `{k2}`: pass=`{v['stratum_pass']}`, mean=`{v['score_mean']:.4f}`, L=`{v['L_e_score']:.4f}`, gt100=`{v['rc_gt100ms']}`, cap_hits=`{v['cap_hits']}`" for k2, v in strata_res.items())
         + f"\n- Joint Pass: `{joint_pass}`.\n"
     )
     if joint_pass:
         (out_dir / "node_review.json").write_text(json.dumps({"node": "G01", "source": freeze["rc_commit"], "P0": [], "P1": [], "independent_check": True, "result": "VERIFIED", "command_evidence": "commands.jsonl", "scope": f"Sealed 4-stratum P8 joint confirmation (k={freeze['confirmation_k']}, B={freeze['B_per_stratum']}/stratum) + diagnostic prod-vs-fixed."}, indent=2) + "\n")
-    (out_dir / "audit.json").write_text(json.dumps({"node": "G01", "attempt": 9, "status": "DONE" if joint_pass else "FAILED", "p0_findings": 0 if joint_pass else 1, "p1_findings": 0, "checks": {"joint_pass": joint_pass}}, indent=2) + "\n")
+    (out_dir / "audit.json").write_text(json.dumps({"node": "G01", "attempt": attempt, "status": "DONE" if joint_pass else "FAILED", "p0_findings": 0 if joint_pass else 1, "p1_findings": 0, "checks": {"joint_pass": joint_pass}}, indent=2) + "\n")
     print(json.dumps({"joint_pass": joint_pass, "strata_pass": {k2: v["stratum_pass"] for k2, v in strata_res.items()}}))
     return 0 if joint_pass else 2
 

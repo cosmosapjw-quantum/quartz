@@ -325,9 +325,19 @@ class PairedArenaSession:
                 raise ValueError("inconsistent P8 response")
             tok = resp["move_str"] if self.lane == "chess" else int(resp["chosen_idx"])
             moves.append(tok)
+            omok_no_legal_draw = (
+                self.lane == "gomoku15_omok"
+                and resp.get("next_is_terminal") is False
+                and type(resp.get("next_legal_count")) is int
+                and resp.get("next_legal_count") == 0
+                and resp.get("next_player") == 1
+                and resp.get("next_outcome_p1") == 0
+            )
             if resp.get("next_is_terminal") is True or int(resp.get("next_legal_count", 1)) == 0:
-                if evidence_sink is not None and (resp.get("next_is_terminal") is not True
-                        or resp.get("next_outcome_p1") not in (-1, 0, 1)):
+                if evidence_sink is not None and not (
+                    (resp.get("next_is_terminal") is True and resp.get("next_outcome_p1") in (-1, 0, 1))
+                    or omok_no_legal_draw
+                ):
                     raise ValueError("terminal result missing")
                 terminal = True
                 outcome_p1 = float(resp.get("next_outcome_p1", 0.0)) if resp.get("next_is_terminal") is True else 0.0

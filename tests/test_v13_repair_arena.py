@@ -163,6 +163,58 @@ def test_file_mutations(tmp_path, mutate):
         read()
 
 
+OMOK_224_NO_LEGAL_BLACK = [9, 139, 107, 221, 1, 2, 3, 17, 16, 18, 4, 5, 19, 20, 0, 6, 15, 21, 8, 31, 10, 24, 7, 11, 23, 22, 25, 38, 12, 26, 27, 32, 13, 28, 30, 34, 33, 36, 35, 48, 62, 50, 66, 40, 45, 60, 39, 42, 14, 54, 70, 29, 55, 71, 41, 69, 57, 73, 51, 67, 37, 65, 43, 44, 49, 64, 78, 80, 96, 58, 46, 94, 47, 52, 61, 75, 77, 92, 63, 91, 68, 56, 81, 111, 59, 72, 88, 86, 100, 74, 85, 115, 53, 101, 116, 87, 129, 90, 93, 109, 84, 132, 82, 83, 108, 123, 76, 79, 124, 110, 95, 102, 117, 105, 120, 99, 131, 97, 125, 112, 113, 89, 104, 103, 114, 119, 98, 130, 118, 106, 121, 134, 122, 133, 135, 137, 136, 151, 165, 126, 150, 180, 138, 142, 158, 127, 157, 149, 128, 143, 148, 141, 140, 164, 179, 156, 171, 159, 175, 145, 144, 146, 155, 153, 170, 185, 154, 186, 168, 169, 201, 178, 152, 184, 183, 162, 194, 147, 166, 160, 182, 196, 198, 214, 163, 174, 188, 192, 177, 220, 206, 208, 167, 176, 224, 212, 203, 219, 222, 211, 218, 173, 181, 161, 213, 187, 204, 207, 202, 200, 172, 197, 193, 216, 217, 209, 215, 223, 191, 189, 210, 190, 195, 199]
+
+
+def test_omok_no_legal_draw_transcript(tmp_path):
+    lane = "gomoku15_omok"
+    op_moves = [0, 1, 2, 3]
+    post = [4]
+    hist = op_moves + post
+    op = dict(moves=op_moves, next_player=1, opening_hash=identifier(lane, op_moves))
+    sched = dict(stratum="X", round=0, lane=lane, opening_hash=op["opening_hash"], first_rc_p1=True, seed=33)
+    q = dict(cmd="move", game=lane, controller_mode="quartz_prod", budget_scope="request", budget_us=8000,
+             hard_budget=True, require_evaluator=True, include_visit_probs=False, budget_reserve_us=1250)
+    a = dict(controller_mode="quartz_prod", clock="wall", evaluator_loaded=True, budget_scope="request", budget_us=8000, budget_reserve_us=1250,
+             evaluator_sha256="eval", observer_sha256="obs")
+
+    def run_case(lane_name, next_legal_count, next_outcome_p1, winner, score):
+        games, rows = [], []
+        op_c = dict(moves=op_moves, next_player=1, opening_hash=identifier(lane_name, op_moves))
+        sched_c = dict(sched, lane=lane_name, opening_hash=op_c["opening_hash"])
+        for sw in (0, 1):
+            gid = f"g01_k3/X/0/{lane_name}/0/{sw}"
+            rc = 1 if sw == 0 else -1
+            games.append(dict(game_id=gid, round=0, lane=lane_name, pair=0, swap=sw, opening_hash=op_c["opening_hash"],
+                              open_plies=4, rc_player=rc, rc_is_p1=sw == 0, terminal=True, cap_hit=False,
+                              outcome_p1=winner, score=score if sw == 0 else 1 - score, moves=hist, rc_moves=1 if sw == 0 else 0,
+                              ref_moves=0 if sw == 0 else 1, rc_bin_sha256="rc", ref_bin_sha256="ref",
+                              evaluator_sha256="eval", observer_sha256="obs"))
+            side = "rc" if sw == 0 else "ref"
+            seq = 1 + sw
+            t = seq * 200_000_000
+            rows.append(dict(k=f"{gid}/0/{side}/{seq}", s=side, seq=seq, r=0, sw=sw, l=lane_name, ev="eval",
+                             obs="obs", binary=side, t_send_mono_ns=t, t_recv_mono_ns=t + 1_000_000,
+                             rtt_ns=1_000_000, request_wire=json.dumps(dict(q, game=lane_name, moves=op_moves, seed=33)),
+                             response_wire=json.dumps(dict(a, chosen_idx=4, next_is_terminal=False,
+                                                           next_legal_count=next_legal_count, next_outcome_p1=next_outcome_p1,
+                                                           next_player=1))))
+        (tmp_path / "schedule.jsonl").write_text(json.dumps(sched_c) + "\n")
+        (tmp_path / "games.jsonl").write_text("".join(json.dumps(x) + "\n" for x in games))
+        with gzip.open(tmp_path / "moves.jsonl.gz", "wt") as f:
+            f.writelines(json.dumps(r) + "\n" for r in rows)
+        return list(transcripts(tmp_path, [(sched_c, op_c)], "X", 3, {"rc": "rc", "ref": "ref"},
+                                "eval", {lane_name: "obs"}, None, lambda *args: None))
+
+    assert len(run_case("gomoku15_omok", 0, 0, 0, 0.5)) == 2
+    with pytest.raises(ValueError, match="terminal reply"):
+        run_case("gomoku15_omok", 0, 0, 1, 1.0)
+    with pytest.raises(ValueError, match="terminal reply"):
+        run_case("gomoku15_omok", 1, 0, 0, 0.5)
+    with pytest.raises(ValueError, match="terminal reply"):
+        run_case("gomoku7", 0, 0, 0, 0.5)
+
+
 def test_optional_native_rules_probe():
     binary = os.getenv("QUARTZ_PROBE")
     if binary:
@@ -171,6 +223,10 @@ def test_optional_native_rules_probe():
             replay(*args, 1)
             with pytest.raises(ValueError, match="forged terminal"):
                 replay(*args, -1)
+            omok_players = [1 if i % 2 == 0 else -1 for i in range(220)]
+            replay("gomoku15_omok", OMOK_224_NO_LEGAL_BLACK, OMOK_224_NO_LEGAL_BLACK[4:], 4, omok_players, 0)
+            with pytest.raises(ValueError, match="forged terminal"):
+                replay("gomoku15_omok", OMOK_224_NO_LEGAL_BLACK, OMOK_224_NO_LEGAL_BLACK[4:], 4, omok_players, 1)
 
 
 def test_faulty_low_fixture_does_not_reach_workers(tmp_path, monkeypatch):

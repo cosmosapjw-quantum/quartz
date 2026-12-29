@@ -217,6 +217,7 @@ def run_b09(attempt: int) -> None:
         assert rev["P0"] == [] and rev["P1"] == [], f"open findings in {k}: {rev}"
 
     exp = json.loads((active["B01"] / "exposure.json").read_text())
+    next_k = rec_io.live_next_k(exp)
     power_p = active["B06"] / "power.json"
     power = json.loads(power_p.read_text())
     hazard_p = active["B06"] / "hazard.json"
@@ -239,7 +240,7 @@ def run_b09(attempt: int) -> None:
         "attempt": attempt,
         "source": rec_io.git_head(),
         "gpu": gpu_csv,
-        "next_k": int(exp["next_k"]),
+        "next_k": next_k,
         "learning_k": int(exp["learning_k"]),
         "design_sha256": _sha(power_p),
         "hazard_sha256": _sha(hazard_p),
@@ -254,11 +255,11 @@ def run_b09(attempt: int) -> None:
     }
     rec_io.write_receipt(
         "B09", attempt, "preflight.json", json.dumps(doc, indent=2, sort_keys=True) + "\n",
-        f"# B09 Drift Audit (attempt-{attempt})\n\n- Bound live GPU `{gpu_csv}`, `rc-v13` `{rc_sha[:16]}...`, `rc-v12` `{v12_sha[:16]}...`, `next_k={exp['next_k']}`, `design_sha256={doc['design_sha256'][:16]}...`.\n- All {len(active)} active upstream nodes have `P0=[]`, `P1=[]`.\n- Ready to admit `C08` pilot.\n- Verdict: VERIFIED.\n",
+        f"# B09 Drift Audit (attempt-{attempt})\n\n- Bound live GPU `{gpu_csv}`, `rc-v13` `{rc_sha[:16]}...`, `rc-v12` `{v12_sha[:16]}...`, `next_k={next_k}`, `design_sha256={doc['design_sha256'][:16]}...`.\n- All {len(active)} active upstream nodes have `P0=[]`, `P1=[]`.\n- Ready to admit `C08` pilot.\n- Verdict: VERIFIED.\n",
         [{"label": "b09_preflight", "argv": ["./venv/bin/python", "-B", "tools/v13/b07_b11_runner.py", "B09", "--attempt", str(attempt)], "rc": 0}],
         "Pre-C08 gate binding live GPU, clean HEAD, verified ancestors, exposure k, and power design.",
     )
-    print(json.dumps({"ok": True, "node": "B09", "next_k": exp["next_k"], "gpu": gpu_csv}))
+    print(json.dumps({"ok": True, "node": "B09", "next_k": next_k, "gpu": gpu_csv}))
 
 
 def _independent_simulate(strata: dict, caps: dict, k: int, b: int, reps: int, seed: int, hazard: float, block: int) -> dict:
