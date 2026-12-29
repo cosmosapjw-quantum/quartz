@@ -1,0 +1,89 @@
+{
+  "B": 1800,
+  "attempt": 2,
+  "common_burst_supported": true,
+  "elapsed_s": 269.03,
+  "hazard_supported": true,
+  "independence_supported": true,
+  "independent_runs": [
+    {
+      "block": 1,
+      "hazard": 1e-09,
+      "scenarios": {
+        "burst02": 0.996,
+        "empirical": 0.996,
+        "p02": 0.996
+      }
+    },
+    {
+      "block": 4,
+      "hazard": 1e-09,
+      "scenarios": {
+        "burst02": 0.996,
+        "empirical": 0.9961,
+        "p02": 0.9961
+      }
+    },
+    {
+      "block": 1,
+      "hazard": 1e-08,
+      "scenarios": {
+        "burst02": 0.9702,
+        "empirical": 0.9702,
+        "p02": 0.9702
+      }
+    },
+    {
+      "block": 4,
+      "hazard": 1e-08,
+      "scenarios": {
+        "burst02": 0.9642,
+        "empirical": 0.9642,
+        "p02": 0.9642
+      }
+    }
+  ],
+  "joint_lower": 0.9456703841317987,
+  "k": 16,
+  "lag1_autocorr": {
+    "Combo171_low": -0.21565075881096218,
+    "Combo171_shared": -0.23072661068368885,
+    "Gen2-174_low": -0.12011219256816187,
+    "Gen2-174_shared": -0.09074074074074082
+  },
+  "mc_hoeffding_penalty": 0.01852961586820121,
+  "multi_lane_burst_rounds": {
+    "Combo171_low": 0,
+    "Combo171_shared": 0,
+    "Gen2-174_low": 0,
+    "Gen2-174_shared": 0
+  },
+  "node": "B10",
+  "passed": true,
+  "pilot_sha256": "c892223a2c2010cc8dcfb73c8ee75ab6b02056fb11abebe3f0b3603c9c184072",
+  "replications": 10000,
+  "schema": "quartz_v13_b10_power_review/1",
+  "score_variance_diag": {
+    "Combo171_low": {
+      "centered_var": 0.007513,
+      "ratio": 0.8497,
+      "raw_var": 0.008841
+    },
+    "Combo171_shared": {
+      "centered_var": 0.005546,
+      "ratio": 0.9363,
+      "raw_var": 0.005924
+    },
+    "Gen2-174_low": {
+      "centered_var": 0.00339,
+      "ratio": 0.8657,
+      "raw_var": 0.003916
+    },
+    "Gen2-174_shared": {
+      "centered_var": 0.006032,
+      "ratio": 0.8858,
+      "raw_var": 0.00681
+    }
+  },
+  "score_variance_supported": true
+}
