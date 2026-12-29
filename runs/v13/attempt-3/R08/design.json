@@ -1,0 +1,362 @@
+{
+  "M_per_1round_block": {
+    "chess": 680,
+    "go9_cn": 900,
+    "gomoku15_omok": 225,
+    "gomoku7": 49,
+    "gravity_connect4": 42,
+    "hex5": 25,
+    "othello6": 64,
+    "othello8": 120,
+    "tictactoe": 9
+  },
+  "alpha_p8": 0.00020833333333333335,
+  "attempt": 3,
+  "bernstein_drift_formula": {
+    "p_alt_0.005": {
+      "chess": {
+        "M_cap": 680,
+        "b_drift_needed": 1595,
+        "ez": 0.00533280637254902,
+        "g_lb": 0.005316280764411482,
+        "mean_n": 84.83
+      },
+      "go9_cn": {
+        "M_cap": 900,
+        "b_drift_needed": 956,
+        "ez": 0.008916453703703704,
+        "g_lb": 0.008870677890909447,
+        "mean_n": 187.71
+      },
+      "gomoku15_omok": {
+        "M_cap": 225,
+        "b_drift_needed": 689,
+        "ez": 0.01239676111111111,
+        "g_lb": 0.012305775481223417,
+        "mean_n": 65.25
+      },
+      "gomoku7": {
+        "M_cap": 49,
+        "b_drift_needed": 573,
+        "ez": 0.014953290816326532,
+        "g_lb": 0.014807311106519958,
+        "mean_n": 17.14
+      },
+      "gravity_connect4": {
+        "M_cap": 42,
+        "b_drift_needed": 266,
+        "ez": 0.03265643849206349,
+        "g_lb": 0.0319785858197595,
+        "mean_n": 32.08
+      },
+      "hex5": {
+        "M_cap": 25,
+        "b_drift_needed": 446,
+        "ez": 0.019280250000000002,
+        "g_lb": 0.019019674181830367,
+        "mean_n": 11.28
+      },
+      "othello6": {
+        "M_cap": 64,
+        "b_drift_needed": 425,
+        "ez": 0.020246751302083334,
+        "g_lb": 0.01999083837968729,
+        "mean_n": 30.31
+      },
+      "othello8": {
+        "M_cap": 120,
+        "b_drift_needed": 415,
+        "ez": 0.020720159722222225,
+        "g_lb": 0.020461505051949245,
+        "mean_n": 58.16
+      },
+      "tictactoe": {
+        "M_cap": 9,
+        "b_drift_needed": 233,
+        "ez": 0.037620879629629636,
+        "g_lb": 0.036500389435713466,
+        "mean_n": 7.92
+      }
+    },
+    "p_alt_0.01": {
+      "chess": {
+        "M_cap": 680,
+        "b_drift_needed": 1794,
+        "ez": 0.004740272331154685,
+        "g_lb": 0.0047266447694630665,
+        "mean_n": 84.83
+      },
+      "go9_cn": {
+        "M_cap": 900,
+        "b_drift_needed": 1075,
+        "ez": 0.007925736625514403,
+        "g_lb": 0.007888754798165426,
+        "mean_n": 187.71
+      },
+      "gomoku15_omok": {
+        "M_cap": 225,
+        "b_drift_needed": 775,
+        "ez": 0.011019343209876542,
+        "g_lb": 0.01094346335229258,
+        "mean_n": 65.25
+      },
+      "gomoku7": {
+        "M_cap": 49,
+        "b_drift_needed": 645,
+        "ez": 0.013291814058956916,
+        "g_lb": 0.013155256307776194,
+        "mean_n": 17.14
+      },
+      "gravity_connect4": {
+        "M_cap": 42,
+        "b_drift_needed": 299,
+        "ez": 0.029027945326278656,
+        "g_lb": 0.028433264457890697,
+        "mean_n": 32.08
+      },
+      "hex5": {
+        "M_cap": 25,
+        "b_drift_needed": 503,
+        "ez": 0.017138,
+        "g_lb": 0.01687745793308539,
+        "mean_n": 11.28
+      },
+      "othello6": {
+        "M_cap": 64,
+        "b_drift_needed": 477,
+        "ez": 0.01799711226851852,
+        "g_lb": 0.017772130527212184,
+        "mean_n": 30.31
+      },
+      "othello8": {
+        "M_cap": 120,
+        "b_drift_needed": 466,
+        "ez": 0.01841791975308642,
+        "g_lb": 0.018200799727324878,
+        "mean_n": 58.16
+      },
+      "tictactoe": {
+        "M_cap": 9,
+        "b_drift_needed": 264,
+        "ez": 0.03344078189300412,
+        "g_lb": 0.03222448919798118,
+        "mean_n": 7.92
+      }
+    },
+    "p_alt_0.02": {
+      "chess": {
+        "M_cap": 680,
+        "b_drift_needed": 2391,
+        "ez": 0.0035552042483660133,
+        "g_lb": 0.0035460624368507756,
+        "mean_n": 84.83
+      },
+      "go9_cn": {
+        "M_cap": 900,
+        "b_drift_needed": 1432,
+        "ez": 0.0059443024691358025,
+        "g_lb": 0.005921176537143175,
+        "mean_n": 187.71
+      },
+      "gomoku15_omok": {
+        "M_cap": 225,
+        "b_drift_needed": 1033,
+        "ez": 0.008264507407407407,
+        "g_lb": 0.00821173011572445,
+        "mean_n": 65.25
+      },
+      "gomoku7": {
+        "M_cap": 49,
+        "b_drift_needed": 862,
+        "ez": 0.009968860544217686,
+        "g_lb": 0.009841435436673094,
+        "mean_n": 17.14
+      },
+      "gravity_connect4": {
+        "M_cap": 42,
+        "b_drift_needed": 399,
+        "ez": 0.021770958994708996,
+        "g_lb": 0.021294729231855162,
+        "mean_n": 32.08
+      },
+      "hex5": {
+        "M_cap": 25,
+        "b_drift_needed": 674,
+        "ez": 0.0128535,
+        "g_lb": 0.012577120618771098,
+        "mean_n": 11.28
+      },
+      "othello6": {
+        "M_cap": 64,
+        "b_drift_needed": 637,
+        "ez": 0.013497834201388888,
+        "g_lb": 0.013316361177242823,
+        "mean_n": 30.31
+      },
+      "othello8": {
+        "M_cap": 120,
+        "b_drift_needed": 621,
+        "ez": 0.013813439814814815,
+        "g_lb": 0.013659426684516363,
+        "mean_n": 58.16
+      },
+      "tictactoe": {
+        "M_cap": 9,
+        "b_drift_needed": 360,
+        "ez": 0.02508058641975309,
+        "g_lb": 0.02360501920307665,
+        "mean_n": 7.92
+      }
+    }
+  },
+  "cap_hits_in_97200_games": 0,
+  "chess_feasibility_at_next_k": {
+    "p_alt_0.005": {
+      "1800": {
+        "expected_sum": 6870.9,
+        "necessary_sum": 6067.3,
+        "ratio_exp_over_nec": 1.132
+      },
+      "2100": {
+        "expected_sum": 8016.05,
+        "necessary_sum": 6067.3,
+        "ratio_exp_over_nec": 1.321
+      },
+      "2400": {
+        "expected_sum": 9161.2,
+        "necessary_sum": 6067.3,
+        "ratio_exp_over_nec": 1.51
+      },
+      "2700": {
+        "expected_sum": 10306.35,
+        "necessary_sum": 6067.3,
+        "ratio_exp_over_nec": 1.699
+      },
+      "3000": {
+        "expected_sum": 11451.5,
+        "necessary_sum": 6067.3,
+        "ratio_exp_over_nec": 1.887
+      },
+      "3600": {
+        "expected_sum": 13741.8,
+        "necessary_sum": 6067.3,
+        "ratio_exp_over_nec": 2.265
+      }
+    },
+    "p_alt_0.01": {
+      "1800": {
+        "expected_sum": 6107.47,
+        "necessary_sum": 6067.3,
+        "ratio_exp_over_nec": 1.007
+      },
+      "2100": {
+        "expected_sum": 7125.38,
+        "necessary_sum": 6067.3,
+        "ratio_exp_over_nec": 1.174
+      },
+      "2400": {
+        "expected_sum": 8143.29,
+        "necessary_sum": 6067.3,
+        "ratio_exp_over_nec": 1.342
+      },
+      "2700": {
+        "expected_sum": 9161.2,
+        "necessary_sum": 6067.3,
+        "ratio_exp_over_nec": 1.51
+      },
+      "3000": {
+        "expected_sum": 10179.11,
+        "necessary_sum": 6067.3,
+        "ratio_exp_over_nec": 1.678
+      },
+      "3600": {
+        "expected_sum": 12214.93,
+        "necessary_sum": 6067.3,
+        "ratio_exp_over_nec": 2.013
+      }
+    },
+    "p_alt_0.02": {
+      "1800": {
+        "expected_sum": 4580.6,
+        "necessary_sum": 6067.3,
+        "ratio_exp_over_nec": 0.755
+      },
+      "2100": {
+        "expected_sum": 5344.03,
+        "necessary_sum": 6067.3,
+        "ratio_exp_over_nec": 0.881
+      },
+      "2400": {
+        "expected_sum": 6107.47,
+        "necessary_sum": 6067.3,
+        "ratio_exp_over_nec": 1.007
+      },
+      "2700": {
+        "expected_sum": 6870.9,
+        "necessary_sum": 6067.3,
+        "ratio_exp_over_nec": 1.132
+      },
+      "3000": {
+        "expected_sum": 7634.33,
+        "necessary_sum": 6067.3,
+        "ratio_exp_over_nec": 1.258
+      },
+      "3600": {
+        "expected_sum": 9161.2,
+        "necessary_sum": 6067.3,
+        "ratio_exp_over_nec": 1.51
+      }
+    }
+  },
+  "historical_97200_max_n_by_lane": {
+    "chess": 269,
+    "go9_cn": 476,
+    "gomoku15_omok": 223,
+    "gomoku7": 47,
+    "gravity_connect4": 40,
+    "hex5": 21,
+    "othello6": 36,
+    "othello8": 63,
+    "tictactoe": 8
+  },
+  "historical_97200_mean_n_by_lane": {
+    "chess": 84.826,
+    "go9_cn": 187.715,
+    "gomoku15_omok": 65.246,
+    "gomoku7": 17.139,
+    "gravity_connect4": 32.084,
+    "hex5": 11.275,
+    "othello6": 30.311,
+    "othello8": 58.162,
+    "tictactoe": 7.92
+  },
+  "historical_k9_chess_bound_recomputed": {
+    "B": 1800,
+    "expected_sum": 4335.1875,
+    "k": 9,
+    "necessary_sum": 5376.416463610082,
+    "power_upper": 1.980945508378607e-27
+  },
+  "inv_alpha_p8": 4800,
+  "learning_design_at_learning_k": {
+    "alpha": 0.00022727272727272727,
+    "critical_wins": 56,
+    "endpoint_power": 0.9885162792337598,
+    "learning_k": 10,
+    "min_all_wins": 13,
+    "planned_panels": 80,
+    "sign_power_lower": 0.8162604677401567
+  },
+  "log_threshold_p8": 8.476371196895983,
+  "new_hypothesis": "2nd-order Bernstein log-drift lower bound sizes per-lane B_l cleanly across (p_alt, k, M_l) and exposes chess p_alt=0.02 feasibility before spending confirmation exposure.",
+  "new_hypothesis_id": "H-R08-DRIFT-LOWER",
+  "next_k": 15,
+  "node": "R08",
+  "pilot_refinable_parameters": [
+    "B_per_stratum from pre-registered B06 ascending grid",
+    "shared_load k_burst calibrated on RTX 3070 Ti",
+    "M_l upward ONLY if pilot reveals cap risk (never downward)"
+  ],
+  "schema": "quartz_v13_design/2",
+  "time_block_rule": "inference_rounds_per_block=1 (default); resample_lengths divisors of every B in B06"
+}
