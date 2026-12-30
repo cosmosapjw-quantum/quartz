@@ -1,7 +1,10 @@
 """QUARTZ X11. Paired fixed inputs and policy-only intervention for proved faults."""
 
 from pathlib import Path
-import gzip, json, tempfile, math
+import gzip
+import json
+import tempfile
+import math
 from . import dev_replay as d
 
 DOC = Path(__file__).resolve().parents[2] / "docs/research/quartz-clipr-20261230"

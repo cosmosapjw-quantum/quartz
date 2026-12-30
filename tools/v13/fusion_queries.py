@@ -2,9 +2,11 @@
 
 from pathlib import Path
 from contextlib import closing
-import json, gzip, tempfile
+import json
+import gzip
+import tempfile
 from . import dev_replay as d
-from .dev_link import over, ttt_regret
+from .dev_link import over, ttt_regret as ttt_regret
 from .fusion_reader import PANEL, OLD
 
 

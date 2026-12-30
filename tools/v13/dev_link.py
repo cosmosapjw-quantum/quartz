@@ -380,7 +380,8 @@ def costs(pairs):
         all=score(pairs),
         work_proxy_matched=score(same),
         by_lane={
-            l: score([(a, b) for a, b in same if a["lane"] == l]) for l in d.GAMES
+            lane: score([(a, b) for a, b in same if a["lane"] == lane])
+            for lane in d.GAMES
         },
     )
 

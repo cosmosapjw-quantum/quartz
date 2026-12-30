@@ -1,0 +1,148 @@
+{
+  "code_before_style": "44248ff70f0cc24f02e0b742860cad303243245c",
+  "style_hashes": {
+    "dev_link": [
+      "a228d017c2111f8b0f5ac3bc99683dceb139aa69d390514c8abd3d175db4b549",
+      "53f969f80806fe6bc5c187f038d40ac51f5d4d2facbdd174e3f6c935692d4ebc"
+    ],
+    "fusion_reader": [
+      "345a2bbbbaf707e79dc8a6f648612ceecefdf4dd7af85bef110f8f4bd3e72a32",
+      "b0b35f489d4d3c5d8238168bf810c01e5044bf644a9815d2904662ad2b24a660"
+    ],
+    "fusion_queries": [
+      "9e64b81fe06cb263fbd8f6da9efc8b4eaba3d279c45c34ff5cf2ee3ecfb60bc4",
+      "b6ce63fca0810f5852bf0fb9a3183f830fdd7411b077a57063f19076e260c93d"
+    ]
+  },
+  "parent": "0bacf0b4f82cadd5416a7e48d27412a5100701d1572bf359f8e2270c6d976e72",
+  "can_launch": false,
+  "release": "HOLD",
+  "clipr": "b9462d3ac57d0f0f0a5a61caf5db6283c8c800f9",
+  "quartz": "d70194bf4fb751fba56786d78da050932f2ae6a5",
+  "join": {
+    "X10": [
+      "QF2",
+      "QF3"
+    ],
+    "X11": [
+      "QF4",
+      "QF6",
+      "QF7",
+      "QF7a"
+    ],
+    "X12": [
+      "QF8"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "QF1",
+      "parents": [],
+      "goal": "원 동기와 전이 자료 구별",
+      "check": "CLIPR 0.7.0과 QUARTZ d70194bf 대조",
+      "failure": "불일치 자료 격리",
+      "outcome": "기존 4개 전이 자료 분리"
+    },
+    {
+      "id": "QF2",
+      "parents": [
+        "QF1"
+      ],
+      "goal": "방어 표적의 논리",
+      "check": "두 자식 검사 대 전수 응수",
+      "failure": "X03에서 가정 재검토",
+      "outcome": "백 15건 유일 방어"
+    },
+    {
+      "id": "QF3",
+      "parents": [
+        "QF1"
+      ],
+      "goal": "지연 하한과 최적성 반례",
+      "check": "RTT 합산과 5478상태 정확해 대조",
+      "failure": "누락 응답부터 복구",
+      "outcome": "최소 127건 초과, X10 열림"
+    },
+    {
+      "id": "QF4",
+      "parents": [
+        "QF2"
+      ],
+      "goal": "교정 학습 효과",
+      "check": "동일 훈련량과 대칭 궤도 분리",
+      "failure": "QF2 재검증 및 교정 보류",
+      "outcome": "9회 학습, 1위 개선 없음"
+    },
+    {
+      "id": "QF5",
+      "parents": [
+        "QF3"
+      ],
+      "goal": "관측 가능성",
+      "check": "승패와 변화 분리, 단축 요청 보존",
+      "failure": "원자료와 시드 재검사",
+      "outcome": "2250국면 4500요청"
+    },
+    {
+      "id": "QF6",
+      "parents": [
+        "QF5"
+      ],
+      "goal": "계열 제외 및 지연",
+      "check": "선택한 쪽만 갱신하고 미선택 교란",
+      "failure": "QF5 입력과 지연 복구",
+      "outcome": "신경망 우위 미확인"
+    },
+    {
+      "id": "QF7",
+      "parents": [
+        "QF6"
+      ],
+      "goal": "조건부 이득",
+      "check": "84+84 대칭 분리와 배정 선기록",
+      "failure": "QF6로 복귀, 이전 장부 보존",
+      "outcome": "탐색적 후회 54에서 44"
+    },
+    {
+      "id": "QF7a",
+      "parents": [
+        "QF7"
+      ],
+      "goal": "효과 분리",
+      "check": "세 기존 정책의 모든 선택과 12개 조건 보존",
+      "failure": "QF7 장부 불일치 시 중단",
+      "outcome": "가치 보정 후 재진입 이득 미확인"
+    },
+    {
+      "id": "QF8",
+      "parents": [
+        "QF2",
+        "QF3",
+        "QF4",
+        "QF7a"
+      ],
+      "goal": "재결합 경계",
+      "check": "부모 해시, 출처, 분할과 실행 권한 검증",
+      "failure": "상위 B09와 X10 및 X11 재검토",
+      "outcome": "HOLD"
+    }
+  ],
+  "artifacts": {
+    "ABLATION.md": "c4f72df4a16b783db86fdc7e3375a67b3367f3672fff883a6fd0c058daf9a72f",
+    "CERT.md": "f3c1e914165237b21ea74fba882fe1ea88db9fd96fcf3a7217b927c896be2f6c",
+    "LINK.md": "7b59d65612b596eea446606d512ccf013cf0c5b4edff78bfa0e3e92fae6c994d",
+    "OBSERVER.md": "c00ed998adeb667557d29f9fdf43d04da37098881e55d4c7541cf90e7d509c46",
+    "ORIGIN.md": "9da4eb7ebf128154c68cc5c377aea57110defe305365b5cfd6e723091ab87381",
+    "QUERIES.md": "5accf8c80009c40eba7f148a304fcd94db78beb70b60b0aab6f40f3f60f69651",
+    "READER.md": "b3825a4b55d20a71525c38237ae8b3af9ec26a2d9f3a8e6f9719a57bf06f6212",
+    "README.md": "bbde725e9e3bb8c6a99c591a64a4e5f683cd0e594c52d6fc0923fe33eb74568f",
+    "VALUE.md": "8cad641a9a944775c4945fd1f36a47b79d6cdd1f1df590af8628d56fe73d611e",
+    "ablation.json": "f27b7d28b8eb5592c3d73991a0e502f276b7bc00b2a3e7dd8579edcaa462716c",
+    "capture.json": "a14f6d33a8da83384d7ebce5fad177789083cc496e4d63fa3460ae5896ecde86",
+    "cert.json": "05c43154378b791c6f53d5cc37552ac128a5470719f521a1a4bc1dac7e68a00f",
+    "link.json": "e1a5157bb4efeda90083899801d86d8521a239ad77bba8e48371a5268b9ec9ca",
+    "observer.json": "59a91ef2b36ae0a139b53ca30e091990316e73cded18ce3c290e4a1178678782",
+    "reader.json": "76f0168a10825993b126f8fb33afab86f863ba72704f2f6004bff8e6111fa28e",
+    "value.json": "5fc352481cfb9a6dc77b67b6584da61bc2c42036f6c0293141b283933e073df5"
+  }
+}
