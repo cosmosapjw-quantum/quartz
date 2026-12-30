@@ -21,6 +21,10 @@ def score(row, move):
     return max(q.values()) - q[move]
 
 
+def eligible(prefix):
+    return prefix["blocks"] == 2 and prefix["sims_total"] == 32
+
+
 def stats(r):
     return [(r[k]["blocks"], r[k]["sims_total"]) for k in ("short", "long")] == [
         (2, 32),
@@ -58,6 +62,9 @@ def load(folder, sha, model):
         )
         a, b = [score(z, r[k]["chosen_idx"]) for k in ("short", "long")]
         require(a == b or v.changed(r), "gain without change")
+        require(
+            eligible(r["short"]) == stats(r), "mismatched cost or missing long response"
+        )
         lanes[lane].append(
             dict(**z, **{k: w for k, w in r.items() if k != "lane"}, a=a, b=b)
         )
@@ -82,7 +89,7 @@ def loss(a, b, j):
 
 
 def transfer(rows, cal):
-    full = [r for r in rows if stats(r)]
+    full = [r for r in rows if eligible(r["short"])]
     active = full[: len(full) // 2 * 2]
     x, a, b, y = group(active)
     p = np.array([cal.forecast(t) for t in x]).reshape(-1, 2, 28)
@@ -147,7 +154,7 @@ def main():
         base=v.RAW,
         lanes=result,
     )
-    (BASE / "p1a/transfer.json").write_text(encode(out) + chr(10))
+    (BASE / "p1b/transfer.json").write_text(encode(out) + chr(10))
     for k, w in result.items():
         print(k, {a: b for a, b in w.items() if a not in ("decisions", "gpu_blocks")})
 
