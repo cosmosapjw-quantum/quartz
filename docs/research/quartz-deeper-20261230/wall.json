@@ -1,0 +1,353 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "runs": {
+    "B": {
+      "scope": "development_only",
+      "eligible_for_confirmation": false,
+      "eligible_for_release": false,
+      "stage": "B",
+      "source": "83307d91575ca52183ab01c9ab032512ce3dde1a888e994c639535d4c84436a9",
+      "binaries": [
+        "718214d0ec5c37f7ef096e78c397ea3b7a67caaffd39948ffd6887d530ecf6ed",
+        "a07a10eb7ee35439baa3ccc5de0e1d371409add05f2d3b57f65677266a780b75"
+      ],
+      "gpu": "NVIDIA GeForce RTX 3070 Ti",
+      "reference": "2efddbba9f0357d4c60b53a3c6da96de534922e4bd8bcaa943226d97626bd275",
+      "distinct": 66,
+      "joined": "d0f4f55a0f28e75e87936f99a5d9243cdca0f198999954cbe051da269ae7d572",
+      "requests": 2304,
+      "historical_late_requests": 35,
+      "historical_late_keys": 33,
+      "paired_after_minus_before_ns": {
+        "n": 576,
+        "median": -6715.0,
+        "p95": 279032.0,
+        "maximum": 1607334.0
+      },
+      "cells": {
+        "before_on": {
+          "n": 576,
+          "median": 6583570.5,
+          "p95": 7076996,
+          "maximum": 7713759,
+          "late": 0,
+          "earlier_late_keys_overruns": 0
+        },
+        "after_off": {
+          "n": 576,
+          "median": 6572779.5,
+          "p95": 7050206,
+          "maximum": 7900841,
+          "late": 0,
+          "earlier_late_keys_overruns": 0
+        },
+        "before_off": {
+          "n": 576,
+          "median": 6583555.5,
+          "p95": 7127272,
+          "maximum": 9196156,
+          "late": 1,
+          "earlier_late_keys_overruns": 1
+        },
+        "after_on": {
+          "n": 576,
+          "median": 6583375.5,
+          "p95": 7135677,
+          "maximum": 10260365,
+          "late": 1,
+          "earlier_late_keys_overruns": 1
+        }
+      },
+      "events": [
+        {
+          "model": "Gen2-174",
+          "lane": "gomoku7",
+          "arm": "fixed",
+          "j": 2,
+          "version": "after",
+          "server": 0,
+          "clock_ns": 10260365,
+          "earlier_late": true,
+          "traced": true,
+          "parts": {
+            "input": 2966799,
+            "to_formatter": 7134375,
+            "base_json": 7294,
+            "api_and_policy": 4328,
+            "stringify": 7595,
+            "return_path": 4107,
+            "write": 10971,
+            "flush": 160,
+            "client_tail": 124736
+          },
+          "server_ms": 7.141649,
+          "search_ms": 6.546876
+        },
+        {
+          "model": "Gen2-174",
+          "lane": "gomoku7",
+          "arm": "fixed",
+          "j": 0,
+          "version": "before",
+          "server": 0,
+          "clock_ns": 9196156,
+          "earlier_late": true,
+          "traced": false,
+          "parts": null,
+          "server_ms": 6.970416,
+          "search_ms": 6.470071
+        }
+      ],
+      "breakdown": {
+        "before_quartz_prod": {
+          "rtt": {
+            "n": 576,
+            "median": 6557266.0,
+            "p95": 7007245,
+            "maximum": 7600034
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "sims": 743670,
+          "blocks": 46584,
+          "gpu_blocks": 691
+        },
+        "before_fixed": {
+          "rtt": {
+            "n": 576,
+            "median": 6696188.0,
+            "p95": 7143803,
+            "maximum": 9196156
+          },
+          "over": 1,
+          "server_over": 0,
+          "search_over": 0,
+          "sims": 384886,
+          "blocks": 24133,
+          "gpu_blocks": 576
+        },
+        "after_quartz_prod": {
+          "rtt": {
+            "n": 576,
+            "median": 6555593.0,
+            "p95": 6971498,
+            "maximum": 7852842
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "sims": 744049,
+          "blocks": 46607,
+          "gpu_blocks": 690
+        },
+        "after_fixed": {
+          "rtt": {
+            "n": 576,
+            "median": 6679972.0,
+            "p95": 7146969,
+            "maximum": 10260365
+          },
+          "over": 1,
+          "server_over": 0,
+          "search_over": 0,
+          "sims": 386290,
+          "blocks": 24213,
+          "gpu_blocks": 576
+        }
+      }
+    },
+    "A": {
+      "scope": "development_only",
+      "eligible_for_confirmation": false,
+      "eligible_for_release": false,
+      "stage": "A",
+      "source": "83307d91575ca52183ab01c9ab032512ce3dde1a888e994c639535d4c84436a9",
+      "binaries": [
+        "718214d0ec5c37f7ef096e78c397ea3b7a67caaffd39948ffd6887d530ecf6ed",
+        "cb530abc54cdfc96efe84742775f75f55dc0bc4a79fa78704520fecdc8b9245c"
+      ],
+      "gpu": "NVIDIA GeForce RTX 3070 Ti",
+      "reference": "2efddbba9f0357d4c60b53a3c6da96de534922e4bd8bcaa943226d97626bd275",
+      "distinct": 66,
+      "joined": "4b5de4a421203b2a1b3a8a9d702f40b855b71dcf3f6af501b29ecb0720a35aa9",
+      "requests": 2304,
+      "historical_late_requests": 35,
+      "historical_late_keys": 33,
+      "paired_after_minus_before_ns": {
+        "n": 576,
+        "median": -1673.25,
+        "p95": 287577.0,
+        "maximum": 1184475.0
+      },
+      "cells": {
+        "before_on": {
+          "n": 576,
+          "median": 6556774.5,
+          "p95": 6945478,
+          "maximum": 8028633,
+          "late": 1,
+          "earlier_late_keys_overruns": 1
+        },
+        "after_off": {
+          "n": 576,
+          "median": 6559685.0,
+          "p95": 6938565,
+          "maximum": 7668873,
+          "late": 0,
+          "earlier_late_keys_overruns": 0
+        },
+        "before_off": {
+          "n": 576,
+          "median": 6535675.0,
+          "p95": 6913267,
+          "maximum": 7476040,
+          "late": 0,
+          "earlier_late_keys_overruns": 0
+        },
+        "after_on": {
+          "n": 576,
+          "median": 6547226.5,
+          "p95": 6930621,
+          "maximum": 8389033,
+          "late": 2,
+          "earlier_late_keys_overruns": 0
+        }
+      },
+      "events": [
+        {
+          "model": "Combo171",
+          "lane": "gomoku15_omok",
+          "arm": "quartz_prod",
+          "j": 0,
+          "version": "after",
+          "server": 0,
+          "clock_ns": 8020156,
+          "earlier_late": false,
+          "traced": true,
+          "parts": {
+            "input": 14828,
+            "to_formatter": 7946667,
+            "base_json": 6603,
+            "api_and_policy": 4609,
+            "stringify": 7343,
+            "return_path": 2435,
+            "write": 175351,
+            "flush": 110,
+            "client_tail": -137790
+          },
+          "server_ms": 7.953271,
+          "search_ms": 7.726783
+        },
+        {
+          "model": "Gen2-174",
+          "lane": "gravity_connect4",
+          "arm": "quartz_prod",
+          "j": 0,
+          "version": "before",
+          "server": 0,
+          "clock_ns": 8028633,
+          "earlier_late": true,
+          "traced": true,
+          "parts": {
+            "input": 13926,
+            "to_formatter": 7938483,
+            "base_json": 6963,
+            "api_and_policy": 3497,
+            "stringify": 7333,
+            "return_path": 3407,
+            "write": 1067605,
+            "flush": 260,
+            "client_tail": -1012841
+          },
+          "server_ms": 7.945436,
+          "search_ms": 7.681959
+        },
+        {
+          "model": "Gen2-174",
+          "lane": "gomoku7",
+          "arm": "quartz_prod",
+          "j": 1,
+          "version": "after",
+          "server": 1,
+          "clock_ns": 8389033,
+          "earlier_late": false,
+          "traced": true,
+          "parts": {
+            "input": 9528,
+            "to_formatter": 7129997,
+            "base_json": 7203,
+            "api_and_policy": 4499,
+            "stringify": 7103,
+            "return_path": 3346,
+            "write": 11843,
+            "flush": 30,
+            "client_tail": 1215484
+          },
+          "server_ms": 7.13719,
+          "search_ms": 6.384179
+        }
+      ],
+      "breakdown": {
+        "before_quartz_prod": {
+          "rtt": {
+            "n": 576,
+            "median": 6528416.0,
+            "p95": 6802609,
+            "maximum": 8028633
+          },
+          "over": 1,
+          "server_over": 0,
+          "search_over": 0,
+          "sims": 735478,
+          "blocks": 46069,
+          "gpu_blocks": 698
+        },
+        "before_fixed": {
+          "rtt": {
+            "n": 576,
+            "median": 6655756.5,
+            "p95": 7006693,
+            "maximum": 7496729
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "sims": 399043,
+          "blocks": 25019,
+          "gpu_blocks": 576
+        },
+        "after_quartz_prod": {
+          "rtt": {
+            "n": 576,
+            "median": 6529503.0,
+            "p95": 6816946,
+            "maximum": 8389033
+          },
+          "over": 2,
+          "server_over": 0,
+          "search_over": 0,
+          "sims": 728931,
+          "blocks": 45669,
+          "gpu_blocks": 705
+        },
+        "after_fixed": {
+          "rtt": {
+            "n": 576,
+            "median": 6652440.5,
+            "p95": 6965787,
+            "maximum": 7668873
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "sims": 397549,
+          "blocks": 24922,
+          "gpu_blocks": 576
+        }
+      }
+    }
+  }
+}
