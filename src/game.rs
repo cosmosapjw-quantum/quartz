@@ -39,6 +39,11 @@ pub trait GameState: Clone + Send + Sync + 'static {
     /// 현재 상태에서 합법 착수 목록
     fn legal_moves(&self) -> Vec<Self::Move>;
 
+    /// Optional exact membership oracle for one cached move from a sibling state.
+    /// Some(b) must equal legal_moves().contains(&mv), even for an invalid hint.
+    /// None requests ordinary enumeration, including all variant-specific rules.
+    fn fast_legal_membership(&self, _mv: Self::Move) -> Option<bool> { None }
+
     /// Uniform policy/value evaluation for the current legal moves. The
     /// default uses `legal_moves()`, while hot games can override this to
     /// fill the policy directly and avoid an intermediate legal-move Vec.

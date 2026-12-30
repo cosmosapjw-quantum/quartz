@@ -931,6 +931,12 @@ impl GameState for Gomoku15 {
         Some(self.moves)
     }
 
+    fn fast_legal_membership(&self, mv: u16) -> Option<bool> {
+        let pos = mv as usize;
+        Some(pos < N2 && !self.is_terminal() && self.board[pos] == 0
+            && (!self.needs_forbidden_filter() || self.filtered_black_move_is_legal(pos)))
+    }
+
     fn legal_moves(&self) -> Vec<u16> {
         if self.is_terminal() {
             return vec![];
@@ -1787,6 +1793,34 @@ mod tests {
         ]);
         // (7,9) would complete exactly 5 — should NOT be forbidden
         assert!(!s.is_forbidden(7 * N + 9));
+    }
+
+    #[test]
+    fn fast_membership_matches_enumeration_across_variants() {
+        use GomokuVariant::*;
+        for variant in [Freestyle, Standard, Caro, Omok, Renju] {
+            for line in [
+                &[109, 110, 0, 111, 2, 112, 4, 113, 1, 114][..],
+                &[111, 0, 113, 1, 97, 2, 127, 3][..],
+            ] {
+                let mut s = Gomoku15::new(variant);
+                for i in 0..=line.len() {
+                    let legal = s.legal_moves();
+                    for m in (0..=225u16).chain([u16::MAX]) {
+                        assert_eq!(s.fast_legal_membership(m), Some(legal.contains(&m)));
+                    }
+                    if let Some(&m) = line.get(i) {
+                        assert!(legal.contains(&m));
+                        s.apply_move_in_place_no_undo(m);
+                    }
+                }
+                if line.len() == 10 {
+                    assert!(s.is_terminal());
+                } else if matches!(variant, Omok | Renju) {
+                    assert_eq!(s.fast_legal_membership(112), Some(false));
+                }
+            }
+        }
     }
 
     #[test]

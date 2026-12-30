@@ -3049,6 +3049,14 @@ fn opponent_winning_reply173<G: GameState>(
         let mover_val = next.outcome() * f32::from(next.current_player() * root_state.current_player());
         return if mover_val >= 0.0 { None } else { Some(mv) };
     }
+    // A cached witness is useful only when legal *in this child*. For games
+    // with an exact membership oracle, avoid building all replies on a hit.
+    // All misses and unknowns retain the original exhaustive fallback.
+    if let Some(rk) = killer_hint {
+        if next.fast_legal_membership(rk) == Some(true) && next.is_winning_move(rk) {
+            return Some(rk);
+        }
+    }
     let leg = next.legal_moves();
     if let Some(rk) = killer_hint {
         if leg.contains(&rk) && next.is_winning_move(rk) {
