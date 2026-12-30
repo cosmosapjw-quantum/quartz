@@ -1,5 +1,7 @@
 # QUARTZ v1.3 · 공유 워크스테이션에서 계속 개발하기
 
+**후속 연구**  [P0·P1 결과 및 production DAG](../../superpowers/plans/quartz-v1.3-production-20261230/PLAN_KO.md) · [전술 수정](TACTICAL.md) · [실행 파일 교차 재검사](CROSSOVER.md) · [학습 결과](LEARNING.md) · [실제 대국](RETURN.md)
+
 2026-12-30 KST · [측정 요약](results.json) · [실행기](../../../tools/v13/dev_replay.py) · [비용 규칙](../../../tools/v13/dev_cost.py) · [자동 비교](../../../tools/v13/dev_check.sh) · [정식 복구 계약](../../superpowers/plans/quartz-v1.3-recovery-20261229/HANDOFF_KO.md)
 
 ## 어디서 무엇을 돌릴까
