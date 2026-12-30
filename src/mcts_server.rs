@@ -3222,6 +3222,10 @@ fn format_shared_move_response174(
         "early_stopped": out.stats.early_stopped,
         "root_value": out.stats.root_value,
     });
+    if out.stats.root_value.is_none() {
+        j["policy_source"] = serde_json::json!("certified_unique_defense");
+        j["value_available"] = serde_json::json!(false);
+    }
     let request_wall_ns = timing.t_recv.elapsed().as_nanos() as u64;
     dev_response_stamp(1);
     j["api_version"] = serde_json::json!(SERVER_API_VERSION110);

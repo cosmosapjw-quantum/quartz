@@ -2336,7 +2336,7 @@ pub(crate) struct SearchRunStats166 {
     pub(crate) conformal_fallback: bool,
     pub(crate) visit_probs: Vec<(usize, f32)>,
     pub(crate) action_qs: Vec<(usize, f32)>,
-    pub(crate) root_value: f32,
+    pub(crate) root_value: Option<f32>,
 }
 
 fn predict_candidates(
@@ -2485,10 +2485,11 @@ fn run_coevol_search_ex_vclock_deadline<G: GameState>(
             observer_ns: 0, blocks: 0, sims_total: 0, focus_blocks: 0, gpu_blocks: 0,
             optional_skipped: 0, late_dropped: 0,
             early_stopped: true, conformal_fallback: false, visit_probs,
-            action_qs: vec![], root_value: if chosen.is_none() { root_state.outcome() } else { 0.0 },
+            action_qs: vec![], root_value: Some(if chosen.is_none() { root_state.outcome() } else { 0.0 }),
         });
     }
     let budget_ns = budget_us.saturating_mul(1000).max(50_000);
+    let mut proved_choice = None;
     // Origin173 R04: Game-agnostic O(L) 1-ply immediate-win root shield (zero false positives).
     if is_prod {
         if let Some(win_mv) = find_immediate_win173(root_state) {
@@ -2512,8 +2513,15 @@ fn run_coevol_search_ex_vclock_deadline<G: GameState>(
                 conformal_fallback: false,
                 visit_probs: vec![(idx, 1.0)],
                 action_qs: vec![(idx, 1.0)],
-                root_value: 1.0,
+                root_value: Some(1.0),
             });
+        }
+        let clock = TacticalClock { start: t_start, budget_ns, hard: hard_budget, virtual_mode: vclock.is_some() };
+        if let Some(proof) = certified_defense(root_state, clock) {
+            if proof_only_enabled() { return Ok(proof); }
+            // Legacy schema still evaluates a real tree. A completed certificate
+            // survives a later timeout without manufacturing a value or visits.
+            proved_choice = Some(proof.chosen_idx);
         }
     }
     if selective_transfer && obs_state.event_seq > 0 {
@@ -2660,6 +2668,17 @@ fn run_coevol_search_ex_vclock_deadline<G: GameState>(
         // Run initial block or controller-selected action
         let snap_now = snapshot_root(&engine, root_state);
         let mut observed = false;
+        let is_guarded = vclock.is_none() && hard_budget && ctrl.blocks_done >= 1;
+        let sim_pad = if is_prod && gpu_avail {
+            if ctrl.blocks_done >= 64 { 600_000 } else { 340_000 }
+        } else if is_prod && ctrl.blocks_done >= 64 {
+            600_000
+        } else {
+            180_000
+        };
+        let sim_guard = per_sim_ns_est.saturating_mul(2).saturating_add(sim_pad);
+        let out_of_time = || is_guarded && ((t_start.elapsed().as_nanos() as u64).saturating_add(sim_guard) >= budget_ns
+            || work_deadline_mono_ns.is_some_and(|d| mono_now_ns173().saturating_add(sim_guard) >= d));
         let action = if ctrl.blocks_done == 0 || ctrl_mode == ControllerMode166::FixedV5Eb {
             ComputeAction166::CpuFastBlock
         } else {
@@ -2739,28 +2758,18 @@ fn run_coevol_search_ex_vclock_deadline<G: GameState>(
                     uncached_pv_ready,
                     gpu_call_budget_ns,
                 );
+                // Never commit an observer step for work denied after prediction.
+                if out_of_time() {
+                    observer_ns += o_t0.elapsed().as_nanos() as u64;
+                    break;
+                }
                 observed = commit_candidate(obs_state, &mut candidates, action);
                 observer_ns += o_t0.elapsed().as_nanos() as u64;
                 action
             }
         };
 
-        let is_guarded = vclock.is_none() && hard_budget && ctrl.blocks_done >= 1;
-        let sim_pad = if is_prod && gpu_avail {
-            if ctrl.blocks_done >= 64 { 600_000 } else { 340_000 }
-        } else if is_prod && ctrl.blocks_done >= 64 {
-            600_000
-        } else {
-            180_000
-        };
-        let sim_guard = per_sim_ns_est.saturating_mul(2).saturating_add(sim_pad);
-        // Observer/selection work after the previous admission may consume the
-        // remaining allowance. Recheck before any optional simulated move.
-        if is_guarded && ((t_start.elapsed().as_nanos() as u64).saturating_add(sim_guard) >= budget_ns
-            || work_deadline_mono_ns.is_some_and(|d| mono_now_ns173().saturating_add(sim_guard) >= d))
-        {
-            break;
-        }
+        if !observed && out_of_time() { break; }
         let mut sims_done_this_blk = block_sims;
         match action {
             ComputeAction166::Stop => {
@@ -3028,7 +3037,9 @@ fn run_coevol_search_ex_vclock_deadline<G: GameState>(
 
     let fin = snapshot_root(&engine, root_state);
     let edges = engine.root.read_edges();
-    let (final_move_id, visit_probs_out) = if let Some(ref safe_idxs) = safe_subset {
+    let (final_move_id, visit_probs_out) = if let Some(id) = proved_choice {
+        (id, fin.visit_shares)
+    } else if let Some(ref safe_idxs) = safe_subset {
         let (best_safe, safe_probs) = select_best_safe_edge173(&engine, root_state, safe_idxs);
         (root_state.move_to_idx(edges[best_safe].mv), safe_probs)
     } else if is_prod && !edges.is_empty() {
@@ -3065,7 +3076,37 @@ fn run_coevol_search_ex_vclock_deadline<G: GameState>(
         conformal_fallback: ctrl.conformal_fallback_active,
         visit_probs: visit_probs_out,
         action_qs,
-        root_value: fin.top1_q,
+        root_value: Some(fin.top1_q),
+    })
+}
+
+// The development-only response has a null value. Clients must opt in.
+fn proof_only_enabled() -> bool {
+    std::env::var_os("QUARTZ_DEV_CERTIFIED_DEFENSE").as_deref() == Some(std::ffi::OsStr::new("1"))
+}
+
+/// Called only after ruling out every own legal immediate win. A legal
+/// singleton threat is then the sole move preventing immediate defeat.
+/// A singleton policy certificate carries no root value or visit evidence.
+fn certified_defense<G: GameState>(root: &G, clock: TacticalClock) -> Option<SearchRunStats166> {
+    if clock.global_stop(SIEVE_GUARD_NS) { return None; }
+    let local = Instant::now();
+    let threats = root.persistent_reply_wins()?;
+    if threats.len() != 1 || root.fast_legal_membership(threats[0]) != Some(true)
+        || clock.reason(local, SIEVE_GUARD_NS).is_some()
+    {
+        return None;
+    }
+    let idx = root.move_to_idx(threats[0]);
+    let ns = clock.start.elapsed().as_nanos() as u64;
+    Some(SearchRunStats166 {
+        chosen_idx: idx, total_wall_ns: ns,
+        prefetch0_ns: 0, block0_ns: 0, mandatory_block0_overrun: false,
+        deadline_miss: !clock.virtual_mode && ns > clock.budget_ns,
+        observer_ns: 0, blocks: 0, sims_total: 0, focus_blocks: 0,
+        gpu_blocks: 0, optional_skipped: 0, late_dropped: 0, early_stopped: true,
+        conformal_fallback: false, visit_probs: vec![(idx, 1.0)],
+        action_qs: vec![], root_value: None,
     })
 }
 
@@ -3217,6 +3258,18 @@ fn sieve_scan173<G: GameState>(
     if clock.global_stop(250_000) {
         *reason = "request_guard";
         return None;
+    }
+    if let Some(wins) = root_state.persistent_reply_wins() {
+        let safe: Vec<usize> = edges.iter().enumerate().filter_map(|(i, e)| {
+            (wins.is_empty() || (wins.len() == 1 && wins[0] == e.mv)
+                || root_state.is_winning_move(e.mv)).then_some(i)
+        }).collect();
+        if let Some(stop) = clock.reason(t_sieve, SIEVE_GUARD_NS) {
+            *reason = stop;
+            return None;
+        }
+        *reason = if safe.is_empty() { "all_refuted" } else { "no_pruning" };
+        return (!safe.is_empty() && safe.len() < n_edges).then_some(safe);
     }
     let probe_a = n_edges - 1;
     let probe_b = (n_edges - 1) / 2; // strictly < probe_a for all n_edges >= 2
@@ -3612,7 +3665,11 @@ fn run_selfplay_lane<G: GameState>(
             let steps_left = (total_len - 1 - idx) as i32;
             let disc = 0.95f32.powi(steps_left);
             let z_player = term_val_p1 * (player as f32);
-            let td_val = 0.65 * disc * z_player + 0.35 * rv;
+            let td_val = match rv {
+                Some(v) => 0.65 * disc * z_player + 0.35 * v,
+                None if s.is_terminal() => disc * z_player,
+                None => continue, // No value evidence for an unfinished forced position.
+            };
             println!("{}", json!({
                 "lane": lane,
                 "game_id": g,
@@ -4485,7 +4542,7 @@ fn run_rapfi_search170(
             optional_skipped: 0, late_dropped: 0,
             early_stopped: true, conformal_fallback: false,
             visit_probs: chosen.into_iter().map(|i| (i, 1.0)).collect(),
-            action_qs: vec![], root_value: 0.0,
+            action_qs: vec![], root_value: Some(0.0),
         };
     }
     let budget_ns = budget_us.saturating_mul(1000).max(50_000);
@@ -4512,8 +4569,13 @@ fn run_rapfi_search170(
                 conformal_fallback: false,
                 visit_probs: vec![(idx, 1.0)],
                 action_qs: vec![(idx, 1.0)],
-                root_value: 1.0,
+                root_value: Some(1.0),
             };
+        }
+        if proof_only_enabled() {
+            if let Some(proof) = certified_defense(root_state, TacticalClock::wall(t_start, budget_ns, true)) {
+                return proof;
+            }
         }
     }
     obs_state.reset_for_root(query_id, root_state.tt_hash(), obs_model.weights_digest, obs_model.lambda_ridge);
@@ -4720,7 +4782,7 @@ fn run_rapfi_search170(
         conformal_fallback: ctrl.conformal_fallback_active,
         visit_probs: visit_probs_out,
         action_qs: vec![],
-        root_value: fin.top1_q,
+        root_value: Some(fin.top1_q),
     }
 }
 

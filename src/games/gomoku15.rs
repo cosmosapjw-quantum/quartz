@@ -931,6 +931,17 @@ impl GameState for Gomoku15 {
         Some(self.moves)
     }
 
+    fn persistent_reply_wins(&self) -> Option<Vec<u16>> {
+        // Exact five overrides black forbidden patterns in Omok. A stone
+        // of the other colour elsewhere cannot change a contiguous run.
+        // Scan all empty cells, including those forbidden to the mover.
+        if self.is_terminal() || !matches!(self.rules, GomokuVariant::Freestyle | GomokuVariant::Omok) {
+            return None;
+        }
+        let other = Self::side_to_val(-self.side);
+        Some((0..N2).filter(|&i| self.would_win(i, other)).map(|i| i as u16).collect())
+    }
+
     fn fast_legal_membership(&self, mv: u16) -> Option<bool> {
         let pos = mv as usize;
         Some(pos < N2 && !self.is_terminal() && self.board[pos] == 0

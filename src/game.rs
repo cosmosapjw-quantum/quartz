@@ -44,6 +44,14 @@ pub trait GameState: Clone + Send + Sync + 'static {
     /// None requests ordinary enumeration, including all variant-specific rules.
     fn fast_legal_membership(&self, _mv: Self::Move) -> Option<bool> { None }
 
+    /// Optional exact set W of immediate wins by the *other* side on the
+    /// current board. For every legal nonwinning placement a, the winning
+    /// replies must be exactly W minus a. Own wins take priority. There must
+    /// be no immediate self-loss or non-full draw. A game with captures,
+    /// obstruction, pass or nonlocal legality changes must decline this
+    /// contract unless it proves the same invariant. Never truncate W.
+    fn persistent_reply_wins(&self) -> Option<Vec<Self::Move>> { None }
+
     /// Uniform policy/value evaluation for the current legal moves. The
     /// default uses `legal_moves()`, while hot games can override this to
     /// fill the policy directly and avoid an intermediate legal-move Vec.
