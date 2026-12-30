@@ -1,0 +1,884 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "status": "DIAGNOSTIC_ONLY",
+  "rc": "44517e397a3cd27f93f0c614133718f95b9cdcc614ba0e9cf6189695d6b1068b",
+  "binary": "4d52572608f149f501e3f5a241020d13dab28ca44bf946096bc4236792a397d6",
+  "rust": "6b6f4e84f40188979bdbeaa260a7ae867d06858e6ce5f11abdbf332df37c1a6e",
+  "harness": "89b7ec8670f81c001939b246dc8f9d4d0ffca58fbdee05f66e9e945aa5c7f469",
+  "gpu": "NVIDIA GeForce RTX 3070 Ti",
+  "torch": "2.11.0+cu128",
+  "requests_sha256": "00ed357ac8db35bb7736d19635a7387b1e475cd0c57db356c6fecf861782a556",
+  "distinct": 66,
+  "events_sha256": "42dc3ba41398a8c33e24dcdb72aa782e84021fc1f04f9f50878c276fd0f74e2d",
+  "all": {
+    "paired_on_minus_off_ns": {
+      "n": 288,
+      "median": -1024.25,
+      "p95": 252952.0,
+      "maximum": 1091137.0
+    },
+    "stages_ns": {
+      "input": {
+        "n": 576,
+        "median": 13726.0,
+        "p95": 20528,
+        "maximum": 60775
+      },
+      "to_formatter": {
+        "n": 576,
+        "median": 6522534.5,
+        "p95": 6869944,
+        "maximum": 8194923
+      },
+      "base_json": {
+        "n": 576,
+        "median": 6928.0,
+        "p95": 10389,
+        "maximum": 31540
+      },
+      "api_and_policy": {
+        "n": 576,
+        "median": 3581.0,
+        "p95": 6643,
+        "maximum": 14527
+      },
+      "stringify": {
+        "n": 576,
+        "median": 9497.5,
+        "p95": 27382,
+        "maximum": 58831
+      },
+      "return_path": {
+        "n": 576,
+        "median": 2885.0,
+        "p95": 5149,
+        "maximum": 16611
+      },
+      "write": {
+        "n": 576,
+        "median": 6357.0,
+        "p95": 12834,
+        "maximum": 541190
+      },
+      "flush": {
+        "n": 576,
+        "median": 80.0,
+        "p95": 260,
+        "maximum": 701
+      },
+      "client_tail": {
+        "n": 576,
+        "median": 23825.0,
+        "p95": 54593,
+        "maximum": 162196
+      }
+    },
+    "reader_before_flush": 2,
+    "total_ns": {
+      "on": {
+        "n": 576,
+        "median": 6591810.0,
+        "p95": 6980322,
+        "maximum": 8287707
+      },
+      "off": {
+        "n": 576,
+        "median": 6596859.5,
+        "p95": 6983318,
+        "maximum": 8650851
+      }
+    },
+    "late": [
+      {
+        "lane": "gravity_connect4",
+        "model": "Combo171",
+        "arm": "quartz_prod",
+        "j": 1,
+        "traced": true,
+        "rtt_ns": 8287707,
+        "parts": {
+          "input": 14507,
+          "to_formatter": 8194923,
+          "base_json": 8305,
+          "api_and_policy": 4599,
+          "stringify": 9708,
+          "return_path": 4118,
+          "write": 9478,
+          "flush": 160,
+          "client_tail": 41909
+        },
+        "server_ns": 8203198,
+        "search_ns": 7925305
+      },
+      {
+        "lane": "hex5",
+        "model": "Combo171",
+        "arm": "fixed",
+        "j": 1,
+        "traced": false,
+        "rtt_ns": 8650851,
+        "parts": null,
+        "server_ns": 8497523,
+        "search_ns": 7830976
+      }
+    ]
+  },
+  "games": {
+    "tictactoe": {
+      "paired_on_minus_off_ns": {
+        "n": 32,
+        "median": 6364.5,
+        "p95": 662013.5,
+        "maximum": 1011452.0
+      },
+      "stages_ns": {
+        "input": {
+          "n": 64,
+          "median": 13125.0,
+          "p95": 20158,
+          "maximum": 60775
+        },
+        "to_formatter": {
+          "n": 64,
+          "median": 3725545.5,
+          "p95": 6216902,
+          "maximum": 6238924
+        },
+        "base_json": {
+          "n": 64,
+          "median": 6326.5,
+          "p95": 8556,
+          "maximum": 14397
+        },
+        "api_and_policy": {
+          "n": 64,
+          "median": 2981.0,
+          "p95": 4188,
+          "maximum": 14527
+        },
+        "stringify": {
+          "n": 64,
+          "median": 8075.0,
+          "p95": 13726,
+          "maximum": 26690
+        },
+        "return_path": {
+          "n": 64,
+          "median": 2410.0,
+          "p95": 3767,
+          "maximum": 4398
+        },
+        "write": {
+          "n": 64,
+          "median": 5395.5,
+          "p95": 9318,
+          "maximum": 51798
+        },
+        "flush": {
+          "n": 64,
+          "median": 80.0,
+          "p95": 180,
+          "maximum": 200
+        },
+        "client_tail": {
+          "n": 64,
+          "median": 19286.0,
+          "p95": 39033,
+          "maximum": 119886
+        }
+      },
+      "reader_before_flush": 0,
+      "total_ns": {
+        "on": {
+          "n": 64,
+          "median": 3800652.0,
+          "p95": 6290732,
+          "maximum": 6389869
+        },
+        "off": {
+          "n": 64,
+          "median": 3827467.0,
+          "p95": 6297985,
+          "maximum": 6396953
+        }
+      },
+      "late": []
+    },
+    "othello6": {
+      "paired_on_minus_off_ns": {
+        "n": 32,
+        "median": -12007.75,
+        "p95": 325574.0,
+        "maximum": 392665.5
+      },
+      "stages_ns": {
+        "input": {
+          "n": 64,
+          "median": 14302.0,
+          "p95": 18645,
+          "maximum": 24636
+        },
+        "to_formatter": {
+          "n": 64,
+          "median": 5989840.0,
+          "p95": 6405098,
+          "maximum": 6506870
+        },
+        "base_json": {
+          "n": 64,
+          "median": 8506.0,
+          "p95": 10810,
+          "maximum": 15218
+        },
+        "api_and_policy": {
+          "n": 64,
+          "median": 3246.5,
+          "p95": 4669,
+          "maximum": 4939
+        },
+        "stringify": {
+          "n": 64,
+          "median": 24591.0,
+          "p95": 30929,
+          "maximum": 37521
+        },
+        "return_path": {
+          "n": 64,
+          "median": 2815.5,
+          "p95": 4118,
+          "maximum": 4488
+        },
+        "write": {
+          "n": 64,
+          "median": 6662.5,
+          "p95": 10530,
+          "maximum": 17253
+        },
+        "flush": {
+          "n": 64,
+          "median": 85.5,
+          "p95": 201,
+          "maximum": 271
+        },
+        "client_tail": {
+          "n": 64,
+          "median": 22828.5,
+          "p95": 140214,
+          "maximum": 162196
+        }
+      },
+      "reader_before_flush": 0,
+      "total_ns": {
+        "on": {
+          "n": 64,
+          "median": 6127519.0,
+          "p95": 6543007,
+          "maximum": 6630312
+        },
+        "off": {
+          "n": 64,
+          "median": 6302339.0,
+          "p95": 6535774,
+          "maximum": 7057728
+        }
+      },
+      "late": []
+    },
+    "othello8": {
+      "paired_on_minus_off_ns": {
+        "n": 32,
+        "median": -13355.5,
+        "p95": 193354.5,
+        "maximum": 308175.0
+      },
+      "stages_ns": {
+        "input": {
+          "n": 64,
+          "median": 13315.5,
+          "p95": 18876,
+          "maximum": 20058
+        },
+        "to_formatter": {
+          "n": 64,
+          "median": 6143179.0,
+          "p95": 6470410,
+          "maximum": 6906283
+        },
+        "base_json": {
+          "n": 64,
+          "median": 8070.0,
+          "p95": 11813,
+          "maximum": 31540
+        },
+        "api_and_policy": {
+          "n": 64,
+          "median": 2710.0,
+          "p95": 4558,
+          "maximum": 7935
+        },
+        "stringify": {
+          "n": 64,
+          "median": 22727.5,
+          "p95": 30507,
+          "maximum": 58831
+        },
+        "return_path": {
+          "n": 64,
+          "median": 2279.5,
+          "p95": 3347,
+          "maximum": 10149
+        },
+        "write": {
+          "n": 64,
+          "median": 5114.0,
+          "p95": 8496,
+          "maximum": 18936
+        },
+        "flush": {
+          "n": 64,
+          "median": 70.0,
+          "p95": 200,
+          "maximum": 491
+        },
+        "client_tail": {
+          "n": 64,
+          "median": 19216.5,
+          "p95": 35016,
+          "maximum": 84089
+        }
+      },
+      "reader_before_flush": 0,
+      "total_ns": {
+        "on": {
+          "n": 64,
+          "median": 6222113.0,
+          "p95": 6608731,
+          "maximum": 7095529
+        },
+        "off": {
+          "n": 64,
+          "median": 6322417.0,
+          "p95": 6633738,
+          "maximum": 6868992
+        }
+      },
+      "late": []
+    },
+    "gravity_connect4": {
+      "paired_on_minus_off_ns": {
+        "n": 32,
+        "median": -20786.75,
+        "p95": 737841.5,
+        "maximum": 1091137.0
+      },
+      "stages_ns": {
+        "input": {
+          "n": 64,
+          "median": 14432.0,
+          "p95": 23935,
+          "maximum": 28584
+        },
+        "to_formatter": {
+          "n": 64,
+          "median": 6300736.0,
+          "p95": 6973218,
+          "maximum": 8194923
+        },
+        "base_json": {
+          "n": 64,
+          "median": 6702.5,
+          "p95": 10990,
+          "maximum": 20529
+        },
+        "api_and_policy": {
+          "n": 64,
+          "median": 3271.5,
+          "p95": 6152,
+          "maximum": 8626
+        },
+        "stringify": {
+          "n": 64,
+          "median": 8085.0,
+          "p95": 15589,
+          "maximum": 26340
+        },
+        "return_path": {
+          "n": 64,
+          "median": 3036.0,
+          "p95": 5540,
+          "maximum": 16611
+        },
+        "write": {
+          "n": 64,
+          "median": 6798.0,
+          "p95": 14558,
+          "maximum": 27021
+        },
+        "flush": {
+          "n": 64,
+          "median": 80.0,
+          "p95": 440,
+          "maximum": 701
+        },
+        "client_tail": {
+          "n": 64,
+          "median": 25984.5,
+          "p95": 65864,
+          "maximum": 155413
+        }
+      },
+      "reader_before_flush": 0,
+      "total_ns": {
+        "on": {
+          "n": 64,
+          "median": 6376443.0,
+          "p95": 7099808,
+          "maximum": 8287707
+        },
+        "off": {
+          "n": 64,
+          "median": 6451345.5,
+          "p95": 6959964,
+          "maximum": 7112832
+        }
+      },
+      "late": [
+        {
+          "lane": "gravity_connect4",
+          "model": "Combo171",
+          "arm": "quartz_prod",
+          "j": 1,
+          "traced": true,
+          "rtt_ns": 8287707,
+          "parts": {
+            "input": 14507,
+            "to_formatter": 8194923,
+            "base_json": 8305,
+            "api_and_policy": 4599,
+            "stringify": 9708,
+            "return_path": 4118,
+            "write": 9478,
+            "flush": 160,
+            "client_tail": 41909
+          },
+          "server_ns": 8203198,
+          "search_ns": 7925305
+        }
+      ]
+    },
+    "hex5": {
+      "paired_on_minus_off_ns": {
+        "n": 32,
+        "median": -6014.0,
+        "p95": 142960.0,
+        "maximum": 184132.5
+      },
+      "stages_ns": {
+        "input": {
+          "n": 64,
+          "median": 15669.5,
+          "p95": 26991,
+          "maximum": 40897
+        },
+        "to_formatter": {
+          "n": 64,
+          "median": 6707498.0,
+          "p95": 6857251,
+          "maximum": 6880765
+        },
+        "base_json": {
+          "n": 64,
+          "median": 6818.0,
+          "p95": 10249,
+          "maximum": 11080
+        },
+        "api_and_policy": {
+          "n": 64,
+          "median": 4574.0,
+          "p95": 6863,
+          "maximum": 9208
+        },
+        "stringify": {
+          "n": 64,
+          "median": 10004.0,
+          "p95": 12915,
+          "maximum": 14698
+        },
+        "return_path": {
+          "n": 64,
+          "median": 3201.0,
+          "p95": 5891,
+          "maximum": 7855
+        },
+        "write": {
+          "n": 64,
+          "median": 7233.5,
+          "p95": 16010,
+          "maximum": 541190
+        },
+        "flush": {
+          "n": 64,
+          "median": 150.0,
+          "p95": 280,
+          "maximum": 391
+        },
+        "client_tail": {
+          "n": 64,
+          "median": 27732.0,
+          "p95": 64071,
+          "maximum": 160283
+        }
+      },
+      "reader_before_flush": 2,
+      "total_ns": {
+        "on": {
+          "n": 64,
+          "median": 6770812.5,
+          "p95": 6952650,
+          "maximum": 6995210
+        },
+        "off": {
+          "n": 64,
+          "median": 6765487.0,
+          "p95": 7184618,
+          "maximum": 8650851
+        }
+      },
+      "late": [
+        {
+          "lane": "hex5",
+          "model": "Combo171",
+          "arm": "fixed",
+          "j": 1,
+          "traced": false,
+          "rtt_ns": 8650851,
+          "parts": null,
+          "server_ns": 8497523,
+          "search_ns": 7830976
+        }
+      ]
+    },
+    "chess": {
+      "paired_on_minus_off_ns": {
+        "n": 32,
+        "median": 3618.75,
+        "p95": 80616.5,
+        "maximum": 87986.0
+      },
+      "stages_ns": {
+        "input": {
+          "n": 64,
+          "median": 12944.0,
+          "p95": 22984,
+          "maximum": 28514
+        },
+        "to_formatter": {
+          "n": 64,
+          "median": 6569447.5,
+          "p95": 6699693,
+          "maximum": 6739178
+        },
+        "base_json": {
+          "n": 64,
+          "median": 7154.0,
+          "p95": 9197,
+          "maximum": 11952
+        },
+        "api_and_policy": {
+          "n": 64,
+          "median": 4929.5,
+          "p95": 6953,
+          "maximum": 8396
+        },
+        "stringify": {
+          "n": 64,
+          "median": 10149.0,
+          "p95": 13075,
+          "maximum": 15940
+        },
+        "return_path": {
+          "n": 64,
+          "median": 3612.0,
+          "p95": 5220,
+          "maximum": 6593
+        },
+        "write": {
+          "n": 64,
+          "median": 8356.0,
+          "p95": 11552,
+          "maximum": 16330
+        },
+        "flush": {
+          "n": 64,
+          "median": 160.0,
+          "p95": 300,
+          "maximum": 401
+        },
+        "client_tail": {
+          "n": 64,
+          "median": 28879.5,
+          "p95": 46939,
+          "maximum": 68519
+        }
+      },
+      "reader_before_flush": 0,
+      "total_ns": {
+        "on": {
+          "n": 64,
+          "median": 6653841.5,
+          "p95": 6797086,
+          "maximum": 6820651
+        },
+        "off": {
+          "n": 64,
+          "median": 6648737.0,
+          "p95": 6773843,
+          "maximum": 6824097
+        }
+      },
+      "late": []
+    },
+    "gomoku7": {
+      "paired_on_minus_off_ns": {
+        "n": 32,
+        "median": 4388.75,
+        "p95": 151926.0,
+        "maximum": 355531.0
+      },
+      "stages_ns": {
+        "input": {
+          "n": 64,
+          "median": 13660.0,
+          "p95": 18996,
+          "maximum": 38763
+        },
+        "to_formatter": {
+          "n": 64,
+          "median": 6777570.0,
+          "p95": 7060053,
+          "maximum": 7210566
+        },
+        "base_json": {
+          "n": 64,
+          "median": 6657.5,
+          "p95": 8406,
+          "maximum": 12614
+        },
+        "api_and_policy": {
+          "n": 64,
+          "median": 3982.5,
+          "p95": 6673,
+          "maximum": 7704
+        },
+        "stringify": {
+          "n": 64,
+          "median": 8511.0,
+          "p95": 12413,
+          "maximum": 13405
+        },
+        "return_path": {
+          "n": 64,
+          "median": 3251.0,
+          "p95": 4779,
+          "maximum": 5621
+        },
+        "write": {
+          "n": 64,
+          "median": 7048.0,
+          "p95": 12113,
+          "maximum": 17303
+        },
+        "flush": {
+          "n": 64,
+          "median": 80.0,
+          "p95": 310,
+          "maximum": 410
+        },
+        "client_tail": {
+          "n": 64,
+          "median": 29525.5,
+          "p95": 51918,
+          "maximum": 55906
+        }
+      },
+      "reader_before_flush": 0,
+      "total_ns": {
+        "on": {
+          "n": 64,
+          "median": 6852571.5,
+          "p95": 7181111,
+          "maximum": 7284726
+        },
+        "off": {
+          "n": 64,
+          "median": 6855707.0,
+          "p95": 7307489,
+          "maximum": 7393711
+        }
+      },
+      "late": []
+    },
+    "gomoku15_omok": {
+      "paired_on_minus_off_ns": {
+        "n": 32,
+        "median": -2805.5,
+        "p95": 104637.5,
+        "maximum": 198238.5
+      },
+      "stages_ns": {
+        "input": {
+          "n": 64,
+          "median": 13680.5,
+          "p95": 17864,
+          "maximum": 24086
+        },
+        "to_formatter": {
+          "n": 64,
+          "median": 6543529.0,
+          "p95": 6726063,
+          "maximum": 6940176
+        },
+        "base_json": {
+          "n": 64,
+          "median": 7158.5,
+          "p95": 10109,
+          "maximum": 10390
+        },
+        "api_and_policy": {
+          "n": 64,
+          "median": 4088.0,
+          "p95": 6101,
+          "maximum": 7244
+        },
+        "stringify": {
+          "n": 64,
+          "median": 8561.0,
+          "p95": 10991,
+          "maximum": 11803
+        },
+        "return_path": {
+          "n": 64,
+          "median": 3361.5,
+          "p95": 5240,
+          "maximum": 6282
+        },
+        "write": {
+          "n": 64,
+          "median": 7213.0,
+          "p95": 12363,
+          "maximum": 14778
+        },
+        "flush": {
+          "n": 64,
+          "median": 80.0,
+          "p95": 271,
+          "maximum": 552
+        },
+        "client_tail": {
+          "n": 64,
+          "median": 29250.5,
+          "p95": 41498,
+          "maximum": 59772
+        }
+      },
+      "reader_before_flush": 0,
+      "total_ns": {
+        "on": {
+          "n": 64,
+          "median": 6625844.0,
+          "p95": 6794031,
+          "maximum": 7034314
+        },
+        "off": {
+          "n": 64,
+          "median": 6637530.5,
+          "p95": 6866678,
+          "maximum": 7048551
+        }
+      },
+      "late": []
+    },
+    "go9_cn": {
+      "paired_on_minus_off_ns": {
+        "n": 32,
+        "median": -13625.5,
+        "p95": 122786.5,
+        "maximum": 196996.5
+      },
+      "stages_ns": {
+        "input": {
+          "n": 64,
+          "median": 12985.0,
+          "p95": 19005,
+          "maximum": 20859
+        },
+        "to_formatter": {
+          "n": 64,
+          "median": 6624722.0,
+          "p95": 6727846,
+          "maximum": 6913687
+        },
+        "base_json": {
+          "n": 64,
+          "median": 5495.5,
+          "p95": 7163,
+          "maximum": 8085
+        },
+        "api_and_policy": {
+          "n": 64,
+          "median": 3231.0,
+          "p95": 5731,
+          "maximum": 7023
+        },
+        "stringify": {
+          "n": 64,
+          "median": 7800.0,
+          "p95": 13516,
+          "maximum": 17052
+        },
+        "return_path": {
+          "n": 64,
+          "median": 2690.0,
+          "p95": 4127,
+          "maximum": 13255
+        },
+        "write": {
+          "n": 64,
+          "median": 5936.5,
+          "p95": 8896,
+          "maximum": 13225
+        },
+        "flush": {
+          "n": 64,
+          "median": 70.0,
+          "p95": 240,
+          "maximum": 461
+        },
+        "client_tail": {
+          "n": 64,
+          "median": 22788.0,
+          "p95": 40256,
+          "maximum": 52149
+        }
+      },
+      "reader_before_flush": 0,
+      "total_ns": {
+        "on": {
+          "n": 64,
+          "median": 6692374.5,
+          "p95": 6829027,
+          "maximum": 6990882
+        },
+        "off": {
+          "n": 64,
+          "median": 6687299.0,
+          "p95": 6908707,
+          "maximum": 7125156
+        }
+      },
+      "late": []
+    }
+  }
+}

@@ -3161,6 +3161,21 @@ fn resolve_prod_controller_mode174(
     Ok(None)
 }
 
+// Development-only side channel. Never add trace fields to the protocol.
+thread_local! {
+    static DEV_RESPONSE_TIMES: std::cell::Cell<Option<[u64; 4]>> = const { std::cell::Cell::new(None) };
+}
+
+#[inline]
+fn dev_response_stamp(slot: usize) {
+    DEV_RESPONSE_TIMES.with(|clock| {
+        if let Some(mut ns) = clock.get() {
+            ns[slot] = crate::mcts::coevol166::mono_now_ns173();
+            clock.set(Some(ns));
+        }
+    });
+}
+
 fn format_shared_move_response174(
     move_val: u64,
     move_str: &str,
@@ -3172,6 +3187,7 @@ fn format_shared_move_response174(
     next_legal_count: usize,
     timing: &RequestTiming110,
 ) -> String {
+    dev_response_stamp(0);
     let mut j = serde_json::json!({
         "move": move_val,
         "chosen_idx": out.chosen_idx,
@@ -3207,6 +3223,7 @@ fn format_shared_move_response174(
         "root_value": out.stats.root_value,
     });
     let request_wall_ns = timing.t_recv.elapsed().as_nanos() as u64;
+    dev_response_stamp(1);
     j["api_version"] = serde_json::json!(SERVER_API_VERSION110);
     j["clock"] = serde_json::json!(if timing.virtual_clock { "virtual" } else { "wall" });
     j["budget_scope"] = serde_json::json!(if timing.scope_request { "request" } else { "search" });
@@ -3221,7 +3238,10 @@ fn format_shared_move_response174(
     if include_visit_probs {
         j["visit_probs"] = serde_json::json!(out.stats.visit_probs);
     }
-    j.to_string()
+    dev_response_stamp(2);
+    let response = j.to_string();
+    dev_response_stamp(3);
+    response
 }
 
 fn parse_shared_timing_params174(
@@ -3990,6 +4010,11 @@ fn mlock_server_vmas_best_effort(max_mib: usize) {
 fn mlock_server_vmas_best_effort(_max_mib: usize) {}
 
 pub fn serve() {
+    let mut dev_trace = std::env::var_os("QUARTZ_DEV_LATENCY_LOG").map(|path| {
+        OpenOptions::new().create_new(true).write(true).open(path)
+            .expect("create fresh dev latency log")
+    });
+    let mut dev_move_seq = 0u64;
     let mut block_log = std::env::var_os("QUARTZ_V12_BLOCK_LOG").map(|path| {
         crate::mcts::coevol166::enable_block_samples();
         std::fs::OpenOptions::new().create_new(true).write(true).open(path)
@@ -4006,6 +4031,9 @@ pub fn serve() {
         let Some(input) = read_stdin_command() else {
             break;
         };
+        if dev_trace.is_some() {
+            DEV_RESPONSE_TIMES.with(|clock| clock.set(Some([0; 4])));
+        }
         let t_recv110 = Instant::now();
         let t_recv_mono_ns173 = crate::mcts::coevol166::mono_now_ns173();
 
@@ -4252,7 +4280,28 @@ pub fn serve() {
             mlock_server_vmas_best_effort(64);
             mlock_moves_done = 0;
         }
-        {
+        if let Some(file) = dev_trace.as_mut() {
+            use crate::mcts::coevol166::mono_now_ns173 as now;
+            let start_write = now();
+            let mut out = io::stdout().lock();
+            let wrote = writeln!(out, "{}", resp).is_ok();
+            let after_write = now();
+            let flushed = out.flush().is_ok();
+            let after_flush = now();
+            drop(out);
+            if matches!(parsed_obj.get("cmd").and_then(|v| v.as_str()), Some("move" | "search")) {
+                dev_move_seq += 1;
+                let marks = DEV_RESPONSE_TIMES.with(|clock| clock.take());
+                let event = serde_json::json!({
+                    "move_seq": dev_move_seq, "read_ns": t_recv_mono_ns173,
+                    "format_ns": marks, "start_write_ns": start_write,
+                    "after_write_ns": after_write, "after_flush_ns": after_flush,
+                    "ok": wrote && flushed, "wire_bytes": resp.len() + 1,
+                    "eligible_for_confirmation": false, "eligible_for_release": false,
+                });
+                writeln!(file, "{}", event).expect("dev latency log write");
+            }
+        } else {
             let mut out = io::stdout().lock();
             let _ = writeln!(out, "{}", resp);
             let _ = out.flush();
