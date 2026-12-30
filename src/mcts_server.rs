@@ -3355,6 +3355,11 @@ fn dispatch_lane_move174<G: GameState>(
             req_eval,
             eval_kind.as_deref(),
             work_deadline_mono_ns,
+            // Only the typed move response preserves the development policy
+            // source. The search alias and non-server paths keep their schema.
+            obj.get("cmd").and_then(|v| v.as_str()) == Some("move")
+                && std::env::var_os("QUARTZ_DEV_CERTIFIED_DEFENSE").as_deref()
+                    == Some(std::ffi::OsStr::new("1")),
         ) {
             Ok(o) => o,
             Err((c, m)) => return server_err_json(c, &m),

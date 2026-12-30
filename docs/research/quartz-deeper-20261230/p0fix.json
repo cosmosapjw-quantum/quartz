@@ -1,0 +1,333 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "base": "b0c0e46f0b09188222a7cd0642c61dcdc4dcc2d2",
+  "p0b": "e34d23e074490b0cede095703d27b284dc288e2fb5790a752616be349c1e9f70",
+  "before": {
+    "src/game.rs": "0324cabf8bdbb924274fd9940d7f30b8bb80f040af0f7d8a8d013227f512589c",
+    "src/games/gomoku15.rs": "d044c49fe106c540da6fc68f949c3a6a08f57edc307d58fb3bed8de9500bd988",
+    "src/mcts/coevol166.rs": "f735b5998088a31f5b71775d6d48b941d58e9309b54a076fd02f1f4275f242db",
+    "src/mcts_server.rs": "9bac2a92c0c462a7618b3ae7fa66d32b99e3160631a684e2a0ecd920a6ce9860"
+  },
+  "after": {
+    "src/game.rs": "0324cabf8bdbb924274fd9940d7f30b8bb80f040af0f7d8a8d013227f512589c",
+    "src/games/gomoku15.rs": "d044c49fe106c540da6fc68f949c3a6a08f57edc307d58fb3bed8de9500bd988",
+    "src/mcts/coevol166.rs": "59005fcaa907e15b0d8d266042de656418befd6845201e9655060dbb19f65460",
+    "src/mcts_server.rs": "5d45544a662523c1a847db6eb1a030a1ff680057085ff36dd3479c6d6ee7e663"
+  },
+  "probe": "082a9e308e9819169ae95971360c653ec06ea9b74da29d73a4eec616c99fe08d",
+  "control": {
+    "binary": "a07a10eb7ee35439baa3ccc5de0e1d371409add05f2d3b57f65677266a780b75",
+    "cases": {
+      "0": {
+        "cli": {
+          "n": 15,
+          "no_value": 0
+        },
+        "move": {
+          "n": 15,
+          "no_value": 0
+        },
+        "search": {
+          "n": 15,
+          "no_value": 0
+        }
+      },
+      "1": {
+        "cli": {
+          "n": 15,
+          "no_value": 15
+        },
+        "move": {
+          "n": 15,
+          "no_value": 15
+        },
+        "search": {
+          "n": 15,
+          "no_value": 15
+        }
+      }
+    }
+  },
+  "runs": {
+    "debug": {
+      "binary": "e3c09457a013d1f388abc8d2c92bd522ab409a2b0a9aa1f7f8c4f660ed2b6784",
+      "cases": {
+        "0": {
+          "cli": {
+            "n": 15,
+            "no_value": 0
+          },
+          "move": {
+            "n": 15,
+            "no_value": 0
+          },
+          "search": {
+            "n": 15,
+            "no_value": 0
+          }
+        },
+        "1": {
+          "cli": {
+            "n": 15,
+            "no_value": 0
+          },
+          "move": {
+            "n": 15,
+            "no_value": 15
+          },
+          "search": {
+            "n": 15,
+            "no_value": 0
+          }
+        }
+      },
+      "panel": {
+        "batches": {
+          "legacy": {
+            "counts": {
+              "counterwin": 8,
+              "defense": 128,
+              "forbidden": 8,
+              "missing_visit": 0,
+              "quiet_or_double": 16
+            },
+            "raw": "8759fa1c0c7f9cbb737d59f3e32badf6b660eec3c498955da0cc9dd26aa7049d"
+          },
+          "proof": {
+            "counts": {
+              "counterwin": 8,
+              "defense": 128,
+              "forbidden": 8,
+              "missing_visit": 0,
+              "quiet_or_double": 16
+            },
+            "raw": "e9f7c8f11e4167eb9e08e0e5b190ba826748b74821bdc99151a0cfefe04634d5"
+          }
+        },
+        "binary": "e3c09457a013d1f388abc8d2c92bd522ab409a2b0a9aa1f7f8c4f660ed2b6784",
+        "eligible_for_confirmation": false,
+        "eligible_for_release": false,
+        "scope": "development_only"
+      },
+      "tests": {
+        "tests": "test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 1015 filtered out",
+        "adapter": "test result: ok. 132 passed; 0 failed; 4 ignored; 0 measured; 898 filtered out",
+        "scope": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1033 filtered out"
+      },
+      "timing": {
+        "binary": "e3c09457a013d1f388abc8d2c92bd522ab409a2b0a9aa1f7f8c4f660ed2b6784",
+        "by_clock": {
+          "virtual": {
+            "n": 50,
+            "p50_rtt_ns": 6297983.0,
+            "p95_rtt_ns": 7687932,
+            "rtt_over": 0,
+            "search_over": 0,
+            "wrong": 0
+          },
+          "wall": {
+            "n": 50,
+            "p50_rtt_ns": 6591365.5,
+            "p95_rtt_ns": 7795666,
+            "rtt_over": 2,
+            "search_over": 0,
+            "wrong": 0
+          }
+        },
+        "exits": {
+          "virtual": {
+            "complete": 50
+          },
+          "wall": {
+            "complete": 50
+          }
+        },
+        "files": {
+          "blocks.jsonl": "98ce18502acfed7958498281f53810c4131e08eb986a3ca0e4ea9d41868a66ed",
+          "requests.json": "a8789c52f92e317e10402e469c175f7568231570c888efb4e928bd7252d6f8cb",
+          "transport.jsonl": "aebac6e1e243999675418e75ec07416e27d0fa234ccc119b794d56f2b79a5e9f"
+        }
+      },
+      "proof": {
+        "binary": "e3c09457a013d1f388abc8d2c92bd522ab409a2b0a9aa1f7f8c4f660ed2b6784",
+        "by_clock": {
+          "virtual": {
+            "n": 50,
+            "p50_rtt_ns": 206339.0,
+            "p95_rtt_ns": 241936,
+            "rtt_over": 0,
+            "search_over": 0,
+            "wrong": 0
+          },
+          "wall": {
+            "n": 50,
+            "p50_rtt_ns": 203604.0,
+            "p95_rtt_ns": 228000,
+            "rtt_over": 0,
+            "search_over": 0,
+            "wrong": 0
+          }
+        },
+        "exits": {
+          "virtual": {
+            "certified_unique_defense": 50
+          },
+          "wall": {
+            "certified_unique_defense": 50
+          }
+        },
+        "files": {
+          "blocks.jsonl": "2c469216266e5dffba8a980a0eb4a08319a7038e20e3ab877385267af819ff0e",
+          "requests.json": "8dec97753d806bcad96bc80a67218eba2911dfa1d29b17c34c13ebe723fff7c8",
+          "transport.jsonl": "0b878ca2875c877ab909fc9c383c76d4bf6ebff510c951e686ba13b670064084"
+        }
+      },
+      "selfplay": {
+        "rows": 32,
+        "finished": false,
+        "sha": "52f8a00db7218aadb8fa5b454539bb1e2efa863e7c08d13290ae70e5dd6da926"
+      }
+    },
+    "release": {
+      "binary": "32242d4bb8fe2999ea631a67bcd1019d4ccc8d926cf2e6c1f1415963596458c2",
+      "cases": {
+        "0": {
+          "cli": {
+            "n": 15,
+            "no_value": 0
+          },
+          "move": {
+            "n": 15,
+            "no_value": 0
+          },
+          "search": {
+            "n": 15,
+            "no_value": 0
+          }
+        },
+        "1": {
+          "cli": {
+            "n": 15,
+            "no_value": 0
+          },
+          "move": {
+            "n": 15,
+            "no_value": 15
+          },
+          "search": {
+            "n": 15,
+            "no_value": 0
+          }
+        }
+      },
+      "panel": {
+        "batches": {
+          "legacy": {
+            "counts": {
+              "counterwin": 8,
+              "defense": 128,
+              "forbidden": 8,
+              "missing_visit": 0,
+              "quiet_or_double": 16
+            },
+            "raw": "9955077694f39c4040305b2740b52183a705d3ff219b5c937afada3c38f56827"
+          },
+          "proof": {
+            "counts": {
+              "counterwin": 8,
+              "defense": 128,
+              "forbidden": 8,
+              "missing_visit": 0,
+              "quiet_or_double": 16
+            },
+            "raw": "a5f6c318a0fd44e4200f5655b21ed824b396beed7beef1aff4955c9bbcd950a8"
+          }
+        },
+        "binary": "32242d4bb8fe2999ea631a67bcd1019d4ccc8d926cf2e6c1f1415963596458c2",
+        "eligible_for_confirmation": false,
+        "eligible_for_release": false,
+        "scope": "development_only"
+      },
+      "tests": {
+        "tests": "test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 1015 filtered out",
+        "adapter": "test result: ok. 132 passed; 0 failed; 4 ignored; 0 measured; 898 filtered out",
+        "scope": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1033 filtered out"
+      },
+      "timing": {
+        "binary": "32242d4bb8fe2999ea631a67bcd1019d4ccc8d926cf2e6c1f1415963596458c2",
+        "by_clock": {
+          "virtual": {
+            "n": 50,
+            "p50_rtt_ns": 451621.5,
+            "p95_rtt_ns": 686654,
+            "rtt_over": 0,
+            "search_over": 0,
+            "wrong": 0
+          },
+          "wall": {
+            "n": 50,
+            "p50_rtt_ns": 453384.5,
+            "p95_rtt_ns": 1331520,
+            "rtt_over": 0,
+            "search_over": 0,
+            "wrong": 0
+          }
+        },
+        "exits": {
+          "virtual": {
+            "complete": 50
+          },
+          "wall": {
+            "complete": 50
+          }
+        },
+        "files": {
+          "blocks.jsonl": "dca6434c68c0b08b33afb393172111738b35eda393fa34bcbecbb7513cdc07ab",
+          "requests.json": "8a403f01bba7b9857d4a3f642e218ec7962fbfdbebeece04846f2e5935ad408e",
+          "transport.jsonl": "40320f3a786fc501a99ce452c9336445722524ffb06bc355755e5983fd1b79f9"
+        }
+      },
+      "proof": {
+        "binary": "32242d4bb8fe2999ea631a67bcd1019d4ccc8d926cf2e6c1f1415963596458c2",
+        "by_clock": {
+          "virtual": {
+            "n": 50,
+            "p50_rtt_ns": 79259.5,
+            "p95_rtt_ns": 157257,
+            "rtt_over": 0,
+            "search_over": 0,
+            "wrong": 0
+          },
+          "wall": {
+            "n": 50,
+            "p50_rtt_ns": 79464.5,
+            "p95_rtt_ns": 162406,
+            "rtt_over": 0,
+            "search_over": 0,
+            "wrong": 0
+          }
+        },
+        "exits": {
+          "virtual": {
+            "certified_unique_defense": 50
+          },
+          "wall": {
+            "certified_unique_defense": 50
+          }
+        },
+        "files": {
+          "blocks.jsonl": "2c469216266e5dffba8a980a0eb4a08319a7038e20e3ab877385267af819ff0e",
+          "requests.json": "188605fb0759de518488cf7e746268a972c93d98f619d06a5f39aa6631dd7e8e",
+          "transport.jsonl": "0f73cfd90a4f8138ad92f567ae2e0a8010294fbd84f4242bd8496a48bf7a7efe"
+        }
+      },
+      "selfplay": {
+        "rows": 32,
+        "finished": false,
+        "sha": "52f8a00db7218aadb8fa5b454539bb1e2efa863e7c08d13290ae70e5dd6da926"
+      }
+    }
+  }
+}

@@ -2277,16 +2277,20 @@ struct TacticalClock {
     budget_ns: u64,
     hard: bool,
     virtual_mode: bool,
+    work_deadline_mono_ns: Option<u64>,
 }
 
 impl TacticalClock {
     fn wall(start: Instant, budget_ns: u64, hard: bool) -> Self {
-        Self { start, budget_ns, hard, virtual_mode: false }
+        Self { start, budget_ns, hard, virtual_mode: false, work_deadline_mono_ns: None }
     }
 
     fn global_stop(self, guard_ns: u64) -> bool {
-        !self.virtual_mode && self.hard &&
-            (self.start.elapsed().as_nanos() as u64).saturating_add(guard_ns) >= self.budget_ns
+        if self.virtual_mode { return false; }
+        self.work_deadline_mono_ns.is_some_and(|deadline| {
+            mono_now_ns173().saturating_add(guard_ns) >= deadline
+        }) || (self.hard && (self.start.elapsed().as_nanos() as u64)
+            .saturating_add(guard_ns) >= self.budget_ns)
     }
 
     fn reason(self, local: Instant, guard_ns: u64) -> Option<&'static str> {
@@ -2451,6 +2455,7 @@ fn run_coevol_search_ex_vclock<G: GameState>(
         vclock,
         None,
         false,
+        false, // Non-server callers always require an ordinary search value.
     )
     .expect("non-required evaluator search cannot fail with evaluator_call_failed")
 }
@@ -2471,6 +2476,7 @@ fn run_coevol_search_ex_vclock_deadline<G: GameState>(
     vclock: Option<VirtualClock174>,
     work_deadline_mono_ns: Option<u64>,
     require_gpu_root: bool,
+    allow_proof_response: bool,
 ) -> Result<SearchRunStats166, (&'static str, String)> {
     let t_start = Instant::now();
     let is_prod = is_prod_ctrl174(ctrl_mode);
@@ -2516,9 +2522,9 @@ fn run_coevol_search_ex_vclock_deadline<G: GameState>(
                 root_value: Some(1.0),
             });
         }
-        let clock = TacticalClock { start: t_start, budget_ns, hard: hard_budget, virtual_mode: vclock.is_some() };
+        let clock = TacticalClock { start: t_start, budget_ns, hard: hard_budget, virtual_mode: vclock.is_some(), work_deadline_mono_ns };
         if let Some(proof) = certified_defense(root_state, clock) {
-            if proof_only_enabled() { return Ok(proof); }
+            if allow_proof_response && !require_gpu_root { return Ok(proof); }
             // Legacy schema still evaluates a real tree. A completed certificate
             // survives a later timeout without manufacturing a value or visits.
             proved_choice = Some(proof.chosen_idx);
@@ -2630,7 +2636,7 @@ fn run_coevol_search_ex_vclock_deadline<G: GameState>(
     let mut raw_per_sim_ns_est = 30_000u64;
     let tracing = BLOCK_SAMPLES.with(|slot| slot.borrow().is_some());
     let mut safe_subset: Option<Vec<usize>> = None;
-    let tactical_clock = TacticalClock { start: t_start, budget_ns, hard: hard_budget, virtual_mode: vclock.is_some() };
+    let tactical_clock = TacticalClock { start: t_start, budget_ns, hard: hard_budget, virtual_mode: vclock.is_some(), work_deadline_mono_ns };
 
     loop {
         let elapsed_ns = if let Some(vc) = vclock {
@@ -3080,11 +3086,6 @@ fn run_coevol_search_ex_vclock_deadline<G: GameState>(
     })
 }
 
-// The development-only response has a null value. Clients must opt in.
-fn proof_only_enabled() -> bool {
-    std::env::var_os("QUARTZ_DEV_CERTIFIED_DEFENSE").as_deref() == Some(std::ffi::OsStr::new("1"))
-}
-
 /// Called only after ruling out every own legal immediate win. A legal
 /// singleton threat is then the sole move preventing immediate defeat.
 /// A singleton policy certificate carries no root value or visit evidence.
@@ -3098,6 +3099,9 @@ fn certified_defense<G: GameState>(root: &G, clock: TacticalClock) -> Option<Sea
         return None;
     }
     let idx = root.move_to_idx(threats[0]);
+    // A move adapter can do work while mapping the index. Check both clocks
+    // again before admitting the certificate.
+    if clock.reason(local, SIEVE_GUARD_NS).is_some() { return None; }
     let ns = clock.start.elapsed().as_nanos() as u64;
     Some(SearchRunStats166 {
         chosen_idx: idx, total_wall_ns: ns,
@@ -3665,11 +3669,8 @@ fn run_selfplay_lane<G: GameState>(
             let steps_left = (total_len - 1 - idx) as i32;
             let disc = 0.95f32.powi(steps_left);
             let z_player = term_val_p1 * (player as f32);
-            let td_val = match rv {
-                Some(v) => 0.65 * disc * z_player + 0.35 * v,
-                None if s.is_terminal() => disc * z_player,
-                None => continue, // No value evidence for an unfinished forced position.
-            };
+            // A proof-only policy has no value and cannot enter this legacy stream.
+            let td_val = 0.65 * disc * z_player + 0.35 * rv.expect("legacy selfplay requires a value");
             println!("{}", json!({
                 "lane": lane,
                 "game_id": g,
@@ -4572,11 +4573,6 @@ fn run_rapfi_search170(
                 root_value: Some(1.0),
             };
         }
-        if proof_only_enabled() {
-            if let Some(proof) = certified_defense(root_state, TacticalClock::wall(t_start, budget_ns, true)) {
-                return proof;
-            }
-        }
     }
     obs_state.reset_for_root(query_id, root_state.tt_hash(), obs_model.weights_digest, obs_model.lambda_ridge);
     let mut ctrl = ControllerState166::new(ctrl_mode, budget_ns, 0);
@@ -5411,6 +5407,7 @@ impl ServerProdRuntime174 {
         req_require_eval: Option<bool>,
         requested_eval_kind: Option<&str>,
         work_deadline_mono_ns: Option<u64>,
+        allow_proof_response: bool,
     ) -> Result<ServerSearchOutcome174, (&'static str, String)> {
         let need_eval = req_require_eval.unwrap_or(self.require_evaluator)
             || matches!(requested_eval_kind, Some("gpu" | "nn" | "rapfi"));
@@ -5440,6 +5437,7 @@ impl ServerProdRuntime174 {
                 vclock,
                 work_deadline_mono_ns,
                 need_eval,
+                allow_proof_response,
             )?;
             return Ok(ServerSearchOutcome174 {
                 chosen_idx: stats.chosen_idx,
@@ -5483,6 +5481,7 @@ impl ServerProdRuntime174 {
             vclock,
             work_deadline_mono_ns,
             false,
+            allow_proof_response,
         )?;
         Ok(ServerSearchOutcome174 {
             chosen_idx: stats.chosen_idx,
@@ -5910,6 +5909,37 @@ mod origin170_tests {
     }
 
     #[test]
+    fn proof_scope_and_absolute_work_deadline() {
+        let g = Gomoku15::from_opening_moves(GomokuVariant::Freestyle, &[109, 110, 0, 111, 2, 112, 4, 113]).unwrap();
+        let expired = TacticalClock {
+            work_deadline_mono_ns: Some(0),
+            ..TacticalClock::wall(Instant::now(), u64::MAX, true)
+        };
+        assert!(expired.global_stop(0));
+        assert!(certified_defense(&g, expired).is_none());
+        let virtual_clock = TacticalClock { virtual_mode: true, ..expired };
+        assert_eq!(certified_defense(&g, virtual_clock).unwrap().chosen_idx, 114);
+        let model = ObserverModel166::stat();
+        let mut state = ObserverState166::new(0, 0, 0, &model);
+        let gpu = BatchedGpuEval::new_cpu_only("gomoku15", 173);
+        let vc = VirtualClock174 { step_ns: 500_000, max_blocks: 2 };
+        let legacy = run_coevol_search_ex_vclock(
+            &g, 8, 8_000, ControllerMode166::QuartzProd, &model,
+            &mut state, &gpu, 1, 173, false, true, Some(vc));
+        assert!(legacy.root_value.is_some() && legacy.blocks > 0);
+        assert_eq!(legacy.chosen_idx, 114);
+        let only = run_coevol_search_ex_vclock_deadline(
+            &g, 8, 8_000, ControllerMode166::QuartzProd, &model,
+            &mut state, &gpu, 2, 173, false, true, Some(vc), None, false, true).unwrap();
+        assert!(only.root_value.is_none() && only.blocks == 0);
+        assert_eq!(only.chosen_idx, 114);
+        let timed_out = run_coevol_search_ex_vclock_deadline(
+            &g, 8, 8_000, ControllerMode166::QuartzProd, &model,
+            &mut state, &gpu, 3, 173, false, true, None, Some(0), false, true).unwrap();
+        assert!(timed_out.root_value.is_some() && timed_out.blocks > 0);
+    }
+
+    #[test]
     fn tactical_virtual_clock_is_independent_of_both_wall_limits() {
         let stale = Instant::now() - std::time::Duration::from_millis(20);
         let wall = TacticalClock::wall(stale, 8_000_000, true);
@@ -6134,7 +6164,7 @@ mod origin170_tests {
 
         let r_prod = run_coevol_search_ex_vclock_deadline(
             &s, 0, 25_000, ControllerMode166::QuartzProd, &model, &mut st, &gpu,
-            1, 173, false, true, None, None, false,
+            1, 173, false, true, None, None, false, false,
         ).expect("QuartzProd wall-clock search must succeed");
         assert!(
             r_prod.blocks > 64 && r_prod.blocks <= 256,
@@ -6149,7 +6179,7 @@ mod origin170_tests {
 
         let r_fixed = run_coevol_search_ex_vclock_deadline(
             &s, 0, 25_000, ControllerMode166::FixedV5Eb, &model, &mut st, &gpu,
-            2, 173, false, true, None, None, false,
+            2, 173, false, true, None, None, false, false,
         ).expect("FixedV5Eb wall-clock search must succeed");
         assert!(
             r_fixed.blocks <= 64,
@@ -6160,7 +6190,7 @@ mod origin170_tests {
         let vc = VirtualClock174 { step_ns: 500_000, max_blocks: 6 };
         let r_vc = run_coevol_search_ex_vclock_deadline(
             &s, 0, 8_000, ControllerMode166::QuartzProd, &model, &mut st, &gpu,
-            3, 173, false, true, Some(vc), None, false,
+            3, 173, false, true, Some(vc), None, false, false,
         ).expect("QuartzProd virtual-clock search must succeed");
         assert_eq!(r_vc.blocks, 6);
         assert_eq!(r_vc.sims_total, 96);
