@@ -32,14 +32,15 @@ def stats(values):
     return dict(n=len(xs), median=median(xs), p95=xs[math.ceil(19*len(xs)/20)-1], maximum=xs[-1])
 
 
-def one_lane(out, model, shared, idx, lane, li, pass_id, inv, stream):
+def one_lane(out, model, shared, idx, lane, li, pass_id, inv, stream, *, binaries=None):
     from .arena_adapter import PairedArenaSession
     trace = out / f"{model}-{lane}-{pass_id}.jsonl"
     observer = f"obs_lofgo_no_{d.GAMES[lane]}_plastic_ctm.bin"
     tracing = (idx + li + pass_id) % 2
     env = [{}, {}]
     env[tracing] = {"QUARTZ_DEV_LATENCY_LOG": str(trace)}
-    sess = PairedArenaSession(lane=lane, rc_bin=d.BUILT, ref_bin=d.BUILT, ref_protocol="v13",
+    rc, ref = (d.BUILT, d.BUILT) if binaries is None else binaries
+    sess = PairedArenaSession(lane=lane, rc_bin=rc, ref_bin=ref, ref_protocol="v13",
                               rc_env=env[0], ref_env=env[1], warmup_requests=0,
                               ckpt_path=d.ASSETS / "models" / d.MODELS[model],
                               obs_path=d.ASSETS / "observers" / observer, shared_model=shared)
