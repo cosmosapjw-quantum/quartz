@@ -19,11 +19,11 @@ VERSIONS = ("before", "after")
 def main():
     work = d.OUT / "deeper"
     stage = sys.argv[1]
-    d.require(stage in ("A", "B"), "stage")
+    d.require(stage in ("A", "B", "C"), "stage")
     paths = (
         d.BUILT,
         work
-        / ("rustbuild" if stage == "A" else "adapter-final-build")
+        / {"A": "rustbuild", "B": "adapter-final-build", "C": "guard-build"}[stage]
         / "release/mcts_demo",
     )
     hashes = list(map(d.digest, paths))
@@ -50,7 +50,7 @@ def main():
         ),
         "assets",
     )
-    root = work / "p0wall"
+    root = work / ("guard" if stage == "C" else "p0wall")
     root.mkdir(exist_ok=True)
     out = Path(tempfile.mkdtemp(dir=root))
     print(out, flush=True)
