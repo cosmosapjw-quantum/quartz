@@ -2256,6 +2256,45 @@ struct BlockSample {
     top_after: usize,
     value_before: f32,
     value_after: f32,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    tactical: Option<TacticalSample>,
+}
+
+#[derive(serde::Serialize)]
+struct TacticalSample {
+    start_ns: u64,
+    cost_ns: u64,
+    exit: &'static str,
+    complete_subset_size: Option<usize>,
+}
+
+const TACTICAL_CAP_NS: u64 = 1_200_000;
+const SIEVE_GUARD_NS: u64 = 220_000;
+
+#[derive(Clone, Copy)]
+struct TacticalClock {
+    start: Instant,
+    budget_ns: u64,
+    hard: bool,
+    virtual_mode: bool,
+}
+
+impl TacticalClock {
+    fn wall(start: Instant, budget_ns: u64, hard: bool) -> Self {
+        Self { start, budget_ns, hard, virtual_mode: false }
+    }
+
+    fn global_stop(self, guard_ns: u64) -> bool {
+        !self.virtual_mode && self.hard &&
+            (self.start.elapsed().as_nanos() as u64).saturating_add(guard_ns) >= self.budget_ns
+    }
+
+    fn reason(self, local: Instant, guard_ns: u64) -> Option<&'static str> {
+        if self.virtual_mode { return None; }
+        if self.global_stop(guard_ns) { return Some("request_guard"); }
+        if local.elapsed().as_nanos() >= TACTICAL_CAP_NS as u128 { return Some("local_cap"); }
+        None
+    }
 }
 
 thread_local! {
@@ -2583,6 +2622,7 @@ fn run_coevol_search_ex_vclock_deadline<G: GameState>(
     let mut raw_per_sim_ns_est = 30_000u64;
     let tracing = BLOCK_SAMPLES.with(|slot| slot.borrow().is_some());
     let mut safe_subset: Option<Vec<usize>> = None;
+    let tactical_clock = TacticalClock { start: t_start, budget_ns, hard: hard_budget, virtual_mode: vclock.is_some() };
 
     loop {
         let elapsed_ns = if let Some(vc) = vclock {
@@ -2714,6 +2754,13 @@ fn run_coevol_search_ex_vclock_deadline<G: GameState>(
             180_000
         };
         let sim_guard = per_sim_ns_est.saturating_mul(2).saturating_add(sim_pad);
+        // Observer/selection work after the previous admission may consume the
+        // remaining allowance. Recheck before any optional simulated move.
+        if is_guarded && ((t_start.elapsed().as_nanos() as u64).saturating_add(sim_guard) >= budget_ns
+            || work_deadline_mono_ns.is_some_and(|d| mono_now_ns173().saturating_add(sim_guard) >= d))
+        {
+            break;
+        }
         let mut sims_done_this_blk = block_sims;
         match action {
             ComputeAction166::Stop => {
@@ -2738,7 +2785,11 @@ fn run_coevol_search_ex_vclock_deadline<G: GameState>(
                 } else if hard_budget && vclock.is_none() {
                     let (d, n) = run_block_guarded_min(
                         &engine, root_state, eval_arc.as_ref(), block_sims, None,
-                        t_start, budget_ns, sim_guard, 2,
+                        t_start, budget_ns,
+                        // Keep the existing tactical cap available when admitting
+                        // discretionary simulations in the mandatory first block.
+                        if is_prod { sim_guard.max(TACTICAL_CAP_NS + SIEVE_GUARD_NS) } else { sim_guard },
+                        2,
                     );
                     mean_depth = d;
                     sims_done_this_blk = n;
@@ -2916,6 +2967,7 @@ fn run_coevol_search_ex_vclock_deadline<G: GameState>(
                 top_after: snap_after.best_move_id,
                 value_before: snap_now.top1_q,
                 value_after: snap_after.top1_q,
+                tactical: None,
             };
             BLOCK_SAMPLES.with(|slot| slot.borrow_mut().as_mut().unwrap().push(sample));
         }
@@ -2945,9 +2997,8 @@ fn run_coevol_search_ex_vclock_deadline<G: GameState>(
             safe_subset = sieve_root_1ply_losses173(
                 &engine,
                 root_state,
-                t_start,
-                if vclock.is_some() { u64::MAX / 2 } else { budget_ns },
-                hard_budget && vclock.is_none(),
+                tactical_clock,
+                tracing,
             );
             if let Some(ref safe_idxs) = safe_subset {
                 if safe_idxs.len() == 1 {
@@ -2985,9 +3036,7 @@ fn run_coevol_search_ex_vclock_deadline<G: GameState>(
             &engine,
             root_state,
             fin.best_idx,
-            t_start,
-            if vclock.is_some() { u64::MAX / 2 } else { budget_ns },
-            hard_budget && vclock.is_none(),
+            tactical_clock,
         );
         (root_state.move_to_idx(edges[safe_edge_idx].mv), fin.visit_shares)
     } else {
@@ -3075,9 +3124,7 @@ fn tactical_safe_veto173<G: GameState>(
     engine: &MctsEngine<G>,
     root_state: &G,
     selected_idx: usize,
-    t_start: Instant,
-    budget_ns: u64,
-    hard_budget: bool,
+    clock: TacticalClock,
 ) -> usize {
     let edges = engine.root.read_edges();
     if edges.is_empty() || selected_idx >= edges.len() {
@@ -3085,14 +3132,22 @@ fn tactical_safe_veto173<G: GameState>(
     }
     let fast_guard_ns = 80_000u64;
     let scan_guard_ns = 90_000u64;
-    let veto_cap_ns = 1_200_000u64;
-    if hard_budget && (t_start.elapsed().as_nanos() as u64).saturating_add(fast_guard_ns) >= budget_ns {
+    if clock.global_stop(fast_guard_ns) {
         return selected_idx;
     }
     let t_veto = Instant::now();
     let Some(mut killer) = opponent_winning_reply173(root_state, edges[selected_idx].mv, None) else {
         return selected_idx;
     };
+    // The reply is only a hint. A candidate must be a legal root edge and
+    // independently pass the complete refutation test. Retain ranking whenever
+    // the regular scan finishes within budget.
+    let emergency = if clock.hard && !clock.virtual_mode && clock.reason(t_veto, scan_guard_ns).is_none() {
+        edges.iter().position(|e| e.mv == killer).filter(|&i| {
+            i != selected_idx && opponent_winning_reply173(root_state, edges[i].mv, None).is_none()
+                && clock.reason(t_veto, scan_guard_ns).is_none()
+        })
+    } else { None };
     let mut ranked: Vec<(usize, u32, f32, f32)> = edges
         .iter()
         .enumerate()
@@ -3107,14 +3162,13 @@ fn tactical_safe_veto173<G: GameState>(
         if idx == selected_idx {
             continue;
         }
-        if (t_veto.elapsed().as_nanos() as u64) >= veto_cap_ns {
-            break;
+        if clock.reason(t_veto, scan_guard_ns).is_some() {
+            return emergency.unwrap_or(selected_idx);
         }
-        if hard_budget && (t_start.elapsed().as_nanos() as u64).saturating_add(scan_guard_ns) >= budget_ns {
-            break;
-        }
+        if emergency == Some(idx) { return idx; }
         match opponent_winning_reply173(root_state, edges[idx].mv, Some(killer)) {
-            None => return idx,
+            None if clock.reason(t_veto, scan_guard_ns).is_none() => return idx,
+            None => return emergency.unwrap_or(selected_idx),
             Some(r2) => killer = r2,
         }
     }
@@ -3129,21 +3183,43 @@ fn tactical_safe_veto173<G: GameState>(
 fn sieve_root_1ply_losses173<G: GameState>(
     engine: &MctsEngine<G>,
     root_state: &G,
-    t_start: Instant,
-    budget_ns: u64,
-    hard_budget: bool,
+    clock: TacticalClock,
+    trace: bool,
+) -> Option<Vec<usize>> {
+    let local = Instant::now();
+    let mut reason = "no_subset";
+    let result = sieve_scan173(engine, root_state, clock, local, &mut reason);
+    if trace {
+        let sample = TacticalSample {
+            start_ns: local.duration_since(clock.start).as_nanos() as u64,
+            cost_ns: local.elapsed().as_nanos() as u64,
+            exit: if result.is_some() { "complete" } else { reason },
+            complete_subset_size: result.as_ref().map(Vec::len),
+        };
+        BLOCK_SAMPLES.with(|slot| {
+            if let Some(block) = slot.borrow_mut().as_mut().and_then(|v| v.last_mut()) {
+                block.tactical = Some(sample);
+            }
+        });
+    }
+    result
+}
+
+fn sieve_scan173<G: GameState>(
+    engine: &MctsEngine<G>, root_state: &G, clock: TacticalClock,
+    t_sieve: Instant, reason: &mut &'static str,
 ) -> Option<Vec<usize>> {
     let edges = engine.root.read_edges();
     let n_edges = edges.len();
     if n_edges < 2 {
         return None;
     }
-    if hard_budget && (t_start.elapsed().as_nanos() as u64).saturating_add(250_000) >= budget_ns {
+    if clock.global_stop(250_000) {
+        *reason = "request_guard";
         return None;
     }
     let probe_a = n_edges - 1;
     let probe_b = (n_edges - 1) / 2; // strictly < probe_a for all n_edges >= 2
-    let t_sieve = Instant::now();
     let rep_a = opponent_winning_reply173(root_state, edges[probe_a].mv, None);
     let (mut killer, rep_b_checked) = if let Some(ka) = rep_a {
         (ka, None)
@@ -3155,8 +3231,6 @@ fn sieve_root_1ply_losses173<G: GameState>(
         }
     };
     let max_safe = if n_edges > 32 { 16 } else { n_edges - 1 };
-    let sieve_cap_ns = 1_200_000u64;
-    let scan_guard_ns = 220_000u64;
     let mut safe_indices = Vec::with_capacity(max_safe.min(n_edges) + 1);
     for idx in 0..n_edges {
         if idx == probe_a {
@@ -3179,10 +3253,8 @@ fn sieve_root_1ply_losses173<G: GameState>(
                 continue;
             }
         }
-        if (t_sieve.elapsed().as_nanos() as u64) >= sieve_cap_ns {
-            return None;
-        }
-        if hard_budget && (t_start.elapsed().as_nanos() as u64).saturating_add(scan_guard_ns) >= budget_ns {
+        if let Some(stop) = clock.reason(t_sieve, SIEVE_GUARD_NS) {
+            *reason = stop;
             return None;
         }
         match opponent_winning_reply173(root_state, edges[idx].mv, Some(killer)) {
@@ -3194,6 +3266,10 @@ fn sieve_root_1ply_losses173<G: GameState>(
             }
             Some(r2) => killer = r2,
         }
+    }
+    if let Some(stop) = clock.reason(t_sieve, SIEVE_GUARD_NS) {
+        *reason = stop;
+        return None;
     }
     if safe_indices.is_empty() || safe_indices.len() >= n_edges {
         None
@@ -4592,7 +4668,7 @@ fn run_rapfi_search170(
             prev_snap = Some(snap_now);
         }
         if was_block0 && is_prod {
-            safe_subset = sieve_root_1ply_losses173(&engine, root_state, t_start, budget_ns, true);
+            safe_subset = sieve_root_1ply_losses173(&engine, root_state, TacticalClock::wall(t_start, budget_ns, true), false);
             if let Some(ref safe_idxs) = safe_subset {
                 if safe_idxs.len() == 1 {
                     let only_idx = safe_idxs[0];
@@ -4620,7 +4696,7 @@ fn run_rapfi_search170(
         let (best_safe, safe_probs) = select_best_safe_edge173(&engine, root_state, safe_idxs);
         (root_state.move_to_idx(edges[best_safe].mv), safe_probs)
     } else if is_prod && !edges.is_empty() {
-        let safe_idx = tactical_safe_veto173(&engine, root_state, fin.best_idx, t_start, budget_ns, true);
+        let safe_idx = tactical_safe_veto173(&engine, root_state, fin.best_idx, TacticalClock::wall(t_start, budget_ns, true));
         (root_state.move_to_idx(edges[safe_idx].mv), fin.visit_shares)
     } else {
         (fin.best_move_id, fin.visit_shares)
@@ -5772,6 +5848,27 @@ mod origin170_tests {
     }
 
     #[test]
+    fn tactical_virtual_clock_is_independent_of_both_wall_limits() {
+        let stale = Instant::now() - std::time::Duration::from_millis(20);
+        let wall = TacticalClock::wall(stale, 8_000_000, true);
+        assert_eq!(wall.reason(stale, SIEVE_GUARD_NS), Some("request_guard"));
+        assert_eq!(TacticalClock::wall(stale, 8_000_000, false).reason(stale, 0), Some("local_cap"));
+        let virtual_clock = TacticalClock { virtual_mode: true, ..wall };
+        assert_eq!(virtual_clock.reason(stale, SIEVE_GUARD_NS), None);
+        let mut g = Gomoku15::new(GomokuVariant::Freestyle);
+        for mv in [109, 110, 0, 111, 2, 112, 4, 113] { g.apply_move_in_place_no_undo(mv); }
+        let ev: Arc<dyn Evaluator<Gomoku15>> = Arc::new(ShortRollout { max_depth: 4, draw_value: 0., seed: Some(173) });
+        let engine = MctsEngine::new(g.clone(), ev.clone(), MctsConfig::evaluation(1.4));
+        run_block(&engine, &g, ev.as_ref(), 4, None);
+        let mut reason = "";
+        assert_eq!(sieve_scan173(&engine, &g, wall, stale, &mut reason), None);
+        assert_eq!(reason, "request_guard");
+        let safe = sieve_scan173(&engine, &g, virtual_clock, stale, &mut reason).unwrap();
+        assert_eq!(safe.len(), 1);
+        assert_eq!(engine.root.read_edges()[safe[0]].mv, 114);
+    }
+
+    #[test]
     fn quartz_prod_hard_budget_and_game_agnostic_tactical_shield() {
         // 1. Connect4 HardBudget: never early-stops on non-forced root and respects deadline
         let s = Gravity::initial();
@@ -5830,13 +5927,13 @@ mod origin170_tests {
         let eval_c4: Arc<dyn Evaluator<Gravity>> = Arc::new(ShortRollout { max_depth: 6, draw_value: 0.0, seed: Some(173) });
         let eng_q = MctsEngine::new(Gravity::initial(), eval_c4.clone(), MctsConfig::evaluation(1.4));
         let _ = run_block(&eng_q, &Gravity::initial(), eval_c4.as_ref(), 8, None);
-        assert!(sieve_root_1ply_losses173(&eng_q, &Gravity::initial(), Instant::now(), 8_000_000, true).is_none());
+        assert!(sieve_root_1ply_losses173(&eng_q, &Gravity::initial(), TacticalClock::wall(Instant::now(), 8_000_000, true), false).is_none());
 
         // (b) Unique forced block on Gomoku15 -> sieve isolates exactly 1 safe edge (7, 9)
         let eval_g15: Arc<dyn Evaluator<Gomoku15>> = Arc::new(ShortRollout { max_depth: 4, draw_value: 0.0, seed: Some(173) });
         let eng_b = MctsEngine::new(gb.clone(), eval_g15.clone(), MctsConfig::evaluation(1.4));
         let _ = run_block(&eng_b, &gb, eval_g15.as_ref(), 4, None);
-        let s_one = sieve_root_1ply_losses173(&eng_b, &gb, Instant::now(), 8_000_000, true)
+        let s_one = sieve_root_1ply_losses173(&eng_b, &gb, TacticalClock::wall(Instant::now(), 8_000_000, true), false)
             .expect("unique forced defense must be detected by root threat sieve");
         assert_eq!(s_one.len(), 1);
         assert_eq!(gb.move_to_idx(eng_b.root.read_edges()[s_one[0]].mv), (7 * 15 + 9) as usize);
