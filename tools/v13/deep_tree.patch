@@ -1,0 +1,64 @@
+--- a/src/mcts/coevol166.rs
++++ b/src/mcts/coevol166.rs
+@@ -2584,0 +2585,2 @@
++    // Development only. Keep the live root and prove that the suffix used it.
++    let mut tree_probe = None;
+@@ -2593,0 +2596,48 @@
++            // P1-E. Only the private virtual ten-block probe may rendezvous.
++            if ctrl.blocks_done == 2 && vc.max_blocks == 10 && is_prod {
++                if let Some(path) = std::env::var_os("QUARTZ_TREE_PROBE") {
++                    use std::io::{Read, Write};
++                    use std::os::unix::net::UnixStream;
++                    let error = |e: std::io::Error| ("tree_probe_io", e.to_string());
++                    let mut socket = UnixStream::connect(path).map_err(error)?;
++                    let timeout = Some(std::time::Duration::from_secs(5));
++                    socket.set_read_timeout(timeout).map_err(error)?;
++                    socket.set_write_timeout(timeout).map_err(error)?;
++                    let fin = snapshot_root(&engine, root_state);
++                    let edges = engine.root.read_edges();
++                    let (final_move_id, visit_probs_out) = if let Some(ref safe_idxs) = safe_subset {
++                        let (best_safe, safe_probs) = select_best_safe_edge173(&engine, root_state, safe_idxs);
++                        (root_state.move_to_idx(edges[best_safe].mv), safe_probs)
++                    } else if is_prod && !edges.is_empty() {
++                        let safe_edge_idx = tactical_safe_veto173(
++                            &engine,
++                            root_state,
++                            fin.best_idx,
++                            t_start,
++                            if vclock.is_some() { u64::MAX / 2 } else { budget_ns },
++                            hard_budget && vclock.is_none(),
++                        );
++                        (root_state.move_to_idx(edges[safe_edge_idx].mv), fin.visit_shares)
++                    } else {
++                        (fin.best_move_id, fin.visit_shares)
++                    };
++                    let msg = serde_json::json!({
++                        "seed": seed, "blocks": ctrl.blocks_done, "gpu_blocks": gpu_blocks,
++                        "sims_total": fin.n_total, "root_value": fin.top1_q,
++                        "chosen_idx": final_move_id, "visit_probs": visit_probs_out
++                    });
++                    writeln!(socket, "{}", msg).map_err(error)?;
++                    let mut byte = [0u8; 1];
++                    socket.read_exact(&mut byte).map_err(error)?;
++                    let resume = match byte[0] {
++                        b'1' => true,
++                        b'0' => false,
++                        _ => return Err(("tree_probe_invalid", "expected a single 0/1".into())),
++                    };
++                    tree_probe = Some((std::ptr::from_ref(&*engine.root), fin.n_total, resume));
++                    if !resume {
++                        early_stopped = true;
++                        break;
++                    }
++                }
++            }
+@@ -2977,0 +3028,9 @@
++    if let Some((expected_root, prefix_n, resume)) = tree_probe {
++        if !std::ptr::eq(expected_root, std::ptr::from_ref(&*engine.root))
++            || prefix_n != 32
++            || ctrl.blocks_done != if resume { 10 } else { 2 }
++            || engine.root.n_total.load(Ordering::Relaxed) != if resume { 160 } else { 32 }
++        {
++            return Err(("tree_probe_discontinuity", "unexpected root or simulation count".into()));
++        }
++    }
