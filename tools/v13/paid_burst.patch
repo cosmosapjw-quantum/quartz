@@ -1,0 +1,23 @@
+--- a/src/mcts/coevol166.rs
++++ b/src/mcts/coevol166.rs
+@@ -1956 +1956,6 @@
+-            _=>Err("expected a paid bit".into()),
++            b'2'=>{
++                let (v,_)=self.gpu.prefetch_frontier_deadline(state,ply,11,None,0)?;
++                self.taken=true;
++                Ok(Some(v))
++            }
++            _=>Err("expected CPU, leaf or batch".into()),
+@@ -2672 +2677 @@
+-    let paid_path = if is_prod && gpu_avail && vclock.as_ref().is_some_and(|v|v.max_blocks==10)
++    let paid_path = if is_prod && gpu_avail && vclock.as_ref().is_some_and(|v|v.max_blocks==3)
+@@ -2728 +2733 @@
+-            if ctrl.blocks_done == 2 && vc.max_blocks == 10 && is_prod {
++            if ctrl.blocks_done == 2 && (vc.max_blocks == 10 || paid.is_some()) && is_prod {
+@@ -3199,0 +3205 @@
++    let paid_end=if paid.is_some(){3}else{10};
+@@ -3208,2 +3214,2 @@
+-            || ctrl.blocks_done != if resume { 10 } else { 2 }
+-            || engine.root.n_total.load(Ordering::Relaxed) != if resume { 160 } else { 32 }
++            || ctrl.blocks_done != if resume { paid_end } else { 2 }
++            || engine.root.n_total.load(Ordering::Relaxed) != if resume { 16*paid_end } else { 32 }

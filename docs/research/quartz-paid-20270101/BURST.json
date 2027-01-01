@@ -1,0 +1,488 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "meta": {
+    "scope": "development_only",
+    "eligible_for_confirmation": false,
+    "eligible_for_release": false,
+    "binary": "994f5ff990189b0ff05a07405499da77c3d05ba299b353bbe7bbbb17e96f1d79",
+    "baseline": "d46b52639f6ecc89b15cd12a8c7c4fe599c6c06ca5ede8a8d7bab4522a73b2b1",
+    "device": "NVIDIA GeForce RTX 3070 Ti",
+    "source": "0c6bdd732742124ee960d42213e7616fcf5ec1f043521965837af8dc9e0dca36",
+    "panel": "475c97d0525cc99cc2d183e9df413e1474ee5135e0d78a4ad490aefdb640cfab",
+    "size": 8,
+    "models": {
+      "Gen2-174": {
+        "checkpoint": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+        "lanes": {
+          "othello6": {
+            "arrivals": 64,
+            "offers": 64,
+            "observer": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+            "raw": "4362a3147daa697346e7af046d8c6ec9020810ef70c400562ee90d61f69ab504"
+          },
+          "othello8": {
+            "arrivals": 64,
+            "offers": 64,
+            "observer": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+            "raw": "71f097ea45877d861c74faf6b9ba011a47d1a74cc7baebc74970098b4cd93dee"
+          },
+          "gravity_connect4": {
+            "arrivals": 64,
+            "offers": 33,
+            "observer": "df6effff26fb6159207c097d24d8df7b910ba29ccff21d353a377a3d87343901",
+            "raw": "1993646696228f060c135cdaf1c9cc1f323934e7b296a8fdfde4da5bea0d823f"
+          },
+          "hex5": {
+            "arrivals": 64,
+            "offers": 12,
+            "observer": "0bc2a2b433ed588e3549e9c40f7fc78dd66ba7fbe4bdc7f0ac386e6f3dc65855",
+            "raw": "5096a6ecf5e0c32c21da3d6953022212cfdff9879bf3bd4ed41a9d04f70d49e2"
+          },
+          "gomoku7": {
+            "arrivals": 64,
+            "offers": 1,
+            "observer": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+            "raw": "bba3d0ca448a22d8a5aed5ba64037c32c27173bb041907107a2fe1f333d115b4"
+          }
+        }
+      },
+      "Combo171": {
+        "checkpoint": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+        "lanes": {
+          "othello6": {
+            "arrivals": 64,
+            "offers": 64,
+            "observer": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+            "raw": "49188b1ac814d7ba7e4c8ddc314b4e263858ac386e95e3e2b9f7337cd726a510"
+          },
+          "othello8": {
+            "arrivals": 64,
+            "offers": 64,
+            "observer": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+            "raw": "2a27c4b3ad5d6a35c1440bdb81e9782a917f05b9e8f0ce4e9a4f128c60b09d4d"
+          },
+          "gravity_connect4": {
+            "arrivals": 64,
+            "offers": 31,
+            "observer": "df6effff26fb6159207c097d24d8df7b910ba29ccff21d353a377a3d87343901",
+            "raw": "e8bfaefd20243b9090607ae35b2006977af190a4c3e579b4bc15145344ae84b2"
+          },
+          "hex5": {
+            "arrivals": 64,
+            "offers": 10,
+            "observer": "0bc2a2b433ed588e3549e9c40f7fc78dd66ba7fbe4bdc7f0ac386e6f3dc65855",
+            "raw": "bdcc5ce61a26297a66402235872d4f7ae225fd1123999e743d2c23eb252f8786"
+          },
+          "gomoku7": {
+            "arrivals": 64,
+            "offers": 48,
+            "observer": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+            "raw": "ba209663aedee0bf40b4d21c3fe2abddc726d7176ac6fd71e499f4a7b7beedf1"
+          }
+        }
+      }
+    },
+    "peak_mib": 1218.0
+  },
+  "arms": [
+    "cpu",
+    "leaf",
+    "batch"
+  ],
+  "results": {
+    "Gen2-174": {
+      "lanes": {
+        "othello6": [
+          {
+            "loss": 7,
+            "changed": 0,
+            "better": 0,
+            "worse": 0,
+            "calls": 64,
+            "real": 366,
+            "slots": 768,
+            "sims": 3072
+          },
+          {
+            "loss": 7,
+            "changed": 0,
+            "better": 0,
+            "worse": 0,
+            "calls": 128,
+            "real": 430,
+            "slots": 832,
+            "sims": 3072
+          },
+          {
+            "loss": 6,
+            "changed": 1,
+            "better": 1,
+            "worse": 0,
+            "calls": 128,
+            "real": 581,
+            "slots": 1481,
+            "sims": 3072
+          }
+        ],
+        "othello8": [
+          {
+            "loss": 16,
+            "changed": 0,
+            "better": 0,
+            "worse": 0,
+            "calls": 64,
+            "real": 404,
+            "slots": 768,
+            "sims": 3072
+          },
+          {
+            "loss": 16,
+            "changed": 1,
+            "better": 0,
+            "worse": 0,
+            "calls": 128,
+            "real": 468,
+            "slots": 832,
+            "sims": 3072
+          },
+          {
+            "loss": 16,
+            "changed": 3,
+            "better": 0,
+            "worse": 0,
+            "calls": 128,
+            "real": 645,
+            "slots": 1492,
+            "sims": 3072
+          }
+        ],
+        "gravity_connect4": [
+          {
+            "loss": 0,
+            "changed": 0,
+            "better": 0,
+            "worse": 0,
+            "calls": 64,
+            "real": 282,
+            "slots": 768,
+            "sims": 2208
+          },
+          {
+            "loss": 0,
+            "changed": 7,
+            "better": 0,
+            "worse": 0,
+            "calls": 97,
+            "real": 315,
+            "slots": 801,
+            "sims": 2208
+          },
+          {
+            "loss": 0,
+            "changed": 7,
+            "better": 0,
+            "worse": 0,
+            "calls": 97,
+            "real": 377,
+            "slots": 1153,
+            "sims": 2208
+          }
+        ],
+        "hex5": [
+          {
+            "loss": 2,
+            "changed": 0,
+            "better": 0,
+            "worse": 0,
+            "calls": 64,
+            "real": 576,
+            "slots": 768,
+            "sims": 2272
+          },
+          {
+            "loss": 2,
+            "changed": 1,
+            "better": 0,
+            "worse": 0,
+            "calls": 76,
+            "real": 588,
+            "slots": 780,
+            "sims": 2272
+          },
+          {
+            "loss": 2,
+            "changed": 0,
+            "better": 0,
+            "worse": 0,
+            "calls": 76,
+            "real": 634,
+            "slots": 912,
+            "sims": 2272
+          }
+        ],
+        "gomoku7": [
+          {
+            "loss": 1,
+            "changed": 0,
+            "better": 0,
+            "worse": 0,
+            "calls": 64,
+            "real": 576,
+            "slots": 768,
+            "sims": 3008
+          },
+          {
+            "loss": 1,
+            "changed": 0,
+            "better": 0,
+            "worse": 0,
+            "calls": 65,
+            "real": 577,
+            "slots": 769,
+            "sims": 3008
+          },
+          {
+            "loss": 1,
+            "changed": 0,
+            "better": 0,
+            "worse": 0,
+            "calls": 65,
+            "real": 583,
+            "slots": 780,
+            "sims": 3008
+          }
+        ]
+      },
+      "total": [
+        {
+          "loss": 26,
+          "changed": 0,
+          "better": 0,
+          "worse": 0,
+          "calls": 320,
+          "real": 2204,
+          "slots": 3840,
+          "sims": 13632
+        },
+        {
+          "loss": 26,
+          "changed": 9,
+          "better": 0,
+          "worse": 0,
+          "calls": 494,
+          "real": 2378,
+          "slots": 4014,
+          "sims": 13632
+        },
+        {
+          "loss": 25,
+          "changed": 11,
+          "better": 1,
+          "worse": 0,
+          "calls": 494,
+          "real": 2820,
+          "slots": 5818,
+          "sims": 13632
+        }
+      ]
+    },
+    "Combo171": {
+      "lanes": {
+        "othello6": [
+          {
+            "loss": 10,
+            "changed": 0,
+            "better": 0,
+            "worse": 0,
+            "calls": 64,
+            "real": 366,
+            "slots": 768,
+            "sims": 3072
+          },
+          {
+            "loss": 9,
+            "changed": 8,
+            "better": 1,
+            "worse": 0,
+            "calls": 128,
+            "real": 430,
+            "slots": 832,
+            "sims": 3072
+          },
+          {
+            "loss": 9,
+            "changed": 7,
+            "better": 1,
+            "worse": 0,
+            "calls": 128,
+            "real": 592,
+            "slots": 1481,
+            "sims": 3072
+          }
+        ],
+        "othello8": [
+          {
+            "loss": 15,
+            "changed": 0,
+            "better": 0,
+            "worse": 0,
+            "calls": 64,
+            "real": 404,
+            "slots": 768,
+            "sims": 3072
+          },
+          {
+            "loss": 17,
+            "changed": 8,
+            "better": 0,
+            "worse": 1,
+            "calls": 128,
+            "real": 468,
+            "slots": 832,
+            "sims": 3072
+          },
+          {
+            "loss": 17,
+            "changed": 8,
+            "better": 0,
+            "worse": 1,
+            "calls": 128,
+            "real": 657,
+            "slots": 1514,
+            "sims": 3072
+          }
+        ],
+        "gravity_connect4": [
+          {
+            "loss": 0,
+            "changed": 0,
+            "better": 0,
+            "worse": 0,
+            "calls": 64,
+            "real": 282,
+            "slots": 768,
+            "sims": 2208
+          },
+          {
+            "loss": 0,
+            "changed": 4,
+            "better": 0,
+            "worse": 0,
+            "calls": 95,
+            "real": 313,
+            "slots": 799,
+            "sims": 2208
+          },
+          {
+            "loss": 0,
+            "changed": 4,
+            "better": 0,
+            "worse": 0,
+            "calls": 95,
+            "real": 385,
+            "slots": 1140,
+            "sims": 2208
+          }
+        ],
+        "hex5": [
+          {
+            "loss": 6,
+            "changed": 0,
+            "better": 0,
+            "worse": 0,
+            "calls": 64,
+            "real": 576,
+            "slots": 768,
+            "sims": 2272
+          },
+          {
+            "loss": 6,
+            "changed": 1,
+            "better": 0,
+            "worse": 0,
+            "calls": 74,
+            "real": 586,
+            "slots": 778,
+            "sims": 2272
+          },
+          {
+            "loss": 6,
+            "changed": 1,
+            "better": 0,
+            "worse": 0,
+            "calls": 74,
+            "real": 622,
+            "slots": 888,
+            "sims": 2272
+          }
+        ],
+        "gomoku7": [
+          {
+            "loss": 1,
+            "changed": 0,
+            "better": 0,
+            "worse": 0,
+            "calls": 64,
+            "real": 576,
+            "slots": 768,
+            "sims": 3008
+          },
+          {
+            "loss": 1,
+            "changed": 7,
+            "better": 0,
+            "worse": 0,
+            "calls": 112,
+            "real": 624,
+            "slots": 816,
+            "sims": 3008
+          },
+          {
+            "loss": 1,
+            "changed": 8,
+            "better": 0,
+            "worse": 0,
+            "calls": 112,
+            "real": 782,
+            "slots": 1322,
+            "sims": 3008
+          }
+        ]
+      },
+      "total": [
+        {
+          "loss": 32,
+          "changed": 0,
+          "better": 0,
+          "worse": 0,
+          "calls": 320,
+          "real": 2204,
+          "slots": 3840,
+          "sims": 13632
+        },
+        {
+          "loss": 33,
+          "changed": 28,
+          "better": 1,
+          "worse": 1,
+          "calls": 537,
+          "real": 2421,
+          "slots": 4057,
+          "sims": 13632
+        },
+        {
+          "loss": 33,
+          "changed": 28,
+          "better": 1,
+          "worse": 1,
+          "calls": 537,
+          "real": 3038,
+          "slots": 6345,
+          "sims": 13632
+        }
+      ]
+    }
+  }
+}
