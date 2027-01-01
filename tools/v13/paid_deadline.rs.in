@@ -1,0 +1,104 @@
+// This is a fixture template. paid_deadline.py substitutes production Rust methods verbatim.
+#![allow(dead_code)]
+use std::cell::{Cell,RefCell};
+use std::time::Instant;
+
+const START:u64=100_000_000_000;
+thread_local! { static NOW:Cell<u64> = const {Cell::new(START)}; }
+fn mono_now_ns173()->u64 { NOW.get() }
+mod mcts { pub mod coevol166 { pub(crate) use crate::mono_now_ns173; } }
+
+// @FLOOR@
+// @TIMING@
+impl RequestTiming110 {
+    // @DEADLINE@
+}
+// @ADMIT@
+
+trait GameState: Clone {
+    fn legal_moves(&self)->Vec<usize>;
+    fn apply_move(&self, m:usize)->Self;
+    fn is_terminal(&self)->bool {false}
+}
+#[derive(Clone)]
+struct Position(usize);
+impl GameState for Position {
+    fn legal_moves(&self)->Vec<usize>{ (0..self.0).collect() }
+    fn apply_move(&self,_:usize)->Self {Self(self.0-1)}
+}
+struct Ev { policy:Vec<(usize,f32)>, value:f32 }
+struct Cost { tier1_ema_ns:u64, tier12_ema_ns:u64 }
+impl Cost {fn lock(&self)->&Self {self}}
+struct Eval { inner:Option<Cost>, wire:RefCell<Vec<(usize,Option<u64>,u64)>>, fail:usize }
+impl Eval {
+    // @GRACE@
+    // @ESTIMATE@
+    // @STAGE@
+    fn is_cached<G: GameState>(&self,_:&G,_:u16)->bool{false}
+    fn prefetch_frontier_deadline<G:GameState>(&self,root:&G,ply:u16,_:usize,poll:Option<u64>,dl:u64)->Result<(Ev,()),String>{
+        self.eval_state_batch_deadline(&[(root.clone(),ply)],poll,dl)
+    }
+    fn eval_state_batch_deadline<G:GameState>(&self,states:&[(G,u16)],poll:Option<u64>,dl:u64)->Result<(Ev,()),String>{
+        let mut history=self.wire.borrow_mut();
+        history.push((states.len(),poll,dl));
+        if self.fail==history.len(){return Err("induced".into())}
+        Ok((Ev{value:0.0,policy:states[0].0.legal_moves().into_iter().map(|m|(m,1.0)).collect()},()))
+    }
+}
+
+fn timing()-> RequestTiming110 {
+    RequestTiming110{t_recv:Instant::now(),t_recv_mono_ns:START,scope_request:true,virtual_clock:false,reserve_us:1250,budget_us:8000,search_budget_us:6200}
+}
+
+#[test]
+fn request_absolute_and_floor(){
+    let mut s=timing();
+    NOW.set(START+550_000);
+    assert_eq!(s.work_deadline_mono_ns(true),Some(START+6_750_000));
+    assert_eq!(s.work_deadline_mono_ns(false),None);
+    s.virtual_clock=true;
+    assert_eq!(s.work_deadline_mono_ns(true),None);
+    s.virtual_clock=false;
+    s.reserve_us=9000;
+    assert_eq!(s.work_deadline_mono_ns(true),Some(START+50_000));
+    s.scope_request=false;
+    NOW.set(START+2_000_000);
+    assert_eq!(s.work_deadline_mono_ns(true),Some(START+8_200_000));
+}
+
+fn run(n:usize,elapsed:u64,first:u64,fail:usize,expect:usize){
+    let s=timing();
+    NOW.set(START+elapsed);
+    let ev=Eval { inner:Some(Cost{tier1_ema_ns:first,tier12_ema_ns:0}),wire:RefCell::default(),fail };
+    let t=ev.prefetch_stage0_prod(&Position(n),0,6_200_000,s.t_recv,true,s.work_deadline_mono_ns(true),true);
+    let calls=ev.wire.borrow();
+    assert_eq!(calls.len(),expect);
+    assert_eq!(calls[0],(1,Some(START+85_000_000),0));
+    if expect==2 { assert_eq!(calls[1],(12,Some(START+5_650_000),START+5_650_000)); }
+    if fail==1 { assert_eq!(t.unwrap_err().0,"evaluator_call_failed"); }
+    else if fail==2 {assert_eq!(t.unwrap(),(1,0.,1,1));}
+    else { assert_eq!(t.unwrap(),(expect as u32,0.,u32::from(n>11&&expect==1),0)); }
+}
+
+#[test]
+fn broad_root_exact_boundary(){
+    for (elapsed,wires) in [(1_349_999,2),(1_350_000,2),(1_350_001,1),(7_000_000,1)]{
+        run(225,elapsed,200_000,0,wires);
+    }
+    run(225,700_000,600_000,0,1);
+}
+
+#[test]
+fn small_root_and_strict_guard(){
+    run(9,600_000,200_000,0,1);
+    run(24,4_049_999,200_000,0,2);
+    run(24,4_050_000,200_000,0,1);
+    run(24,4_050_001,200_000,0,1);
+    run(25,4_049_999,200_000,0,1);
+}
+
+#[test]
+fn response_errors(){
+    run(225,1_000_000,200_000,1,1);
+    run(225,1_000_000,200_000,2,2);
+}
