@@ -1,0 +1,1383 @@
+{
+ "results": [
+  {
+   "summary": {
+    "automatic_promotion": false,
+    "engine": "c8dde8affa0c92abc19e5c69532546a2226388b1f0900f7087f2749a1e44ff33",
+    "evaluation": 48,
+    "external": true,
+    "fit": {
+     "candidate": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+     "counts": {
+      "clone": 2105,
+      "sf": 208
+     },
+     "eval_seconds": 38.14091144397389,
+     "losses": [
+      3.0682947635650635,
+      3.3262689113616943,
+      3.1222805976867676,
+      3.1568422317504883,
+      2.8248820304870605,
+      3.0191757678985596,
+      2.833150863647461,
+      3.0320096015930176,
+      2.974257469177246,
+      2.9575045108795166,
+      3.037508010864258,
+      3.1572394371032715,
+      3.05257248878479,
+      2.8763813972473145,
+      2.8800809383392334,
+      2.9474892616271973,
+      3.054321527481079,
+      2.9197895526885986,
+      2.968546152114868,
+      2.980076313018799,
+      2.964034080505371,
+      3.18422794342041,
+      2.974905490875244,
+      2.841848611831665,
+      3.023393392562866,
+      2.957777976989746,
+      2.7348921298980713,
+      2.917232036590576,
+      3.0377357006073,
+      2.8814339637756348,
+      2.8947219848632812,
+      2.8861141204833984,
+      2.886042594909668,
+      2.993332624435425,
+      3.270753860473633,
+      2.9765408039093018,
+      3.0199384689331055,
+      2.7853574752807617,
+      3.224965810775757
+     ],
+     "natural": 2313,
+     "order": "e65744773aa5c1b7656d981f4a9aefe70d4c1053efa5b8b0949c97ac3c0e7a62",
+     "parent": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2",
+     "peak": 606522368,
+     "proof": 120,
+     "proof_test": {
+      "mean_neg": 0.006982366554439068,
+      "mean_pos": -0.15015794336795807,
+      "mse": 1.2683559656143188,
+      "order": 4,
+      "sign": 12
+     },
+     "time": 1.842152386001544,
+     "train_seconds": 22.091148606996285
+    },
+    "games": "64e9b1440d3f76b10644add184dfca21f0e7f95183773a5c50f299d18244845d",
+    "generation": 1,
+    "panel": {
+     "anchors": {
+      "incumbent": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2",
+      "initial": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df",
+      "random": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce"
+     },
+     "by_anchor": {
+      "incumbent": {
+       "blocks": 8,
+       "draws": 12,
+       "elo": 43.65778777002725,
+       "elo_boundary": null,
+       "games": 16,
+       "histogram": [
+        0,
+        1,
+        4,
+        3,
+        0
+       ],
+       "losses": 1,
+       "lower_elo": -229.5266495520102,
+       "lower_score": 0.21060847198340538,
+       "risk": 0.002272727272727273,
+       "saturated": false,
+       "score": 0.5625,
+       "upper_elo": 288.0023608392998,
+       "upper_score": 0.8399525215891387,
+       "wins": 3
+      },
+      "initial": {
+       "blocks": 8,
+       "draws": 11,
+       "elo": -65.9240994583969,
+       "elo_boundary": null,
+       "games": 16,
+       "histogram": [
+        0,
+        4,
+        3,
+        1,
+        0
+       ],
+       "losses": 4,
+       "lower_elo": -305.77077483224645,
+       "lower_score": 0.1467705437551724,
+       "risk": 0.002272727272727273,
+       "saturated": false,
+       "score": 0.40625,
+       "upper_elo": 218.28588688426657,
+       "upper_score": 0.7784324265309625,
+       "wins": 1
+      },
+      "random": {
+       "blocks": 8,
+       "draws": 0,
+       "elo": null,
+       "elo_boundary": "positive",
+       "games": 16,
+       "histogram": [
+        0,
+        0,
+        0,
+        0,
+        8
+       ],
+       "losses": 0,
+       "lower_elo": -74.50309167990649,
+       "lower_score": 0.39439517734202534,
+       "risk": 0.002272727272727273,
+       "saturated": true,
+       "score": 1.0,
+       "upper_elo": null,
+       "upper_score": 1.0,
+       "wins": 16
+      }
+     },
+     "candidate": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+     "checkpoint": 1,
+     "crossed": false,
+     "diagnostic": true,
+     "game": "chess",
+     "human_1000": false,
+     "human_elo": null,
+     "panel": {
+      "blocks": 8,
+      "draws": 23,
+      "elo": 112.3306438302777,
+      "elo_boundary": null,
+      "games": 48,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       4,
+       2,
+       0,
+       0,
+       0
+      ],
+      "losses": 5,
+      "lower_elo": -184.50306110619215,
+      "lower_score": 0.2569112110480569,
+      "risk": 0.002272727272727273,
+      "saturated": false,
+      "score": 0.65625,
+      "upper_elo": 326.6297121950439,
+      "upper_score": 0.8676377452609998,
+      "wins": 20
+     },
+     "panel_id": "5dad03e39127f26a3f99c5e82ad024d5904cf311ac990fd2c8ac05d7c11c9f3e",
+     "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+     "receipt": "6b4abf27d3abbacde8e01ece0c82870613d75c9a7d1787be499e8f62c3cd9dff",
+     "registration": "f419c1dde345f97c87fbbb7a78624baf9086b85398ee7d3b8269f9d0386b6703",
+     "rolling": null,
+     "schema": "quartz-panel-v1",
+     "void": false
+    },
+    "training": 32
+   },
+   "plies": 8824,
+   "terminations": {
+    "CHECKMATE": 49,
+    "INSUFFICIENT_MATERIAL": 4,
+    "FIVEFOLD_REPETITION": 25,
+    "STALEMATE": 2
+   },
+   "stockfish": {
+    "-1": 16
+   },
+   "optimizer_steps": 39,
+   "slots": 61,
+   "resume": "a9f19e63c5da48ed110b9affdb9808c1c6a8ee199afe1f97fe0bb8aa8fce9cb1"
+  },
+  {
+   "summary": {
+    "automatic_promotion": false,
+    "engine": "c8dde8affa0c92abc19e5c69532546a2226388b1f0900f7087f2749a1e44ff33",
+    "evaluation": 64,
+    "external": true,
+    "fit": {
+     "candidate": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+     "counts": {
+      "clone": 1641,
+      "sf": 195
+     },
+     "eval_seconds": 39.11484048402053,
+     "losses": [
+      2.7050437927246094,
+      2.679405689239502,
+      2.4636590480804443,
+      2.34712815284729,
+      2.468942403793335,
+      2.5277905464172363,
+      2.368165969848633,
+      2.813828468322754,
+      2.6895666122436523,
+      2.5222418308258057,
+      2.5964369773864746,
+      2.571564197540283,
+      2.595762252807617,
+      2.80598521232605,
+      2.567584276199341,
+      2.4461216926574707,
+      2.4387357234954834,
+      2.816875696182251,
+      2.6895036697387695,
+      2.6065869331359863,
+      2.5635433197021484,
+      2.464618444442749,
+      2.8124208450317383,
+      2.6599485874176025,
+      2.717301607131958,
+      2.704981565475464,
+      2.647538661956787,
+      2.7645182609558105,
+      2.4423258304595947,
+      2.660356044769287,
+      2.9340896606445312
+     ],
+     "natural": 1836,
+     "order": "c50f3dc13a3f5c7a1f08cf3350be67a893e09ce3a213362c21da2fe4ffdbb079",
+     "parent": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+     "peak": 614042112,
+     "proof": 120,
+     "proof_test": {
+      "mean_neg": -0.007581929676234722,
+      "mean_pos": -0.08285151422023773,
+      "mse": 1.1402682065963745,
+      "order": 5,
+      "sign": 12
+     },
+     "time": 1.8823404790018685,
+     "train_seconds": 17.037227182998322
+    },
+    "games": "a8f336ac6af034a1031e46b702b6de910f4ce5d75aa23b17a9a2a7a53d4ee199",
+    "generation": 2,
+    "panel": {
+     "anchors": {
+      "incumbent": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2",
+      "initial": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df",
+      "random": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce"
+     },
+     "by_anchor": {
+      "incumbent": {
+       "blocks": 8,
+       "draws": 5,
+       "elo": 21.743064929037082,
+       "elo_boundary": null,
+       "games": 16,
+       "histogram": [
+        2,
+        1,
+        1,
+        2,
+        2
+       ],
+       "losses": 5,
+       "lower_elo": -475.78290917975676,
+       "lower_score": 0.060720793094784176,
+       "risk": 0.0007575757575757576,
+       "saturated": false,
+       "score": 0.53125,
+       "upper_elo": 508.6247471672939,
+       "upper_score": 0.9492075328740932,
+       "wins": 6
+      },
+      "initial": {
+       "blocks": 8,
+       "draws": 6,
+       "elo": 88.73949984654254,
+       "elo_boundary": null,
+       "games": 16,
+       "histogram": [
+        0,
+        1,
+        3,
+        3,
+        1
+       ],
+       "losses": 3,
+       "lower_elo": -240.83084531006392,
+       "lower_score": 0.19999369211614604,
+       "risk": 0.0007575757575757576,
+       "saturated": false,
+       "score": 0.625,
+       "upper_elo": 494.7167477298577,
+       "upper_score": 0.9452058097792384,
+       "wins": 7
+      },
+      "random": {
+       "blocks": 8,
+       "draws": 1,
+       "elo": 596.5446775337091,
+       "elo_boundary": null,
+       "games": 16,
+       "histogram": [
+        0,
+        0,
+        0,
+        1,
+        7
+       ],
+       "losses": 0,
+       "lower_elo": -121.99066742624147,
+       "lower_score": 0.33131694561629677,
+       "risk": 0.0007575757575757576,
+       "saturated": false,
+       "score": 0.96875,
+       "upper_elo": 2409.49198197321,
+       "upper_score": 0.9999990531751802,
+       "wins": 15
+      }
+     },
+     "candidate": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+     "checkpoint": 2,
+     "crossed": false,
+     "diagnostic": true,
+     "game": "chess",
+     "human_1000": false,
+     "human_elo": null,
+     "panel": {
+      "blocks": 8,
+      "draws": 12,
+      "elo": 154.14035254560687,
+      "elo_boundary": null,
+      "games": 48,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       3,
+       2,
+       1,
+       1,
+       0
+      ],
+      "losses": 8,
+      "lower_elo": -202.20078760525385,
+      "lower_score": 0.23794824190980235,
+      "risk": 0.0007575757575757576,
+      "saturated": false,
+      "score": 0.7083333333333334,
+      "upper_elo": 405.84639942860986,
+      "upper_score": 0.9118342507146004,
+      "wins": 28
+     },
+     "panel_id": "5dad03e39127f26a3f99c5e82ad024d5904cf311ac990fd2c8ac05d7c11c9f3e",
+     "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+     "receipt": "1994d80246c4219980e16e129cf27ed0c88fe417532dbf91fd6b74985d8ff807",
+     "registration": "9b5450d77c0b73a8ce06aac4a97a945e3516cf1bb2b135771027e7c5a702132d",
+     "rolling": {
+      "alias": null,
+      "blocks": 8,
+      "draws": 6,
+      "elo": 190.84850188786498,
+      "elo_boundary": null,
+      "engine": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "games": 16,
+      "histogram": [
+       0,
+       0,
+       3,
+       2,
+       3
+      ],
+      "losses": 1,
+      "lower_elo": -194.10629580577827,
+      "lower_score": 0.24650025383619,
+      "risk": 0.0007575757575757576,
+      "saturated": false,
+      "score": 0.75,
+      "upper_elo": 666.3146343514518,
+      "upper_score": 0.9788681455852062,
+      "wins": 9
+     },
+     "schema": "quartz-panel-v1",
+     "void": false
+    },
+    "training": 32
+   },
+   "plies": 9286,
+   "terminations": {
+    "CHECKMATE": 69,
+    "FIVEFOLD_REPETITION": 15,
+    "INSUFFICIENT_MATERIAL": 9,
+    "STALEMATE": 3
+   },
+   "stockfish": {
+    "-1": 16
+   },
+   "optimizer_steps": 70,
+   "slots": 61,
+   "resume": "2e3c685feb6fc4f6cdd176f09fb41452fac9843ea1978efcd3ebddd56f4e333d"
+  }
+ ],
+ "receipt": "668b08950844b6b30b8b65859724bc22ee2f5f48fe860cda8d5954181b7493cd",
+ "opponent_allowed": true,
+ "ledger": {
+  "anchors": {
+   "incumbent": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2",
+   "initial": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df",
+   "random": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce"
+  },
+  "attempts": [
+   {
+    "candidate": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+    "checkpoint": 1,
+    "openings": [
+     "a7c2d6fe18a940a5ac5279a90c52b68bb63c68e230e1045634def31b64383922",
+     "0c698b7251a08a5060aa5644d165170ba78234589ed5522b76dda96ca0ec82c6",
+     "2790d0bc722b7e743d7175f4406cf7a46080f28d47f7be702d008825f35dcfb6",
+     "0d71093d43962406b846b536fad2e3349fe01849a3f76cc56ca0546c8637dd4f",
+     "dd117564daa9e1cebf9a7d7b9df467889b6a5128faf0cb4b8c3d0e92e8555c9a",
+     "28cea0984660eb3564815f9f8ecdf84ef23651597bf4c9abdb974856501bcc0d",
+     "d511bbc3b45290d823416169542d2444a7017a578ad514960ec420b6e358f06d",
+     "4e09fed93b2a285f2f4f315e261c9eb23696a02718c09c48b4edb17e22b56a1b"
+    ],
+    "rolling": null,
+    "rows": [
+     {
+      "first": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2",
+      "game": "chess",
+      "opening": "a7c2d6fe18a940a5ac5279a90c52b68bb63c68e230e1045634def31b64383922",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     },
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "a7c2d6fe18a940a5ac5279a90c52b68bb63c68e230e1045634def31b64383922",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2"
+     },
+     {
+      "first": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df",
+      "game": "chess",
+      "opening": "a7c2d6fe18a940a5ac5279a90c52b68bb63c68e230e1045634def31b64383922",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     },
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "a7c2d6fe18a940a5ac5279a90c52b68bb63c68e230e1045634def31b64383922",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df"
+     },
+     {
+      "first": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce",
+      "game": "chess",
+      "opening": "a7c2d6fe18a940a5ac5279a90c52b68bb63c68e230e1045634def31b64383922",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     },
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "a7c2d6fe18a940a5ac5279a90c52b68bb63c68e230e1045634def31b64383922",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce"
+     },
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "0c698b7251a08a5060aa5644d165170ba78234589ed5522b76dda96ca0ec82c6",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce"
+     },
+     {
+      "first": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce",
+      "game": "chess",
+      "opening": "0c698b7251a08a5060aa5644d165170ba78234589ed5522b76dda96ca0ec82c6",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     },
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "0c698b7251a08a5060aa5644d165170ba78234589ed5522b76dda96ca0ec82c6",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df"
+     },
+     {
+      "first": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df",
+      "game": "chess",
+      "opening": "0c698b7251a08a5060aa5644d165170ba78234589ed5522b76dda96ca0ec82c6",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     },
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "0c698b7251a08a5060aa5644d165170ba78234589ed5522b76dda96ca0ec82c6",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2"
+     },
+     {
+      "first": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2",
+      "game": "chess",
+      "opening": "0c698b7251a08a5060aa5644d165170ba78234589ed5522b76dda96ca0ec82c6",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     },
+     {
+      "first": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2",
+      "game": "chess",
+      "opening": "2790d0bc722b7e743d7175f4406cf7a46080f28d47f7be702d008825f35dcfb6",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     },
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "2790d0bc722b7e743d7175f4406cf7a46080f28d47f7be702d008825f35dcfb6",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2"
+     },
+     {
+      "first": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df",
+      "game": "chess",
+      "opening": "2790d0bc722b7e743d7175f4406cf7a46080f28d47f7be702d008825f35dcfb6",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     },
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "2790d0bc722b7e743d7175f4406cf7a46080f28d47f7be702d008825f35dcfb6",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df"
+     },
+     {
+      "first": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce",
+      "game": "chess",
+      "opening": "2790d0bc722b7e743d7175f4406cf7a46080f28d47f7be702d008825f35dcfb6",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     },
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "2790d0bc722b7e743d7175f4406cf7a46080f28d47f7be702d008825f35dcfb6",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce"
+     },
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "0d71093d43962406b846b536fad2e3349fe01849a3f76cc56ca0546c8637dd4f",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce"
+     },
+     {
+      "first": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce",
+      "game": "chess",
+      "opening": "0d71093d43962406b846b536fad2e3349fe01849a3f76cc56ca0546c8637dd4f",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     },
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "0d71093d43962406b846b536fad2e3349fe01849a3f76cc56ca0546c8637dd4f",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df"
+     },
+     {
+      "first": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df",
+      "game": "chess",
+      "opening": "0d71093d43962406b846b536fad2e3349fe01849a3f76cc56ca0546c8637dd4f",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     },
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "0d71093d43962406b846b536fad2e3349fe01849a3f76cc56ca0546c8637dd4f",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2"
+     },
+     {
+      "first": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2",
+      "game": "chess",
+      "opening": "0d71093d43962406b846b536fad2e3349fe01849a3f76cc56ca0546c8637dd4f",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     },
+     {
+      "first": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2",
+      "game": "chess",
+      "opening": "dd117564daa9e1cebf9a7d7b9df467889b6a5128faf0cb4b8c3d0e92e8555c9a",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     },
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "dd117564daa9e1cebf9a7d7b9df467889b6a5128faf0cb4b8c3d0e92e8555c9a",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2"
+     },
+     {
+      "first": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df",
+      "game": "chess",
+      "opening": "dd117564daa9e1cebf9a7d7b9df467889b6a5128faf0cb4b8c3d0e92e8555c9a",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     },
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "dd117564daa9e1cebf9a7d7b9df467889b6a5128faf0cb4b8c3d0e92e8555c9a",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df"
+     },
+     {
+      "first": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce",
+      "game": "chess",
+      "opening": "dd117564daa9e1cebf9a7d7b9df467889b6a5128faf0cb4b8c3d0e92e8555c9a",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     },
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "dd117564daa9e1cebf9a7d7b9df467889b6a5128faf0cb4b8c3d0e92e8555c9a",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce"
+     },
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "28cea0984660eb3564815f9f8ecdf84ef23651597bf4c9abdb974856501bcc0d",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce"
+     },
+     {
+      "first": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce",
+      "game": "chess",
+      "opening": "28cea0984660eb3564815f9f8ecdf84ef23651597bf4c9abdb974856501bcc0d",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     },
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "28cea0984660eb3564815f9f8ecdf84ef23651597bf4c9abdb974856501bcc0d",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df"
+     },
+     {
+      "first": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df",
+      "game": "chess",
+      "opening": "28cea0984660eb3564815f9f8ecdf84ef23651597bf4c9abdb974856501bcc0d",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     },
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "28cea0984660eb3564815f9f8ecdf84ef23651597bf4c9abdb974856501bcc0d",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2"
+     },
+     {
+      "first": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2",
+      "game": "chess",
+      "opening": "28cea0984660eb3564815f9f8ecdf84ef23651597bf4c9abdb974856501bcc0d",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     },
+     {
+      "first": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2",
+      "game": "chess",
+      "opening": "d511bbc3b45290d823416169542d2444a7017a578ad514960ec420b6e358f06d",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     },
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "d511bbc3b45290d823416169542d2444a7017a578ad514960ec420b6e358f06d",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2"
+     },
+     {
+      "first": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df",
+      "game": "chess",
+      "opening": "d511bbc3b45290d823416169542d2444a7017a578ad514960ec420b6e358f06d",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     },
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "d511bbc3b45290d823416169542d2444a7017a578ad514960ec420b6e358f06d",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df"
+     },
+     {
+      "first": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce",
+      "game": "chess",
+      "opening": "d511bbc3b45290d823416169542d2444a7017a578ad514960ec420b6e358f06d",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     },
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "d511bbc3b45290d823416169542d2444a7017a578ad514960ec420b6e358f06d",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce"
+     },
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "4e09fed93b2a285f2f4f315e261c9eb23696a02718c09c48b4edb17e22b56a1b",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce"
+     },
+     {
+      "first": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce",
+      "game": "chess",
+      "opening": "4e09fed93b2a285f2f4f315e261c9eb23696a02718c09c48b4edb17e22b56a1b",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     },
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "4e09fed93b2a285f2f4f315e261c9eb23696a02718c09c48b4edb17e22b56a1b",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df"
+     },
+     {
+      "first": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df",
+      "game": "chess",
+      "opening": "4e09fed93b2a285f2f4f315e261c9eb23696a02718c09c48b4edb17e22b56a1b",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     },
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "4e09fed93b2a285f2f4f315e261c9eb23696a02718c09c48b4edb17e22b56a1b",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2"
+     },
+     {
+      "first": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2",
+      "game": "chess",
+      "opening": "4e09fed93b2a285f2f4f315e261c9eb23696a02718c09c48b4edb17e22b56a1b",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     }
+    ]
+   },
+   {
+    "candidate": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+    "checkpoint": 2,
+    "openings": [
+     "584978de6f4de0806d1d7378110051032c6152218988d3d9ebf1398b1cb9c15e",
+     "5c41cbce55e5fc9f245ef35893320e165930f0d40e24e9cfe5c8f377c0650e37",
+     "f076c658d5f7416f3834749cc659f465189fe2af99ef7a296b9feeceb8ad138c",
+     "d37f4956e5e23b76356022d6efa36ca1a43f96184b25afc8ba6cdeb4c21c4625",
+     "1634db2e6b16abb4ba69739f27423463ac54c891fb48c7fea0c935467fd964f9",
+     "6f8f45b88c7d6d2429fc629c7aef5db2c1619d426e600e857c45ac3f0e4a514d",
+     "0202fa005425795986a61f805b25e3e2bf83fdbff0d6899b89aeec3990c89243",
+     "f8e54646bdb14b9807ee42bb49678a8a3826c8ff49d026d8e44f64c8d280dd81"
+    ],
+    "rolling": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+    "rows": [
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "584978de6f4de0806d1d7378110051032c6152218988d3d9ebf1398b1cb9c15e",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "584978de6f4de0806d1d7378110051032c6152218988d3d9ebf1398b1cb9c15e",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     },
+     {
+      "first": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2",
+      "game": "chess",
+      "opening": "584978de6f4de0806d1d7378110051032c6152218988d3d9ebf1398b1cb9c15e",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "584978de6f4de0806d1d7378110051032c6152218988d3d9ebf1398b1cb9c15e",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2"
+     },
+     {
+      "first": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df",
+      "game": "chess",
+      "opening": "584978de6f4de0806d1d7378110051032c6152218988d3d9ebf1398b1cb9c15e",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "584978de6f4de0806d1d7378110051032c6152218988d3d9ebf1398b1cb9c15e",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df"
+     },
+     {
+      "first": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce",
+      "game": "chess",
+      "opening": "584978de6f4de0806d1d7378110051032c6152218988d3d9ebf1398b1cb9c15e",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "584978de6f4de0806d1d7378110051032c6152218988d3d9ebf1398b1cb9c15e",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "5c41cbce55e5fc9f245ef35893320e165930f0d40e24e9cfe5c8f377c0650e37",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce"
+     },
+     {
+      "first": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce",
+      "game": "chess",
+      "opening": "5c41cbce55e5fc9f245ef35893320e165930f0d40e24e9cfe5c8f377c0650e37",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "5c41cbce55e5fc9f245ef35893320e165930f0d40e24e9cfe5c8f377c0650e37",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df"
+     },
+     {
+      "first": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df",
+      "game": "chess",
+      "opening": "5c41cbce55e5fc9f245ef35893320e165930f0d40e24e9cfe5c8f377c0650e37",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "5c41cbce55e5fc9f245ef35893320e165930f0d40e24e9cfe5c8f377c0650e37",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2"
+     },
+     {
+      "first": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2",
+      "game": "chess",
+      "opening": "5c41cbce55e5fc9f245ef35893320e165930f0d40e24e9cfe5c8f377c0650e37",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "5c41cbce55e5fc9f245ef35893320e165930f0d40e24e9cfe5c8f377c0650e37",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     },
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "5c41cbce55e5fc9f245ef35893320e165930f0d40e24e9cfe5c8f377c0650e37",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     },
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "f076c658d5f7416f3834749cc659f465189fe2af99ef7a296b9feeceb8ad138c",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "f076c658d5f7416f3834749cc659f465189fe2af99ef7a296b9feeceb8ad138c",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     },
+     {
+      "first": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2",
+      "game": "chess",
+      "opening": "f076c658d5f7416f3834749cc659f465189fe2af99ef7a296b9feeceb8ad138c",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "f076c658d5f7416f3834749cc659f465189fe2af99ef7a296b9feeceb8ad138c",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2"
+     },
+     {
+      "first": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df",
+      "game": "chess",
+      "opening": "f076c658d5f7416f3834749cc659f465189fe2af99ef7a296b9feeceb8ad138c",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "f076c658d5f7416f3834749cc659f465189fe2af99ef7a296b9feeceb8ad138c",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df"
+     },
+     {
+      "first": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce",
+      "game": "chess",
+      "opening": "f076c658d5f7416f3834749cc659f465189fe2af99ef7a296b9feeceb8ad138c",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "f076c658d5f7416f3834749cc659f465189fe2af99ef7a296b9feeceb8ad138c",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "d37f4956e5e23b76356022d6efa36ca1a43f96184b25afc8ba6cdeb4c21c4625",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce"
+     },
+     {
+      "first": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce",
+      "game": "chess",
+      "opening": "d37f4956e5e23b76356022d6efa36ca1a43f96184b25afc8ba6cdeb4c21c4625",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "d37f4956e5e23b76356022d6efa36ca1a43f96184b25afc8ba6cdeb4c21c4625",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df"
+     },
+     {
+      "first": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df",
+      "game": "chess",
+      "opening": "d37f4956e5e23b76356022d6efa36ca1a43f96184b25afc8ba6cdeb4c21c4625",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "d37f4956e5e23b76356022d6efa36ca1a43f96184b25afc8ba6cdeb4c21c4625",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2"
+     },
+     {
+      "first": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2",
+      "game": "chess",
+      "opening": "d37f4956e5e23b76356022d6efa36ca1a43f96184b25afc8ba6cdeb4c21c4625",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "d37f4956e5e23b76356022d6efa36ca1a43f96184b25afc8ba6cdeb4c21c4625",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     },
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "d37f4956e5e23b76356022d6efa36ca1a43f96184b25afc8ba6cdeb4c21c4625",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     },
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "1634db2e6b16abb4ba69739f27423463ac54c891fb48c7fea0c935467fd964f9",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "1634db2e6b16abb4ba69739f27423463ac54c891fb48c7fea0c935467fd964f9",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     },
+     {
+      "first": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2",
+      "game": "chess",
+      "opening": "1634db2e6b16abb4ba69739f27423463ac54c891fb48c7fea0c935467fd964f9",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "1634db2e6b16abb4ba69739f27423463ac54c891fb48c7fea0c935467fd964f9",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2"
+     },
+     {
+      "first": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df",
+      "game": "chess",
+      "opening": "1634db2e6b16abb4ba69739f27423463ac54c891fb48c7fea0c935467fd964f9",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "1634db2e6b16abb4ba69739f27423463ac54c891fb48c7fea0c935467fd964f9",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df"
+     },
+     {
+      "first": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce",
+      "game": "chess",
+      "opening": "1634db2e6b16abb4ba69739f27423463ac54c891fb48c7fea0c935467fd964f9",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "1634db2e6b16abb4ba69739f27423463ac54c891fb48c7fea0c935467fd964f9",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "6f8f45b88c7d6d2429fc629c7aef5db2c1619d426e600e857c45ac3f0e4a514d",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce"
+     },
+     {
+      "first": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce",
+      "game": "chess",
+      "opening": "6f8f45b88c7d6d2429fc629c7aef5db2c1619d426e600e857c45ac3f0e4a514d",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "6f8f45b88c7d6d2429fc629c7aef5db2c1619d426e600e857c45ac3f0e4a514d",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df"
+     },
+     {
+      "first": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df",
+      "game": "chess",
+      "opening": "6f8f45b88c7d6d2429fc629c7aef5db2c1619d426e600e857c45ac3f0e4a514d",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "6f8f45b88c7d6d2429fc629c7aef5db2c1619d426e600e857c45ac3f0e4a514d",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2"
+     },
+     {
+      "first": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2",
+      "game": "chess",
+      "opening": "6f8f45b88c7d6d2429fc629c7aef5db2c1619d426e600e857c45ac3f0e4a514d",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "6f8f45b88c7d6d2429fc629c7aef5db2c1619d426e600e857c45ac3f0e4a514d",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     },
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "6f8f45b88c7d6d2429fc629c7aef5db2c1619d426e600e857c45ac3f0e4a514d",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     },
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "0202fa005425795986a61f805b25e3e2bf83fdbff0d6899b89aeec3990c89243",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "0202fa005425795986a61f805b25e3e2bf83fdbff0d6899b89aeec3990c89243",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     },
+     {
+      "first": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2",
+      "game": "chess",
+      "opening": "0202fa005425795986a61f805b25e3e2bf83fdbff0d6899b89aeec3990c89243",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "0202fa005425795986a61f805b25e3e2bf83fdbff0d6899b89aeec3990c89243",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2"
+     },
+     {
+      "first": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df",
+      "game": "chess",
+      "opening": "0202fa005425795986a61f805b25e3e2bf83fdbff0d6899b89aeec3990c89243",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "0202fa005425795986a61f805b25e3e2bf83fdbff0d6899b89aeec3990c89243",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df"
+     },
+     {
+      "first": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce",
+      "game": "chess",
+      "opening": "0202fa005425795986a61f805b25e3e2bf83fdbff0d6899b89aeec3990c89243",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "0202fa005425795986a61f805b25e3e2bf83fdbff0d6899b89aeec3990c89243",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "f8e54646bdb14b9807ee42bb49678a8a3826c8ff49d026d8e44f64c8d280dd81",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce"
+     },
+     {
+      "first": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce",
+      "game": "chess",
+      "opening": "f8e54646bdb14b9807ee42bb49678a8a3826c8ff49d026d8e44f64c8d280dd81",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "f8e54646bdb14b9807ee42bb49678a8a3826c8ff49d026d8e44f64c8d280dd81",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df"
+     },
+     {
+      "first": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df",
+      "game": "chess",
+      "opening": "f8e54646bdb14b9807ee42bb49678a8a3826c8ff49d026d8e44f64c8d280dd81",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "f8e54646bdb14b9807ee42bb49678a8a3826c8ff49d026d8e44f64c8d280dd81",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2"
+     },
+     {
+      "first": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2",
+      "game": "chess",
+      "opening": "f8e54646bdb14b9807ee42bb49678a8a3826c8ff49d026d8e44f64c8d280dd81",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.5,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     },
+     {
+      "first": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a",
+      "game": "chess",
+      "opening": "f8e54646bdb14b9807ee42bb49678a8a3826c8ff49d026d8e44f64c8d280dd81",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 1.0,
+      "second": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298"
+     },
+     {
+      "first": "523825759f1ac6a7cf286aca9de2e84b53a3f1c1bdca7f4e9a7167f43c2ce298",
+      "game": "chess",
+      "opening": "f8e54646bdb14b9807ee42bb49678a8a3826c8ff49d026d8e44f64c8d280dd81",
+      "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0",
+      "score_first": 0.0,
+      "second": "b77c1f5a0bc6696d41f98e630a483846b96fec6a3634c41740477e5cf4b4505a"
+     }
+    ]
+   }
+  ],
+  "game": "chess",
+  "protocol": "441fceca57952a4abc8e1524fb6f04c6ae42837a33093f6202711168b33c1ec0"
+ }
+}
