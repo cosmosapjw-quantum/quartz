@@ -1,0 +1,583 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "post_hoc": true,
+  "source": "fde26db6b8ea54ceaf10e6182fcd7b825b88649eacfc5875d9136a2f6b086ea4",
+  "meta": {
+    "scope": "development_only",
+    "eligible_for_confirmation": false,
+    "eligible_for_release": false,
+    "binary": "171b1b651bbeb0c0b8b3086c7472a9df8b6e41b96e8070e07912349e8ae4521c",
+    "baseline": "d46b52639f6ecc89b15cd12a8c7c4fe599c6c06ca5ede8a8d7bab4522a73b2b1",
+    "device": "NVIDIA GeForce RTX 3070 Ti",
+    "source": "a1badc3ad5fad772f4fb2127e64cde47afadbf4c040829b155bf7913e18acbaa",
+    "panel": "475c97d0525cc99cc2d183e9df413e1474ee5135e0d78a4ad490aefdb640cfab",
+    "size": 8,
+    "models": {
+      "Gen2-174": {
+        "checkpoint": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+        "lanes": {
+          "othello6": {
+            "arrivals": 64,
+            "offers": 64,
+            "observer": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+            "raw": "00ba38622e32bfd3d2639f9e54b4e4208e6798e0de733c9635b3f3ba29eedc69"
+          },
+          "othello8": {
+            "arrivals": 64,
+            "offers": 64,
+            "observer": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+            "raw": "0e53c2bd58b73f913852e2292d4ea7505b29be42e2844ef0636c91bc4ab53c69"
+          },
+          "gravity_connect4": {
+            "arrivals": 64,
+            "offers": 37,
+            "observer": "df6effff26fb6159207c097d24d8df7b910ba29ccff21d353a377a3d87343901",
+            "raw": "908e759272f61bf2ac0b4f5f80095d459bab740d0656f52f20f2ba70a8f2204c"
+          },
+          "hex5": {
+            "arrivals": 64,
+            "offers": 39,
+            "observer": "0bc2a2b433ed588e3549e9c40f7fc78dd66ba7fbe4bdc7f0ac386e6f3dc65855",
+            "raw": "094bb30c0fed405548156a112580c280f621f7e27c8fa22335f3c9638dc1bb85"
+          },
+          "gomoku7": {
+            "arrivals": 64,
+            "offers": 27,
+            "observer": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+            "raw": "77d85ee51bb7403659f5fe9ece2be62423fb6317e80850eb74838810a370cbdf"
+          }
+        }
+      },
+      "Combo171": {
+        "checkpoint": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+        "lanes": {
+          "othello6": {
+            "arrivals": 64,
+            "offers": 64,
+            "observer": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+            "raw": "2b2cd4e7231d894abdf52f0ee3d546ae69d31dc1491df779a44f6274520b4418"
+          },
+          "othello8": {
+            "arrivals": 64,
+            "offers": 64,
+            "observer": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+            "raw": "4314598c520507badcff70604119dcf203d6b299f63b7e4ca930cbac6ab3fc7c"
+          },
+          "gravity_connect4": {
+            "arrivals": 64,
+            "offers": 36,
+            "observer": "df6effff26fb6159207c097d24d8df7b910ba29ccff21d353a377a3d87343901",
+            "raw": "8eb10314548fe5ccef61ccfca35b2812d171b7f42cfe7416b70795af0a87db82"
+          },
+          "hex5": {
+            "arrivals": 64,
+            "offers": 35,
+            "observer": "0bc2a2b433ed588e3549e9c40f7fc78dd66ba7fbe4bdc7f0ac386e6f3dc65855",
+            "raw": "e12d4508c619660e20aa2278fb3a73f1a8a6221d8b6709814ff2aab54b2c2845"
+          },
+          "gomoku7": {
+            "arrivals": 64,
+            "offers": 56,
+            "observer": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+            "raw": "6e755459d8f3b21ab270c09305171d3659432d03b6d5a8cfc01f7b725227730e"
+          }
+        }
+      }
+    },
+    "peak_mib": 1218.0
+  },
+  "results": {
+    "Gen2-174": {
+      "lanes": {
+        "othello6": {
+          "cpu48": 7,
+          "gpu48": 7,
+          "batch48": 6,
+          "cpu160": 4,
+          "gpu160": 5,
+          "same_offer": 64,
+          "late_only": 0,
+          "cpu_sims": 7168,
+          "extra_cpu_better": 2,
+          "extra_cpu_worse": 0
+        },
+        "othello8": {
+          "cpu48": 16,
+          "gpu48": 16,
+          "batch48": 16,
+          "cpu160": 5,
+          "gpu160": 7,
+          "same_offer": 64,
+          "late_only": 0,
+          "cpu_sims": 7168,
+          "extra_cpu_better": 6,
+          "extra_cpu_worse": 0
+        },
+        "gravity_connect4": {
+          "cpu48": 0,
+          "gpu48": 0,
+          "batch48": 0,
+          "cpu160": 0,
+          "gpu160": 0,
+          "same_offer": 33,
+          "late_only": 4,
+          "cpu_sims": 4144,
+          "extra_cpu_better": 0,
+          "extra_cpu_worse": 0
+        },
+        "hex5": {
+          "cpu48": 2,
+          "gpu48": 2,
+          "batch48": 2,
+          "cpu160": 0,
+          "gpu160": 0,
+          "same_offer": 12,
+          "late_only": 27,
+          "cpu_sims": 4368,
+          "extra_cpu_better": 1,
+          "extra_cpu_worse": 0
+        },
+        "gomoku7": {
+          "cpu48": 1,
+          "gpu48": 1,
+          "batch48": 1,
+          "cpu160": 1,
+          "gpu160": 1,
+          "same_offer": 1,
+          "late_only": 26,
+          "cpu_sims": 6944,
+          "extra_cpu_better": 0,
+          "extra_cpu_worse": 0
+        }
+      },
+      "total": {
+        "cpu48": 26,
+        "gpu48": 26,
+        "batch48": 25,
+        "cpu160": 10,
+        "gpu160": 13,
+        "same_offer": 174,
+        "cpu_sims": 29792,
+        "extra_cpu_better": 9,
+        "late_only": 57,
+        "extra_cpu_worse": 0
+      },
+      "paired_gain": [
+        [
+          0,
+          -2,
+          2
+        ],
+        [
+          0,
+          0,
+          317
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "nonzero": [
+        {
+          "lane": "othello6",
+          "i": 208,
+          "loss": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "same": true
+        },
+        {
+          "lane": "othello6",
+          "i": 216,
+          "loss": [
+            2,
+            2,
+            2,
+            0,
+            2
+          ],
+          "same": true
+        },
+        {
+          "lane": "othello6",
+          "i": 238,
+          "loss": [
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "same": true
+        },
+        {
+          "lane": "othello6",
+          "i": 249,
+          "loss": [
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "same": true
+        },
+        {
+          "lane": "othello8",
+          "i": 201,
+          "loss": [
+            2,
+            2,
+            2,
+            0,
+            2
+          ],
+          "same": true
+        },
+        {
+          "lane": "othello8",
+          "i": 203,
+          "loss": [
+            2,
+            2,
+            2,
+            0,
+            0
+          ],
+          "same": true
+        },
+        {
+          "lane": "othello8",
+          "i": 222,
+          "loss": [
+            2,
+            2,
+            2,
+            0,
+            0
+          ],
+          "same": true
+        },
+        {
+          "lane": "othello8",
+          "i": 223,
+          "loss": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "same": true
+        },
+        {
+          "lane": "othello8",
+          "i": 224,
+          "loss": [
+            2,
+            2,
+            2,
+            0,
+            0
+          ],
+          "same": true
+        },
+        {
+          "lane": "othello8",
+          "i": 255,
+          "loss": [
+            2,
+            2,
+            2,
+            0,
+            0
+          ],
+          "same": true
+        },
+        {
+          "lane": "hex5",
+          "i": 252,
+          "loss": [
+            2,
+            2,
+            2,
+            0,
+            0
+          ],
+          "same": true
+        }
+      ]
+    },
+    "Combo171": {
+      "lanes": {
+        "othello6": {
+          "cpu48": 10,
+          "gpu48": 9,
+          "batch48": 9,
+          "cpu160": 4,
+          "gpu160": 4,
+          "same_offer": 64,
+          "late_only": 0,
+          "cpu_sims": 7168,
+          "extra_cpu_better": 4,
+          "extra_cpu_worse": 0
+        },
+        "othello8": {
+          "cpu48": 15,
+          "gpu48": 17,
+          "batch48": 17,
+          "cpu160": 6,
+          "gpu160": 6,
+          "same_offer": 64,
+          "late_only": 0,
+          "cpu_sims": 7168,
+          "extra_cpu_better": 5,
+          "extra_cpu_worse": 0
+        },
+        "gravity_connect4": {
+          "cpu48": 0,
+          "gpu48": 0,
+          "batch48": 0,
+          "cpu160": 0,
+          "gpu160": 0,
+          "same_offer": 31,
+          "late_only": 5,
+          "cpu_sims": 4144,
+          "extra_cpu_better": 0,
+          "extra_cpu_worse": 0
+        },
+        "hex5": {
+          "cpu48": 6,
+          "gpu48": 6,
+          "batch48": 6,
+          "cpu160": 0,
+          "gpu160": 0,
+          "same_offer": 10,
+          "late_only": 25,
+          "cpu_sims": 4368,
+          "extra_cpu_better": 3,
+          "extra_cpu_worse": 0
+        },
+        "gomoku7": {
+          "cpu48": 1,
+          "gpu48": 1,
+          "batch48": 1,
+          "cpu160": 1,
+          "gpu160": 1,
+          "same_offer": 48,
+          "late_only": 8,
+          "cpu_sims": 6944,
+          "extra_cpu_better": 0,
+          "extra_cpu_worse": 0
+        }
+      },
+      "total": {
+        "cpu48": 32,
+        "gpu48": 33,
+        "batch48": 33,
+        "cpu160": 11,
+        "gpu160": 11,
+        "same_offer": 217,
+        "cpu_sims": 29792,
+        "extra_cpu_better": 12,
+        "late_only": 38,
+        "extra_cpu_worse": 0
+      },
+      "paired_gain": [
+        [
+          -2,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          318
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "nonzero": [
+        {
+          "lane": "othello6",
+          "i": 192,
+          "loss": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "same": true
+        },
+        {
+          "lane": "othello6",
+          "i": 194,
+          "loss": [
+            2,
+            2,
+            2,
+            0,
+            0
+          ],
+          "same": true
+        },
+        {
+          "lane": "othello6",
+          "i": 208,
+          "loss": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "same": true
+        },
+        {
+          "lane": "othello6",
+          "i": 216,
+          "loss": [
+            2,
+            2,
+            2,
+            0,
+            0
+          ],
+          "same": true
+        },
+        {
+          "lane": "othello6",
+          "i": 249,
+          "loss": [
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "same": true
+        },
+        {
+          "lane": "othello8",
+          "i": 196,
+          "loss": [
+            2,
+            2,
+            2,
+            0,
+            0
+          ],
+          "same": true
+        },
+        {
+          "lane": "othello8",
+          "i": 201,
+          "loss": [
+            2,
+            2,
+            2,
+            0,
+            0
+          ],
+          "same": true
+        },
+        {
+          "lane": "othello8",
+          "i": 203,
+          "loss": [
+            2,
+            2,
+            2,
+            0,
+            0
+          ],
+          "same": true
+        },
+        {
+          "lane": "othello8",
+          "i": 222,
+          "loss": [
+            2,
+            2,
+            2,
+            0,
+            0
+          ],
+          "same": true
+        },
+        {
+          "lane": "othello8",
+          "i": 223,
+          "loss": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "same": true
+        },
+        {
+          "lane": "othello8",
+          "i": 224,
+          "loss": [
+            0,
+            2,
+            2,
+            0,
+            0
+          ],
+          "same": true
+        },
+        {
+          "lane": "hex5",
+          "i": 219,
+          "loss": [
+            2,
+            2,
+            2,
+            0,
+            0
+          ],
+          "same": true
+        },
+        {
+          "lane": "hex5",
+          "i": 248,
+          "loss": [
+            2,
+            2,
+            2,
+            0,
+            0
+          ],
+          "same": true
+        },
+        {
+          "lane": "hex5",
+          "i": 252,
+          "loss": [
+            2,
+            2,
+            2,
+            0,
+            0
+          ],
+          "same": true
+        }
+      ]
+    }
+  }
+}
