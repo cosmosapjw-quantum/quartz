@@ -9,6 +9,7 @@ releases the lock and workload marker.
 
 Never kills unmanaged user processes.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -44,7 +45,9 @@ def _gpu_compute_apps() -> list[dict[str, str]]:
     return apps
 
 
-def _sample_cpu_busy_pct(prev: tuple[int, int] | None) -> tuple[float | None, tuple[int, int]]:
+def _sample_cpu_busy_pct(
+    prev: tuple[int, int] | None,
+) -> tuple[float | None, tuple[int, int]]:
     parts = Path("/proc/stat").read_text().splitlines()[0].split()[1:]
     vals = [int(x) for x in parts[:8]]
     idle = vals[3] + vals[4]
@@ -67,7 +70,9 @@ def _gpu_util_pct() -> float:
     return float(out.splitlines()[0].strip())
 
 
-def _wait_low_load(window_s: float = 60.0, max_pct: float = 5.0, max_wait_s: float = 180.0) -> dict:
+def _wait_low_load(
+    window_s: float = 60.0, max_pct: float = 5.0, max_wait_s: float = 180.0
+) -> dict:
     t_start = time.monotonic()
     samples = []
     _, prev = _sample_cpu_busy_pct(None)
@@ -83,10 +88,20 @@ def _wait_low_load(window_s: float = 60.0, max_pct: float = 5.0, max_wait_s: flo
             avg_gpu = sum(s[1] for s in samples) / len(samples)
             avg_cpu = sum(s[2] for s in samples) / len(samples)
             if avg_gpu <= max_pct and avg_cpu <= max_pct:
-                return {"ok": True, "avg_gpu_pct": avg_gpu, "avg_cpu_pct": avg_cpu, "n_samples": len(samples)}
+                return {
+                    "ok": True,
+                    "avg_gpu_pct": avg_gpu,
+                    "avg_cpu_pct": avg_cpu,
+                    "n_samples": len(samples),
+                }
     avg_gpu = sum(s[1] for s in samples) / max(1, len(samples))
     avg_cpu = sum(s[2] for s in samples) / max(1, len(samples))
-    return {"ok": False, "avg_gpu_pct": avg_gpu, "avg_cpu_pct": avg_cpu, "n_samples": len(samples)}
+    return {
+        "ok": False,
+        "avg_gpu_pct": avg_gpu,
+        "avg_cpu_pct": avg_cpu,
+        "n_samples": len(samples),
+    }
 
 
 def _ctxc(args: list[str], check: bool = True) -> subprocess.CompletedProcess:
@@ -115,14 +130,21 @@ def main() -> int:
     owner = f"quartz-v13-{args.stage}-{os.getpid()}"
     lock = GpuLock()
     _ctxc(["cycle", "gpu-on", owner], check=True)
-    telem: dict = {"owner": owner, "stage": args.stage, "cmd": cmd, "t_start": time.time()}
+    telem: dict = {
+        "owner": owner,
+        "stage": args.stage,
+        "cmd": cmd,
+        "t_start": time.time(),
+    }
     try:
         unload_res = _ctxc(["fleet", "unload"], check=False)
         telem["fleet_unload_rc"] = unload_res.returncode
         telem["fleet_unload_out"] = unload_res.stdout.strip()[:400]
 
         q = GpuQueue(lock)
-        assert q.acquire(timeout=args.timeout), f"GPU FIFO queue timeout after {args.timeout}s"
+        assert q.acquire(timeout=args.timeout), (
+            f"GPU FIFO queue timeout after {args.timeout}s"
+        )
         telem["t_admitted"] = time.time()
 
         t_drain = time.monotonic()
@@ -142,7 +164,9 @@ def main() -> int:
             return 75
 
         if args.check_low_load:
-            ll = _wait_low_load(window_s=args.low_load_window, max_pct=args.low_load_max_pct)
+            ll = _wait_low_load(
+                window_s=args.low_load_window, max_pct=args.low_load_max_pct
+            )
             telem["low_load_check"] = ll
             if not ll["ok"]:
                 telem["error"] = f"low_load check failed: {ll}"

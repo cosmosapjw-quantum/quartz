@@ -5,6 +5,7 @@ Recomputes every numerical claim from raw probe files and verifies stage artifac
 candidate lineage (N163-*), historical reserves, and frozen pre-registration before publication.
 Usage: check_R164.py [R01|...|R10|all]
 """
+
 import json
 import sys
 from pathlib import Path
@@ -69,7 +70,9 @@ def check_r02():
     base = check_common("R02")
     raw = E.read(E.RUN / "probe164" / "SYMMETRY_CHECK164.json")
     lanes = raw["lanes"]
-    max_err = max(max(v["train_max_int_err"], v["cal_max_int_err"]) for v in lanes.values())
+    max_err = max(
+        max(v["train_max_int_err"], v["cal_max_int_err"]) for v in lanes.values()
+    )
     max_rt = max(v["roundtrip_max_err"] for v in lanes.values())
     omok_forb = lanes["gomoku15_omok"]["twin_forbidden_rows"]
     renju_forb = lanes["gomoku15_renju"]["twin_forbidden_rows"]
@@ -186,18 +189,52 @@ def check_r06():
 def check_r07():
     base = check_common("R07")
     txt = stage_text("R07")
-    need = ("I1", "I2", "I3", "I4", "I5", "I6", "I7", "I8", "QUARTZ163_TT_REUSE=0", "0.50")
+    need = (
+        "I1",
+        "I2",
+        "I3",
+        "I4",
+        "I5",
+        "I6",
+        "I7",
+        "I8",
+        "QUARTZ163_TT_REUSE=0",
+        "0.50",
+    )
     present = all(k in txt for k in need)
     src_ok = all((C.ROOT / p).is_file() for p in C.SOURCE_PATHS)
-    return dict(stage="R07", pass_=all(base.values()) and present and src_ok, criteria_present=present, source_paths_exist=src_ok, **base)
+    return dict(
+        stage="R07",
+        pass_=all(base.values()) and present and src_ok,
+        criteria_present=present,
+        source_paths_exist=src_ok,
+        **base,
+    )
 
 
 def check_r08():
     base = check_common("R08")
     txt = stage_text("R08")
-    need = ("G1", "G2", "G3", "G4", "G5", "G5d", "G6", "G7", "32 MiB", "QUARTZ163_TT_REUSE=0", "never raised")
+    need = (
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G5d",
+        "G6",
+        "G7",
+        "32 MiB",
+        "QUARTZ163_TT_REUSE=0",
+        "never raised",
+    )
     present = all(k.lower() in txt.lower() for k in need)
-    return dict(stage="R08", pass_=all(base.values()) and present, criteria_present=present, **base)
+    return dict(
+        stage="R08",
+        pass_=all(base.values()) and present,
+        criteria_present=present,
+        **base,
+    )
 
 
 def check_r09():
@@ -206,8 +243,17 @@ def check_r09():
     lines163 = list(conv163["lines"].keys())
     txt = stage_text("R09")
     all_lines = all(k in txt for k in lines163)
-    res_ok = all(s in txt for s in ("0.005", "5%", "0.025", "1,231", "at most one step"))
-    return dict(stage="R09", pass_=all(base.values()) and all_lines and res_ok, lines_carried=len(lines163), all_lines_present=all_lines, resolution_ok=res_ok, **base)
+    res_ok = all(
+        s in txt for s in ("0.005", "5%", "0.025", "1,231", "at most one step")
+    )
+    return dict(
+        stage="R09",
+        pass_=all(base.values()) and all_lines and res_ok,
+        lines_carried=len(lines163),
+        all_lines_present=all_lines,
+        resolution_ok=res_ok,
+        **base,
+    )
 
 
 def check_r10():
@@ -220,7 +266,13 @@ def check_r10():
     txt = stage_text("R10")
     all_ids = all(pid in txt for pid in ids)
     no_c_stages = not (D / "C01.md").exists()
-    ok = all(base.values()) and len(ids) == 14 and len(set(ids)) == 14 and all_ids and no_c_stages
+    ok = (
+        all(base.values())
+        and len(ids) == 14
+        and len(set(ids)) == 14
+        and all_ids
+        and no_c_stages
+    )
     return dict(
         stage="R10",
         pass_=ok,
@@ -233,13 +285,25 @@ def check_r10():
 
 
 CHECKS = dict(
-    R01=check_r01, R02=check_r02, R03=check_r03, R04=check_r04, R05=check_r05,
-    R06=check_r06, R07=check_r07, R08=check_r08, R09=check_r09, R10=check_r10,
+    R01=check_r01,
+    R02=check_r02,
+    R03=check_r03,
+    R04=check_r04,
+    R05=check_r05,
+    R06=check_r06,
+    R07=check_r07,
+    R08=check_r08,
+    R09=check_r09,
+    R10=check_r10,
 )
 
 
 def main():
-    targets = list(CHECKS.keys()) if len(sys.argv) < 2 or sys.argv[1] == "all" else sys.argv[1:]
+    targets = (
+        list(CHECKS.keys())
+        if len(sys.argv) < 2 or sys.argv[1] == "all"
+        else sys.argv[1:]
+    )
     for st in targets:
         res = CHECKS[st]()
         res["pass"] = bool(res.pop("pass_"))

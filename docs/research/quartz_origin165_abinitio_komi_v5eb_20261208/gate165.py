@@ -7,6 +7,7 @@ Retains every Origin164 R08 threshold verbatim without loosening:
   - V5eb_rep16_165 (primary bundle): G1, G2, G3, G4, G5, G5d, G6, G7
 Usage: gate165.py c08 | c09
 """
+
 import json
 import sys
 
@@ -55,7 +56,9 @@ def level(crit, applies, pending):
         return "D1", failed
     if all(v is True or (g == "G6" and pending) for g, v in vals.items()):
         return "D3", []
-    if all(vals.get(g) is True for g in ("G1", "G2", "G7")) and (vals.get("G3") is True or vals.get("G5") is True):
+    if all(vals.get(g) is True for g in ("G1", "G2", "G7")) and (
+        vals.get("G3") is True or vals.get("G5") is True
+    ):
         return "D2", sorted(g for g, v in vals.items() if v is None)
     return "D1", sorted(g for g, v in vals.items() if v is None)
 
@@ -68,19 +71,29 @@ def check_g3(a32, a128):
         and a128["ci95"][1] <= TH["g3_N128_upper_max"]
         and worst <= TH["g3_family_max"]
     )
-    return ok, dict(N32=dict(value=a32["value"], ci95=a32["ci95"]),
-                    N128=dict(value=a128["value"], ci95=a128["ci95"]),
-                    worst_family_point=worst)
+    return ok, dict(
+        N32=dict(value=a32["value"], ci95=a32["ci95"]),
+        N128=dict(value=a128["value"], ci95=a128["ci95"]),
+        worst_family_point=worst,
+    )
 
 
 def check_g5(tm, arm_key):
     r32, r128 = tm["ratios"][f"{arm_key}_N32"], tm["ratios"][f"{arm_key}_N128"]
     s32, s128 = tm["subsets"][arm_key]["N32"], tm["subsets"][arm_key]["N128"]
-    macro_ok = bool(r32["ci95"][0] >= TH["g5_macro_lower_min"] and r128["ci95"][0] >= TH["g5_macro_lower_min"])
-    lane_ok = bool(s32["min_lane_ratio"] >= TH["g5_per_lane_min"] and s128["min_lane_ratio"] >= TH["g5_per_lane_min"])
+    macro_ok = bool(
+        r32["ci95"][0] >= TH["g5_macro_lower_min"]
+        and r128["ci95"][0] >= TH["g5_macro_lower_min"]
+    )
+    lane_ok = bool(
+        s32["min_lane_ratio"] >= TH["g5_per_lane_min"]
+        and s128["min_lane_ratio"] >= TH["g5_per_lane_min"]
+    )
     large_ok = bool(s128["large12_geomean"] >= TH["g5_large12_n128_min"])
     return bool(macro_ok and lane_ok and large_ok), dict(
-        macro_ok=macro_ok, per_lane_ok=lane_ok, large12_n128_ok=large_ok,
+        macro_ok=macro_ok,
+        per_lane_ok=lane_ok,
+        large12_n128_ok=large_ok,
         N32_macro=dict(ratio=r32["ratio"], ci95=r32["ci95"]),
         N128_macro=dict(ratio=r128["ratio"], ci95=r128["ci95"]),
         N32_min_lane=(s32["min_lane"], s32["min_lane_ratio"]),
@@ -104,15 +117,27 @@ def evaluate(stage):
     sel = C.read(E.RUN / "learning165" / "SELECTION165.json")
     ab_ev = C.read(E.RUN / "learning165" / "ABINITIO_EVAL165.json")
     games_path = E.RUN / "games165" / "GAMES165.json"
-    games = C.read(games_path)["panels"] if stage == "C09" and games_path.exists() else {}
+    games = (
+        C.read(games_path)["panels"] if stage == "C09" and games_path.exists() else {}
+    )
 
-    g1 = bool(build["build_exit"] == 0 and build["test_exit"] == 0 and build["tests"]["failed"] == 0
-              and build["tests"]["passed"] >= 863 and build["head_published"] and build["bit_identical_to_c02"])
-    g2 = bool(c02["pass"] and all(v == 0 for v in c02["mismatches"].values())
-              and tm["total_value_identical_mismatches"] == 0
-              and sel["identity_E4"]["mismatches"] == 0 and sel["identity_E4"]["decisions"] == 1165824
-              and ev["frozen_identity_vs_origin162"]["mismatches"] == 0
-              and ev["inherited_repair14_identity_vs_origin164"]["mismatches"] == 0)
+    g1 = bool(
+        build["build_exit"] == 0
+        and build["test_exit"] == 0
+        and build["tests"]["failed"] == 0
+        and build["tests"]["passed"] >= 863
+        and build["head_published"]
+        and build["bit_identical_to_c02"]
+    )
+    g2 = bool(
+        c02["pass"]
+        and all(v == 0 for v in c02["mismatches"].values())
+        and tm["total_value_identical_mismatches"] == 0
+        and sel["identity_E4"]["mismatches"] == 0
+        and sel["identity_E4"]["decisions"] == 1165824
+        and ev["frozen_identity_vs_origin162"]["mismatches"] == 0
+        and ev["inherited_repair14_identity_vs_origin164"]["mismatches"] == 0
+    )
     g4 = bool(rg["g4_pass"])
     g5d = bool(
         sa["g5d_server_audit_pass"]
@@ -124,15 +149,25 @@ def evaluate(stage):
         and c02["interleaved_cap4"]["within_cap"]
         and c02["interleaved_cap4"]["mismatches"] == 0
     )
-    g7 = bool(c02["mismatches"]["I1"] == 0 and c02["mismatches"]["I4"] == 0
-              and c02["rollback_disabled_reuse_count"] == c02["totals"]["I4"]
-              and c02["rollback_zero_pool_count"] == c02["totals"]["I4"])
+    g7 = bool(
+        c02["mismatches"]["I1"] == 0
+        and c02["mismatches"]["I4"] == 0
+        and c02["rollback_disabled_reuse_count"] == c02["totals"]["I4"]
+        and c02["rollback_zero_pool_count"] == c02["totals"]["I4"]
+    )
 
-    g3_eb_ok, g3_eb_d = check_g3(ev["rules_repaired16_23"]["eb_vs_last_N32"], ev["rules_repaired16_23"]["eb_vs_last_N128"])
-    g3_b_ok, g3_b_d = check_g3(ev["rules_repaired16_23"]["repaired_eb_vs_frozen_last_N32"],
-                               ev["rules_repaired16_23"]["repaired_eb_vs_frozen_last_N128"])
+    g3_eb_ok, g3_eb_d = check_g3(
+        ev["rules_repaired16_23"]["eb_vs_last_N32"],
+        ev["rules_repaired16_23"]["eb_vs_last_N128"],
+    )
+    g3_b_ok, g3_b_d = check_g3(
+        ev["rules_repaired16_23"]["repaired_eb_vs_frozen_last_N32"],
+        ev["rules_repaired16_23"]["repaired_eb_vs_frozen_last_N128"],
+    )
     g3_map = dict(V2eb_rep16_165=g3_eb_ok, V5eb_rep16_165=bool(g3_eb_ok and g3_b_ok))
-    g3_det = dict(V2eb_rep16_165=g3_eb_d, V5eb_rep16_165=dict(bundle=g3_b_d, eb_rule=g3_eb_d))
+    g3_det = dict(
+        V2eb_rep16_165=g3_eb_d, V5eb_rep16_165=dict(bundle=g3_b_d, eb_rule=g3_eb_d)
+    )
 
     subjects = {}
     for s, applies in APPLIES.items():
@@ -144,8 +179,10 @@ def evaluate(stage):
         if "G4" in applies:
             crit["G4"] = g4
             detail["G4"] = dict(
-                V2_over_1_5=rg["over_1_5"]["V2"], V5eb_over_1_5=rg["over_1_5"]["V5_eb"],
-                V5eb_over_3=rg["over_3"]["V5_eb"], queries=rg["queries"]["V5_eb"],
+                V2_over_1_5=rg["over_1_5"]["V2"],
+                V5eb_over_1_5=rg["over_1_5"]["V5_eb"],
+                V5eb_over_3=rg["over_3"]["V5_eb"],
+                queries=rg["queries"]["V5_eb"],
             )
         if "G5" in applies:
             g5_ok, g5_d = check_g5(tm, TIMING_KEY[s])
@@ -168,25 +205,40 @@ def evaluate(stage):
                 crit["G6"] = None
             else:
                 low_ok = bool(g["max_baseline_entry_ratio"] < TH["g6_entry_ratio_max"])
-                mac_ok = bool(g["score"] is not None and g["score"] >= TH["g6_score_min"] and g["ci95"][0] >= TH["g6_lower_min"])
+                mac_ok = bool(
+                    g["score"] is not None
+                    and g["score"] >= TH["g6_score_min"]
+                    and g["ci95"][0] >= TH["g6_lower_min"]
+                )
                 lane_ok = len(g["g6_per_lane_failures"]) == 0
                 crit["G6"] = bool(low_ok and mac_ok and lane_ok)
                 detail["G6"] = dict(
-                    panel=gk, score=g["score"], ci95=g["ci95"],
+                    panel=gk,
+                    score=g["score"],
+                    ci95=g["ci95"],
                     max_baseline_entry_ratio=g["max_baseline_entry_ratio"],
-                    low_load_ok=low_ok, macro_ok=mac_ok, per_lane_ok=lane_ok,
+                    low_load_ok=low_ok,
+                    macro_ok=mac_ok,
+                    per_lane_ok=lane_ok,
                     per_lane_failures=g["g6_per_lane_failures"],
                 )
         pending = stage == "C08" and s in GAMES_KEY
         lvl, blockers = level(crit, applies, pending)
         if stage == "C09" and s in GAMES_KEY:
-            c08_lvl = C.read(E.RUN / "deploy165" / "DEPLOY165_C08.json")["subjects"][s]["level"]
+            c08_lvl = C.read(E.RUN / "deploy165" / "DEPLOY165_C08.json")["subjects"][s][
+                "level"
+            ]
             order = ("D0", "D1", "D2", "D3")
             if order.index(lvl) > order.index(c08_lvl):
                 lvl = c08_lvl
         subjects[s] = dict(
-            subject=SUBJECT_DESC[s], applies=list(applies), criteria=crit,
-            level=lvl, blockers=blockers, g6_pending=pending, detail=detail,
+            subject=SUBJECT_DESC[s],
+            applies=list(applies),
+            criteria=crit,
+            level=lvl,
+            blockers=blockers,
+            g6_pending=pending,
+            detail=detail,
         )
 
     stu_summary = {}
@@ -194,7 +246,8 @@ def evaluate(stage):
         can = sel["canonical"]["hybrid"][lane]["deploy"]
         stab = sel["stability"]["hybrid"]["20000"][lane]
         stu_summary[lane] = dict(
-            canonical_arm=can["arm"], canonical_width=can["width"],
+            canonical_arm=can["arm"],
+            canonical_width=can["width"],
             seed_agreement_20k=stab["modal_width_agreement"],
         )
 
@@ -206,16 +259,25 @@ def evaluate(stage):
         w16_N32_g3_minus_g0=ab_ev["macro_diffs"]["w16_N32_g3_minus_g0"],
         fanout_N32_reduction=ab_ev["fanout_N32_reduction"],
         games_summary=(
-            {k: dict(score=games[k]["score"], ci95=games[k]["ci95"]) for k in (
-                "AbInitio_w8_G3_vs_Gen0_w8", "AbInitio_w16_G3_vs_Gen0_w16",
-                "AbInitio_w8_G3_V5eb_vs_V2_frozen32", "AbInitio_w16_G3_V5eb_vs_V2_frozen32",
-            ) if k in games}
-            if stage == "C09" else "pending_C09"
+            {
+                k: dict(score=games[k]["score"], ci95=games[k]["ci95"])
+                for k in (
+                    "AbInitio_w8_G3_vs_Gen0_w8",
+                    "AbInitio_w16_G3_vs_Gen0_w16",
+                    "AbInitio_w8_G3_V5eb_vs_V2_frozen32",
+                    "AbInitio_w16_G3_V5eb_vs_V2_frozen32",
+                )
+                if k in games
+            }
+            if stage == "C09"
+            else "pending_C09"
         ),
     )
 
     value = dict(
-        schema="origin165_deploy/v1", stage=stage, thresholds=TH,
+        schema="origin165_deploy/v1",
+        stage=stage,
+        thresholds=TH,
         subjects=subjects,
         primary_bundle=subjects["V5eb_rep16_165"],
         abinitio_readiness=ab_readiness,
@@ -226,7 +288,11 @@ def evaluate(stage):
     C.write(E.RUN / "deploy165" / "DEPLOY165.json", value)
     if stage == "C08":
         C.write(E.RUN / "deploy165" / "DEPLOY165_C08.json", value)
-    print("DEPLOY165", stage, json.dumps({s: (v["level"], v["blockers"]) for s, v in subjects.items()}))
+    print(
+        "DEPLOY165",
+        stage,
+        json.dumps({s: (v["level"], v["blockers"]) for s, v in subjects.items()}),
+    )
     return value
 
 

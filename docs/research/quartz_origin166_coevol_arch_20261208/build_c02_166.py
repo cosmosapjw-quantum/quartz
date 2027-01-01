@@ -2,6 +2,7 @@
 """Origin166 C02: Build mcts_demo166, run targeted Rust tests, verify 0/500 Othello8 vs OpenSpiel parity,
 verify 0 legacy V5_eb mismatches vs mcts_demo165, and benchmark AVX2/FMA batch-1 CPU observers.
 """
+
 import hashlib
 import json
 import os
@@ -16,7 +17,9 @@ D = Path(__file__).resolve().parent
 ROOT = D.parents[2]
 RUN = ROOT.parent / "quartz_origin166_coevol_arch_run_20261208"
 RUN165 = ROOT.parent / "quartz_origin165_abinitio_komi_v5eb_run_20261208"
-EXT_RT = Path("/home/cosmosapjw/quantum/research/quartz_current_data_20261205/data/external_assets/runtime")
+EXT_RT = Path(
+    "/home/cosmosapjw/quantum/research/quartz_current_data_20261205/data/external_assets/runtime"
+)
 OUT = RUN / "native166"
 OUT.mkdir(parents=True, exist_ok=True)
 TARGET_DIR = RUN / "cargo_target166"
@@ -42,7 +45,10 @@ def main():
     c0, w0 = children_cpu(), time.perf_counter()
     p_build = subprocess.run(
         ["cargo", "build", "--release", "--bin", "mcts_demo"],
-        cwd=ROOT, env=env_build, capture_output=True, text=True,
+        cwd=ROOT,
+        env=env_build,
+        capture_output=True,
+        text=True,
     )
     build_cpu = children_cpu() - c0
     build_wall = time.perf_counter() - w0
@@ -53,7 +59,10 @@ def main():
     bin166 = OUT / "mcts_demo166"
     shutil.copy2(TARGET_DIR / "release" / "mcts_demo", bin166)
     bin166_sha = sha(bin166)
-    print(f"BUILT mcts_demo166 sha={bin166_sha} cpu={build_cpu:.2f}s wall={build_wall:.2f}s", flush=True)
+    print(
+        f"BUILT mcts_demo166 sha={bin166_sha} cpu={build_cpu:.2f}s wall={build_wall:.2f}s",
+        flush=True,
+    )
 
     # 2. Targeted Rust unit tests for new Origin166 modules (engineering compute bucket)
     c1, w1 = children_cpu(), time.perf_counter()
@@ -62,7 +71,10 @@ def main():
     for filt in ("othello", "observer166", "controller166", "tie162"):
         pt = subprocess.run(
             ["cargo", "test", "--release", "--bin", "mcts_demo", filt],
-            cwd=ROOT, env=env_build, capture_output=True, text=True,
+            cwd=ROOT,
+            env=env_build,
+            capture_output=True,
+            text=True,
         )
         if pt.returncode != 0:
             print(f"TEST_FAIL {filt}:\n", pt.stdout, pt.stderr, flush=True)
@@ -94,15 +106,23 @@ def main():
         test_summaries=test_outputs,
         cost_scope="engineering build and targeted unit tests only; not science CPU",
     )
-    (OUT / "BUILD_C02_166.json").write_text(json.dumps(build_rec, indent=2, sort_keys=True) + "\n")
+    (OUT / "BUILD_C02_166.json").write_text(
+        json.dumps(build_rec, indent=2, sort_keys=True) + "\n"
+    )
 
     # 3. Verify 0/500 Othello8 trajectories against OpenSpiel pyspiel.load_game("othello")
     sc0, sw0 = time.process_time() + children_cpu(), time.perf_counter()
     os_site = next((EXT_RT / "open_spiel/venv/lib").glob("python*/site-packages"))
     sys.path.insert(0, str(os_site))
     import pyspiel
+
     g_os = pyspiel.load_game("othello")
-    p_oth = subprocess.run([str(bin166), "--coevol166", "othello_verify", "500"], capture_output=True, text=True, check=True)
+    p_oth = subprocess.run(
+        [str(bin166), "--coevol166", "othello_verify", "500"],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
     oth_rows = [json.loads(ln) for ln in p_oth.stdout.splitlines() if ln.strip()]
     assert len(oth_rows) == 500
     oth_mismatches = 0
@@ -125,7 +145,10 @@ def main():
             os_ret_p1 = float(st.returns()[0])
             if abs(os_ret_p1 - float(row["outcome_p1"])) > 1e-6:
                 oth_mismatches += 1
-    print(f"OTHELLO8_PARITY games=500 plies={total_plies} passes={total_passes} mismatches={oth_mismatches}", flush=True)
+    print(
+        f"OTHELLO8_PARITY games=500 plies={total_plies} passes={total_passes} mismatches={oth_mismatches}",
+        flush=True,
+    )
     assert oth_mismatches == 0
 
     # 4. Verify 0 legacy QUARTZ165_V5_EB=1 mismatches against mcts_demo165 across 5 diverse lanes
@@ -134,8 +157,20 @@ def main():
     legacy_checked = 0
     env_v5 = {**os.environ, "QUARTZ165_V5_EB": "1", "OMP_NUM_THREADS": "1"}
     for lane in ("tictactoe", "gravity_connect4", "hex5", "gomoku7", "go9_cn"):
-        p5 = subprocess.run([str(bin165), "--hetero139", lane, "test"], env=env_v5, capture_output=True, text=True, check=True)
-        p6 = subprocess.run([str(bin166), "--hetero139", lane, "test"], env=env_v5, capture_output=True, text=True, check=True)
+        p5 = subprocess.run(
+            [str(bin165), "--hetero139", lane, "test"],
+            env=env_v5,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        p6 = subprocess.run(
+            [str(bin166), "--hetero139", lane, "test"],
+            env=env_v5,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
         r5 = [json.loads(ln) for ln in p5.stdout.splitlines() if ln.strip()]
         r6 = [json.loads(ln) for ln in p6.stdout.splitlines() if ln.strip()]
         assert len(r5) == len(r6) and len(r5) > 0
@@ -146,31 +181,54 @@ def main():
                 legacy_mismatches += 1
             if "arms" in a and "arms" in b:
                 for ak in a["arms"]:
-                    if a["arms"][ak].get("search", {}).get("chosen") != b["arms"][ak].get("search", {}).get("chosen"):
+                    if a["arms"][ak].get("search", {}).get("chosen") != b["arms"][
+                        ak
+                    ].get("search", {}).get("chosen"):
                         legacy_mismatches += 1
-    print(f"LEGACY_V5EB_PARITY checked={legacy_checked} mismatches={legacy_mismatches}", flush=True)
+    print(
+        f"LEGACY_V5EB_PARITY checked={legacy_checked} mismatches={legacy_mismatches}",
+        flush=True,
+    )
     assert legacy_mismatches == 0
 
     # 5. AVX2/FMA batch-1 observer latency microbenchmark (20,000 ticks each)
-    p_b = subprocess.run([str(bin166), "--coevol166", "bench_observer", "20000"], capture_output=True, text=True, check=True)
+    p_b = subprocess.run(
+        [str(bin166), "--coevol166", "bench_observer", "20000"],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
     bench = json.loads(p_b.stdout.strip())
     max_us = max(v["us_per_tick"] for v in bench["observers"].values())
-    print("OBSERVER_BENCH_US:", {k: round(v["us_per_tick"], 3) for k, v in bench["observers"].items()}, flush=True)
+    print(
+        "OBSERVER_BENCH_US:",
+        {k: round(v["us_per_tick"], 3) for k, v in bench["observers"].items()},
+        flush=True,
+    )
 
     ver_cpu = (time.process_time() + children_cpu()) - sc0
     ver_wall = time.perf_counter() - sw0
     verify_rec = dict(
         schema="origin166_c02_verify/v1",
         binary_sha256=bin166_sha,
-        othello8_vs_openspiel=dict(games=500, total_plies=total_plies, forced_passes=total_passes, mismatches=oth_mismatches),
-        legacy_v5eb_vs_165=dict(lanes=5, records_checked=legacy_checked, mismatches=legacy_mismatches),
+        othello8_vs_openspiel=dict(
+            games=500,
+            total_plies=total_plies,
+            forced_passes=total_passes,
+            mismatches=oth_mismatches,
+        ),
+        legacy_v5eb_vs_165=dict(
+            lanes=5, records_checked=legacy_checked, mismatches=legacy_mismatches
+        ),
         observer_microbench=bench,
         max_observer_us_per_tick=max_us,
         verify_cpu_s=ver_cpu,
         verify_wall_s=ver_wall,
         pass_=bool(oth_mismatches == 0 and legacy_mismatches == 0 and max_us < 25.0),
     )
-    (OUT / "C02_VERIFY166.json").write_text(json.dumps(verify_rec, indent=2, sort_keys=True) + "\n")
+    (OUT / "C02_VERIFY166.json").write_text(
+        json.dumps(verify_rec, indent=2, sort_keys=True) + "\n"
+    )
     assert verify_rec["pass_"], verify_rec
     print("C02_BUILD_AND_VERIFY_OK", flush=True)
 

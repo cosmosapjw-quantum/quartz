@@ -8,6 +8,7 @@ terminal-semantics certificate (pure Python), report per checkpoint:
   uniform_mass          : 1/|legal| baseline for comparison
 Checkpoints are deduplicated by SHA-256.  Output: JSON lines to stdout.
 """
+
 import hashlib
 import json
 import random
@@ -36,7 +37,9 @@ def positions_from_games(path, n_each=200):
         g = json.loads(line)
         b = [0] * (N * N)
         p = 1
-        plies = [int(x) for x in g["opening_id"].split("_")[1:]] + [m["best"] for m in g["moves"]]
+        plies = [int(x) for x in g["opening_id"].split("_")[1:]] + [
+            m["best"] for m in g["moves"]
+        ]
         for mv in plies:
             lg = legal(b)
             wm = [m for m in lg if wins(b, m, p)]
@@ -89,7 +92,11 @@ def load(path):
     for k in ("blocks", "filters", "vh", "ch", "board", "actions"):
         if k in meta:
             cfg[k] = meta[k]
-    tower = {int(k.split(".")[1]) for k in state if k.startswith("tower.") and k.split(".")[1].isdigit()}
+    tower = {
+        int(k.split(".")[1])
+        for k in state
+        if k.startswith("tower.") and k.split(".")[1].isdigit()
+    }
     if tower and "blocks" not in meta:
         cfg["blocks"] = max(tower) + 1
     if (cfg["ch"], cfg["board"], cfg["actions"]) != (17, 7, 49):
@@ -101,7 +108,12 @@ def load(path):
 
 
 def score(model, items, enc):
-    feats = np.stack([np.asarray(enc.encode(np.array(b, dtype=np.int8), p), dtype=np.float32) for b, p, _ in items])
+    feats = np.stack(
+        [
+            np.asarray(enc.encode(np.array(b, dtype=np.int8), p), dtype=np.float32)
+            for b, p, _ in items
+        ]
+    )
     with torch.inference_mode():
         logits, _v = model(torch.from_numpy(feats))
     top1 = mass = unif = 0.0
@@ -150,9 +162,21 @@ def main():
             continue
         w = score(model, wpos, enc)
         b = score(model, bpos, enc)
-        print(json.dumps({"path": path, "sha": h[:16], "win_top1": round(w[0], 3), "win_mass": round(w[1], 3),
-                          "win_uniform": round(w[2], 3), "block_top1": round(b[0], 3),
-                          "block_mass": round(b[1], 3), "block_uniform": round(b[2], 3)}), flush=True)
+        print(
+            json.dumps(
+                {
+                    "path": path,
+                    "sha": h[:16],
+                    "win_top1": round(w[0], 3),
+                    "win_mass": round(w[1], 3),
+                    "win_uniform": round(w[2], 3),
+                    "block_top1": round(b[0], 3),
+                    "block_mass": round(b[1], 3),
+                    "block_uniform": round(b[2], 3),
+                }
+            ),
+            flush=True,
+        )
 
 
 if __name__ == "__main__":

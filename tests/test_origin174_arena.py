@@ -1,4 +1,5 @@
 """Origin174 C08 arena estimands, censoring separation, evaluator-mismatch, and broken-pair tests."""
+
 from __future__ import annotations
 
 import sys
@@ -13,7 +14,17 @@ if str(ROOT) not in sys.path:
 from tools.quartz174.arena import compute_manski_and_hoeffding  # noqa: E402
 
 
-def _mk_pair(lane: str, pid: int, st0: str, st1: str, *, ea="sha_same", eb="sha_same", p0=1, p1=-1):
+def _mk_pair(
+    lane: str,
+    pid: int,
+    st0: str,
+    st1: str,
+    *,
+    ea="sha_same",
+    eb="sha_same",
+    p0=1,
+    p1=-1,
+):
     return {
         "lane": lane,
         "pair_id": pid,
@@ -45,7 +56,12 @@ def test_c08_manski_bounds_and_censored_separation():
         _mk_pair("chess", 3, "cap", "cap"),
     ]
     out2 = compute_manski_and_hoeffding(recs2, n_boot=500, boot_seed=174)
-    assert out2["total_W"] == 4 and out2["total_D"] == 1 and out2["total_L"] == 1 and out2["total_C_cap"] == 2
+    assert (
+        out2["total_W"] == 4
+        and out2["total_D"] == 1
+        and out2["total_L"] == 1
+        and out2["total_C_cap"] == 2
+    )
     assert abs(out2["macro_bound_L"] - 0.5625) < 1e-12
     assert abs(out2["macro_bound_U"] - 0.8125) < 1e-12
     assert out2["all_lanes_have_terminal"] is True
@@ -53,7 +69,9 @@ def test_c08_manski_bounds_and_censored_separation():
 
 def test_c08_negative_evaluator_mismatch_and_broken_pair_rejection():
     with pytest.raises(ValueError, match="evaluator_mismatch"):
-        compute_manski_and_hoeffding([_mk_pair("chess", 0, "win", "win", ea="aaa", eb="bbb")], n_boot=100)
+        compute_manski_and_hoeffding(
+            [_mk_pair("chess", 0, "win", "win", ea="aaa", eb="bbb")], n_boot=100
+        )
 
     bad_pair = _mk_pair("chess", 0, "win", "win")
     bad_pair["games"] = bad_pair["games"][:1]

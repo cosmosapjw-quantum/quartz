@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Independent verifier for Origin166 C10."""
+
 import json
 from pathlib import Path
 
@@ -37,5 +38,13 @@ out = dict(
     **{"pass": ok},
 )
 C.write(DRAFTS / "C10_CHECK.json", out)
-print("CHECK_C10:", out["pass"], "contexts:", dry["historical_contexts"]["retained166_contexts"], "max_kl:", round(dry["max_kl"], 6), flush=True)
+print(
+    "CHECK_C10:",
+    out["pass"],
+    "contexts:",
+    dry["historical_contexts"]["retained166_contexts"],
+    "max_kl:",
+    round(dry["max_kl"], 6),
+    flush=True,
+)
 assert out["pass"], out

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Independent machine check for Origin164 C02: release build, unit tests, and I1-I8 identity panels."""
+
 import json
 import sys
 from pathlib import Path
@@ -60,14 +61,18 @@ def main():
             hyb = arms["b164_V2_hyb"][i]
             if not same_search(hyb, rb):
                 counts["I4"] += 1
-            if (rb.get("origin163") or {}).get("tt_reuse") is False and (rb.get("origin162") or {}).get("lazy_tt") is False:
+            if (rb.get("origin163") or {}).get("tt_reuse") is False and (
+                rb.get("origin162") or {}
+            ).get("lazy_tt") is False:
                 rb0_no_reuse += 1
             # I5: cap4 per-lane value-identity
             totals["I5"] += 1
             c4 = arms["b164_reuse_cap4"][i]
             if not same_search(arms["b164_V2"][i], c4):
                 counts["I5"] += 1
-            if (c4.get("origin164") or {}).get("tt_pool_live_bytes", 0) > 4 * 1024 * 1024:
+            if (c4.get("origin164") or {}).get(
+                "tt_pool_live_bytes", 0
+            ) > 4 * 1024 * 1024:
                 counts["I5"] += 1
             # I6: internal rule consistency (last, prior, q, hybrid, eb)
             totals["I6"] += 1
@@ -125,7 +130,14 @@ def main():
     )
     res["pass"] = bool(res.pop("pass_"))
     E.write(DR / "C02_CHECK.json", res)
-    print("CHECK164 C02", "PASS" if res["pass"] else "FAIL", json.dumps(counts), "inter_evicts=", inter["cap_evicts"], flush=True)
+    print(
+        "CHECK164 C02",
+        "PASS" if res["pass"] else "FAIL",
+        json.dumps(counts),
+        "inter_evicts=",
+        inter["cap_evicts"],
+        flush=True,
+    )
     if not res["pass"]:
         sys.exit(2)
 

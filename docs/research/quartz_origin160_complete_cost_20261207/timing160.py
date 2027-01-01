@@ -13,6 +13,7 @@ equalcpu Per lane and width: CPU budgets C(N) = median v_off CPU at N in {32, 12
          panel; test roots 0-127; v_on and v_off CPU-budgeted searches with the same seed; typed
          regret against the Origin159 named references; iterations reached.
 """
+
 import argparse
 import gzip
 import json
@@ -32,8 +33,11 @@ REPEATS = 3
 ROOTS = 64
 EQ_ROOTS = 128
 B = 2000
-ARMS = [("b159", E.BINARY159, E.BINARY159_SHA, {}), ("v_off", E.BINARY160, None, {}),
-        ("v_on", E.BINARY160, None, {"QUARTZ160_V": "1"})]
+ARMS = [
+    ("b159", E.BINARY159, E.BINARY159_SHA, {}),
+    ("v_off", E.BINARY160, None, {}),
+    ("v_on", E.BINARY160, None, {"QUARTZ160_V": "1"}),
+]
 
 
 def model_path(lane, width):
@@ -52,9 +56,21 @@ def timing_lane(lane):
     E.protocol_log("lifetime")
     roots = test_roots(lane, ROOTS)
     names = [a[0] for a in ARMS]
-    cpu = {(n, w): np.zeros((ROOTS, len(BUDGETS), REPEATS), dtype=np.int64) for n in names for w in WIDTHS}
-    iters = {(n, w): np.zeros((ROOTS, len(BUDGETS)), dtype=np.int64) for n in names for w in WIDTHS}
-    reads = {(n, w): np.zeros((ROOTS, len(BUDGETS)), dtype=np.int64) for n in names for w in WIDTHS}
+    cpu = {
+        (n, w): np.zeros((ROOTS, len(BUDGETS), REPEATS), dtype=np.int64)
+        for n in names
+        for w in WIDTHS
+    }
+    iters = {
+        (n, w): np.zeros((ROOTS, len(BUDGETS)), dtype=np.int64)
+        for n in names
+        for w in WIDTHS
+    }
+    reads = {
+        (n, w): np.zeros((ROOTS, len(BUDGETS)), dtype=np.int64)
+        for n in names
+        for w in WIDTHS
+    }
     load, lives = [], {}
     for width in WIDTHS:
         natives = {}
@@ -74,7 +90,11 @@ def timing_lane(lane):
                     for rep in range(REPEATS):
                         shift = (i + j + rep) % len(names)
                         for name in names[shift:] + names[:shift]:
-                            r = natives[name].fixed(model, n, E.seed("timing", lane, root["id"], n, rep, width))
+                            r = natives[name].fixed(
+                                model,
+                                n,
+                                E.seed("timing", lane, root["id"], n, rep, width),
+                            )
                             cpu[(name, width)][i, j, rep] = r["cpu_used_at_stop_ns"]
                             iters[(name, width)][i, j] = r["iterations"]
                             reads[(name, width)][i, j] = r.get("cpu_clock_reads") or 0
@@ -91,15 +111,28 @@ def timing_lane(lane):
     temporary = final.with_name("pending_" + final.name)
     np.savez_compressed(temporary, **arrays)
     temporary.rename(final)
-    E.write(OUT / "timing" / f"{lane}.json", dict(lane=lane, lives=lives, roots=[r["id"] for r in roots],
-                                                  native_cpu_ns=sum(v["cpu_ns"] for v in lives.values())))
+    E.write(
+        OUT / "timing" / f"{lane}.json",
+        dict(
+            lane=lane,
+            lives=lives,
+            roots=[r["id"] for r in roots],
+            native_cpu_ns=sum(v["cpu_ns"] for v in lives.values()),
+        ),
+    )
     print("TIMING160", lane, round(float(np.mean(load)), 1), flush=True)
     return dict(lane=lane)
 
 
 def budgets_from_timing(lane):
     a = np.load(OUT / "timing" / f"{lane}.npz")
-    return {w: {n: int(np.median(a[f"cpu__v_off__w{w}"].min(axis=2)[:, j])) for j, n in enumerate(BUDGETS)} for w in WIDTHS}
+    return {
+        w: {
+            n: int(np.median(a[f"cpu__v_off__w{w}"].min(axis=2)[:, j]))
+            for j, n in enumerate(BUDGETS)
+        }
+        for w in WIDTHS
+    }
 
 
 def equalcpu_lane(lane):
@@ -127,21 +160,47 @@ def equalcpu_lane(lane):
                 proxy = reference[i]["proxy"]
                 qhat = {e["move_id"]: e["qhat"] for e in proxy["typed"]}
                 for nominal, budget in budgets[width].items():
-                    order = list(natives) if (i + nominal) % 2 == 0 else list(natives)[::-1]
+                    order = (
+                        list(natives) if (i + nominal) % 2 == 0 else list(natives)[::-1]
+                    )
                     for name in order:
                         natives[name].open(lane, root["history"], features=False)
-                        r = natives[name].cpu(model, budget, E.seed("equalcpu", lane, root["id"], nominal, width))
-                        records.append(dict(root=root["id"], game=root["game"], width=width, nominal=nominal,
-                                            budget_ns=budget, arm=name, iterations=r["iterations"],
-                                            cpu_ns=r["cpu_used_at_stop_ns"], stop=r["stop_reason"],
-                                            regret=proxy["qstar"] - qhat[r["chosen"]["move_id"]],
-                                            reads=r.get("cpu_clock_reads")))
+                        r = natives[name].cpu(
+                            model,
+                            budget,
+                            E.seed("equalcpu", lane, root["id"], nominal, width),
+                        )
+                        records.append(
+                            dict(
+                                root=root["id"],
+                                game=root["game"],
+                                width=width,
+                                nominal=nominal,
+                                budget_ns=budget,
+                                arm=name,
+                                iterations=r["iterations"],
+                                cpu_ns=r["cpu_used_at_stop_ns"],
+                                stop=r["stop_reason"],
+                                regret=proxy["qstar"] - qhat[r["chosen"]["move_id"]],
+                                reads=r.get("cpu_clock_reads"),
+                            )
+                        )
                         natives[name].forget()
         finally:
             for name, nat in natives.items():
                 lives[f"{name}-w{width}"] = nat.close()
-    E.write(final, dict(schema="origin160_equal_cpu_panel/v1", lane=lane, family=E.family(lane), budgets=budgets,
-                        records=records, lives=lives, native_cpu_ns=sum(v["cpu_ns"] for v in lives.values())))
+    E.write(
+        final,
+        dict(
+            schema="origin160_equal_cpu_panel/v1",
+            lane=lane,
+            family=E.family(lane),
+            budgets=budgets,
+            records=records,
+            lives=lives,
+            native_cpu_ns=sum(v["cpu_ns"] for v in lives.values()),
+        ),
+    )
     print("EQUALCPU160", lane, flush=True)
     return dict(lane=lane)
 
@@ -152,13 +211,26 @@ def main():
     parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
-    order = sorted(E.lanes(), key=lambda lane: -{"go": 3, "gomoku": 2}.get(E.family(lane), 1))
+    order = sorted(
+        E.lanes(), key=lambda lane: -{"go": 3, "gomoku": 2}.get(E.family(lane), 1)
+    )
     job = timing_lane if args.command == "timing" else equalcpu_lane
     load0 = os.getloadavg()
     value, cost = E.invocation_cost(lambda: R.run_jobs(job, order, args.workers))
-    E.write(E.RUN / "cost160" / f"{args.command}-{time.strftime('%Y%m%dT%H%M%S')}.json",
-            dict(schema="origin160_command_cost/v1", command=args.command, argv=sys.argv[1:], workers=args.workers,
-                 lanes=order, cost=cost, result=value, load_at_start=load0, load_at_end=os.getloadavg()))
+    E.write(
+        E.RUN / "cost160" / f"{args.command}-{time.strftime('%Y%m%dT%H%M%S')}.json",
+        dict(
+            schema="origin160_command_cost/v1",
+            command=args.command,
+            argv=sys.argv[1:],
+            workers=args.workers,
+            lanes=order,
+            cost=cost,
+            result=value,
+            load_at_start=load0,
+            load_at_end=os.getloadavg(),
+        ),
+    )
     print("COMMAND160", args.command, json.dumps(cost), flush=True)
 
 

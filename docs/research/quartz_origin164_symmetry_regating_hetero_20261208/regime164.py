@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Origin164 C05 (budget contract, R08 G4): paired regime panel of V5 vs V2 on Origin160 C08 budgets."""
+
 import argparse
 import concurrent.futures
 import gzip
@@ -18,7 +19,10 @@ ARMS = {"V2": {"QUARTZ161_V2": "1"}, "V5": {"QUARTZ164_V5": "1"}}
 
 
 def models(lane):
-    return {"frozen32": str(E.frozen_model(lane)), "w8": str(E.OUT159 / "models" / lane / "w8_F_s1595101.bin")}
+    return {
+        "frozen32": str(E.frozen_model(lane)),
+        "w8": str(E.OUT159 / "models" / lane / "w8_F_s1595101.bin"),
+    }
 
 
 def test_rows(lane):
@@ -39,7 +43,13 @@ def lane_regime(lane):
     rows = test_rows(lane)
     digest = E.read(E.RUN / "native164" / "BUILD164.json")["sha256"]
     binaries = {"V2": (E.BINARY163, E.BINARY163_SHA), "V5": (E.BINARY164, digest)}
-    result = dict(schema="origin164_regime_panel/v1", lane=lane, family=E.family(lane), arms=ARMS, models={})
+    result = dict(
+        schema="origin164_regime_panel/v1",
+        lane=lane,
+        family=E.family(lane),
+        arms=ARMS,
+        models={},
+    )
     lives = {}
     for name, model in models(lane).items():
         budgets = {int(k): int(v) for k, v in old["models"][name]["budgets_ns"].items()}
@@ -55,17 +65,30 @@ def lane_regime(lane):
             for i, row in enumerate(rows):
                 for arm in ARMS:
                     natives[arm].open(lane, row["history"], features=False)
-                for n in (TARGETS if i % 2 == 0 else TARGETS[::-1]):
+                for n in TARGETS if i % 2 == 0 else TARGETS[::-1]:
                     order = list(ARMS) if (i + n) % 2 == 0 else list(ARMS)[::-1]
                     for arm in order:
-                        r = natives[arm].cpu(model, budgets[n], seed160("regime-panel", lane, row["id"], n))
-                        records[arm].append(dict(
-                            root=row["id"], game=row["game"], target=n, budget_ns=budgets[n],
-                            iterations=r["iterations"], cpu_ns=r["cpu_used_at_stop_ns"],
-                            overshoot_ns=r["cpu_threshold_overrun_ns"], init_ns=r["initialization_cpu_ns"],
-                            first_ns=r.get("first_simulation_cpu_ns"), reads=r.get("cpu_clock_reads"),
-                            mode=r.get("cpu_poll_mode"), stop=r["stop_reason"],
-                        ))
+                        r = natives[arm].cpu(
+                            model,
+                            budgets[n],
+                            seed160("regime-panel", lane, row["id"], n),
+                        )
+                        records[arm].append(
+                            dict(
+                                root=row["id"],
+                                game=row["game"],
+                                target=n,
+                                budget_ns=budgets[n],
+                                iterations=r["iterations"],
+                                cpu_ns=r["cpu_used_at_stop_ns"],
+                                overshoot_ns=r["cpu_threshold_overrun_ns"],
+                                init_ns=r["initialization_cpu_ns"],
+                                first_ns=r.get("first_simulation_cpu_ns"),
+                                reads=r.get("cpu_clock_reads"),
+                                mode=r.get("cpu_poll_mode"),
+                                stop=r["stop_reason"],
+                            )
+                        )
                 for arm in ARMS:
                     natives[arm].forget()
         finally:
@@ -73,8 +96,10 @@ def lane_regime(lane):
                 lives[f"{name}-{arm}"] = nat.close()
         result["models"][name] = dict(budgets_ns=budgets, records=records)
     result.update(
-        lives=lives, native_cpu_ns=sum(v["cpu_ns"] for v in lives.values()),
-        load=os.getloadavg(), producer_sha256=E.sha(__file__),
+        lives=lives,
+        native_cpu_ns=sum(v["cpu_ns"] for v in lives.values()),
+        load=os.getloadavg(),
+        producer_sha256=E.sha(__file__),
     )
     E.write(final, result)
     print("REGIME164", lane, flush=True)
@@ -86,18 +111,29 @@ def main():
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
-    order = sorted(E.lanes(), key=lambda lane: -{"go": 3, "gomoku": 2}.get(E.family(lane), 1))
+    order = sorted(
+        E.lanes(), key=lambda lane: -{"go": 3, "gomoku": 2}.get(E.family(lane), 1)
+    )
 
     def run():
         ctx = multiprocessing.get_context("spawn")
-        with concurrent.futures.ProcessPoolExecutor(max_workers=args.workers, mp_context=ctx) as pool:
+        with concurrent.futures.ProcessPoolExecutor(
+            max_workers=args.workers, mp_context=ctx
+        ) as pool:
             return list(pool.map(lane_regime, order))
 
     value, cost = E.invocation_cost(run)
     E.write(
         E.RUN / "cost164" / f"regime-{time.strftime('%Y%m%dT%H%M%S')}.json",
-        dict(schema="origin164_command_cost/v1", command="regime", argv=sys.argv[1:],
-             workers=args.workers, lanes=order, cost=cost, result=value),
+        dict(
+            schema="origin164_command_cost/v1",
+            command="regime",
+            argv=sys.argv[1:],
+            workers=args.workers,
+            lanes=order,
+            cost=cost,
+            result=value,
+        ),
     )
     print("COMMAND164 regime", json.dumps(cost), flush=True)
 

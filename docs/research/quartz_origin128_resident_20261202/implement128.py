@@ -1,10 +1,24 @@
 from pathlib import Path
-def edit(p,a,b):
- p=Path(p);s=p.read_text();assert s.count(a)==1,(p,a[:100],s.count(a));p.write_text(s.replace(a,b))
-p="src/mcts/mod.rs"
-edit(p,"pub(crate) mod identity127;","pub(crate) mod identity127;\npub(crate) mod resident128;")
-p="src/mcts/tt.rs"
-edit(p,"    pub(crate) fn snapshot127(&self)->Option<super::identity127::Stats>{",'''    // Serial quiescent operation only: include the entire live TT graph,
+
+
+def edit(p, a, b):
+    p = Path(p)
+    s = p.read_text()
+    assert s.count(a) == 1, (p, a[:100], s.count(a))
+    p.write_text(s.replace(a, b))
+
+
+p = "src/mcts/mod.rs"
+edit(
+    p,
+    "pub(crate) mod identity127;",
+    "pub(crate) mod identity127;\npub(crate) mod resident128;",
+)
+p = "src/mcts/tt.rs"
+edit(
+    p,
+    "    pub(crate) fn snapshot127(&self)->Option<super::identity127::Stats>{",
+    """    // Serial quiescent operation only: include the entire live TT graph,
     // not just the promoted subtree; future expansion can reconnect old nodes.
     pub(crate) fn clear_stats128(&self,root:ArenaRef<MctsNode<M>>)->(usize,usize,u64){
         let mut todo=vec![root];
@@ -27,9 +41,13 @@ edit(p,"    pub(crate) fn snapshot127(&self)->Option<super::identity127::Stats>{
         }
         (seen.len(),edges,visits)
     }
-    pub(crate) fn snapshot127(&self)->Option<super::identity127::Stats>{''')
-p="src/mcts_server.rs"
-edit(p,"fn handle_search_nn(line: &str) -> SearchCommandReply {",'''// Single scoped session per serial server. Caller binds one frozen evaluator
+    pub(crate) fn snapshot127(&self)->Option<super::identity127::Stats>{""",
+)
+p = "src/mcts_server.rs"
+edit(
+    p,
+    "fn handle_search_nn(line: &str) -> SearchCommandReply {",
+    """// Single scoped session per serial server. Caller binds one frozen evaluator
 // and explicitly resets at the start of each game; never shares across sides.
 struct Resident128Session{
     history:Vec<usize>,signature:serde_json::Value,engine:MctsEngine<Gomoku>,
@@ -114,11 +132,17 @@ fn handle_resident128(line:&str,state:Gomoku,mut cfg:MctsConfig,profile:SearchPr
         SearchCommandReply::Search(SearchResponsePayload::Single{result})
     })
 }
-fn handle_search_nn(line: &str) -> SearchCommandReply {''')
+fn handle_search_nn(line: &str) -> SearchCommandReply {""",
+)
 # Insert at the unique Gomoku7 single-search root certificate block.
-a='''            // P2 rebuild: exact root certificate before any NN evaluation.
-            let (cert, cert_ns) = meta_root_certificate(&state, &cfg);'''
-edit(p,a,'''            if line.contains("\\"resident128\\""){
+a = """            // P2 rebuild: exact root certificate before any NN evaluation.
+            let (cert, cert_ns) = meta_root_certificate(&state, &cfg);"""
+edit(
+    p,
+    a,
+    """            if line.contains("\\"resident128\\""){
                 return handle_resident128(line,state,cfg,search_profile,thread_spec,iters);
             }
-'''+a)
+"""
+    + a,
+)

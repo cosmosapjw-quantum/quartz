@@ -12,6 +12,7 @@ the first two moves of the game.
 
 Usage: heldout_openings.py OUT.json [--n 300] [--seed 20261201]
 """
+
 from __future__ import annotations
 
 import argparse
@@ -30,7 +31,9 @@ def recorded_four_stone_positions(root="results_p2"):
     seen = set()
     files = []
     # *.jsonl.txt: failed attempts kept as evidence (also design-time games)
-    for f in sorted(glob.glob(f"{root}/*/*.jsonl") + glob.glob(f"{root}/*/*.jsonl.txt")):
+    for f in sorted(
+        glob.glob(f"{root}/*/*.jsonl") + glob.glob(f"{root}/*/*.jsonl.txt")
+    ):
         k = 0
         with open(f) as fh:
             for line in fh:
@@ -66,7 +69,9 @@ def main():
         if key in seen or key in chosen:
             continue
         (b0, b1), (w0, w1) = key
-        h = hashlib.sha256(json.dumps([list(key[0]), list(key[1])]).encode()).hexdigest()
+        h = hashlib.sha256(
+            json.dumps([list(key[0]), list(key[1])]).encode()
+        ).hexdigest()
         chosen[key] = {
             "opening_id": f"O4_{b0:02d}_{w0:02d}_{b1:02d}_{w1:02d}",
             "moves": [b0, w0, b1, w1],
@@ -82,8 +87,15 @@ def main():
         "openings": [chosen[k] for k in sorted(chosen)],
     }
     Path(args.out).write_text(json.dumps(out, indent=1) + "\n")
-    print(json.dumps({"n": args.n, "excluded_positions": len(seen),
-                      "source_games": sum(s["games"] for s in files)}))
+    print(
+        json.dumps(
+            {
+                "n": args.n,
+                "excluded_positions": len(seen),
+                "source_games": sum(s["games"] for s in files),
+            }
+        )
+    )
 
 
 if __name__ == "__main__":

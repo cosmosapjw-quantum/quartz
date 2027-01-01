@@ -6,6 +6,7 @@ Used for (a) determinism of the single-thread A1 path (run vs repeated run) and
 games must equal A1_t1 vs A1_t1 games if every searched decision is equal).
 Also reports the evaluator calls each side spent.
 """
+
 import json
 import sys
 
@@ -31,14 +32,27 @@ def main(a, b):
         if ma == mb:
             same += 1
         elif len(first_diff) < 5:
-            i = next((j for j, (x, y) in enumerate(zip(ma, mb)) if x != y), min(len(ma), len(mb)))
-            first_diff.append((k, i, ma[:i + 1], mb[:i + 1]))
+            i = next(
+                (j for j, (x, y) in enumerate(zip(ma, mb)) if x != y),
+                min(len(ma), len(mb)),
+            )
+            first_diff.append((k, i, ma[: i + 1], mb[: i + 1]))
         for tag, g in (("a", ga[k]), ("b", gb[k])):
             ec[f"{tag}_X"] += g["agg"]["X"]["ec"]
             ec[f"{tag}_Y"] += g["agg"]["Y"]["ec"]
             moves[f"{tag}_X"] += g["agg"]["X"]["moves"]
-    print(json.dumps({"pairs": len(keys), "identical_games": same, "first_diffs": first_diff,
-                      "evaluator_calls": ec, "x_moves": moves}, default=str))
+    print(
+        json.dumps(
+            {
+                "pairs": len(keys),
+                "identical_games": same,
+                "first_diffs": first_diff,
+                "evaluator_calls": ec,
+                "x_moves": moves,
+            },
+            default=str,
+        )
+    )
 
 
 if __name__ == "__main__":

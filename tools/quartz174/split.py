@@ -1,5 +1,6 @@
 """Origin174 C05: Full cross-generation leak-free split builder, game-legal symmetry canonicalizer,
 and Origin173 Gen0 diagnostic baseline reconciliation (DIAGNOSTIC_ONLY)."""
+
 from __future__ import annotations
 
 import gzip
@@ -43,9 +44,16 @@ def load_rows_gz(path: Path) -> list[dict[str, Any]]:
         return [json.loads(line) for line in f if line.strip()]
 
 
-def exact_state_key_v174(lane: str, r: dict[str, Any]) -> tuple[str, int, bytes, tuple[int, ...]]:
+def exact_state_key_v174(
+    lane: str, r: dict[str, Any]
+) -> tuple[str, int, bytes, tuple[int, ...]]:
     arr = np.asarray(r["planes"], dtype=np.float32)
-    return (lane, int(r["player"]), arr.tobytes(), tuple(sorted(int(a) for a in r["legal"])))
+    return (
+        lane,
+        int(r["player"]),
+        arr.tobytes(),
+        tuple(sorted(int(a) for a in r["legal"])),
+    )
 
 
 def symmetry_orbit_key_v174(lane: str, r: dict[str, Any]) -> tuple[str, int, str]:
@@ -94,7 +102,9 @@ def symmetry_orbit_key_v174(lane: str, r: dict[str, Any]) -> tuple[str, int, str
     return (lane, int(r["player"]), h)
 
 
-def extract_game_opening_map(lane: str, rows: list[dict[str, Any]]) -> dict[tuple[str, int], tuple[str, int, str]]:
+def extract_game_opening_map(
+    lane: str, rows: list[dict[str, Any]]
+) -> dict[tuple[str, int], tuple[str, int, str]]:
     """Map each (source_tag, game_id) trajectory to the canonical symmetry key of its earliest ply."""
     earliest: dict[tuple[str, int], tuple[int, dict[str, Any]]] = {}
     for r in rows:
@@ -142,7 +152,9 @@ def validate_rows_strict_v174(
         legal = r.get("legal")
         if not legal:
             raise ValueError(f"empty_legal_moves: lane={lane} idx={idx}")
-        if any((int(a) < 0 or int(a) >= n_act) for a in legal) or len(set(int(a) for a in legal)) != len(legal):
+        if any((int(a) < 0 or int(a) >= n_act) for a in legal) or len(
+            set(int(a) for a in legal)
+        ) != len(legal):
             raise ValueError(f"illegal_action_indices: lane={lane} idx={idx}")
         pi = r.get("pi")
         if pi is not None:
@@ -158,11 +170,15 @@ def validate_rows_strict_v174(
         if not np.isfinite(z) or abs(z) > 1.0 + 1e-6:
             raise ValueError(f"invalid_value_target: lane={lane} idx={idx} z={z}")
         if not fin and abs(z) > 1e-6:
-            raise ValueError(f"label_leakage_nonterminal_nonzero_z: lane={lane} idx={idx} z={z}")
+            raise ValueError(
+                f"label_leakage_nonterminal_nonzero_z: lane={lane} idx={idx} z={z}"
+            )
         if fin:
             n_term += 1
     if require_nonempty_terminal and n_term == 0:
-        raise ValueError(f"empty_terminal_mask: lane={lane} rows={len(rows)} finished=0")
+        raise ValueError(
+            f"empty_terminal_mask: lane={lane} rows={len(rows)} finished=0"
+        )
     return {"lane": lane, "rows": len(rows), "terminal_rows": n_term}
 
 
@@ -173,7 +189,9 @@ def check_seed_alignment_v174(
 ) -> None:
     for arm, exp_seed in expected_train_seeds.items():
         if arm not in arm_seeds or int(arm_seeds[arm]) != int(exp_seed):
-            raise ValueError(f"seed_mismatch: arm={arm} got={arm_seeds.get(arm)} expected={exp_seed}")
+            raise ValueError(
+                f"seed_mismatch: arm={arm} got={arm_seeds.get(arm)} expected={exp_seed}"
+            )
         if int(exp_seed) in eval_seeds:
             raise ValueError(f"seed_collision_train_eval: arm={arm} seed={exp_seed}")
 
@@ -188,8 +206,12 @@ def verify_split_no_leakage(
     check_opening_groups: bool = True,
 ) -> dict[str, Any]:
     """Raise ValueError immediately on any exact, symmetry, trajectory, opening, or label leak."""
-    validate_rows_strict_v174(lane, train_rows, require_nonempty_terminal=require_nonempty_terminal)
-    validate_rows_strict_v174(lane, eval_rows, require_nonempty_terminal=require_nonempty_terminal)
+    validate_rows_strict_v174(
+        lane, train_rows, require_nonempty_terminal=require_nonempty_terminal
+    )
+    validate_rows_strict_v174(
+        lane, eval_rows, require_nonempty_terminal=require_nonempty_terminal
+    )
     ref = list(train_rows) + list(gen0_rows or [])
 
     ref_exact = {exact_state_key_v174(lane, r) for r in ref}
@@ -199,8 +221,14 @@ def verify_split_no_leakage(
         for r in ref
         if r.get("_source_tag") or r.get("source_tag")
     }
-    ref_open = set(extract_game_opening_map(lane, ref).values()) if check_opening_groups else set()
-    eval_open_map = extract_game_opening_map(lane, eval_rows) if check_opening_groups else {}
+    ref_open = (
+        set(extract_game_opening_map(lane, ref).values())
+        if check_opening_groups
+        else set()
+    )
+    eval_open_map = (
+        extract_game_opening_map(lane, eval_rows) if check_opening_groups else {}
+    )
 
     exact_hits = 0
     sym_hits = 0
@@ -265,8 +293,14 @@ def build_leak_free_eval_subset(
         for r in ref
         if r.get("_source_tag") or r.get("source_tag")
     }
-    ref_open = set(extract_game_opening_map(lane, ref).values()) if exclude_opening_groups else set()
-    eval_open_map = extract_game_opening_map(lane, eval_pool) if exclude_opening_groups else {}
+    ref_open = (
+        set(extract_game_opening_map(lane, ref).values())
+        if exclude_opening_groups
+        else set()
+    )
+    eval_open_map = (
+        extract_game_opening_map(lane, eval_pool) if exclude_opening_groups else {}
+    )
 
     removed_exact = 0
     removed_sym = 0
@@ -326,7 +360,10 @@ def build_leak_free_eval_subset(
 
 def load_origin171_gen0_rows(lane: str) -> list[dict[str, Any]]:
     """Reconstruct exact Origin171 Gen0 training rows (matching replay_gen0.py)."""
-    src = [load_rows_gz(RUN171 / f"rep171_0_{lane}_{m}.jsonl.gz") for m in ("fixed", "signed", "alloc")]
+    src = [
+        load_rows_gz(RUN171 / f"rep171_0_{lane}_{m}.jsonl.gz")
+        for m in ("fixed", "signed", "alloc")
+    ]
     n = min(map(len, src))
     k = min(sum(bool(a["finished"]) for a in s) for s in src)
     rows = list(src[-1])
@@ -342,12 +379,19 @@ def load_origin171_gen0_rows(lane: str) -> list[dict[str, Any]]:
 def reconcile_origin173_diagnostic() -> dict[str, Any]:
     """Reconcile Origin173 3773 -> 3766 Gen0 overlap (DIAGNOSTIC_ONLY) and compare legacy vs v174 keys."""
     q173_run = Path(
-        os.environ.get("Q173_RUN", "/home/cosmosapjw/quantum/research/quartz_origin173_prod_release_20261214_run")
+        os.environ.get(
+            "Q173_RUN",
+            "/home/cosmosapjw/quantum/research/quartz_origin173_prod_release_20261214_run",
+        )
     )
     n00_replay_path = Path(
         "/home/cosmosapjw/quantum/research/quartz_origin174_production_run/attempt-1/N00/replay_gen0.json"
     )
-    n00_replay = json.loads(n00_replay_path.read_text(encoding="utf-8")) if n00_replay_path.exists() else {}
+    n00_replay = (
+        json.loads(n00_replay_path.read_text(encoding="utf-8"))
+        if n00_replay_path.exists()
+        else {}
+    )
 
     legacy_total = 0
     legacy_gen0_removed = 0
@@ -375,7 +419,8 @@ def reconcile_origin173_diagnostic() -> dict[str, Any]:
         viable = [
             r
             for r in eval_12
-            if exact_state_key_173(r) not in s12_ex and symmetry_orbit_key_173(lane, r) not in s12_sy
+            if exact_state_key_173(r) not in s12_ex
+            and symmetry_orbit_key_173(lane, r) not in s12_sy
         ]
         rng = random.Random(17306 + i)
         test = []
@@ -387,7 +432,8 @@ def reconcile_origin173_diagnostic() -> dict[str, Any]:
         gen0_overlaps = sum(
             1
             for r in test
-            if exact_state_key_173(r) in s0_ex or symmetry_orbit_key_173(lane, r) in s0_sy
+            if exact_state_key_173(r) in s0_ex
+            or symmetry_orbit_key_173(lane, r) in s0_sy
         )
         legacy_total += len(test)
         legacy_gen0_removed += gen0_overlaps
@@ -410,7 +456,10 @@ def reconcile_origin173_diagnostic() -> dict[str, Any]:
         strict_open_kept = [
             r
             for r in strict_rows_state_sym
-            if ev_open_map.get((str(r.get("_source_tag", "")), int(r.get("game_id", -1)))) not in ref_open
+            if ev_open_map.get(
+                (str(r.get("_source_tag", "")), int(r.get("game_id", -1)))
+            )
+            not in ref_open
         ]
 
         per_lane[lane] = {
@@ -436,14 +485,28 @@ def reconcile_origin173_diagnostic() -> dict[str, Any]:
             "v174_zero_leakage_verified": aud_state["zero_leakage_verified"],
         }
         fam = FAMILY[lane]
-        ft = fam_totals.setdefault(fam, {"lanes": 0, "origin173_dedup_rows": 0, "origin173_dedup_terminal_rows": 0, "v174_kept_rows": 0, "v174_terminal_rows": 0})
+        ft = fam_totals.setdefault(
+            fam,
+            {
+                "lanes": 0,
+                "origin173_dedup_rows": 0,
+                "origin173_dedup_terminal_rows": 0,
+                "v174_kept_rows": 0,
+                "v174_terminal_rows": 0,
+            },
+        )
         ft["lanes"] += 1
         ft["origin173_dedup_rows"] += per_lane[lane]["origin173_dedup_rows"]
-        ft["origin173_dedup_terminal_rows"] += per_lane[lane]["origin173_dedup_terminal_rows"]
+        ft["origin173_dedup_terminal_rows"] += per_lane[lane][
+            "origin173_dedup_terminal_rows"
+        ]
         ft["v174_kept_rows"] += len(strict_rows_state_sym)
         ft["v174_terminal_rows"] += aud_state["selected_terminal_rows"]
 
-    assert legacy_total == 3773 and legacy_gen0_removed == 7, (legacy_total, legacy_gen0_removed)
+    assert legacy_total == 3773 and legacy_gen0_removed == 7, (
+        legacy_total,
+        legacy_gen0_removed,
+    )
 
     return {
         "schema": "origin174_split_c05/v1",
@@ -451,12 +514,16 @@ def reconcile_origin173_diagnostic() -> dict[str, Any]:
         "node": "C05",
         "status": "DIAGNOSTIC_ONLY_FOR_ORIGIN173_SET_READY_FOR_NEW_C07_CONFIRMATORY_SPLIT",
         "symmetry_version": SYMMETRY_VERSION,
-        "game_symmetry_groups": {k: {"group": v[0], "order": v[1]} for k, v in GAME_SYMMETRY_GROUP.items()},
+        "game_symmetry_groups": {
+            k: {"group": v[0], "order": v[1]} for k, v in GAME_SYMMETRY_GROUP.items()
+        },
         "origin173_diagnostic_reconciliation": {
             "total_before_gen0_dedup": legacy_total,
             "gen0_overlaps_removed": legacy_gen0_removed,
             "total_after_gen0_dedup": legacy_total - legacy_gen0_removed,
-            "exact_3773_to_3766_verified": (legacy_total == 3773 and legacy_gen0_removed == 7),
+            "exact_3773_to_3766_verified": (
+                legacy_total == 3773 and legacy_gen0_removed == 7
+            ),
             "n00_live_gpu_replay_19_models": n00_replay,
             "epistemic_scope": "DIAGNOSTIC_ONLY — never used as confirmatory test set for Origin174 C07 models",
         },
@@ -465,7 +532,12 @@ def reconcile_origin173_diagnostic() -> dict[str, Any]:
         "new_c07_split_contract": {
             "excludes_gen0_run171": True,
             "excludes_all_train_arms": True,
-            "channels_checked": ["exact_state", "game_legal_symmetry_orbit", "trajectory_id", "opening_group_when_nondegenerate"],
+            "channels_checked": [
+                "exact_state",
+                "game_legal_symmetry_orbit",
+                "trajectory_id",
+                "opening_group_when_nondegenerate",
+            ],
             "chess_rotations_forbidden": True,
             "connect4_vertical_and_rotations_forbidden": True,
             "hex5_reflections_and_90deg_forbidden": True,
@@ -476,7 +548,9 @@ def reconcile_origin173_diagnostic() -> dict[str, Any]:
 
 def main():
     report = reconcile_origin173_diagnostic()
-    out_run = Path("/home/cosmosapjw/quantum/research/quartz_origin174_production_run/attempt-1/C05/split.json")
+    out_run = Path(
+        "/home/cosmosapjw/quantum/research/quartz_origin174_production_run/attempt-1/C05/split.json"
+    )
     out_doc = ROOT / "docs/research/quartz_origin174/split.json"
     out_run.parent.mkdir(parents=True, exist_ok=True)
     out_doc.parent.mkdir(parents=True, exist_ok=True)

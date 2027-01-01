@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Independent verification of Origin165 C05 (timing + ab-initio speed + G4 budget + G5d server audit)."""
+
 import math
 import sys
 
@@ -29,14 +30,27 @@ def main():
         a = np.load(npz)
         for arm in ("b165_V2", "b165_reuse"):
             recomp_v2_mism += int((a[f"chosen__{arm}"] != a["chosen__b164_V2"]).sum())
-        recomp_v5eb_mism += int((a["chosen__b165_V5eb_rb0"] != a["chosen__b165_V5eb"]).sum())
+        recomp_v5eb_mism += int(
+            (a["chosen__b165_V5eb_rb0"] != a["chosen__b165_V5eb"]).sum()
+        )
         v2_165 = a["process__b165_V2"].min(2).astype(float)
         v2_164 = a["process__b164_V2"].min(2).astype(float)
-        recomp_reuse_32[lane] = math.exp(float(np.log(v2_165[:, 0] / a["process__b165_reuse"].min(2)[:, 0]).mean()))
-        recomp_reuse_128[lane] = math.exp(float(np.log(v2_165[:, 1] / a["process__b165_reuse"].min(2)[:, 1]).mean()))
-        recomp_v5eb_32[lane] = math.exp(float(np.log(v2_164[:, 0] / a["process__b165_V5eb"].min(2)[:, 0]).mean()))
-        recomp_v5eb_128[lane] = math.exp(float(np.log(v2_164[:, 1] / a["process__b165_V5eb"].min(2)[:, 1]).mean()))
-        if abs(recomp_v5eb_128[lane] - tm["per_lane"][lane]["ratio_v5eb_process_N128"]) > 1e-9:
+        recomp_reuse_32[lane] = math.exp(
+            float(np.log(v2_165[:, 0] / a["process__b165_reuse"].min(2)[:, 0]).mean())
+        )
+        recomp_reuse_128[lane] = math.exp(
+            float(np.log(v2_165[:, 1] / a["process__b165_reuse"].min(2)[:, 1]).mean())
+        )
+        recomp_v5eb_32[lane] = math.exp(
+            float(np.log(v2_164[:, 0] / a["process__b165_V5eb"].min(2)[:, 0]).mean())
+        )
+        recomp_v5eb_128[lane] = math.exp(
+            float(np.log(v2_164[:, 1] / a["process__b165_V5eb"].min(2)[:, 1]).mean())
+        )
+        if (
+            abs(recomp_v5eb_128[lane] - tm["per_lane"][lane]["ratio_v5eb_process_N128"])
+            > 1e-9
+        ):
             problems.append(f"{lane}:v5eb_ratio_mismatch")
 
     recomp_mism = recomp_v2_mism + recomp_v5eb_mism
@@ -54,7 +68,12 @@ def main():
                     q_cnt[arm] += 1
                     o15[arm] += int(r["cpu_ns"] > 1.5 * r["budget_ns"])
                     o30[arm] += int(r["cpu_ns"] > 3.0 * r["budget_ns"])
-    g4_ok = bool(q_cnt["V2"] == 8832 and q_cnt["V5_eb"] == 8832 and o15["V5_eb"] <= o15["V2"] and o30["V5_eb"] == 0)
+    g4_ok = bool(
+        q_cnt["V2"] == 8832
+        and q_cnt["V5_eb"] == 8832
+        and o15["V5_eb"] <= o15["V2"]
+        and o30["V5_eb"] == 0
+    )
     if g4_ok != rg["g4_pass"] or not g4_ok:
         problems.append("g4_failed")
 
@@ -103,8 +122,18 @@ def main():
         g4_pass=g4_ok,
         g5_pass=g5_ok,
         g5d_pass=g5d_ok,
-        reuse_ratios=dict(N32=r32["ratio"], N128=r128["ratio"], large12_N128=gm(recomp_reuse_128, E.LARGE12), min_N128=min(recomp_reuse_128.values())),
-        v5eb_ratios=dict(N32=v32["ratio"], N128=v128["ratio"], large12_N128=gm(recomp_v5eb_128, E.LARGE12), min_N128=min(recomp_v5eb_128.values())),
+        reuse_ratios=dict(
+            N32=r32["ratio"],
+            N128=r128["ratio"],
+            large12_N128=gm(recomp_reuse_128, E.LARGE12),
+            min_N128=min(recomp_reuse_128.values()),
+        ),
+        v5eb_ratios=dict(
+            N32=v32["ratio"],
+            N128=v128["ratio"],
+            large12_N128=gm(recomp_v5eb_128, E.LARGE12),
+            min_N128=min(recomp_v5eb_128.values()),
+        ),
         abinitio_speed=dict(
             macro_w8=ab["macro_iter_ratio_w8_vs_w32"],
             macro_w16=ab["macro_iter_ratio_w16_vs_w32"],
@@ -112,13 +141,26 @@ def main():
             action_bound_w16=ab["action_bound_iter_ratio_w16_vs_w32"],
         ),
         regime=dict(queries=q_cnt, over_1_5=o15, over_3=o30),
-        server_audit=dict(queries=v5s["queries"], max_pool_mib=v5s["max_pool_mib"],
-                          rss_drift_mib=v5s["rss_drift_r20_to_end_mib"], rb0_pool_bytes=rb0["max_pool_bytes"],
-                          hits=v5s["final_pool_stats"].get("tt_pool_hits")),
+        server_audit=dict(
+            queries=v5s["queries"],
+            max_pool_mib=v5s["max_pool_mib"],
+            rss_drift_mib=v5s["rss_drift_r20_to_end_mib"],
+            rb0_pool_bytes=rb0["max_pool_bytes"],
+            hits=v5s["final_pool_stats"].get("tt_pool_hits"),
+        ),
     )
     res["pass"] = bool(res.pop("pass_"))
     C.write(C.RUN / "pending_stage_drafts" / "C05_CHECK.json", res)
-    print("CHECK165 C05:", res["pass"], "problems=", problems, "v5eb=", res["v5eb_ratios"], "ab=", res["abinitio_speed"])
+    print(
+        "CHECK165 C05:",
+        res["pass"],
+        "problems=",
+        problems,
+        "v5eb=",
+        res["v5eb_ratios"],
+        "ab=",
+        res["abinitio_speed"],
+    )
     if not res["pass"]:
         sys.exit(2)
 

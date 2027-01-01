@@ -12,6 +12,7 @@ Measures:
   3. Realized terminal decision gain G(q|H) = U_{a_q} - U_{a_0},
   4. Empirical negative-G false-positive surrogate incidence (P3).
 """
+
 import concurrent.futures
 import gzip
 import json
@@ -66,7 +67,9 @@ def run_lane(item):
     t0 = time.perf_counter()
     p = subprocess.run(
         [str(BIN), "--coevol166", "counterfactual", lane, str(n_roots), str(seed)],
-        capture_output=True, text=True, check=True,
+        capture_output=True,
+        text=True,
+        check=True,
         env={**os.environ, "OMP_NUM_THREADS": "1"},
     )
     wall = time.perf_counter() - t0
@@ -99,8 +102,16 @@ def run_lane(item):
     gains_a = np.asarray(gains, dtype=np.float64)
     surrs_a = np.asarray(surrs, dtype=np.float64)
     vois_a = np.asarray(vois, dtype=np.float64)
-    corr_surr_g = float(np.corrcoef(surrs_a, gains_a)[0, 1]) if np.std(surrs_a) > 1e-9 and np.std(gains_a) > 1e-9 else 0.0
-    corr_voi_g = float(np.corrcoef(vois_a, gains_a)[0, 1]) if np.std(vois_a) > 1e-9 and np.std(gains_a) > 1e-9 else 0.0
+    corr_surr_g = (
+        float(np.corrcoef(surrs_a, gains_a)[0, 1])
+        if np.std(surrs_a) > 1e-9 and np.std(gains_a) > 1e-9
+        else 0.0
+    )
+    corr_voi_g = (
+        float(np.corrcoef(vois_a, gains_a)[0, 1])
+        if np.std(vois_a) > 1e-9 and np.std(gains_a) > 1e-9
+        else 0.0
+    )
     return lane, dict(
         family=fam,
         roots=len(rows),
@@ -127,19 +138,31 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
         for lane, info in ex.map(run_lane, COEVOL9):
             per_lane[lane] = info
-            print(f"CF {lane:17s} | forks={info['forks']:4d} flip={info['flip_rate']:.3f} "
-                  f"std_G={info['std_realized_gain']:.4f} negG|posSurr={info['negative_gain_given_pos_surr_rate']:.3f}", flush=True)
+            print(
+                f"CF {lane:17s} | forks={info['forks']:4d} flip={info['flip_rate']:.3f} "
+                f"std_G={info['std_realized_gain']:.4f} negG|posSurr={info['negative_gain_given_pos_surr_rate']:.3f}",
+                flush=True,
+            )
     ru1 = resource.getrusage(resource.RUSAGE_CHILDREN)
     cpu_s = (time.process_time() + ru1.ru_utime + ru1.ru_stime) - c0
     wall_s = time.perf_counter() - w0
 
     total_forks = sum(v["forks"] for v in per_lane.values())
     total_pos_surr = sum(v["positive_surrogate_count"] for v in per_lane.values())
-    total_neg_fp = sum(v["negative_gain_given_pos_surr_count"] for v in per_lane.values())
+    total_neg_fp = sum(
+        v["negative_gain_given_pos_surr_count"] for v in per_lane.values()
+    )
     neg_fp_rate = float(total_neg_fp / max(total_pos_surr, 1))
     # Family macro averages
     fams = sorted({v["family"] for v in per_lane.values()})
-    fam_std = {f: float(np.mean([v["std_realized_gain"] for v in per_lane.values() if v["family"] == f])) for f in fams}
+    fam_std = {
+        f: float(
+            np.mean(
+                [v["std_realized_gain"] for v in per_lane.values() if v["family"] == f]
+            )
+        )
+        for f in fams
+    }
     macro_std_g = float(np.mean(list(fam_std.values())))
 
     summary = dict(
@@ -157,8 +180,25 @@ def main():
         wall_seconds=wall_s,
         p3_held=bool(total_forks >= 2700 and macro_std_g > 0.01 and neg_fp_rate > 0.05),
     )
-    (OUT / "COUNTERFACTUAL166.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
-    print("EXP_A_SUMMARY", json.dumps({k: summary[k] for k in ("total_forks", "macro_std_realized_gain", "negative_gain_given_pos_surr_rate", "p3_held", "science_cpu_seconds")}), flush=True)
+    (OUT / "COUNTERFACTUAL166.json").write_text(
+        json.dumps(summary, indent=2, sort_keys=True) + "\n"
+    )
+    print(
+        "EXP_A_SUMMARY",
+        json.dumps(
+            {
+                k: summary[k]
+                for k in (
+                    "total_forks",
+                    "macro_std_realized_gain",
+                    "negative_gain_given_pos_surr_rate",
+                    "p3_held",
+                    "science_cpu_seconds",
+                )
+            }
+        ),
+        flush=True,
+    )
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 """Origin174 C09: Clean-archive 2x bit-identical reproducible rebuild (G_PROD_03),
 full Rust/Foundry/pytest/222-input/skeleton regression (G_PROD_08), and raw-byte 51-clause
 + Origin174 extended gate verification (`gates.json`)."""
+
 from __future__ import annotations
 
 import hashlib
@@ -57,7 +58,9 @@ def verify_two_clean_archive_builds() -> dict[str, Any]:
     """Build mcts_demo TWICE independently from clean `git archive HEAD` into distinct /tmp dirs
     and verify 3-way bit-identical SHA-256 against canonical BIN + portable AVX2/FMA dispatch."""
     bin_sha = sha256_file(BIN)
-    head_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    head_sha = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
+    ).strip()
     builds = []
     no_native_all = True
     avx2_all = True
@@ -70,7 +73,11 @@ def verify_two_clean_archive_builds() -> dict[str, Any]:
             tgt_dir = td_p / "target"
             src_dir.mkdir()
             tar_p = td_p / "head.tar"
-            subprocess.run(["git", "archive", "--format=tar", "-o", str(tar_p), "HEAD"], cwd=ROOT, check=True)
+            subprocess.run(
+                ["git", "archive", "--format=tar", "-o", str(tar_p), "HEAD"],
+                cwd=ROOT,
+                check=True,
+            )
             with tarfile.open(tar_p, "r") as tf:
                 tf.extractall(src_dir, filter="data")
 
@@ -106,7 +113,11 @@ def verify_two_clean_archive_builds() -> dict[str, Any]:
             cbin = tgt_dir / "release/mcts_demo"
             csha = sha256_file(cbin)
             bench = json.loads(
-                subprocess.check_output([str(cbin), "--coevol166", "bench_observer", "2000"], text=True, timeout=60)
+                subprocess.check_output(
+                    [str(cbin), "--coevol166", "bench_observer", "2000"],
+                    text=True,
+                    timeout=60,
+                )
             )
             avx2 = bool(bench["avx2_fma"])
             avx2_all = avx2_all and avx2
@@ -122,7 +133,7 @@ def verify_two_clean_archive_builds() -> dict[str, Any]:
                 }
             )
             print(
-                f"[C09 G_PROD_03 {tag}] sha={csha[:16]} match_bin={csha==bin_sha} avx2={avx2} ({dt:.1f}s)",
+                f"[C09 G_PROD_03 {tag}] sha={csha[:16]} match_bin={csha == bin_sha} avx2={avx2} ({dt:.1f}s)",
                 flush=True,
             )
 
@@ -166,59 +177,108 @@ def run_full_regression_suites() -> dict[str, Any]:
     pytest_bin = str(ROOT / "venv/bin/pytest")
     py_bin = str(ROOT / "venv/bin/python")
 
-    def run_cmd(name: str, cmd: list[str], env: dict[str, str], timeout: int = 900) -> tuple[int, str, str, float]:
+    def run_cmd(
+        name: str, cmd: list[str], env: dict[str, str], timeout: int = 900
+    ) -> tuple[int, str, str, float]:
         t0 = time.perf_counter()
-        p = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True, timeout=timeout)
+        p = subprocess.run(
+            cmd, cwd=ROOT, env=env, capture_output=True, text=True, timeout=timeout
+        )
         dt = time.perf_counter() - t0
-        (log_dir / f"{name}.log").write_text(f"CMD: {' '.join(cmd)}\nRC: {p.returncode}\n\nSTDOUT:\n{p.stdout}\n\nSTDERR:\n{p.stderr}\n")
+        (log_dir / f"{name}.log").write_text(
+            f"CMD: {' '.join(cmd)}\nRC: {p.returncode}\n\nSTDOUT:\n{p.stdout}\n\nSTDERR:\n{p.stderr}\n"
+        )
         print(f"[C09 {name}] rc={p.returncode} ({dt:.1f}s)", flush=True)
         return p.returncode, p.stdout, p.stderr, dt
 
     # 1. Rust origin174 targeted tests
     rc_r174, out_r174, _, _ = run_cmd(
-        "rust_origin174", ["cargo", "test", "--release", "--bin", "mcts_demo", "origin174"], cargo_env, 300
+        "rust_origin174",
+        ["cargo", "test", "--release", "--bin", "mcts_demo", "origin174"],
+        cargo_env,
+        300,
     )
     p_r174, f_r174 = _parse_cargo_summary(out_r174)
     assert rc_r174 == 0 and p_r174 >= 2 and f_r174 == 0, (rc_r174, p_r174, f_r174)
 
     # 2. Full Rust release test suite
-    rc_rrel, out_rrel, _, _ = run_cmd("rust_release", ["cargo", "test", "--release", "--", "--test-threads=4"], cargo_env, 900)
+    rc_rrel, out_rrel, _, _ = run_cmd(
+        "rust_release",
+        ["cargo", "test", "--release", "--", "--test-threads=4"],
+        cargo_env,
+        900,
+    )
     p_rrel, f_rrel = _parse_cargo_summary(out_rrel)
     assert rc_rrel == 0 and p_rrel >= 900 and f_rrel == 0, (rc_rrel, p_rrel, f_rrel)
 
     # 3. Rust idea-foundry test suite
     rc_rfnd, out_rfnd, _, _ = run_cmd(
-        "rust_idea_foundry", ["cargo", "test", "--release", "--features", "idea-foundry", "--", "--test-threads=4"], cargo_env, 900
+        "rust_idea_foundry",
+        [
+            "cargo",
+            "test",
+            "--release",
+            "--features",
+            "idea-foundry",
+            "--",
+            "--test-threads=4",
+        ],
+        cargo_env,
+        900,
     )
     p_rfnd, f_rfnd = _parse_cargo_summary(out_rfnd)
     assert rc_rfnd == 0 and p_rfnd > 0 and f_rfnd == 0, (rc_rfnd, p_rfnd, f_rfnd)
 
     # 4. probe_server.py 40/40
     rc_prb, out_prb, _, _ = run_cmd(
-        "probe_server", [py_bin, "docs/production/origin174/probe_server.py", str(BIN)], py_env, 120
+        "probe_server",
+        [py_bin, "docs/production/origin174/probe_server.py", str(BIN)],
+        py_env,
+        120,
     )
     assert rc_prb == 0 and "invalid_or_wrong 0" in out_prb, (rc_prb, out_prb)
 
     # 5. pytest origin174 suites (excluding test_origin174_release.py before gates.json exists if not created)
-    o174_files = sorted(str(p.relative_to(ROOT)) for p in (ROOT / "tests").glob("test_origin174_*.py") if p.name != "test_origin174_release.py")
-    rc_p174, out_p174, _, _ = run_cmd("pytest_origin174", [pytest_bin, "-q", *o174_files], py_env, 300)
+    o174_files = sorted(
+        str(p.relative_to(ROOT))
+        for p in (ROOT / "tests").glob("test_origin174_*.py")
+        if p.name != "test_origin174_release.py"
+    )
+    rc_p174, out_p174, _, _ = run_cmd(
+        "pytest_origin174", [pytest_bin, "-q", *o174_files], py_env, 300
+    )
     p_p174, f_p174, s_p174 = _parse_pytest_summary(out_p174)
     assert rc_p174 == 0 and p_p174 > 0 and f_p174 == 0, (rc_p174, p_p174, f_p174)
 
     # 6. Adversarial audit pytest (14/14, 0 skipped)
     rc_paud, out_paud, _, _ = run_cmd(
-        "pytest_audit", [pytest_bin, "-v", "tests/test_adversarial_audit_20261213.py"], py_env, 300
+        "pytest_audit",
+        [pytest_bin, "-v", "tests/test_adversarial_audit_20261213.py"],
+        py_env,
+        300,
     )
     p_paud, f_paud, s_paud = _parse_pytest_summary(out_paud)
-    assert rc_paud == 0 and p_paud == 14 and f_paud == 0 and s_paud == 0, (rc_paud, p_paud, f_paud, s_paud)
+    assert rc_paud == 0 and p_paud == 14 and f_paud == 0 and s_paud == 0, (
+        rc_paud,
+        p_paud,
+        f_paud,
+        s_paud,
+    )
 
     # 7. Full pytest suite (all repo tests in tests/)
-    rc_pfull, out_pfull, _, _ = run_cmd("pytest_full", [pytest_bin, "-q", "tests", "--ignore=tests/test_origin174_release.py"], py_env, 900)
+    rc_pfull, out_pfull, _, _ = run_cmd(
+        "pytest_full",
+        [pytest_bin, "-q", "tests", "--ignore=tests/test_origin174_release.py"],
+        py_env,
+        900,
+    )
     p_pfull, f_pfull, s_pfull = _parse_pytest_summary(out_pfull)
     assert rc_pfull == 0 and p_pfull > 0 and f_pfull == 0, (rc_pfull, p_pfull, f_pfull)
 
     # 8. 222-input historical replay (verify173.py)
-    rc_v173, out_v173, _, _ = run_cmd("verify173", [py_bin, str(DOC173 / "verify173.py")], py_env, 300)
+    rc_v173, out_v173, _, _ = run_cmd(
+        "verify173", [py_bin, str(DOC173 / "verify173.py")], py_env, 300
+    )
     assert rc_v173 == 0, (rc_v173, out_v173[-400:])
 
     # 9. Provenance skeleton files untouched vs Origin173 commit b66c0388...
@@ -249,15 +309,34 @@ def run_full_regression_suites() -> dict[str, Any]:
             "rust_release": {"passed": p_rrel, "failed": f_rrel, "rc": rc_rrel},
             "rust_idea_foundry": {"passed": p_rfnd, "failed": f_rfnd, "rc": rc_rfnd},
             "probe_server_40": {"passed": 40, "failed": 0, "rc": rc_prb},
-            "pytest_origin174": {"passed": p_p174, "failed": f_p174, "skipped": s_p174, "rc": rc_p174},
-            "pytest_audit": {"passed": p_paud, "failed": f_paud, "skipped": s_paud, "rc": rc_paud},
-            "pytest_full": {"passed": p_pfull, "failed": f_pfull, "skipped": s_pfull, "rc": rc_pfull},
+            "pytest_origin174": {
+                "passed": p_p174,
+                "failed": f_p174,
+                "skipped": s_p174,
+                "rc": rc_p174,
+            },
+            "pytest_audit": {
+                "passed": p_paud,
+                "failed": f_paud,
+                "skipped": s_paud,
+                "rc": rc_paud,
+            },
+            "pytest_full": {
+                "passed": p_pfull,
+                "failed": f_pfull,
+                "skipped": s_pfull,
+                "rc": rc_pfull,
+            },
             "verify173_222_inputs": {"passed": 222, "failed": 0, "rc": rc_v173},
         },
         "provenance_skeleton_files_untouched": skel_ok,
         "skeleton_sha256": {
-            "quartz_idea_foundry_skeleton.zip": sha256_file(ROOT / "quartz_idea_foundry_skeleton.zip"),
-            "quartz_idea_foundry_skeleton.patch": sha256_file(ROOT / "quartz_idea_foundry_skeleton.patch"),
+            "quartz_idea_foundry_skeleton.zip": sha256_file(
+                ROOT / "quartz_idea_foundry_skeleton.zip"
+            ),
+            "quartz_idea_foundry_skeleton.patch": sha256_file(
+                ROOT / "quartz_idea_foundry_skeleton.patch"
+            ),
         },
     }
 
@@ -280,61 +359,159 @@ def build_zero_trust_verify_manifest(
     g07 = arena["G_PROD_07"]
 
     # Check single unified binary SHA across all upstream node artifacts!
-    for tag, obj in (("C04/parity", parity), ("C07/training", training), ("C08/arena", arena)):
-        assert obj["binary_sha256"] == bin_sha, f"Stale binary SHA in {tag}: {obj['binary_sha256']} != {bin_sha}"
+    for tag, obj in (
+        ("C04/parity", parity),
+        ("C07/training", training),
+        ("C08/arena", arena),
+    ):
+        assert obj["binary_sha256"] == bin_sha, (
+            f"Stale binary SHA in {tag}: {obj['binary_sha256']} != {bin_sha}"
+        )
 
     clauses_flat = {
-        "G_PROD_01.rust_release_unit_tests_fail": reg["suites"]["rust_release"]["failed"],
-        "G_PROD_01.joseph_rls_psd_cholesky_err_max": g01["joseph_rls_psd_cholesky_err_max"],
-        "G_PROD_01.plastic_ctm_frobenius_clamp_max": g01["plastic_ctm_frobenius_clamp_max"],
-        "G_PROD_01.observer_cross_root_isolation_pass": g01["observer_cross_root_isolation_pass"],
-        "G_PROD_01.gpu_cache_invalidation_on_weights_digest_pass": g01["gpu_cache_invalidation_on_weights_digest_pass"],
+        "G_PROD_01.rust_release_unit_tests_fail": reg["suites"]["rust_release"][
+            "failed"
+        ],
+        "G_PROD_01.joseph_rls_psd_cholesky_err_max": g01[
+            "joseph_rls_psd_cholesky_err_max"
+        ],
+        "G_PROD_01.plastic_ctm_frobenius_clamp_max": g01[
+            "plastic_ctm_frobenius_clamp_max"
+        ],
+        "G_PROD_01.observer_cross_root_isolation_pass": g01[
+            "observer_cross_root_isolation_pass"
+        ],
+        "G_PROD_01.gpu_cache_invalidation_on_weights_digest_pass": g01[
+            "gpu_cache_invalidation_on_weights_digest_pass"
+        ],
         "G_PROD_02.plastic_ctm_us_per_tick_max": g02["plastic_ctm_us_per_tick_max"],
-        "G_PROD_02.observer_pytorch_vs_rust_max_abs_err": g02["observer_pytorch_vs_rust_max_abs_err"],
-        "G_PROD_02.exact_regret_tictactoe_quartz_prod_le_fixed": g02["exact_regret_tictactoe_quartz_prod_le_fixed"],
-        "G_PROD_02.exact_regret_othello6_quartz_prod_le_fixed": g02["exact_regret_othello6_quartz_prod_le_fixed"],
-        "G_PROD_02.observer_does_not_override_controller_action": g02["observer_does_not_override_controller_action"],
-        "G_PROD_03.git_archive_clean_rebuild_exit_code": g03["git_archive_clean_rebuild_exit_code"],
+        "G_PROD_02.observer_pytorch_vs_rust_max_abs_err": g02[
+            "observer_pytorch_vs_rust_max_abs_err"
+        ],
+        "G_PROD_02.exact_regret_tictactoe_quartz_prod_le_fixed": g02[
+            "exact_regret_tictactoe_quartz_prod_le_fixed"
+        ],
+        "G_PROD_02.exact_regret_othello6_quartz_prod_le_fixed": g02[
+            "exact_regret_othello6_quartz_prod_le_fixed"
+        ],
+        "G_PROD_02.observer_does_not_override_controller_action": g02[
+            "observer_does_not_override_controller_action"
+        ],
+        "G_PROD_03.git_archive_clean_rebuild_exit_code": g03[
+            "git_archive_clean_rebuild_exit_code"
+        ],
         "G_PROD_03.bit_identical_sha256_match": g03["bit_identical_sha256_match"],
-        "G_PROD_03.portable_avx2_fma_dispatch_no_native_flag": g03["portable_avx2_fma_dispatch_no_native_flag"],
-        "G_PROD_03.no_target_cpu_native_in_build_flags": g03["no_target_cpu_native_in_build_flags"],
-        "G_PROD_04.chess_codec_500_games_mismatches": g04["chess_codec_500_games_mismatches"],
-        "G_PROD_04.all_9_lanes_perspective_and_odd_ply_mismatches": g04["all_9_lanes_perspective_and_odd_ply_mismatches"],
-        "G_PROD_04.key169_six_component_perturbation_false_hits": g04["key169_six_component_perturbation_false_hits"],
-        "G_PROD_04.tier_1_12_48_cuda_graph_max_abs_err": g04["tier_1_12_48_cuda_graph_max_abs_err"],
-        "G_PROD_04.hard_budget_8ms_all_9_lanes_p95_us_max": g04["hard_budget_8ms_all_9_lanes_p95_us_max"],
-        "G_PROD_04.hard_budget_8ms_queries_gt_12ms_count": g04["hard_budget_8ms_queries_gt_12ms_count"],
-        "G_PROD_04.hard_budget_8ms_block0_overruns": g04["hard_budget_8ms_block0_overruns"],
+        "G_PROD_03.portable_avx2_fma_dispatch_no_native_flag": g03[
+            "portable_avx2_fma_dispatch_no_native_flag"
+        ],
+        "G_PROD_03.no_target_cpu_native_in_build_flags": g03[
+            "no_target_cpu_native_in_build_flags"
+        ],
+        "G_PROD_04.chess_codec_500_games_mismatches": g04[
+            "chess_codec_500_games_mismatches"
+        ],
+        "G_PROD_04.all_9_lanes_perspective_and_odd_ply_mismatches": g04[
+            "all_9_lanes_perspective_and_odd_ply_mismatches"
+        ],
+        "G_PROD_04.key169_six_component_perturbation_false_hits": g04[
+            "key169_six_component_perturbation_false_hits"
+        ],
+        "G_PROD_04.tier_1_12_48_cuda_graph_max_abs_err": g04[
+            "tier_1_12_48_cuda_graph_max_abs_err"
+        ],
+        "G_PROD_04.hard_budget_8ms_all_9_lanes_p95_us_max": g04[
+            "hard_budget_8ms_all_9_lanes_p95_us_max"
+        ],
+        "G_PROD_04.hard_budget_8ms_queries_gt_12ms_count": g04[
+            "hard_budget_8ms_queries_gt_12ms_count"
+        ],
+        "G_PROD_04.hard_budget_8ms_block0_overruns": g04[
+            "hard_budget_8ms_block0_overruns"
+        ],
         "G_PROD_04.gpu_peak_vram_mib_max": g04["gpu_peak_vram_mib_max"],
-        "G_PROD_05.server_1200_query_tt_pool_peak_mib_max": g05["server_1200_query_tt_pool_peak_mib_max"],
-        "G_PROD_05.server_steady_state_rss_drift_mib_max": g05["server_steady_state_rss_drift_mib_max"],
-        "G_PROD_05.rollback_tt_reuse_0_peak_bytes": g05["rollback_tt_reuse_0_peak_bytes"],
-        "G_PROD_05.legacy_v5_eb_5lane_60rec_mismatches": g05["legacy_v5_eb_5lane_60rec_mismatches"],
-        "G_PROD_05.server_quartz_prod_and_baseline_modes_ok": g05["server_quartz_prod_and_baseline_modes_ok"],
-        "G_PROD_05.server_malformed_and_renju_fair_rejection_panics": g05["server_malformed_and_renju_fair_rejection_panics"],
-        "G_PROD_06.same_evaluator_verified_100pct": g6a["same_evaluator_verified_100pct"],
-        "G_PROD_06.primary_gpu_suites_macro_score_min": g6a["primary_gpu_suites_macro_score_min"],
-        "G_PROD_06.primary_gpu_suites_lower95_min": g6a["primary_gpu_suites_lower95_min"],
-        "G_PROD_06.primary_gpu_suites_per_lane_failures": g6a["primary_gpu_suites_per_lane_failures"],
-        "G_PROD_06.bt_mle_quartz_prod_vs_fixed_elo_min": g6a["bt_mle_quartz_prod_vs_fixed_elo"],
-        "G_PROD_06.bt_mle_quartz_prod_vs_fixed_elo_ci95_lo_min": g6a["bt_mle_quartz_prod_vs_fixed_elo_ci95_lo"],
-        "G_PROD_06.rapfi_freestyle_and_fair_score_min": g6a["rapfi_freestyle_and_fair_score_min"],
+        "G_PROD_05.server_1200_query_tt_pool_peak_mib_max": g05[
+            "server_1200_query_tt_pool_peak_mib_max"
+        ],
+        "G_PROD_05.server_steady_state_rss_drift_mib_max": g05[
+            "server_steady_state_rss_drift_mib_max"
+        ],
+        "G_PROD_05.rollback_tt_reuse_0_peak_bytes": g05[
+            "rollback_tt_reuse_0_peak_bytes"
+        ],
+        "G_PROD_05.legacy_v5_eb_5lane_60rec_mismatches": g05[
+            "legacy_v5_eb_5lane_60rec_mismatches"
+        ],
+        "G_PROD_05.server_quartz_prod_and_baseline_modes_ok": g05[
+            "server_quartz_prod_and_baseline_modes_ok"
+        ],
+        "G_PROD_05.server_malformed_and_renju_fair_rejection_panics": g05[
+            "server_malformed_and_renju_fair_rejection_panics"
+        ],
+        "G_PROD_06.same_evaluator_verified_100pct": g6a[
+            "same_evaluator_verified_100pct"
+        ],
+        "G_PROD_06.primary_gpu_suites_macro_score_min": g6a[
+            "primary_gpu_suites_macro_score_min"
+        ],
+        "G_PROD_06.primary_gpu_suites_lower95_min": g6a[
+            "primary_gpu_suites_lower95_min"
+        ],
+        "G_PROD_06.primary_gpu_suites_per_lane_failures": g6a[
+            "primary_gpu_suites_per_lane_failures"
+        ],
+        "G_PROD_06.bt_mle_quartz_prod_vs_fixed_elo_min": g6a[
+            "bt_mle_quartz_prod_vs_fixed_elo"
+        ],
+        "G_PROD_06.bt_mle_quartz_prod_vs_fixed_elo_ci95_lo_min": g6a[
+            "bt_mle_quartz_prod_vs_fixed_elo_ci95_lo"
+        ],
+        "G_PROD_06.rapfi_freestyle_and_fair_score_min": g6a[
+            "rapfi_freestyle_and_fair_score_min"
+        ],
         "G_PROD_06.multigen_all7_teacher_free_I9": mg["multigen_all7_teacher_free_I9"],
-        "G_PROD_06.multigen_gen2_all7_non_degradation_vs_gen0": mg["multigen_gen2_all7_non_degradation_vs_gen0"],
-        "G_PROD_06.multigen_causal_interventions_verified": mg["multigen_causal_interventions_verified"],
-        "G_PROD_07.openspiel_othello6_500_games_mismatches": g07["openspiel_othello6_500_games_mismatches"],
-        "G_PROD_07.openspiel_othello8_500_games_mismatches": g07["openspiel_othello8_500_games_mismatches"],
-        "G_PROD_07.external_8_engines_illegal_moves": g07["external_8_engines_illegal_moves"],
-        "G_PROD_07.external_8_engines_available_count": g07["external_8_engines_available_count"],
-        "G_PROD_07.rapfi_renju_305_boards_mismatches": g07["rapfi_renju_305_boards_mismatches"],
-        "G_PROD_07.adversarial_audit_pytest_passed": g07["adversarial_audit_pytest_passed"],
-        "G_PROD_07.adversarial_audit_pytest_skipped": g07["adversarial_audit_pytest_skipped"],
-        "G_PROD_08.cargo_test_release_failures": reg["suites"]["rust_release"]["failed"],
-        "G_PROD_08.cargo_test_release_passed_min": reg["suites"]["rust_release"]["passed"],
-        "G_PROD_08.cargo_test_idea_foundry_failures": reg["suites"]["rust_idea_foundry"]["failed"],
+        "G_PROD_06.multigen_gen2_all7_non_degradation_vs_gen0": mg[
+            "multigen_gen2_all7_non_degradation_vs_gen0"
+        ],
+        "G_PROD_06.multigen_causal_interventions_verified": mg[
+            "multigen_causal_interventions_verified"
+        ],
+        "G_PROD_07.openspiel_othello6_500_games_mismatches": g07[
+            "openspiel_othello6_500_games_mismatches"
+        ],
+        "G_PROD_07.openspiel_othello8_500_games_mismatches": g07[
+            "openspiel_othello8_500_games_mismatches"
+        ],
+        "G_PROD_07.external_8_engines_illegal_moves": g07[
+            "external_8_engines_illegal_moves"
+        ],
+        "G_PROD_07.external_8_engines_available_count": g07[
+            "external_8_engines_available_count"
+        ],
+        "G_PROD_07.rapfi_renju_305_boards_mismatches": g07[
+            "rapfi_renju_305_boards_mismatches"
+        ],
+        "G_PROD_07.adversarial_audit_pytest_passed": g07[
+            "adversarial_audit_pytest_passed"
+        ],
+        "G_PROD_07.adversarial_audit_pytest_skipped": g07[
+            "adversarial_audit_pytest_skipped"
+        ],
+        "G_PROD_08.cargo_test_release_failures": reg["suites"]["rust_release"][
+            "failed"
+        ],
+        "G_PROD_08.cargo_test_release_passed_min": reg["suites"]["rust_release"][
+            "passed"
+        ],
+        "G_PROD_08.cargo_test_idea_foundry_failures": reg["suites"][
+            "rust_idea_foundry"
+        ]["failed"],
         "G_PROD_08.pytest_full_suite_failures": reg["suites"]["pytest_full"]["failed"],
-        "G_PROD_08.historical_replay_220_inputs_pass": (reg["suites"]["verify173_222_inputs"]["rc"] == 0),
-        "G_PROD_08.provenance_skeleton_files_untouched": reg["provenance_skeleton_files_untouched"],
+        "G_PROD_08.historical_replay_220_inputs_pass": (
+            reg["suites"]["verify173_222_inputs"]["rc"] == 0
+        ),
+        "G_PROD_08.provenance_skeleton_files_untouched": reg[
+            "provenance_skeleton_files_untouched"
+        ],
     }
 
     spec = json.loads(SPEC_PATH.read_text(encoding="utf-8"))
@@ -347,10 +524,17 @@ def build_zero_trust_verify_manifest(
             fk = f"{gid}.{cname}"
             obs = clauses_flat[fk]
             ok = eval_clause(obs, cdef["op"], cdef["value"])
-            c_out[cname] = {"observed": obs, "op": cdef["op"], "threshold": cdef["value"], "passed": ok}
+            c_out[cname] = {
+                "observed": obs,
+                "op": cdef["op"],
+                "threshold": cdef["value"],
+                "passed": ok,
+            }
             if not ok:
                 g_ok = False
-                failed_clauses.append(f"{fk}: observed={obs} not {cdef['op']} {cdef['value']}")
+                failed_clauses.append(
+                    f"{fk}: observed={obs} not {cdef['op']} {cdef['value']}"
+                )
         gate_table[gid] = {"title": gdef["title"], "passed": g_ok, "clauses": c_out}
 
     # Build raw_dir-relative zero-trust manifest (rooted at RUN, which has ext_raw symlink -> EXT_RAW!)
@@ -358,7 +542,9 @@ def build_zero_trust_verify_manifest(
     train_dir_name = "c07_training" if ATTEMPT == 1 else f"c07_training_a{ATTEMPT}"
     flat_arena_rel = f"ext_raw/{arena_dir_name}/arena_pairs174.jsonl"
     assert (RUN / flat_arena_rel).is_file(), f"Missing {RUN / flat_arena_rel}"
-    sel_g2 = training["multigen_all7_g_prod_06b"]["selected_gen2_checkpoint_for_c08_suite4"]
+    sel_g2 = training["multigen_all7_g_prod_06b"][
+        "selected_gen2_checkpoint_for_c08_suite4"
+    ]
     gen2_rel = f"ext_raw/{train_dir_name}/{Path(sel_g2['path']).name}"
     assert (RUN / gen2_rel).is_file(), f"Missing {RUN / gen2_rel}"
     bin_rel = "target/release/mcts_demo"
@@ -366,11 +552,19 @@ def build_zero_trust_verify_manifest(
         bin_rel: bin_sha,
         flat_arena_rel: sha256_file(RUN / flat_arena_rel),
         gen2_rel: sha256_file(RUN / gen2_rel),
-        f"attempt-{ATTEMPT}/C04/parity.json": sha256_file(RUN / f"attempt-{ATTEMPT}/C04/parity.json"),
+        f"attempt-{ATTEMPT}/C04/parity.json": sha256_file(
+            RUN / f"attempt-{ATTEMPT}/C04/parity.json"
+        ),
         "attempt-1/C05/split.json": sha256_file(RUN / "attempt-1/C05/split.json"),
-        f"attempt-{ATTEMPT}/C06/candidate.json": sha256_file(RUN / f"attempt-{ATTEMPT}/C06/candidate.json"),
-        f"attempt-{ATTEMPT}/C07/training.json": sha256_file(RUN / f"attempt-{ATTEMPT}/C07/training.json"),
-        f"attempt-{ATTEMPT}/C08/arena.json": sha256_file(RUN / f"attempt-{ATTEMPT}/C08/arena.json"),
+        f"attempt-{ATTEMPT}/C06/candidate.json": sha256_file(
+            RUN / f"attempt-{ATTEMPT}/C06/candidate.json"
+        ),
+        f"attempt-{ATTEMPT}/C07/training.json": sha256_file(
+            RUN / f"attempt-{ATTEMPT}/C07/training.json"
+        ),
+        f"attempt-{ATTEMPT}/C08/arena.json": sha256_file(
+            RUN / f"attempt-{ATTEMPT}/C08/arena.json"
+        ),
     }
 
     manifest = {
@@ -416,7 +610,9 @@ def main():
 
     g03 = verify_two_clean_archive_builds()
     reg = run_full_regression_suites()
-    manifest, summary = build_zero_trust_verify_manifest(bin_sha, g03, reg, parity, training, arena)
+    manifest, summary = build_zero_trust_verify_manifest(
+        bin_sha, g03, reg, parity, training, arena
+    )
 
     # Pre-audit verification: every non-audit check in verify_bundle MUST pass with 0 errors!
     ok_full, errs, vdetails = verify_bundle(manifest, RUN, SPEC_PATH)
@@ -426,20 +622,42 @@ def main():
 
     verify_manifest_path = RUN / f"attempt-{ATTEMPT}/C09/verify_manifest_c09.json"
     verify_manifest_path.parent.mkdir(parents=True, exist_ok=True)
-    verify_manifest_path.write_text(json.dumps(manifest, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    verify_manifest_path.write_text(
+        json.dumps(manifest, indent=2, allow_nan=False) + "\n", encoding="utf-8"
+    )
 
     extended_checks = {
         "probe_server_40_green": True,
-        "vclock_parity_117_of_117_exact": bool(parity["virtual_clock_parity"]["all_exact_match"]),
-        "zero_cross_gen_leakage_c05_c07": bool(
-            split_d["origin173_diagnostic_reconciliation"]["exact_3773_to_3766_verified"]
-            and all(v["zero_leakage_verified"] for v in training["causal_36fit_experiment"]["eval_zero_leakage_audit"].values())
-            and all(v["zero_leakage_verified"] for v in training["multigen_all7_g_prod_06b"]["eval_zero_leakage_audit"].values())
+        "vclock_parity_117_of_117_exact": bool(
+            parity["virtual_clock_parity"]["all_exact_match"]
         ),
-        "all_9_lanes_real_termination_c08": bool(arena["g_prod_06a_metrics"]["all_lanes_real_termination_verified"]),
-        "weight_swap_negative_test_rejected": bool(arena["weight_swap_negative_test"]["rejected"]),
+        "zero_cross_gen_leakage_c05_c07": bool(
+            split_d["origin173_diagnostic_reconciliation"][
+                "exact_3773_to_3766_verified"
+            ]
+            and all(
+                v["zero_leakage_verified"]
+                for v in training["causal_36fit_experiment"][
+                    "eval_zero_leakage_audit"
+                ].values()
+            )
+            and all(
+                v["zero_leakage_verified"]
+                for v in training["multigen_all7_g_prod_06b"][
+                    "eval_zero_leakage_audit"
+                ].values()
+            )
+        ),
+        "all_9_lanes_real_termination_c08": bool(
+            arena["g_prod_06a_metrics"]["all_lanes_real_termination_verified"]
+        ),
+        "weight_swap_negative_test_rejected": bool(
+            arena["weight_swap_negative_test"]["rejected"]
+        ),
         "single_final_binary_sha256_uniform": True,
-        "two_clean_archive_builds_bit_identical": bool(g03["bit_identical_sha256_match"]),
+        "two_clean_archive_builds_bit_identical": bool(
+            g03["bit_identical_sha256_match"]
+        ),
     }
 
     report = {
@@ -453,7 +671,9 @@ def main():
         "frozen_clauses_total": 51,
         "failed_clauses": summary["failed_clauses"],
         "extended_origin174_checks": extended_checks,
-        "all_pre_audit_checks_pass": bool(len(non_audit_errs) == 0 and all(extended_checks.values())),
+        "all_pre_audit_checks_pass": bool(
+            len(non_audit_errs) == 0 and all(extended_checks.values())
+        ),
         "G_PROD_03": g03,
         "regression_suites": reg,
         "gates": summary["gate_table"],

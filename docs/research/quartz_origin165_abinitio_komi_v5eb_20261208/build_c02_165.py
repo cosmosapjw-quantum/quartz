@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Origin165 C02: Out-of-tree release build of mcts_demo165 and targeted tie162/tt Rust unit tests."""
+
 import json
 import os
 import resource
@@ -23,7 +24,9 @@ def run_timed(cmd, env):
 
 def main():
     env_b = dict(os.environ, CARGO_TARGET_DIR=str(E.RUN / "cargo_target165"))
-    pb, b_cpu, b_wall = run_timed(["cargo", "build", "--release", "--bin", "mcts_demo"], env_b)
+    pb, b_cpu, b_wall = run_timed(
+        ["cargo", "build", "--release", "--bin", "mcts_demo"], env_b
+    )
     if pb.returncode != 0:
         print(pb.stdout)
         print(pb.stderr)
@@ -35,7 +38,9 @@ def main():
     bin_sha = E.sha(E.BINARY165)
 
     env_t = dict(os.environ, CARGO_TARGET_DIR=str(E.RUN / "cargo_target165_test"))
-    pt, t_cpu, t_wall = run_timed(["cargo", "test", "--bin", "mcts_demo", "tie162"], env_t)
+    pt, t_cpu, t_wall = run_timed(
+        ["cargo", "test", "--bin", "mcts_demo", "tie162"], env_t
+    )
     if pt.returncode != 0:
         print(pt.stdout)
         print(pt.stderr)
@@ -71,8 +76,13 @@ def main():
         producer_sha256=E.sha(__file__),
     )
     E.write(E.RUN / "native165" / "BUILD165.json", rec)
-    print("BUILD165_OK", bin_sha[:12], f"passed={passed}", f"failed={failed}",
-          f"eng_cpu={rec['total_engineering_cpu_s']:.1f}s")
+    print(
+        "BUILD165_OK",
+        bin_sha[:12],
+        f"passed={passed}",
+        f"failed={failed}",
+        f"eng_cpu={rec['total_engineering_cpu_s']:.1f}s",
+    )
 
 
 if __name__ == "__main__":

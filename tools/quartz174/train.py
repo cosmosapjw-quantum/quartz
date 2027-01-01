@@ -1,6 +1,7 @@
 """Origin174 C07: 36-fit matched-budget causal GPU training experiment (METHODS.md §4) +
 leak-free teacher-free (I9=0) multi-generation all7 co-evolution (Gen0 -> Gen1 -> Gen2) with all 5
 causal interventions and zero Gen0/Gen1/Gen2 train-eval overlap."""
+
 from __future__ import annotations
 
 import gzip
@@ -72,7 +73,11 @@ Q_ROT = None
 def _gpu_util_pct() -> float | None:
     try:
         out = subprocess.check_output(
-            ["nvidia-smi", "--query-gpu=utilization.gpu", "--format=csv,noheader,nounits"],
+            [
+                "nvidia-smi",
+                "--query-gpu=utilization.gpu",
+                "--format=csv,noheader,nounits",
+            ],
             text=True,
             timeout=5,
         ).strip()
@@ -99,8 +104,14 @@ def generate_selfplay_arm(
     with torch.inference_mode():
         for idx, lane in enumerate(ALL_LANES):
             items = held(lane)
-            worker = make_worker173(net, lane, items[0], batch_tiers=DEFAULT_BATCH_TIERS_173)
-            obs = OLD166 / "exp_b_observers166" / f"obs_lofgo_no_{FAMILY[lane]}_plastic_ctm.bin"
+            worker = make_worker173(
+                net, lane, items[0], batch_tiers=DEFAULT_BATCH_TIERS_173
+            )
+            obs = (
+                OLD166
+                / "exp_b_observers166"
+                / f"obs_lofgo_no_{FAMILY[lane]}_plastic_ctm.bin"
+            )
             obs_arg = str(obs) if obs_kind != "stat" else "none"
             mp = MAX_PLIES_SELFPLAY.get(lane)
             out_p = out_dir / f"{tag}_{lane}.jsonl.gz"
@@ -134,15 +145,30 @@ def generate_selfplay_arm(
                             "reused_existing_panel": True,
                         }
                     )
-                    print(f"[C07 reuse:{tag}] {lane:16s} rows={len(rows):4d} fin={fin_games:2d}/{n_games:2d}", flush=True)
+                    print(
+                        f"[C07 reuse:{tag}] {lane:16s} rows={len(rows):4d} fin={fin_games:2d}/{n_games:2d}",
+                        flush=True,
+                    )
                     continue
             with tempfile.TemporaryDirectory(dir="/tmp") as td:
                 sock = str(Path(td) / "eval_sp.sock")
                 srv = SocketGpuServer174(
-                    worker, sock, key, ckpt_sha, bin_in=True, bin_out=True, vectorized=True
+                    worker,
+                    sock,
+                    key,
+                    ckpt_sha,
+                    bin_in=True,
+                    bin_out=True,
+                    vectorized=True,
                 )
                 gpu_spec = f"bin_io_fast_unix:{sock}"
-                env = dict(os.environ, Q170_CACHE_FAST="1", QUARTZ173_PROD="1", OMP_NUM_THREADS="1", RAYON_NUM_THREADS="1")
+                env = dict(
+                    os.environ,
+                    Q170_CACHE_FAST="1",
+                    QUARTZ173_PROD="1",
+                    OMP_NUM_THREADS="1",
+                    RAYON_NUM_THREADS="1",
+                )
                 args = [
                     str(BIN),
                     "--coevol166",
@@ -210,8 +236,14 @@ def match_arm_counts(
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
     """Match exact valid terminal count `k` AND exact non-terminal count `u` (total `n = k + u`)
     between fixed and quartz arms, recording exact subsampling indices for reproducibility."""
-    k = min(sum(bool(r["finished"]) for r in fixed_rows), sum(bool(r["finished"]) for r in quartz_rows))
-    u = min(sum(not bool(r["finished"]) for r in fixed_rows), sum(not bool(r["finished"]) for r in quartz_rows))
+    k = min(
+        sum(bool(r["finished"]) for r in fixed_rows),
+        sum(bool(r["finished"]) for r in quartz_rows),
+    )
+    u = min(
+        sum(not bool(r["finished"]) for r in fixed_rows),
+        sum(not bool(r["finished"]) for r in quartz_rows),
+    )
     n = k + u
 
     def subsample(rows: list[dict[str, Any]], s: int):
@@ -226,20 +258,30 @@ def match_arm_counts(
     f_sub, f_idx = subsample(fixed_rows, seed)
     q_sub, q_idx = subsample(quartz_rows, seed + 17)
     assert len(f_sub) == len(q_sub) == n
-    assert sum(bool(r["finished"]) for r in f_sub) == sum(bool(r["finished"]) for r in q_sub) == k
-    return f_sub, q_sub, {
-        "matched_rows": n,
-        "matched_terminal_rows": k,
-        "matched_nonterminal_rows": u,
-        "fixed_raw_rows": len(fixed_rows),
-        "quartz_raw_rows": len(quartz_rows),
-        "fixed_indices": f_idx,
-        "quartz_indices": q_idx,
-    }
+    assert (
+        sum(bool(r["finished"]) for r in f_sub)
+        == sum(bool(r["finished"]) for r in q_sub)
+        == k
+    )
+    return (
+        f_sub,
+        q_sub,
+        {
+            "matched_rows": n,
+            "matched_terminal_rows": k,
+            "matched_nonterminal_rows": u,
+            "fixed_raw_rows": len(fixed_rows),
+            "quartz_raw_rows": len(quartz_rows),
+            "fixed_indices": f_idx,
+            "quartz_indices": q_idx,
+        },
+    )
 
 
 @torch.inference_mode()
-def evaluate_reader_v174(net: Reader, test_batches: dict[str, dict[str, Any]]) -> dict[str, Any]:
+def evaluate_reader_v174(
+    net: Reader, test_batches: dict[str, dict[str, Any]]
+) -> dict[str, Any]:
     global Q_ROT
     if Q_ROT is None:
         Q_ROT = make_orthogonal_q(WIDTH, 1749)
@@ -263,22 +305,52 @@ def evaluate_reader_v174(net: Reader, test_batches: dict[str, dict[str, Any]]) -
 
             mu0 = c.mean(1)
             mu_exp = mu0.unsqueeze(1).expand_as(c)
-            f_col = mu0 / (mu0.abs().mean(-1, keepdim=True) + 1e-8) if net.moment == 2 else relative(mu_exp)
-            v_col = net.core.val_head(torch.cat([mu0 + net.delta(f_col), s["G"]], 1)).squeeze(-1) if net.moment else base
+            f_col = (
+                mu0 / (mu0.abs().mean(-1, keepdim=True) + 1e-8)
+                if net.moment == 2
+                else relative(mu_exp)
+            )
+            v_col = (
+                net.core.val_head(
+                    torch.cat([mu0 + net.delta(f_col), s["G"]], 1)
+                ).squeeze(-1)
+                if net.moment
+                else base
+            )
             col_dv.append((v - v_col).abs())
 
             x_c = c - mu_exp
             c_rot = mu_exp + torch.matmul(x_c, Q_ROT)
             mu_r = c_rot.mean(1)
-            f_rot = mu_r / (mu_r.abs().mean(-1, keepdim=True) + 1e-8) if net.moment == 2 else relative(c_rot)
-            v_rot = net.core.val_head(torch.cat([mu_r + net.delta(f_rot), s["G"]], 1)).squeeze(-1) if net.moment else base
+            f_rot = (
+                mu_r / (mu_r.abs().mean(-1, keepdim=True) + 1e-8)
+                if net.moment == 2
+                else relative(c_rot)
+            )
+            v_rot = (
+                net.core.val_head(
+                    torch.cat([mu_r + net.delta(f_rot), s["G"]], 1)
+                ).squeeze(-1)
+                if net.moment
+                else base
+            )
             rot_dv.append((v - v_rot).abs())
 
             perm = torch.arange(c.size(1) - 1, -1, -1, device="cuda")
             c_perm = c[:, perm, :]
             mu_p = c_perm.mean(1)
-            f_p = mu_p / (mu_p.abs().mean(-1, keepdim=True) + 1e-8) if net.moment == 2 else relative(c_perm)
-            v_perm = net.core.val_head(torch.cat([mu_p + net.delta(f_p), s["G"]], 1)).squeeze(-1) if net.moment else base
+            f_p = (
+                mu_p / (mu_p.abs().mean(-1, keepdim=True) + 1e-8)
+                if net.moment == 2
+                else relative(c_perm)
+            )
+            v_perm = (
+                net.core.val_head(
+                    torch.cat([mu_p + net.delta(f_p), s["G"]], 1)
+                ).squeeze(-1)
+                if net.moment
+                else base
+            )
             perm_dv.append((v - v_perm).abs())
 
             em = s["end"]
@@ -302,21 +374,33 @@ def evaluate_reader_v174(net: Reader, test_batches: dict[str, dict[str, Any]]) -
             "rank": float(torch.cat(ranks).mean()),
             "sensitivity_disable": float((pred_t - shadow_t).abs().mean()),
             "collapse_abs_dv": float(torch.cat(col_dv).mean()),
-            "collapse_mse": (col_mse_num / end_count) if (ok and end_count > 0) else None,
+            "collapse_mse": (col_mse_num / end_count)
+            if (ok and end_count > 0)
+            else None,
             "rot_abs_dv": float(torch.cat(rot_dv).mean()),
             "rot_mse": (rot_mse_num / end_count) if (ok and end_count > 0) else None,
             "slot_perm_max_dv": float(torch.cat(perm_dv).max()),
         }
-        assert row["slot_perm_max_dv"] <= 1e-4, (lane, net.moment, row["slot_perm_max_dv"])
+        assert row["slot_perm_max_dv"] <= 1e-4, (
+            lane,
+            net.moment,
+            row["slot_perm_max_dv"],
+        )
         lanes[lane] = row
 
     c_zero = torch.full((2, 16, WIDTH), 0.5, device="cuda")
     c_k1 = torch.randn((2, 1, WIDTH), device="cuda")
-    assert torch.isfinite(relative(c_zero)).all() and torch.isfinite(relative(c_k1)).all()
+    assert (
+        torch.isfinite(relative(c_zero)).all() and torch.isfinite(relative(c_k1)).all()
+    )
 
     family_mse = {}
     for fam in ALL_FAMILIES:
-        vals = [r["mse"] for l, r in lanes.items() if FAMILY[l] == fam and r["mse"] is not None]
+        vals = [
+            r["mse"]
+            for l, r in lanes.items()
+            if FAMILY[l] == fam and r["mse"] is not None
+        ]
         family_mse[fam] = float(np.mean(vals)) if vals else None
     active_fams = [fam for fam in ALL_FAMILIES if family_mse[fam] is not None]
 
@@ -377,10 +461,15 @@ def train_one_fit(
         for lane, ip in jobs:
             bp = take(train_batches[lane], torch.as_tensor(ip, device="cuda"))
             logits, pred, *_ = net(bp)
-            loss = (-(bp["pi"] * logits.log_softmax(1)).sum(1) + (pred - bp["z"]).square() * bp["end"]).mean()
+            loss = (
+                -(bp["pi"] * logits.log_softmax(1)).sum(1)
+                + (pred - bp["z"]).square() * bp["end"]
+            ).mean()
             opt.zero_grad(set_to_none=True)
             loss.backward()
-            torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0, error_if_nonfinite=True)
+            torch.nn.utils.clip_grad_norm_(
+                net.parameters(), 1.0, error_if_nonfinite=True
+            )
             opt.step()
             steps += 1
             terms.append(loss.detach())
@@ -429,7 +518,9 @@ def train_one_fit(
     return rec
 
 
-def derive_attempt_seed(protocol_sha: str, seeds_cfg: dict[str, Any], key: str, attempt: int) -> int:
+def derive_attempt_seed(
+    protocol_sha: str, seeds_cfg: dict[str, Any], key: str, attempt: int
+) -> int:
     if attempt == 1:
         return int(seeds_cfg[key])
     mac = hmac.new(
@@ -446,7 +537,9 @@ def main():
     protocol_path = ROOT / "docs/research/quartz_origin174/protocol.json"
     protocol_sha = digest(protocol_path)
     protocol = json.loads(protocol_path.read_text())
-    cand = json.loads((ROOT / "docs/research/quartz_origin174/candidate.json").read_text())
+    cand = json.loads(
+        (ROOT / "docs/research/quartz_origin174/candidate.json").read_text()
+    )
     frozen_ctrl = cand["frozen_deployment_candidate"]["controller_mode"]
     frozen_head = cand["frozen_deployment_candidate"]["primary_shipping_head"]
     seeds_cfg = protocol["seed_commitments"]
@@ -463,21 +556,41 @@ def main():
 
     # 2. Generate 2 independent confirmatory training panels (each: fixed vs frozen_ctrl) + 1 strictly disjoint eval pool
     panel_seeds = {
-        "panel1": derive_attempt_seed(protocol_sha, seeds_cfg, "confirmatory_c07_panel1", ATTEMPT),
-        "panel2": derive_attempt_seed(protocol_sha, seeds_cfg, "confirmatory_c07_panel2", ATTEMPT),
+        "panel1": derive_attempt_seed(
+            protocol_sha, seeds_cfg, "confirmatory_c07_panel1", ATTEMPT
+        ),
+        "panel2": derive_attempt_seed(
+            protocol_sha, seeds_cfg, "confirmatory_c07_panel2", ATTEMPT
+        ),
     }
-    eval_base_seed = derive_attempt_seed(protocol_sha, seeds_cfg, "confirmatory_c07_multigen_g1", ATTEMPT)
-    g2_base_seed = derive_attempt_seed(protocol_sha, seeds_cfg, "confirmatory_c07_multigen_g2", ATTEMPT)
+    eval_base_seed = derive_attempt_seed(
+        protocol_sha, seeds_cfg, "confirmatory_c07_multigen_g1", ATTEMPT
+    )
+    g2_base_seed = derive_attempt_seed(
+        protocol_sha, seeds_cfg, "confirmatory_c07_multigen_g2", ATTEMPT
+    )
 
     gen_jobs = []
     panels_raw: dict[str, dict[str, dict[str, list[dict[str, Any]]]]] = {}
     for pname, pseed in panel_seeds.items():
         panels_raw[pname] = {}
         _, r_fix, j_fix = generate_selfplay_arm(
-            f"{pname}_fixed", CKPT_COMBO171, "fixed", "stat", pseed, TRAIN_GAMES, EXT_RAW / "panels"
+            f"{pname}_fixed",
+            CKPT_COMBO171,
+            "fixed",
+            "stat",
+            pseed,
+            TRAIN_GAMES,
+            EXT_RAW / "panels",
         )
         _, r_qtz, j_qtz = generate_selfplay_arm(
-            f"{pname}_quartz", CKPT_COMBO171, frozen_ctrl, "plastic_ctm", pseed, TRAIN_GAMES, EXT_RAW / "panels"
+            f"{pname}_quartz",
+            CKPT_COMBO171,
+            frozen_ctrl,
+            "plastic_ctm",
+            pseed,
+            TRAIN_GAMES,
+            EXT_RAW / "panels",
         )
         panels_raw[pname]["fixed"] = r_fix
         panels_raw[pname]["quartz"] = r_qtz
@@ -485,15 +598,30 @@ def main():
 
     # Disjoint confirmatory eval pool (both fixed and quartz arms at independent eval seed so neither arm's policy dominates eval!)
     _, eval_fix, j_ev_fix = generate_selfplay_arm(
-        "eval_pool_fixed", CKPT_COMBO171, "fixed", "stat", eval_base_seed, EVAL_GAMES, EXT_RAW / "panels"
+        "eval_pool_fixed",
+        CKPT_COMBO171,
+        "fixed",
+        "stat",
+        eval_base_seed,
+        EVAL_GAMES,
+        EXT_RAW / "panels",
     )
     _, eval_qtz, j_ev_qtz = generate_selfplay_arm(
-        "eval_pool_quartz", CKPT_COMBO171, frozen_ctrl, "plastic_ctm", eval_base_seed + 50000, EVAL_GAMES, EXT_RAW / "panels"
+        "eval_pool_quartz",
+        CKPT_COMBO171,
+        frozen_ctrl,
+        "plastic_ctm",
+        eval_base_seed + 50000,
+        EVAL_GAMES,
+        EXT_RAW / "panels",
     )
     gen_jobs.extend(j_ev_fix + j_ev_qtz)
 
     # 3. Match valid terminal & state counts per lane inside each panel, saving subsampling indices
-    matched_panels: dict[str, dict[str, dict[str, list[dict[str, Any]]]]] = {"panel1": {"fixed": {}, "quartz": {}}, "panel2": {"fixed": {}, "quartz": {}}}
+    matched_panels: dict[str, dict[str, dict[str, list[dict[str, Any]]]]] = {
+        "panel1": {"fixed": {}, "quartz": {}},
+        "panel2": {"fixed": {}, "quartz": {}},
+    }
     subsampling_manifest: dict[str, Any] = {}
     for pi, pname in enumerate(("panel1", "panel2")):
         subsampling_manifest[pname] = {}
@@ -508,7 +636,9 @@ def main():
             subsampling_manifest[pname][lane] = meta
 
     sub_idx_path = EXT_RAW / "subsampling_indices_c07.json"
-    sub_idx_path.write_text(json.dumps(subsampling_manifest, indent=2) + "\n", encoding="utf-8")
+    sub_idx_path.write_text(
+        json.dumps(subsampling_manifest, indent=2) + "\n", encoding="utf-8"
+    )
 
     # 4. Build strictly disjoint leak-free 36-fit test set excluding Gen0 + ALL panel1/panel2 train rows
     test_36_rows: dict[str, list[dict[str, Any]]] = {}
@@ -548,7 +678,9 @@ def main():
     fits_36: list[dict[str, Any]] = []
     for pname in ("panel1", "panel2"):
         for arm in ("fixed", "quartz"):
-            tr_batches = {lane: batch(matched_panels[pname][arm][lane]) for lane in ALL_LANES}
+            tr_batches = {
+                lane: batch(matched_panels[pname][arm][lane]) for lane in ALL_LANES
+            }
             for seed in TRAIN_SEEDS:
                 for moment, head_name in HEADS:
                     ck_p = EXT_RAW / f"fit174_{pname}_{arm}_s{seed}_{head_name}.pt"
@@ -559,7 +691,11 @@ def main():
                         head_name=head_name,
                         seed=seed,
                         ckpt_path=ck_p,
-                        meta={"experiment": "causal_36fit", "panel": pname, "generator": arm},
+                        meta={
+                            "experiment": "causal_36fit",
+                            "panel": pname,
+                            "generator": arm,
+                        },
                     )
                     fits_36.append(rec)
             del tr_batches
@@ -568,8 +704,16 @@ def main():
     assert len(fits_36) == 36, len(fits_36)
     # Verify exact step parity between fixed and quartz inside each panel!
     for pname in ("panel1", "panel2"):
-        f_steps = {r["steps"] for r in fits_36 if r["panel"] == pname and r["generator"] == "fixed"}
-        q_steps = {r["steps"] for r in fits_36 if r["panel"] == pname and r["generator"] == "quartz"}
+        f_steps = {
+            r["steps"]
+            for r in fits_36
+            if r["panel"] == pname and r["generator"] == "fixed"
+        }
+        q_steps = {
+            r["steps"]
+            for r in fits_36
+            if r["panel"] == pname and r["generator"] == "quartz"
+        }
         assert f_steps == q_steps and len(f_steps) == 1, (pname, f_steps, q_steps)
 
     # Aggregate Delta_train(B) = mean_s[ L_test(Fixed) - L_test(Quartz) ] (> 0 favors Quartz)
@@ -578,8 +722,20 @@ def main():
         per_panel = {}
         d_mse_panels, d_ce_panels = [], []
         for pname in ("panel1", "panel2"):
-            f_recs = [r for r in fits_36 if r["panel"] == pname and r["generator"] == "fixed" and r["head"] == head_name]
-            q_recs = [r for r in fits_36 if r["panel"] == pname and r["generator"] == "quartz" and r["head"] == head_name]
+            f_recs = [
+                r
+                for r in fits_36
+                if r["panel"] == pname
+                and r["generator"] == "fixed"
+                and r["head"] == head_name
+            ]
+            q_recs = [
+                r
+                for r in fits_36
+                if r["panel"] == pname
+                and r["generator"] == "quartz"
+                and r["head"] == head_name
+            ]
             f_mse = float(np.mean([r["metrics"]["all_active_mse"] for r in f_recs]))
             q_mse = float(np.mean([r["metrics"]["all_active_mse"] for r in q_recs]))
             f_ce = float(np.mean([r["metrics"]["ce"] for r in f_recs]))
@@ -605,13 +761,27 @@ def main():
         }
 
     # 7. Part B: Leak-free teacher-free (I9=0) multi-generation all7 co-evolution (Gen0 -> Gen1 -> Gen2)
-    gen1_guide_ckpt = EXT_RAW / f"fit174_panel1_quartz_s{TRAIN_SEEDS[0]}_{frozen_head}.pt"
+    gen1_guide_ckpt = (
+        EXT_RAW / f"fit174_panel1_quartz_s{TRAIN_SEEDS[0]}_{frozen_head}.pt"
+    )
     assert gen1_guide_ckpt.exists(), gen1_guide_ckpt
     _, g2_tr_rows, j_g2_tr = generate_selfplay_arm(
-        "multigen_gen2_train", gen1_guide_ckpt, frozen_ctrl, "plastic_ctm", g2_base_seed, TRAIN_GAMES, EXT_RAW / "panels"
+        "multigen_gen2_train",
+        gen1_guide_ckpt,
+        frozen_ctrl,
+        "plastic_ctm",
+        g2_base_seed,
+        TRAIN_GAMES,
+        EXT_RAW / "panels",
     )
     _, g2_ev_rows, j_g2_ev = generate_selfplay_arm(
-        "multigen_gen2_eval", gen1_guide_ckpt, frozen_ctrl, "plastic_ctm", g2_base_seed + 50000, EVAL_GAMES, EXT_RAW / "panels"
+        "multigen_gen2_eval",
+        gen1_guide_ckpt,
+        frozen_ctrl,
+        "plastic_ctm",
+        g2_base_seed + 50000,
+        EVAL_GAMES,
+        EXT_RAW / "panels",
     )
     gen_jobs.extend(j_g2_tr + j_g2_ev)
 
@@ -656,7 +826,11 @@ def main():
                 head_name=head_name,
                 seed=seed + 1000,
                 ckpt_path=ck_p,
-                meta={"experiment": "multigen_all7_g_prod_06b", "generation": "gen2", "generator": frozen_ctrl},
+                meta={
+                    "experiment": "multigen_all7_g_prod_06b",
+                    "generation": "gen2",
+                    "generator": frozen_ctrl,
+                },
             )
             mg_gen2_fits.append(rec)
 
@@ -666,10 +840,15 @@ def main():
         mg_head_summary[head_name] = {
             "mean_mse": float(np.mean([r["metrics"]["all_active_mse"] for r in rs])),
             "mean_ce": float(np.mean([r["metrics"]["ce"] for r in rs])),
-            "max_slot_perm_dv": float(max(r["metrics"]["slot_perm_max_dv"] for r in rs)),
-            "min_active_families": int(min(r["metrics"]["n_active_value_families"] for r in rs)),
+            "max_slot_perm_dv": float(
+                max(r["metrics"]["slot_perm_max_dv"] for r in rs)
+            ),
+            "min_active_families": int(
+                min(r["metrics"]["n_active_value_families"] for r in rs)
+            ),
             "non_degradation_vs_gen0": bool(
-                float(np.mean([r["metrics"]["all_active_mse"] for r in rs])) <= mg_gen0["all_active_mse"]
+                float(np.mean([r["metrics"]["all_active_mse"] for r in rs]))
+                <= mg_gen0["all_active_mse"]
                 and float(np.mean([r["metrics"]["ce"] for r in rs])) <= mg_gen0["ce"]
             ),
         }
@@ -681,7 +860,8 @@ def main():
     )
 
     causal_iv_ok = all(
-        r["metrics"]["slot_perm_max_dv"] <= 1e-4 and r["metrics"]["zero_variance_finite"]
+        r["metrics"]["slot_perm_max_dv"] <= 1e-4
+        and r["metrics"]["zero_variance_finite"]
         for r in (fits_36 + mg_gen2_fits)
     )
     gen2_nondeg = all(mg_head_summary[h]["non_degradation_vs_gen0"] for _, h in HEADS)
@@ -704,7 +884,10 @@ def main():
         },
         "frozen_controller": frozen_ctrl,
         "frozen_primary_head": frozen_head,
-        "initial_checkpoint": {"path": str(CKPT_COMBO171), "sha256": digest(CKPT_COMBO171)},
+        "initial_checkpoint": {
+            "path": str(CKPT_COMBO171),
+            "sha256": digest(CKPT_COMBO171),
+        },
         "gpu": torch.cuda.get_device_name(),
         "torch": torch.__version__,
         "peak_vram_reserved_MiB": peak_vram_mib,

@@ -1,4 +1,5 @@
 """Exhaustive algebraic, exact-fraction, and numerical verification for Origin170 R01-R10."""
+
 from fractions import Fraction
 import hashlib
 import json
@@ -11,6 +12,7 @@ from common170 import D
 def check_r02_cache_quotient_and_pass_counterexample():
     """Verify two-tier quotient-then-exact cache isomorphism even under hash collisions,
     and verify Othello forced-pass ply vs disc-count divergence."""
+
     class ExactMap:
         def __init__(self):
             self.m = {}
@@ -57,22 +59,67 @@ def check_r02_cache_quotient_and_pass_counterexample():
 
     # Deliberately construct colliding tt_hash entries differing in single bits of FP32, legal order, ply, rev, player, wdig
     base_planes = (0.125, 0.25, 0.5, 1.0)
-    ulp_planes = (0.125, float(np.nextafter(np.float32(0.25), np.float32(1.0))), 0.5, 1.0)
+    ulp_planes = (
+        0.125,
+        float(np.nextafter(np.float32(0.25), np.float32(1.0))),
+        0.5,
+        1.0,
+    )
     base_hdr = (8, 1, 12345, 1, 10, 0xDEADBEEF)
     base_key = (base_hdr, base_planes, 225, (0, 1, 2))
     exact.insert(base_key, 0.42)
     two.insert(base_hdr, base_key, 0.42)
 
     probes = [
-        ('exact_hit', base_hdr, base_key, 0.42),
-        ('tt_hash_collision_1ulp_plane', base_hdr, (base_hdr, ulp_planes, 225, (0, 1, 2)), None),
-        ('tt_hash_collision_legal_perm', base_hdr, (base_hdr, base_planes, 225, (1, 0, 2)), None),
-        ('tt_hash_collision_n_actions', base_hdr, (base_hdr, base_planes, 226, (0, 1, 2)), None),
-        ('same_board_diff_ply', (8, 1, 12345, 1, 12, 0xDEADBEEF), ((8, 1, 12345, 1, 12, 0xDEADBEEF), base_planes, 225, (0, 1, 2)), None),
-        ('diff_player', (8, 1, 12345, -1, 10, 0xDEADBEEF), ((8, 1, 12345, -1, 10, 0xDEADBEEF), base_planes, 225, (0, 1, 2)), None),
-        ('diff_encoder_rev', (8, 2, 12345, 1, 10, 0xDEADBEEF), ((8, 2, 12345, 1, 10, 0xDEADBEEF), base_planes, 225, (0, 1, 2)), None),
-        ('diff_weights', (8, 1, 99999, 1, 10, 0xDEADBEEF), ((8, 1, 99999, 1, 10, 0xDEADBEEF), base_planes, 225, (0, 1, 2)), None),
-        ('diff_lane', (9, 1, 12345, 1, 10, 0xDEADBEEF), ((9, 1, 12345, 1, 10, 0xDEADBEEF), base_planes, 225, (0, 1, 2)), None),
+        ("exact_hit", base_hdr, base_key, 0.42),
+        (
+            "tt_hash_collision_1ulp_plane",
+            base_hdr,
+            (base_hdr, ulp_planes, 225, (0, 1, 2)),
+            None,
+        ),
+        (
+            "tt_hash_collision_legal_perm",
+            base_hdr,
+            (base_hdr, base_planes, 225, (1, 0, 2)),
+            None,
+        ),
+        (
+            "tt_hash_collision_n_actions",
+            base_hdr,
+            (base_hdr, base_planes, 226, (0, 1, 2)),
+            None,
+        ),
+        (
+            "same_board_diff_ply",
+            (8, 1, 12345, 1, 12, 0xDEADBEEF),
+            ((8, 1, 12345, 1, 12, 0xDEADBEEF), base_planes, 225, (0, 1, 2)),
+            None,
+        ),
+        (
+            "diff_player",
+            (8, 1, 12345, -1, 10, 0xDEADBEEF),
+            ((8, 1, 12345, -1, 10, 0xDEADBEEF), base_planes, 225, (0, 1, 2)),
+            None,
+        ),
+        (
+            "diff_encoder_rev",
+            (8, 2, 12345, 1, 10, 0xDEADBEEF),
+            ((8, 2, 12345, 1, 10, 0xDEADBEEF), base_planes, 225, (0, 1, 2)),
+            None,
+        ),
+        (
+            "diff_weights",
+            (8, 1, 99999, 1, 10, 0xDEADBEEF),
+            ((8, 1, 99999, 1, 10, 0xDEADBEEF), base_planes, 225, (0, 1, 2)),
+            None,
+        ),
+        (
+            "diff_lane",
+            (9, 1, 12345, 1, 10, 0xDEADBEEF),
+            ((9, 1, 12345, 1, 10, 0xDEADBEEF), base_planes, 225, (0, 1, 2)),
+            None,
+        ),
     ]
     for name, hdr, key, expected in probes:
         r1 = exact.get(key)
@@ -91,44 +138,60 @@ def check_r02_cache_quotient_and_pass_counterexample():
     naive_ply = discs_after - 4  # 16 != 17
     assert chronological_ply_after - naive_ply == 1
     return {
-        'passed': True,
-        'probes': len(probes),
-        'exact_hits': exact.hits,
-        'two_tier_hits': two.hits,
-        'fast_rejects_on_header_miss': two.fast_rejects,
-        'othello_forced_pass_ply_gap': chronological_ply_after - naive_ply,
+        "passed": True,
+        "probes": len(probes),
+        "exact_hits": exact.hits,
+        "two_tier_hits": two.hits,
+        "fast_rejects_on_header_miss": two.fast_rejects,
+        "othello_forced_pass_ply_gap": chronological_ply_after - naive_ply,
     }
 
 
 def check_r03_binary_framing_and_queuing():
     """Verify QZ170B01/QZ170R01 IEEE-754 0-ULP framing bijection, strict length rejection, and M/D/1 trade-off."""
-    magic_req = b'QZ170B01'
-    magic_resp = b'QZ170R01'
+    magic_req = b"QZ170B01"
+    magic_resp = b"QZ170R01"
     rng = np.random.default_rng(170)
     planes = rng.normal(size=3825).astype(np.float32)
-    legal = np.array([224, 0, 112, 17, 3], dtype=np.uint32)  # non-sorted deliberate legal order
+    legal = np.array(
+        [224, 0, 112, 17, 3], dtype=np.uint32
+    )  # non-sorted deliberate legal order
 
-    body = struct.pack('<bbHIII', -1, 0, 23, 225, len(planes), len(legal)) + legal.tobytes() + planes.tobytes()
+    body = (
+        struct.pack("<bbHIII", -1, 0, 23, 225, len(planes), len(legal))
+        + legal.tobytes()
+        + planes.tobytes()
+    )
     total = 24 + len(body)
-    frame = struct.pack('<8sIBBHQ', magic_req, total, 1, 8, 1, 0x0123456789ABCDEF) + body
+    frame = (
+        struct.pack("<8sIBBHQ", magic_req, total, 1, 8, 1, 0x0123456789ABCDEF) + body
+    )
     assert len(frame) == total
 
-    m, tot, cmd, lane_id, n_items, wdig = struct.unpack_from('<8sIBBHQ', frame, 0)
-    assert m == magic_req and tot == len(frame) and cmd == 1 and lane_id == 8 and n_items == 1
-    pl, pad, ply, n_act, n_pl, n_leg = struct.unpack_from('<bbHIII', frame, 24)
+    m, tot, cmd, lane_id, n_items, wdig = struct.unpack_from("<8sIBBHQ", frame, 0)
+    assert (
+        m == magic_req
+        and tot == len(frame)
+        and cmd == 1
+        and lane_id == 8
+        and n_items == 1
+    )
+    pl, pad, ply, n_act, n_pl, n_leg = struct.unpack_from("<bbHIII", frame, 24)
     off = 40
-    leg_dec = np.frombuffer(frame, dtype='<u4', count=n_leg, offset=off)
+    leg_dec = np.frombuffer(frame, dtype="<u4", count=n_leg, offset=off)
     off += 4 * n_leg
-    pl_dec = np.frombuffer(frame, dtype='<f4', count=n_pl, offset=off)
+    pl_dec = np.frombuffer(frame, dtype="<f4", count=n_pl, offset=off)
     off += 4 * n_pl
     assert off == tot
     assert np.array_equal(leg_dec, legal)
-    assert np.array_equal(pl_dec.view(np.uint32), planes.view(np.uint32))  # 0-ULP exact IEEE-754
+    assert np.array_equal(
+        pl_dec.view(np.uint32), planes.view(np.uint32)
+    )  # 0-ULP exact IEEE-754
 
     # Corrupt length check must reject
     bad_frame = frame[:-4]
-    _, claimed_tot = struct.unpack_from('<8sI', bad_frame, 0)
-    rejected = (claimed_tot != len(bad_frame))
+    _, claimed_tot = struct.unpack_from("<8sI", bad_frame, 0)
+    rejected = claimed_tot != len(bad_frame)
     assert rejected
 
     # Queuing counterexample: throughput rises with M=8 and wait_window=6ms, yet p95 violates 8ms
@@ -141,13 +204,13 @@ def check_r03_binary_framing_and_queuing():
     t_req_good = tau_good + t_gpu_b8  # 3.35 ms <= 8 ms
     assert t_req_bad > 8.0 and t_req_good < 8.0 and thr_bad > 1.0 / (t_gpu_b1 / 1000.0)
     return {
-        'passed': True,
-        'frame_bytes_1item_omok15': total,
-        'ulp_diff': 0,
-        'legal_order_exact': True,
-        'truncated_rejected': rejected,
-        'unbounded_coalesce_ms': t_req_bad,
-        'bounded_coalesce_ms': t_req_good,
+        "passed": True,
+        "frame_bytes_1item_omok15": total,
+        "ulp_diff": 0,
+        "legal_order_exact": True,
+        "truncated_rejected": rejected,
+        "unbounded_coalesce_ms": t_req_bad,
+        "bounded_coalesce_ms": t_req_good,
     }
 
 
@@ -173,11 +236,11 @@ def check_r04_hard_budget_vs_dynamic_bank():
     guarded_launch = (t_now + blk_ms + guard_ms) <= budget_ms
     assert unguarded_end > 8.0 and not guarded_launch
     return {
-        'passed': True,
-        'dynamic_alloc_a_after_5_early_stops_ms': round(alloc_a, 4),
-        'dynamic_alloc_b_ms': round(alloc_b, 4),
-        'unguarded_overshoot_ms': round(unguarded_end, 4),
-        'guarded_launches_extra_block': guarded_launch,
+        "passed": True,
+        "dynamic_alloc_a_after_5_early_stops_ms": round(alloc_a, 4),
+        "dynamic_alloc_b_ms": round(alloc_b, 4),
+        "unguarded_overshoot_ms": round(unguarded_end, 4),
+        "guarded_launches_extra_block": guarded_launch,
     }
 
 
@@ -203,8 +266,8 @@ def check_r05_r06_voi_decomposition_and_proxy_regret():
     assert delayed_no_switch == Fraction(1, 2)
     assert pure_voi == Fraction(0)
     assert prefix_synergy == Fraction(0)
-    net_two_step = (u_q0_d - rho * (c_q0 + c_q2))
-    net_skip_q0 = (u_direct_q2 - rho * c_q2)
+    net_two_step = u_q0_d - rho * (c_q0 + c_q2)
+    net_skip_q0 = u_direct_q2 - rho * c_q2
     assert net_skip_q0 > net_two_step
 
     # R06 proxy mismatch regret bound check over grid
@@ -223,12 +286,12 @@ def check_r05_r06_voi_decomposition_and_proxy_regret():
                         max_violation = max(max_violation, regret - bound)
     assert max_violation <= 1e-12
     return {
-        'passed': True,
-        'delayed_no_switch': str(delayed_no_switch),
-        'pure_conditional_voi': str(pure_voi),
-        'prefix_synergy': str(prefix_synergy),
-        'net_skip_q0_minus_two_step': str(net_skip_q0 - net_two_step),
-        'r06_regret_bound_max_violation': max_violation,
+        "passed": True,
+        "delayed_no_switch": str(delayed_no_switch),
+        "pure_conditional_voi": str(pure_voi),
+        "prefix_synergy": str(prefix_synergy),
+        "net_skip_q0_minus_two_step": str(net_skip_q0 - net_two_step),
+        "r06_regret_bound_max_violation": max_violation,
     }
 
 
@@ -237,6 +300,7 @@ def check_r07_signature_quotient():
     # Suppose class A has k identical clones with gain +0.02 and class B has 1 rule with gain +0.01
     gain_a, gain_b = 0.02, 0.01
     prior_each = lambda k: np.array([1.0 / (k + 1)] * k + [1.0 / (k + 1)])
+
     # If we divide within-class mass by class size m(sigma) AND normalize uniform class prior:
     def class_total_mass(k):
         gains = np.array([gain_a] * k + [gain_b])
@@ -250,10 +314,10 @@ def check_r07_signature_quotient():
     m50 = class_total_mass(50)
     assert abs(m1[0] - m50[0]) < 1e-12 and abs(m1[1] - m50[1]) < 1e-12
     return {
-        'passed': True,
-        'class_a_mass_k1': m1[0],
-        'class_a_mass_k50': m50[0],
-        'clone_invariance_err': abs(m1[0] - m50[0]),
+        "passed": True,
+        "class_a_mass_k1": m1[0],
+        "class_a_mass_k50": m50[0],
+        "clone_invariance_err": abs(m1[0] - m50[0]),
     }
 
 
@@ -277,7 +341,7 @@ def check_r08_symmetry_orbit_and_nested_var():
 
     assert canonical_d4(board) == canonical_d4(rot90)
     assert canonical_d4(board) == canonical_d4(np.fliplr(np.rot90(board, 3)))
-    return {'passed': True, 'exact_missed_rot90': True, 'd4_canonical_matched': True}
+    return {"passed": True, "exact_missed_rot90": True, "d4_canonical_matched": True}
 
 
 def check_r09_orthogonal_rotation_discriminator():
@@ -324,7 +388,7 @@ def check_r09_orthogonal_rotation_discriminator():
     mm_rot = matched_mean(C_rot)
 
     mean_diff = float(np.max(np.abs(mu - mu_rot)))
-    trace_diff = float(abs(np.sum(X ** 2) - np.sum(X_rot ** 2)))
+    trace_diff = float(abs(np.sum(X**2) - np.sum(X_rot**2)))
     rank_diff = abs(eff_rank(X) - eff_rank(X_rot))
     perm_diff = float(np.max(np.abs(s_orig - s_perm)))
     mm_rot_diff = float(np.max(np.abs(mm_orig - mm_rot)))
@@ -343,14 +407,14 @@ def check_r09_orthogonal_rotation_discriminator():
     assert spread_rot_diff > 1.0  # strong directional sensitivity!
 
     return {
-        'passed': True,
-        'mean_rot_diff': mean_diff,
-        'trace_rot_diff': trace_diff,
-        'rank_rot_diff': rank_diff,
-        'slot_perm_diff': perm_diff,
-        'matched_mean_rot_diff': mm_rot_diff,
-        'spread_rot_max_diff': spread_rot_diff,
-        'collapse_max_abs': collapse_norm,
+        "passed": True,
+        "mean_rot_diff": mean_diff,
+        "trace_rot_diff": trace_diff,
+        "rank_rot_diff": rank_diff,
+        "slot_perm_diff": perm_diff,
+        "matched_mean_rot_diff": mm_rot_diff,
+        "spread_rot_max_diff": spread_rot_diff,
+        "collapse_max_abs": collapse_norm,
     }
 
 
@@ -362,29 +426,29 @@ def check_r10_power_table():
     out = {}
     for delta in (0.05, 0.10, 0.15):
         n_80 = math.ceil(((z_alpha + z_beta) * 0.5 / delta) ** 2)
-        out[f'delta_{delta:.2f}_n_games_80pct'] = n_80
-    out['pilot_lane_n32_se'] = round(0.5 / math.sqrt(32), 4)
-    out['pilot_9lanes_n288_se'] = round(0.5 / math.sqrt(288), 4)
-    out['pilot_9lanes_n288_mde80'] = round((z_alpha + z_beta) * 0.5 / math.sqrt(288), 4)
-    out['passed'] = True
+        out[f"delta_{delta:.2f}_n_games_80pct"] = n_80
+    out["pilot_lane_n32_se"] = round(0.5 / math.sqrt(32), 4)
+    out["pilot_9lanes_n288_se"] = round(0.5 / math.sqrt(288), 4)
+    out["pilot_9lanes_n288_mde80"] = round((z_alpha + z_beta) * 0.5 / math.sqrt(288), 4)
+    out["passed"] = True
     return out
 
 
 def main():
     results = {
-        'R02_cache_quotient_and_pass': check_r02_cache_quotient_and_pass_counterexample(),
-        'R03_binary_framing_and_queue': check_r03_binary_framing_and_queuing(),
-        'R04_hard_budget_vs_bank': check_r04_hard_budget_vs_dynamic_bank(),
-        'R05_R06_voi_and_proxy_regret': check_r05_r06_voi_decomposition_and_proxy_regret(),
-        'R07_signature_quotient': check_r07_signature_quotient(),
-        'R08_symmetry_orbit': check_r08_symmetry_orbit_and_nested_var(),
-        'R09_orthogonal_rotation': check_r09_orthogonal_rotation_discriminator(),
-        'R10_power_table': check_r10_power_table(),
+        "R02_cache_quotient_and_pass": check_r02_cache_quotient_and_pass_counterexample(),
+        "R03_binary_framing_and_queue": check_r03_binary_framing_and_queuing(),
+        "R04_hard_budget_vs_bank": check_r04_hard_budget_vs_dynamic_bank(),
+        "R05_R06_voi_and_proxy_regret": check_r05_r06_voi_decomposition_and_proxy_regret(),
+        "R07_signature_quotient": check_r07_signature_quotient(),
+        "R08_symmetry_orbit": check_r08_symmetry_orbit_and_nested_var(),
+        "R09_orthogonal_rotation": check_r09_orthogonal_rotation_discriminator(),
+        "R10_power_table": check_r10_power_table(),
     }
-    assert all(v['passed'] for v in results.values())
-    (D / 'proofs170.json').write_text(json.dumps(results, indent=2) + '\n')
+    assert all(v["passed"] for v in results.values())
+    (D / "proofs170.json").write_text(json.dumps(results, indent=2) + "\n")
     print(json.dumps(results, indent=2))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

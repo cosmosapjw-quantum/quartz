@@ -7,6 +7,7 @@ fixed N in {32, 128} on up to 32 opening positions (frozen L-w32 network), and p
 (zero simulations), and records: whether the maximum visit count is tied, the prior rank of the chosen edge among
 the tied edges, and whether the zero-simulation answer is the prior's least likely legal move.
 Output RUN/games161/diag_ties.json."""
+
 import json
 import sys
 import time
@@ -24,10 +25,19 @@ def prior_of(response):
 def main(limit=32):
     E.protocol_log("lifetime")
     rows, cpu0 = {}, time.process_time_ns()
-    E.bind_binary(E.BINARY161, E.read(E.RUN / "native161" / "BUILD161.json")["sha256"], kernel="transposed",
-                  extra_env={"QUARTZ161_V2": "1"})
+    E.bind_binary(
+        E.BINARY161,
+        E.read(E.RUN / "native161" / "BUILD161.json")["sha256"],
+        kernel="transposed",
+        extra_env={"QUARTZ161_V2": "1"},
+    )
     v2 = E.Native(OUT / "logs" / "ties-v2.jsonl")
-    E.bind_binary(E.BINARY160, E.BINARY160_SHA, kernel="transposed", extra_env={"QUARTZ160_V": "1"})
+    E.bind_binary(
+        E.BINARY160,
+        E.BINARY160_SHA,
+        kernel="transposed",
+        extra_env={"QUARTZ160_V": "1"},
+    )
     v160 = E.Native(OUT / "logs" / "ties-v160.jsonl")
     try:
         for lane in E.lanes():
@@ -54,28 +64,55 @@ def main(limit=32):
                     top = max(visits.values())
                     tied = [m for m, v in visits.items() if v == top]
                     order = sorted(tied, key=lambda m: -prior.get(m, 0.0))
-                    row[f"N{n}"] = dict(tied=len(tied), chosen=r["chosen"]["move_id"],
-                                        chosen_rank_in_tie=order.index(r["chosen"]["move_id"]) if r["chosen"]["move_id"] in order else None,
-                                        tied_priors=[prior.get(m, 0.0) for m in order], top_visits=top,
-                                        legal=len(visits), prior_sharpness=max(prior.values()) if prior else None)
+                    row[f"N{n}"] = dict(
+                        tied=len(tied),
+                        chosen=r["chosen"]["move_id"],
+                        chosen_rank_in_tie=order.index(r["chosen"]["move_id"])
+                        if r["chosen"]["move_id"] in order
+                        else None,
+                        tied_priors=[prior.get(m, 0.0) for m in order],
+                        top_visits=top,
+                        legal=len(visits),
+                        prior_sharpness=max(prior.values()) if prior else None,
+                    )
                 v2.forget()
                 v160.open(lane, history, features=False)
                 r0 = v160.cpu(frozen, 1, E.seed("ties161", lane, k, 0), scores=True)
                 prior = prior_of(r0)
-                row["zero"] = dict(iterations=r0["iterations"], chosen=r0["chosen"]["move_id"],
-                                   is_argmin=bool(prior) and r0["chosen"]["move_id"] == min(prior, key=prior.get),
-                                   is_argmax=bool(prior) and r0["chosen"]["move_id"] == max(prior, key=prior.get))
+                row["zero"] = dict(
+                    iterations=r0["iterations"],
+                    chosen=r0["chosen"]["move_id"],
+                    is_argmin=bool(prior)
+                    and r0["chosen"]["move_id"] == min(prior, key=prior.get),
+                    is_argmax=bool(prior)
+                    and r0["chosen"]["move_id"] == max(prior, key=prior.get),
+                )
                 v160.forget()
                 lane_rows.append(row)
             rows[lane] = lane_rows
-            print("TIES", lane, len(lane_rows),
-                  sum(r["N32"]["tied"] > 1 for r in lane_rows), sum(r["N128"]["tied"] > 1 for r in lane_rows),
-                  sum(r["zero"]["is_argmin"] for r in lane_rows), flush=True)
+            print(
+                "TIES",
+                lane,
+                len(lane_rows),
+                sum(r["N32"]["tied"] > 1 for r in lane_rows),
+                sum(r["N128"]["tied"] > 1 for r in lane_rows),
+                sum(r["zero"]["is_argmin"] for r in lane_rows),
+                flush=True,
+            )
     finally:
         lives = dict(V2=v2.close(), V160=v160.close())
-    E.write(OUT / "diag_ties.json", dict(schema="origin161_ties_diagnostic/v1", rows=rows, lives=lives,
-                                        allin_cpu_ns=time.process_time_ns() - cpu0 + sum(v["cpu_ns"] for v in lives.values()),
-                                        producer_sha256=E.sha(__file__)))
+    E.write(
+        OUT / "diag_ties.json",
+        dict(
+            schema="origin161_ties_diagnostic/v1",
+            rows=rows,
+            lives=lives,
+            allin_cpu_ns=time.process_time_ns()
+            - cpu0
+            + sum(v["cpu_ns"] for v in lives.values()),
+            producer_sha256=E.sha(__file__),
+        ),
+    )
 
 
 if __name__ == "__main__":

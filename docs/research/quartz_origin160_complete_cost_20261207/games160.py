@@ -10,6 +10,7 @@ C = median V-off CPU of a 32-iteration search of the width-32 student (C05 timin
 The native rules decide terminal outcomes (learning152.outcome_record); a game reaching the
 Origin159 ply limit is censored and kept out of the score.
 """
+
 import argparse
 import gzip
 import json
@@ -36,7 +37,9 @@ def play(natives, models, lane, opening, budget, tag, cap):
         player = state["current_player"]
         native = natives[player]
         native.open(lane, history, features=False)
-        result = native.cpu(models[player], budget, E.seed("game160", lane, *tag, len(history)))
+        result = native.cpu(
+            models[player], budget, E.seed("game160", lane, *tag, len(history))
+        )
         cpu[player] += result["cpu_used_at_stop_ns"]
         iterations[player] += result["iterations"]
         chosen = result["chosen"]["move_id"]
@@ -56,12 +59,16 @@ def lane_games(lane):
     openings = E.read(E.OUT159 / "data" / lane / "play.json")[:OPENINGS]
     cap = R.ply_limit(lane)
     budget = T.budgets_from_timing(lane)[32][32]
-    selected = E.read(E.RUN / "learning160" / "frontier" / "FRONTIER160.json")["selected_width"][lane]
+    selected = E.read(E.RUN / "learning160" / "frontier" / "FRONTIER160.json")[
+        "selected_width"
+    ][lane]
     plan_sha = R.plan()["binary"]["sha256"]
     records, lives = [], {}
     cpu0, wall0 = time.process_time_ns(), time.perf_counter_ns()
     # matchup 1: V on versus V off, frozen hidden-32 on both sides
-    E.bind_binary(E.BINARY160, plan_sha, kernel="transposed", extra_env={"QUARTZ160_V": "1"})
+    E.bind_binary(
+        E.BINARY160, plan_sha, kernel="transposed", extra_env={"QUARTZ160_V": "1"}
+    )
     v_on = E.Native(OUT / "logs" / f"{lane}-von.jsonl")
     E.bind_binary(E.BINARY160, plan_sha, kernel="transposed", extra_env={})
     v_off = E.Native(OUT / "logs" / f"{lane}-voff.jsonl")
@@ -72,17 +79,41 @@ def lane_games(lane):
                 for side in (1, -1):
                     natives = {side: v_on, -side: v_off}
                     tag = ("V", seed, index, side)
-                    state, moves, cpu, its = play(natives, {1: frozen, -1: frozen}, lane, opening, budget, tag, cap)
+                    state, moves, cpu, its = play(
+                        natives,
+                        {1: frozen, -1: frozen},
+                        lane,
+                        opening,
+                        budget,
+                        tag,
+                        cap,
+                    )
                     outcome = L.outcome_record(state, side, "ply_limit")
-                    records.append(dict(matchup="V_on_vs_V_off", candidate="V_on", baseline="V_off", seed=seed,
-                                        opening=index, candidate_player=side, plies=len(moves), status=outcome["status"],
-                                        candidate_outcome=outcome["candidate_outcome"], stop_reason=outcome["stop_reason"],
-                                        moves=moves, search_cpu_ns=dict(candidate=cpu[side], baseline=cpu[-side]),
-                                        iterations=dict(candidate=its[side], baseline=its[-side])))
+                    records.append(
+                        dict(
+                            matchup="V_on_vs_V_off",
+                            candidate="V_on",
+                            baseline="V_off",
+                            seed=seed,
+                            opening=index,
+                            candidate_player=side,
+                            plies=len(moves),
+                            status=outcome["status"],
+                            candidate_outcome=outcome["candidate_outcome"],
+                            stop_reason=outcome["stop_reason"],
+                            moves=moves,
+                            search_cpu_ns=dict(
+                                candidate=cpu[side], baseline=cpu[-side]
+                            ),
+                            iterations=dict(candidate=its[side], baseline=its[-side]),
+                        )
+                    )
     finally:
         lives["V_on"], lives["V_off"] = v_on.close(), v_off.close()
     # matchup 2: frontier-selected width versus width 32 (rows 4,096, early stopped), V on
-    E.bind_binary(E.BINARY160, plan_sha, kernel="transposed", extra_env={"QUARTZ160_V": "1"})
+    E.bind_binary(
+        E.BINARY160, plan_sha, kernel="transposed", extra_env={"QUARTZ160_V": "1"}
+    )
     native = E.Native(OUT / "logs" / f"{lane}-frontier.jsonl")
     directory = E.RUN / "learning160" / "models" / lane / "rows4096"
     try:
@@ -92,27 +123,67 @@ def lane_games(lane):
             for index, opening in enumerate(openings):
                 for side in (1, -1):
                     tag = ("F", seed, index, side)
-                    state, moves, cpu, its = play({1: native, -1: native}, {side: cand, -side: base}, lane, opening,
-                                                  budget, tag, cap)
+                    state, moves, cpu, its = play(
+                        {1: native, -1: native},
+                        {side: cand, -side: base},
+                        lane,
+                        opening,
+                        budget,
+                        tag,
+                        cap,
+                    )
                     outcome = L.outcome_record(state, side, "ply_limit")
-                    records.append(dict(matchup="frontier_vs_w32", candidate=f"w{selected}", baseline="w32", seed=seed,
-                                        opening=index, candidate_player=side, plies=len(moves), status=outcome["status"],
-                                        candidate_outcome=outcome["candidate_outcome"], stop_reason=outcome["stop_reason"],
-                                        moves=moves, search_cpu_ns=dict(candidate=cpu[side], baseline=cpu[-side]),
-                                        iterations=dict(candidate=its[side], baseline=its[-side])))
+                    records.append(
+                        dict(
+                            matchup="frontier_vs_w32",
+                            candidate=f"w{selected}",
+                            baseline="w32",
+                            seed=seed,
+                            opening=index,
+                            candidate_player=side,
+                            plies=len(moves),
+                            status=outcome["status"],
+                            candidate_outcome=outcome["candidate_outcome"],
+                            stop_reason=outcome["stop_reason"],
+                            moves=moves,
+                            search_cpu_ns=dict(
+                                candidate=cpu[side], baseline=cpu[-side]
+                            ),
+                            iterations=dict(candidate=its[side], baseline=its[-side]),
+                        )
+                    )
     finally:
         lives["frontier"] = native.close()
-    value = dict(schema="origin160_games/v1", lane=lane, family=E.family(lane), cpu_budget_ns=budget, ply_limit=cap,
-                 openings=OPENINGS, seeds=list(SEEDS), selected_width=selected, records=records, native_processes=lives,
-                 producer_sha256=E.sha(__file__), plan_sha256=E.sha(R.PLAN),
-                 allin_cpu_ns=time.process_time_ns() - cpu0 + sum(v["cpu_ns"] for v in lives.values()),
-                 wall_ns=time.perf_counter_ns() - wall0)
+    value = dict(
+        schema="origin160_games/v1",
+        lane=lane,
+        family=E.family(lane),
+        cpu_budget_ns=budget,
+        ply_limit=cap,
+        openings=OPENINGS,
+        seeds=list(SEEDS),
+        selected_width=selected,
+        records=records,
+        native_processes=lives,
+        producer_sha256=E.sha(__file__),
+        plan_sha256=E.sha(R.PLAN),
+        allin_cpu_ns=time.process_time_ns()
+        - cpu0
+        + sum(v["cpu_ns"] for v in lives.values()),
+        wall_ns=time.perf_counter_ns() - wall0,
+    )
     OUT.mkdir(parents=True, exist_ok=True)
     temporary = final.with_name("pending_" + final.name)
     with gzip.open(temporary, "wt") as stream:
         json.dump(value, stream)
     temporary.rename(final)
-    print("GAMES160", lane, len(records), sum(r["status"] == "completed" for r in records), flush=True)
+    print(
+        "GAMES160",
+        lane,
+        len(records),
+        sum(r["status"] == "completed" for r in records),
+        flush=True,
+    )
     return dict(lane=lane, games=len(records))
 
 
@@ -122,11 +193,22 @@ def main():
     parser.add_argument("--lane", action="append")
     args = parser.parse_args()
     selected = args.lane or E.lanes()
-    order = sorted(selected, key=lambda lane: -{"go": 3, "gomoku": 2}.get(E.family(lane), 1))
+    order = sorted(
+        selected, key=lambda lane: -{"go": 3, "gomoku": 2}.get(E.family(lane), 1)
+    )
     value, cost = E.invocation_cost(lambda: R.run_jobs(lane_games, order, args.workers))
-    E.write(E.RUN / "cost160" / f"games-{time.strftime('%Y%m%dT%H%M%S')}.json",
-            dict(schema="origin160_command_cost/v1", command="games", argv=sys.argv[1:], workers=args.workers,
-                 lanes=order, cost=cost, result=value))
+    E.write(
+        E.RUN / "cost160" / f"games-{time.strftime('%Y%m%dT%H%M%S')}.json",
+        dict(
+            schema="origin160_command_cost/v1",
+            command="games",
+            argv=sys.argv[1:],
+            workers=args.workers,
+            lanes=order,
+            cost=cost,
+            result=value,
+        ),
+    )
     print("COMMAND160 games", json.dumps(cost), flush=True)
 
 

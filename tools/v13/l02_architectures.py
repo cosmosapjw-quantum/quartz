@@ -22,6 +22,7 @@
    - Stores heavy raw `.jsonl.gz` and `.pt` files under `/mnt/extdrive/QuartzResearch/quartz_v13_20261220/raw/L02/`.
    - Keeps shipping `Combo171` and `Gen2-174` frozen.
 """
+
 from __future__ import annotations
 
 import gc
@@ -44,7 +45,12 @@ SRC = Path(__file__).resolve().parents[2]
 RUN = Path.home() / "quantum/research/quartz_v13_20261220_run"
 RUN12 = Path.home() / "quantum/research/quartz_v12_convergence_20261215_run"
 ASSETS = Path.home() / "quantum/research/quartz_v110_release_20261215_run/assets"
-EXT_L02 = Path(os.environ.get("QUARTZ_L02_RAW_DIR", f"/media/cosmosapjw/backup/quartz_v13_recovery_20261229/raw/L02_a{os.environ.get('QUARTZ_L02_ATTEMPT', '6')}"))
+EXT_L02 = Path(
+    os.environ.get(
+        "QUARTZ_L02_RAW_DIR",
+        f"/media/cosmosapjw/backup/quartz_v13_recovery_20261229/raw/L02_a{os.environ.get('QUARTZ_L02_ATTEMPT', '6')}",
+    )
+)
 DOC168 = SRC / "docs/research/quartz_origin168_switch_20261212"
 DOC169 = SRC / "docs/research/quartz_origin169_option_20261212"
 for p in (SRC, DOC168, DOC169):
@@ -54,25 +60,63 @@ for p in (SRC, DOC168, DOC169):
 from model168 import batch as build_batch, contrast, take  # noqa: E402
 from tools.quartz174 import split as sp174
 from tools.quartz174.split import symmetry_orbit_key_v174
-from tools.v13.learning_guard import (Exclusion, LearningHold, balanced_eval,
-                                      evaluation_weights, flatten, opening_pools, sample_pool)  # noqa: E402
+from tools.v13.learning_guard import (
+    Exclusion,
+    LearningHold,
+    balanced_eval,
+    evaluation_weights,
+    flatten,
+    opening_pools,
+    sample_pool,
+)  # noqa: E402
 from tools.v13.client_v13 import PersistentServerV13  # noqa: E402
-from tools.v13.models_v13 import ReaderV13, cov_direction_explicit_matrix, cov_direction_fp32  # noqa: E402
-from tools.v13.worker_v13 import DEFAULT_BATCH_TIERS_173, SocketGpuServerV13, load_checkpoint_file, load_sample_item, make_worker173, sha256_file  # noqa: E402
+from tools.v13.models_v13 import (
+    ReaderV13,
+    cov_direction_explicit_matrix,
+    cov_direction_fp32,
+)  # noqa: E402
+from tools.v13.worker_v13 import (
+    DEFAULT_BATCH_TIERS_173,
+    SocketGpuServerV13,
+    load_checkpoint_file,
+    load_sample_item,
+    make_worker173,
+    sha256_file,
+)  # noqa: E402
 
 ALL_LANES = (
-    "tictactoe", "othello6", "othello8", "gravity_connect4", "hex5",
-    "chess", "gomoku7", "gomoku15_omok", "go9_cn",
+    "tictactoe",
+    "othello6",
+    "othello8",
+    "gravity_connect4",
+    "hex5",
+    "chess",
+    "gomoku7",
+    "gomoku15_omok",
+    "go9_cn",
 )
 ALL_FAMILIES = ("tictactoe", "othello", "connect4", "hex", "chess", "gomoku", "go")
 FAM_MAP = {
-    "tictactoe": "tictactoe", "othello6": "othello", "othello8": "othello",
-    "gravity_connect4": "connect4", "hex5": "hex", "chess": "chess",
-    "gomoku7": "gomoku", "gomoku15_omok": "gomoku", "go9_cn": "go",
+    "tictactoe": "tictactoe",
+    "othello6": "othello",
+    "othello8": "othello",
+    "gravity_connect4": "connect4",
+    "hex5": "hex",
+    "chess": "chess",
+    "gomoku7": "gomoku",
+    "gomoku15_omok": "gomoku",
+    "go9_cn": "go",
 }
 SELFPLAY_MAX_PLIES = {
-    "tictactoe": 9, "othello6": 40, "othello8": 68, "gravity_connect4": 42,
-    "hex5": 25, "gomoku7": 49, "gomoku15_omok": 225, "chess": 300, "go9_cn": 300,
+    "tictactoe": 9,
+    "othello6": 40,
+    "othello8": 68,
+    "gravity_connect4": 42,
+    "hex5": 25,
+    "gomoku7": 49,
+    "gomoku15_omok": 225,
+    "chess": 300,
+    "go9_cn": 300,
 }
 BATCH_SZ = 64
 EPOCHS = 5
@@ -83,7 +127,10 @@ class PlanesEncoder:
     def __init__(self, bin_path: Path):
         self.proc = sp.Popen(
             [str(bin_path), "--coevol166", "planes"],
-            stdin=sp.PIPE, stdout=sp.PIPE, text=True, bufsize=1,
+            stdin=sp.PIPE,
+            stdout=sp.PIPE,
+            text=True,
+            bufsize=1,
         )
         assert self.proc.stdin and self.proc.stdout
 
@@ -115,7 +162,9 @@ def _find_v13_bin() -> Path:
 def run_cpu_observer_eval(bin_path: Path) -> dict[str, Any]:
     """Benchmark Rust observer speed (AVX2/FMA) and compare stat/lstm/plastic_ctm/cmm_koopman
     on counterfactual trajectories across all 7 families."""
-    bench_raw = sp.check_output([str(bin_path), "--coevol166", "bench_observer", "10000"], text=True)
+    bench_raw = sp.check_output(
+        [str(bin_path), "--coevol166", "bench_observer", "10000"], text=True
+    )
     bench = json.loads(bench_raw)
     obs_res = {}
     for k in ("stat", "lstm", "plastic_ctm", "cmm_koopman"):
@@ -127,10 +176,28 @@ def run_cpu_observer_eval(bin_path: Path) -> dict[str, Any]:
         }
 
     # Counterfactual trajectory evaluation per family representative
-    fam_lanes = ("tictactoe", "othello6", "gravity_connect4", "hex5", "chess", "gomoku7", "go9_cn")
+    fam_lanes = (
+        "tictactoe",
+        "othello6",
+        "gravity_connect4",
+        "hex5",
+        "chess",
+        "gomoku7",
+        "go9_cn",
+    )
     cf_rows = []
     for li, lane in enumerate(fam_lanes):
-        out = sp.check_output([str(bin_path), "--coevol166", "counterfactual", lane, "12", str(2026122400 + li)], text=True)
+        out = sp.check_output(
+            [
+                str(bin_path),
+                "--coevol166",
+                "counterfactual",
+                lane,
+                "12",
+                str(2026122400 + li),
+            ],
+            text=True,
+        )
         for line in out.splitlines():
             line = line.strip()
             if not line.startswith("{"):
@@ -161,11 +228,18 @@ def run_cpu_observer_eval(bin_path: Path) -> dict[str, Any]:
                     cost_err_tr.append(abs(c_us - prev_c))
     p0 = (1.0 + sum(y for _, _, y in pairs_tr)) / (2.0 + len(pairs_tr))
     p_cond = [
-        (1.0 + sum(y for _, x, y in pairs_tr if x == j)) / (2.0 + sum(1 for _, x, _ in pairs_tr if x == j))
+        (1.0 + sum(y for _, x, y in pairs_tr if x == j))
+        / (2.0 + sum(1 for _, x, _ in pairs_tr if x == j))
         for j in (0.0, 1.0)
     ]
-    brier_stat = float(np.mean([(y - p0) ** 2 for _, _, y in pairs_va])) if pairs_va else None
-    brier_seq = float(np.mean([(y - p_cond[int(x)]) ** 2 for _, x, y in pairs_va])) if pairs_va else None
+    brier_stat = (
+        float(np.mean([(y - p0) ** 2 for _, _, y in pairs_va])) if pairs_va else None
+    )
+    brier_seq = (
+        float(np.mean([(y - p_cond[int(x)]) ** 2 for _, x, y in pairs_va]))
+        if pairs_va
+        else None
+    )
 
     # Order permutation check: reversing sequence changes lagged conditional prediction whereas stat is invariant
     seq_orig = [p_cond[int(x)] for _, x, _ in pairs_va]
@@ -190,8 +264,16 @@ def verify_h1_math_properties() -> dict[str, Any]:
     torch.manual_seed(20261225)
     # 1. Opposite covariance with IDENTICAL mean & IDENTICAL diagonal variance
     mu = torch.tensor([[1.0, 0.5]], dtype=torch.float32, device="cuda")
-    pos_x = torch.tensor([[[1.0, 1.0], [-1.0, -1.0], [1.0, 1.0], [-1.0, -1.0]]], dtype=torch.float32, device="cuda")
-    neg_x = torch.tensor([[[1.0, -1.0], [-1.0, 1.0], [1.0, -1.0], [-1.0, 1.0]]], dtype=torch.float32, device="cuda")
+    pos_x = torch.tensor(
+        [[[1.0, 1.0], [-1.0, -1.0], [1.0, 1.0], [-1.0, -1.0]]],
+        dtype=torch.float32,
+        device="cuda",
+    )
+    neg_x = torch.tensor(
+        [[[1.0, -1.0], [-1.0, 1.0], [1.0, -1.0], [-1.0, 1.0]]],
+        dtype=torch.float32,
+        device="cuda",
+    )
     c_pos = pos_x + mu.unsqueeze(1)
     c_neg = neg_x + mu.unsqueeze(1)
     var_diff = float((c_pos.var(1) - c_neg.var(1)).abs().max())
@@ -202,7 +284,9 @@ def verify_h1_math_properties() -> dict[str, Any]:
 
     # 2. Match explicit O(Kd^2) matrix
     c = torch.randn((8, 16, 192), dtype=torch.float32, device="cuda")
-    err_mat = float((cov_direction_fp32(c) - cov_direction_explicit_matrix(c)).abs().max())
+    err_mat = float(
+        (cov_direction_fp32(c) - cov_direction_explicit_matrix(c)).abs().max()
+    )
     assert err_mat < 1e-5
 
     # 3. Spectral norm bound ||h||_2 <= ||mu||_2
@@ -270,21 +354,38 @@ def generate_p8_selfplay_panel(
     expected_bin_sha = sha256_file(bin_path)
     if not openings_override or set(openings_override) != set(ALL_LANES):
         raise LearningHold("explicit partition required for all lanes")
-    observer_hashes = {
-        fam: sha256_file(ASSETS / "observers" / f"obs_lofgo_no_{fam}_plastic_ctm.bin")
-        for fam in ALL_FAMILIES
-    } if obs_kind != "stat" else {}
+    observer_hashes = (
+        {
+            fam: sha256_file(
+                ASSETS / "observers" / f"obs_lofgo_no_{fam}_plastic_ctm.bin"
+            )
+            for fam in ALL_FAMILIES
+        }
+        if obs_kind != "stat"
+        else {}
+    )
     # Reserve a fresh seed namespace for the corrected split. Paired arms
     # provide the same base seed and panel ID by design.
     base_seed += 20_000_000
     contract = {
-        "version": 2, "panel": panel_idx, "arm": arm_tag, "seed": base_seed,
-        "protocol": proto_mode, "controller": ctrl_mode, "observer": obs_kind,
-        "observer_hashes": observer_hashes, "worker": sha256_file(SRC / "tools/v13/worker_v13.py"),
-        "generator": sha256_file(Path(__file__)), "hard_budget": True,
+        "version": 2,
+        "panel": panel_idx,
+        "arm": arm_tag,
+        "seed": base_seed,
+        "protocol": proto_mode,
+        "controller": ctrl_mode,
+        "observer": obs_kind,
+        "observer_hashes": observer_hashes,
+        "worker": sha256_file(SRC / "tools/v13/worker_v13.py"),
+        "generator": sha256_file(Path(__file__)),
+        "hard_budget": True,
     }
     override_sha = (
-        hashlib.sha256(json.dumps(openings_override, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+        hashlib.sha256(
+            json.dumps(openings_override, sort_keys=True, separators=(",", ":")).encode(
+                "utf-8"
+            )
+        ).hexdigest()
         if openings_override is not None
         else None
     )
@@ -316,22 +417,38 @@ def generate_p8_selfplay_panel(
 
     for li, lane in enumerate(ALL_LANES):
         fam = FAM_MAP[lane]
-        obs_p = "stat" if obs_kind == "stat" else str(ASSETS / "observers" / f"obs_lofgo_no_{fam}_plastic_ctm.bin")
-        worker = make_worker173(net, lane, load_sample_item(lane), batch_tiers=DEFAULT_BATCH_TIERS_173)
+        obs_p = (
+            "stat"
+            if obs_kind == "stat"
+            else str(ASSETS / "observers" / f"obs_lofgo_no_{fam}_plastic_ctm.bin")
+        )
+        worker = make_worker173(
+            net, lane, load_sample_item(lane), batch_tiers=DEFAULT_BATCH_TIERS_173
+        )
         lane_games: list[list[dict[str, Any]]] = []
         gc_was_enabled = gc.isenabled()
         gc.collect()
         gc.disable()
         with tempfile.TemporaryDirectory(prefix=f"l02_{arm_tag}_{lane}_") as td:
             sock = str(Path(td) / "g.sock")
-            gs = SocketGpuServerV13(worker, sock, key, ckpt_sha, protocol_mode=proto_mode)
-            srv = PersistentServerV13(bin_path, env={"Q170_CACHE_FAST": "1", "QUARTZ173_PROD": "1"})
+            gs = SocketGpuServerV13(
+                worker, sock, key, ckpt_sha, protocol_mode=proto_mode
+            )
+            srv = PersistentServerV13(
+                bin_path, env={"Q170_CACHE_FAST": "1", "QUARTZ173_PROD": "1"}
+            )
             try:
-                cfg = srv.send({
-                    "cmd": "configure_prod", "lane": lane, "gpu_spec": f"bin_io_fast_unix:{sock}",
-                    "evaluator_path": str(ckpt_path), "observer_path": obs_p,
-                    "require_evaluator": True, "clear_cache": True,
-                })["response"]
+                cfg = srv.send(
+                    {
+                        "cmd": "configure_prod",
+                        "lane": lane,
+                        "gpu_spec": f"bin_io_fast_unix:{sock}",
+                        "evaluator_path": str(ckpt_path),
+                        "observer_path": obs_p,
+                        "require_evaluator": True,
+                        "clear_cache": True,
+                    }
+                )["response"]
                 assert cfg.get("configured") is True, cfg
                 openings = list(openings_override[lane])
                 if len(openings) != n_games:
@@ -339,46 +456,94 @@ def generate_p8_selfplay_panel(
                 # Warmup 2 moves
                 for w in range(2):
                     srv.send({"cmd": "configure_prod", "clear_cache": True})
-                    srv.send({"cmd": "move", "game": lane, "moves": [], "controller_mode": ctrl_mode, "budget_scope": "request", "budget_us": 8000, "budget_reserve_us": 1250, "hard_budget": True, "require_evaluator": True, "seed": 8000 + w})
+                    srv.send(
+                        {
+                            "cmd": "move",
+                            "game": lane,
+                            "moves": [],
+                            "controller_mode": ctrl_mode,
+                            "budget_scope": "request",
+                            "budget_us": 8000,
+                            "budget_reserve_us": 1250,
+                            "hard_budget": True,
+                            "require_evaluator": True,
+                            "seed": 8000 + w,
+                        }
+                    )
                 lane_start = time.monotonic()
                 for gid, op in enumerate(openings):
                     srv.send({"cmd": "configure_prod", "clear_cache": True})
                     moves = list(op["moves"])
                     indices = list(op["indices"])
                     state = pos_enc.read(lane, indices)
-                    if (len(moves) != len(indices) or not indices or
-                            symmetry_orbit_key_v174(lane, state)[2] != op["opening_hash"]):
+                    if (
+                        len(moves) != len(indices)
+                        or not indices
+                        or symmetry_orbit_key_v174(lane, state)[2] != op["opening_hash"]
+                    ):
                         raise LearningHold(f"{lane}: opening replay mismatch")
                     hist = []
                     cap = SELFPLAY_MAX_PLIES[lane]
                     while not state["finished"] and state["legal"] and len(moves) < cap:
-                        res = srv.send({
-                            "cmd": "move", "game": lane, "moves": moves, "controller_mode": ctrl_mode,
-                            "budget_scope": "request", "budget_us": 8000, "budget_reserve_us": 1250,
-                            "hard_budget": True, "require_evaluator": True, "include_visit_probs": True,
-                            "seed": base_seed + panel_idx * 10000 + li * 100 + gid,
-                        })
+                        res = srv.send(
+                            {
+                                "cmd": "move",
+                                "game": lane,
+                                "moves": moves,
+                                "controller_mode": ctrl_mode,
+                                "budget_scope": "request",
+                                "budget_us": 8000,
+                                "budget_reserve_us": 1250,
+                                "hard_budget": True,
+                                "require_evaluator": True,
+                                "include_visit_probs": True,
+                                "seed": base_seed + panel_idx * 10000 + li * 100 + gid,
+                            }
+                        )
                         r = res["response"]
                         if "error" in r:
-                            raise RuntimeError(f"L02 selfplay err arm={arm_tag} lane={lane} g={gid}: {r}")
-                        if (r["budget_scope"] != "request" or r["budget_us"] != 8000
-                                or r["budget_reserve_us"] != 1250 or r["clock"] != "wall"
-                                or r["evaluator_sha256"] != ckpt_sha or r["chosen_idx"] not in state["legal"]
-                                or (obs_kind != "stat" and r["observer_sha256"] != observer_hashes[fam])):
+                            raise RuntimeError(
+                                f"L02 selfplay err arm={arm_tag} lane={lane} g={gid}: {r}"
+                            )
+                        if (
+                            r["budget_scope"] != "request"
+                            or r["budget_us"] != 8000
+                            or r["budget_reserve_us"] != 1250
+                            or r["clock"] != "wall"
+                            or r["evaluator_sha256"] != ckpt_sha
+                            or r["chosen_idx"] not in state["legal"]
+                            or (
+                                obs_kind != "stat"
+                                and r["observer_sha256"] != observer_hashes[fam]
+                            )
+                        ):
                             raise LearningHold(f"{lane}: incompatible P8 response")
                         p8_verified += 1
                         max_rtt_ms = max(max_rtt_ms, res["rtt_ms"])
                         vp = r.get("visit_probs", [])
                         if not vp:
                             raise LearningHold(f"{lane}: missing policy target")
-                        hist.append({
-                            "lane": lane, "game_id": gid, "ply": len(moves), "player": state["player"],
-                            "move_indices": list(indices), "chosen_idx": r["chosen_idx"],
-                            "legal": state["legal"], "n_actions": state["n_actions"], "planes": state["planes"],
-                            "visit_probs": vp, "opening_hash": op["opening_hash"], "arm": arm_tag, "panel": panel_idx,
-                        })
+                        hist.append(
+                            {
+                                "lane": lane,
+                                "game_id": gid,
+                                "ply": len(moves),
+                                "player": state["player"],
+                                "move_indices": list(indices),
+                                "chosen_idx": r["chosen_idx"],
+                                "legal": state["legal"],
+                                "n_actions": state["n_actions"],
+                                "planes": state["planes"],
+                                "visit_probs": vp,
+                                "opening_hash": op["opening_hash"],
+                                "arm": arm_tag,
+                                "panel": panel_idx,
+                            }
+                        )
                         indices.append(int(r["chosen_idx"]))
-                        moves.append(r["move_str"] if lane == "chess" else int(r["chosen_idx"]))
+                        moves.append(
+                            r["move_str"] if lane == "chess" else int(r["chosen_idx"])
+                        )
                         state = pos_enc.read(lane, indices)
                         total_moves += 1
                     if hist:
@@ -413,23 +578,40 @@ def generate_p8_selfplay_panel(
                 for r in g_rows:
                     fh.write(json.dumps(r, separators=(",", ":")) + "\n")
     meta = {
-        "contract": contract, "arm": arm_tag, "panel": panel_idx, "binary_sha256": expected_bin_sha,
-        "ckpt_sha256": ckpt_sha, "ctrl_mode": ctrl_mode, "obs_kind": obs_kind,
-        "budget_scope": "request", "budget_us": 8000, "budget_reserve_us": 1250,
-        "n_games_per_lane": n_games, "total_games": total_games,
-        "total_finished_games": total_finished, "total_moves": total_moves,
-        "p8_responses_verified": p8_verified, "max_rtt_ms": round(max_rtt_ms, 3),
+        "contract": contract,
+        "arm": arm_tag,
+        "panel": panel_idx,
+        "binary_sha256": expected_bin_sha,
+        "ckpt_sha256": ckpt_sha,
+        "ctrl_mode": ctrl_mode,
+        "obs_kind": obs_kind,
+        "budget_scope": "request",
+        "budget_us": 8000,
+        "budget_reserve_us": 1250,
+        "n_games_per_lane": n_games,
+        "total_games": total_games,
+        "total_finished_games": total_finished,
+        "total_moves": total_moves,
+        "p8_responses_verified": p8_verified,
+        "max_rtt_ms": round(max_rtt_ms, 3),
         "gen_seconds": round(time.monotonic() - t_gen0, 2),
         "openings_override_sha256": override_sha,
         "data_sha256": sha256_file(cache_p),
     }
     meta_p.write_text(json.dumps(meta, indent=2) + "\n")
-    print(f"[L02 gen p{panel_idx}/{arm_tag}] games={total_games} fin={total_finished} moves={total_moves} max_rtt={max_rtt_ms:.2f}ms ({meta['gen_seconds']}s)", flush=True)
+    print(
+        f"[L02 gen p{panel_idx}/{arm_tag}] games={total_games} fin={total_finished} moves={total_moves} max_rtt={max_rtt_ms:.2f}ms ({meta['gen_seconds']}s)",
+        flush=True,
+    )
     return games_by_lane, meta
 
 
 def load_panel_gz(cache_p: Path) -> dict[str, list[list[dict[str, Any]]]]:
-    meta = json.loads(cache_p.with_name(cache_p.name.removesuffix(".jsonl.gz") + ".meta.json").read_text())
+    meta = json.loads(
+        cache_p.with_name(
+            cache_p.name.removesuffix(".jsonl.gz") + ".meta.json"
+        ).read_text()
+    )
     if meta["data_sha256"] != sha256_file(cache_p):
         raise LearningHold(f"changed after generation: {cache_p.name}")
     games_by_lane: dict[str, list[list[dict[str, Any]]]] = defaultdict(list)
@@ -441,7 +623,8 @@ def load_panel_gz(cache_p: Path) -> dict[str, list[list[dict[str, Any]]]]:
     for (l, _gid), rows in cur_g.items():
         games_by_lane[l].append(rows)
     if set(games_by_lane) != set(ALL_LANES) or any(
-            len(games) != meta["n_games_per_lane"] for games in games_by_lane.values()):
+        len(games) != meta["n_games_per_lane"] for games in games_by_lane.values()
+    ):
         raise LearningHold("incomplete panel")
     return dict(games_by_lane)
 
@@ -454,7 +637,9 @@ def evaluation_batch(rows):
     return batch
 
 
-def _eval_reader(net: ReaderV13, test_batches: dict[str, dict[str, Any]]) -> dict[str, Any]:
+def _eval_reader(
+    net: ReaderV13, test_batches: dict[str, dict[str, Any]]
+) -> dict[str, Any]:
     net.eval()
     lanes = {}
     with torch.inference_mode():
@@ -473,7 +658,13 @@ def _eval_reader(net: ReaderV13, test_batches: dict[str, dict[str, Any]]) -> dic
             end = b["end"]
             mse = float(((pred_t - b["z"]).square() * b["mse_weight"]).sum())
             ce = float((torch.cat(ces) * b["ce_weight"]).sum())
-            lanes[lane] = {"mse": mse, "ce": ce, "rank": float(torch.cat(ranks).mean()), "n": n, "n_end": int(end.sum())}
+            lanes[lane] = {
+                "mse": mse,
+                "ce": ce,
+                "rank": float(torch.cat(ranks).mean()),
+                "n": n,
+                "n_end": int(end.sum()),
+            }
     by_fam_mse = defaultdict(list)
     by_fam_ce = defaultdict(list)
     for l, r in lanes.items():
@@ -526,10 +717,15 @@ def _train_fit(
         for lane, ip in jobs:
             bp = take(train_batches[lane], torch.as_tensor(ip, device="cuda"))
             logits, pred, *_ = net(bp)
-            loss = (-(bp["pi"] * logits.log_softmax(1)).sum(1) + (pred - bp["z"]).square() * bp["end"]).mean()
+            loss = (
+                -(bp["pi"] * logits.log_softmax(1)).sum(1)
+                + (pred - bp["z"]).square() * bp["end"]
+            ).mean()
             opt.zero_grad(set_to_none=True)
             loss.backward()
-            torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0, error_if_nonfinite=True)
+            torch.nn.utils.clip_grad_norm_(
+                net.parameters(), 1.0, error_if_nonfinite=True
+            )
             opt.step()
             steps += 1
             terms.append(loss.detach())
@@ -537,19 +733,38 @@ def _train_fit(
             losses.append(float(torch.stack(terms).mean()))
     torch.cuda.synchronize()
     dt = time.perf_counter() - t0
-    peak_mib = torch.cuda.max_memory_reserved() / (1024.0 ** 2)
+    peak_mib = torch.cuda.max_memory_reserved() / (1024.0**2)
     ev = _eval_reader(net, test_batches)
     ckpt_sha = None
     if save_path is not None:
-        torch.save({"cfg": {"mode": mode, "use_se": use_se, "use_transformer": use_transformer, "seed": seed, "teacher_free": True}, "model_state_dict": net.state_dict()}, save_path)
+        torch.save(
+            {
+                "cfg": {
+                    "mode": mode,
+                    "use_se": use_se,
+                    "use_transformer": use_transformer,
+                    "seed": seed,
+                    "teacher_free": True,
+                },
+                "model_state_dict": net.state_dict(),
+            },
+            save_path,
+        )
         ckpt_sha = sha256_file(save_path)
     del net, opt
     torch.cuda.empty_cache()
     return {
-        "mode": mode, "use_se": use_se, "use_transformer": use_transformer,
-        "seed": seed, "steps": steps, "train_s": round(dt, 3), "peak_vram_mib": round(peak_mib, 1),
-        "loss_first": losses[0] if losses else None, "loss_last": losses[-1] if losses else None,
-        "ckpt_sha256": ckpt_sha, "metrics": ev,
+        "mode": mode,
+        "use_se": use_se,
+        "use_transformer": use_transformer,
+        "seed": seed,
+        "steps": steps,
+        "train_s": round(dt, 3),
+        "peak_vram_mib": round(peak_mib, 1),
+        "loss_first": losses[0] if losses else None,
+        "loss_last": losses[-1] if losses else None,
+        "ckpt_sha256": ckpt_sha,
+        "metrics": ev,
     }
 
 
@@ -558,8 +773,16 @@ def main() -> int:
         raise LearningHold("research runner requires active validation assertions")
     t0 = time.time()
     from tools.v13 import rec_io
-    attempt = int(os.environ.get("QUARTZ_L02_ATTEMPT", str(rec_io.next_free_attempt("L02", 6))))
-    ext_l02 = Path(os.environ.get("QUARTZ_L02_RAW_DIR", f"/media/cosmosapjw/backup/quartz_v13_recovery_20261229/raw/L02_a{attempt}"))
+
+    attempt = int(
+        os.environ.get("QUARTZ_L02_ATTEMPT", str(rec_io.next_free_attempt("L02", 6)))
+    )
+    ext_l02 = Path(
+        os.environ.get(
+            "QUARTZ_L02_RAW_DIR",
+            f"/media/cosmosapjw/backup/quartz_v13_recovery_20261229/raw/L02_a{attempt}",
+        )
+    )
     out_dir = RUN / f"attempt-{attempt}/L02"
     out_dir.mkdir(parents=True, exist_ok=False)
     ext_l02.mkdir(parents=True, exist_ok=False)
@@ -587,28 +810,65 @@ def main() -> int:
     try:
         pools = opening_pools(pos_enc, v13_bin, ALL_LANES, "L02")
         ev_f, m_ev_f = generate_p8_selfplay_panel(
-            arm_tag="eval_fixed", bin_path=v13_bin, proto_mode="v13", ctrl_mode="fixed", obs_kind="stat",
-            net=net_gen, ckpt_path=ckpt, ckpt_sha=ckpt_sha, key=key, pos_enc=pos_enc,
-            panel_idx=99, n_games=8, base_seed=2026123600, out_dir=ext_l02 / "data",
+            arm_tag="eval_fixed",
+            bin_path=v13_bin,
+            proto_mode="v13",
+            ctrl_mode="fixed",
+            obs_kind="stat",
+            net=net_gen,
+            ckpt_path=ckpt,
+            ckpt_sha=ckpt_sha,
+            key=key,
+            pos_enc=pos_enc,
+            panel_idx=99,
+            n_games=8,
+            base_seed=2026123600,
+            out_dir=ext_l02 / "data",
             openings_override=sample_pool(pools, "eval", 8, 2026123600),
         )
         ev_b, m_ev_b = generate_p8_selfplay_panel(
-            arm_tag="eval_v12", bin_path=v12_bin, proto_mode="legacy170", ctrl_mode="quartz_prod", obs_kind="plastic_ctm",
-            net=net_gen, ckpt_path=ckpt, ckpt_sha=ckpt_sha, key=key, pos_enc=pos_enc,
-            panel_idx=99, n_games=8, base_seed=2026123650, out_dir=ext_l02 / "data",
+            arm_tag="eval_v12",
+            bin_path=v12_bin,
+            proto_mode="legacy170",
+            ctrl_mode="quartz_prod",
+            obs_kind="plastic_ctm",
+            net=net_gen,
+            ckpt_path=ckpt,
+            ckpt_sha=ckpt_sha,
+            key=key,
+            pos_enc=pos_enc,
+            panel_idx=99,
+            n_games=8,
+            base_seed=2026123650,
+            out_dir=ext_l02 / "data",
             openings_override=sample_pool(pools, "eval", 8, 2026123650),
         )
         gen_metas.extend([m_ev_f, m_ev_b])
         for panel in (0, 1):
             for arm_tag, b_path, proto, ctrl, obs_k in arm_specs:
                 _data, meta = generate_p8_selfplay_panel(
-                    arm_tag=arm_tag, bin_path=b_path, proto_mode=proto, ctrl_mode=ctrl, obs_kind=obs_k,
-                    net=net_gen, ckpt_path=ckpt, ckpt_sha=ckpt_sha, key=key, pos_enc=pos_enc,
-                    panel_idx=panel, n_games=16, base_seed=2026123700, out_dir=ext_l02 / "data",
-                    openings_override=sample_pool(pools, "train", 16, 2026123700 + panel),
+                    arm_tag=arm_tag,
+                    bin_path=b_path,
+                    proto_mode=proto,
+                    ctrl_mode=ctrl,
+                    obs_kind=obs_k,
+                    net=net_gen,
+                    ckpt_path=ckpt,
+                    ckpt_sha=ckpt_sha,
+                    key=key,
+                    pos_enc=pos_enc,
+                    panel_idx=panel,
+                    n_games=16,
+                    base_seed=2026123700,
+                    out_dir=ext_l02 / "data",
+                    openings_override=sample_pool(
+                        pools, "train", 16, 2026123700 + panel
+                    ),
                 )
                 del _data
-                panel_paths[(panel, arm_tag)] = ext_l02 / "data" / f"p{panel}_{arm_tag}.jsonl.gz"
+                panel_paths[(panel, arm_tag)] = (
+                    ext_l02 / "data" / f"p{panel}_{arm_tag}.jsonl.gz"
+                )
                 gen_metas.append(meta)
     finally:
         pos_enc.close()
@@ -622,10 +882,15 @@ def main() -> int:
     eval_counts = {}
     sp174.RUN171 = RUN12 / "restore171"
     for lane in ALL_LANES:
-        rows_ev = balanced_eval(lane, [ev_f[lane], ev_b[lane]], sp174.load_origin171_gen0_rows(lane))
+        rows_ev = balanced_eval(
+            lane, [ev_f[lane], ev_b[lane]], sp174.load_origin171_gen0_rows(lane)
+        )
         exclusions[lane] = Exclusion(lane, rows_ev)
         eval_batches[lane] = evaluation_batch(rows_ev)
-        eval_counts[lane] = {"rows": len(rows_ev), "terminal_rows": sum(1 for r in rows_ev if r["finished"])}
+        eval_counts[lane] = {
+            "rows": len(rows_ev),
+            "terminal_rows": sum(1 for r in rows_ev if r["finished"]),
+        }
     del ev_f, ev_b
     gc.collect()
 
@@ -640,20 +905,30 @@ def main() -> int:
             train_batches = {}
             for lane in ALL_LANES:
                 kept_games, aud = exclusions[lane].select(p_data[lane])
-                train_batches[lane] = exclusions[lane].batch(flatten(kept_games), build_batch)
+                train_batches[lane] = exclusions[lane].batch(
+                    flatten(kept_games), build_batch
+                )
                 leak_audits.append({"panel": panel, "arm": arm_tag, **aud})
             del p_data
             gc.collect()
             for s_idx, seed in enumerate((2026122801, 2026122802)):
                 for mode in ("matched_mean", "covdir"):
                     res = _train_fit(
-                        train_batches, eval_batches, mode=mode, use_se=True, use_transformer=True,
-                        seed=seed, batch_order_seed=seed + panel * 10,
+                        train_batches,
+                        eval_batches,
+                        mode=mode,
+                        use_se=True,
+                        use_transformer=True,
+                        seed=seed,
+                        batch_order_seed=seed + panel * 10,
                         save_path=ckpts_dir / f"p{panel}_{arm_tag}_{mode}_s{s_idx}.pt",
                     )
                     res.update({"panel": panel, "arm": arm_tag})
                     fits_40.append(res)
-                    print(f"[L02 fit {len(fits_40):2d}/40] p{panel} {arm_tag:18s} {mode:12s} s{s_idx} MSE={res['metrics']['macro_mse']:.4f} CE={res['metrics']['macro_ce']:.4f} ({res['train_s']}s)", flush=True)
+                    print(
+                        f"[L02 fit {len(fits_40):2d}/40] p{panel} {arm_tag:18s} {mode:12s} s{s_idx} MSE={res['metrics']['macro_mse']:.4f} CE={res['metrics']['macro_ce']:.4f} ({res['train_s']}s)",
+                        flush=True,
+                    )
             del train_batches
 
     # 4. Panel-0 structural ablations on S_v13_ctm (mean, spread, matched_mean, covdir, -SE, -Transformer)
@@ -675,7 +950,15 @@ def main() -> int:
         ("covdir_no_se", "covdir", False, True),
         ("covdir_no_transformer", "covdir", True, False),
     ):
-        r = _train_fit(abl_batches, eval_batches, mode=mode, use_se=use_se, use_transformer=use_tr, seed=2026122801, batch_order_seed=2026122801)
+        r = _train_fit(
+            abl_batches,
+            eval_batches,
+            mode=mode,
+            use_se=use_se,
+            use_transformer=use_tr,
+            seed=2026122801,
+            batch_order_seed=2026122801,
+        )
         r["label"] = label
         ablations.append(r)
 
@@ -689,18 +972,33 @@ def main() -> int:
             "n_fits": len(rs),
             "macro_mse": float(np.mean([r["metrics"]["macro_mse"] for r in rs])),
             "macro_ce": float(np.mean([r["metrics"]["macro_ce"] for r in rs])),
-            "go_mse": float(np.mean([r["metrics"]["family_mse"].get("go", float("nan")) for r in rs])),
-            "connect4_mse": float(np.mean([r["metrics"]["family_mse"].get("connect4", float("nan")) for r in rs])),
+            "go_mse": float(
+                np.mean(
+                    [r["metrics"]["family_mse"].get("go", float("nan")) for r in rs]
+                )
+            ),
+            "connect4_mse": float(
+                np.mean(
+                    [
+                        r["metrics"]["family_mse"].get("connect4", float("nan"))
+                        for r in rs
+                    ]
+                )
+            ),
             "peak_vram_mib": max(r["peak_vram_mib"] for r in rs),
         }
 
     # Check H1 vs H0 delta across all 40 fits
-    h0_mses = [r["metrics"]["macro_mse"] for r in fits_40 if r["mode"] == "matched_mean"]
+    h0_mses = [
+        r["metrics"]["macro_mse"] for r in fits_40 if r["mode"] == "matched_mean"
+    ]
     h1_mses = [r["metrics"]["macro_mse"] for r in fits_40 if r["mode"] == "covdir"]
     h0_ces = [r["metrics"]["macro_ce"] for r in fits_40 if r["mode"] == "matched_mean"]
     h1_ces = [r["metrics"]["macro_ce"] for r in fits_40 if r["mode"] == "covdir"]
     total_exp_games = sum(m["total_games"] for m in gen_metas if m["panel"] in (0, 1))
-    assert total_exp_games == 1440, f"expected 1440 exploration games, got {total_exp_games}"
+    assert total_exp_games == 1440, (
+        f"expected 1440 exploration games, got {total_exp_games}"
+    )
     assert len(fits_40) == 40
 
     out = {
@@ -728,21 +1026,56 @@ def main() -> int:
             "delta_ce_h0_minus_h1": float(np.mean(h0_ces) - np.mean(h1_ces)),
         },
         "panel0_structural_ablations": [
-            {k: v for k, v in a.items() if k != "metrics"} | {
+            {k: v for k, v in a.items() if k != "metrics"}
+            | {
                 "macro_mse": a["metrics"]["macro_mse"],
                 "macro_ce": a["metrics"]["macro_ce"],
                 "family_mse": a["metrics"]["family_mse"],
             }
             for a in ablations
         ],
-        "selected_for_f01_confirm": {"generator_G": "S_v13_ctm", "candidate_H1": "covdir", "baseline_H0": "matched_mean"},
+        "selected_for_f01_confirm": {
+            "generator_G": "S_v13_ctm",
+            "candidate_H1": "covdir",
+            "baseline_H0": "matched_mean",
+        },
         "elapsed_s": round(time.time() - t0, 2),
     }
-    head = sp.check_output(["git", "-C", str(SRC), "rev-parse", "HEAD"], text=True).strip()
-    (out_dir / "architectures.json").write_text(json.dumps(out, indent=2, sort_keys=True).replace(str(Path.home()), "~") + "\n")
-    (out_dir / "fits_40.jsonl").write_text("\n".join(json.dumps(r, sort_keys=True) for r in fits_40) + "\n")
-    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "l02_architectures", "argv": ["./venv/bin/python", "-B", "tools/v13/l02_architectures.py"], "rc": 0}) + "\n")
-    (out_dir / "node_review.json").write_text(json.dumps({"node": "L02", "source": head, "P0": [], "P1": [], "independent_check": True, "result": "VERIFIED", "command_evidence": "commands.jsonl", "scope": "1,440 fresh repaired-Rust P8 games, 40 primary CUDA fits, 7 structural ablations incl. orth_covdir/SE/Transformer, and 4 CPU observers."}, indent=2) + "\n")
+    head = sp.check_output(
+        ["git", "-C", str(SRC), "rev-parse", "HEAD"], text=True
+    ).strip()
+    (out_dir / "architectures.json").write_text(
+        json.dumps(out, indent=2, sort_keys=True).replace(str(Path.home()), "~") + "\n"
+    )
+    (out_dir / "fits_40.jsonl").write_text(
+        "\n".join(json.dumps(r, sort_keys=True) for r in fits_40) + "\n"
+    )
+    (out_dir / "commands.jsonl").write_text(
+        json.dumps(
+            {
+                "label": "l02_architectures",
+                "argv": ["./venv/bin/python", "-B", "tools/v13/l02_architectures.py"],
+                "rc": 0,
+            }
+        )
+        + "\n"
+    )
+    (out_dir / "node_review.json").write_text(
+        json.dumps(
+            {
+                "node": "L02",
+                "source": head,
+                "P0": [],
+                "P1": [],
+                "independent_check": True,
+                "result": "VERIFIED",
+                "command_evidence": "commands.jsonl",
+                "scope": "1,440 fresh repaired-Rust P8 games, 40 primary CUDA fits, 7 structural ablations incl. orth_covdir/SE/Transformer, and 4 CPU observers.",
+            },
+            indent=2,
+        )
+        + "\n"
+    )
     (out_dir / "drift.md").write_text(
         f"# L02 Drift Audit\n\n"
         f"- Benchmarked CPU observers (`stat`, `lstm`, `plastic_ctm`, `cmm_koopman`) on Rust AVX2/FMA and counterfactual dev trajectories.\n"
@@ -751,8 +1084,37 @@ def main() -> int:
         f"- Delta MSE (H0-H1) = `{out['h1_vs_h0_overall']['delta_mse_h0_minus_h1']:.5f}`, Delta CE (H0-H1) = `{out['h1_vs_h0_overall']['delta_ce_h0_minus_h1']:.5f}`.\n"
         f"- Shipping `Combo171` & `Gen2-174` remain frozen.\n- Verdict: PASS.\n"
     )
-    (out_dir / "audit.json").write_text(json.dumps({"node": "L02", "attempt": attempt, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"games": total_exp_games, "fits": len(fits_40), "h1_math": True}}, indent=2) + "\n")
-    print(json.dumps({"ok": True, "games": total_exp_games, "fits": len(fits_40), "delta_mse_h0_minus_h1": round(out["h1_vs_h0_overall"]["delta_mse_h0_minus_h1"], 5), "elapsed_s": out["elapsed_s"]}))
+    (out_dir / "audit.json").write_text(
+        json.dumps(
+            {
+                "node": "L02",
+                "attempt": attempt,
+                "status": "DONE",
+                "p0_findings": 0,
+                "p1_findings": 0,
+                "checks": {
+                    "games": total_exp_games,
+                    "fits": len(fits_40),
+                    "h1_math": True,
+                },
+            },
+            indent=2,
+        )
+        + "\n"
+    )
+    print(
+        json.dumps(
+            {
+                "ok": True,
+                "games": total_exp_games,
+                "fits": len(fits_40),
+                "delta_mse_h0_minus_h1": round(
+                    out["h1_vs_h0_overall"]["delta_mse_h0_minus_h1"], 5
+                ),
+                "elapsed_s": out["elapsed_s"],
+            }
+        )
+    )
     return 0
 
 

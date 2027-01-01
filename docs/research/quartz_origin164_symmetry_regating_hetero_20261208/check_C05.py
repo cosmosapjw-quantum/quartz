@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Independent verification of Origin164 C05 (paired timing across 6 arms + G4 budget contract + G5d server audit)."""
+
 import json
 import math
 import sys
@@ -33,13 +34,30 @@ def main():
             recomp_v4_mism += int((a[f"chosen__{arm}"] != a["chosen__b164_V4"]).sum())
         v2_164 = a["process__b164_V2"].min(2).astype(float)
         v2_163 = a["process__b163_V2"].min(2).astype(float)
-        recomp_reuse_32[lane] = math.exp(float(np.log(v2_164[:, 0] / a["process__b164_reuse"].min(2)[:, 0]).mean()))
-        recomp_reuse_128[lane] = math.exp(float(np.log(v2_164[:, 1] / a["process__b164_reuse"].min(2)[:, 1]).mean()))
-        recomp_v5_32[lane] = math.exp(float(np.log(v2_163[:, 0] / a["process__b164_V5"].min(2)[:, 0]).mean()))
-        recomp_v5_128[lane] = math.exp(float(np.log(v2_163[:, 1] / a["process__b164_V5"].min(2)[:, 1]).mean()))
-        if abs(recomp_reuse_128[lane] - tm["per_lane"][lane]["ratio_reuse_process_N128"]) > 1e-9:
+        recomp_reuse_32[lane] = math.exp(
+            float(np.log(v2_164[:, 0] / a["process__b164_reuse"].min(2)[:, 0]).mean())
+        )
+        recomp_reuse_128[lane] = math.exp(
+            float(np.log(v2_164[:, 1] / a["process__b164_reuse"].min(2)[:, 1]).mean())
+        )
+        recomp_v5_32[lane] = math.exp(
+            float(np.log(v2_163[:, 0] / a["process__b164_V5"].min(2)[:, 0]).mean())
+        )
+        recomp_v5_128[lane] = math.exp(
+            float(np.log(v2_163[:, 1] / a["process__b164_V5"].min(2)[:, 1]).mean())
+        )
+        if (
+            abs(
+                recomp_reuse_128[lane]
+                - tm["per_lane"][lane]["ratio_reuse_process_N128"]
+            )
+            > 1e-9
+        ):
             problems.append(f"{lane}:reuse_ratio_mismatch")
-        if abs(recomp_v5_128[lane] - tm["per_lane"][lane]["ratio_v5_process_N128"]) > 1e-9:
+        if (
+            abs(recomp_v5_128[lane] - tm["per_lane"][lane]["ratio_v5_process_N128"])
+            > 1e-9
+        ):
             problems.append(f"{lane}:v5_ratio_mismatch")
 
     recomp_mism = recomp_v2_mism + recomp_v4_mism
@@ -124,10 +142,14 @@ def main():
         ratios=dict(
             control_N32=tm["ratios"]["control_process_N32"],
             control_N128=tm["ratios"]["control_process_N128"],
-            reuse_N32=r32, reuse_N128=r128,
-            v4_N32=tm["ratios"]["v4_process_N32"], v4_N128=tm["ratios"]["v4_process_N128"],
-            v5_N32=v5_32, v5_N128=v5_128,
-            v4_rb0_N32=tm["ratios"]["v4_rb0_process_N32"], v4_rb0_N128=tm["ratios"]["v4_rb0_process_N128"],
+            reuse_N32=r32,
+            reuse_N128=r128,
+            v4_N32=tm["ratios"]["v4_process_N32"],
+            v4_N128=tm["ratios"]["v4_process_N128"],
+            v5_N32=v5_32,
+            v5_N128=v5_128,
+            v4_rb0_N32=tm["ratios"]["v4_rb0_process_N32"],
+            v4_rb0_N128=tm["ratios"]["v4_rb0_process_N128"],
         ),
         subsets=dict(
             reuse_large12_N128=gm(recomp_reuse_128, E.LARGE12),
@@ -146,8 +168,18 @@ def main():
         **{"pass": not problems},
     )
     C.write(C.RUN / "pending_stage_drafts" / "C05_CHECK.json", out)
-    print("C05_CHECK", json.dumps(dict(passed=out["pass"], preds=out["predictions"],
-                                       g4=g4_ok, g5d=g5d_ok, problems=problems)))
+    print(
+        "C05_CHECK",
+        json.dumps(
+            dict(
+                passed=out["pass"],
+                preds=out["predictions"],
+                g4=g4_ok,
+                g5d=g5d_ok,
+                problems=problems,
+            )
+        ),
+    )
     if not out["pass"]:
         sys.exit(2)
 

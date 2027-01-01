@@ -5,6 +5,7 @@ Estimator: per lane -> averaged within family -> six families equal.
 Bootstrap: B = 2,000 game/opening-cluster replicates seeded by SHA-256("origin164:" + tag).
 Usage: analysis164.py timing|regime|repair_and_rules|games
 """
+
 import gzip
 import hashlib
 import json
@@ -28,7 +29,9 @@ class Boot:
         ids, cl = np.unique(clusters, return_inverse=True)
         n_cl = len(ids)
         rng = np.random.default_rng(
-            int.from_bytes(hashlib.sha256(("origin164:" + tag).encode()).digest()[:8], "little")
+            int.from_bytes(
+                hashlib.sha256(("origin164:" + tag).encode()).digest()[:8], "little"
+            )
         )
         draws = rng.integers(0, n_cl, size=(replicates, n_cl))
         weights = np.zeros((replicates, n_cl), dtype=np.float64)
@@ -79,7 +82,10 @@ def wilson_95_upper(points, n, z=1.959963984540054):
         return 1.0
     p = max(0.0, min(1.0, points / n))
     den = 1.0 + z * z / n
-    return float((p + z * z / (2.0 * n) + z * math.sqrt((p * (1.0 - p) + z * z / (4.0 * n)) / n)) / den)
+    return float(
+        (p + z * z / (2.0 * n) + z * math.sqrt((p * (1.0 - p) + z * z / (4.0 * n)) / n))
+        / den
+    )
 
 
 # ----------------------------------------------------------------------------- C05 timing
@@ -97,8 +103,14 @@ def timing():
         proc = {arm: a[f"process__{arm}"].min(axis=2).astype(float) for arm in arms}
         stop = {arm: a[f"stop__{arm}"].min(axis=2).astype(float) for arm in arms}
         init = {arm: np.median(a[f"init__{arm}"], axis=2).astype(float) for arm in arms}
-        mism_v2 = sum(int((a[f"chosen__{arm}"] != a["chosen__b163_V2"]).sum()) for arm in vi_v2_arms)
-        mism_v4 = sum(int((a[f"chosen__{arm}"] != a["chosen__b164_V4"]).sum()) for arm in vi_v4_arms)
+        mism_v2 = sum(
+            int((a[f"chosen__{arm}"] != a["chosen__b163_V2"]).sum())
+            for arm in vi_v2_arms
+        )
+        mism_v4 = sum(
+            int((a[f"chosen__{arm}"] != a["chosen__b164_V4"]).sum())
+            for arm in vi_v4_arms
+        )
         total_v2_mism += mism_v2
         total_v4_mism += mism_v4
         lane_rec = dict(
@@ -131,17 +143,35 @@ def timing():
         )
         for j, n in enumerate((32, 128)):
             for name, num, den, src in pairs:
-                lr = np.log(np.maximum(src[num][:, j], 1.0) / np.maximum(src[den][:, j], 1.0))
+                lr = np.log(
+                    np.maximum(src[num][:, j], 1.0) / np.maximum(src[den][:, j], 1.0)
+                )
                 ratios.setdefault((name, n), {})[lane] = boot(lr)
-                if name in ("reuse_process", "reuse_vs_b163_process", "v4_process", "v5_process", "v5_vs_b164_process", "v4_rb0_process"):
+                if name in (
+                    "reuse_process",
+                    "reuse_vs_b163_process",
+                    "v4_process",
+                    "v5_process",
+                    "v5_vs_b164_process",
+                    "v4_rb0_process",
+                ):
                     lane_rec[f"ratio_{name}_N{n}"] = float(math.exp(float(lr.mean())))
         out[lane] = lane_rec
 
     def subset_geomean(lane_subset, key):
-        return float(math.exp(float(np.mean([math.log(out[l][key]) for l in lane_subset]))))
+        return float(
+            math.exp(float(np.mean([math.log(out[l][key]) for l in lane_subset])))
+        )
 
     subsets = {}
-    for arm_key in ("reuse_process", "reuse_vs_b163_process", "v4_process", "v5_process", "v5_vs_b164_process", "v4_rb0_process"):
+    for arm_key in (
+        "reuse_process",
+        "reuse_vs_b163_process",
+        "v4_process",
+        "v5_process",
+        "v5_vs_b164_process",
+        "v4_rb0_process",
+    ):
         subsets[arm_key] = {}
         for n in (32, 128):
             k = f"ratio_{arm_key}_N{n}"
@@ -167,17 +197,32 @@ def timing():
         producer_sha256=E.sha(__file__),
     )
     E.write(E.RUN / "timing164" / "TIMING164.json", value)
-    print("TIMING164_ANALYSIS", json.dumps(dict(
-        mismatches=total_mismatches,
-        reuse_N32=round(value["ratios"]["reuse_process_N32"]["ratio"], 4),
-        reuse_N128=round(value["ratios"]["reuse_process_N128"]["ratio"], 4),
-        v5_N32=round(value["ratios"]["v5_process_N32"]["ratio"], 4),
-        v5_N128=round(value["ratios"]["v5_process_N128"]["ratio"], 4),
-        reuse_large12_N128=round(subsets["reuse_process"]["N128"]["large12_geomean"], 4),
-        v5_large12_N128=round(subsets["v5_process"]["N128"]["large12_geomean"], 4),
-        reuse_min_N128=(subsets["reuse_process"]["N128"]["min_lane"], round(subsets["reuse_process"]["N128"]["min_lane_ratio"], 4)),
-        v5_min_N128=(subsets["v5_process"]["N128"]["min_lane"], round(subsets["v5_process"]["N128"]["min_lane_ratio"], 4)),
-    )))
+    print(
+        "TIMING164_ANALYSIS",
+        json.dumps(
+            dict(
+                mismatches=total_mismatches,
+                reuse_N32=round(value["ratios"]["reuse_process_N32"]["ratio"], 4),
+                reuse_N128=round(value["ratios"]["reuse_process_N128"]["ratio"], 4),
+                v5_N32=round(value["ratios"]["v5_process_N32"]["ratio"], 4),
+                v5_N128=round(value["ratios"]["v5_process_N128"]["ratio"], 4),
+                reuse_large12_N128=round(
+                    subsets["reuse_process"]["N128"]["large12_geomean"], 4
+                ),
+                v5_large12_N128=round(
+                    subsets["v5_process"]["N128"]["large12_geomean"], 4
+                ),
+                reuse_min_N128=(
+                    subsets["reuse_process"]["N128"]["min_lane"],
+                    round(subsets["reuse_process"]["N128"]["min_lane_ratio"], 4),
+                ),
+                v5_min_N128=(
+                    subsets["v5_process"]["N128"]["min_lane"],
+                    round(subsets["v5_process"]["N128"]["min_lane_ratio"], 4),
+                ),
+            )
+        ),
+    )
     return value
 
 
@@ -191,14 +236,26 @@ def regime():
         for model, m in d["models"].items():
             for arm, recs in m["records"].items():
                 for r in recs:
-                    s = stats.setdefault(arm, dict(queries=0, over_1_5=0, over_3=0, init_only=0, reach=0, by_target={}))
+                    s = stats.setdefault(
+                        arm,
+                        dict(
+                            queries=0,
+                            over_1_5=0,
+                            over_3=0,
+                            init_only=0,
+                            reach=0,
+                            by_target={},
+                        ),
+                    )
                     ratio = r["cpu_ns"] / r["budget_ns"]
                     s["queries"] += 1
                     s["over_1_5"] += int(ratio > 1.5)
                     s["over_3"] += int(ratio > 3.0)
                     s["init_only"] += int(r["iterations"] == 0)
                     s["reach"] += int(r["iterations"] >= r["target"] / 2)
-                    t = s["by_target"].setdefault(str(r["target"]), dict(queries=0, iterations=[]))
+                    t = s["by_target"].setdefault(
+                        str(r["target"]), dict(queries=0, iterations=[])
+                    )
                     t["queries"] += 1
                     t["iterations"].append(r["iterations"])
     for arm, s in stats.items():
@@ -211,14 +268,27 @@ def regime():
     value = dict(
         schema="origin164_regime_analysis/v1",
         arms=stats,
-        g4_pass=bool(v2 and v5 and v5["share_over_1_5"] <= v2["share_over_1_5"] and v5["over_3"] == 0),
+        g4_pass=bool(
+            v2
+            and v5
+            and v5["share_over_1_5"] <= v2["share_over_1_5"]
+            and v5["over_3"] == 0
+        ),
         producer_sha256=E.sha(__file__),
     )
     E.write(E.RUN / "regime164" / "REGIME164.json", value)
-    print("REGIME164_ANALYSIS", json.dumps(dict(
-        g4_pass=value["g4_pass"], V2_over_1_5=v2["over_1_5"], V5_over_1_5=v5["over_1_5"],
-        V5_over_3=v5["over_3"], queries=v5["queries"],
-    )))
+    print(
+        "REGIME164_ANALYSIS",
+        json.dumps(
+            dict(
+                g4_pass=value["g4_pass"],
+                V2_over_1_5=v2["over_1_5"],
+                V5_over_1_5=v5["over_1_5"],
+                V5_over_3=v5["over_3"],
+                queries=v5["queries"],
+            )
+        ),
+    )
     return value
 
 
@@ -247,8 +317,14 @@ def repair_and_rules():
         kf = meta["models"].index("frozen")
         for sp in ("cal", "test"):
             ov162 = a162[f"{sp}__overridden"][kf162]
-            c162 = np.where(ov162, a162[f"{sp}__chosen_prior"][kf162], a162[f"{sp}__chosen_last"][kf162])
-            eq = (a[f"{sp}__chosen_last"][kf] == c162) & (a[f"{sp}__chosen_hybrid"][kf] == a162[f"{sp}__chosen_hybrid"][kf162])
+            c162 = np.where(
+                ov162,
+                a162[f"{sp}__chosen_prior"][kf162],
+                a162[f"{sp}__chosen_last"][kf162],
+            )
+            eq = (a[f"{sp}__chosen_last"][kf] == c162) & (
+                a[f"{sp}__chosen_hybrid"][kf] == a162[f"{sp}__chosen_hybrid"][kf162]
+            )
             frozen_identity_total += int(eq.size)
             frozen_identity_mismatches += int((~eq).sum())
 
@@ -259,8 +335,12 @@ def repair_and_rules():
             kr163 = m163["models"].index("repaired")
             kr_cur = meta["models"].index("repaired")
             for sp in ("cal", "test"):
-                eq = ((a[f"{sp}__chosen_last"][kr_cur] == a163[f"{sp}__chosen_last"][kr163])
-                      & (a[f"{sp}__chosen_hybrid"][kr_cur] == a163[f"{sp}__chosen_hybrid"][kr163]))
+                eq = (
+                    a[f"{sp}__chosen_last"][kr_cur] == a163[f"{sp}__chosen_last"][kr163]
+                ) & (
+                    a[f"{sp}__chosen_hybrid"][kr_cur]
+                    == a163[f"{sp}__chosen_hybrid"][kr163]
+                )
                 inherited_rep8_163_total += int(eq.size)
                 inherited_rep8_163_mismatches += int((~eq).sum())
 
@@ -268,7 +348,10 @@ def repair_and_rules():
         boot = Boot(meta["test_games"], "eval:" + lane)
         plys = np.asarray(meta["test_plys"])
         fam = FAM(lane)
-        lane_rec = dict(repaired16_lane=(lane in E.REPAIR16), repaired8_164_lane=(lane in E.REPAIR8_164))
+        lane_rec = dict(
+            repaired16_lane=(lane in E.REPAIR16),
+            repaired8_164_lane=(lane in E.REPAIR8_164),
+        )
         for j, n in enumerate((32, 128)):
             fz_hyb = a["test__regret_hybrid"][kf, j]
             rp_hyb = a["test__regret_hybrid"][kr, j]
@@ -298,11 +381,18 @@ def repair_and_rules():
 
             top_rp = a["test__top"][kr, j]
             mask1 = top_rp <= 1
-            eb_flips = int((a["test__chosen_eb"][kr, j] != a["test__chosen_hybrid"][kr, j]).sum())
+            eb_flips = int(
+                (a["test__chosen_eb"][kr, j] != a["test__chosen_hybrid"][kr, j]).sum()
+            )
             lane_rec[f"N{n}"] = dict(
-                frozen_last=float(fz_last.mean()), frozen_hybrid=float(fz_hyb.mean()), frozen_eb=float(fz_eb.mean()),
-                repaired_last=float(rp_last.mean()), repaired_hybrid=float(rp_hyb.mean()), repaired_eb=float(rp_eb.mean()),
-                repaired_q=float(rp_q.mean()), repaired_prior=float(rp_prior.mean()),
+                frozen_last=float(fz_last.mean()),
+                frozen_hybrid=float(fz_hyb.mean()),
+                frozen_eb=float(fz_eb.mean()),
+                repaired_last=float(rp_last.mean()),
+                repaired_hybrid=float(rp_hyb.mean()),
+                repaired_eb=float(rp_eb.mean()),
+                repaired_q=float(rp_q.mean()),
+                repaired_prior=float(rp_prior.mean()),
                 repair_diff_hyb=float((rp_hyb - fz_hyb).mean()),
                 eb_minus_hybrid=float((rp_eb - rp_hyb).mean()),
                 eb_vs_hybrid_flips=eb_flips,
@@ -321,8 +411,12 @@ def repair_and_rules():
                 origin=("164" if lane in E.REPAIR8_164 else "163"),
                 frozen_fanout_N32=lane_rec["N32"]["frozen_fanout"],
                 repaired_fanout_N32=lane_rec["N32"]["repaired_fanout"],
-                repaired_fanout_p0_N32=float((a["test__top"][kr, 0][plys % 2 == 0] <= 1).mean()),
-                repaired_fanout_p1_N32=float((a["test__top"][kr, 0][plys % 2 == 1] <= 1).mean()),
+                repaired_fanout_p0_N32=float(
+                    (a["test__top"][kr, 0][plys % 2 == 0] <= 1).mean()
+                ),
+                repaired_fanout_p1_N32=float(
+                    (a["test__top"][kr, 0][plys % 2 == 1] <= 1).mean()
+                ),
                 frozen_hyb_N32=lane_rec["N32"]["frozen_hybrid"],
                 repaired_hyb_N32=lane_rec["N32"]["repaired_hybrid"],
                 diff_hyb_N32=lane_rec["N32"]["repair_diff_hyb"],
@@ -333,8 +427,12 @@ def repair_and_rules():
                 repaired_max_abs_parity_v=max(abs(v0_rp), abs(v1_rp)),
                 frozen_sat95=float((np.abs(rv_fz) > 0.95).mean()),
                 repaired_sat95=float((np.abs(rv_rp) > 0.95).mean()),
-                frozen_pass_top1=float(a["test__pass_top1"][kf, 0].mean()) if fam == "go" else None,
-                repaired_pass_top1=float(a["test__pass_top1"][kr, 0].mean()) if fam == "go" else None,
+                frozen_pass_top1=float(a["test__pass_top1"][kf, 0].mean())
+                if fam == "go"
+                else None,
+                repaired_pass_top1=float(a["test__pass_top1"][kr, 0].mean())
+                if fam == "go"
+                else None,
             )
             if lane in E.REPAIR8_164:
                 seed_regs, seed_fans = [], []
@@ -343,8 +441,10 @@ def repair_and_rules():
                     seed_regs.append(float(a["test__regret_hybrid"][ks, 0].mean()))
                     seed_fans.append(float((a["test__top"][ks, 0] <= 1).mean()))
                 rec16.update(
-                    seed_hyb_N32_min=min(seed_regs), seed_hyb_N32_max=max(seed_regs),
-                    seed_hyb_N32_mean=float(np.mean(seed_regs)), seed_fanout_N32_max=max(seed_fans),
+                    seed_hyb_N32_min=min(seed_regs),
+                    seed_hyb_N32_max=max(seed_regs),
+                    seed_hyb_N32_mean=float(np.mean(seed_regs)),
+                    seed_fanout_N32_max=max(seed_fans),
                 )
                 repair8_164_detail[lane] = rec16
             repair16_detail[lane] = rec16
@@ -356,33 +456,54 @@ def repair_and_rules():
 
     out = dict(
         schema="origin164_eval_summary/v1",
-        frozen_identity_vs_origin162=dict(total=frozen_identity_total, mismatches=frozen_identity_mismatches),
-        inherited_repair8_163_identity_vs_origin163=dict(total=inherited_rep8_163_total, mismatches=inherited_rep8_163_mismatches),
+        frozen_identity_vs_origin162=dict(
+            total=frozen_identity_total, mismatches=frozen_identity_mismatches
+        ),
+        inherited_repair8_163_identity_vs_origin163=dict(
+            total=inherited_rep8_163_total, mismatches=inherited_rep8_163_mismatches
+        ),
         repair_macro={f"N{n}": macro(repair_diff[n]) for n in (32, 128)},
         rules_repaired16_23={f"{k}_N{n}": macro(v) for (k, n), v in rules_rep.items()},
         rules_frozen23={f"{k}_N{n}": macro(v) for (k, n), v in rules_fz.items()},
         repair8_164=repair8_164_detail,
         repair16=repair16_detail,
-        p1a_max_fanout_repair8_164_N32=max(v["repaired_fanout_N32"] for v in repair8_164_detail.values()),
-        p1a_max_fanout_repair16_N32=max(v["repaired_fanout_N32"] for v in repair16_detail.values()),
-        p1b_max_abs_parity_v_repair8_164=max(v["repaired_max_abs_parity_v"] for v in repair8_164_detail.values()),
+        p1a_max_fanout_repair8_164_N32=max(
+            v["repaired_fanout_N32"] for v in repair8_164_detail.values()
+        ),
+        p1a_max_fanout_repair16_N32=max(
+            v["repaired_fanout_N32"] for v in repair16_detail.values()
+        ),
+        p1b_max_abs_parity_v_repair8_164=max(
+            v["repaired_max_abs_parity_v"] for v in repair8_164_detail.values()
+        ),
         per_lane=per_lane,
         segregated_own_evaluator_diagnostic=seg_diag,
         segregated_external_probe_diagnostic=ext_diag,
         producer_sha256=E.sha(__file__),
     )
     E.write(E.RUN / "learning164" / "EVAL164_SUMMARY.json", out)
-    print("EVAL164_ANALYSIS", json.dumps(dict(
-        fz_id_mism=frozen_identity_mismatches,
-        rep163_id_mism=inherited_rep8_163_mismatches,
-        p1a_max_fo_164=round(out["p1a_max_fanout_repair8_164_N32"], 4),
-        p1a_max_fo_16=round(out["p1a_max_fanout_repair16_N32"], 4),
-        p1b_max_abs_v=round(out["p1b_max_abs_parity_v_repair8_164"], 4),
-        repair_macro_N32=round(out["repair_macro"]["N32"]["value"], 5),
-        hyb_vs_last_N32=round(out["rules_repaired16_23"]["hybrid_vs_last_N32"]["value"], 5),
-        eb_vs_last_N32=round(out["rules_repaired16_23"]["eb_vs_last_N32"]["value"], 5),
-        eb_vs_hyb_N32=round(out["rules_repaired16_23"]["eb_vs_hybrid_N32"]["value"], 5),
-    )))
+    print(
+        "EVAL164_ANALYSIS",
+        json.dumps(
+            dict(
+                fz_id_mism=frozen_identity_mismatches,
+                rep163_id_mism=inherited_rep8_163_mismatches,
+                p1a_max_fo_164=round(out["p1a_max_fanout_repair8_164_N32"], 4),
+                p1a_max_fo_16=round(out["p1a_max_fanout_repair16_N32"], 4),
+                p1b_max_abs_v=round(out["p1b_max_abs_parity_v_repair8_164"], 4),
+                repair_macro_N32=round(out["repair_macro"]["N32"]["value"], 5),
+                hyb_vs_last_N32=round(
+                    out["rules_repaired16_23"]["hybrid_vs_last_N32"]["value"], 5
+                ),
+                eb_vs_last_N32=round(
+                    out["rules_repaired16_23"]["eb_vs_last_N32"]["value"], 5
+                ),
+                eb_vs_hyb_N32=round(
+                    out["rules_repaired16_23"]["eb_vs_hybrid_N32"]["value"], 5
+                ),
+            )
+        ),
+    )
     return out
 
 
@@ -401,43 +522,94 @@ def games():
         budget = d["cpu_budget_ns"]
         base_entries = [r["entry_median_ns"]["baseline"] for r in recs]
         cand_entries = [r["entry_median_ns"]["candidate"] for r in recs]
-        base_med_ratio = (sorted(base_entries)[len(base_entries) // 2] / budget) if base_entries else 0.0
-        cand_med_ratio = (sorted(cand_entries)[len(cand_entries) // 2] / budget) if cand_entries else 0.0
+        base_med_ratio = (
+            (sorted(base_entries)[len(base_entries) // 2] / budget)
+            if base_entries
+            else 0.0
+        )
+        cand_med_ratio = (
+            (sorted(cand_entries)[len(cand_entries) // 2] / budget)
+            if cand_entries
+            else 0.0
+        )
         pass_c = sum(r["pass_moves"]["candidate"] for r in recs)
         tot_c = sum(r["total_moves"]["candidate"] for r in recs)
         pass_b = sum(r["pass_moves"]["baseline"] for r in recs)
         tot_b = sum(r["total_moves"]["baseline"] for r in recs)
         info = dict(
-            games=len(recs), completed=len(comp), censored=len(recs) - len(comp),
-            baseline_entry_ratio=base_med_ratio, candidate_entry_ratio=cand_med_ratio,
+            games=len(recs),
+            completed=len(comp),
+            censored=len(recs) - len(comp),
+            baseline_entry_ratio=base_med_ratio,
+            candidate_entry_ratio=cand_med_ratio,
             pass_share_candidate=pass_c / max(1, tot_c),
             pass_share_baseline=pass_b / max(1, tot_b),
         )
         if not comp:
-            info.update(score=None, ci95=None, wilson_u95=1.0, upper95_safe=1.0, g6_lane_fail=False)
+            info.update(
+                score=None,
+                ci95=None,
+                wilson_u95=1.0,
+                upper95_safe=1.0,
+                g6_lane_fail=False,
+            )
             return None, info
-        vals = np.array([(1.0 + float(r["candidate_outcome"])) / 2.0 for r in comp], dtype=np.float64)
+        vals = np.array(
+            [(1.0 + float(r["candidate_outcome"])) / 2.0 for r in comp],
+            dtype=np.float64,
+        )
         clusters = [f"{r['seed']}:{r['opening']}" for r in comp]
         pt, bt = Boot(clusters, f"games:{tag_name}:{lane}")(vals)
         ci = [float(np.percentile(bt, 2.5)), float(np.percentile(bt, 97.5))]
         wu95 = wilson_95_upper(float(vals.sum()), len(comp))
         u95_safe = max(ci[1], wu95)
         lane_fail = bool(pt < 0.40 and u95_safe < 0.50)
-        info.update(score=pt, points=float(vals.sum()), ci95=ci, wilson_u95=wu95,
-                    upper95_safe=u95_safe, g6_lane_fail=lane_fail)
+        info.update(
+            score=pt,
+            points=float(vals.sum()),
+            ci95=ci,
+            wilson_u95=wu95,
+            upper95_safe=u95_safe,
+            g6_lane_fail=lane_fail,
+        )
         return (pt, bt), info
 
     panels = {}
     specs = [
-        ("V4_rep16_vs_V2_frozen32_23", {l: "V4_rep16_vs_V2_frozen32_23" for l in E.lanes()}),
-        ("V4_rep16_vs_V2_frozen32_repair8_164", {l: "V4_rep16_vs_V2_frozen32_23" for l in E.REPAIR8_164}),
-        ("V4_rep16_vs_V2_frozen32_repair16", {l: "V4_rep16_vs_V2_frozen32_23" for l in E.REPAIR16}),
-        ("V2hybrid_rep16_vs_V2_rep16_23", {l: "V2hybrid_rep16_vs_V2_rep16_23" for l in E.lanes()}),
-        ("V2eb_rep16_vs_V2_rep16_23", {l: "V2eb_rep16_vs_V2_rep16_23" for l in E.lanes()}),
-        ("SmallNN_evb_vs_frozen_w8", {l: "SmallNN_evb_vs_frozen_w8" for l in E.REPAIR8_164}),
-        ("SmallNN_evb_vs_frozen_w16", {l: "SmallNN_evb_vs_frozen_w16" for l in E.REPAIR8_164}),
+        (
+            "V4_rep16_vs_V2_frozen32_23",
+            {l: "V4_rep16_vs_V2_frozen32_23" for l in E.lanes()},
+        ),
+        (
+            "V4_rep16_vs_V2_frozen32_repair8_164",
+            {l: "V4_rep16_vs_V2_frozen32_23" for l in E.REPAIR8_164},
+        ),
+        (
+            "V4_rep16_vs_V2_frozen32_repair16",
+            {l: "V4_rep16_vs_V2_frozen32_23" for l in E.REPAIR16},
+        ),
+        (
+            "V2hybrid_rep16_vs_V2_rep16_23",
+            {l: "V2hybrid_rep16_vs_V2_rep16_23" for l in E.lanes()},
+        ),
+        (
+            "V2eb_rep16_vs_V2_rep16_23",
+            {l: "V2eb_rep16_vs_V2_rep16_23" for l in E.lanes()},
+        ),
+        (
+            "SmallNN_evb_vs_frozen_w8",
+            {l: "SmallNN_evb_vs_frozen_w8" for l in E.REPAIR8_164},
+        ),
+        (
+            "SmallNN_evb_vs_frozen_w16",
+            {l: "SmallNN_evb_vs_frozen_w16" for l in E.REPAIR8_164},
+        ),
     ]
-    primary_names = ("V4_rep16_vs_V2_frozen32_23", "V2hybrid_rep16_vs_V2_rep16_23", "V2eb_rep16_vs_V2_rep16_23")
+    primary_names = (
+        "V4_rep16_vs_V2_frozen32_23",
+        "V2hybrid_rep16_vs_V2_rep16_23",
+        "V2eb_rep16_vs_V2_rep16_23",
+    )
     max_entry_primary = 0.0
     max_entry_all = 0.0
     for pname, lane_map in specs:
@@ -460,7 +632,9 @@ def games():
             families=m["families"] if m else {},
             lanes_used=m["lanes_used"] if m else 0,
             g6_per_lane_failures=fails,
-            max_baseline_entry_ratio=max(v["baseline_entry_ratio"] for v in per_lane.values()),
+            max_baseline_entry_ratio=max(
+                v["baseline_entry_ratio"] for v in per_lane.values()
+            ),
             per_lane=per_lane,
         )
 
@@ -477,9 +651,17 @@ def games():
     p5a_games = dict(
         w8_lane_mean=w8s,
         w16_lane_mean=w16s,
-        combined_lane_mean=float(np.mean([w8s, w16s])) if (w8s is not None and w16s is not None) else None,
-        w8_per_lane={l: v["score"] for l, v in panels["SmallNN_evb_vs_frozen_w8"]["per_lane"].items()},
-        w16_per_lane={l: v["score"] for l, v in panels["SmallNN_evb_vs_frozen_w16"]["per_lane"].items()},
+        combined_lane_mean=float(np.mean([w8s, w16s]))
+        if (w8s is not None and w16s is not None)
+        else None,
+        w8_per_lane={
+            l: v["score"]
+            for l, v in panels["SmallNN_evb_vs_frozen_w8"]["per_lane"].items()
+        },
+        w16_per_lane={
+            l: v["score"]
+            for l, v in panels["SmallNN_evb_vs_frozen_w16"]["per_lane"].items()
+        },
     )
 
     out = dict(
@@ -493,14 +675,25 @@ def games():
         producer_sha256=E.sha(__file__),
     )
     E.write(gdir / "GAMES164.json", out)
-    print("GAMES164_ANALYSIS", json.dumps(dict(
-        low_load_valid=out["low_load_valid_all"],
-        max_entry_primary=round(max_entry_primary, 3),
-        scores={k: (round(v["score"], 4) if v["score"] is not None else None,
-                    round(v["lane_mean_score"], 4) if v["lane_mean_score"] is not None else None,
-                    v["g6_per_lane_failures"])
-                for k, v in panels.items()},
-    )))
+    print(
+        "GAMES164_ANALYSIS",
+        json.dumps(
+            dict(
+                low_load_valid=out["low_load_valid_all"],
+                max_entry_primary=round(max_entry_primary, 3),
+                scores={
+                    k: (
+                        round(v["score"], 4) if v["score"] is not None else None,
+                        round(v["lane_mean_score"], 4)
+                        if v["lane_mean_score"] is not None
+                        else None,
+                        v["g6_per_lane_failures"],
+                    )
+                    for k, v in panels.items()
+                },
+            )
+        ),
+    )
     return out
 
 

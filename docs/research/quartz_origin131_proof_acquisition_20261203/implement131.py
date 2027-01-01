@@ -1,14 +1,27 @@
 from pathlib import Path
-root=Path(__file__).resolve().parents[3]
-p=root/"src/mcts/proof130.rs"
-s=p.read_text()
-def replace(a,b):
- global s
- assert s.count(a)==1,(a[:100],s.count(a))
- s=s.replace(a,b)
-replace("use std::collections::{HashMap, VecDeque};","use std::collections::{HashMap, HashSet, VecDeque};\nuse super::proof111::{Frontier119, INF120};")
-replace("            assert!(lo >= old.0 && hi <= old.1 && lo <= hi);\n            let new = Bounds(lo, hi);","            // Intersection with independently acquired exact evidence.\n            let new = Bounds(lo.max(old.0), hi.min(old.1));\n            assert!(new.0 <= new.1);")
-replace("impl MctsEngine<Gomoku> {\n    pub(crate) fn run130(&self, b: u32, mode: u8)",'''// Exact proof-only rule quotient. The type is scoped to free 7x7 connect-four,
+
+root = Path(__file__).resolve().parents[3]
+p = root / "src/mcts/proof130.rs"
+s = p.read_text()
+
+
+def replace(a, b):
+    global s
+    assert s.count(a) == 1, (a[:100], s.count(a))
+    s = s.replace(a, b)
+
+
+replace(
+    "use std::collections::{HashMap, VecDeque};",
+    "use std::collections::{HashMap, HashSet, VecDeque};\nuse super::proof111::{Frontier119, INF120};",
+)
+replace(
+    "            assert!(lo >= old.0 && hi <= old.1 && lo <= hi);\n            let new = Bounds(lo, hi);",
+    "            // Intersection with independently acquired exact evidence.\n            let new = Bounds(lo.max(old.0), hi.min(old.1));\n            assert!(new.0 <= new.1);",
+)
+replace(
+    "impl MctsEngine<Gomoku> {\n    pub(crate) fn run130(&self, b: u32, mode: u8)",
+    """// Exact proof-only rule quotient. The type is scoped to free 7x7 connect-four,
 // terminal-first, no repetition/swap. Never used for evaluator or visit data.
 type RuleKey131 = [u64; 3];
 fn rule_key(k: Key) -> RuleKey131 { [k[0], k[1], k[2] >> 42] }
@@ -120,50 +133,85 @@ fn purchase131(ctrl:&mut Controller, key:Key, arms:&[Arm], moves:&[usize],
          "regret_after":r1,"candidates":candidates,"work":t.work}))
 }
 impl MctsEngine<Gomoku> {
-    pub(crate) fn run130(&self, b: u32, mode: u8, mut memory: Option<&mut Memory131>)''')
-replace("        assert!((3..=5).contains(&mode));","        assert!((3..=9).contains(&mode));\n        assert_eq!(memory.is_some(),mode>=6);")
-replace("        let mut ctrl = Controller::default();\n        if mode != 3 {\n            ctrl.observe(key, self.root);\n        }","""        let mut ctrl = Controller::default();
+    pub(crate) fn run130(&self, b: u32, mode: u8, mut memory: Option<&mut Memory131>)""",
+)
+replace(
+    "        assert!((3..=5).contains(&mode));",
+    "        assert!((3..=9).contains(&mode));\n        assert_eq!(memory.is_some(),mode>=6);",
+)
+replace(
+    "        let mut ctrl = Controller::default();\n        if mode != 3 {\n            ctrl.observe(key, self.root);\n        }",
+    """        let mut ctrl = Controller::default();
         let memory_before=memory.as_ref().map_or(0,|m|m.certs.len());
         let mut imports=Vec::new();let mut proof_keys=HashSet::new();
         let mut frontiers=HashMap::new();let mut probes=Vec::new();let mut slots=0;
         if mode != 3 {
             ctrl.observe131(key,self.root,memory.as_deref(),0,&mut imports);
         }
-        let moves_root:Vec<_>=start.iter().map(|a|a.mv).collect();""")
-replace("            if mode == 5 && Controller::witness(&ctrl.actions(key)).is_some() {","            if mode >= 5 && Controller::witness(&ctrl.actions(key)).is_some() {")
-replace("            let (path, leaf, leaf_key) = if mode == 3 {","""            if mode>=7 && slots<2 && steps.len()==[4,12][slots] {
+        let moves_root:Vec<_>=start.iter().map(|a|a.mv).collect();""",
+)
+replace(
+    "            if mode == 5 && Controller::witness(&ctrl.actions(key)).is_some() {",
+    "            if mode >= 5 && Controller::witness(&ctrl.actions(key)).is_some() {",
+)
+replace(
+    "            let (path, leaf, leaf_key) = if mode == 3 {",
+    """            if mode>=7 && slots<2 && steps.len()==[4,12][slots] {
                 slots+=1;
                 if let Some(p)=purchase131(&mut ctrl,key,&arms,&moves_root,mode,steps.len(),&mut frontiers,&mut proof_keys){
                     probes.push(p);
                 }
                 continue;
             }
-            let (path, leaf, leaf_key) = if mode == 3 {""")
-replace("                    ctrl.observe(leaf_key, leaf);","                    ctrl.observe131(leaf_key,leaf,memory.as_deref(),steps.len()+1,&mut imports);")
-replace("        let loop_ns = tick.elapsed().as_nanos().min(u64::MAX as u128) as u64;\n        serde_json::json!","""        let exports=if let Some(m)=memory.as_deref_mut(){ctrl.export131(m,&proof_keys,(key[0]|key[1]).count_ones())}else{Vec::new()};
+            let (path, leaf, leaf_key) = if mode == 3 {""",
+)
+replace(
+    "                    ctrl.observe(leaf_key, leaf);",
+    "                    ctrl.observe131(leaf_key,leaf,memory.as_deref(),steps.len()+1,&mut imports);",
+)
+replace(
+    "        let loop_ns = tick.elapsed().as_nanos().min(u64::MAX as u128) as u64;\n        serde_json::json!",
+    """        let exports=if let Some(m)=memory.as_deref_mut(){ctrl.export131(m,&proof_keys,(key[0]|key[1]).count_ones())}else{Vec::new()};
         let proof_queries:u64=probes.iter().map(|p|p["paid"].as_u64().unwrap()).sum();assert!(proof_queries<=32);
         let loop_ns = tick.elapsed().as_nanos().min(u64::MAX as u128) as u64;
-        let mut result=serde_json::json!""")
-replace('"scans":ctrl.scans,"omitted":ctrl.omitted,"loop_ns":loop_ns}})\n    }','''"scans":ctrl.scans,"omitted":ctrl.omitted,"loop_ns":loop_ns}});
+        let mut result=serde_json::json!""",
+)
+replace(
+    '"scans":ctrl.scans,"omitted":ctrl.omitted,"loop_ns":loop_ns}})\n    }',
+    """"scans":ctrl.scans,"omitted":ctrl.omitted,"loop_ns":loop_ns}});
         if mode>=6 {result["proof131"]=serde_json::json!({"imports":imports,"exports":exports,"memory_before":memory_before,
             "memory_after":memory.as_ref().unwrap().certs.len(),"probes":probes,"proof_queries":proof_queries});}
         result
-    }''')
+    }""",
+)
 p.write_text(s)
-p=root/"src/mcts_server.rs";s=p.read_text()
-def replace(a,b):
- global s
- assert s.count(a)==1,(a[:100],s.count(a))
- s=s.replace(a,b)
-replace("struct Resident128Session{","""struct Proof131Session{
+p = root / "src/mcts_server.rs"
+s = p.read_text()
+
+
+def replace(a, b):
+    global s
+    assert s.count(a) == 1, (a[:100], s.count(a))
+    s = s.replace(a, b)
+
+
+replace(
+    "struct Resident128Session{",
+    """struct Proof131Session{
     history:Vec<usize>,signature:serde_json::Value,memory:crate::mcts::proof130::Memory131,
 }
 thread_local!{
     static PROOF131:std::cell::RefCell<Option<Proof131Session>>=const{std::cell::RefCell::new(None)};
 }
-struct Resident128Session{""")
-replace('filter(|&k|k<=5)else{return fail("contraction129 mode");};','filter(|&k|k<=9)else{return fail("contraction129 mode");};')
-replace("    RESIDENT128.with(|cell|{\n        let mut slot=cell.borrow_mut();","""    PROOF131.with(|proof_cell|{
+struct Resident128Session{""",
+)
+replace(
+    'filter(|&k|k<=5)else{return fail("contraction129 mode");};',
+    'filter(|&k|k<=9)else{return fail("contraction129 mode");};',
+)
+replace(
+    "    RESIDENT128.with(|cell|{\n        let mut slot=cell.borrow_mut();",
+    """    PROOF131.with(|proof_cell|{
       let mut proof_slot=proof_cell.borrow_mut();
       if contract.is_some_and(|k|k>=6){
           if reset{*proof_slot=Some(Proof131Session{history:history.clone(),signature:req.clone(),memory:Default::default()});}
@@ -175,7 +223,13 @@ replace("    RESIDENT128.with(|cell|{\n        let mut slot=cell.borrow_mut();",
           }else{return fail("proof131 reset required");}
       }else{*proof_slot=None;}
       RESIDENT128.with(|cell|{
-        let mut slot=cell.borrow_mut();""")
-replace("engine.run130(b,k)","engine.run130(b,k,proof_slot.as_mut().map(|s|&mut s.memory))")
-replace("    })\n}\nfn handle_search_nn(line: &str)","    })})\n}\nfn handle_search_nn(line: &str)")
+        let mut slot=cell.borrow_mut();""",
+)
+replace(
+    "engine.run130(b,k)", "engine.run130(b,k,proof_slot.as_mut().map(|s|&mut s.memory))"
+)
+replace(
+    "    })\n}\nfn handle_search_nn(line: &str)",
+    "    })})\n}\nfn handle_search_nn(line: &str)",
+)
 p.write_text(s)

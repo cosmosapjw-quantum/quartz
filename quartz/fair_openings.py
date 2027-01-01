@@ -77,24 +77,28 @@ class FairOpeningConfig:
     def for_game(cls, game_name: str, cfg: dict | None = None) -> "FairOpeningConfig":
         cfg = cfg or {}
         is_7 = str(game_name) == "gomoku7"
-        style = str(cfg.get("fair_opening_style") or "local_box_balanced").strip().lower()
+        style = (
+            str(cfg.get("fair_opening_style") or "local_box_balanced").strip().lower()
+        )
         if style not in VALID_STYLES:
             raise ValueError(f"unknown fair_opening_style: {style!r}")
         min_plies = int(
-            cfg.get("fair_opening_min_plies", 2 if is_7 else 3)
-            or (2 if is_7 else 3)
+            cfg.get("fair_opening_min_plies", 2 if is_7 else 3) or (2 if is_7 else 3)
         )
         max_plies = int(
-            cfg.get("fair_opening_max_plies", 3 if is_7 else 5)
-            or (3 if is_7 else 5)
+            cfg.get("fair_opening_max_plies", 3 if is_7 else 5) or (3 if is_7 else 5)
         )
         max_plies = max(min_plies, max_plies)
         return cls(
             style=style,
             min_plies=min_plies,
             max_plies=max_plies,
-            box_min=int(cfg.get("fair_opening_box_min", 3 if is_7 else 4) or (3 if is_7 else 4)),
-            box_max=int(cfg.get("fair_opening_box_max", 4 if is_7 else 6) or (4 if is_7 else 6)),
+            box_min=int(
+                cfg.get("fair_opening_box_min", 3 if is_7 else 4) or (3 if is_7 else 4)
+            ),
+            box_max=int(
+                cfg.get("fair_opening_box_max", 4 if is_7 else 6) or (4 if is_7 else 6)
+            ),
             edge_margin=int(cfg.get("fair_opening_edge_margin", 1 if is_7 else 2)),
             balance_window=float(
                 cfg.get("fair_opening_balance_window", 0.18 if is_7 else 0.15)
@@ -161,6 +165,7 @@ def estimate_board_balance(
     board: list[int], size: int, win_len: int, side_to_move: int
 ) -> float:
     """Fast deterministic threat/initiative evaluation in [-1, 1] (Black perspective)."""
+
     def cell(r: int, c: int) -> int:
         if 0 <= r < size and 0 <= c < size:
             return int(board[r * size + c])
@@ -310,12 +315,18 @@ def generate_fair_opening(
             if cfg.style in ("pro", "long_pro") and size == 15 and ply == 0:
                 pool = [7 * 15 + 7]
             elif cfg.style == "pro" and size == 15 and ply == 1:
-                pool = [m for m in legal if abs(m // 15 - 7) <= 1 and abs(m % 15 - 7) <= 1]
+                pool = [
+                    m for m in legal if abs(m // 15 - 7) <= 1 and abs(m % 15 - 7) <= 1
+                ]
             elif cfg.style == "long_pro" and size == 15 and ply == 1:
-                pool = [m for m in legal if abs(m // 15 - 7) <= 2 and abs(m % 15 - 7) <= 2]
+                pool = [
+                    m for m in legal if abs(m // 15 - 7) <= 2 and abs(m % 15 - 7) <= 2
+                ]
             else:
                 pool = [
-                    m for m in legal if r0 <= (m // size) <= r1 and c0 <= (m % size) <= c1
+                    m
+                    for m in legal
+                    if r0 <= (m // size) <= r1 and c0 <= (m % size) <= c1
                 ]
             if not pool:
                 prefix_ok = False
@@ -353,12 +364,16 @@ def generate_fair_opening(
             er0, er1 = max(0, r0 - 1), min(size - 1, r1 + 1)
             ec0, ec1 = max(0, c0 - 1), min(size - 1, c1 + 1)
             raw_cands = [
-                m for m in legal if er0 <= (m // size) <= er1 and ec0 <= (m % size) <= ec1
+                m
+                for m in legal
+                if er0 <= (m // size) <= er1 and ec0 <= (m % size) <= ec1
             ]
         if not raw_cands:
             continue
 
-        unique_cands = filter_d4_symmetry_moves(state._board, size, state._player, raw_cands)
+        unique_cands = filter_d4_symmetry_moves(
+            state._board, size, state._player, raw_cands
+        )
         hits = []
         attempt_best = None
         for mv in unique_cands:

@@ -1,4 +1,5 @@
 """Unit tests for the development-only NN work meter. No GPU or RC needed."""
+
 import numpy as np
 import pytest
 
@@ -10,7 +11,11 @@ class Tier:
         self.B = capacity
 
     def run_slice(self, rows, vectorized):
-        return np.tile(np.array([0.6, 0.25, 0.75], dtype=np.float32), (len(rows), 1)), 1, 2
+        return (
+            np.tile(np.array([0.6, 0.25, 0.75], dtype=np.float32), (len(rows), 1)),
+            1,
+            2,
+        )
 
 
 class Worker:
@@ -21,7 +26,9 @@ class Worker:
         self.tiers = [Tier(n) for n in (1, 12, 48)]
 
     def run_rows(self, rows, vectorized):
-        return next(t for t in self.tiers if t.B >= len(rows)).run_slice(rows, vectorized)
+        return next(t for t in self.tiers if t.B >= len(rows)).run_slice(
+            rows, vectorized
+        )
 
 
 def item(i):
@@ -44,7 +51,11 @@ def test_prefix_cap_across_two_calls_and_remainder():
     meter.start(eq.NATIVE)
     meter.run_rows([item(i) for i in range(13)])
     native = meter.finish([13])
-    assert native["real_rows"] == 13 and native["slots"] == 48 and native["uniform_rows"] == 0
+    assert (
+        native["real_rows"] == 13
+        and native["slots"] == 48
+        and native["uniform_rows"] == 0
+    )
     meter.detach()
     assert all("run_slice" not in vars(tier) for tier in meter.worker.tiers)
 
@@ -62,29 +73,54 @@ def test_wire_mismatch_and_stale_state():
 
 
 def quartet(real, variant):
-    return [dict(model="m", lane="hex5", j=0, slot=i, clock="virtual", expired=0,
-                 rtt_ns=1000, request={"seed": 1, "moves": []}, arm=arm,
-                 response=dict(chosen_idx=0, visit_probs=[[0, 1.0]], root_value=0.0,
-                               blocks=10, late_dropped=0, sims_total=160),
-                 counter=dict(root="same", variant=variant, real_rows=n,
-                              graphs=[[n, 12]], nn_slices=[["state"] * n]))
-            for i, (n, arm) in enumerate(zip(real, eq.dev.schedule(0)))]
+    return [
+        dict(
+            model="m",
+            lane="hex5",
+            j=0,
+            slot=i,
+            clock="virtual",
+            expired=0,
+            rtt_ns=1000,
+            request={"seed": 1, "moves": []},
+            arm=arm,
+            response=dict(
+                chosen_idx=0,
+                visit_probs=[[0, 1.0]],
+                root_value=0.0,
+                blocks=10,
+                late_dropped=0,
+                sims_total=160,
+            ),
+            counter=dict(
+                root="same",
+                variant=variant,
+                real_rows=n,
+                graphs=[[n, 12]],
+                nn_slices=[["state"] * n],
+            ),
+        )
+        for i, (n, arm) in enumerate(zip(real, eq.dev.schedule(0)))
+    ]
 
 
-@pytest.mark.parametrize("rows,variant,flags", [
-    ([12]*4, eq.CAPPED, []),
-    ([12, 10, 10, 12], eq.CAPPED, ["under_quota", "unequal_rows"]),
-    ([9]*4, eq.CAPPED, ["under_quota"]),
-    ([13]*4, eq.CAPPED, ["over_quota"]),
-    ([9]*4, eq.NATIVE, []),
-    ([13, 12, 12, 13], eq.NATIVE, ["unequal_rows"]),
-])
+@pytest.mark.parametrize(
+    "rows,variant,flags",
+    [
+        ([12] * 4, eq.CAPPED, []),
+        ([12, 10, 10, 12], eq.CAPPED, ["under_quota", "unequal_rows"]),
+        ([9] * 4, eq.CAPPED, ["under_quota"]),
+        ([13] * 4, eq.CAPPED, ["over_quota"]),
+        ([9] * 4, eq.NATIVE, []),
+        ([13, 12, 12, 13], eq.NATIVE, ["unequal_rows"]),
+    ],
+)
 def test_exact_count(rows, variant, flags):
     assert eq.classify(quartet(rows, variant)) == flags
 
 
 def test_injected_root_late_and_repeat_error():
-    q = quartet([12]*4, eq.CAPPED)
+    q = quartet([12] * 4, eq.CAPPED)
     q[0]["counter"]["root"] = "wrong"
     q[3]["response"]["late_dropped"] = 1
     assert set(eq.classify(q)) == {"root_mismatch", "unstable", "incomplete"}
@@ -92,11 +128,12 @@ def test_injected_root_late_and_repeat_error():
 
 def test_deny_partial_summary():
     with pytest.raises(ValueError, match="partial"):
-        eq.summarize(quartet([12]*4, eq.NATIVE))
+        eq.summarize(quartet([12] * 4, eq.NATIVE))
 
 
 def test_serial_singletons_keep_native_and_refuse_padding():
     from tools.v13.dev_equal_serial import serial_adapter, SerialMeter, check_singletons
+
     original = eq.Meter
     with serial_adapter():
         assert eq.Meter is SerialMeter
@@ -120,6 +157,7 @@ def test_serial_singletons_keep_native_and_refuse_padding():
 
 def test_serial_adapter_restores_after_failure():
     from tools.v13.dev_equal_serial import serial_adapter
+
     original = eq.Meter
     with pytest.raises(RuntimeError):
         with serial_adapter():

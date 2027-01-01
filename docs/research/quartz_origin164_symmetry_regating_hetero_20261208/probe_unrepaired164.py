@@ -5,6 +5,7 @@ Computes Curie-Weiss magnetization order parameters (m_plus, m_minus), tanh satu
 static-logit variance share, top-1 concentration, and verifies the frozen pre-registered repair
 trigger selecting REPAIR8_164. Writes RUN/probe164/UNREPAIRED_DIAG164.json.
 """
+
 import gzip
 import json
 import sys
@@ -22,9 +23,24 @@ import train161 as T  # noqa: E402
 import engine164 as E  # noqa: E402
 
 FLIP_ELIGIBLE = {
-    "go5_cn", "go9_cn", "go9_jp", "go9_kr", "go13_cn", "go13_jp", "go13_kr",
-    "go19_cn", "go19_jp", "go19_kr", "gomoku7", "gomoku9",
-    "gomoku15_caro", "gomoku15_free", "gomoku15_omok", "gomoku15_renju", "gomoku15_std", "rapfi15",
+    "go5_cn",
+    "go9_cn",
+    "go9_jp",
+    "go9_kr",
+    "go13_cn",
+    "go13_jp",
+    "go13_kr",
+    "go19_cn",
+    "go19_jp",
+    "go19_kr",
+    "gomoku7",
+    "gomoku9",
+    "gomoku15_caro",
+    "gomoku15_free",
+    "gomoku15_omok",
+    "gomoku15_renju",
+    "gomoku15_std",
+    "rapfi15",
 }
 
 
@@ -36,9 +52,13 @@ def split_audit(w, actions, rows, meta, lane):
     logits = z @ w["wp"].T + w["bp"]
     v_pred = np.tanh(z @ w["wv"] + w["bv"])
     ok = rows["legal"] >= 0
-    g = np.where(ok, np.take_along_axis(logits, np.where(ok, rows["legal"], 0), 1), -1e30)
+    g = np.where(
+        ok, np.take_along_axis(logits, np.where(ok, rows["legal"], 0), 1), -1e30
+    )
     top_act = rows["legal"][np.arange(n), g.argmax(1)]
-    pass_id = actions - 1 if (lane.startswith("go") and not lane.startswith("gomoku")) else -1
+    pass_id = (
+        actions - 1 if (lane.startswith("go") and not lane.startswith("gomoku")) else -1
+    )
     out = {}
     for p in (0, 1):
         m = par == p
@@ -85,10 +105,14 @@ def main():
         tr_rows = T.labelled_rows(lane)
         tr_meta = (
             json.load(gzip.open(T.OUT159 / "data" / lane / "train.rows.json.gz", "rt"))
-            + json.load(gzip.open(T.OUT160 / "data" / lane / "train2.rows.json.gz", "rt"))
-        )[:T.ROWS]
+            + json.load(
+                gzip.open(T.OUT160 / "data" / lane / "train2.rows.json.gz", "rt")
+            )
+        )[: T.ROWS]
         cal_rows = T.sparse_rows(T.OUT159 / "data" / lane / "calibration.npz", 0, 128)
-        cal_meta = json.load(gzip.open(T.OUT159 / "data" / lane / "calibration.rows.json.gz", "rt"))[:128]
+        cal_meta = json.load(
+            gzip.open(T.OUT159 / "data" / lane / "calibration.rows.json.gz", "rt")
+        )[:128]
         tr_a = split_audit(w, actions, tr_rows, tr_meta, lane)
         cal_a = split_audit(w, actions, cal_rows, cal_meta, lane)
         gv4_163 = float(l163[lane]["games"]["V4_rep_vs_V2_frozen32_23"]["score"])

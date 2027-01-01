@@ -8,6 +8,7 @@ on held-out test 0..255 across all 8 REPAIR8_164 lanes:
   3) Native N=32 search fan-out share (n* <= 1) and override-corrected typed regret.
 Writes RUN/learning164/IMPACT_EVAL164.json.
 """
+
 import concurrent.futures
 import gzip
 import json
@@ -28,11 +29,15 @@ def read_mlp(path):
     raw = Path(path).read_bytes()
     in_d, hid_d, n_act = struct.unpack_from("<III", raw, 8)
     off = 20
+
     def rd(cnt):
         nonlocal off
-        a = np.frombuffer(raw, dtype=np.float32, count=cnt, offset=off).astype(np.float64)
+        a = np.frombuffer(raw, dtype=np.float32, count=cnt, offset=off).astype(
+            np.float64
+        )
         off += 4 * cnt
         return a
+
     w1 = rd(hid_d * in_d).reshape(hid_d, in_d)
     b1 = rd(hid_d)
     wp = rd(n_act * hid_d).reshape(n_act, hid_d)
@@ -45,10 +50,20 @@ def read_mlp(path):
 def eval_impact_lane(lane):
     E.protocol_log("lifetime")
     b164 = E.read(E.RUN / "native164" / "BUILD164.json")["sha256"]
-    E.bind_binary(E.BINARY164, b164, kernel="transposed",
-                  extra_env={"QUARTZ161_V2": "1", "QUARTZ163_TT_REUSE": "1", "QUARTZ162_TIE": "last"})
+    E.bind_binary(
+        E.BINARY164,
+        b164,
+        kernel="transposed",
+        extra_env={
+            "QUARTZ161_V2": "1",
+            "QUARTZ163_TT_REUSE": "1",
+            "QUARTZ162_TIE": "last",
+        },
+    )
     rows = json.load(gzip.open(E.OUT159 / "data" / lane / "test.rows.json.gz", "rt"))
-    ref = json.load(gzip.open(E.OUT159 / "reference" / f"{lane}.json.gz", "rt"))["records"]
+    ref = json.load(gzip.open(E.OUT159 / "reference" / f"{lane}.json.gz", "rt"))[
+        "records"
+    ]
     test_npz = np.load(E.OUT159 / "data" / lane / "test.npz")
     x = test_npz["x"].astype(np.float64)
     legal = test_npz["legal"].astype(np.int64)
@@ -65,8 +80,14 @@ def eval_impact_lane(lane):
         # First generate neutral 256-visit repaired32 test target policy on test 0..255 so CE is also checked vs repaired teacher
         rep32 = str(E.RUN / "models164" / "repaired" / f"{lane}.bin")
         # Evaluate all 6 compact checkpoints (2 widths x 3 regimes)
-        models = [(f"{reg}_w{w}", str(imp_dir / f"{reg}_w{w}" / f"{lane}.bin")) for w in WIDTHS for reg in REGIMES]
-        search_stats = {name: dict(fanout=[], reg_hyb=[], top_v=[]) for name, _ in models}
+        models = [
+            (f"{reg}_w{w}", str(imp_dir / f"{reg}_w{w}" / f"{lane}.bin"))
+            for w in WIDTHS
+            for reg in REGIMES
+        ]
+        search_stats = {
+            name: dict(fanout=[], reg_hyb=[], top_v=[]) for name, _ in models
+        }
         # Compute forward-pass policy CE (vs both P_ref and repaired-teacher softmax) and parity value stats
         w_rep32 = read_mlp(rep32)
         z_t = np.maximum(0.0, x @ w_rep32["w1"].T + w_rep32["b1"])
@@ -82,9 +103,13 @@ def eval_impact_lane(lane):
             z = np.maximum(0.0, x @ wm["w1"].T + wm["b1"])
             logits = z @ wm["wp"].T + wm["bp"]
             vp = np.tanh(z @ wm["wv"] + wm["bv"])
-            g = np.where(ok, np.take_along_axis(logits, np.where(ok, legal, 0), 1), -1e30)
+            g = np.where(
+                ok, np.take_along_axis(logits, np.where(ok, legal, 0), 1), -1e30
+            )
             g -= g.max(1, keepdims=True)
-            lse = np.log(np.maximum(np.where(ok, np.exp(g), 0.0).sum(1, keepdims=True), 1e-30))
+            lse = np.log(
+                np.maximum(np.where(ok, np.exp(g), 0.0).sum(1, keepdims=True), 1e-30)
+            )
             logp = g - lse
             ce_vs_rep = float(-(P_rep_teacher * np.where(ok, logp, 0.0)).sum(1).mean())
             ce_vs_old = float(-(P_ref * np.where(ok, logp, 0.0)).sum(1).mean())
@@ -104,7 +129,9 @@ def eval_impact_lane(lane):
             qhat = {e["move_id"]: e["qhat"] for e in proxy["typed"]}
             native.open(lane, row["history"], features=False)
             for name, mpath in models:
-                r = native.fixed(mpath, 32, E.seed("impact_eval164", lane, row["id"], 32))
+                r = native.fixed(
+                    mpath, 32, E.seed("impact_eval164", lane, row["id"], 32)
+                )
                 rep = r["memory"]["origin162"]["decision"]
                 ov = bool(rep["overridden"])
                 mh = rep["native"] if ov else rep["hybrid"]
@@ -120,7 +147,9 @@ def eval_impact_lane(lane):
             **fwd_stats[name],
             test_fanout_N32=float(np.mean(search_stats[name]["fanout"])),
             test_median_top_N32=float(np.median(search_stats[name]["top_v"])),
-            test_frozen_ref_regret_hyb_N32=float(np.mean(search_stats[name]["reg_hyb"])),
+            test_frozen_ref_regret_hyb_N32=float(
+                np.mean(search_stats[name]["reg_hyb"])
+            ),
         )
     print(
         f"IMPACT_EVAL164 {lane:15s} w8: bias({out['frozen_teacher_w8']['test_parity_bias_l1']:.3f}->{out['repaired_evb_w8']['test_parity_bias_l1']:.3f}) "
@@ -129,7 +158,12 @@ def eval_impact_lane(lane):
         f"fo({out['frozen_teacher_w16']['test_fanout_N32']:.3f}->{out['repaired_evb_w16']['test_fanout_N32']:.3f})",
         flush=True,
     )
-    return dict(lane=lane, models=out, allin_cpu_ns=(time.process_time_ns() - cpu0) + life["cpu_ns"], life=life)
+    return dict(
+        lane=lane,
+        models=out,
+        allin_cpu_ns=(time.process_time_ns() - cpu0) + life["cpu_ns"],
+        life=life,
+    )
 
 
 def main():
@@ -137,7 +171,9 @@ def main():
 
     def run():
         ctx = multiprocessing.get_context("spawn")
-        with concurrent.futures.ProcessPoolExecutor(max_workers=8, mp_context=ctx) as pool:
+        with concurrent.futures.ProcessPoolExecutor(
+            max_workers=8, mp_context=ctx
+        ) as pool:
             return list(pool.map(eval_impact_lane, list(E.REPAIR8_164)))
 
     recs, cost = E.invocation_cost(run)
@@ -147,10 +183,25 @@ def main():
         for reg in REGIMES:
             k = f"{reg}_w{w}"
             agg[k] = dict(
-                mean_ce_vs_repaired_prior=float(np.mean([by_lane[l][k]["test_ce_vs_repaired_prior"] for l in E.REPAIR8_164])),
-                mean_parity_bias_l1=float(np.mean([by_lane[l][k]["test_parity_bias_l1"] for l in E.REPAIR8_164])),
-                mean_sat95_share=float(np.mean([by_lane[l][k]["test_sat95_share"] for l in E.REPAIR8_164])),
-                mean_fanout_N32=float(np.mean([by_lane[l][k]["test_fanout_N32"] for l in E.REPAIR8_164])),
+                mean_ce_vs_repaired_prior=float(
+                    np.mean(
+                        [
+                            by_lane[l][k]["test_ce_vs_repaired_prior"]
+                            for l in E.REPAIR8_164
+                        ]
+                    )
+                ),
+                mean_parity_bias_l1=float(
+                    np.mean(
+                        [by_lane[l][k]["test_parity_bias_l1"] for l in E.REPAIR8_164]
+                    )
+                ),
+                mean_sat95_share=float(
+                    np.mean([by_lane[l][k]["test_sat95_share"] for l in E.REPAIR8_164])
+                ),
+                mean_fanout_N32=float(
+                    np.mean([by_lane[l][k]["test_fanout_N32"] for l in E.REPAIR8_164])
+                ),
             )
     out = dict(
         schema="origin164_cls_impact_eval/v1",
@@ -160,8 +211,10 @@ def main():
         producer_sha256=E.sha(__file__),
     )
     E.write(E.RUN / "learning164" / "IMPACT_EVAL164.json", out)
-    E.write(E.RUN / "cost164" / f"impact_eval-{time.strftime('%Y%m%dT%H%M%S')}.json",
-            dict(schema="origin164_command_cost/v1", command="impact_eval", cost=cost))
+    E.write(
+        E.RUN / "cost164" / f"impact_eval-{time.strftime('%Y%m%dT%H%M%S')}.json",
+        dict(schema="origin164_command_cost/v1", command="impact_eval", cost=cost),
+    )
     print("IMPACT_EVAL164_DONE", json.dumps(agg, indent=2), flush=True)
 
 

@@ -1,4 +1,5 @@
 """Independent checks for diagnostic credit, native failure semantics and thesis scope."""
+
 import itertools
 import json
 import random
@@ -13,26 +14,30 @@ from tools.v13 import m03_controller as m03
 from tools.v13 import mathharness_v13 as m01
 
 
-def row(op="A", sig="shared", gain=1., cost=5.):
+def row(op="A", sig="shared", gain=1.0, cost=5.0):
     return dict(operator=op, signature=sig, gain=gain, us=cost)
 
 
 def test_fractional_credit_aliases_duplicates_reversal_and_withdrawals():
-    rows = [dict(row(), id="bad"), row("B"), row("A", "own", -1.)]
+    rows = [dict(row(), id="bad"), row("B"), row("A", "own", -1.0)]
     weights, info = m01.paired_sign_weights(rows, set())
     for perm in itertools.permutations(rows):
         assert m01.paired_sign_weights(list(perm) + rows[:1], set()) == (weights, info)
     assert weights["A"] < weights["B"]
     assert info["physical_mass"] == 2
-    assert info["per_operator"]["A"]["w"] == info["per_operator"]["B"]["w"] == .5
+    assert info["per_operator"]["A"]["w"] == info["per_operator"]["B"]["w"] == 0.5
     assert info["per_operator"]["A"]["l"] == 1
     for key in ("bad", "shared"):
         w, audit = m01.paired_sign_weights(rows, {key})
-        assert w == {"A": 1.} and audit["excluded_withdrawn_rows"] == 2
-    assert m01.paired_sign_weights(rows + [row("teacher_transfer")], set())[0] == weights
+        assert w == {"A": 1.0} and audit["excluded_withdrawn_rows"] == 2
+    assert (
+        m01.paired_sign_weights(rows + [row("teacher_transfer")], set())[0] == weights
+    )
 
 
-@pytest.mark.parametrize("alias", [row(gain=-1.), row(cost=6.), row(cost=-1.), row(gain=float("nan"))])
+@pytest.mark.parametrize(
+    "alias", [row(gain=-1.0), row(cost=6.0), row(cost=-1.0), row(gain=float("nan"))]
+)
 def test_conflicting_alias_data_do_not_acquire_credit(alias):
     with pytest.raises(ValueError):
         m01.paired_sign_weights([row(), alias], set())
@@ -63,6 +68,7 @@ def test_censored_rows_fail_before_cli(tmp_path):
 def test_native_error_cannot_become_fallback_kb(tmp_path, monkeypatch):
     def fail(*args, **kwargs):
         return SimpleNamespace(returncode=1, stderr="unknown option", stdout="")
+
     monkeypatch.setattr(m02.sp, "run", fail)
     labels = np.array(["train", "val", "test", "val_gen2", "test_gen2"])
     y = np.ones((5, 8))
@@ -84,7 +90,7 @@ def test_identical_executables_do_not_certify_control(tmp_path):
 def test_g03_worker_rows_are_distinct_from_batches():
     out = g03.worker_counts([1, 12, 48, 0], 10)
     assert out["rows"] == 61 and out["batches"] == 3 and out["empty_dispatches"] == 1
-    assert out["rows_per_move"] == 6.1 and out["batches_per_move"] == .3
+    assert out["rows_per_move"] == 6.1 and out["batches_per_move"] == 0.3
     assert set(g03.thesis_limits()) == {"P1", "P2", "P3", "P4"}
     for malformed in ([], [0], [-1], [3.2], [True]):
         with pytest.raises(ValueError):
@@ -95,8 +101,16 @@ def test_g03_virtual_clock_keeps_distinct_work_and_actual_sims():
     def send(q):
         blocks = q["virtual_clock_blocks"]
         mode = "fixed_v5eb" if q["controller_mode"] == "fixed" else "quartz_prod"
-        return {"response": dict(blocks=blocks, chosen_idx=0, sims_total=blocks*16,
-                                 clock="virtual", controller_mode=mode)}
+        return {
+            "response": dict(
+                blocks=blocks,
+                chosen_idx=0,
+                sims_total=blocks * 16,
+                clock="virtual",
+                controller_mode=mode,
+            )
+        }
+
     rows = g03.short_budget_probe(SimpleNamespace(send=send), "tictactoe")
     assert len(rows) == 4
     assert [r["fixed"]["sims"] for r in rows.values()] == [16, 32, 64, 128]
@@ -104,13 +118,22 @@ def test_g03_virtual_clock_keeps_distinct_work_and_actual_sims():
 
 def test_cost_online_uses_only_observed_prefix_and_training_trajectories():
     from tools.v13.claims_diagnostic import online_forecast, leave_family_out
-    y = np.array([[1., 2., 3., 4.], [2., 3., 6., 7.], [5., 7., 9., 11.],
-                  [3., 5., 6., 6.], [2., 7., 9., 9.], [1., 3., 6., 7.]])
+
+    y = np.array(
+        [
+            [1.0, 2.0, 3.0, 4.0],
+            [2.0, 3.0, 6.0, 7.0],
+            [5.0, 7.0, 9.0, 11.0],
+            [3.0, 5.0, 6.0, 6.0],
+            [2.0, 7.0, 9.0, 9.0],
+            [1.0, 3.0, 6.0, 7.0],
+        ]
+    )
     families = np.array(["A", "A", "B", "B", "A", "B"])
-    labels = np.array(["train"]*4 + ["test_gen2"]*2)
+    labels = np.array(["train"] * 4 + ["test_gen2"] * 2)
     r = online_forecast(y[:2], y[4, :2])
-    assert r["first"] == 2. and r["previous"] == 7.
-    assert r["center"] == 12. and r["tail95"] >= r["center"]
+    assert r["first"] == 2.0 and r["previous"] == 7.0
+    assert r["center"] == 12.0 and r["tail95"] >= r["center"]
     before = leave_family_out(y, labels, families)
     y[:2] *= 200
     after = leave_family_out(y, labels, families)

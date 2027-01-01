@@ -1,11 +1,30 @@
 from pathlib import Path
-def edit(p,a,b):
- p=Path(p);s=p.read_text();assert s.count(a)==1,(p,a[:100],s.count(a));p.write_text(s.replace(a,b))
-d=Path("docs/research/quartz_origin124_preservation_20261202")
-p="src/mcts/proof111.rs"
-edit(p,"    pub cache_misses121: u32,","    pub cache_misses121: u32,\n    pub table_nodes124:u64,\n    pub table_checks124:u32,")
-edit(p,"/// Unsupported game/rule/terminal returns None to the original generic path.",(d/"native124.rs").read_text()+"\n/// Unsupported game/rule/terminal returns None to the original generic path.")
-edit(p,"    #[test]\n    fn origin121_cache_exact_identity()",'''    #[test]
+
+
+def edit(p, a, b):
+    p = Path(p)
+    s = p.read_text()
+    assert s.count(a) == 1, (p, a[:100], s.count(a))
+    p.write_text(s.replace(a, b))
+
+
+d = Path("docs/research/quartz_origin124_preservation_20261202")
+p = "src/mcts/proof111.rs"
+edit(
+    p,
+    "    pub cache_misses121: u32,",
+    "    pub cache_misses121: u32,\n    pub table_nodes124:u64,\n    pub table_checks124:u32,",
+)
+edit(
+    p,
+    "/// Unsupported game/rule/terminal returns None to the original generic path.",
+    (d / "native124.rs").read_text()
+    + "\n/// Unsupported game/rule/terminal returns None to the original generic path.",
+)
+edit(
+    p,
+    "    #[test]\n    fn origin121_cache_exact_identity()",
+    """    #[test]
     fn origin124_incremental_and_bounds(){
         let mut rng=rand::rngs::StdRng::seed_from_u64(124);
         let mut tested=0;
@@ -32,15 +51,39 @@ edit(p,"    #[test]\n    fn origin121_cache_exact_identity()",'''    #[test]
         assert_eq!(tested,512);
     }
     #[test]
-    fn origin121_cache_exact_identity()''')
-p="src/mcts/adaptive117.rs"
-edit(p,"            kind: if f & (1 << 31) != 0 {","            kind: if f&(1<<31)!=0&&f&(1<<30)!=0{32+((f>>25)&7)}else if f & (1 << 31) != 0 {")
-edit(p,"    pub second123: Option<Second123>,","    pub second123: Option<Second123>,\n    pub checks124:Vec<Check124>,\n    pub guard_ns124:u64,")
-edit(p,"    let bin123 = if policy.kind >= 24 {","    let bin123 = if (24..=29).contains(&policy.kind) {")
-edit(p,"        3..=15 => {","        3..=15 | 32..=34 => {")
-edit(p,"        second123: None,","        second123: None,\n        checks124:Vec::new(),guard_ns124:0,")
-edit(p,"        assert_eq!(self.action, 3);","        assert_eq!(self.action, 3);\n        if let Some(k)=self.polarity118.filter(|k|(32..=34).contains(k)){self.prove124(a,b,moves,k);return;}")
-edit(p,"#[derive(Debug, Serialize)]\npub struct Decision {",'''#[derive(Debug, Serialize)]
+    fn origin121_cache_exact_identity()""",
+)
+p = "src/mcts/adaptive117.rs"
+edit(
+    p,
+    "            kind: if f & (1 << 31) != 0 {",
+    "            kind: if f&(1<<31)!=0&&f&(1<<30)!=0{32+((f>>25)&7)}else if f & (1 << 31) != 0 {",
+)
+edit(
+    p,
+    "    pub second123: Option<Second123>,",
+    "    pub second123: Option<Second123>,\n    pub checks124:Vec<Check124>,\n    pub guard_ns124:u64,",
+)
+edit(
+    p,
+    "    let bin123 = if policy.kind >= 24 {",
+    "    let bin123 = if (24..=29).contains(&policy.kind) {",
+)
+edit(p, "        3..=15 => {", "        3..=15 | 32..=34 => {")
+edit(
+    p,
+    "        second123: None,",
+    "        second123: None,\n        checks124:Vec::new(),guard_ns124:0,",
+)
+edit(
+    p,
+    "        assert_eq!(self.action, 3);",
+    "        assert_eq!(self.action, 3);\n        if let Some(k)=self.polarity118.filter(|k|(32..=34).contains(k)){self.prove124(a,b,moves,k);return;}",
+)
+edit(
+    p,
+    "#[derive(Debug, Serialize)]\npub struct Decision {",
+    """#[derive(Debug, Serialize)]
 pub struct Check124{
     pub index:usize,pub before:u32,pub work:[u32;2],pub possible:u8,
     pub suffix:Option<usize>,pub suffix_possible:u8,pub reason:u8,pub stop_suffix:bool,
@@ -69,8 +112,12 @@ fn redundant124(arms:&mut [Arm],i:usize,vs:u8,j:Option<usize>,ws:u8)->u8{
     2
 }
 #[derive(Debug, Serialize)]
-pub struct Decision {''')
-edit(p,"    // Fixed intervention recipes. No learned model observes alternative outcomes.",'''    fn prove124(&mut self,a:u64,b:u64,moves:&[usize],kind:u32){
+pub struct Decision {""",
+)
+edit(
+    p,
+    "    // Fixed intervention recipes. No learned model observes alternative outcomes.",
+    """    fn prove124(&mut self,a:u64,b:u64,moves:&[usize],kind:u32){
         let mut arms:Vec<Arm>=self.base.arms.iter().map(|x|Arm{n:x.n,w:x.w,exact:x.exact,prior:x.prior}).collect();
         let draw=(a|b).count_ones()+4>=49;
         let mut ordinal=0usize;
@@ -111,8 +158,12 @@ edit(p,"    // Fixed intervention recipes. No learned model observes alternative
             if stop_suffix{break;}
         }
     }
-    // Fixed intervention recipes. No learned model observes alternative outcomes.''')
-edit(p,"    #[test]\n    fn dynamic123_state_and_mask()",'''    #[test]
+    // Fixed intervention recipes. No learned model observes alternative outcomes.""",
+)
+edit(
+    p,
+    "    #[test]\n    fn dynamic123_state_and_mask()",
+    """    #[test]
     fn preservation124_early_win_and_ties(){
         let mut a=[Arm{n:12,w:0.,exact:None,prior:0.},Arm{n:4,w:0.,exact:None,prior:0.}];
         assert_eq!(redundant124(&mut a,0,1|8,Some(1),1|2),2);
@@ -125,7 +176,16 @@ edit(p,"    #[test]\n    fn dynamic123_state_and_mask()",'''    #[test]
         assert!(a.iter().all(|x|x.exact.is_none()));
     }
     #[test]
-    fn dynamic123_state_and_mask()''')
-p="scripts/p2/p2bench.py"
-flags={a+"124":540057623+(1<<31)+(1<<30)+(i<<25) for i,a in enumerate("WKI")}
-edit(p,'    "H123": {"meta_cert": 3123748887},','    "H123": {"meta_cert": 3123748887},\n'+'\n'.join(f'    "{k}": {{"meta_cert": {v}}},' for k,v in flags.items()))
+    fn dynamic123_state_and_mask()""",
+)
+p = "scripts/p2/p2bench.py"
+flags = {
+    a + "124": 540057623 + (1 << 31) + (1 << 30) + (i << 25)
+    for i, a in enumerate("WKI")
+}
+edit(
+    p,
+    '    "H123": {"meta_cert": 3123748887},',
+    '    "H123": {"meta_cert": 3123748887},\n'
+    + "\n".join(f'    "{k}": {{"meta_cert": {v}}},' for k, v in flags.items()),
+)

@@ -1,8 +1,18 @@
 from pathlib import Path
-def edit(p,a,b):
- p=Path(p);s=p.read_text();assert s.count(a)==1,(p,a[:100],s.count(a));p.write_text(s.replace(a,b))
-p="src/mcts/proof111.rs"
-edit(p,"/// Unsupported game/rule/terminal returns None to the original generic path.",'''/// Origin117 local exact proof. A query is one terminal/E5 oracle call;
+
+
+def edit(p, a, b):
+    p = Path(p)
+    s = p.read_text()
+    assert s.count(a) == 1, (p, a[:100], s.count(a))
+    p.write_text(s.replace(a, b))
+
+
+p = "src/mcts/proof111.rs"
+edit(
+    p,
+    "/// Unsupported game/rule/terminal returns None to the original generic path.",
+    """/// Origin117 local exact proof. A query is one terminal/E5 oracle call;
 /// budget exhaustion and partial AND-nodes never imply a solved value.
 #[derive(Clone,Copy,Debug,Default,serde::Serialize)]
 pub struct LocalProofWork117{
@@ -58,8 +68,12 @@ pub(crate) fn local_proof117(a:u64,b:u64,depth:u8,cap:u32)->(Option<i8>,LocalPro
     (v,w)
 }
 
-/// Unsupported game/rule/terminal returns None to the original generic path.''')
-edit(p,"    #[test]\n    fn origin111_matches_old_and_reference()",'''    #[test]
+/// Unsupported game/rule/terminal returns None to the original generic path.""",
+)
+edit(
+    p,
+    "    #[test]\n    fn origin111_matches_old_and_reference()",
+    """    #[test]
     fn origin117_local_proof_bounds(){
         let mut rng=rand::rngs::StdRng::seed_from_u64(117);
         let mut checked=0;
@@ -94,16 +108,28 @@ edit(p,"    #[test]\n    fn origin111_matches_old_and_reference()",'''    #[test
         assert_eq!(checked,256);
     }
     #[test]
-    fn origin111_matches_old_and_reference()''')
-p="src/mcts/reinvest114.rs"
-edit(p,"    pub decision116:Option<crate::mcts::adaptive116::Decision>,","    pub decision116:Option<crate::mcts::adaptive116::Decision>,\n    pub policy117:Option<crate::mcts::adaptive117::Policy>,\n    pub decision117:Option<crate::mcts::adaptive117::Decision>,")
-p="src/mcts/mod.rs"
-edit(p,"pub mod adaptive116;","pub mod adaptive116;\npub mod adaptive117;")
-edit(p,"        let mut decision116:Option<adaptive116::Decision>=None;","""        let mut decision116:Option<adaptive116::Decision>=None;
+    fn origin111_matches_old_and_reference()""",
+)
+p = "src/mcts/reinvest114.rs"
+edit(
+    p,
+    "    pub decision116:Option<crate::mcts::adaptive116::Decision>,",
+    "    pub decision116:Option<crate::mcts::adaptive116::Decision>,\n    pub policy117:Option<crate::mcts::adaptive117::Policy>,\n    pub decision117:Option<crate::mcts::adaptive117::Decision>,",
+)
+p = "src/mcts/mod.rs"
+edit(p, "pub mod adaptive116;", "pub mod adaptive116;\npub mod adaptive117;")
+edit(
+    p,
+    "        let mut decision116:Option<adaptive116::Decision>=None;",
+    """        let mut decision116:Option<adaptive116::Decision>=None;
         let root_masks117=(&self.root_state as &dyn std::any::Any).downcast_ref::<crate::games::Gomoku>().and_then(|g|g.proof111_masks());
         let policy117=self.config.meta.and_then(|m|adaptive117::Policy::from_flags(m.flags)).filter(|_|root_masks117.is_some());
-        let mut decision117:Option<adaptive117::Decision>=None;""")
-edit(p,"            if t==16&&decision116.is_none(){","""            if t==16&&decision117.is_none(){
+        let mut decision117:Option<adaptive117::Decision>=None;""",
+)
+edit(
+    p,
+    "            if t==16&&decision116.is_none(){",
+    """            if t==16&&decision117.is_none(){
                 if let Some(p)=policy117{
                     let mut d=adaptive117::decide(&arms,&costs,visible,legal,paid,p,requested);
                     let action=d.action;
@@ -119,15 +145,39 @@ edit(p,"            if t==16&&decision116.is_none(){","""            if t==16&&d
                     if action==0&&requested>16{break "adaptive117_stop";}
                 }
             }
-            if t==16&&decision116.is_none(){""")
-edit(p,"            let forced=focused.or_else(||reinvest114::choose(&arms,&costs,visible,mode,t));","""            let focused117=decision117.as_ref().filter(|d|d.action==2&&(16..18).contains(&t))
+            if t==16&&decision116.is_none(){""",
+)
+edit(
+    p,
+    "            let forced=focused.or_else(||reinvest114::choose(&arms,&costs,visible,mode,t));",
+    """            let focused117=decision117.as_ref().filter(|d|d.action==2&&(16..18).contains(&t))
                 .and_then(|d|d.base.focus).filter(|&i|i<visible&&arms[i].exact.is_none());
-            let forced=focused117.or(focused).or_else(||reinvest114::choose(&arms,&costs,visible,mode,t));""")
-edit(p,"        arms.clear();arms.extend(self.root.read_edges().iter().map(Arm::from_edge));\n        if let Some(idx)=rec(&arms){","""        arms.clear();arms.extend(self.root.read_edges().iter().map(Arm::from_edge));
+            let forced=focused117.or(focused).or_else(||reinvest114::choose(&arms,&costs,visible,mode,t));""",
+)
+edit(
+    p,
+    "        arms.clear();arms.extend(self.root.read_edges().iter().map(Arm::from_edge));\n        if let Some(idx)=rec(&arms){",
+    """        arms.clear();arms.extend(self.root.read_edges().iter().map(Arm::from_edge));
         if let Some(d)=&decision117{d.overlay(&mut arms);}
-        if let Some(idx)=rec(&arms){""")
-edit(p,"materialized:arms.len(),legal,steps,policy115,policy116,decision116});","materialized:arms.len(),legal,steps,policy115,policy116,decision116,policy117,decision117});")
-p="scripts/p2/p2bench.py"
-base=3186711+536870912
-flags={"P117":base,"C117":base,"F117":base+134217728,"B117":base+33554432,"A117":base+268435456}
-edit(p,'    "U116": {"meta_cert": 120627223},','    "U116": {"meta_cert": 120627223},\n'+'\n'.join(f'    "{k}": {{"meta_cert": {v}}},' for k,v in flags.items()))
+        if let Some(idx)=rec(&arms){""",
+)
+edit(
+    p,
+    "materialized:arms.len(),legal,steps,policy115,policy116,decision116});",
+    "materialized:arms.len(),legal,steps,policy115,policy116,decision116,policy117,decision117});",
+)
+p = "scripts/p2/p2bench.py"
+base = 3186711 + 536870912
+flags = {
+    "P117": base,
+    "C117": base,
+    "F117": base + 134217728,
+    "B117": base + 33554432,
+    "A117": base + 268435456,
+}
+edit(
+    p,
+    '    "U116": {"meta_cert": 120627223},',
+    '    "U116": {"meta_cert": 120627223},\n'
+    + "\n".join(f'    "{k}": {{"meta_cert": {v}}},' for k, v in flags.items()),
+)

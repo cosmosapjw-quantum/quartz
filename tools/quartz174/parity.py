@@ -2,6 +2,7 @@
 3 budget boundaries x cold/warm TT x both colors), serial live GPU HardBudget(8000 us) benchmark
 (search wall_ms vs end-to-end IPC latency), and live G_PROD_01, G_PROD_02, G_PROD_04, G_PROD_05
 verification on the canonical deterministic binary."""
+
 from __future__ import annotations
 
 from collections import defaultdict
@@ -21,7 +22,12 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[2]
 # v1.1.0: the run root can be redirected so that a re-run never writes into Origin174 evidence.
-RUN = Path(os.environ.get("QUARTZ174_RUN", "/home/cosmosapjw/quantum/research/quartz_origin174_production_run"))
+RUN = Path(
+    os.environ.get(
+        "QUARTZ174_RUN",
+        "/home/cosmosapjw/quantum/research/quartz_origin174_production_run",
+    )
+)
 ATTEMPT = int(os.environ.get("QUARTZ174_ATTEMPT", "1"))
 BIN = Path(os.environ.get("QUARTZ174_BIN", str(RUN / "target/release/mcts_demo")))
 DOC173 = ROOT / "docs/research/quartz_origin173_prod_release_20261214"
@@ -115,11 +121,15 @@ def _max_visit_prob_diff(vp_a: list[list[float]], vp_b: list[list[float]]) -> fl
     return max((abs(da.get(k, 0.0) - db.get(k, 0.0)) for k in keys), default=0.0)
 
 
-def _compare_parity_pair(srv_r: dict[str, Any], cli_r: dict[str, Any], tol: float = 1e-6) -> tuple[bool, dict[str, Any]]:
+def _compare_parity_pair(
+    srv_r: dict[str, Any], cli_r: dict[str, Any], tol: float = 1e-6
+) -> tuple[bool, dict[str, Any]]:
     chosen_srv = int(srv_r["chosen_idx"])
     chosen_cli = int(cli_r["move"])
     dv = abs(float(srv_r["root_value"]) - float(cli_r["root_value"]))
-    dvp = _max_visit_prob_diff(srv_r.get("visit_probs", []), cli_r.get("visit_probs", []))
+    dvp = _max_visit_prob_diff(
+        srv_r.get("visit_probs", []), cli_r.get("visit_probs", [])
+    )
     dfpu = abs(float(srv_r["fpu_reduction"]) - float(cli_r["fpu_reduction"]))
     exact_match = (
         chosen_srv == chosen_cli
@@ -162,17 +172,29 @@ def run_virtual_clock_parity_matrix(net, ckpt_sha: str, key: int) -> dict[str, A
 
     with torch.inference_mode():
         for idx, lane in enumerate(ALL_LANES):
-            obs = OLD166 / "exp_b_observers166" / f"obs_lofgo_no_{FAMILY[lane]}_plastic_ctm.bin"
+            obs = (
+                OLD166
+                / "exp_b_observers166"
+                / f"obs_lofgo_no_{FAMILY[lane]}_plastic_ctm.bin"
+            )
             obs_sha = digest(obs)
             items = held(lane)
-            worker = make_worker173(net, lane, items[0], batch_tiers=DEFAULT_BATCH_TIERS_173)
+            worker = make_worker173(
+                net, lane, items[0], batch_tiers=DEFAULT_BATCH_TIERS_173
+            )
             lane_checks = 0
             lane_pass = 0
             lane_max_err = 0.0
             with tempfile.TemporaryDirectory(dir="/tmp") as td:
                 sock = str(Path(td) / "eval_parity.sock")
                 gpu_srv = SocketGpuServer174(
-                    worker, sock, key, ckpt_sha, bin_in=True, bin_out=True, vectorized=True
+                    worker,
+                    sock,
+                    key,
+                    ckpt_sha,
+                    bin_in=True,
+                    bin_out=True,
+                    vectorized=True,
                 )
                 gpu_spec = f"bin_io_fast_unix:{sock}"
                 env = {
@@ -238,8 +260,14 @@ def run_virtual_clock_parity_matrix(net, ckpt_sha: str, key: int) -> dict[str, A
                                     "include_visit_probs": True,
                                 }
                             )
-                            assert sr.get("search_path") == "coevol166::run_coevol_search_ex", sr
-                            assert sr.get("evaluator_loaded") is True and sr.get("evaluator_sha256") == ckpt_sha, sr
+                            assert (
+                                sr.get("search_path")
+                                == "coevol166::run_coevol_search_ex"
+                            ), sr
+                            assert (
+                                sr.get("evaluator_loaded") is True
+                                and sr.get("evaluator_sha256") == ckpt_sha
+                            ), sr
                             assert sr.get("observer_sha256") == obs_sha, sr
                             raw_cli = subprocess.check_output(
                                 [
@@ -273,7 +301,14 @@ def run_virtual_clock_parity_matrix(net, ckpt_sha: str, key: int) -> dict[str, A
                                 lane_pass += 1
                             else:
                                 mismatches.append(
-                                    {"lane": lane, "mode": "quartz_prod", "tag": color_tag, "budget_us": bud_us, "mb": mb, **det}
+                                    {
+                                        "lane": lane,
+                                        "mode": "quartz_prod",
+                                        "tag": color_tag,
+                                        "budget_us": bud_us,
+                                        "mb": mb,
+                                        **det,
+                                    }
                                 )
 
                         # --- Warm TT: 2 consecutive queries (ply 0 -> ply 1) ---
@@ -328,7 +363,9 @@ def run_virtual_clock_parity_matrix(net, ckpt_sha: str, key: int) -> dict[str, A
                         )
                         seq_cli = json.loads(raw_seq)
                         assert isinstance(seq_cli, list) and len(seq_cli) == 2
-                        for step_i, (sr_step, cr_step) in enumerate(zip((sr0, sr1), seq_cli)):
+                        for step_i, (sr_step, cr_step) in enumerate(
+                            zip((sr0, sr1), seq_cli)
+                        ):
                             ok, det = _compare_parity_pair(sr_step, cr_step)
                             total_checks += 1
                             lane_checks += 1
@@ -397,7 +434,14 @@ def run_virtual_clock_parity_matrix(net, ckpt_sha: str, key: int) -> dict[str, A
                         passed_checks += 1
                         lane_pass += 1
                     else:
-                        mismatches.append({"lane": lane, "mode": "quartz_voi_lc174", "tag": "cold_p1", **det_lc})
+                        mismatches.append(
+                            {
+                                "lane": lane,
+                                "mode": "quartz_voi_lc174",
+                                "tag": "cold_p1",
+                                **det_lc,
+                            }
+                        )
                 finally:
                     srv.close()
                     gpu_srv.close()
@@ -439,10 +483,16 @@ def run_serial_gpu_8ms_server_bench(net, ckpt_sha: str, key: int) -> dict[str, A
 
     with torch.inference_mode():
         for idx, lane in enumerate(ALL_LANES):
-            obs = OLD166 / "exp_b_observers166" / f"obs_lofgo_no_{FAMILY[lane]}_plastic_ctm.bin"
+            obs = (
+                OLD166
+                / "exp_b_observers166"
+                / f"obs_lofgo_no_{FAMILY[lane]}_plastic_ctm.bin"
+            )
             obs_sha = digest(obs)
             items = held(lane)
-            worker = make_worker173(net, lane, items[0], batch_tiers=DEFAULT_BATCH_TIERS_173)
+            worker = make_worker173(
+                net, lane, items[0], batch_tiers=DEFAULT_BATCH_TIERS_173
+            )
             search_ns: list[int] = []
             e2e_ns: list[int] = []
             b0_count = 0
@@ -453,12 +503,22 @@ def run_serial_gpu_8ms_server_bench(net, ckpt_sha: str, key: int) -> dict[str, A
                 gc.collect()
                 gc.disable()
                 gpu_srv = SocketGpuServer174(
-                    worker, sock, key, ckpt_sha, bin_in=True, bin_out=True, vectorized=True
+                    worker,
+                    sock,
+                    key,
+                    ckpt_sha,
+                    bin_in=True,
+                    bin_out=True,
+                    vectorized=True,
                 )
                 gpu_spec = f"bin_io_fast_unix:{sock}"
                 srv = PersistentServer174(
                     BIN,
-                    env={"Q170_CACHE_FAST": "1", "QUARTZ174_REQUIRE_EVALUATOR": "1", "QUARTZ173_PROD": "1"},
+                    env={
+                        "Q170_CACHE_FAST": "1",
+                        "QUARTZ174_REQUIRE_EVALUATOR": "1",
+                        "QUARTZ173_PROD": "1",
+                    },
                 )
                 try:
                     cfg_r, _ = srv.send(
@@ -472,9 +532,17 @@ def run_serial_gpu_8ms_server_bench(net, ckpt_sha: str, key: int) -> dict[str, A
                             "clear_cache": True,
                         }
                     )
-                    assert cfg_r.get("configured") is True and cfg_r.get("evaluator_sha256") == ckpt_sha
+                    assert (
+                        cfg_r.get("configured") is True
+                        and cfg_r.get("evaluator_sha256") == ckpt_sha
+                    )
                     op_r, _ = srv.send(
-                        {"cmd": "sample_openings", "lane": lane, "n_pairs": 2, "seed": 1740460 + idx}
+                        {
+                            "cmd": "sample_openings",
+                            "lane": lane,
+                            "n_pairs": 2,
+                            "seed": 1740460 + idx,
+                        }
                     )
                     openings = op_r["openings"]
                     # Warmup 2 moves to settle socket/JIT caches cleanly
@@ -523,7 +591,11 @@ def run_serial_gpu_8ms_server_bench(net, ckpt_sha: str, key: int) -> dict[str, A
                                 b0_count += 1
                             if bool(resp.get("next_is_terminal")):
                                 break
-                            tok = resp["move_str"] if lane == "chess" else int(resp["chosen_idx"])
+                            tok = (
+                                resp["move_str"]
+                                if lane == "chess"
+                                else int(resp["chosen_idx"])
+                            )
                             moves.append(tok)
                 finally:
                     srv.close()
@@ -593,7 +665,10 @@ def verify_g_prod_01_and_02_live() -> dict[str, Any]:
         Px = P @ x
         k = Px / (1.0 + float(x @ Px))
         I_kx = np.eye(d, dtype=np.float64) - np.outer(k, x)
-        P = 0.5 * ((I_kx @ P @ I_kx.T + np.outer(k, k)) + (I_kx @ P @ I_kx.T + np.outer(k, k)).T)
+        P = 0.5 * (
+            (I_kx @ P @ I_kx.T + np.outer(k, k))
+            + (I_kx @ P @ I_kx.T + np.outer(k, k)).T
+        )
         theta = theta + k * (y - float(x @ theta))
     X, Y = np.asarray(xs), np.asarray(ys)
     L = np.linalg.cholesky(X.T @ X + lam * np.eye(d))
@@ -634,7 +709,16 @@ def verify_g_prod_01_and_02_live() -> dict[str, Any]:
     exact_tests_verified = {}
     for tname in required_rust_tests:
         p = subprocess.run(
-            ["cargo", "test", "--release", "--bin", "mcts_demo", tname, "--", "--exact"],
+            [
+                "cargo",
+                "test",
+                "--release",
+                "--bin",
+                "mcts_demo",
+                tname,
+                "--",
+                "--exact",
+            ],
             cwd=ROOT,
             env=cargo_env,
             capture_output=True,
@@ -647,25 +731,39 @@ def verify_g_prod_01_and_02_live() -> dict[str, Any]:
 
     # 4. AVX2/FMA 20,000-tick observer benchmark
     bench = json.loads(
-        subprocess.check_output([str(BIN), "--coevol166", "bench_observer", "20000"], text=True, timeout=60)
+        subprocess.check_output(
+            [str(BIN), "--coevol166", "bench_observer", "20000"], text=True, timeout=60
+        )
     )
     pctm_us = float(bench["observers"]["plastic_ctm"]["us_per_tick"])
     avx2_fma = bool(bench["avx2_fma"])
     assert avx2_fma and pctm_us <= 25.0, (avx2_fma, pctm_us)
 
     # 5. PyTorch-vs-Rust parity (verified via unmodified observer166.rs SHA + Origin166 parity artifact)
-    obs166_meta = json.loads((OLD166 / "exp_b_observers166/OBSERVERS166.json").read_text())
+    obs166_meta = json.loads(
+        (OLD166 / "exp_b_observers166/OBSERVERS166.json").read_text()
+    )
     max_parity_err = float(obs166_meta["max_rust_parity_err"])
     obs_rs_sha = digest(ROOT / "src/mcts/observer166.rs")
-    assert obs_rs_sha == "99745cb095f69809926e8d64f072709fa21c28d2e03e509813cc5176b115f14b", obs_rs_sha
+    assert (
+        obs_rs_sha == "99745cb095f69809926e8d64f072709fa21c28d2e03e509813cc5176b115f14b"
+    ), obs_rs_sha
     obs_src = (ROOT / "src/mcts/observer166.rs").read_text()
-    obs_no_override = ("GameState" not in obs_src) and ("ComputeAction166" not in obs_src.split("#[cfg(test)]")[0])
+    obs_no_override = ("GameState" not in obs_src) and (
+        "ComputeAction166" not in obs_src.split("#[cfg(test)]")[0]
+    )
     assert obs_no_override
 
     # 6. Registered G_PROD_02 exact regret on seed=1730300 (64 positions, 5 counterbalanced AB/BA trials
     #    taking per-arm median to reject transient host OS preemption spikes) + 8-seed 512-pos diagnostic sweep
-    def eval_exact_regret_trials(lane: str, n_pos: int, seeds: list[int], budget_us: int):
-        obs = OLD166 / "exp_b_observers166" / f"obs_lofgo_no_{FAMILY[lane]}_plastic_ctm.bin"
+    def eval_exact_regret_trials(
+        lane: str, n_pos: int, seeds: list[int], budget_us: int
+    ):
+        obs = (
+            OLD166
+            / "exp_b_observers166"
+            / f"obs_lofgo_no_{FAMILY[lane]}_plastic_ctm.bin"
+        )
         env_reg = dict(os.environ, OMP_NUM_THREADS="1", RAYON_NUM_THREADS="1")
         arm_specs = [
             ("fixed", "stat", "none"),
@@ -715,8 +813,12 @@ def verify_g_prod_01_and_02_live() -> dict[str, Any]:
     load_before = os.getloadavg()
     ttt_arms = eval_exact_regret_trials("tictactoe", 64, [1730300] * 5, 4000)
     oth_arms = eval_exact_regret_trials("othello6", 64, [1730300] * 5, 4000)
-    diag_ttt_512 = eval_exact_regret_trials("tictactoe", 64, [1730300 + r * 100 for r in range(8)], 4000)
-    diag_oth_512 = eval_exact_regret_trials("othello6", 64, [1730300 + r * 100 for r in range(8)], 4000)
+    diag_ttt_512 = eval_exact_regret_trials(
+        "tictactoe", 64, [1730300 + r * 100 for r in range(8)], 4000
+    )
+    diag_oth_512 = eval_exact_regret_trials(
+        "othello6", 64, [1730300 + r * 100 for r in range(8)], 4000
+    )
     ttt_delta = float(ttt_arms["quartz_prod"]["median_exact_simple_regret"]) - float(
         ttt_arms["fixed"]["median_exact_simple_regret"]
     )
@@ -734,8 +836,8 @@ def verify_g_prod_01_and_02_live() -> dict[str, Any]:
     print(
         f"[C04 G_PROD_01..02] load={load_before[0]:.1f} pctm={pctm_us:.3f}us avx2={avx2_fma} "
         f"reg1730300 ttt_delta={ttt_delta:+.5f} oth_delta={oth_delta:+.5f} | "
-        f"diag512 ttt={diag_ttt_512['quartz_prod']['mean_exact_simple_regret']-diag_ttt_512['fixed']['mean_exact_simple_regret']:+.5f} "
-        f"oth={diag_oth_512['quartz_prod']['mean_exact_simple_regret']-diag_oth_512['fixed']['mean_exact_simple_regret']:+.5f} "
+        f"diag512 ttt={diag_ttt_512['quartz_prod']['mean_exact_simple_regret'] - diag_ttt_512['fixed']['mean_exact_simple_regret']:+.5f} "
+        f"oth={diag_oth_512['quartz_prod']['mean_exact_simple_regret'] - diag_oth_512['fixed']['mean_exact_simple_regret']:+.5f} "
         f"g02_pass={g02_pass}",
         flush=True,
     )
@@ -757,21 +859,32 @@ def verify_g_prod_01_and_02_live() -> dict[str, Any]:
             "plastic_ctm_us_per_tick_max": pctm_us,
             "observer_bench": bench,
             "observer_pytorch_vs_rust_max_abs_err": max_parity_err,
-            "exact_regret_tictactoe_fixed": float(ttt_arms["fixed"]["median_exact_simple_regret"]),
-            "exact_regret_tictactoe_quartz_prod": float(ttt_arms["quartz_prod"]["median_exact_simple_regret"]),
+            "exact_regret_tictactoe_fixed": float(
+                ttt_arms["fixed"]["median_exact_simple_regret"]
+            ),
+            "exact_regret_tictactoe_quartz_prod": float(
+                ttt_arms["quartz_prod"]["median_exact_simple_regret"]
+            ),
             "exact_regret_tictactoe_quartz_voi_lc174": float(
                 ttt_arms["quartz_voi_lc174"]["median_exact_simple_regret"]
             ),
             "exact_regret_tictactoe_quartz_prod_le_fixed": ttt_delta,
-            "exact_regret_othello6_fixed": float(oth_arms["fixed"]["median_exact_simple_regret"]),
-            "exact_regret_othello6_quartz_prod": float(oth_arms["quartz_prod"]["median_exact_simple_regret"]),
+            "exact_regret_othello6_fixed": float(
+                oth_arms["fixed"]["median_exact_simple_regret"]
+            ),
+            "exact_regret_othello6_quartz_prod": float(
+                oth_arms["quartz_prod"]["median_exact_simple_regret"]
+            ),
             "exact_regret_othello6_quartz_voi_lc174": float(
                 oth_arms["quartz_voi_lc174"]["median_exact_simple_regret"]
             ),
             "exact_regret_othello6_quartz_prod_le_fixed": oth_delta,
             "exact_regret_tictactoe_detail": ttt_arms,
             "exact_regret_othello6_detail": oth_arms,
-            "diagnostic_512pos_sweep": {"tictactoe": diag_ttt_512, "othello6": diag_oth_512},
+            "diagnostic_512pos_sweep": {
+                "tictactoe": diag_ttt_512,
+                "othello6": diag_oth_512,
+            },
             "host_loadavg_at_g02": list(load_before),
             "observer_does_not_override_controller_action": obs_no_override,
             "passed": g02_pass,
@@ -784,7 +897,13 @@ def verify_9lane_perspective_and_key169_v174() -> dict[str, Any]:
     test using the canonical cached target/RUSTFLAGS (no fat-LTO rebuild)."""
     sb4 = json.loads(
         subprocess.check_output(
-            [sys.executable, "-B", str(DOC167 / "check_chess_codec167.py"), "--binary", str(BIN)],
+            [
+                sys.executable,
+                "-B",
+                str(DOC167 / "check_chess_codec167.py"),
+                "--binary",
+                str(BIN),
+            ],
             text=True,
             timeout=180,
         )
@@ -804,7 +923,11 @@ def verify_9lane_perspective_and_key169_v174() -> dict[str, Any]:
             ply = int(row["ply"])
             if not np.isfinite(planes).all() or player not in (-1, 1) or not leg:
                 mism += 1
-            elif any((a < 0 or a >= n_act) for a in leg) or len(set(leg)) != len(leg) or ply < 0:
+            elif (
+                any((a < 0 or a >= n_act) for a in leg)
+                or len(set(leg)) != len(leg)
+                or ply < 0
+            ):
                 mism += 1
         total_persp_mismatches += mism
         lane_checks[lane] = {"samples": min(len(items), 32), "mismatches": mism}
@@ -825,11 +948,16 @@ def verify_9lane_perspective_and_key169_v174() -> dict[str, Any]:
     )
     odd_ok = (
         p_odd.returncode == 0
-        and "test_odd_ply_fair_opening_value_sign_and_pre_history_planes PASSED" in p_odd.stdout
+        and "test_odd_ply_fair_opening_value_sign_and_pre_history_planes PASSED"
+        in p_odd.stdout
     )
     if not odd_ok:
         total_persp_mismatches += 1
-    assert total_persp_mismatches == 0, (lane_checks, p_odd.stdout[-400:], p_odd.stderr[-400:])
+    assert total_persp_mismatches == 0, (
+        lane_checks,
+        p_odd.stdout[-400:],
+        p_odd.stderr[-400:],
+    )
 
     cargo_env = dict(
         os.environ,
@@ -851,7 +979,10 @@ def verify_9lane_perspective_and_key169_v174() -> dict[str, Any]:
     k169_ok = p_k169.returncode == 0 and f"test {tname} ... ok" in p_k169.stdout
     false_hits = 0 if k169_ok else 1
     assert false_hits == 0, (p_k169.stdout[-400:], p_k169.stderr[-400:])
-    print(f"[C04 codec+persp+key169] chess_sb4=0/{sb4['games']} persp=0 key169_false_hits=0", flush=True)
+    print(
+        f"[C04 codec+persp+key169] chess_sb4=0/{sb4['games']} persp=0 key169_false_hits=0",
+        flush=True,
+    )
     return {
         "sb4_chess_codec": sb4,
         "lane_perspective_checks": lane_checks,
@@ -893,17 +1024,28 @@ def main():
         float(arena170_8ms["hard_budget_8ms_all_9_lanes_p95_us_max"]),
         float(server_8ms["max_lane_search_p95_ms"]) * 1000.0,
     )
-    gt12_total = int(arena170_8ms["hard_budget_8ms_queries_gt_12ms_count"]) + int(server_8ms["search_gt12_count"])
-    b0_total = int(arena170_8ms["hard_budget_8ms_block0_overruns"]) + int(server_8ms["search_block0_overruns"])
-    peak_vram = max(float(arena170_8ms["peak_vram_reserved_MiB"]), float(server_8ms["peak_vram_reserved_MiB"]))
+    gt12_total = int(arena170_8ms["hard_budget_8ms_queries_gt_12ms_count"]) + int(
+        server_8ms["search_gt12_count"]
+    )
+    b0_total = int(arena170_8ms["hard_budget_8ms_block0_overruns"]) + int(
+        server_8ms["search_block0_overruns"]
+    )
+    peak_vram = max(
+        float(arena170_8ms["peak_vram_reserved_MiB"]),
+        float(server_8ms["peak_vram_reserved_MiB"]),
+    )
 
     g04 = {
         "chess_codec_500_games_mismatches": int(persp["sb4_chess_codec"]["mismatches"]),
         "all_9_lanes_perspective_and_odd_ply_mismatches": int(
             persp["all_9_lanes_perspective_and_odd_ply_mismatches"]
         ),
-        "key169_six_component_perturbation_false_hits": int(persp["key169_six_component_perturbation_false_hits"]),
-        "tier_1_12_48_cuda_graph_max_abs_err": float(wire_tier["tier_1_12_48_cuda_graph_max_abs_err"]),
+        "key169_six_component_perturbation_false_hits": int(
+            persp["key169_six_component_perturbation_false_hits"]
+        ),
+        "tier_1_12_48_cuda_graph_max_abs_err": float(
+            wire_tier["tier_1_12_48_cuda_graph_max_abs_err"]
+        ),
         "hard_budget_8ms_all_9_lanes_p95_us_max": max_p95_us,
         "hard_budget_8ms_queries_gt_12ms_count": gt12_total,
         "hard_budget_8ms_block0_overruns": b0_total,
@@ -950,7 +1092,12 @@ def main():
     }
 
     out_run = RUN / f"attempt-{ATTEMPT}/C04/parity.json"
-    out_doc = Path(os.environ.get("QUARTZ174_DOC_OUT", str(ROOT / "docs/research/quartz_origin174/parity.json")))
+    out_doc = Path(
+        os.environ.get(
+            "QUARTZ174_DOC_OUT",
+            str(ROOT / "docs/research/quartz_origin174/parity.json"),
+        )
+    )
     out_run.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(report, indent=2, allow_nan=False) + "\n"
     out_run.write_text(text, encoding="utf-8")
@@ -965,7 +1112,7 @@ def main():
     print(
         f"C04 PARITY OK: vclock={vclock_parity['passed_checks']}/{vclock_parity['total_checks']} "
         f"(max_err={vclock_parity['max_float_diff']:.2e}), "
-        f"G04 max_p95={max_p95_us/1000.0:.2f}ms (e2e={server_8ms['max_lane_e2e_p95_ms']:.2f}ms) "
+        f"G04 max_p95={max_p95_us / 1000.0:.2f}ms (e2e={server_8ms['max_lane_e2e_p95_ms']:.2f}ms) "
         f"gt12={gt12_total} b0={b0_total} vram={peak_vram:.1f}MiB, "
         f"G05 TT_peak={g05['server_1200_query_tt_pool_peak_mib_max']:.2f}MiB "
         f"cap4_evicts={g05['cap_eviction_4mib_check']['cap_evicts']} rb0={g05['rollback_tt_reuse_0_peak_bytes']}B "

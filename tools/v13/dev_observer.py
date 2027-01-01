@@ -1,4 +1,5 @@
 """CPU-only feedback experiment on frozen dev trajectories. No controller writes."""
+
 from __future__ import annotations
 
 import json
@@ -11,13 +12,31 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from .dev_replay import DEV, GAMES, MODELS, OUT, digest, encode, fingerprint, require, schedule
+from .dev_replay import (
+    DEV,
+    GAMES,
+    MODELS,
+    OUT,
+    digest,
+    encode,
+    fingerprint,
+    require,
+    schedule,
+)
 
 DOC = Path(__file__).resolve().parents[2] / "docs/research/quartz-v13-dev-20261230"
 PIN = "5382325bbe12345cc1119542faaadacc02a3340f6595875a7b5820082f10a225"
 KINDS = ("lstm", "plastic_ctm", "cmm_koopman")
 ACTIONS = ("CpuFastBlock", "FocusTop2Block", "GpuEval")
-FIELDS = ("top_before", "top_after", "value_before", "value_after", "action", "sims", "observed")
+FIELDS = (
+    "top_before",
+    "top_after",
+    "value_before",
+    "value_after",
+    "action",
+    "sims",
+    "observed",
+)
 
 
 def signals(blocks):
@@ -42,10 +61,27 @@ def signals(blocks):
         abs_delta += abs(delta)
         revisit = int(z in top_ids)
         top_ids.add(z)
-        features.append([u, v, delta, abs(delta), switched, n_flips / t, abs_delta / t,
-                         b["sims"] / n_sims, 1 / t, math.log1p(t), math.log1p(n_sims),
-                         n_obs / t, int(b["observed"]), revisit, len(top_ids) / t,
-                         abs(v), *[int(b["action"] == act) for act in ACTIONS]])
+        features.append(
+            [
+                u,
+                v,
+                delta,
+                abs(delta),
+                switched,
+                n_flips / t,
+                abs_delta / t,
+                b["sims"] / n_sims,
+                1 / t,
+                math.log1p(t),
+                math.log1p(n_sims),
+                n_obs / t,
+                int(b["observed"]),
+                revisit,
+                len(top_ids) / t,
+                abs(v),
+                *[int(b["action"] == act) for act in ACTIONS],
+            ]
+        )
         require(b["action"] in ACTIONS, "unknown action")
         targets.append([switched, delta])
     return features[:-1], targets[1:]
@@ -54,7 +90,9 @@ def signals(blocks):
 def collect():
     path = DOC / "results.json"
     require(digest(path) == PIN, "dev results changed")
-    published = [d for d in json.loads(path.read_text())["diagnostic_runs"] if d["mode"] == "gpu"]
+    published = [
+        d for d in json.loads(path.read_text())["diagnostic_runs"] if d["mode"] == "gpu"
+    ]
     expected = {r["pairs_sha256"]: r["blocks_sha256"] for r in published}
     require(len(expected) == 5, "expected five GPU traces")
     groups = {}
@@ -64,7 +102,10 @@ def collect():
         if sha not in expected:
             continue
         files = sorted(pairs.parent.glob("*.blocks"))
-        require(fingerprint({p.name: digest(p) for p in files}) == expected.pop(sha), "trace digest")
+        require(
+            fingerprint({p.name: digest(p) for p in files}) == expected.pop(sha),
+            "trace digest",
+        )
         cache = {}
         seen = set()
         for r in map(json.loads, pairs.read_text().splitlines()):
@@ -73,10 +114,20 @@ def collect():
             require(all(r[k] == v for k, v in DEV.items()), "scope")
             model, lane, j, arm = r["model"], r["lane"], r["j"], r["arm"]
             slot, server = r["slot"], r["server"]
-            require(model in MODELS and lane in GAMES and j in range(4) and slot in range(4)
-                    and server == slot % 2 and schedule(j)[slot] == arm, "replay order")
-            require(r["line"] == 4 + 2*j + slot//2 and r["request"]["seed"] == 2026122050 + j,
-                    "invalid block pointer")
+            require(
+                model in MODELS
+                and lane in GAMES
+                and j in range(4)
+                and slot in range(4)
+                and server == slot % 2
+                and schedule(j)[slot] == arm,
+                "replay order",
+            )
+            require(
+                r["line"] == 4 + 2 * j + slot // 2
+                and r["request"]["seed"] == 2026122050 + j,
+                "invalid block pointer",
+            )
             file = pairs.parent / f"{model}-{lane}-{server}.blocks"
             if file not in cache:
                 cache[file] = file.read_text().splitlines()
@@ -85,12 +136,20 @@ def collect():
             require((key, server) not in seen, "duplicate occurrence")
             seen.add((key, server))
             telemetry = [{k: b[k] for k in FIELDS} for b in blocks]
-            require(sum(b["sims"] for b in blocks) == r["response"]["sims_total"], "sim mismatch")
+            require(
+                sum(b["sims"] for b in blocks) == r["response"]["sims_total"],
+                "sim mismatch",
+            )
             group = (fingerprint([lane, r["request"]["moves"]]), telemetry)
-            require(groups.setdefault(key, group) == group, "non-timing divergence across repeats")
+            require(
+                groups.setdefault(key, group) == group,
+                "non-timing divergence across repeats",
+            )
             counts[key] += 1
         require(len(seen) == 288, "partial GPU run")
-    require(not expected and len(groups) == 144 and set(counts.values()) == {10}, "coverage")
+    require(
+        not expected and len(groups) == 144 and set(counts.values()) == {10}, "coverage"
+    )
     return groups
 
 
@@ -107,8 +166,10 @@ class Feedback(nn.Module):
             self.input = nn.Linear(51, 32)
             self.private = nn.Parameter(torch.randn(32, 4) * 0.25)
             self.shift = nn.Parameter(torch.zeros(32))
-            self.register_buffer("decay", torch.linspace(math.log(.50), math.log(.95), 32).exp())
-            self.register_buffer("partner", (torch.arange(32)*7 + 3) % 32)
+            self.register_buffer(
+                "decay", torch.linspace(math.log(0.50), math.log(0.95), 32).exp()
+            )
+            self.register_buffer("partner", (torch.arange(32) * 7 + 3) % 32)
         elif kind == "cmm_koopman":
             self.input = nn.Linear(19, 16)
             self.qkv = nn.ModuleList([nn.Linear(16, 16, bias=False) for _ in range(3)])
@@ -117,7 +178,12 @@ class Feedback(nn.Module):
         self.read = nn.Linear(32, 2)
         for layer in self.modules():
             if isinstance(layer, nn.Linear):
-                sd = .12 if kind == "cmm_koopman" or (kind == "plastic_ctm" and layer is self.read) else .10
+                sd = (
+                    0.12
+                    if kind == "cmm_koopman"
+                    or (kind == "plastic_ctm" and layer is self.read)
+                    else 0.10
+                )
                 nn.init.normal_(layer.weight, std=sd)
                 if layer.bias is not None:
                     nn.init.zeros_(layer.bias)
@@ -132,24 +198,33 @@ class Feedback(nn.Module):
         for t, row in enumerate(x.unbind(1)):
             if self.kind == "lstm":
                 i, f, g, o = (self.input(row) + self.recurrent(h)).chunk(4, dim=1)
-                c = f.sigmoid()*c + i.sigmoid()*g.tanh()
-                h = o.sigmoid()*c.tanh()
+                c = f.sigmoid() * c + i.sigmoid() * g.tanh()
+                h = o.sigmoid() * c.tanh()
             elif self.kind == "plastic_ctm":
                 if t:
                     err = (row[:, 2] - outputs[-1][:, 1].detach()).clamp(-1, 1)
-                    fast = .85*fast + .10*err[:, None, None]*z.detach()[:, :, None]*phi[:, None, :]
-                    fast = fast / (2*fast.flatten(1).norm(dim=1)).clamp_min(1)[:, None, None]
+                    fast = (
+                        0.85 * fast
+                        + 0.10
+                        * err[:, None, None]
+                        * z.detach()[:, :, None]
+                        * phi[:, None, :]
+                    )
+                    fast = (
+                        fast
+                        / (2 * fast.flatten(1).norm(dim=1)).clamp_min(1)[:, None, None]
+                    )
                 phi = row[:, :8] / row[:, :8].norm(dim=1, keepdim=True).clamp_min(1)
-                a = self.input(torch.cat([row, h], 1)) + (fast*phi[:, None, :]).sum(2)
+                a = self.input(torch.cat([row, h], 1)) + (fast * phi[:, None, :]).sum(2)
                 hist = torch.cat([a.unsqueeze(2), hist[:, :, :-1]], 2)
-                z = ((hist*self.private).sum(2) + self.shift).tanh()
-                h = self.decay*h + (1-self.decay)*z*z[:, self.partner]
+                z = ((hist * self.private).sum(2) + self.shift).tanh()
+                h = self.decay * h + (1 - self.decay) * z * z[:, self.partner]
             else:
-                enc = (self.input(row) + .3*ltm.mean(1)).tanh()
+                enc = (self.input(row) + 0.3 * ltm.mean(1)).tanh()
                 stm = torch.cat([enc.unsqueeze(1), stm[:, :-1]], 1)
                 q, k, v = self.qkv
-                att = ((q(ltm) @ k(stm).transpose(1, 2))/4).softmax(-1)
-                ltm = (.85*ltm + .15*(att @ v(stm))).tanh()
+                att = ((q(ltm) @ k(stm).transpose(1, 2)) / 4).softmax(-1)
+                ltm = (0.85 * ltm + 0.15 * (att @ v(stm))).tanh()
                 h = torch.cat([stm.mean(1), ltm.mean(1)], 1)
             raw = self.read(h)
             outputs.append(torch.stack([raw[:, 0].sigmoid(), raw[:, 1].tanh()], 1))
@@ -158,13 +233,18 @@ class Feedback(nn.Module):
 
 def history_weights(ids):
     counts = Counter(ids)
-    return torch.tensor([1 / (len(counts) * counts[i]) for i in ids], dtype=torch.float32)
+    return torch.tensor(
+        [1 / (len(counts) * counts[i]) for i in ids], dtype=torch.float32
+    )
 
 
 def split(keys, ids, family):
     tr = [i for i, k in enumerate(keys) if GAMES[k[1]] != family]
     te = [i for i, k in enumerate(keys) if GAMES[k[1]] == family]
-    require(tr and te and not {ids[i] for i in tr}.intersection(ids[i] for i in te), "fold leakage")
+    require(
+        tr and te and not {ids[i] for i in tr}.intersection(ids[i] for i in te),
+        "fold leakage",
+    )
     return tr, te
 
 
@@ -172,13 +252,13 @@ def fit(kind, x, y, w):
     # Fixed Origin166 LOFGO schedule. At most 128 trajectories per fold.
     torch.manual_seed(16640)
     net = Feedback(kind)
-    opt = torch.optim.AdamW(net.parameters(), lr=.003, weight_decay=.002)
+    opt = torch.optim.AdamW(net.parameters(), lr=0.003, weight_decay=0.002)
     for _ in range(65):
         opt.zero_grad(set_to_none=True)
         yhat = net(x)
         losses = F.binary_cross_entropy(yhat[..., 0], y[..., 0], reduction="none")
         losses += (yhat - y).square().sum(2)
-        loss = (w*losses.mean(1)).sum()
+        loss = (w * losses.mean(1)).sum()
         loss.backward()
         nn.utils.clip_grad_norm_(net.parameters(), 2.0, error_if_nonfinite=True)
         opt.step()
@@ -191,7 +271,9 @@ def stat(x, y, w, test):
     estimates = []
     for flip in (0, 1):
         mask = w[:, None] * (x[..., 4] == flip)
-        estimates.append((y*mask[..., None]).sum((0, 1)) / mask.sum() if mask.sum() else mean)
+        estimates.append(
+            (y * mask[..., None]).sum((0, 1)) / mask.sum() if mask.sum() else mean
+        )
     return torch.stack(estimates)[test[..., 4].long()]
 
 
@@ -214,12 +296,17 @@ def nll(pred, truth):
 
 
 def metrics(pred, truth, weights):
-    require(pred.shape == truth.shape and torch.isfinite(pred).all().item(), "prediction failure")
+    require(
+        pred.shape == truth.shape and torch.isfinite(pred).all().item(),
+        "prediction failure",
+    )
     err = pred - truth
-    return dict(nats_per_transition=float((weights*nll(pred, truth).mean(1)).sum()),
-                brier=float((weights*err[..., 0].square().mean(1)).sum()),
-                delta_value_mae=float((weights*2*err[..., 1].abs().mean(1)).sum()),
-                flip_rate=float((weights*truth[..., 0].mean(1)).sum()))
+    return dict(
+        nats_per_transition=float((weights * nll(pred, truth).mean(1)).sum()),
+        brier=float((weights * err[..., 0].square().mean(1)).sum()),
+        delta_value_mae=float((weights * 2 * err[..., 1].abs().mean(1)).sum()),
+        flip_rate=float((weights * truth[..., 0].mean(1)).sum()),
+    )
 
 
 def run():
@@ -235,51 +322,95 @@ def run():
     root.mkdir(parents=True, exist_ok=True)
     out = Path(tempfile.mkdtemp(dir=root, prefix="observer-"))
     print(out, flush=True)
-    result = dict(**DEV, script_sha256=digest(Path(__file__)), archive_manifest_sha256=PIN,
-                  device="cpu", torch=str(torch.__version__), training_seed=16640, epochs=65,
-                  held_out="entire_family", weighting="equal histories within each family, macro family",
-                  histories=len(set(ids)), series=len(keys), transitions=len(keys)*9,
-                  virtual_occurrences=len(keys)*10, folds={}, parameters={}, checkpoints={})
+    result = dict(
+        **DEV,
+        script_sha256=digest(Path(__file__)),
+        archive_manifest_sha256=PIN,
+        device="cpu",
+        torch=str(torch.__version__),
+        training_seed=16640,
+        epochs=65,
+        held_out="entire_family",
+        weighting="equal histories within each family, macro family",
+        histories=len(set(ids)),
+        series=len(keys),
+        transitions=len(keys) * 9,
+        virtual_occurrences=len(keys) * 10,
+        folds={},
+        parameters={},
+        checkpoints={},
+    )
     records = []
     for family in sorted(set(GAMES.values())):
         tr, te = split(keys, ids, family)
         w = history_weights([ids[i] for i in tr])
         v = history_weights([ids[i] for i in te])
-        forecast = {"stat_lag": stat(x[tr], y[tr], w, x[te]),
-                    "stat_unconditional": (y[tr].mean(1)*w[:, None]).sum(0).expand_as(y[te])}
+        forecast = {
+            "stat_lag": stat(x[tr], y[tr], w, x[te]),
+            "stat_unconditional": (y[tr].mean(1) * w[:, None]).sum(0).expand_as(y[te]),
+        }
         for kind in KINDS:
             net = fit(kind, x[tr], y[tr], w)
             result["parameters"][kind] = sum(p.numel() for p in net.parameters())
             file = out / f"{family}-{kind}.pt"
-            torch.save(dict(**DEV, model=net.state_dict(), family=family, kind=kind), file)
+            torch.save(
+                dict(**DEV, model=net.state_dict(), family=family, kind=kind), file
+            )
             restored = Feedback(kind)
-            restored.load_state_dict(torch.load(file, weights_only=True, map_location="cpu")["model"])
+            restored.load_state_dict(
+                torch.load(file, weights_only=True, map_location="cpu")["model"]
+            )
             with torch.no_grad():
                 forecast[kind] = net(x[te])
-                require(torch.equal(restored(x[te]), forecast[kind]), "checkpoint verification")
+                require(
+                    torch.equal(restored(x[te]), forecast[kind]),
+                    "checkpoint verification",
+                )
                 for j in range(1, x.shape[1]):
                     torch.testing.assert_close(net(x[te, :j]), forecast[kind][:, :j])
             result["checkpoints"][file.name] = digest(file)
         # Post-hoc diagnostic added after the primary comparison. Never selects an expert.
         parts = [forecast[k] for k in ("stat_lag", *KINDS)]
         mix = mixture(parts, x[te])
-        regret = nll(mix, y[te]).sum(1) - torch.stack([nll(f, y[te]).sum(1) for f in parts]).amin(0)
+        regret = nll(mix, y[te]).sum(1) - torch.stack(
+            [nll(f, y[te]).sum(1) for f in parts]
+        ).amin(0)
         require(float(regret.max()) <= math.log(len(parts)) + 1e-10, "log score bound")
         forecast["posthoc_mixture"] = mix
         scores = {k: metrics(pred, y[te], v) for k, pred in forecast.items()}
-        result["folds"][family] = dict(train_series=len(tr), test_series=len(te),
-                                      test_histories=len(set(ids[i] for i in te)), scores=scores,
-                                      max_mixture_regret_nats=float(regret.max()))
+        result["folds"][family] = dict(
+            train_series=len(tr),
+            test_series=len(te),
+            test_histories=len(set(ids[i] for i in te)),
+            scores=scores,
+            max_mixture_regret_nats=float(regret.max()),
+        )
         for pos, i in enumerate(te):
-            records.append(dict(**DEV, key=keys[i], history=ids[i], truth=y[i].tolist(),
-                                pred={k: p[pos].tolist() for k, p in forecast.items()}))
+            records.append(
+                dict(
+                    **DEV,
+                    key=keys[i],
+                    history=ids[i],
+                    truth=y[i].tolist(),
+                    pred={k: p[pos].tolist() for k, p in forecast.items()},
+                )
+            )
         print(family, {k: round(a["brier"], 5) for k, a in scores.items()}, flush=True)
     folds = result["folds"]
-    result["macro"] = {k: {m: sum(z["scores"][k][m] for z in folds.values())/len(folds)
-                           for m in scores[k]} for k in scores}
+    result["macro"] = {
+        k: {
+            m: sum(z["scores"][k][m] for z in folds.values()) / len(folds)
+            for m in scores[k]
+        }
+        for k in scores
+    }
     result["family_brier_wins_vs_stat_lag"] = {
-        k: sum(z["scores"][k]["brier"] < z["scores"]["stat_lag"]["brier"]
-               for z in folds.values()) for k in (*KINDS, "posthoc_mixture")}
+        k: sum(
+            z["scores"][k]["brier"] < z["scores"]["stat_lag"]["brier"]
+            for z in folds.values()
+        )
+        for k in (*KINDS, "posthoc_mixture")
+    }
     pred_file = out / "predictions.jsonl"
     pred_file.write_text("".join(encode(r) + "\n" for r in records))
     result["predictions_sha256"] = digest(pred_file)

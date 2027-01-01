@@ -12,6 +12,7 @@ temp-test    the selected tau per width (TAU160.json) at N in {8, 32, 128} on th
 frontier     early-stopped students (rows 2,048 and 4,096; widths 2-32; three seeds) at
              N in {32, 128}: calibration roots 0-127 and the 256 test roots (Origin159 seeds)
 """
+
 import argparse
 import gzip
 import json
@@ -60,11 +61,17 @@ def test_set(lane):
 
 def run_panel(lane, tag, env, models, budgets, rows, ref, seeder):
     """models: list of (name, path). Returns arrays (models, budgets, roots)."""
-    E.bind_binary(E.BINARY160, R.plan()["binary"]["sha256"], kernel="transposed", extra_env=env)
+    E.bind_binary(
+        E.BINARY160, R.plan()["binary"]["sha256"], kernel="transposed", extra_env=env
+    )
     shape = (len(models), len(budgets), len(rows))
-    out = dict(regret_typed=np.full(shape, np.nan), cpu_ns=np.full(shape, -1, dtype=np.int64),
-               iterations=np.full(shape, -1, dtype=np.int32), chosen=np.full(shape, -1, dtype=np.int64),
-               agrees_reference=np.zeros(shape, dtype=bool))
+    out = dict(
+        regret_typed=np.full(shape, np.nan),
+        cpu_ns=np.full(shape, -1, dtype=np.int64),
+        iterations=np.full(shape, -1, dtype=np.int32),
+        chosen=np.full(shape, -1, dtype=np.int64),
+        agrees_reference=np.zeros(shape, dtype=bool),
+    )
     native = E.Native(OUT / "logs" / "eval" / f"{lane}-{tag}.jsonl")
     try:
         for index, row in enumerate(rows):
@@ -75,7 +82,9 @@ def run_panel(lane, tag, env, models, budgets, rows, ref, seeder):
             for offset in range(len(models)):
                 k = (index + offset) % len(models)
                 for j, budget in enumerate(budgets):
-                    result = native.fixed(models[k][1], budget, seeder(lane, row["id"], budget))
+                    result = native.fixed(
+                        models[k][1], budget, seeder(lane, row["id"], budget)
+                    )
                     chosen = result["chosen"]["move_id"]
                     out["regret_typed"][k, j, index] = proxy["qstar"] - qhat[chosen]
                     out["cpu_ns"][k, j, index] = result["cpu_used_at_stop_ns"]
@@ -93,11 +102,18 @@ def save(path, arrays, meta):
     temporary = path.with_name("pending_" + path.name)
     np.savez_compressed(temporary, **arrays)
     temporary.rename(path)
-    E.write(path.with_suffix(".json"), dict(meta, npz_sha256=E.sha(path), producer_sha256=E.sha(__file__)))
+    E.write(
+        path.with_suffix(".json"),
+        dict(meta, npz_sha256=E.sha(path), producer_sha256=E.sha(__file__)),
+    )
 
 
 def temp_models(lane):
-    return [(f"w{h}_F_s{s}", str(E.OUT159 / "models" / lane / f"w{h}_F_s{s}.bin")) for h in TEMP_WIDTHS for s in SEEDS]
+    return [
+        (f"w{h}_F_s{s}", str(E.OUT159 / "models" / lane / f"w{h}_F_s{s}.bin"))
+        for h in TEMP_WIDTHS
+        for s in SEEDS
+    ]
 
 
 def temp_select_lane(lane):
@@ -112,16 +128,38 @@ def temp_select_lane(lane):
     stacked, lives = {}, {}
     for tau in TAUS:
         env = {"QUARTZ160_V": "1", "QUARTZ160_PRIOR_TEMPERATURE": repr(tau)}
-        arrays, life = run_panel(lane, f"tsel{tau}", env, models, (8,), rows, ref,
-                                 lambda l, i, n: E.seed("tempsel", l, i, n))
+        arrays, life = run_panel(
+            lane,
+            f"tsel{tau}",
+            env,
+            models,
+            (8,),
+            rows,
+            ref,
+            lambda l, i, n: E.seed("tempsel", l, i, n),
+        )
         lives[str(tau)] = life
         for key, value in arrays.items():
             stacked.setdefault(key, []).append(value)
-    arrays = {k: np.stack(v) for k, v in stacked.items()}          # (tau, models, 1, roots)
-    save(final, arrays, dict(schema="origin160_temperature_select/v1", lane=lane, family=E.family(lane), taus=list(TAUS),
-                             models=[m[0] for m in models], budget=8, roots=[r["id"] for r in rows],
-                             games=[r["game"] for r in rows], lives=lives,
-                             allin_cpu_ns=time.process_time_ns() - cpu0 + sum(v["cpu_ns"] for v in lives.values())))
+    arrays = {k: np.stack(v) for k, v in stacked.items()}  # (tau, models, 1, roots)
+    save(
+        final,
+        arrays,
+        dict(
+            schema="origin160_temperature_select/v1",
+            lane=lane,
+            family=E.family(lane),
+            taus=list(TAUS),
+            models=[m[0] for m in models],
+            budget=8,
+            roots=[r["id"] for r in rows],
+            games=[r["game"] for r in rows],
+            lives=lives,
+            allin_cpu_ns=time.process_time_ns()
+            - cpu0
+            + sum(v["cpu_ns"] for v in lives.values()),
+        ),
+    )
     print("TEMPSEL160", lane, flush=True)
     return dict(lane=lane)
 
@@ -139,22 +177,54 @@ def temp_test_lane(lane):
     for width in TEMP_WIDTHS:
         tau = float(chosen[str(width)])
         if tau != 1.0:
-            groups.setdefault(tau, []).extend((f"w{width}_F_s{s}", str(E.OUT159 / "models" / lane / f"w{width}_F_s{s}.bin"))
-                                              for s in SEEDS)
+            groups.setdefault(tau, []).extend(
+                (
+                    f"w{width}_F_s{s}",
+                    str(E.OUT159 / "models" / lane / f"w{width}_F_s{s}.bin"),
+                )
+                for s in SEEDS
+            )
     result, lives = {}, {}
     for tau, models in groups.items():
         env = {"QUARTZ160_V": "1", "QUARTZ160_PRIOR_TEMPERATURE": repr(tau)}
-        arrays, life = run_panel(lane, f"ttest{tau}", env, models, TEMP_TEST_BUDGETS, rows, ref,
-                                 lambda l, i, n: seed159("eval", l, i, n))
+        arrays, life = run_panel(
+            lane,
+            f"ttest{tau}",
+            env,
+            models,
+            TEMP_TEST_BUDGETS,
+            rows,
+            ref,
+            lambda l, i, n: seed159("eval", l, i, n),
+        )
         lives[str(tau)] = life
         for k, (name, _) in enumerate(models):
             result[name] = {key: value[k] for key, value in arrays.items()}
-    arrays = {f"{name}__{key}": value for name, d in result.items() for key, value in d.items()}
+    arrays = {
+        f"{name}__{key}": value
+        for name, d in result.items()
+        for key, value in d.items()
+    }
     arrays["placeholder"] = np.zeros(1)
-    save(final, arrays, dict(schema="origin160_temperature_test/v1", lane=lane, family=E.family(lane), tau_hat=chosen,
-                             models=sorted(result), budgets=list(TEMP_TEST_BUDGETS), roots=len(rows),
-                             games=[r["game"] for r in rows], lives=lives, seeds="Origin159 eval seeds",
-                             allin_cpu_ns=time.process_time_ns() - cpu0 + sum(v["cpu_ns"] for v in lives.values())))
+    save(
+        final,
+        arrays,
+        dict(
+            schema="origin160_temperature_test/v1",
+            lane=lane,
+            family=E.family(lane),
+            tau_hat=chosen,
+            models=sorted(result),
+            budgets=list(TEMP_TEST_BUDGETS),
+            roots=len(rows),
+            games=[r["game"] for r in rows],
+            lives=lives,
+            seeds="Origin159 eval seeds",
+            allin_cpu_ns=time.process_time_ns()
+            - cpu0
+            + sum(v["cpu_ns"] for v in lives.values()),
+        ),
+    )
     print("TEMPTEST160", lane, sorted(groups), flush=True)
     return dict(lane=lane)
 
@@ -186,19 +256,49 @@ def frontier_lane(lane, rows):
     test_rows, test_ref = test_set(lane)
     cpu0 = time.process_time_ns()
     env = {"QUARTZ160_V": "1"}
-    cal, life_cal = run_panel(lane, "fcal", env, models, FRONTIER_BUDGETS, cal_rows, cal_ref,
-                              lambda l, i, n: E.seed("frontier-cal", l, i, n))
-    test, life_test = run_panel(lane, "ftest", env, models, FRONTIER_BUDGETS, test_rows, test_ref,
-                                lambda l, i, n: seed159("eval", l, i, n))
+    cal, life_cal = run_panel(
+        lane,
+        "fcal",
+        env,
+        models,
+        FRONTIER_BUDGETS,
+        cal_rows,
+        cal_ref,
+        lambda l, i, n: E.seed("frontier-cal", l, i, n),
+    )
+    test, life_test = run_panel(
+        lane,
+        "ftest",
+        env,
+        models,
+        FRONTIER_BUDGETS,
+        test_rows,
+        test_ref,
+        lambda l, i, n: seed159("eval", l, i, n),
+    )
     arrays = {f"cal__{k}": v for k, v in cal.items()}
     arrays.update({f"test__{k}": v for k, v in test.items()})
     lives = dict(calibration=life_cal, test=life_test)
-    save(final, arrays, dict(schema="origin160_frontier_evaluation/v1", lane=lane, family=E.family(lane),
-                             models=[m[0] for m in models], budgets=list(FRONTIER_BUDGETS),
-                             calibration_roots=[r["id"] for r in cal_rows], calibration_games=[r["game"] for r in cal_rows],
-                             test_roots=len(test_rows), test_games=[r["game"] for r in test_rows], lives=lives,
-                             seeds="calibration: origin160 frontier-cal; test: Origin159 eval seeds",
-                             allin_cpu_ns=time.process_time_ns() - cpu0 + sum(v["cpu_ns"] for v in lives.values())))
+    save(
+        final,
+        arrays,
+        dict(
+            schema="origin160_frontier_evaluation/v1",
+            lane=lane,
+            family=E.family(lane),
+            models=[m[0] for m in models],
+            budgets=list(FRONTIER_BUDGETS),
+            calibration_roots=[r["id"] for r in cal_rows],
+            calibration_games=[r["game"] for r in cal_rows],
+            test_roots=len(test_rows),
+            test_games=[r["game"] for r in test_rows],
+            lives=lives,
+            seeds="calibration: origin160 frontier-cal; test: Origin159 eval seeds",
+            allin_cpu_ns=time.process_time_ns()
+            - cpu0
+            + sum(v["cpu_ns"] for v in lives.values()),
+        ),
+    )
     print("FRONTIER160", lane, len(models), flush=True)
     return dict(lane=lane)
 
@@ -211,14 +311,29 @@ def main():
     parser.add_argument("--rows", type=int, choices=FRONTIER_ROWS)
     args = parser.parse_args()
     selected = args.lane or E.lanes()
-    order = sorted(selected, key=lambda lane: -{"go": 3, "gomoku": 2}.get(E.family(lane), 1))
+    order = sorted(
+        selected, key=lambda lane: -{"go": 3, "gomoku": 2}.get(E.family(lane), 1)
+    )
     import functools
-    job = {"temp-select": temp_select_lane, "temp-test": temp_test_lane,
-           "frontier": functools.partial(frontier_lane, rows=args.rows)}[args.command]
+
+    job = {
+        "temp-select": temp_select_lane,
+        "temp-test": temp_test_lane,
+        "frontier": functools.partial(frontier_lane, rows=args.rows),
+    }[args.command]
     value, cost = E.invocation_cost(lambda: R.run_jobs(job, order, args.workers))
-    E.write(E.RUN / "cost160" / f"{args.command}-{time.strftime('%Y%m%dT%H%M%S')}.json",
-            dict(schema="origin160_command_cost/v1", command=args.command, argv=sys.argv[1:], workers=args.workers,
-                 lanes=order, cost=cost, result=value))
+    E.write(
+        E.RUN / "cost160" / f"{args.command}-{time.strftime('%Y%m%dT%H%M%S')}.json",
+        dict(
+            schema="origin160_command_cost/v1",
+            command=args.command,
+            argv=sys.argv[1:],
+            workers=args.workers,
+            lanes=order,
+            cost=cost,
+            result=value,
+        ),
+    )
     print("COMMAND160", args.command, json.dumps(cost), flush=True)
 
 

@@ -1,4 +1,5 @@
 """Failure and fairness tests without the workstation assets or CUDA."""
+
 import pytest
 
 from tools.v13.dev_learning import SOURCES, matched, verify_pair
@@ -9,11 +10,32 @@ def sample():
     opening = dict(indices=[], moves=[], open_plies=0, opening_hash="dev")
     pair = dict(gid=3, games=[])
     for arm in SOURCES:
-        row = dict(game_id=3, arm=arm, lane="tictactoe", ply=0, opening_hash="dev", chosen_idx=0,
-                   visit_probs=[[0, 1.0]], legal=[0, 1], planes=[0] * 9, player=1,
-                   finished=True, z=1, terminal_z=1)
-        pair["games"].append(dict(seed=42, opening=opening, moves=[0], rows=[row], arm=arm,
-                                  off_support=0, outcome=1))
+        row = dict(
+            game_id=3,
+            arm=arm,
+            lane="tictactoe",
+            ply=0,
+            opening_hash="dev",
+            chosen_idx=0,
+            visit_probs=[[0, 1.0]],
+            legal=[0, 1],
+            planes=[0] * 9,
+            player=1,
+            finished=True,
+            z=1,
+            terminal_z=1,
+        )
+        pair["games"].append(
+            dict(
+                seed=42,
+                opening=opening,
+                moves=[0],
+                rows=[row],
+                arm=arm,
+                off_support=0,
+                outcome=1,
+            )
+        )
     return pair, opening
 
 
@@ -68,6 +90,7 @@ def test_common_eval_weights():
 
 def test_mask_only_unsupported_rows():
     from tools.v13.dev_learning import rows_for_loss
+
     pair, _ = sample()
     game = pair["games"][0]
     first = game["rows"][0]

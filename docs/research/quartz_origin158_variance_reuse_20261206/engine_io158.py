@@ -1,4 +1,5 @@
 """Origin158 complete compressed evidence and paid-process accounting."""
+
 from __future__ import annotations
 
 import ctypes
@@ -14,8 +15,13 @@ from pathlib import Path
 
 
 def canonical(value):
-    return json.dumps(value, sort_keys=True, separators=(",", ":"),
-                      ensure_ascii=False, allow_nan=False).encode()
+    return json.dumps(
+        value,
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=False,
+        allow_nan=False,
+    ).encode()
 
 
 def sha(path):
@@ -46,12 +52,21 @@ def write(path, value, *, immutable=False):
         return path
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_name(path.name + ".partial")
-    payload = canonical(value) + b"\n" if path.suffix == ".gz" else (
-        json.dumps(value, sort_keys=True, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
-    ).encode()
+    payload = (
+        canonical(value) + b"\n"
+        if path.suffix == ".gz"
+        else (
+            json.dumps(
+                value, sort_keys=True, indent=2, ensure_ascii=False, allow_nan=False
+            )
+            + "\n"
+        ).encode()
+    )
     with temporary.open("xb") as stream:
         if path.suffix == ".gz":
-            with gzip.GzipFile(filename="", fileobj=stream, mode="wb", mtime=0, compresslevel=6) as packed:
+            with gzip.GzipFile(
+                filename="", fileobj=stream, mode="wb", mtime=0, compresslevel=6
+            ) as packed:
                 packed.write(payload)
         else:
             stream.write(payload)
@@ -59,7 +74,10 @@ def write(path, value, *, immutable=False):
         os.fsync(stream.fileno())
     if path.suffix == ".gz":
         with gzip.open(temporary, "rb") as stream:
-            if hashlib.sha256(stream.read()).hexdigest() != hashlib.sha256(payload).hexdigest():
+            if (
+                hashlib.sha256(stream.read()).hexdigest()
+                != hashlib.sha256(payload).hexdigest()
+            ):
                 raise ValueError("gzip JSON independent readback failed")
     os.replace(temporary, path)
     return path
@@ -91,14 +109,20 @@ def seal(path):
             for block in iter(lambda: stream.read(1024 * 1024), b""):
                 digest.update(block)
                 size += len(block)
-        return dict(**identity(target), uncompressed_sha256=digest.hexdigest(),
-                    uncompressed_bytes=size, independent_readback=True)
+        return dict(
+            **identity(target),
+            uncompressed_sha256=digest.hexdigest(),
+            uncompressed_bytes=size,
+            independent_readback=True,
+        )
     before = path.stat()
     expected = sha(path)
     if not target.exists():
         temporary = target.with_name(target.name + ".partial")
         with path.open("rb") as source, temporary.open("xb") as destination:
-            with gzip.GzipFile(filename="", fileobj=destination, mode="wb", mtime=0, compresslevel=6) as packed:
+            with gzip.GzipFile(
+                filename="", fileobj=destination, mode="wb", mtime=0, compresslevel=6
+            ) as packed:
                 shutil.copyfileobj(source, packed, 1024 * 1024)
             destination.flush()
             os.fsync(destination.fileno())
@@ -110,11 +134,18 @@ def seal(path):
             observed.update(block)
             size += len(block)
     after = path.stat()
-    if ((before.st_size, before.st_mtime_ns) != (after.st_size, after.st_mtime_ns)
-            or observed.hexdigest() != expected or size != before.st_size):
+    if (
+        (before.st_size, before.st_mtime_ns) != (after.st_size, after.st_mtime_ns)
+        or observed.hexdigest() != expected
+        or size != before.st_size
+    ):
         raise ValueError("closed log changed or gzip readback mismatch: " + str(path))
-    record = dict(**identity(target), uncompressed_sha256=expected,
-                  uncompressed_bytes=size, independent_readback=True)
+    record = dict(
+        **identity(target),
+        uncompressed_sha256=expected,
+        uncompressed_bytes=size,
+        independent_readback=True,
+    )
     path.unlink()
     return record
 
@@ -178,18 +209,28 @@ class WholeBudget:
         children = child_cpu_ns() - self.children0
         whole = parent + children + sum(live.values())
         wall = time.monotonic() - self.wall0
-        self.last = dict(runner_cpu_ns=parent, reaped_child_cpu_ns=children,
-                         live_child_cpu_ns=live, whole_cpu_ns=whole,
-                         wall_seconds=wall, cpu_limit_ns=self.limit,
-                         wall_limit_seconds=self.wall_seconds,
-                         cpu_overrun_ns=max(0, whole - self.limit),
-                         wall_overrun_seconds=max(0.0, wall - self.wall_seconds))
+        self.last = dict(
+            runner_cpu_ns=parent,
+            reaped_child_cpu_ns=children,
+            live_child_cpu_ns=live,
+            whole_cpu_ns=whole,
+            wall_seconds=wall,
+            cpu_limit_ns=self.limit,
+            wall_limit_seconds=self.wall_seconds,
+            cpu_overrun_ns=max(0, whole - self.limit),
+            wall_overrun_seconds=max(0.0, wall - self.wall_seconds),
+        )
         return self.last
 
     def check(self):
         value = self.snapshot()
-        reason = ("whole_cpu_limit" if value["whole_cpu_ns"] >= self.limit else
-                  "wall_limit" if value["wall_seconds"] >= self.wall_seconds else None)
+        reason = (
+            "whole_cpu_limit"
+            if value["whole_cpu_ns"] >= self.limit
+            else "wall_limit"
+            if value["wall_seconds"] >= self.wall_seconds
+            else None
+        )
         if reason:
             self.stop = dict(reason=reason, snapshot=value)
             raise BudgetExceeded(reason, value)
@@ -203,15 +244,30 @@ def invocation(function, command, run, sources):
     try:
         return function()
     except BaseException as failure:
-        status, error = "failed", dict(type=type(failure).__name__, message=str(failure))
+        status, error = (
+            "failed",
+            dict(type=type(failure).__name__, message=str(failure)),
+        )
         raise
     finally:
-        record = dict(schema="origin158_outer_invocation/v1", command=command, status=status,
-                      error=error, created_utc=utc(), sources=sources,
-                      runner_process_cpu_ns=time.process_time_ns() - cpu0,
-                      child_process_cpu_ns=child_cpu_ns() - child0,
-                      wall_ns=time.perf_counter_ns() - wall0,
-                      scope="after cleanup/export/compression; runner plus waited descendants; nested timers nonadditive",
-                      excluded_tail="this final small outer-cost receipt write")
-        record["allin_cpu_ns"] = record["runner_process_cpu_ns"] + record["child_process_cpu_ns"]
-        write(Path(run) / "invocations158" / f"{start}-{os.getpid()}.json", record, immutable=True)
+        record = dict(
+            schema="origin158_outer_invocation/v1",
+            command=command,
+            status=status,
+            error=error,
+            created_utc=utc(),
+            sources=sources,
+            runner_process_cpu_ns=time.process_time_ns() - cpu0,
+            child_process_cpu_ns=child_cpu_ns() - child0,
+            wall_ns=time.perf_counter_ns() - wall0,
+            scope="after cleanup/export/compression; runner plus waited descendants; nested timers nonadditive",
+            excluded_tail="this final small outer-cost receipt write",
+        )
+        record["allin_cpu_ns"] = (
+            record["runner_process_cpu_ns"] + record["child_process_cpu_ns"]
+        )
+        write(
+            Path(run) / "invocations158" / f"{start}-{os.getpid()}.json",
+            record,
+            immutable=True,
+        )

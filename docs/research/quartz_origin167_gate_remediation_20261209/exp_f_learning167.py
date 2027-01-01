@@ -41,9 +41,26 @@ def evaluate_othello8(game, choose_move, *, pairs=50, seed=167099):
                 elif state.current_player() == policy_side:
                     move = choose_move(othello8_item(state))
                     if move not in legal:
-                        raise ValueError(f"policy returned illegal Othello8 action {move}")
+                        raise ValueError(
+                            f"policy returned illegal Othello8 action {move}"
+                        )
                 else:
-                    move = max(legal, key=lambda a: -len(state.child(a).legal_actions()) + rng.uniform(0, 0.25))
+                    move = max(
+                        legal,
+                        key=lambda a: (
+                            -len(state.child(a).legal_actions()) + rng.uniform(0, 0.25)
+                        ),
+                    )
                 state.apply_action(move)
-            outcomes.append({"pair": pair, "side": policy_side, "return": state.returns()[policy_side]})
-    return {"diagnostic_only": True, "mathharness_empirical_credit": 0.0, "games": outcomes}
+            outcomes.append(
+                {
+                    "pair": pair,
+                    "side": policy_side,
+                    "return": state.returns()[policy_side],
+                }
+            )
+    return {
+        "diagnostic_only": True,
+        "mathharness_empirical_credit": 0.0,
+        "games": outcomes,
+    }

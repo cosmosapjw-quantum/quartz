@@ -2041,7 +2041,10 @@ def ensure_shared_seed_init_checkpoint(
             torch.cuda.manual_seed_all(int(seed))
         model = AlphaZeroNet(cfg)
         torch.save(
-            {"model_state_dict": model.state_dict(), "cfg": {k: v for k, v in cfg.items() if not str(k).startswith("_")}},
+            {
+                "model_state_dict": model.state_dict(),
+                "cfg": {k: v for k, v in cfg.items() if not str(k).startswith("_")},
+            },
             str(init_path),
         )
     return init_path, sha256_checkpoint(init_path)
@@ -2368,9 +2371,7 @@ def build_opening_book(
         return []
     fair_opt = getattr(args, "fair_opening", None) if args is not None else None
     use_fair = (
-        bool(fair_opt)
-        if fair_opt is not None
-        else (game_name == "gomoku15_free_fair")
+        bool(fair_opt) if fair_opt is not None else (game_name == "gomoku15_free_fair")
     )
     if use_fair:
         validate_fair_opening_option(game_name, True)
@@ -2429,7 +2430,12 @@ def aggregate_matches(model_runs: list[dict], matches: list[dict]) -> dict:
         points_a = float(match["wins_a"]) + 0.5 * float(match["draws"])
         points_b = float(match["wins_b"]) + 0.5 * float(match["draws"])
         games = int(match["games"])
-        scored = int(match.get("scored_games", int(match["wins_a"]) + int(match["wins_b"]) + int(match["draws"])))
+        scored = int(
+            match.get(
+                "scored_games",
+                int(match["wins_a"]) + int(match["wins_b"]) + int(match["draws"]),
+            )
+        )
         if scored > 0:
             edge = (match["a_id"], match["b_id"], points_a, float(scored))
             edges_by_eval[eval_name].append(edge)
@@ -2481,7 +2487,9 @@ def aggregate_matches(model_runs: list[dict], matches: list[dict]) -> dict:
             ordered.append(entry)
         ordered.sort(
             key=lambda item: (
-                -item.get("self_contained_elo", 0.0) if edges_by_eval.get(eval_name) else 0.0,
+                -item.get("self_contained_elo", 0.0)
+                if edges_by_eval.get(eval_name)
+                else 0.0,
                 -item["score_rate"],
                 -item["win_rate"],
                 item["id"],
@@ -2575,7 +2583,9 @@ def summarize_training_fairness(runs: list[dict]) -> dict:
     seed_checks = {}
     all_matched = True
     for seed_key, rows in sorted(by_seed.items()):
-        init_hashes = {r["init_checkpoint_sha256"] for r in rows if r["init_checkpoint_sha256"]}
+        init_hashes = {
+            r["init_checkpoint_sha256"] for r in rows if r["init_checkpoint_sha256"]
+        }
         step_counts = {r["total_train_steps"] for r in rows}
         game_counts = {r["games_done"] for r in rows}
         fair_flags = [r["fair_ablation"] for r in rows]

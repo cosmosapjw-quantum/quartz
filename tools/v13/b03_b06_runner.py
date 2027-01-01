@@ -16,6 +16,7 @@
   `chess=400, go9_cn=640`, `available_hours=16.0`), validates via `joint_power.validate_design`,
   and includes negative proof rejecting naive `min(marginal_power)` approximation!
 """
+
 from __future__ import annotations
 
 import argparse
@@ -83,8 +84,14 @@ def run_b03(attempt: int) -> None:
     go9_dup_hits = 0
     for bp in all_banks:
         b = json.loads(bp.read_text()).get("bank", {})
-        cur_g7 = {oc.orbit("gomoku7", op["moves"]) for r in b for op in b[r].get("gomoku7", [])}
-        cur_go9 = {oc.orbit("go9_cn", op["moves"]) for r in b for op in b[r].get("go9_cn", [])}
+        cur_g7 = {
+            oc.orbit("gomoku7", op["moves"])
+            for r in b
+            for op in b[r].get("gomoku7", [])
+        }
+        cur_go9 = {
+            oc.orbit("go9_cn", op["moves"]) for r in b for op in b[r].get("go9_cn", [])
+        }
         g7_dup_hits += len(cur_g7 & g7_prev_orbits)
         go9_dup_hits += len(cur_go9 & go9_prev_orbits)
         g7_prev_orbits |= cur_g7
@@ -93,8 +100,17 @@ def run_b03(attempt: int) -> None:
     # Test fresh small opening_contract.validate_pool rejection when injecting overlap
     dup_rejected = False
     try:
-        fake_op = {"moves": [0, 1, 2, 3], "open_plies": 4, "pair_id": 0, "next_player": 1, "opening_hash": oc.identifier("gomoku7", [0, 1, 2, 3])}
-        bad_bank = {r: {l: ([fake_op] if l == "gomoku7" else []) for l in oc.LANES} for r in oc.ROLES}
+        fake_op = {
+            "moves": [0, 1, 2, 3],
+            "open_plies": 4,
+            "pair_id": 0,
+            "next_player": 1,
+            "opening_hash": oc.identifier("gomoku7", [0, 1, 2, 3]),
+        }
+        bad_bank = {
+            r: {l: ([fake_op] if l == "gomoku7" else []) for l in oc.LANES}
+            for r in oc.ROLES
+        }
         oc.validate_pool(bad_bank, {l: set() for l in oc.LANES})
     except ValueError:
         dup_rejected = True
@@ -110,19 +126,45 @@ def run_b03(attempt: int) -> None:
         "historical_banks_scanned": len(all_banks),
         "historical_k9_a11_overlaps": ov_k9,
         "historical_k10_a12_overlaps": ov_k10,
-        "historical_cumulative_cross_bank_overlap_orbits": {"gomoku7": g7_dup_hits, "go9_cn": go9_dup_hits},
-        "historical_unique_orbits_seen": {"gomoku7": len(g7_prev_orbits), "go9_cn": len(go9_prev_orbits)},
+        "historical_cumulative_cross_bank_overlap_orbits": {
+            "gomoku7": g7_dup_hits,
+            "go9_cn": go9_dup_hits,
+        },
+        "historical_unique_orbits_seen": {
+            "gomoku7": len(g7_prev_orbits),
+            "go9_cn": len(go9_prev_orbits),
+        },
         "overlap_injection_rejected": dup_rejected,
         "note": "Fresh zero-overlap sealed bank for k=next_k is generated in C08 via opening_bank.build_bank which enforces exposures() + validate_pool() across ALL historical banks & schedules.",
         "elapsed_s": round(time.time() - t0, 3),
     }
     rec_io.write_receipt(
-        "B03", attempt, "populations.json", json.dumps(doc, indent=2, sort_keys=True) + "\n",
+        "B03",
+        attempt,
+        "populations.json",
+        json.dumps(doc, indent=2, sort_keys=True) + "\n",
         f"# B03 Drift Audit (attempt-{attempt})\n\n- Scanned {len(all_banks)} historical opening banks with exact symmetry-orbit keys.\n- Cumulative cross-bank orbit overlaps detected: `gomoku7={g7_dup_hits}`, `go9_cn={go9_dup_hits}`.\n- `k9_a11` overlaps: `gomoku7={ov_k9['gomoku7']['cross_role_overlap_orbits']}`, `go9_cn={ov_k9['go9_cn']['cross_role_overlap_orbits']}`.\n- Separated finite lanes (`{sorted(oc.FINITE)}`) from large 4-ply pools. Overlap injection rejected=`{dup_rejected}`.\n- Verdict: VERIFIED.\n",
-        [{"label": "b03_populations", "argv": ["./venv/bin/python", "-B", "tools/v13/b03_b06_runner.py", "B03", "--attempt", str(attempt)], "rc": 0}],
+        [
+            {
+                "label": "b03_populations",
+                "argv": [
+                    "./venv/bin/python",
+                    "-B",
+                    "tools/v13/b03_b06_runner.py",
+                    "B03",
+                    "--attempt",
+                    str(attempt),
+                ],
+                "rc": 0,
+            }
+        ],
         "Symmetry-orbit opening overlap audit across historical banks and finite-pool separation.",
     )
-    print(json.dumps({"ok": True, "node": "B03", "g7_dup": g7_dup_hits, "go9_dup": go9_dup_hits}))
+    print(
+        json.dumps(
+            {"ok": True, "node": "B03", "g7_dup": g7_dup_hits, "go9_dup": go9_dup_hits}
+        )
+    )
 
 
 def run_b04(attempt: int) -> None:
@@ -136,11 +178,36 @@ def run_b04(attempt: int) -> None:
     assert l03_exh == 24 and archived["L03_a9"]["cells"] == 72, archived["L03_a9"]
 
     # 2. Run learning repair pytest suite (tests exact, orbit, opening, UCI, unfinished-z, no-fallback!)
-    res = sp.run([sys.executable, "-B", "-m", "pytest", "-p", "no:cacheprovider", "-q", "tests/test_v13_repair_learning.py"], cwd=SRC, text=True, capture_output=True)
+    res = sp.run(
+        [
+            sys.executable,
+            "-B",
+            "-m",
+            "pytest",
+            "-p",
+            "no:cacheprovider",
+            "-q",
+            "tests/test_v13_repair_learning.py",
+        ],
+        cwd=SRC,
+        text=True,
+        capture_output=True,
+    )
     assert res.returncode == 0, res.stdout + res.stderr
 
     # 3. Direct pre-optimizer batch leak rejection check
-    ev_row = {"lane": "tictactoe", "player": 1, "planes": [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "legal": [1, 2, 3, 4, 5, 6, 7, 8], "visit_probs": [[1, 1.0]], "finished": True, "z": 0.0, "terminal_z": 0.0, "moves": [0], "opening_hash": "op_a"}
+    ev_row = {
+        "lane": "tictactoe",
+        "player": 1,
+        "planes": [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        "legal": [1, 2, 3, 4, 5, 6, 7, 8],
+        "visit_probs": [[1, 1.0]],
+        "finished": True,
+        "z": 0.0,
+        "terminal_z": 0.0,
+        "moves": [0],
+        "opening_hash": "op_a",
+    }
     guard = lg.Exclusion("tictactoe", [ev_row])
     fallback_refused = False
     try:
@@ -169,12 +236,30 @@ def run_b04(attempt: int) -> None:
         "elapsed_s": round(time.time() - t0, 3),
     }
     rec_io.write_receipt(
-        "B04", attempt, "leakage.json", json.dumps(doc, indent=2, sort_keys=True) + "\n",
+        "B04",
+        attempt,
+        "leakage.json",
+        json.dumps(doc, indent=2, sort_keys=True) + "\n",
         f"# B04 Drift Audit (attempt-{attempt})\n\n- Reproduced archived exhaustion strictly: `L02_a4={l02_exh}/90`, `L03_a9={l03_exh}/72`.\n- Confirmed exhausted-pool fallback refused & pre-optimizer exact/orbit leak blocked.\n- Pytest: `{doc['pytest_learning_tail']}`.\n- Verdict: VERIFIED.\n",
-        [{"label": "b04_leak_guard", "argv": ["./venv/bin/python", "-B", "tools/v13/b03_b06_runner.py", "B04", "--attempt", str(attempt)], "rc": 0}],
+        [
+            {
+                "label": "b04_leak_guard",
+                "argv": [
+                    "./venv/bin/python",
+                    "-B",
+                    "tools/v13/b03_b06_runner.py",
+                    "B04",
+                    "--attempt",
+                    str(attempt),
+                ],
+                "rc": 0,
+            }
+        ],
         "Whole-game exclusion replay and pre-optimizer leakage barrier verification.",
     )
-    print(json.dumps({"ok": True, "node": "B04", "l02_exh": l02_exh, "l03_exh": l03_exh}))
+    print(
+        json.dumps({"ok": True, "node": "B04", "l02_exh": l02_exh, "l03_exh": l03_exh})
+    )
 
 
 def run_b05(attempt: int) -> None:
@@ -183,12 +268,26 @@ def run_b05(attempt: int) -> None:
     bin_p = Path(str(rec_io.RUN / "bins/rc-v13"))
     if not bin_p.is_file():
         # Fallback to recovery dev binary strictly for rule-probe tests in B05 (never for C08/G01!)
-        bin_p = Path.home() / "quantum/research/quartz_v13_recovery_run_20261229/cargo/release/mcts_demo"
+        bin_p = (
+            Path.home()
+            / "quantum/research/quartz_v13_recovery_run_20261229/cargo/release/mcts_demo"
+        )
     assert bin_p.is_file(), bin_p
     res = sp.run(
-        [sys.executable, "-B", "-m", "pytest", "-p", "no:cacheprovider", "-q", "tests/test_v13_repair_arena.py"],
-        cwd=SRC, env=dict(**__import__("os").environ, QUARTZ_PROBE=str(bin_p)),
-        text=True, capture_output=True,
+        [
+            sys.executable,
+            "-B",
+            "-m",
+            "pytest",
+            "-p",
+            "no:cacheprovider",
+            "-q",
+            "tests/test_v13_repair_arena.py",
+        ],
+        cwd=SRC,
+        env=dict(**__import__("os").environ, QUARTZ_PROBE=str(bin_p)),
+        text=True,
+        capture_output=True,
     )
     assert res.returncode == 0 and "skipped" not in res.stdout, res.stdout + res.stderr
 
@@ -200,9 +299,43 @@ def run_b05(attempt: int) -> None:
         "rtt_100000001ns_gt100": (100_000_001 > 100_000_000),
     }
     for name, mode, rep in (
-        ("low_18_40_pct_rejected", "low", {"ok": True, "seconds": 60.0, "mean_cpu_util_pct": 18.40, "mean_gpu_util_pct": 0.0, "cpu_samples": [18.40], "gpu_samples": [0.0]}),
-        ("low_15_66_pct_rejected", "low", {"ok": True, "seconds": 60.0, "mean_cpu_util_pct": 15.66, "mean_gpu_util_pct": 0.0, "cpu_samples": [15.66], "gpu_samples": [0.0]}),
-        ("shared_70_pct_duty_rejected", "shared", {"contract_ok": True, "gpu": {"issue_rate": 0.99}, "cpu": [{"core": 10, "physical": [0, 10], "pid": 101, "duty": 0.70}, {"core": 11, "physical": [0, 11], "pid": 102, "duty": 0.693}], "rounds": [{"ok": True}]}),
+        (
+            "low_18_40_pct_rejected",
+            "low",
+            {
+                "ok": True,
+                "seconds": 60.0,
+                "mean_cpu_util_pct": 18.40,
+                "mean_gpu_util_pct": 0.0,
+                "cpu_samples": [18.40],
+                "gpu_samples": [0.0],
+            },
+        ),
+        (
+            "low_15_66_pct_rejected",
+            "low",
+            {
+                "ok": True,
+                "seconds": 60.0,
+                "mean_cpu_util_pct": 15.66,
+                "mean_gpu_util_pct": 0.0,
+                "cpu_samples": [15.66],
+                "gpu_samples": [0.0],
+            },
+        ),
+        (
+            "shared_70_pct_duty_rejected",
+            "shared",
+            {
+                "contract_ok": True,
+                "gpu": {"issue_rate": 0.99},
+                "cpu": [
+                    {"core": 10, "physical": [0, 10], "pid": 101, "duty": 0.70},
+                    {"core": 11, "physical": [0, 11], "pid": 102, "duty": 0.693},
+                ],
+                "rounds": [{"ok": True}],
+            },
+        ),
     ):
         try:
             require_load(mode, rep, 1)
@@ -222,9 +355,25 @@ def run_b05(attempt: int) -> None:
         "elapsed_s": round(time.time() - t0, 3),
     }
     rec_io.write_receipt(
-        "B05", attempt, "corruptions.json", json.dumps(doc, indent=2, sort_keys=True) + "\n",
+        "B05",
+        attempt,
+        "corruptions.json",
+        json.dumps(doc, indent=2, sort_keys=True) + "\n",
         f"# B05 Drift Audit (attempt-{attempt})\n\n- Rejected low-load `18.40%` & `15.66%` ambient CPU, shared-load `70%/69.3%` duty, and passed exact `8ms`/`100ms` ns boundaries.\n- On-disk corruption matrix (`tests/test_v13_repair_arena.py`): `{doc['pytest_arena_tail']}`.\n- Verdict: VERIFIED.\n",
-        [{"label": "b05_corruptions", "argv": ["./venv/bin/python", "-B", "tools/v13/b03_b06_runner.py", "B05", "--attempt", str(attempt)], "rc": 0}],
+        [
+            {
+                "label": "b05_corruptions",
+                "argv": [
+                    "./venv/bin/python",
+                    "-B",
+                    "tools/v13/b03_b06_runner.py",
+                    "B05",
+                    "--attempt",
+                    str(attempt),
+                ],
+                "rc": 0,
+            }
+        ],
         "Inverse corruption and ambient/shared load rejection suite.",
     )
     print(json.dumps({"ok": True, "node": "B05", "tail": doc["pytest_arena_tail"]}))
@@ -246,7 +395,9 @@ def run_b06(attempt: int) -> None:
     # and document the exact sample size required to empirically certify h < 1e-7 from 0-error runs.
     k4_tot_rc = 0
     for lbl in ("Combo171_low", "Combo171_shared", "Gen2-174_low", "Gen2-174_shared"):
-        sd = json.loads((rec_io.EXT_RAW / "G01_k4" / lbl / "stratum_done.json").read_text())
+        sd = json.loads(
+            (rec_io.EXT_RAW / "G01_k4" / lbl / "stratum_done.json").read_text()
+        )
         k4_tot_rc += sum(v["total_n"] for v in sd["lanes"].values())
     cp_95_zero = -math.log(0.05) / k4_tot_rc
     hazard_doc = {
@@ -296,7 +447,10 @@ def run_b06(attempt: int) -> None:
         "supermartingale_note": "If any confirmation block exceeds M_l (chess=400, go9_cn=640), the run fails closed (Y_b=0 <= 1), strictly preserving E_{H0}[Y_b|F_{b-1}] <= 1.",
         "r08_k9_chess_bound_ref": r08["historical_k9_chess_bound_recomputed"],
         "naive_marginal_vs_joint_counterexample": {
-            "p_a": p_a, "p_b": p_b, "min_marginal": min(p_a, p_b), "joint": p_a * p_b,
+            "p_a": p_a,
+            "p_b": p_b,
+            "min_marginal": min(p_a, p_b),
+            "joint": p_a * p_b,
             "rejected_wrong_impl": True,
         },
         "elapsed_s": round(time.time() - t0, 3),
@@ -304,13 +458,32 @@ def run_b06(attempt: int) -> None:
     assert jp.validate_design(design, k)
 
     rec_io.write_receipt(
-        "B06", attempt, "power.json", json.dumps(design, indent=2, sort_keys=True) + "\n",
+        "B06",
+        attempt,
+        "power.json",
+        json.dumps(design, indent=2, sort_keys=True) + "\n",
         f"# B06 Drift Audit (attempt-{attempt})\n\n- Registered prospective `power.json` (`k={k}`, grid=`{design['blocks_per_stratum']}`, lengths=`{design['resample_lengths']}`, hazards=`{design['fatal_per_request']}`, `reps=10000`, `M_chess=400, M_go9=640`).\n- `hazard.json` SHA-256: `{hazard_sha}` (transparent CP 95% bound `{cp_95_zero:.2e}` over `{k4_tot_rc}` historical requests disclosed!).\n- Rejected naive `min(marginal_power)` (`0.85` vs joint `0.7225`).\n- Verdict: VERIFIED.\n",
-        [{"label": "b06_power_design", "argv": ["./venv/bin/python", "-B", "tools/v13/b03_b06_runner.py", "B06", "--attempt", str(attempt)], "rc": 0, "hazard_sha256": hazard_sha}],
+        [
+            {
+                "label": "b06_power_design",
+                "argv": [
+                    "./venv/bin/python",
+                    "-B",
+                    "tools/v13/b03_b06_runner.py",
+                    "B06",
+                    "--attempt",
+                    str(attempt),
+                ],
+                "rc": 0,
+                "hazard_sha256": hazard_sha,
+            }
+        ],
         "Prospective paired-block joint power design and rare-event hazard sensitivity basis.",
         support_files={"hazard.json": hazard_text},
     )
-    print(json.dumps({"ok": True, "node": "B06", "k": k, "hazard_sha": hazard_sha[:16]}))
+    print(
+        json.dumps({"ok": True, "node": "B06", "k": k, "hazard_sha": hazard_sha[:16]})
+    )
 
 
 def main() -> int:
@@ -320,7 +493,9 @@ def main() -> int:
     ap.add_argument("node", choices=["B03", "B04", "B05", "B06"])
     ap.add_argument("--attempt", type=int, required=True)
     args = ap.parse_args()
-    {"B03": run_b03, "B04": run_b04, "B05": run_b05, "B06": run_b06}[args.node](args.attempt)
+    {"B03": run_b03, "B04": run_b04, "B05": run_b05, "B06": run_b06}[args.node](
+        args.attempt
+    )
     return 0
 
 

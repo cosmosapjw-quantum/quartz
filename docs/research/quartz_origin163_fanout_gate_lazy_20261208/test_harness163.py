@@ -3,6 +3,7 @@
 Adapted from test_harness162.py using Origin163 units and registered direct consumers.
 Added at package-support time after the C10 close; C10 materialization is unchanged.
 """
+
 import copy
 import math
 import random
@@ -24,7 +25,10 @@ def base_event(**kw):
         resource_contract="equal_logical_iterations_N32",
         workload_contract="23 lanes x 256 test roots, repaired23",
         panel=dict(gain=0.0079, lower=0.0046, upper=0.0112),
-        raw_components=[dict(path="x", sha256=SHA_A, role="r"), dict(path="y", sha256=SHA_B, role="s")],
+        raw_components=[
+            dict(path="x", sha256=SHA_A, role="r"),
+            dict(path="y", sha256=SHA_B, role="s"),
+        ],
         diagnostic=False,
         evidence_status="finite_empirical_panel",
         correlation_group="repair_eval",
@@ -34,7 +38,13 @@ def base_event(**kw):
 
 
 def judged(**kw):
-    j = dict(novelty="N1", significance="S2", deploy="D0", convergence="narrowing", rationale="r")
+    j = dict(
+        novelty="N1",
+        significance="S2",
+        deploy="D0",
+        convergence="narrowing",
+        rationale="r",
+    )
     j.update(kw)
     return dict(lineage=[], judgment=j)
 
@@ -43,12 +53,16 @@ class EventIdentity(unittest.TestCase):
     def test_order_and_duplicates_do_not_change_identity(self):
         a = H.validate_event(base_event())
         b = base_event()
-        b["raw_components"] = list(reversed(b["raw_components"])) + [copy.deepcopy(b["raw_components"][0])]
+        b["raw_components"] = list(reversed(b["raw_components"])) + [
+            copy.deepcopy(b["raw_components"][0])
+        ]
         self.assertEqual(a["event_id"], H.validate_event(b)["event_id"])
 
     def test_resource_contract_changes_identity(self):
         a = H.validate_event(base_event())
-        b = H.validate_event(base_event(resource_contract="equal_logical_iterations_N128"))
+        b = H.validate_event(
+            base_event(resource_contract="equal_logical_iterations_N128")
+        )
         self.assertNotEqual(a["event_id"], b["event_id"])
 
     def test_rule_and_top1_events_share_components_not_identity(self):
@@ -176,24 +190,40 @@ class Scoring(unittest.TestCase):
             semantic_consumer="games:V4_rep_vs_V2_frozen32_23",
             candidate_id="N163-R08",
         )
-        e = H.validate_event(base_event(panel=dict(gain=0.05, lower=-0.01, upper=0.1), **kw))
+        e = H.validate_event(
+            base_event(panel=dict(gain=0.05, lower=-0.01, upper=0.1), **kw)
+        )
         self.assertEqual(H.event_score(e)[0], 0.0)
-        e = H.validate_event(base_event(panel=dict(gain=0.05, lower=0.022, upper=0.073), **kw))
+        e = H.validate_event(
+            base_event(panel=dict(gain=0.05, lower=0.022, upper=0.073), **kw)
+        )
         self.assertAlmostEqual(H.event_score(e)[0], 0.022)
 
     def test_one_score_per_contract_is_a_mean(self):
         events = [
-            base_event(comparison=f"repaired hybrid, {family}", panel=dict(gain=g, lower=g - 0.01, upper=g + 0.01))
+            base_event(
+                comparison=f"repaired hybrid, {family}",
+                panel=dict(gain=g, lower=g - 0.01, upper=g + 0.01),
+            )
             for family, g in (("chess", 0.01), ("gomoku", 0.03))
         ]
         ledger, _ = H.admit(events, {"N163-R05"})
         cands = {"N163-R05": dict(lineage=[])}
         H.typed_priorities(cands, dict(candidates={}), ledger)
-        slot = cands["N163-R05"]["namespace_priorities"]["decision"]["typed_regret_difference_rule_minus_last"]
-        self.assertAlmostEqual(slot["equal_logical_iterations_N32"]["empirical_score"], 0.02)
+        slot = cands["N163-R05"]["namespace_priorities"]["decision"][
+            "typed_regret_difference_rule_minus_last"
+        ]
+        self.assertAlmostEqual(
+            slot["equal_logical_iterations_N32"]["empirical_score"], 0.02
+        )
 
     def test_judgments_are_metadata(self):
-        a = H.judgment_metadata({"N163-R05": judged(), "N163-R03": judged(deploy="D3", convergence="converging")})
+        a = H.judgment_metadata(
+            {
+                "N163-R05": judged(),
+                "N163-R03": judged(deploy="D3", convergence="converging"),
+            }
+        )
         self.assertFalse(a["enters_scores"])
         self.assertEqual(a["counts"]["deploy"], {"D0": 1, "D3": 1})
         with self.assertRaises(H.ContractError):
@@ -201,17 +231,32 @@ class Scoring(unittest.TestCase):
         events = [base_event()]
         ledger, _ = H.admit(events, {"N163-R05"})
         w = []
-        for j in (judged(), judged(novelty="N3", significance="S3", deploy="D3", convergence="converged")):
+        for j in (
+            judged(),
+            judged(
+                novelty="N3", significance="S3", deploy="D3", convergence="converged"
+            ),
+        ):
             cands = {"N163-R05": copy.deepcopy(j)}
             H.typed_priorities(cands, dict(candidates={}), ledger)
-            w.append(cands["N163-R05"]["namespace_priorities"]["decision"]["typed_regret_difference_rule_minus_last"])
+            w.append(
+                cands["N163-R05"]["namespace_priorities"]["decision"][
+                    "typed_regret_difference_rule_minus_last"
+                ]
+            )
         self.assertEqual(w[0], w[1])
 
 
 class Registry(unittest.TestCase):
     def test_registry_must_be_stage_prefix(self):
         with self.assertRaises(H.ContractError):
-            H.materialize(dict(candidates={"N163-R01": judged()}), dict(candidates={}), dict(entries=[]), [], "R02")
+            H.materialize(
+                dict(candidates={"N163-R01": judged()}),
+                dict(candidates={}),
+                dict(entries=[]),
+                [],
+                "R02",
+            )
 
     def test_event_of_unadmitted_candidate_is_deferred(self):
         ledger, _ = H.admit([base_event()], {"N163-R01"})
@@ -225,16 +270,24 @@ class ParentPrior(unittest.TestCase):
             candidates={
                 "N162-A": dict(
                     namespace_priorities=dict(
-                        decision=dict(u=dict(c1=dict(log_priority=0.2), c2=dict(log_priority=0.4)))
+                        decision=dict(
+                            u=dict(c1=dict(log_priority=0.2), c2=dict(log_priority=0.4))
+                        )
                     )
                 ),
-                "N162-B": dict(namespace_priorities=dict(decision=dict(u=dict(log_priority=-0.2)))),
+                "N162-B": dict(
+                    namespace_priorities=dict(decision=dict(u=dict(log_priority=-0.2)))
+                ),
                 "N162-C": dict(namespace_priorities=dict(size=dict(u={}))),
             }
         )
-        p = H.compatible_prior(dict(lineage=["N162-A", "N162-B", "N162-C"]), parent, "decision", "u")
+        p = H.compatible_prior(
+            dict(lineage=["N162-A", "N162-B", "N162-C"]), parent, "decision", "u"
+        )
         self.assertAlmostEqual(p["log_prior"], H.PRIOR_FACTOR * (0.3 - 0.2) / 2)
-        self.assertEqual([x["candidate_id"] for x in p["compatible_parents"]], ["N162-A", "N162-B"])
+        self.assertEqual(
+            [x["candidate_id"] for x in p["compatible_parents"]], ["N162-A", "N162-B"]
+        )
         q = H.compatible_prior(dict(lineage=["N162-C"]), parent, "size", "u")
         self.assertEqual(q["log_prior"], 0.0)
         self.assertEqual(q["fallback"], "no_compatible_parent_namespace_zero")

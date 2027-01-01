@@ -10,6 +10,7 @@ Recomputes from v1.2 raw logs and evidence files (read-only):
 - Exact v1.2 M01 AutoSim 36x8 CPU scaling failure (84.36 -> 105.03 us MAE, 42.86% -> 68.25% underprediction)
 - Exact v1.2 C07 CPU instruction delta (-10.37%), 432 CPU & 3,422 GPU parity checks
 """
+
 from __future__ import annotations
 
 import gzip
@@ -49,7 +50,14 @@ def recompute_receipts() -> dict:
     for p in receipts:
         d = json.loads(p.read_text())
         rel = str(p.relative_to(EV12 / "runs/v12conv"))
-        by_attempt[p.parts[-3]].append({"node": p.parts[-2], "status": d.get("status"), "path": rel, "sha256": sha256_file(p)})
+        by_attempt[p.parts[-3]].append(
+            {
+                "node": p.parts[-2],
+                "status": d.get("status"),
+                "path": rel,
+                "sha256": sha256_file(p),
+            }
+        )
         statuses[str(d.get("status"))] += 1
     # Count raw_manifest.sha256 entries across attempt-7
     att7_hashes = 0
@@ -125,7 +133,11 @@ def recompute_c08_p8_latency() -> dict:
                         ref_rtts.append(rtt_ms)
         if cand_rtts:
             arr = np.sort(np.array(cand_rtts, dtype=np.float64))
-            rarr = np.sort(np.array(ref_rtts, dtype=np.float64)) if ref_rtts else np.array([])
+            rarr = (
+                np.sort(np.array(ref_rtts, dtype=np.float64))
+                if ref_rtts
+                else np.array([])
+            )
             n = len(arr)
             p95_idx = int(np.ceil(0.95 * n)) - 1
             strata[sub.name] = {
@@ -143,16 +155,28 @@ def recompute_c08_p8_latency() -> dict:
                 "ref_max_ms": float(rarr[-1]) if len(rarr) else None,
                 "cand_max_detail": cand_max_row,
             }
-            if cand_max_row and (spike is None or cand_max_row["rtt_ms"] > spike["rtt_ms"]):
+            if cand_max_row and (
+                spike is None or cand_max_row["rtt_ms"] > spike["rtt_ms"]
+            ):
                 spike = cand_max_row
 
     # Also read C08 confirm summary if present
-    c08_summary_files = sorted(str(p.relative_to(EV12 / "runs/v12conv/attempt-7/C08")) for p in (EV12 / "runs/v12conv/attempt-7/C08").glob("*.json"))
+    c08_summary_files = sorted(
+        str(p.relative_to(EV12 / "runs/v12conv/attempt-7/C08"))
+        for p in (EV12 / "runs/v12conv/attempt-7/C08").glob("*.json")
+    )
     c08_p8_ev = {}
-    for name in ("p8_report.json", "confirm_report.json", "search_gate.json", "compat.json"):
+    for name in (
+        "p8_report.json",
+        "confirm_report.json",
+        "search_gate.json",
+        "compat.json",
+    ):
         for cand_p in (EV12 / "runs/v12conv/attempt-7/C08").rglob(name):
             try:
-                c08_p8_ev[str(cand_p.relative_to(EV12 / "runs/v12conv/attempt-7/C08"))] = json.loads(cand_p.read_text())
+                c08_p8_ev[
+                    str(cand_p.relative_to(EV12 / "runs/v12conv/attempt-7/C08"))
+                ] = json.loads(cand_p.read_text())
             except Exception:
                 pass
     return {
@@ -166,7 +190,13 @@ def recompute_c08_p8_latency() -> dict:
 def recompute_g01_search() -> dict:
     g01_ev = EV12 / "runs/v12conv/attempt-7/G01"
     out = {}
-    for fname in ("direct14.json", "summary.json", "score5.json", "direct_score5.json", "suites5.json"):
+    for fname in (
+        "direct14.json",
+        "summary.json",
+        "score5.json",
+        "direct_score5.json",
+        "suites5.json",
+    ):
         p = g01_ev / fname
         if p.is_file():
             out[fname] = json.loads(p.read_text())
@@ -242,7 +272,11 @@ def recompute_m01_autosim() -> dict:
                 fp = d / fn
                 if fp.is_file():
                     if fn.endswith(".jsonl"):
-                        res[tag][fn] = [json.loads(l) for l in fp.read_text().splitlines() if l.strip()]
+                        res[tag][fn] = [
+                            json.loads(l)
+                            for l in fp.read_text().splitlines()
+                            if l.strip()
+                        ]
                     else:
                         res[tag][fn] = json.loads(fp.read_text())
     # Recompute exact MAE & underprediction rate from attempt-1/M01/raw/native3/cost.npz or attempt-1/M01/raw/cost.npz
@@ -314,12 +348,28 @@ def recompute_c07_and_a01() -> dict:
 
 def check_thesis_lineage() -> dict:
     readme_15 = sp.check_output(
-        ["git", "-C", str(SRC), "show", "15f3a1986a00d548d3da56dab8233b336e931aee:README.md"], text=True
+        [
+            "git",
+            "-C",
+            str(SRC),
+            "show",
+            "15f3a1986a00d548d3da56dab8233b336e931aee:README.md",
+        ],
+        text=True,
     )
     thesis_72 = sp.check_output(
-        ["git", "-C", str(SRC), "show", "7241ad0cfe1e92f28bd8cded5ad5f9fe7d4b4eab:docs/THESIS.md"], text=True
+        [
+            "git",
+            "-C",
+            str(SRC),
+            "show",
+            "7241ad0cfe1e92f28bd8cded5ad5f9fe7d4b4eab:docs/THESIS.md",
+        ],
+        text=True,
     )
-    theory_now = (SRC / "docs/QUARTZ_THEORY.md").read_text(encoding="utf-8", errors="replace")
+    theory_now = (SRC / "docs/QUARTZ_THEORY.md").read_text(
+        encoding="utf-8", errors="replace"
+    )
     return {
         "initial_readme_commit": "15f3a1986a00d548d3da56dab8233b336e931aee",
         "initial_readme_sha256": hashlib.sha256(readme_15.encode()).hexdigest(),
@@ -330,13 +380,41 @@ def check_thesis_lineage() -> dict:
         "current_quartz_theory_sha256": hashlib.sha256(theory_now.encode()).hexdigest(),
         "current_quartz_theory_bytes": len(theory_now.encode()),
         "milestones": [
-            {"id": "initial_readme", "commit": "15f3a1986a00d548d3da56dab8233b336e931aee", "role": "uncertainty, root risk, adaptive stopping, prior refresh, Rust+self-play"},
-            {"id": "frozen_thesis_P1_P4", "commit": "7241ad0cfe1e92f28bd8cded5ad5f9fe7d4b4eab", "role": "single objective E[dR]/cost, Gomoku7 >=30% nn_evals reduction, O1-O6+VOC tightness, P4 CPU efficiency"},
-            {"id": "games_frozen", "commit": "aa2e1332ad672907ab765244f3516be2a561b5a1", "role": "immutable src/games tree 36d090d84773438951f7cb7b832c2a0d17d426d8"},
-            {"id": "origin165_174", "commit": "d62739947d4f12ec414b863e4608133bcf973ce9", "role": "v1.1.0 API 1.1 production baseline (e02c7736...)"},
-            {"id": "v12_opt_c14_c14r", "commit": "574ea5609386ee738832580b3cb0be3c6c4102de", "role": "retracted C14 Go mismatch repaired in C14R (CPU-only history)"},
-            {"id": "v12_prod_rc", "commit": "2cf67f9b14be72e47a03e8064bb44ad38b49ecad", "role": "v1.2.0 shipped (d39ed07b...); P8 latency tails & learning regression unresolved"},
-            {"id": "v13_plan", "commit": "bc709b47814abe5ee5653310827f9cd37aff75ea", "role": "42-node 50-edge research & production plan"},
+            {
+                "id": "initial_readme",
+                "commit": "15f3a1986a00d548d3da56dab8233b336e931aee",
+                "role": "uncertainty, root risk, adaptive stopping, prior refresh, Rust+self-play",
+            },
+            {
+                "id": "frozen_thesis_P1_P4",
+                "commit": "7241ad0cfe1e92f28bd8cded5ad5f9fe7d4b4eab",
+                "role": "single objective E[dR]/cost, Gomoku7 >=30% nn_evals reduction, O1-O6+VOC tightness, P4 CPU efficiency",
+            },
+            {
+                "id": "games_frozen",
+                "commit": "aa2e1332ad672907ab765244f3516be2a561b5a1",
+                "role": "immutable src/games tree 36d090d84773438951f7cb7b832c2a0d17d426d8",
+            },
+            {
+                "id": "origin165_174",
+                "commit": "d62739947d4f12ec414b863e4608133bcf973ce9",
+                "role": "v1.1.0 API 1.1 production baseline (e02c7736...)",
+            },
+            {
+                "id": "v12_opt_c14_c14r",
+                "commit": "574ea5609386ee738832580b3cb0be3c6c4102de",
+                "role": "retracted C14 Go mismatch repaired in C14R (CPU-only history)",
+            },
+            {
+                "id": "v12_prod_rc",
+                "commit": "2cf67f9b14be72e47a03e8064bb44ad38b49ecad",
+                "role": "v1.2.0 shipped (d39ed07b...); P8 latency tails & learning regression unresolved",
+            },
+            {
+                "id": "v13_plan",
+                "commit": "bc709b47814abe5ee5653310827f9cd37aff75ea",
+                "role": "42-node 50-edge research & production plan",
+            },
         ],
     }
 
@@ -344,7 +422,11 @@ def check_thesis_lineage() -> dict:
 def recompute_v13_history() -> dict:
     """Recompute historical v1.3 journal (159 events) and 97,200 games with explicit defect detection."""
     j_path = RUN / "journal.jsonl"
-    events = [json.loads(l) for l in j_path.read_text(encoding="utf-8").splitlines() if l.strip()]
+    events = [
+        json.loads(l)
+        for l in j_path.read_text(encoding="utf-8").splitlines()
+        if l.strip()
+    ]
     by_state = defaultdict(int)
     by_node = defaultdict(int)
     for ev in events:
@@ -363,12 +445,16 @@ def recompute_v13_history() -> dict:
     strata_summary = {}
     for label, d in completed_strata:
         gp = d / "games.jsonl"
-        n_games = sum(1 for l in gp.read_text(encoding="utf-8").splitlines() if l.strip())
+        n_games = sum(
+            1 for l in gp.read_text(encoding="utf-8").splitlines() if l.strip()
+        )
         total_games += n_games
         sd = json.loads((d / "stratum_done.json").read_text(encoding="utf-8"))
         lc = sd.get("load_check") or {}
         if not lc and label.startswith("G01_k4/"):
-            k4_j = json.loads((RUN / "attempt-4/G01/joint.json").read_text(encoding="utf-8"))
+            k4_j = json.loads(
+                (RUN / "attempt-4/G01/joint.json").read_text(encoding="utf-8")
+            )
             st_key = label.split("/", 1)[1]
             lc = k4_j["strata"][st_key].get("load_check") or {}
         strata_summary[label] = {
@@ -378,7 +464,9 @@ def recompute_v13_history() -> dict:
             "cap_hits": int(sd.get("cap_hits", 0)),
             "load_mode": sd.get("load_mode"),
             "mean_cpu_util_pct": lc.get("mean_cpu_util_pct"),
-            "arena_cores_0_8_mean_cpu_util_pct": lc.get("arena_cores_0_8_mean_cpu_util_pct"),
+            "arena_cores_0_8_mean_cpu_util_pct": lc.get(
+                "arena_cores_0_8_mean_cpu_util_pct"
+            ),
             "load_check_ok": lc.get("ok"),
         }
 
@@ -398,17 +486,30 @@ def recompute_v13_history() -> dict:
                 if rtt_ns > 100_000_000:
                     k9_sh_gt100_rc += 1
                     if len(k9_sh_gt100_samples) < 10:
-                        k9_sh_gt100_samples.append({"r": r.get("r"), "l": r.get("l"), "rtt_ms": rtt_ns / 1e6})
+                        k9_sh_gt100_samples.append(
+                            {"r": r.get("r"), "l": r.get("l"), "rtt_ms": rtt_ns / 1e6}
+                        )
 
     # Check attempt-12/C08 aborted shared load report
     a12_load_p = RUN / "attempt-12/C08/raw/load_Combo171_shared.json"
-    a12_load = json.loads(a12_load_p.read_text(encoding="utf-8")) if a12_load_p.is_file() else {}
+    a12_load = (
+        json.loads(a12_load_p.read_text(encoding="utf-8"))
+        if a12_load_p.is_file()
+        else {}
+    )
     a12_duties = [float(c["duty"]) for c in a12_load.get("cpu", [])]
 
     k4_gen2_cpu = strata_summary["G01_k4/Gen2-174_low"]["mean_cpu_util_pct"]
     k9_c171_cpu = strata_summary["G01_k9/Combo171_low"]["mean_cpu_util_pct"]
     # Also scan k4/k9 games pair replay summary (total unique lanes observed)
-    lanes_seen = sorted({json.loads(l)["lane"] for _, d in completed_strata for l in (d / "games.jsonl").read_text(encoding="utf-8").splitlines()[:200] if l.strip()})
+    lanes_seen = sorted(
+        {
+            json.loads(l)["lane"]
+            for _, d in completed_strata
+            for l in (d / "games.jsonl").read_text(encoding="utf-8").splitlines()[:200]
+            if l.strip()
+        }
+    )
 
     return {
         "historical_journal_path": clean(str(j_path)),
@@ -431,8 +532,10 @@ def recompute_v13_history() -> dict:
             "gpu_issue_rate": (a12_load.get("gpu") or {}).get("issue_rate"),
         },
         "defects_detected": {
-            "k4_gen2_low_cpu_18_40_pct": k4_gen2_cpu is not None and abs(float(k4_gen2_cpu) - 18.40) < 0.05,
-            "k9_combo171_low_cpu_15_66_pct": k9_c171_cpu is not None and abs(float(k9_c171_cpu) - 15.66) < 0.05,
+            "k4_gen2_low_cpu_18_40_pct": k4_gen2_cpu is not None
+            and abs(float(k4_gen2_cpu) - 18.40) < 0.05,
+            "k9_combo171_low_cpu_15_66_pct": k9_c171_cpu is not None
+            and abs(float(k9_c171_cpu) - 15.66) < 0.05,
             "k9_shared_gt100ms_eq_5": k9_sh_gt100_rc == 5,
             "attempt12_c08_duty_below_090": bool(a12_duties) and min(a12_duties) < 0.90,
         },
@@ -442,6 +545,7 @@ def recompute_v13_history() -> dict:
 
 def main() -> int:
     import argparse
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--attempt", type=int, default=2)
     args = parser.parse_args()
@@ -454,7 +558,9 @@ def main() -> int:
         raise FileExistsError(f"Refusing to overwrite existing attempt dir: {out_dir}")
     out_dir.mkdir(parents=True, exist_ok=False)
 
-    head = sp.check_output(["git", "-C", str(SRC), "rev-parse", "HEAD"], text=True).strip()
+    head = sp.check_output(
+        ["git", "-C", str(SRC), "rev-parse", "HEAD"], text=True
+    ).strip()
     receipts = recompute_receipts()
     c08 = recompute_c08_p8_latency()
     g01 = recompute_g01_search()
@@ -465,9 +571,16 @@ def main() -> int:
     v13_hist = recompute_v13_history()
 
     if not all(v13_hist["defects_detected"].values()):
-        raise RuntimeError(f"N01 failed to detect required historical defects: {v13_hist['defects_detected']}")
-    if v13_hist["completed_strata_games_total"] != 97200 or v13_hist["historical_journal_events"] != 159:
-        raise RuntimeError(f"N01 count mismatch: games={v13_hist['completed_strata_games_total']}, events={v13_hist['historical_journal_events']}")
+        raise RuntimeError(
+            f"N01 failed to detect required historical defects: {v13_hist['defects_detected']}"
+        )
+    if (
+        v13_hist["completed_strata_games_total"] != 97200
+        or v13_hist["historical_journal_events"] != 159
+    ):
+        raise RuntimeError(
+            f"N01 count mismatch: games={v13_hist['completed_strata_games_total']}, events={v13_hist['historical_journal_events']}"
+        )
 
     spike = c08["worst_spike"]
     baseline = {
@@ -493,17 +606,36 @@ def main() -> int:
         "elapsed_s": round(time.time() - t0, 3),
     }
 
-    baseline_text = json.dumps(baseline, indent=2, sort_keys=True, allow_nan=False) + "\n"
+    baseline_text = (
+        json.dumps(baseline, indent=2, sort_keys=True, allow_nan=False) + "\n"
+    )
     if HOME in baseline_text:
         baseline_text = baseline_text.replace(HOME, "~")
     (out_dir / "baseline.json").write_text(baseline_text, encoding="utf-8")
     (out_dir / "commands.jsonl").write_text(
-        json.dumps({"label": "n01_baseline_recompute", "argv": ["./venv/bin/python", "-B", "tools/v13/n01_baseline.py", "--attempt", str(attempt)], "rc": 0, "elapsed_s": baseline["elapsed_s"], "ts_utc": baseline["ts_utc"], "baseline_sha256": sha256_file(out_dir / "baseline.json")}) + "\n",
+        json.dumps(
+            {
+                "label": "n01_baseline_recompute",
+                "argv": [
+                    "./venv/bin/python",
+                    "-B",
+                    "tools/v13/n01_baseline.py",
+                    "--attempt",
+                    str(attempt),
+                ],
+                "rc": 0,
+                "elapsed_s": baseline["elapsed_s"],
+                "ts_utc": baseline["ts_utc"],
+                "baseline_sha256": sha256_file(out_dir / "baseline.json"),
+            }
+        )
+        + "\n",
         encoding="utf-8",
     )
     spike_str = (
         f"i={spike['i']} {spike['lane']} rtt={spike['rtt_ms']:.3f}ms prefetch0={spike['prefetch0_ms']:.3f}ms"
-        if spike else "NOT FOUND"
+        if spike
+        else "NOT FOUND"
     )
     m01_str = json.dumps(m01.get("recomputed_36x8_cpu", {}))
     (out_dir / "drift.md").write_text(
@@ -520,29 +652,38 @@ def main() -> int:
         encoding="utf-8",
     )
     (out_dir / "node_review.json").write_text(
-        json.dumps({
-            "node": "N01",
-            "source": head,
-            "P0": [],
-            "P1": [],
-            "independent_check": True,
-            "result": "VERIFIED",
-            "command_evidence": "commands.jsonl",
-            "scope": "Raw audit recomputation of v1.2.0 and historical v1.3.0 artifacts only; zero approval transferred from historical DONE.",
-        }, indent=2) + "\n",
+        json.dumps(
+            {
+                "node": "N01",
+                "source": head,
+                "P0": [],
+                "P1": [],
+                "independent_check": True,
+                "result": "VERIFIED",
+                "command_evidence": "commands.jsonl",
+                "scope": "Raw audit recomputation of v1.2.0 and historical v1.3.0 artifacts only; zero approval transferred from historical DONE.",
+            },
+            indent=2,
+        )
+        + "\n",
         encoding="utf-8",
     )
-    print(json.dumps({
-        "ok": True,
-        "attempt": attempt,
-        "receipts": receipts["total_receipts"],
-        "att7_hashes": receipts["attempt7_raw_manifest_hashes"],
-        "v13_events": v13_hist["historical_journal_events"],
-        "v13_games": v13_hist["completed_strata_games_total"],
-        "defects": v13_hist["defects_detected"],
-        "spike": spike_str,
-        "m01": m01.get("recomputed_36x8_cpu"),
-    }, indent=2))
+    print(
+        json.dumps(
+            {
+                "ok": True,
+                "attempt": attempt,
+                "receipts": receipts["total_receipts"],
+                "att7_hashes": receipts["attempt7_raw_manifest_hashes"],
+                "v13_events": v13_hist["historical_journal_events"],
+                "v13_games": v13_hist["completed_strata_games_total"],
+                "defects": v13_hist["defects_detected"],
+                "spike": spike_str,
+                "m01": m01.get("recomputed_36x8_cpu"),
+            },
+            indent=2,
+        )
+    )
     return 0
 
 

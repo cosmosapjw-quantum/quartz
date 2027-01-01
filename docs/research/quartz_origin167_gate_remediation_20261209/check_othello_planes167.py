@@ -1,4 +1,5 @@
 """Compare the diagnostic input byte-for-byte against the production Rust encoder."""
+
 import hashlib
 import json
 import random
@@ -31,7 +32,12 @@ def verify():
                 raise ValueError("expected four contiguous float32 planes")
             if item["ply"] != placements:
                 raise ValueError("placement count changed on a pass")
-            if not moves and planes.reshape(4, 64).sum(axis=1).tolist() != [2, 2, 4, 64]:
+            if not moves and planes.reshape(4, 64).sum(axis=1).tolist() != [
+                2,
+                2,
+                4,
+                64,
+            ]:
                 raise ValueError("initial Othello8 planes differ")
             expected.append(planes.astype("<f4", copy=False).tobytes())
             side_counts[state.current_player()] += 1
@@ -45,16 +51,28 @@ def verify():
     source = Path(__file__).with_name("othello_oracle") / "planes.rs"
     with tempfile.TemporaryDirectory() as tmp:
         binary = Path(tmp) / "planes"
-        subprocess.run(["rustc", "--edition=2021", "-Awarnings", "-O", source, "-o", binary], check=True)
-        raw = subprocess.check_output([binary], input=("\n".join(games) + "\n").encode())
+        subprocess.run(
+            ["rustc", "--edition=2021", "-Awarnings", "-O", source, "-o", binary],
+            check=True,
+        )
+        raw = subprocess.check_output(
+            [binary], input=("\n".join(games) + "\n").encode()
+        )
     if len(raw) != len(expected) * 1024:
         raise ValueError("Rust encoder returned the wrong number of plane bytes")
     for idx, record in enumerate(expected):
         if raw[idx * 1024 : (idx + 1) * 1024] != record:
             raise ValueError(f"Rust/OpenSpiel bitwise plane mismatch at position {idx}")
-    return {"seed": 167, "games": len(games), "positions": len(expected), "by_side": side_counts,
-            "passes": pass_count, "plane_bytes": len(raw), "mismatches": 0,
-            "planes_sha256": hashlib.sha256(raw).hexdigest()}
+    return {
+        "seed": 167,
+        "games": len(games),
+        "positions": len(expected),
+        "by_side": side_counts,
+        "passes": pass_count,
+        "plane_bytes": len(raw),
+        "mismatches": 0,
+        "planes_sha256": hashlib.sha256(raw).hexdigest(),
+    }
 
 
 if __name__ == "__main__":

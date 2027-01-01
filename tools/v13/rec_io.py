@@ -7,6 +7,7 @@ Provides:
   with `$HOME` sanitized to `~` and strict zero-byte / symlink rejection.
 - `run_cmd` logging exact command invocations and SHA-256 digests without empty log files.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -21,7 +22,11 @@ HOME = str(Path.home())
 SRC = Path(__file__).resolve().parents[2]
 RUN = Path(HOME) / "quantum/research/quartz_v13_20261220_run"
 EVIDENCE = Path(HOME) / "quantum/research/quartz_v13_recovery_evidence_20261229"
-HDD_WORK = Path(os.environ.get("QUARTZ_HDD_WORK", "/media/cosmosapjw/backup/quartz_v13_recovery_20261229"))
+HDD_WORK = Path(
+    os.environ.get(
+        "QUARTZ_HDD_WORK", "/media/cosmosapjw/backup/quartz_v13_recovery_20261229"
+    )
+)
 HDD_TMP = HDD_WORK / "tmp"
 HDD_RAW = HDD_WORK / "raw"
 HDD_BACKUPS = HDD_WORK / "backups"
@@ -62,10 +67,14 @@ def sha256_file(path: Path) -> str:
 
 
 def git_head(repo: Path = SRC) -> str:
-    return sp.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip()
+    return sp.check_output(
+        ["git", "-C", str(repo), "rev-parse", "HEAD"], text=True
+    ).strip()
 
 
-def next_free_attempt(node: str, min_attempt: int = 1, run_dir: Path = RUN, ev_dir: Path = EVIDENCE) -> int:
+def next_free_attempt(
+    node: str, min_attempt: int = 1, run_dir: Path = RUN, ev_dir: Path = EVIDENCE
+) -> int:
     used = []
     for base in (run_dir, ev_dir / "runs/v13"):
         if base.is_dir():
@@ -178,12 +187,21 @@ def write_receipt(
         drift_txt = f"# {node} Drift Audit (attempt-{attempt})\n\n- Result: {result}.\n"
     (out_dir / "drift.md").write_text(drift_txt, encoding="utf-8")
     if not commands:
-        commands = [{"label": node.lower(), "argv": [node], "rc": 0, "ts_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}]
+        commands = [
+            {
+                "label": node.lower(),
+                "argv": [node],
+                "rc": 0,
+                "ts_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            }
+        ]
     cmd_lines = []
     for c in commands:
         c2 = clean_str(dict(c))
         cmd_lines.append(json.dumps(c2, sort_keys=True))
-    (out_dir / "commands.jsonl").write_text("\n".join(cmd_lines) + "\n", encoding="utf-8")
+    (out_dir / "commands.jsonl").write_text(
+        "\n".join(cmd_lines) + "\n", encoding="utf-8"
+    )
     review = {
         "node": node,
         "source": head,
@@ -194,7 +212,9 @@ def write_receipt(
         "command_evidence": "commands.jsonl",
         "scope": scope.replace(HOME, "~"),
     }
-    (out_dir / "node_review.json").write_text(json.dumps(review, indent=2) + "\n", encoding="utf-8")
+    (out_dir / "node_review.json").write_text(
+        json.dumps(review, indent=2) + "\n", encoding="utf-8"
+    )
     # Also write audit.json for legacy C09/downstream compatibility
     audit = {
         "node": node,
@@ -205,7 +225,9 @@ def write_receipt(
         "p1_findings": 0,
         **(clean_str(extra_audit) if extra_audit else {}),
     }
-    (out_dir / "audit.json").write_text(json.dumps(audit, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    (out_dir / "audit.json").write_text(
+        json.dumps(audit, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
     # Final guard: forbid empty files and symlinks inside receipt dir
     for p in sorted(out_dir.rglob("*")):
         if p.is_symlink():

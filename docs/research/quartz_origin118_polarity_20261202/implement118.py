@@ -1,9 +1,23 @@
 from pathlib import Path
-def edit(p,a,b):
- p=Path(p);s=p.read_text();assert s.count(a)==1,(p,a[:80],s.count(a));p.write_text(s.replace(a,b))
-p="src/mcts/proof111.rs"
-edit(p,"pub struct LocalProofWork117 {\n    pub queries: u32,","pub struct LocalProofWork117 {\n    pub queries: u32,\n    pub classification_window_visits:u64,\n    pub forced_skips:u64,\n    pub ordering_candidates:u64,")
-edit(p,"/// Unsupported game/rule/terminal returns None to the original generic path.",'''// Origin118: the exact same leaf predicate, with incremental window classes.
+
+
+def edit(p, a, b):
+    p = Path(p)
+    s = p.read_text()
+    assert s.count(a) == 1, (p, a[:80], s.count(a))
+    p.write_text(s.replace(a, b))
+
+
+p = "src/mcts/proof111.rs"
+edit(
+    p,
+    "pub struct LocalProofWork117 {\n    pub queries: u32,",
+    "pub struct LocalProofWork117 {\n    pub queries: u32,\n    pub classification_window_visits:u64,\n    pub forced_skips:u64,\n    pub ordering_candidates:u64,",
+)
+edit(
+    p,
+    "/// Unsupported game/rule/terminal returns None to the original generic path.",
+    """// Origin118: the exact same leaf predicate, with incremental window classes.
 fn goal_leaf118(a:u64,b:u64,c:&Classes,cap:u32,w:&mut LocalProofWork117)->Option<Option<i8>>{
     if w.queries>=cap{return None;}
     w.queries+=1;
@@ -67,8 +81,12 @@ pub(crate) fn local_goal118(a:u64,b:u64,goal:i8,depth:u8,cap:u32)->(Option<i8>,L
     (if yes{Some(goal)}else{None},w)
 }
 
-/// Unsupported game/rule/terminal returns None to the original generic path.''')
-edit(p,"    #[test]\n    fn origin117_local_proof_bounds()",'''    #[test]
+/// Unsupported game/rule/terminal returns None to the original generic path.""",
+)
+edit(
+    p,
+    "    #[test]\n    fn origin117_local_proof_bounds()",
+    """    #[test]
     fn origin118_goal_polarity_bounds(){
         let mut rng=rand::rngs::StdRng::seed_from_u64(118);
         for _ in 0..256{
@@ -93,22 +111,60 @@ edit(p,"    #[test]\n    fn origin117_local_proof_bounds()",'''    #[test]
         }
     }
     #[test]
-    fn origin117_local_proof_bounds()''')
-p="src/mcts/adaptive117.rs"
-edit(p,"kind: if f & (1 << 25) != 0 {","""kind: if f&(1<<30)!=0{
+    fn origin117_local_proof_bounds()""",
+)
+p = "src/mcts/adaptive117.rs"
+edit(
+    p,
+    "kind: if f & (1 << 25) != 0 {",
+    """kind: if f&(1<<30)!=0{
                 if f&(1<<25)!=0{4}else if f&(1<<27)!=0{5}else{6}
-            }else if f & (1 << 25) != 0 {""")
-edit(p,"    pub value: Option<i8>,","    pub value: Option<i8>,\n    pub goal118:Option<i8>,")
-edit(p,"    pub proofs: Vec<Branch>,","    pub proofs: Vec<Branch>,\n    pub polarity118:Option<u32>,")
-edit(p,"        3 => {\n            if available[3] {","        3..=6 => {\n            if available[3] {")
-edit(p,"        proofs: Vec::new(),","        proofs: Vec::new(),\n        polarity118:if policy.kind>=4{Some(policy.kind)}else{None},")
-edit(p,"        for &i in &self.candidates {","        for (j,&i) in self.candidates.iter().enumerate() {")
-edit(p,"            let (v, work) = proof111::local_proof117(b, a | (1 << m), 2, 64);","""            let goal118=self.polarity118.map(|p|if p==4||(p==6&&j==1){-1}else{1});
+            }else if f & (1 << 25) != 0 {""",
+)
+edit(
+    p,
+    "    pub value: Option<i8>,",
+    "    pub value: Option<i8>,\n    pub goal118:Option<i8>,",
+)
+edit(
+    p,
+    "    pub proofs: Vec<Branch>,",
+    "    pub proofs: Vec<Branch>,\n    pub polarity118:Option<u32>,",
+)
+edit(
+    p,
+    "        3 => {\n            if available[3] {",
+    "        3..=6 => {\n            if available[3] {",
+)
+edit(
+    p,
+    "        proofs: Vec::new(),",
+    "        proofs: Vec::new(),\n        polarity118:if policy.kind>=4{Some(policy.kind)}else{None},",
+)
+edit(
+    p,
+    "        for &i in &self.candidates {",
+    "        for (j,&i) in self.candidates.iter().enumerate() {",
+)
+edit(
+    p,
+    "            let (v, work) = proof111::local_proof117(b, a | (1 << m), 2, 64);",
+    """            let goal118=self.polarity118.map(|p|if p==4||(p==6&&j==1){-1}else{1});
             let(v,work)=if let Some(goal)=goal118{
                 proof111::local_goal118(b,a|(1<<m),goal,3,64)
-            }else{proof111::local_proof117(b,a|(1<<m),2,64)};""")
-edit(p,"                value,\n                work,","                value,\n                goal118,\n                work,")
-p="scripts/p2/p2bench.py"
-base=540057623+1073741824
-flags={"V118":base+33554432,"R118":base+134217728,"X118":base+268435456}
-edit(p,'    "A117": {"meta_cert": 808493079},','    "A117": {"meta_cert": 808493079},\n'+'\n'.join(f'    "{k}": {{"meta_cert": {v}}},' for k,v in flags.items()))
+            }else{proof111::local_proof117(b,a|(1<<m),2,64)};""",
+)
+edit(
+    p,
+    "                value,\n                work,",
+    "                value,\n                goal118,\n                work,",
+)
+p = "scripts/p2/p2bench.py"
+base = 540057623 + 1073741824
+flags = {"V118": base + 33554432, "R118": base + 134217728, "X118": base + 268435456}
+edit(
+    p,
+    '    "A117": {"meta_cert": 808493079},',
+    '    "A117": {"meta_cert": 808493079},\n'
+    + "\n".join(f'    "{k}": {{"meta_cert": {v}}},' for k, v in flags.items()),
+)

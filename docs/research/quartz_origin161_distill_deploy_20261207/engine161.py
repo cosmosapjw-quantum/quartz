@@ -10,6 +10,7 @@ caller select the native executable and its environment switches, and keeps the
 width-general QZ139MLP identity check. Origin159 data, models and binaries are read from the
 completed Origin159 run directory and never written. Importing this module runs no experiment.
 """
+
 from pathlib import Path
 import hashlib
 import json
@@ -18,7 +19,12 @@ import struct
 import sys
 import time
 
-for _key in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+for _key in (
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+):
     os.environ[_key] = "1"
 
 D = Path(__file__).resolve().parent
@@ -38,7 +44,7 @@ BINARY160_SHA = "fc33e4a10cd052a27d3e091310e0fa082a122a708bee72b7a462b0b677c6e1b
 BINARY161 = RUN / "native161/mcts_demo161"
 OUT160 = RUN160 / "learning160"
 OUT159 = RUN159 / "learning159"
-WIDTHS = (2, 4, 8, 16, 32, 64, 128)   # Origin159 family plus the Origin161 upward widths
+WIDTHS = (2, 4, 8, 16, 32, 64, 128)  # Origin159 family plus the Origin161 upward widths
 D_IN = 256
 ARM_FRESH = "cpu_fresh156"
 ARM_MEMORY = "cpu_memory156"
@@ -70,7 +76,9 @@ def write(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_name(path.name + ".partial")
     with temporary.open("w") as stream:
-        stream.write(json.dumps(value, sort_keys=True, indent=1, allow_nan=False) + "\n")
+        stream.write(
+            json.dumps(value, sort_keys=True, indent=1, allow_nan=False) + "\n"
+        )
         stream.flush()
         os.fsync(stream.fileno())
     os.replace(temporary, path)
@@ -102,13 +110,23 @@ def model_identity(path):
     if len(raw) < 20 or raw[:8] != b"QZ139MLP":
         raise L.ContractError("invalid SmallNet header")
     dim, hidden, actions = struct.unpack("<III", raw[8:20])
-    if dim != D_IN or hidden not in WIDTHS or len(raw) != 20 + 4 * parameter_count(hidden, actions):
+    if (
+        dim != D_IN
+        or hidden not in WIDTHS
+        or len(raw) != 20 + 4 * parameter_count(hidden, actions)
+    ):
         raise L.ContractError("invalid SmallNet shape or byte count")
     digest = hashlib.sha256(raw).hexdigest()
     if digest not in _DIGESTS:
         _DIGESTS[digest] = L.fnv1a64(raw)
-    return dict(path=str(path), sha256=digest, bytes=len(raw), native_digest=_DIGESTS[digest],
-                n_actions=actions, hidden=hidden)
+    return dict(
+        path=str(path),
+        sha256=digest,
+        bytes=len(raw),
+        native_digest=_DIGESTS[digest],
+        n_actions=actions,
+        hidden=hidden,
+    )
 
 
 def model_identity152(path):
@@ -117,7 +135,9 @@ def model_identity152(path):
     return value
 
 
-L.model_identity = model_identity152   # declared Origin159 override; width recorded separately
+L.model_identity = (
+    model_identity152  # declared Origin159 override; width recorded separately
+)
 _BOUND = {}
 _EVENT152 = L.event
 
@@ -131,9 +151,11 @@ def protocol_log(mode):
     if mode == "full":
         L.event = _EVENT152
     elif mode == "lifetime":
+
         def lifetime_only(path, obj):
             if obj.get("event") in ("spawn", "exit", "timeout"):
                 _EVENT152(path, obj)
+
         L.event = lifetime_only
     else:
         raise ValueError("unknown protocol log mode")
@@ -153,19 +175,33 @@ def bind_binary(path, digest=None, kernel=None, profile=False, extra_env=None):
     R0.BINARY = path
     L.BINARY = path
     L.Native.__init__.__defaults__ = (path, None, 60)
-    for key in [k for k in L.ENV if k.startswith(("QUARTZ159_", "QUARTZ160_", "QUARTZ161_")) or k == "GLIBC_TUNABLES"]:
+    for key in [
+        k
+        for k in L.ENV
+        if k.startswith(("QUARTZ159_", "QUARTZ160_", "QUARTZ161_"))
+        or k == "GLIBC_TUNABLES"
+    ]:
         L.ENV.pop(key, None)
     if kernel is not None:
         L.ENV["QUARTZ159_EVAL"] = kernel
     if profile:
         L.ENV["QUARTZ159_EVAL_PROFILE"] = "1"
     for key, value in (extra_env or {}).items():
-        if not (key.startswith(("QUARTZ160_", "QUARTZ161_")) or key == "GLIBC_TUNABLES"):
-            raise ValueError("extra_env accepts QUARTZ160_*, QUARTZ161_* and GLIBC_TUNABLES only")
+        if not (
+            key.startswith(("QUARTZ160_", "QUARTZ161_")) or key == "GLIBC_TUNABLES"
+        ):
+            raise ValueError(
+                "extra_env accepts QUARTZ160_*, QUARTZ161_* and GLIBC_TUNABLES only"
+            )
         L.ENV[key] = str(value)
     _BOUND.clear()
-    _BOUND.update(path=str(path), sha256=actual, kernel=kernel or "reference_default", profile=bool(profile),
-                  extra_env=dict(sorted((extra_env or {}).items())))
+    _BOUND.update(
+        path=str(path),
+        sha256=actual,
+        kernel=kernel or "reference_default",
+        profile=bool(profile),
+        extra_env=dict(sorted((extra_env or {}).items())),
+    )
     return dict(_BOUND)
 
 
@@ -176,35 +212,75 @@ class Native(R0.Native):
         if not _BOUND:
             raise ValueError("bind_binary() must be called first")
         super().__init__(log, timeout)
-        if Path(os.readlink(f"/proc/{self.p.pid}/exe")).resolve() != Path(_BOUND["path"]).resolve():
+        if (
+            Path(os.readlink(f"/proc/{self.p.pid}/exe")).resolve()
+            != Path(_BOUND["path"]).resolve()
+        ):
             self.close()
             raise ValueError("actual consumer launched a different binary")
 
     def fixed(self, model, iterations, sd, scores=False, arm=ARM_FRESH):
         """Search with an exact logical-iteration budget and an unreachable CPU limit."""
-        return self.search(arm, model, int(iterations), int(sd), resource="fixed_logical",
-                           include_scores=scores, logical_limit=int(iterations), physical_cap=4096)
+        return self.search(
+            arm,
+            model,
+            int(iterations),
+            int(sd),
+            resource="fixed_logical",
+            include_scores=scores,
+            logical_limit=int(iterations),
+            physical_cap=4096,
+        )
 
-    def physical(self, model, evaluations, sd, scores=False, arm=ARM_FRESH, logical_limit=8192):
+    def physical(
+        self, model, evaluations, sd, scores=False, arm=ARM_FRESH, logical_limit=8192
+    ):
         """Search limited by newly paid evaluator calls; cached evaluations are not charged."""
-        return self.search(arm, model, int(logical_limit), int(sd), resource="fixed_logical",
-                           include_scores=scores, logical_limit=int(logical_limit),
-                           physical_cap=int(evaluations))
+        return self.search(
+            arm,
+            model,
+            int(logical_limit),
+            int(sd),
+            resource="fixed_logical",
+            include_scores=scores,
+            logical_limit=int(logical_limit),
+            physical_cap=int(evaluations),
+        )
 
     def forget(self):
         """Drop the in-memory request/response history of a long bulk session."""
         self.operations.clear()
 
-    def cpu(self, model, budget_ns, sd, scores=False, arm=ARM_FRESH, logical_limit=8192):
+    def cpu(
+        self, model, budget_ns, sd, scores=False, arm=ARM_FRESH, logical_limit=8192
+    ):
         """Search with a whole-operation CPU budget; logical limit is a safety cap only."""
-        return self.search(arm, model, 4096, int(sd), resource="cpu", include_scores=scores,
-                           cpu_budget_ns=int(budget_ns), logical_limit=int(logical_limit), physical_cap=4096)
+        return self.search(
+            arm,
+            model,
+            4096,
+            int(sd),
+            resource="cpu",
+            include_scores=scores,
+            cpu_budget_ns=int(budget_ns),
+            logical_limit=int(logical_limit),
+            physical_cap=4096,
+        )
 
 
 _VALIDATE156 = Native.search.__globals__["validate_search"]
 
 
-def validate_search160(state, response, arm, identity, physical_cap, logical_limit, budget, include_scores=False):
+def validate_search160(
+    state,
+    response,
+    arm,
+    identity,
+    physical_cap,
+    logical_limit,
+    budget,
+    include_scores=False,
+):
     """Inherited validator; under the Origin160 root-minimum contract two rules change by design.
 
     With QUARTZ160_ROOT_MINIMUM=1 a non-terminal search completes at least one simulation, so
@@ -215,19 +291,46 @@ def validate_search160(state, response, arm, identity, physical_cap, logical_lim
     """
     r = response["search"]
     if not r.get("root_minimum_contract"):
-        return _VALIDATE156(state, response, arm, identity, physical_cap, logical_limit, budget, include_scores)
+        return _VALIDATE156(
+            state,
+            response,
+            arm,
+            identity,
+            physical_cap,
+            logical_limit,
+            budget,
+            include_scores,
+        )
     if state["terminal"]:
         raise L.ContractError("root-minimum receipt on a terminal state")
-    if r["iterations"] < 1 or r["stop_reason"] == "cpu_budget_root_minimum" or r["cpu_exhausted_before_simulation"]:
+    if (
+        r["iterations"] < 1
+        or r["stop_reason"] == "cpu_budget_root_minimum"
+        or r["cpu_exhausted_before_simulation"]
+    ):
         raise L.ContractError("root-minimum contract violated")
     # The inherited rule overrun <= final quantum becomes overrun <= final quantum + entry excess:
     # the inherited validator is applied to a copy whose quantum fields carry the excess.
     excess = max(0, r["initialization_cpu_ns"] - budget)
     patched = dict(response)
-    patched["search"] = dict(r, final_completed_quantum_cpu_ns=r["final_completed_quantum_cpu_ns"] + excess,
-                             max_completed_quantum_cpu_ns=max(r["max_completed_quantum_cpu_ns"],
-                                                              r["final_completed_quantum_cpu_ns"] + excess))
-    _VALIDATE156(state, patched, arm, identity, physical_cap, logical_limit, budget, include_scores)
+    patched["search"] = dict(
+        r,
+        final_completed_quantum_cpu_ns=r["final_completed_quantum_cpu_ns"] + excess,
+        max_completed_quantum_cpu_ns=max(
+            r["max_completed_quantum_cpu_ns"],
+            r["final_completed_quantum_cpu_ns"] + excess,
+        ),
+    )
+    _VALIDATE156(
+        state,
+        patched,
+        arm,
+        identity,
+        physical_cap,
+        logical_limit,
+        budget,
+        include_scores,
+    )
     return r
 
 
@@ -237,14 +340,19 @@ Native.search.__globals__["validate_search"] = validate_search160
 def invocation_cost(function):
     """Whole-command CPU: this process plus all waited children, measured once."""
     import resource
+
     def total():
         own = resource.getrusage(resource.RUSAGE_SELF)
         kids = resource.getrusage(resource.RUSAGE_CHILDREN)
         return own.ru_utime + own.ru_stime + kids.ru_utime + kids.ru_stime
+
     cpu0, wall0 = total(), time.perf_counter()
     value = function()
-    return value, dict(whole_command_cpu_s=total() - cpu0, wall_s=time.perf_counter() - wall0,
-                       boundary="RUSAGE_SELF+RUSAGE_CHILDREN; nested clocks are subsets")
+    return value, dict(
+        whole_command_cpu_s=total() - cpu0,
+        wall_s=time.perf_counter() - wall0,
+        boundary="RUSAGE_SELF+RUSAGE_CHILDREN; nested clocks are subsets",
+    )
 
 
 def minor_faults(pid):

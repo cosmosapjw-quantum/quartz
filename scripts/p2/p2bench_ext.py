@@ -25,6 +25,7 @@ The hook sizes the policy from the halt mode, which is ``u32::MAX`` for
 commit ``fda4adf3``).  The recorded manifest hash is the FIX@n hash with
 ``+policy:<name>+min_total:<m>`` appended.
 """
+
 from __future__ import annotations
 
 import os
@@ -61,7 +62,9 @@ class PolicySide(pb.Side):
             super().__init__(spec, model_id)
         finally:
             pb.RUST_BINARY = saved
-        self.manifest_hash = f"{self.manifest_hash}+policy:{policy}+min_total:{min_total}"
+        self.manifest_hash = (
+            f"{self.manifest_hash}+policy:{policy}+min_total:{min_total}"
+        )
 
 
 pb.Side = PolicySide
@@ -70,7 +73,11 @@ pb.Side = PolicySide
 # Quartz" comparison: A2 legacy + prior refresh, A3 theory base (GatedRefresh,
 # root-only shaping), A4 theory + prior refresh.  Built by the same constructor
 # path as A1, only the anchor id differs.
-ANCHOR_ARMS = {"A2": "A2_legacy_krefresh", "A3": "A3_theory_base", "A4": "A4_theory_krefresh"}
+ANCHOR_ARMS = {
+    "A2": "A2_legacy_krefresh",
+    "A3": "A3_theory_base",
+    "A4": "A4_theory_krefresh",
+}
 for _base in ANCHOR_ARMS:
     pb.ARM_BASES[_base] = {}
 _orig_arm_cfg = pb.arm_cfg
@@ -84,7 +91,9 @@ def arm_cfg(spec, model_path):
     from quartz.eval_runtime_profile import load_eval_runtime_overrides_from_model
 
     base_cfg, device = cs.build_base_cfg("gomoku7", "cpu", iters_override=iters)
-    cand = [c for c in cs.build_anchor_candidates(base_cfg) if c["id"] == ANCHOR_ARMS[base]][0]
+    cand = [
+        c for c in cs.build_anchor_candidates(base_cfg) if c["id"] == ANCHOR_ARMS[base]
+    ][0]
     cfg = cs.apply_runtime_overrides(base_cfg, cand["overrides"])
     cfg.update(load_eval_runtime_overrides_from_model(model_path, str(device)))
     cfg["iters"] = int(iters)

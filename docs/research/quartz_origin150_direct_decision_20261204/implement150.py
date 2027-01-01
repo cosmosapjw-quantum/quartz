@@ -1,57 +1,115 @@
 from checkpoint150 import *
-def rep(s,a,b,n=1):
- assert s.count(a)==n,(a[:140],s.count(a),n);return s.replace(a,b)
+
+
+def rep(s, a, b, n=1):
+    assert s.count(a) == n, (a[:140], s.count(a), n)
+    return s.replace(a, b)
+
+
 # Apply only to the isolated new branch. Retain the original 149 CLI and defaults.
-s=git("show",BASE+":src/mcts/hetero149.rs")+"\n"
+s = git("show", BASE + ":src/mcts/hetero149.rs") + "\n"
 # Preserve the actual observed RED test from C04.
-red=(ROOT/"src/mcts/hetero149.rs").read_text()
-i=red.index("    #[test]\n    fn hetero150_lean_contract");j=red.index("    #[test]\n    fn hetero149_legacy_count",i)
-test=red[i:j]
-i=s.index("    #[test]\n    fn hetero149_legacy_count");s=s[:i]+test+s[i:]
-a=s.index("fn interior144<G:");b=s.index("struct ExpansionView",a)
-f=s[a:b];f=rep(f,"fn interior144<G: GameState>(","fn interior_impl150<G: GameState>(")
-f=rep(f,"    facts: &[Fact<G::Move>],\n) -> Value {","    facts: &[Fact<G::Move>],\n    emit:bool,\n) -> Value {")
-f=rep(f,"    let mut rows = vec![];","    let mut rows = vec![];\n    let mut accepted=0usize;")
-f=rep(f,"if rows.len() >= 4","if accepted >= 4")
-f=rep(f,"            ids.push(state.move_to_idx(m));","            if emit{ids.push(state.move_to_idx(m));}")
-f=rep(f,"        let ns = legal","        let ns = legal")
+red = (ROOT / "src/mcts/hetero149.rs").read_text()
+i = red.index("    #[test]\n    fn hetero150_lean_contract")
+j = red.index("    #[test]\n    fn hetero149_legacy_count", i)
+test = red[i:j]
+i = s.index("    #[test]\n    fn hetero149_legacy_count")
+s = s[:i] + test + s[i:]
+a = s.index("fn interior144<G:")
+b = s.index("struct ExpansionView", a)
+f = s[a:b]
+f = rep(f, "fn interior144<G: GameState>(", "fn interior_impl150<G: GameState>(")
+f = rep(
+    f,
+    "    facts: &[Fact<G::Move>],\n) -> Value {",
+    "    facts: &[Fact<G::Move>],\n    emit:bool,\n) -> Value {",
+)
+f = rep(
+    f,
+    "    let mut rows = vec![];",
+    "    let mut rows = vec![];\n    let mut accepted=0usize;",
+)
+f = rep(f, "if rows.len() >= 4", "if accepted >= 4")
+f = rep(
+    f,
+    "            ids.push(state.move_to_idx(m));",
+    "            if emit{ids.push(state.move_to_idx(m));}",
+)
+f = rep(f, "        let ns = legal", "        let ns = legal")
 # Count-only path uses identical legality/visit criteria without materializing vectors/features.
-f=rep(f,"        let ns = legal\n",'''        if !emit{
+f = rep(
+    f,
+    "        let ns = legal\n",
+    """        if !emit{
             let sum:u32=legal.iter().map(|m|map[m].n.load(Ordering::Relaxed)).sum();
             if sum==0{missing_visits+=1;skipped+=1;continue;}
             accepted+=1;continue;
         }
         let ns = legal
-''')
-f=rep(f,"        let qs = legal","        accepted+=1;\n        let qs = legal")
-f=rep(f,'    json!({"rows":rows,','    if !emit{return json!({"count":accepted,"examined":examined,"skipped":skipped,"missing_node":missing_node,"missing_visits":missing_visits,"mismatched_legal":mismatched_legal});}\n    assert_eq!(accepted,rows.len());\n    json!({"rows":rows,')
-s=s[:a]+'''fn interior144<G:GameState>(root:&G,h:&[G::Move],engine:&MctsEngine<G>,mem:&Memory<G::Move>,facts:&[Fact<G::Move>])->Value{
+""",
+)
+f = rep(f, "        let qs = legal", "        accepted+=1;\n        let qs = legal")
+f = rep(
+    f,
+    '    json!({"rows":rows,',
+    '    if !emit{return json!({"count":accepted,"examined":examined,"skipped":skipped,"missing_node":missing_node,"missing_visits":missing_visits,"mismatched_legal":mismatched_legal});}\n    assert_eq!(accepted,rows.len());\n    json!({"rows":rows,',
+)
+s = (
+    s[:a]
+    + """fn interior144<G:GameState>(root:&G,h:&[G::Move],engine:&MctsEngine<G>,mem:&Memory<G::Move>,facts:&[Fact<G::Move>])->Value{
  interior_impl150(root,h,engine,mem,facts,true)
 }
-'''+f+s[b:]
+"""
+    + f
+    + s[b:]
+)
 # New LE observer has the same path and no change in search.
-s=rep(s,'"CA", "BV", "DV", "OS"','"CA", "BV", "DV", "LE", "OS"')
-s=rep(s,'"AH", "PB", "PF"','"AH", "PB", "PF","P0","PO","PT","PP","PH","PR"')
-s=rep(s,'            | "DV"\n            | "OS"','            | "DV"\n            | "LE"\n            | "P0" | "PO" | "PT" | "PP" | "PH" | "PR"\n            | "OS"')
-s=s.replace('"CA" | "BV" | "DV" | "OS"','"CA" | "BV" | "DV" | "LE" | "OS"')
-s=s.replace('"CA" | "BV" | "DV")','"CA" | "BV" | "DV" | "LE")')
-s=rep(s,'                    | "DV"\n                    | "OS"','                    | "DV"\n                    | "LE"\n                    | "OS"',2)
+s = rep(s, '"CA", "BV", "DV", "OS"', '"CA", "BV", "DV", "LE", "OS"')
+s = rep(s, '"AH", "PB", "PF"', '"AH", "PB", "PF","P0","PO","PT","PP","PH","PR"')
+s = rep(
+    s,
+    '            | "DV"\n            | "OS"',
+    '            | "DV"\n            | "LE"\n            | "P0" | "PO" | "PT" | "PP" | "PH" | "PR"\n            | "OS"',
+)
+s = s.replace('"CA" | "BV" | "DV" | "OS"', '"CA" | "BV" | "DV" | "LE" | "OS"')
+s = s.replace('"CA" | "BV" | "DV")', '"CA" | "BV" | "DV" | "LE")')
+s = rep(
+    s,
+    '                    | "DV"\n                    | "OS"',
+    '                    | "DV"\n                    | "LE"\n                    | "OS"',
+    2,
+)
 # LE intentionally omits old payload, but calculates the exact same accepted count.
-s=rep(s,'let interior = if matches!(arm, "OX" | "LX" | "TL" | "CA" | "BV" | "DV" | "LE")','let interior = if matches!(arm, "OX" | "LX" | "TL" | "CA" | "BV" | "DV")')
-s=rep(s,'    let expansion145 = match arm {','''    let legacy_lean=if arm=="LE"{Some(interior_impl150(s,h,&engine,mem,&events,false))}else{None};
+s = rep(
+    s,
+    'let interior = if matches!(arm, "OX" | "LX" | "TL" | "CA" | "BV" | "DV" | "LE")',
+    'let interior = if matches!(arm, "OX" | "LX" | "TL" | "CA" | "BV" | "DV")',
+)
+s = rep(
+    s,
+    "    let expansion145 = match arm {",
+    """    let legacy_lean=if arm=="LE"{Some(interior_impl150(s,h,&engine,mem,&events,false))}else{None};
     let expansion145 = match arm {
         "LE"=>Some(export148(s,h,&engine,mem,&events,&compact,true,Some(legacy_lean.as_ref().unwrap()["count"].as_u64().unwrap() as usize))),
-''')
-s=rep(s,'    let receipt = json!({"arm":','    let mut receipt = json!({"arm":')
-s=rep(s,'    (best, receipt)\n}','''    if arm=="LE"{
+""",
+)
+s = rep(s, '    let receipt = json!({"arm":', '    let mut receipt = json!({"arm":')
+s = rep(
+    s,
+    "    (best, receipt)\n}",
+    """    if arm=="LE"{
       receipt["schema150"]=json!("lean_expansion_v1");
       receipt["legacy_count150"]=legacy_lean.as_ref().unwrap()["count"].clone();
       receipt["legacy_summary150"]=legacy_lean.unwrap();
     }
     (best, receipt)
-}''')
+}""",
+)
 # Actual resource purchase alternatives: do not modify the old PB/PF or A/AH.
-s=rep(s,'    if witness.is_none() && target.is_some() {','''    let mut override_best=None;
+s = rep(
+    s,
+    "    if witness.is_none() && target.is_some() {",
+    """    let mut override_best=None;
     if matches!(arm,"P0"|"PO"|"PT"|"PP"|"PH"|"PR"){
         let mut steps=vec![];
         if witness.is_none(){
@@ -116,15 +174,27 @@ s=rep(s,'    if witness.is_none() && target.is_some() {','''    let mut override
         purchase=json!({"contract":"resource150_v1","requested":arm,"chosen":chosen,"bucket":bucket,"gap":gap,"prefix_calls":calls0,"prefix_visits":visits0,"prefix_best":bi,"prefix_stats":ps,"prefix_bounds":before_bounds,"challenger":challenger,"forced_edge":edge,"steps":steps,"override":override_best.map(|m|s.move_to_idx(m)),"new_calls":engine.evaluator_call_count()-calls0});
         stop=if witness.is_some(){"resource_certificate"}else{"resource_stop"};
         prefix.push(json!({"at":visits0,"evals":calls0,"bounds":before_bounds,"certificate":None::<usize>}));
-    } else if witness.is_none() && target.is_some() {''')
-s=rep(s,'        .map(|i| legal[i])\n        .unwrap_or_else(|| engine.best_move().expect("no native move"));','        .map(|i| legal[i]).or(override_best)\n        .unwrap_or_else(|| engine.best_move().expect("no native move"));')
+    } else if witness.is_none() && target.is_some() {""",
+)
+s = rep(
+    s,
+    '        .map(|i| legal[i])\n        .unwrap_or_else(|| engine.best_move().expect("no native move"));',
+    '        .map(|i| legal[i]).or(override_best)\n        .unwrap_or_else(|| engine.best_move().expect("no native move"));',
+)
 # Keep previous CLI seeds, args, and outputs intact. Only new cli150 activates new panel.
-a=s.index("fn lane<G: GameState>(")
-s=s[:a]+'''static CYCLE150:std::sync::atomic::AtomicBool=std::sync::atomic::AtomicBool::new(false);
+a = s.index("fn lane<G: GameState>(")
+s = (
+    s[:a]
+    + """static CYCLE150:std::sync::atomic::AtomicBool=std::sync::atomic::AtomicBool::new(false);
 fn new_cycle()->bool{CYCLE150.load(Ordering::Relaxed)}
 pub(crate) fn cli150(args:&[String]){CYCLE150.store(true,Ordering::Relaxed);cli(args)}
-'''+s[a:]
-s=rep(s,'    let seeds: Vec<u64> = match split {','''    let seeds:Vec<u64>=if new_cycle(){match split{
+"""
+    + s[a:]
+)
+s = rep(
+    s,
+    "    let seeds: Vec<u64> = match split {",
+    """    let seeds:Vec<u64>=if new_cycle(){match split{
         "train"=>(1501000..1501048).collect(),
         "calibration"=>(1502000..1502016).collect(),
         "acceptance"=>(1502500..1502516).collect(),
@@ -136,14 +206,30 @@ s=rep(s,'    let seeds: Vec<u64> = match split {','''    let seeds:Vec<u64>=if n
         "probe_accept"=>(1508600..1508648).collect(),
         "probe_test"|"probe_route"=>(1508700..1508796).collect(),
         _=>panic!("bad150 split"),
-    }}else{match split {''')
-s=rep(s,'        _ => panic!("bad split"),\n    };','        _ => panic!("bad split"),\n    }};')
-s=rep(s,'        let nply = if split == "probe" {','''        let nply=if new_cycle()&&split.starts_with("probe_"){
+    }}else{match split {""",
+)
+s = rep(
+    s,
+    '        _ => panic!("bad split"),\n    };',
+    '        _ => panic!("bad split"),\n    }};',
+)
+s = rep(
+    s,
+    '        let nply = if split == "probe" {',
+    """        let nply=if new_cycle()&&split.starts_with("probe_"){
           match name{"tictactoe"=>[2,3,4,5,6][ix%5],"hex5"=>[19,20,21][ix%3],"gravity_connect4"=>[28,29,30,32][ix%4],_=>plies(name,ix)}
-        }else if split == "probe" {''')
-s=rep(s,'            let arm = std::env::var("QUARTZ149_PROFILE_ARM").unwrap();\n            assert!(["CA", "BV", "DV"].contains(&arm.as_str()));','''            let arm=std::env::var(if new_cycle(){"QUARTZ150_PROFILE_ARM"}else{"QUARTZ149_PROFILE_ARM"}).unwrap();
-            assert!(if new_cycle(){["DV","LE"].contains(&arm.as_str())}else{["CA","BV","DV"].contains(&arm.as_str())});''')
-s=rep(s,'        if split == "probe" {','''        if new_cycle()&&split.starts_with("probe_"){
+        }else if split == "probe" {""",
+)
+s = rep(
+    s,
+    '            let arm = std::env::var("QUARTZ149_PROFILE_ARM").unwrap();\n            assert!(["CA", "BV", "DV"].contains(&arm.as_str()));',
+    """            let arm=std::env::var(if new_cycle(){"QUARTZ150_PROFILE_ARM"}else{"QUARTZ149_PROFILE_ARM"}).unwrap();
+            assert!(if new_cycle(){["DV","LE"].contains(&arm.as_str())}else{["CA","BV","DV"].contains(&arm.as_str())});""",
+)
+s = rep(
+    s,
+    '        if split == "probe" {',
+    """        if new_cycle()&&split.starts_with("probe_"){
           let mut arms=serde_json::Map::new();
           let keys=if split=="probe_route"{vec!["PR"]}else{vec!["P0","PO","PT","PP","PH"]};
           for a in keys{
@@ -153,9 +239,13 @@ s=rep(s,'        if split == "probe" {','''        if new_cycle()&&split.starts_
           println!("{}",json!({"type":"probe150","lane":name,"family":seed,"history":ids,"history_debug":hist_debug(&h),"legal":s.legal_moves().iter().map(|&m|s.move_to_idx(m)).collect::<Vec<_>>(),"x":nn::features(&s),"player":s.current_player(),"n_actions":s.num_actions(),"arms":arms}));
           continue;
         }
-        if split == "probe" {''')
+        if split == "probe" {""",
+)
 # Fresh bounded panel uses three actual native arms plus two reverse timing pairs.
-s=rep(s,'        if matches!(\n            split,\n            "train" | "calibration" | "acceptance" | "test" | "cal_small" | "test_small"\n        ) {','''        if new_cycle()&&matches!(split,"train"|"calibration"|"acceptance"|"test"){
+s = rep(
+    s,
+    '        if matches!(\n            split,\n            "train" | "calibration" | "acceptance" | "test" | "cal_small" | "test_small"\n        ) {',
+    """        if new_cycle()&&matches!(split,"train"|"calibration"|"acceptance"|"test"){
           let (_,b)=timed(&s,&h,&eval,prepare,child,"B",64,seed,&mut Memory::default());
           let mut teachers=serde_json::Map::new();teachers.insert("B".into(),b.clone());
           for arm in ["DV","LE"]{
@@ -175,11 +265,18 @@ s=rep(s,'        if matches!(\n            split,\n            "train" | "calibr
         }else if matches!(
             split,
             "train" | "calibration" | "acceptance" | "test" | "cal_small" | "test_small"
-        ) {''')
-s=rep(s,'            1499000 + i as u64,','            (if new_cycle(){1509000}else{1499000})+i as u64,')
+        ) {""",
+)
+s = rep(
+    s,
+    "            1499000 + i as u64,",
+    "            (if new_cycle(){1509000}else{1499000})+i as u64,",
+)
 # actual opt-in regression on more than one root, resource prefix equality and bound.
-i=s.index("    #[test]\n    fn hetero150_lean_contract")
-s=s[:i]+'''    #[test]
+i = s.index("    #[test]\n    fn hetero150_lean_contract")
+s = (
+    s[:i]
+    + """    #[test]
     fn hetero150_resource_contract(){
       let ev:Arc<dyn Evaluator<TicTacToe>>=Arc::new(ShortRollout{max_depth:6,draw_value:0.,seed:Some(139)});
       for h in [[4,0],[0,4],[1,4],[4,8]]{
@@ -193,8 +290,18 @@ s=s[:i]+'''    #[test]
         }
       }
     }
-'''+s[i:]
-(ROOT/"src/mcts/hetero149.rs").write_text(s)
-p=ROOT/"src/main.rs";s=p.read_text()
-a='    if args.get(1).is_some_and(|a|a=="--hetero149"){mcts::hetero149::cli(&args[2..]);return;}'
-p.write_text(rep(s,a,a+'\n    if args.get(1).is_some_and(|a|a=="--hetero150"){mcts::hetero149::cli150(&args[2..]);return;}'))
+"""
+    + s[i:]
+)
+(ROOT / "src/mcts/hetero149.rs").write_text(s)
+p = ROOT / "src/main.rs"
+s = p.read_text()
+a = '    if args.get(1).is_some_and(|a|a=="--hetero149"){mcts::hetero149::cli(&args[2..]);return;}'
+p.write_text(
+    rep(
+        s,
+        a,
+        a
+        + '\n    if args.get(1).is_some_and(|a|a=="--hetero150"){mcts::hetero149::cli150(&args[2..]);return;}',
+    )
+)

@@ -2,6 +2,7 @@
 """Derive harness163.py from harness162.py: identifiers 162 -> 163, 161 -> 162, 160 -> 161, parent SHAs
 (final162 MATHHARNESS162/MUTATIONS162), context accounting 1,191 + 20 = 1,211; Origin163 units and direct
 consumers are added explicitly (C10)."""
+
 import hashlib
 from pathlib import Path
 
@@ -33,7 +34,9 @@ for tok, new in zip(tokens, NEW_PARENT):
     assert text.count(tok) == 1
     text = text.replace(tok, new)
 
-old_count = "dict(inherited162=1171, final162_candidates_added=20, retained163_contexts=1191)"
+old_count = (
+    "dict(inherited162=1171, final162_candidates_added=20, retained163_contexts=1191)"
+)
 assert text.count(old_count) == 1, "expected 1 occurrence of context_accounting check"
 text = text.replace(
     old_count,
@@ -43,7 +46,7 @@ text = text.replace(
 # Add Origin163 units
 units_anchor = '    ("learning", "ridge_headroom_concentrated_side"),           # new163: R06 flat-prior diagnosis, diagnostic (C03)\n}'
 assert text.count(units_anchor) == 1, "units anchor not found"
-new_units = '''    ("learning", "ridge_headroom_concentrated_side"),           # inherited162: flat-prior diagnosis, diagnostic
+new_units = """    ("learning", "ridge_headroom_concentrated_side"),           # inherited162: flat-prior diagnosis, diagnostic
     ("learning", "prior_position_dependence_diag"),             # new163: R01 prior rank/static-logit diagnosis, diagnostic
     ("decision", "typed_regret_difference_repaired_vs_frozen"), # new163: R02/C06 GPU repair regret delta on frozen ref
     ("learning", "fanout_share_repaired_N32"),                  # new163: R02/C06 held-out fan-out diagnostic
@@ -52,13 +55,13 @@ new_units = '''    ("learning", "ridge_headroom_concentrated_side"),           #
     ("cost", "entry_cpu_ratio_reuse_vs_V2"),                    # new163: R03/C05 entry segment diagnostic (part of complete CPU)
     ("decision", "q_minus_prior_at_top1_repaired"),             # new163: R05/C06 Item 4 unconditional top-1 contribution
     ("selection", "bootstrap_seed_width_flip_rate"),            # new163: R06/C07 32-seed B=20,000 Holm stability, diagnostic
-}'''
+}"""
 text = text.replace(units_anchor, new_units)
 
 # Replace DIRECT_CONSUMERS block for Origin163
 dc_start = text.index("DIRECT_CONSUMERS = {")
 dc_end = text.index("}\nNON_EMPIRICAL", dc_start) + 1
-new_dc = '''DIRECT_CONSUMERS = {
+new_dc = """DIRECT_CONSUMERS = {
     "diag:prior_position_dependence": "N163-R01",
     "repair:regret_vs_frozen": "N163-R02",
     "repair:fanout_N32": "N163-R02",
@@ -77,7 +80,7 @@ new_dc = '''DIRECT_CONSUMERS = {
     "games:V4_rep_vs_V2_frozen32_23": "N163-R08",
     "games:V4_rep_vs_V2_frozen32_repair8": "N163-R02",
     "gate:deploy_level": "N163-R08",
-}'''
+}"""
 text = text[:dc_start] + new_dc + text[dc_end:]
 
 for digest in NEW_PARENT:

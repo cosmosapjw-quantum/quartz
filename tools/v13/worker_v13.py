@@ -18,6 +18,7 @@ Key fixes over historical `worker174.py` / `worker170.py` (without modifying his
 6. Optional 64-bit trace callback / JSONL ring recording `(run, conn_epoch, call_seq, phase)` and
    asynchronous CUDA event timing (H2D, graph/forward, D2H) — disabled cleanly during timed runs.
 """
+
 from __future__ import annotations
 
 import ctypes
@@ -89,9 +90,17 @@ def compute_input_order_hash(items: list[dict[str, Any]]) -> int:
 
 
 def parse_v13_request(frame: bytes, expected_lane_id: int, plane_floats: int):
-    magic, total_bytes, cmd, lane_id, n_items, wdig, conn_epoch, call_seq, deadline_ns = struct.unpack_from(
-        V13_HDR_FMT, frame, 0
-    )
+    (
+        magic,
+        total_bytes,
+        cmd,
+        lane_id,
+        n_items,
+        wdig,
+        conn_epoch,
+        call_seq,
+        deadline_ns,
+    ) = struct.unpack_from(V13_HDR_FMT, frame, 0)
     if magic != V13_REQ_MAGIC or total_bytes != len(frame):
         raise ValueError("bad QZ173B01 header")
     if cmd == 2:
@@ -103,7 +112,9 @@ def parse_v13_request(frame: bytes, expected_lane_id: int, plane_floats: int):
     for _ in range(n_items):
         if off + 16 > total_bytes:
             raise ValueError("truncated QZ173B01 item header")
-        player, _pad, ply, n_actions, p_len, l_len = struct.unpack_from("<bBHIII", frame, off)
+        player, _pad, ply, n_actions, p_len, l_len = struct.unpack_from(
+            "<bBHIII", frame, off
+        )
         off += 16
         if p_len != plane_floats:
             raise ValueError(f"planes length mismatch: {p_len} != {plane_floats}")
@@ -115,7 +126,15 @@ def parse_v13_request(frame: bytes, expected_lane_id: int, plane_floats: int):
         off += l_bytes
         planes = np.frombuffer(frame, dtype="<f4", count=p_len, offset=off).copy()
         off += p_bytes
-        items.append({"player": int(player), "ply": int(ply), "n_actions": int(n_actions), "legal": legal, "planes": planes})
+        items.append(
+            {
+                "player": int(player),
+                "ply": int(ply),
+                "n_actions": int(n_actions),
+                "legal": legal,
+                "planes": planes,
+            }
+        )
     if off != total_bytes:
         raise ValueError("trailing bytes in QZ173B01 request")
     return cmd, wdig, conn_epoch, call_seq, deadline_ns, items
@@ -203,7 +222,9 @@ def munlockall_best_effort() -> None:
         pass
 
 
-def _mlock_mincore_runs(libc, lo: int, sz_b: int, rem_kb: int, *, bridge_gap_pages: int = 8) -> int:
+def _mlock_mincore_runs(
+    libc, lo: int, sz_b: int, rem_kb: int, *, bridge_gap_pages: int = 8
+) -> int:
     """Lock only mincore-resident page runs (bridging small <=8-page gaps) within rem_kb."""
     page_sz = 4096
     npages = (sz_b + page_sz - 1) // page_sz
@@ -241,13 +262,21 @@ def _mlock_mincore_runs(libc, lo: int, sz_b: int, rem_kb: int, *, bridge_gap_pag
                 break
             run_pages = max_pages
             run_kb = run_pages * 4
-        if libc.mlock(ctypes.c_void_p(lo + start * page_sz), ctypes.c_size_t(run_pages * page_sz)) == 0:
+        if (
+            libc.mlock(
+                ctypes.c_void_p(lo + start * page_sz),
+                ctypes.c_size_t(run_pages * page_sz),
+            )
+            == 0
+        ):
             locked_kb += run_kb
         i = end
     return locked_kb
 
 
-def mlock_resident_pages(max_lock_mib: int = 2050, *, include_files: bool = True) -> int:
+def mlock_resident_pages(
+    max_lock_mib: int = 2050, *, include_files: bool = True
+) -> int:
     """UID-headroom-aware mincore(2)-guided mlock:
     - Pass 1: lock resident runs of ALL private/anon/writable VMAs (sparse or dense).
     - Pass 2 (only if include_files=True): lock executable .text segments first, then mincore-resident
@@ -272,7 +301,16 @@ def mlock_resident_pages(max_lock_mib: int = 2050, *, include_files: bool = True
                     vmas.append(cur)
                 parts = ln.split()
                 lo, hi = (int(x, 16) for x in parts[0].split("-"))
-                cur = [lo, hi - lo, (hi - lo) // 1024, parts[1], parts[5] if len(parts) >= 6 else "", 0, 0, 0]
+                cur = [
+                    lo,
+                    hi - lo,
+                    (hi - lo) // 1024,
+                    parts[1],
+                    parts[5] if len(parts) >= 6 else "",
+                    0,
+                    0,
+                    0,
+                ]
             elif cur is not None:
                 if ln.startswith("Rss:"):
                     cur[5] = int(ln.split()[1])
@@ -283,42 +321,65 @@ def mlock_resident_pages(max_lock_mib: int = 2050, *, include_files: bool = True
         if cur is not None:
             vmas.append(cur)
         _SKIP_GIANT_SOS = (
-            "libnccl", "libcusparse", "libcufft", "libcusolver",
-            "libnvshmem", "libnvrtc", "libnvJitLink", "libcudnn_engines_",
+            "libnccl",
+            "libcusparse",
+            "libcufft",
+            "libcusolver",
+            "libnvshmem",
+            "libnvrtc",
+            "libnvJitLink",
+            "libcudnn_engines_",
         )
         cur_locked_kb = self_vmlck_kb
         priv_vmas = []
         file_vmas = []
         for v in vmas:
             lo, sz_b, sz_kb, perms, path, rss, anon, lck = v
-            if "r" not in perms or path.startswith("/dev/") or rss <= 0 or sz_kb <= 0 or lck >= sz_kb:
+            if (
+                "r" not in perms
+                or path.startswith("/dev/")
+                or rss <= 0
+                or sz_kb <= 0
+                or lck >= sz_kb
+            ):
                 continue
             is_priv = (anon > 0) or ("w" in perms) or (not path) or path.startswith("[")
             if is_priv and sz_kb <= 1048576:
                 priv_vmas.append(v)
             elif (
                 include_files
-                and (("x" in perms) or (".so" in path) or path.endswith(("python3.12", "mcts_demo")))
+                and (
+                    ("x" in perms)
+                    or (".so" in path)
+                    or path.endswith(("python3.12", "mcts_demo"))
+                )
                 and not any(tag in path for tag in _SKIP_GIANT_SOS)
                 and sz_kb <= 716800
                 and rss >= 64
             ):
                 file_vmas.append(v)
         # Pass 1: private/anon/writable VMAs via mincore runs
-        for lo, sz_b, sz_kb, perms, path, rss, anon, lck in sorted(priv_vmas, key=lambda z: -z[5]):
+        for lo, sz_b, sz_kb, perms, path, rss, anon, lck in sorted(
+            priv_vmas, key=lambda z: -z[5]
+        ):
             rem_kb = eff_cap_kb - cur_locked_kb
             if rem_kb <= 0:
                 break
             cur_locked_kb += _mlock_mincore_runs(libc, lo, sz_b, rem_kb)
         # Pass 2: executable .text segments first (smallest core libs first), then non-x .so resident runs
         if include_files:
-            for lo, sz_b, sz_kb, perms, path, rss, anon, lck in sorted(file_vmas, key=lambda z: (-int("x" in z[3]), z[2])):
+            for lo, sz_b, sz_kb, perms, path, rss, anon, lck in sorted(
+                file_vmas, key=lambda z: (-int("x" in z[3]), z[2])
+            ):
                 rem_kb = eff_cap_kb - cur_locked_kb
                 if rem_kb <= 0:
                     break
                 if "x" in perms:
                     need_kb = sz_kb - lck
-                    if need_kb <= rem_kb and libc.mlock(ctypes.c_void_p(lo), ctypes.c_size_t(sz_b)) == 0:
+                    if (
+                        need_kb <= rem_kb
+                        and libc.mlock(ctypes.c_void_p(lo), ctypes.c_size_t(sz_b)) == 0
+                    ):
                         cur_locked_kb += need_kb
                     else:
                         cur_locked_kb += _mlock_mincore_runs(libc, lo, sz_b, rem_kb)
@@ -352,7 +413,9 @@ class SocketGpuServerV13:
         self.inject_delay_ms = float(inject_delay_ms)
         self._stop = threading.Event()
         self._conn_epoch_seq = 0
-        self._trace_fp = self.trace_path.open("a", encoding="utf-8") if self.trace_path else None
+        self._trace_fp = (
+            self.trace_path.open("a", encoding="utf-8") if self.trace_path else None
+        )
         self.batch_sizes: list[int] = []
         self.expired_skips = 0
         self.slow_peer_drops = 0
@@ -469,10 +532,14 @@ class SocketGpuServerV13:
                         hello_obj = {
                             "weights_digest": self.weights_key,
                             "weights_sha256": self.weights_sha256,
-                            "protocol": "QZ173" if self.protocol_mode == "v13" else "QZ170",
+                            "protocol": "QZ173"
+                            if self.protocol_mode == "v13"
+                            else "QZ170",
                             "conn_epoch": epoch,
                         }
-                        hello = (json.dumps(hello_obj, separators=(",", ":")) + "\n").encode("utf-8")
+                        hello = (
+                            json.dumps(hello_obj, separators=(",", ":")) + "\n"
+                        ).encode("utf-8")
                         st = {
                             "buf": bytearray(),
                             "tx": bytearray(),
@@ -512,7 +579,9 @@ class SocketGpuServerV13:
                                 break
                             kind, frame = ext
                             t_done = time.monotonic_ns()
-                            pending.append((peer, kind, frame, st["t0"], t_done, st["epoch"]))
+                            pending.append(
+                                (peer, kind, frame, st["t0"], t_done, st["epoch"])
+                            )
                             st["t0"] = None if not st["buf"] else t_done
                     except ValueError:
                         self._drop_peer(peer)
@@ -535,15 +604,26 @@ class SocketGpuServerV13:
                         if self.protocol_mode != "v13":
                             self._drop_peer(peer)
                             continue
-                        cmd, wdig, req_epoch, call_seq, deadline_ns, items = parse_v13_request(
-                            frame, self.worker.lane_id, self.worker.n * self.worker.ch
+                        cmd, wdig, req_epoch, call_seq, deadline_ns, items = (
+                            parse_v13_request(
+                                frame,
+                                self.worker.lane_id,
+                                self.worker.n * self.worker.ch,
+                            )
                         )
                         if req_epoch != epoch:
                             self._drop_peer(peer)
                             continue
                     else:
-                        cmd, items = parse_bin_request(frame, self.worker.lane_id, self.worker.n * self.worker.ch)
-                        wdig, req_epoch, call_seq, deadline_ns = self.weights_key, epoch, 0, 0
+                        cmd, items = parse_bin_request(
+                            frame, self.worker.lane_id, self.worker.n * self.worker.ch
+                        )
+                        wdig, req_epoch, call_seq, deadline_ns = (
+                            self.weights_key,
+                            epoch,
+                            0,
+                            0,
+                        )
                 except Exception:
                     self._drop_peer(peer)
                     continue
@@ -564,26 +644,44 @@ class SocketGpuServerV13:
                             order_hash,
                             items,
                             iter(()),
-                            [t_recv_ns - t0_ns, t_p1 - t_p0, 0, 0, t_dispatch - t_recv_ns],
+                            [
+                                t_recv_ns - t0_ns,
+                                t_p1 - t_p0,
+                                0,
+                                0,
+                                t_dispatch - t_recv_ns,
+                            ],
                             skipped_expired=True,
                         )
                         self._queue_send(peer, payload)
-                        self._trace({
-                            "phase": "worker_expired_skip",
-                            "conn_epoch": epoch,
-                            "call_seq": call_seq,
-                            "t_first_recv_ns": t0_ns,
-                            "t_frame_done_ns": t_recv_ns,
-                            "t_dispatch_ns": t_dispatch,
-                            "deadline_ns": deadline_ns,
-                            "encode_ns": time.monotonic_ns() - t_enc0,
-                        })
+                        self._trace(
+                            {
+                                "phase": "worker_expired_skip",
+                                "conn_epoch": epoch,
+                                "call_seq": call_seq,
+                                "t_first_recv_ns": t0_ns,
+                                "t_frame_done_ns": t_recv_ns,
+                                "t_dispatch_ns": t_dispatch,
+                                "deadline_ns": deadline_ns,
+                                "encode_ns": time.monotonic_ns() - t_enc0,
+                            }
+                        )
                         continue
                 rows = [it for it in items if len(it["legal"]) > 0]
-                batch_reqs.append((
-                    peer, kind, items, len(rows), epoch, call_seq, deadline_ns,
-                    t0_ns, t_recv_ns, t_p1 - t_p0,
-                ))
+                batch_reqs.append(
+                    (
+                        peer,
+                        kind,
+                        items,
+                        len(rows),
+                        epoch,
+                        call_seq,
+                        deadline_ns,
+                        t0_ns,
+                        t_recv_ns,
+                        t_p1 - t_p0,
+                    )
+                )
                 all_rows.extend(rows)
             pending.clear()
             if not batch_reqs:
@@ -594,7 +692,18 @@ class SocketGpuServerV13:
             vals, pack_ns, gpu_ns = self.worker.run_rows(all_rows, vectorized=True)
             t_gpu1 = time.monotonic_ns()
             offset = 0
-            for peer, kind, items, n_rows, epoch, call_seq, deadline_ns, t0_ns, t_recv_ns, parse_ns in batch_reqs:
+            for (
+                peer,
+                kind,
+                items,
+                n_rows,
+                epoch,
+                call_seq,
+                deadline_ns,
+                t0_ns,
+                t_recv_ns,
+                parse_ns,
+            ) in batch_reqs:
                 if peer not in self._peers:
                     offset += n_rows
                     continue
@@ -619,33 +728,42 @@ class SocketGpuServerV13:
                     )
                     t_enc_done = time.monotonic_ns()
                     # Patch actual encode_ns (slot 3 of the 5x u64 trailer at the tail of payload)
-                    payload = payload[:-16] + struct.pack("<Q", t_enc_done - t_enc0) + payload[-8:]
+                    payload = (
+                        payload[:-16]
+                        + struct.pack("<Q", t_enc_done - t_enc0)
+                        + payload[-8:]
+                    )
                 else:
                     payload = encode_bin_response(
-                        self.weights_key, items, sub, [recv_ns, pack_total, gpu_ns, 0, queue_ns]
+                        self.weights_key,
+                        items,
+                        sub,
+                        [recv_ns, pack_total, gpu_ns, 0, queue_ns],
                     )
                     t_enc_done = time.monotonic_ns()
                 self._queue_send(peer, payload)
                 t_tx_queued = time.monotonic_ns()
-                self._trace({
-                    "phase": "worker_batch_item",
-                    "conn_epoch": epoch,
-                    "call_seq": call_seq,
-                    "n_items": len(items),
-                    "n_rows": n_rows,
-                    "batch_total_rows": len(all_rows),
-                    "t_first_recv_ns": t0_ns,
-                    "t_frame_done_ns": t_recv_ns,
-                    "t_dispatch_ns": t_dispatch,
-                    "t_gpu0_ns": t_gpu0,
-                    "t_gpu1_ns": t_gpu1,
-                    "pack_ns": pack_ns,
-                    "gpu_ns": gpu_ns,
-                    "encode_ns": t_enc_done - t_enc0,
-                    "tx_queue_ns": t_tx_queued - t_enc_done,
-                    "deadline_ns": deadline_ns,
-                    "weights_sha256": self.weights_sha256,
-                })
+                self._trace(
+                    {
+                        "phase": "worker_batch_item",
+                        "conn_epoch": epoch,
+                        "call_seq": call_seq,
+                        "n_items": len(items),
+                        "n_rows": n_rows,
+                        "batch_total_rows": len(all_rows),
+                        "t_first_recv_ns": t0_ns,
+                        "t_frame_done_ns": t_recv_ns,
+                        "t_dispatch_ns": t_dispatch,
+                        "t_gpu0_ns": t_gpu0,
+                        "t_gpu1_ns": t_gpu1,
+                        "pack_ns": pack_ns,
+                        "gpu_ns": gpu_ns,
+                        "encode_ns": t_enc_done - t_enc0,
+                        "tx_queue_ns": t_tx_queued - t_enc_done,
+                        "deadline_ns": deadline_ns,
+                        "weights_sha256": self.weights_sha256,
+                    }
+                )
 
     def close(self) -> None:
         self._stop.set()
@@ -691,10 +809,16 @@ def load_sample_item(lane: str) -> dict[str, Any]:
     """Load one canonical probe state for CUDA graph warmup across all 9 lanes."""
     import gzip
 
-    restore_dir = Path.home() / "quantum/research/quartz_v12_convergence_20261215_run/restore168"
+    restore_dir = (
+        Path.home() / "quantum/research/quartz_v12_convergence_20261215_run/restore168"
+    )
     p = restore_dir / f"{lane}_fixed.jsonl.gz"
     if not p.is_file():
-        p = Path.home() / "quantum/research/quartz_origin168_switch_20261212_run" / f"{lane}_fixed.jsonl.gz"
+        p = (
+            Path.home()
+            / "quantum/research/quartz_origin168_switch_20261212_run"
+            / f"{lane}_fixed.jsonl.gz"
+        )
     with gzip.open(p, "rt", encoding="utf-8") as fh:
         for line in fh:
             if line.strip():
@@ -703,8 +827,15 @@ def load_sample_item(lane: str) -> dict[str, Any]:
 
 
 ALL_LANES_V13 = (
-    "tictactoe", "othello6", "othello8", "gravity_connect4", "hex5",
-    "chess", "gomoku7", "gomoku15_omok", "go9_cn",
+    "tictactoe",
+    "othello6",
+    "othello8",
+    "gravity_connect4",
+    "hex5",
+    "chess",
+    "gomoku7",
+    "gomoku15_omok",
+    "go9_cn",
 )
 
 
@@ -807,7 +938,9 @@ def run_multilane_server_main(
 
     try:
         for lane in ALL_LANES_V13:
-            worker = make_worker173(net, lane, load_sample_item(lane), batch_tiers=DEFAULT_BATCH_TIERS_173)
+            worker = make_worker173(
+                net, lane, load_sample_item(lane), batch_tiers=DEFAULT_BATCH_TIERS_173
+            )
             sp_path = sock_dir / f"{lane}.sock"
             if sp_path.exists():
                 sp_path.unlink()
@@ -825,18 +958,30 @@ def run_multilane_server_main(
             except OSError:
                 pass
         eff_include_files = (protocol_mode == "v13") and (not mlock_anon_only)
-        eff_mlock_mib = int(mlock_mib) if mlock_mib is not None else (2050 if eff_include_files else 450)
-        locked_kib = mlock_resident_pages(eff_mlock_mib, include_files=eff_include_files)
+        eff_mlock_mib = (
+            int(mlock_mib)
+            if mlock_mib is not None
+            else (2050 if eff_include_files else 450)
+        )
+        locked_kib = mlock_resident_pages(
+            eff_mlock_mib, include_files=eff_include_files
+        )
         tmp_ready = ready_path.with_suffix(".tmp")
-        tmp_ready.write_text(json.dumps({
-            "pid": os.getpid(),
-            "ckpt_sha256": ckpt_sha,
-            "weights_key": int(weights_key),
-            "protocol_mode": protocol_mode,
-            "mlocked_kib": locked_kib,
-            "mlock_include_files": eff_include_files,
-            "socks": sock_paths,
-        }) + "\n", encoding="utf-8")
+        tmp_ready.write_text(
+            json.dumps(
+                {
+                    "pid": os.getpid(),
+                    "ckpt_sha256": ckpt_sha,
+                    "weights_key": int(weights_key),
+                    "protocol_mode": protocol_mode,
+                    "mlocked_kib": locked_kib,
+                    "mlock_include_files": eff_include_files,
+                    "socks": sock_paths,
+                }
+            )
+            + "\n",
+            encoding="utf-8",
+        )
         os.replace(tmp_ready, ready_path)
 
         gc.collect()
@@ -859,13 +1004,29 @@ def run_multilane_server_main(
                         conn.setblocking(False)
                         conn_epoch_seq += 1
                         ep = conn_epoch_seq
-                        hello = (json.dumps({
-                            "weights_digest": int(weights_key),
-                            "weights_sha256": ckpt_sha,
-                            "protocol": "QZ173" if protocol_mode == "v13" else "QZ170",
-                            "conn_epoch": ep,
-                        }, separators=(",", ":")) + "\n").encode("utf-8")
-                        st = {"buf": bytearray(), "tx": bytearray(), "t0": None, "epoch": ep, "events": selectors.EVENT_READ, "worker": worker, "lane": lane}
+                        hello = (
+                            json.dumps(
+                                {
+                                    "weights_digest": int(weights_key),
+                                    "weights_sha256": ckpt_sha,
+                                    "protocol": "QZ173"
+                                    if protocol_mode == "v13"
+                                    else "QZ170",
+                                    "conn_epoch": ep,
+                                },
+                                separators=(",", ":"),
+                            )
+                            + "\n"
+                        ).encode("utf-8")
+                        st = {
+                            "buf": bytearray(),
+                            "tx": bytearray(),
+                            "t0": None,
+                            "epoch": ep,
+                            "events": selectors.EVENT_READ,
+                            "worker": worker,
+                            "lane": lane,
+                        }
                         peers[conn] = st
                         mux.register(conn, selectors.EVENT_READ, st)
                         queue_send(conn, hello)
@@ -899,7 +1060,17 @@ def run_multilane_server_main(
                                 break
                             kind, frame = ext
                             t_done = time.monotonic_ns()
-                            pending.append((peer, st["worker"], kind, frame, st["t0"], t_done, st["epoch"]))
+                            pending.append(
+                                (
+                                    peer,
+                                    st["worker"],
+                                    kind,
+                                    frame,
+                                    st["t0"],
+                                    t_done,
+                                    st["epoch"],
+                                )
+                            )
                             st["t0"] = None if not st["buf"] else t_done
                     except ValueError:
                         drop_peer(peer)
@@ -924,12 +1095,18 @@ def run_multilane_server_main(
                             if protocol_mode != "v13":
                                 drop_peer(peer)
                                 continue
-                            cmd, _wdig, req_ep, call_seq, deadline_ns, items = parse_v13_request(frame, worker.lane_id, worker.n * worker.ch)
+                            cmd, _wdig, req_ep, call_seq, deadline_ns, items = (
+                                parse_v13_request(
+                                    frame, worker.lane_id, worker.n * worker.ch
+                                )
+                            )
                             if req_ep != ep:
                                 drop_peer(peer)
                                 continue
                         else:
-                            cmd, items = parse_bin_request(frame, worker.lane_id, worker.n * worker.ch)
+                            cmd, items = parse_bin_request(
+                                frame, worker.lane_id, worker.n * worker.ch
+                            )
                             call_seq, deadline_ns = 0, 0
                     except Exception:
                         drop_peer(peer)
@@ -943,20 +1120,53 @@ def run_multilane_server_main(
                         if time.monotonic_ns() + min_exec_ns > deadline_ns:
                             order_hash = compute_input_order_hash(items)
                             payload = encode_v13_response(
-                                int(weights_key), ep, call_seq, order_hash, items, iter(()),
-                                [t_recv_ns - t0_ns, t_p1 - t_p0, 0, 0, t_dispatch - t_recv_ns],
+                                int(weights_key),
+                                ep,
+                                call_seq,
+                                order_hash,
+                                items,
+                                iter(()),
+                                [
+                                    t_recv_ns - t0_ns,
+                                    t_p1 - t_p0,
+                                    0,
+                                    0,
+                                    t_dispatch - t_recv_ns,
+                                ],
                                 skipped_expired=True,
                             )
                             queue_send(peer, payload)
                             continue
                     rows = [it for it in items if len(it["legal"]) > 0]
-                    batch_reqs.append((peer, kind, items, len(rows), ep, call_seq, t0_ns, t_recv_ns, t_p1 - t_p0))
+                    batch_reqs.append(
+                        (
+                            peer,
+                            kind,
+                            items,
+                            len(rows),
+                            ep,
+                            call_seq,
+                            t0_ns,
+                            t_recv_ns,
+                            t_p1 - t_p0,
+                        )
+                    )
                     all_rows.extend(rows)
                 if not batch_reqs:
                     continue
                 vals, pack_ns, gpu_ns = worker.run_rows(all_rows, vectorized=True)
                 offset = 0
-                for peer, kind, items, n_rows, ep, call_seq, t0_ns, t_recv_ns, parse_ns in batch_reqs:
+                for (
+                    peer,
+                    kind,
+                    items,
+                    n_rows,
+                    ep,
+                    call_seq,
+                    t0_ns,
+                    t_recv_ns,
+                    parse_ns,
+                ) in batch_reqs:
                     if peer not in peers:
                         offset += n_rows
                         continue
@@ -969,13 +1179,28 @@ def run_multilane_server_main(
                     if kind == "v13":
                         order_hash = compute_input_order_hash(items)
                         payload = encode_v13_response(
-                            int(weights_key), ep, call_seq, order_hash, items, sub,
-                            [recv_ns, pack_total, gpu_ns, 0, queue_ns], skipped_expired=False,
+                            int(weights_key),
+                            ep,
+                            call_seq,
+                            order_hash,
+                            items,
+                            sub,
+                            [recv_ns, pack_total, gpu_ns, 0, queue_ns],
+                            skipped_expired=False,
                         )
                         t_enc_done = time.monotonic_ns()
-                        payload = payload[:-16] + struct.pack("<Q", t_enc_done - t_enc0) + payload[-8:]
+                        payload = (
+                            payload[:-16]
+                            + struct.pack("<Q", t_enc_done - t_enc0)
+                            + payload[-8:]
+                        )
                     else:
-                        payload = encode_bin_response(int(weights_key), items, sub, [recv_ns, pack_total, gpu_ns, 0, queue_ns])
+                        payload = encode_bin_response(
+                            int(weights_key),
+                            items,
+                            sub,
+                            [recv_ns, pack_total, gpu_ns, 0, queue_ns],
+                        )
                     queue_send(peer, payload)
                 dispatched_batches += 1
                 if not post_warmup_relocked and dispatched_batches >= 36:
@@ -1026,14 +1251,26 @@ class SubprocessMultiLaneWorkerV13:
         td = Path(self._td.name)
         self._sock_dir = td / "socks"
         self._ready_path = td / "ready.json"
-        env = dict(os.environ, OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", PYTHONDONTWRITEBYTECODE="1")
+        env = dict(
+            os.environ,
+            OMP_NUM_THREADS="1",
+            MKL_NUM_THREADS="1",
+            OPENBLAS_NUM_THREADS="1",
+            PYTHONDONTWRITEBYTECODE="1",
+        )
         cmd = [
-            sys.executable, "-B", str(Path(__file__).resolve()),
+            sys.executable,
+            "-B",
+            str(Path(__file__).resolve()),
             "--serve-multilane",
-            "--ckpt", str(self.ckpt_path),
-            "--sock-dir", str(self._sock_dir),
-            "--protocol", protocol_mode,
-            "--ready", str(self._ready_path),
+            "--ckpt",
+            str(self.ckpt_path),
+            "--sock-dir",
+            str(self._sock_dir),
+            "--protocol",
+            protocol_mode,
+            "--ready",
+            str(self._ready_path),
         ]
         if cpu_cores:
             cmd.extend(["--cpu-cores", ",".join(str(int(c)) for c in cpu_cores)])
@@ -1046,13 +1283,17 @@ class SubprocessMultiLaneWorkerV13:
         while time.monotonic() < t_end:
             if self.proc.poll() is not None:
                 self._td.cleanup()
-                raise RuntimeError(f"SubprocessMultiLaneWorkerV13 exited early rc={self.proc.returncode}")
+                raise RuntimeError(
+                    f"SubprocessMultiLaneWorkerV13 exited early rc={self.proc.returncode}"
+                )
             if self._ready_path.is_file():
                 break
             time.sleep(0.05)
         if not self._ready_path.is_file():
             self.close()
-            raise TimeoutError(f"SubprocessMultiLaneWorkerV13 failed to become ready in {startup_timeout_s}s")
+            raise TimeoutError(
+                f"SubprocessMultiLaneWorkerV13 failed to become ready in {startup_timeout_s}s"
+            )
         info = json.loads(self._ready_path.read_text(encoding="utf-8"))
         self.ckpt_sha = str(info["ckpt_sha256"])
         self.weights_key = int(info["weights_key"])

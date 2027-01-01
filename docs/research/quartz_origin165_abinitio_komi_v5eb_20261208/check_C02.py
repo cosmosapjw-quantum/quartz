@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Independent machine check for Origin165 C02: release build, unit tests, and I1-I6 + replay identity panels."""
+
 import sys
 
 import common165 as C
@@ -61,9 +62,16 @@ def main():
                 counts["I4"] += 1
             o165 = rb.get("origin165") or {}
             o164 = rb.get("origin164") or {}
-            if o165.get("v5_eb_bundle") is True and o165.get("tt_reuse") is False and (rb.get("origin162") or {}).get("lazy_tt") is False:
+            if (
+                o165.get("v5_eb_bundle") is True
+                and o165.get("tt_reuse") is False
+                and (rb.get("origin162") or {}).get("lazy_tt") is False
+            ):
                 rb0_no_reuse += 1
-            if int(o164.get("tt_pool_live_bytes", 0)) == 0 and int(o164.get("tt_pool_hits", 0)) == 0:
+            if (
+                int(o164.get("tt_pool_live_bytes", 0)) == 0
+                and int(o164.get("tt_pool_hits", 0)) == 0
+            ):
                 rb0_zero_pool_bytes += 1
             # I5: QUARTZ165_V5_EB=1 + QUARTZ162_TIE=hybrid == QUARTZ164_V5=1
             totals["I5"] += 1
@@ -79,7 +87,8 @@ def main():
             rep = arms["b165_tie_last"][i]["origin162"]["decision"]
             ok6 = (
                 same_search(v2eb, c4)
-                and int((c4.get("origin164") or {}).get("tt_pool_live_bytes", 0)) <= 4 * 1024 * 1024
+                and int((c4.get("origin164") or {}).get("tt_pool_live_bytes", 0))
+                <= 4 * 1024 * 1024
                 and arms["b165_tie_last"][i]["chosen"] == rep["native"]
                 and arms["b165_tie_prior"][i]["chosen"] == rep["prior"]
                 and arms["b165_tie_q"][i]["chosen"] == rep["q"]
@@ -129,7 +138,16 @@ def main():
     )
     res["pass"] = bool(res.pop("pass_"))
     C.write(DR / "C02_CHECK.json", res)
-    print("CHECK165 C02:", res["pass"], "mismatches=", counts, "interleaved=", inter["within_cap"], "evicts=", inter["cap_evicts"])
+    print(
+        "CHECK165 C02:",
+        res["pass"],
+        "mismatches=",
+        counts,
+        "interleaved=",
+        inter["within_cap"],
+        "evicts=",
+        inter["cap_evicts"],
+    )
     if not res["pass"]:
         sys.exit(2)
 

@@ -1,4 +1,5 @@
 """Finite unit tests for harness159 (R09 accounting rules). Standard library only."""
+
 import copy
 import math
 import random
@@ -10,12 +11,24 @@ SHA_A, SHA_B = "a" * 64, "b" * 64
 
 
 def base_event(**kw):
-    e = dict(namespace="decision", unit="typed_regret_difference_vs_width32_student", semantic_consumer="student159:width",
-             candidate_id="N159-R01", comparison="w8_F minus w32_F", estimand="typed regret",
-             resource_contract="equal_logical_iterations_N32", workload_contract="23 lanes",
-             panel=dict(gain=0.002, lower=-0.003, upper=0.007),
-             raw_components=[dict(path="x", sha256=SHA_A, role="r"), dict(path="y", sha256=SHA_B, role="s")],
-             diagnostic=False, evidence_status="finite_empirical_panel", correlation_group="width_family")
+    e = dict(
+        namespace="decision",
+        unit="typed_regret_difference_vs_width32_student",
+        semantic_consumer="student159:width",
+        candidate_id="N159-R01",
+        comparison="w8_F minus w32_F",
+        estimand="typed regret",
+        resource_contract="equal_logical_iterations_N32",
+        workload_contract="23 lanes",
+        panel=dict(gain=0.002, lower=-0.003, upper=0.007),
+        raw_components=[
+            dict(path="x", sha256=SHA_A, role="r"),
+            dict(path="y", sha256=SHA_B, role="s"),
+        ],
+        diagnostic=False,
+        evidence_status="finite_empirical_panel",
+        correlation_group="width_family",
+    )
     e.update(kw)
     return e
 
@@ -24,12 +37,16 @@ class EventIdentity(unittest.TestCase):
     def test_order_and_duplicates_do_not_change_identity(self):
         a = H.validate_event(base_event())
         b = base_event()
-        b["raw_components"] = list(reversed(b["raw_components"])) + [copy.deepcopy(b["raw_components"][0])]
+        b["raw_components"] = list(reversed(b["raw_components"])) + [
+            copy.deepcopy(b["raw_components"][0])
+        ]
         self.assertEqual(a["event_id"], H.validate_event(b)["event_id"])
 
     def test_resource_contract_changes_identity(self):
         a = H.validate_event(base_event())
-        b = H.validate_event(base_event(resource_contract="equal_logical_iterations_N128"))
+        b = H.validate_event(
+            base_event(resource_contract="equal_logical_iterations_N128")
+        )
         self.assertNotEqual(a["event_id"], b["event_id"])
 
     def test_size_must_be_diagnostic(self):
@@ -52,22 +69,41 @@ class Scoring(unittest.TestCase):
         self.assertEqual(H.event_score(e)[0], H.SCORE_LIMIT)
 
     def test_strength_needs_interval_off_zero(self):
-        e = H.validate_event(base_event(namespace="strength", unit="expected_score_difference",
-                                        panel=dict(gain=0.05, lower=-0.01, upper=0.1)))
+        e = H.validate_event(
+            base_event(
+                namespace="strength",
+                unit="expected_score_difference",
+                panel=dict(gain=0.05, lower=-0.01, upper=0.1),
+            )
+        )
         self.assertEqual(H.event_score(e)[0], 0.0)
-        e = H.validate_event(base_event(namespace="strength", unit="expected_score_difference",
-                                        panel=dict(gain=0.05, lower=0.01, upper=0.1)))
+        e = H.validate_event(
+            base_event(
+                namespace="strength",
+                unit="expected_score_difference",
+                panel=dict(gain=0.05, lower=0.01, upper=0.1),
+            )
+        )
         self.assertAlmostEqual(H.event_score(e)[0], 0.01)
 
     def test_one_score_per_contract_is_a_mean(self):
-        events = [base_event(comparison=f"w{w}_F minus w32_F", panel=dict(gain=g, lower=g - 0.01, upper=g + 0.01))
-                  for w, g in ((2, 0.01), (4, 0.03))]
+        events = [
+            base_event(
+                comparison=f"w{w}_F minus w32_F",
+                panel=dict(gain=g, lower=g - 0.01, upper=g + 0.01),
+            )
+            for w, g in ((2, 0.01), (4, 0.03))
+        ]
         ledger, _ = H.admit(events, {"N159-R01"})
         cands = {"N159-R01": dict(lineage=[])}
         parent = dict(candidates={})
         H.typed_priorities(cands, parent, ledger)
-        slot = cands["N159-R01"]["namespace_priorities"]["decision"]["typed_regret_difference_vs_width32_student"]
-        self.assertAlmostEqual(slot["equal_logical_iterations_N32"]["empirical_score"], 0.02)
+        slot = cands["N159-R01"]["namespace_priorities"]["decision"][
+            "typed_regret_difference_vs_width32_student"
+        ]
+        self.assertAlmostEqual(
+            slot["equal_logical_iterations_N32"]["empirical_score"], 0.02
+        )
 
 
 class DriftBound(unittest.TestCase):

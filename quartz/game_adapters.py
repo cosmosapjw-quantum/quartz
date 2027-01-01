@@ -169,13 +169,17 @@ class GomokuGameAdapter:
     def _black_run_extents(self, board, r, c, dr, dc):
         fwd = 0
         nr, nc = r + dr, c + dc
-        while 0 <= nr < self._bs and 0 <= nc < self._bs and board[nr * self._bs + nc] == 1:
+        while (
+            0 <= nr < self._bs and 0 <= nc < self._bs and board[nr * self._bs + nc] == 1
+        ):
             fwd += 1
             nr += dr
             nc += dc
         bwd = 0
         br, bc = r - dr, c - dc
-        while 0 <= br < self._bs and 0 <= bc < self._bs and board[br * self._bs + bc] == 1:
+        while (
+            0 <= br < self._bs and 0 <= bc < self._bs and board[br * self._bs + bc] == 1
+        ):
             bwd += 1
             br -= dr
             bc -= dc
@@ -247,23 +251,37 @@ class GomokuGameAdapter:
                     board[qp] = 1
                     bwd, fwd = self._black_run_extents(board, r, c, dr, dc)
                     if (1 + bwd + fwd) == 4 and (-bwd <= step <= fwd):
-                        left1 = self._cell_at(board, r - (bwd + 1) * dr, c - (bwd + 1) * dc)
-                        left2 = self._cell_at(board, r - (bwd + 2) * dr, c - (bwd + 2) * dc)
-                        right1 = self._cell_at(board, r + (fwd + 1) * dr, c + (fwd + 1) * dc)
-                        right2 = self._cell_at(board, r + (fwd + 2) * dr, c + (fwd + 2) * dc)
-                        forms_s4 = (left1 == 0 and left2 != 1 and right1 == 0 and right2 != 1)
+                        left1 = self._cell_at(
+                            board, r - (bwd + 1) * dr, c - (bwd + 1) * dc
+                        )
+                        left2 = self._cell_at(
+                            board, r - (bwd + 2) * dr, c - (bwd + 2) * dc
+                        )
+                        right1 = self._cell_at(
+                            board, r + (fwd + 1) * dr, c + (fwd + 1) * dc
+                        )
+                        right2 = self._cell_at(
+                            board, r + (fwd + 2) * dr, c + (fwd + 2) * dc
+                        )
+                        forms_s4 = (
+                            left1 == 0 and left2 != 1 and right1 == 0 and right2 != 1
+                        )
                         if forms_s4:
                             for o_idx, (odr, odc) in enumerate(dirs):
                                 if o_idx == d_idx:
                                     continue
-                                obwd, ofwd = self._black_run_extents(board, qr, qc, odr, odc)
+                                obwd, ofwd = self._black_run_extents(
+                                    board, qr, qc, odr, odc
+                                )
                                 if (1 + obwd + ofwd) == self._wl:
                                     forms_s4 = False
                                     break
                     else:
                         forms_s4 = False
                     board[qp] = 0
-                    if forms_s4 and not self._is_renju_forbidden_on_board(board, qp, depth + 1):
+                    if forms_s4 and not self._is_renju_forbidden_on_board(
+                        board, qp, depth + 1
+                    ):
                         dir_active = True
                         break
                 if dir_active:
@@ -288,7 +306,15 @@ class GomokuGameAdapter:
                 nr, nc = r + off * dr, c + off * dc
                 if 0 <= nr < self._bs and 0 <= nc < self._bs:
                     p = nr * self._bs + nc
-                    v[i] = 1 if p == pos else (1 if self._board[p] == 1 else (2 if self._board[p] == -1 else 0))
+                    v[i] = (
+                        1
+                        if p == pos
+                        else (
+                            1
+                            if self._board[p] == 1
+                            else (2 if self._board[p] == -1 else 0)
+                        )
+                    )
             fwd = 0
             for i in range(6, 11):
                 if v[i] == 1:
@@ -313,7 +339,13 @@ class GomokuGameAdapter:
         for v in lines:
             has_three = False
             for s in range(2, 5):
-                if v[s] == 0 and v[s + 1] == 1 and v[s + 2] == 1 and v[s + 3] == 1 and v[s + 4] == 0:
+                if (
+                    v[s] == 0
+                    and v[s + 1] == 1
+                    and v[s + 2] == 1
+                    and v[s + 3] == 1
+                    and v[s + 4] == 0
+                ):
                     if v[s - 1] != 1 and v[s + 5] != 1:
                         has_three = True
                         break
@@ -321,11 +353,21 @@ class GomokuGameAdapter:
                 for s in range(1, 5):
                     if v[s] != 0 or v[s + 5] != 0 or v[s - 1] == 1 or v[s + 6] == 1:
                         continue
-                    if v[s + 1] == 1 and v[s + 2] == 1 and v[s + 3] == 0 and v[s + 4] == 1:
+                    if (
+                        v[s + 1] == 1
+                        and v[s + 2] == 1
+                        and v[s + 3] == 0
+                        and v[s + 4] == 1
+                    ):
                         if 5 in (s + 1, s + 2, s + 4):
                             has_three = True
                             break
-                    if v[s + 1] == 1 and v[s + 2] == 0 and v[s + 3] == 1 and v[s + 4] == 1:
+                    if (
+                        v[s + 1] == 1
+                        and v[s + 2] == 0
+                        and v[s + 3] == 1
+                        and v[s + 4] == 1
+                    ):
                         if 5 in (s + 1, s + 3, s + 4):
                             has_three = True
                             break

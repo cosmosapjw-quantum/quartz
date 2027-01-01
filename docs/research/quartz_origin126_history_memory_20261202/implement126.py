@@ -1,9 +1,19 @@
 from pathlib import Path
-def edit(p,a,b):
- p=Path(p);s=p.read_text();assert s.count(a)==1,(p,a[:100],s.count(a));p.write_text(s.replace(a,b))
-p="quartz/torch_inference_runtime.py"
-edit(p,'''    batch_np = coerce_batch_features(batch_features)
-    if hasattr(model, "predict"):''','''    batch_np = coerce_batch_features(batch_features)
+
+
+def edit(p, a, b):
+    p = Path(p)
+    s = p.read_text()
+    assert s.count(a) == 1, (p, a[:100], s.count(a))
+    p.write_text(s.replace(a, b))
+
+
+p = "quartz/torch_inference_runtime.py"
+edit(
+    p,
+    """    batch_np = coerce_batch_features(batch_features)
+    if hasattr(model, "predict"):""",
+    """    batch_np = coerce_batch_features(batch_features)
     memo126 = getattr(model, "_quartz_memo126", None)
     key126 = None
     if memo126 is not None:
@@ -12,17 +22,33 @@ edit(p,'''    batch_np = coerce_batch_features(batch_features)
         key126, cached126 = memo126.lookup(model, device, batch_np)
         if cached126 is not None:
             return cached126
-    if hasattr(model, "predict"):''')
-edit(p,'''        vals_np = vals_batch.cpu().numpy()
-    return probs_batch, vals_np''','''        vals_np = vals_batch.cpu().numpy()
+    if hasattr(model, "predict"):""",
+)
+edit(
+    p,
+    """        vals_np = vals_batch.cpu().numpy()
+    return probs_batch, vals_np""",
+    """        vals_np = vals_batch.cpu().numpy()
     if memo126 is not None:
         memo126.finish(key126, probs_batch, vals_np)
-    return probs_batch, vals_np''')
-p="scripts/p2/p2bench.py"
-edit(p,"    def move(self, board, player):","    def move(self, board, player, state_meta=None):")
-edit(p,'        res = self.client.search_move(board, player, self.cfg.get("penalty_mode", "GatedRefresh"))','''        res = self.client.search_move(board, player, self.cfg.get("penalty_mode", "GatedRefresh"), state_meta=state_meta)''')
-p="src/mcts_server.rs"
-edit(p,"fn handle_search_nn(line: &str) -> SearchCommandReply {",'''// Origin126 optional full history contract; absent field preserves old
+    return probs_batch, vals_np""",
+)
+p = "scripts/p2/p2bench.py"
+edit(
+    p,
+    "    def move(self, board, player):",
+    "    def move(self, board, player, state_meta=None):",
+)
+edit(
+    p,
+    '        res = self.client.search_move(board, player, self.cfg.get("penalty_mode", "GatedRefresh"))',
+    """        res = self.client.search_move(board, player, self.cfg.get("penalty_mode", "GatedRefresh"), state_meta=state_meta)""",
+)
+p = "src/mcts_server.rs"
+edit(
+    p,
+    "fn handle_search_nn(line: &str) -> SearchCommandReply {",
+    """// Origin126 optional full history contract; absent field preserves old
 // board-only reconstruction. Do not silently substitute on a bad history.
 fn restore_gomoku7_history126(line:&str)->Result<Gomoku,String>{
     let req:serde_json::Value=serde_json::from_str(line).map_err(|_|"invalid history126 json")?;
@@ -46,11 +72,16 @@ fn restore_gomoku7_history126(line:&str)->Result<Gomoku,String>{
     Ok(g)
 }
 
-fn handle_search_nn(line: &str) -> SearchCommandReply {''')
-edit(p,'''            let state = Gomoku::from_board_12(7, 4, &board_12, player_12);
-            let cfg = apply_search_profile(''','''            let state = if line.contains("\\"moves126\\""){
+fn handle_search_nn(line: &str) -> SearchCommandReply {""",
+)
+edit(
+    p,
+    """            let state = Gomoku::from_board_12(7, 4, &board_12, player_12);
+            let cfg = apply_search_profile(""",
+    """            let state = if line.contains("\\"moves126\\""){
                 match restore_gomoku7_history126(line){
                     Ok(g)=>g,Err(e)=>return SearchCommandReply::Json(serde_json::json!({"error":e})),
                 }
             }else{Gomoku::from_board_12(7, 4, &board_12, player_12)};
-            let cfg = apply_search_profile(''')
+            let cfg = apply_search_profile(""",
+)

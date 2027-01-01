@@ -5,6 +5,7 @@ Reads RUN162/learning162/frontier162 (and OUT161/frontier161 for E4 identity ver
 No new student training (NEXT163 item 6). Keeps delta = 0.010, alpha = 0.05.
 Writes RUN/learning163/SELECTION163.json.
 """
+
 import collections
 import hashlib
 import json
@@ -30,15 +31,21 @@ class Frontier(dict):
             ov = self[f"{split}__overridden"]
             self[f"{split}__regret_visitlast"] = self[f"{split}__regret_last"]
             self[f"{split}__chosen_visitlast"] = self[f"{split}__chosen_last"]
-            self[f"{split}__regret_last"] = np.where(ov, self[f"{split}__regret_prior"], self[f"{split}__regret_last"])
-            self[f"{split}__chosen_last"] = np.where(ov, self[f"{split}__chosen_prior"], self[f"{split}__chosen_last"])
+            self[f"{split}__regret_last"] = np.where(
+                ov, self[f"{split}__regret_prior"], self[f"{split}__regret_last"]
+            )
+            self[f"{split}__chosen_last"] = np.where(
+                ov, self[f"{split}__chosen_prior"], self[f"{split}__chosen_last"]
+            )
 
 
 def boot_weights(games, B_val, tag):
     ids, cl = np.unique(np.asarray(games), return_inverse=True)
     n_cl = len(ids)
     cl_counts = np.bincount(cl, minlength=n_cl).astype(np.float64)
-    rng = np.random.default_rng(int.from_bytes(hashlib.sha256(tag.encode()).digest()[:8], "little"))
+    rng = np.random.default_rng(
+        int.from_bytes(hashlib.sha256(tag.encode()).digest()[:8], "little")
+    )
     draws = rng.integers(0, n_cl, size=(B_val, n_cl))
     w = np.zeros((B_val, n_cl), dtype=np.float64)
     for b in range(B_val):
@@ -81,8 +88,12 @@ def holm_certify_lane(cal_diffs, test_diffs, cal_games, test_games, B_val, tag_p
                 break
         validated = sorted(h for h in certified if t_valid[h])
         smallest = validated[0] if validated else 32
-        by_arm[arm] = dict(pvals={str(h): pvals[h] for h in WIDTHS_TESTED},
-                           certified=sorted(certified), validated=validated, smallest=smallest)
+        by_arm[arm] = dict(
+            pvals={str(h): pvals[h] for h in WIDTHS_TESTED},
+            certified=sorted(certified),
+            validated=validated,
+            smallest=smallest,
+        )
         if smallest < best["width"]:
             best = dict(arm=arm, width=smallest)
     return dict(by_arm=by_arm, deploy=best)
@@ -120,10 +131,18 @@ def main():
                 for h in WIDTHS_TESTED:
                     idx = [names.index(f"{arm}_w{h}_s{s}") for s in SEEDS]
                     cal_diffs[(arm, h)] = a[f"cal__regret_{rule}"][idx].mean(0) - cal32
-                    test_diffs[(arm, h)] = a[f"test__regret_{rule}"][idx].mean(0) - test32
+                    test_diffs[(arm, h)] = (
+                        a[f"test__regret_{rule}"][idx].mean(0) - test32
+                    )
             # Canonical B=20,000 certification
-            can = holm_certify_lane(cal_diffs, test_diffs, cal_g, test_g, 20000,
-                                    f"origin163:cert20k:{rule}:{lane}")
+            can = holm_certify_lane(
+                cal_diffs,
+                test_diffs,
+                cal_g,
+                test_g,
+                20000,
+                f"origin163:cert20k:{rule}:{lane}",
+            )
             canonical[rule][lane] = can
             can_key = f"{can['deploy']['arm']}_w{can['deploy']['width']}"
 
@@ -132,9 +151,17 @@ def main():
                 draws_deploy = []
                 draws_widths = []
                 for s in range(N_SEEDS_STAB):
-                    res = holm_certify_lane(cal_diffs, test_diffs, cal_g, test_g, B_val,
-                                            f"origin163:stab{B_val}:s{s}:{rule}:{lane}")
-                    draws_deploy.append(f"{res['deploy']['arm']}_w{res['deploy']['width']}")
+                    res = holm_certify_lane(
+                        cal_diffs,
+                        test_diffs,
+                        cal_g,
+                        test_g,
+                        B_val,
+                        f"origin163:stab{B_val}:s{s}:{rule}:{lane}",
+                    )
+                    draws_deploy.append(
+                        f"{res['deploy']['arm']}_w{res['deploy']['width']}"
+                    )
                     draws_widths.append(int(res["deploy"]["width"]))
                 w_counts = collections.Counter(draws_widths)
                 modal_w, modal_n = w_counts.most_common(1)[0]
@@ -149,12 +176,20 @@ def main():
                     width_distribution={str(k): v for k, v in sorted(w_counts.items())},
                     modal_deploy=modal_d,
                     modal_deploy_agreement=modal_dn / N_SEEDS_STAB,
-                    exact_canonical_match_rate=sum(x == can_key for x in draws_deploy) / N_SEEDS_STAB,
+                    exact_canonical_match_rate=sum(x == can_key for x in draws_deploy)
+                    / N_SEEDS_STAB,
                 )
-        print("SELECTION163", lane,
-              "hyb20k_w=", canonical["hybrid"][lane]["deploy"]["width"],
-              "agree2k=", round(stability["hybrid"]["2000"][lane]["modal_width_agreement"], 3),
-              "agree20k=", round(stability["hybrid"]["20000"][lane]["modal_width_agreement"], 3), flush=True)
+        print(
+            "SELECTION163",
+            lane,
+            "hyb20k_w=",
+            canonical["hybrid"][lane]["deploy"]["width"],
+            "agree2k=",
+            round(stability["hybrid"]["2000"][lane]["modal_width_agreement"], 3),
+            "agree20k=",
+            round(stability["hybrid"]["20000"][lane]["modal_width_agreement"], 3),
+            flush=True,
+        )
 
     summary = {}
     for rule in RULES:
@@ -166,14 +201,24 @@ def main():
             summary[rule][B_str] = dict(
                 mean_width_flip_rate=float(np.mean(flip_rates)),
                 mean_exact_canonical_rate=float(np.mean(exact_rates)),
-                lanes_100pct_width_stable=sum(v["modal_width_agreement"] == 1.0 for v in per.values()),
-                lanes_ge90pct_width_stable=sum(v["modal_width_agreement"] >= 0.90 for v in per.values()),
-                lanes_with_any_width_flip=sorted(l for l, v in per.items() if v["modal_width_agreement"] < 1.0),
-                lanes_below_32_canonical=sum(canonical[rule][l]["deploy"]["width"] < 32 for l in E.lanes()),
+                lanes_100pct_width_stable=sum(
+                    v["modal_width_agreement"] == 1.0 for v in per.values()
+                ),
+                lanes_ge90pct_width_stable=sum(
+                    v["modal_width_agreement"] >= 0.90 for v in per.values()
+                ),
+                lanes_with_any_width_flip=sorted(
+                    l for l, v in per.items() if v["modal_width_agreement"] < 1.0
+                ),
+                lanes_below_32_canonical=sum(
+                    canonical[rule][l]["deploy"]["width"] < 32 for l in E.lanes()
+                ),
             )
     out = dict(
         schema="origin163_selection_stability/v1",
-        delta=DELTA, alpha=ALPHA, replicate_seeds=N_SEEDS_STAB,
+        delta=DELTA,
+        alpha=ALPHA,
+        replicate_seeds=N_SEEDS_STAB,
         identity_E4=identity_e4,
         summary=summary,
         canonical=canonical,
@@ -183,10 +228,22 @@ def main():
         producer_sha256=E.sha(__file__),
     )
     E.write(E.RUN / "learning163" / "SELECTION163.json", out)
-    E.write(E.RUN / "cost163" / f"selection-{time.strftime('%Y%m%dT%H%M%S')}.json",
-            dict(schema="origin163_command_cost/v1", command="selection",
-                 cost=dict(whole_command_cpu_s=out["allin_cpu_ns"] / 1e9, wall_s=out["wall_seconds"])))
-    print("SELECTION163_DONE", json.dumps(dict(E4=identity_e4, summary=summary)), flush=True)
+    E.write(
+        E.RUN / "cost163" / f"selection-{time.strftime('%Y%m%dT%H%M%S')}.json",
+        dict(
+            schema="origin163_command_cost/v1",
+            command="selection",
+            cost=dict(
+                whole_command_cpu_s=out["allin_cpu_ns"] / 1e9,
+                wall_s=out["wall_seconds"],
+            ),
+        ),
+    )
+    print(
+        "SELECTION163_DONE",
+        json.dumps(dict(E4=identity_e4, summary=summary)),
+        flush=True,
+    )
 
 
 if __name__ == "__main__":

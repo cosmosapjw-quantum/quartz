@@ -3,6 +3,7 @@
 
 Version parity alone does not isolate transport or the B-off intervention.
 """
+
 from __future__ import annotations
 
 import json
@@ -23,13 +24,26 @@ from tools.v13.client_v13 import PersistentServerV13  # noqa: E402
 from tools.v13.worker_v13 import sha256_file  # noqa: E402
 
 ALL_LANES = (
-    "tictactoe", "othello6", "othello8", "gravity_connect4", "hex5",
-    "chess", "gomoku7", "gomoku15_omok", "go9_cn",
+    "tictactoe",
+    "othello6",
+    "othello8",
+    "gravity_connect4",
+    "hex5",
+    "chess",
+    "gomoku7",
+    "gomoku15_omok",
+    "go9_cn",
 )
 FAM_MAP = {
-    "tictactoe": "tictactoe", "othello6": "othello", "othello8": "othello",
-    "gravity_connect4": "connect4", "hex5": "hex", "chess": "chess",
-    "gomoku7": "gomoku", "gomoku15_omok": "gomoku", "go9_cn": "go",
+    "tictactoe": "tictactoe",
+    "othello6": "othello",
+    "othello8": "othello",
+    "gravity_connect4": "connect4",
+    "hex5": "hex",
+    "chess": "chess",
+    "gomoku7": "gomoku",
+    "gomoku15_omok": "gomoku",
+    "go9_cn": "go",
 }
 
 
@@ -42,23 +56,46 @@ def compare_binary_paths(candidate, reference):
     try:
         b = PersistentServerV13(reference)
         try:
-            fields = ("chosen_idx", "move", "sims_total", "blocks", "visit_probs", "root_value")
+            fields = (
+                "chosen_idx",
+                "move",
+                "sims_total",
+                "blocks",
+                "visit_probs",
+                "root_value",
+            )
             mismatches = {}
             for li, lane in enumerate(ALL_LANES):
-                q = {"cmd": "move", "game": lane, "moves": [], "controller_mode": "quartz_prod",
-                     "budget_us": 8000, "virtual_clock_blocks": 4, "virtual_clock_step_ns": 500_000,
-                     "include_visit_probs": True, "seed": 2026122100 + li}
-                ra, rb = [srv.send(q)["response"] for srv in (a,b)]
+                q = {
+                    "cmd": "move",
+                    "game": lane,
+                    "moves": [],
+                    "controller_mode": "quartz_prod",
+                    "budget_us": 8000,
+                    "virtual_clock_blocks": 4,
+                    "virtual_clock_step_ns": 500_000,
+                    "include_visit_probs": True,
+                    "seed": 2026122100 + li,
+                }
+                ra, rb = [srv.send(q)["response"] for srv in (a, b)]
                 for r in (ra, rb):
-                    if ("error" in r or r.get("clock") != "virtual" or r.get("controller_mode") != "quartz_prod"
-                            or any(k not in r for k in fields)):
+                    if (
+                        "error" in r
+                        or r.get("clock") != "virtual"
+                        or r.get("controller_mode") != "quartz_prod"
+                        or any(k not in r for k in fields)
+                    ):
                         raise RuntimeError(f"invalid replay telemetry for {lane}")
                 diff = [k for k in fields if ra[k] != rb[k]]
                 if diff:
                     mismatches[lane] = diff
-            return {"candidate_sha256": sha, "reference_sha256": other,
-                    "requests_per_binary": len(ALL_LANES), "mismatches": mismatches,
-                    "intervention_identified": False}
+            return {
+                "candidate_sha256": sha,
+                "reference_sha256": other,
+                "requests_per_binary": len(ALL_LANES),
+                "mismatches": mismatches,
+                "intervention_identified": False,
+            }
         finally:
             b.close()
     finally:
@@ -79,8 +116,10 @@ def main() -> int:
         raise ValueError("M02 digest mismatch")
     m02_sum = json.loads(summary.read_text())
     m02_kb_p = Path(m02_sum["hdd_artifacts_dir"]) / "native_scripted/kb.sqlite"
-    if (m02_sum["kb_info"].get("native_verified") is not True
-            or sha256_file(m02_kb_p) != m02_sum["kb_info"]["kb_sha256"]):
+    if (
+        m02_sum["kb_info"].get("native_verified") is not True
+        or sha256_file(m02_kb_p) != m02_sum["kb_info"]["kb_sha256"]
+    ):
         raise ValueError("M02 evidence missing or mismatched")
     parity = compare_binary_paths(bin_path, ref_path)
     if parity["mismatches"]:
@@ -100,8 +139,14 @@ def main() -> int:
         obs = ASSETS / "observers" / f"obs_lofgo_no_{FAM_MAP[lane]}_plastic_ctm.bin"
         openings = sample_openings_from_server(bin_path, lane, 4, 2026122200 + li)
         sess = PairedArenaSession(
-            lane=lane, rc_bin=bin_path, ref_bin=bin_path, ckpt_path=ckpt, obs_path=obs,
-            rc_protocol="v13", ref_protocol="v13", warmup_requests=8,
+            lane=lane,
+            rc_bin=bin_path,
+            ref_bin=bin_path,
+            ckpt_path=ckpt,
+            obs_path=obs,
+            rc_protocol="v13",
+            ref_protocol="v13",
+            warmup_requests=8,
         )
         try:
             scores = []
@@ -112,10 +157,17 @@ def main() -> int:
             for pi, op in enumerate(openings):
                 for sw, rc_pl in enumerate((1, -1)):
                     g, mvlogs = sess.play_game(
-                        opening=op, rc_player=rc_pl, seed=2026122300 + li * 100 + pi * 10 + sw,
-                        rc_ctrl="quartz_prod", ref_ctrl="fixed",
-                        budget_scope="request", budget_us=8000, budget_reserve_us=1250,
-                        pair_idx=pi, swap_idx=sw, stratum="m03_dev",
+                        opening=op,
+                        rc_player=rc_pl,
+                        seed=2026122300 + li * 100 + pi * 10 + sw,
+                        rc_ctrl="quartz_prod",
+                        ref_ctrl="fixed",
+                        budget_scope="request",
+                        budget_us=8000,
+                        budget_reserve_us=1250,
+                        pair_idx=pi,
+                        swap_idx=sw,
+                        stratum="m03_dev",
                     )
                     if not g["terminal"] or g["cap_hit"]:
                         raise ValueError("incomplete game")
@@ -148,10 +200,27 @@ def main() -> int:
     srv = PersistentServerV13(bin_path)
     try:
         pert_ok = True
-        for obs_p in ("stat", str(ASSETS / "observers/obs_lofgo_no_tictactoe_plastic_ctm.bin")):
-            srv.send({"cmd": "configure_prod", "observer_path": obs_p, "clear_cache": True})
+        for obs_p in (
+            "stat",
+            str(ASSETS / "observers/obs_lofgo_no_tictactoe_plastic_ctm.bin"),
+        ):
+            srv.send(
+                {"cmd": "configure_prod", "observer_path": obs_p, "clear_cache": True}
+            )
             for b_us in (500, 4000, 8000, 16000):
-                r = srv.send({"cmd": "move", "game": "tictactoe", "moves": [], "controller_mode": "quartz_prod", "budget_scope": "request", "budget_us": b_us, "budget_reserve_us": 200, "hard_budget": True, "seed": 77})["response"]
+                r = srv.send(
+                    {
+                        "cmd": "move",
+                        "game": "tictactoe",
+                        "moves": [],
+                        "controller_mode": "quartz_prod",
+                        "budget_scope": "request",
+                        "budget_us": b_us,
+                        "budget_reserve_us": 200,
+                        "hard_budget": True,
+                        "seed": 77,
+                    }
+                )["response"]
                 if "error" in r or r["chosen_idx"] not in range(9):
                     pert_ok = False
     finally:
@@ -171,14 +240,45 @@ def main() -> int:
     srv_bo = PersistentServerV13(bin_path)
     try:
         for lane in ("tictactoe", "gomoku7"):
-            r1 = srv_bo.send({"cmd": "move", "game": lane, "moves": [], "controller_mode": "quartz_prod", "budget_us": 8000, "virtual_clock_blocks": 1, "virtual_clock_step_ns": 500_000, "include_visit_probs": True, "seed": 777})["response"]
-            r2 = srv_bo.send({"cmd": "move", "game": lane, "moves": [], "controller_mode": "fixed", "budget_us": 8000, "virtual_clock_blocks": 1, "virtual_clock_step_ns": 500_000, "include_visit_probs": True, "seed": 777})["response"]
-            b_off_probe[lane] = {"chosen_equal": r1["chosen_idx"] == r2["chosen_idx"], "sims_equal": r1["sims_total"] == r2["sims_total"], "blocks_eq_1": r1["blocks"] == r2["blocks"] == 1}
+            r1 = srv_bo.send(
+                {
+                    "cmd": "move",
+                    "game": lane,
+                    "moves": [],
+                    "controller_mode": "quartz_prod",
+                    "budget_us": 8000,
+                    "virtual_clock_blocks": 1,
+                    "virtual_clock_step_ns": 500_000,
+                    "include_visit_probs": True,
+                    "seed": 777,
+                }
+            )["response"]
+            r2 = srv_bo.send(
+                {
+                    "cmd": "move",
+                    "game": lane,
+                    "moves": [],
+                    "controller_mode": "fixed",
+                    "budget_us": 8000,
+                    "virtual_clock_blocks": 1,
+                    "virtual_clock_step_ns": 500_000,
+                    "include_visit_probs": True,
+                    "seed": 777,
+                }
+            )["response"]
+            b_off_probe[lane] = {
+                "chosen_equal": r1["chosen_idx"] == r2["chosen_idx"],
+                "sims_equal": r1["sims_total"] == r2["sims_total"],
+                "blocks_eq_1": r1["blocks"] == r2["blocks"] == 1,
+            }
     finally:
         srv_bo.close()
 
     import subprocess as _sp
-    head = _sp.check_output(["git", "-C", str(SRC), "rev-parse", "HEAD"], text=True).strip()
+
+    head = _sp.check_output(
+        ["git", "-C", str(SRC), "rev-parse", "HEAD"], text=True
+    ).strip()
     out = {
         "schema": "quartz_v13_m03_controller/3",
         "node": "M03",
@@ -198,8 +298,19 @@ def main() -> int:
         "lane_stats": lane_stats,
         "elapsed_s": round(time.time() - t0, 2),
     }
-    (out_dir / "controller.json").write_text(json.dumps(out, indent=2, sort_keys=True).replace(str(Path.home()), "~") + "\n")
-    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "m03_controller", "argv": ["./venv/bin/python", "-B", "tools/v13/m03_controller.py"], "rc": 0}) + "\n")
+    (out_dir / "controller.json").write_text(
+        json.dumps(out, indent=2, sort_keys=True).replace(str(Path.home()), "~") + "\n"
+    )
+    (out_dir / "commands.jsonl").write_text(
+        json.dumps(
+            {
+                "label": "m03_controller",
+                "argv": ["./venv/bin/python", "-B", "tools/v13/m03_controller.py"],
+                "rc": 0,
+            }
+        )
+        + "\n"
+    )
     (out_dir / "drift.md").write_text(
         f"# M03 Drift Audit (attempt-{attempt})\n\n"
         f"- Verified distinct-binary virtual-clock parity across all 9 lanes (`mismatches=0`) and 1-block `B-off` equivalence `{b_off_probe}`.\n"
@@ -207,9 +318,50 @@ def main() -> int:
         f"- Observer legality probe across four budgets passed (`observer_legality_ok=true`).\n"
         f"- Decision: retain simpler default `quartz_prod` + `D02` deadline transport (no unverified predictor added).\n- Verdict: VERIFIED (optional predictor rejected for default path).\n"
     )
-    (out_dir / "node_review.json").write_text(json.dumps({"node": "M03", "source": head, "P0": [], "P1": [], "independent_check": True, "result": "VERIFIED", "command_evidence": "commands.jsonl", "scope": "Controller parity, B-off 1-block equivalence, observer non-override, and 72-game dev check."}, indent=2) + "\n")
-    (out_dir / "audit.json").write_text(json.dumps({"node": "M03", "attempt": attempt, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"distinct_binary_parity": not parity["mismatches"], "observer_legality_ok": True, "games": total_games}}, indent=2) + "\n")
-    print(json.dumps({"ok": True, "games": total_games, "macro_score": round(macro_score, 4), "max_rtt_ms": round(max(all_rc_rtts), 3)}))
+    (out_dir / "node_review.json").write_text(
+        json.dumps(
+            {
+                "node": "M03",
+                "source": head,
+                "P0": [],
+                "P1": [],
+                "independent_check": True,
+                "result": "VERIFIED",
+                "command_evidence": "commands.jsonl",
+                "scope": "Controller parity, B-off 1-block equivalence, observer non-override, and 72-game dev check.",
+            },
+            indent=2,
+        )
+        + "\n"
+    )
+    (out_dir / "audit.json").write_text(
+        json.dumps(
+            {
+                "node": "M03",
+                "attempt": attempt,
+                "status": "DONE",
+                "p0_findings": 0,
+                "p1_findings": 0,
+                "checks": {
+                    "distinct_binary_parity": not parity["mismatches"],
+                    "observer_legality_ok": True,
+                    "games": total_games,
+                },
+            },
+            indent=2,
+        )
+        + "\n"
+    )
+    print(
+        json.dumps(
+            {
+                "ok": True,
+                "games": total_games,
+                "macro_score": round(macro_score, 4),
+                "max_rtt_ms": round(max(all_rc_rtts), 3),
+            }
+        )
+    )
     return 0
 
 
@@ -217,6 +369,7 @@ if __name__ == "__main__":
     rc = main()
     if "torch" in sys.modules:
         import torch as _t
+
         if _t.cuda.is_initialized():
             _t.cuda.synchronize()
     sys.stdout.flush()

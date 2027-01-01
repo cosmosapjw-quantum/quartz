@@ -5,6 +5,7 @@ usage: compare_source174.py RELEASE_SOURCE_TAR GIT_DIR COMMIT
 Reads both archives in memory and compares every regular file by SHA-256 after stripping any leading directory
 that one side adds. Reads only; writes one JSON next to this script.
 """
+
 import hashlib
 import io
 import json
@@ -26,7 +27,11 @@ def members(tf):
 
 with tarfile.open(rel_tar) as t:
     a = members(t)
-g = subprocess.run(["git", "-C", git_dir, "archive", "--format=tar", commit], check=True, capture_output=True).stdout
+g = subprocess.run(
+    ["git", "-C", git_dir, "archive", "--format=tar", commit],
+    check=True,
+    capture_output=True,
+).stdout
 with tarfile.open(fileobj=io.BytesIO(g)) as t:
     b = members(t)
 
@@ -42,8 +47,18 @@ a, b = strip(a), strip(b)
 only_a = sorted(set(a) - set(b))
 only_b = sorted(set(b) - set(a))
 diff = sorted(k for k in set(a) & set(b) if a[k] != b[k])
-res = {"release_files": len(a), "git_archive_files": len(b), "only_in_release": only_a[:30], "only_in_git": only_b[:30],
-       "n_only_in_release": len(only_a), "n_only_in_git": len(only_b), "content_differs": diff[:30],
-       "n_content_differs": len(diff), "commit": commit}
-Path(__file__).with_name("compare_source174.json").write_text(json.dumps(res, indent=1) + "\n")
+res = {
+    "release_files": len(a),
+    "git_archive_files": len(b),
+    "only_in_release": only_a[:30],
+    "only_in_git": only_b[:30],
+    "n_only_in_release": len(only_a),
+    "n_only_in_git": len(only_b),
+    "content_differs": diff[:30],
+    "n_content_differs": len(diff),
+    "commit": commit,
+}
+Path(__file__).with_name("compare_source174.json").write_text(
+    json.dumps(res, indent=1) + "\n"
+)
 print(json.dumps(res)[:1500])

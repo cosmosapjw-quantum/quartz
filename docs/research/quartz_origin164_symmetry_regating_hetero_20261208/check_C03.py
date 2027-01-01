@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Independent machine check for Origin164 C03: Stage-1 GPU repair + 512-visit target regeneration."""
+
 import json
 import sys
 
@@ -26,8 +27,13 @@ def main():
         max_es_v = max(max_es_v, abs(bm["es_v_mean_p0"]), abs(bm["es_v_mean_p1"]))
         rr = rg["lanes"][lane]
         assert rr["train"]["rows"] == 4096 and rr["cal_es"]["rows"] == 128
-        assert E.sha(E.RUN / "regen164" / lane / "train.npz") == rr["train"]["npz_sha256"]
-        assert E.sha(E.RUN / "regen164" / lane / "cal_es.npz") == rr["cal_es"]["npz_sha256"]
+        assert (
+            E.sha(E.RUN / "regen164" / lane / "train.npz") == rr["train"]["npz_sha256"]
+        )
+        assert (
+            E.sha(E.RUN / "regen164" / lane / "cal_es.npz")
+            == rr["cal_es"]["npz_sha256"]
+        )
         max_regen_fo = max(max_regen_fo, rr["train"]["fanout_share"])
     ok = (
         s1["gpu_seconds_total"] > 0.0
@@ -53,7 +59,9 @@ def main():
     )
     res["pass"] = bool(res.pop("pass_"))
     E.write(DR / "C03_CHECK.json", res)
-    print("CHECK164 C03", "PASS" if res["pass"] else "FAIL", json.dumps(res), flush=True)
+    print(
+        "CHECK164 C03", "PASS" if res["pass"] else "FAIL", json.dumps(res), flush=True
+    )
     if not res["pass"]:
         sys.exit(2)
 

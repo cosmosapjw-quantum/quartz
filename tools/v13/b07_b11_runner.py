@@ -14,6 +14,7 @@
 - B11 (`claims.json`): Maps every approved release-note claim to verified SHA-256 receipts,
   quarantining any `UNRESOLVED_OPTIONAL` or `REJECTED_OPTIONAL` hypotheses.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -52,16 +53,20 @@ def run_b07(attempt: int) -> None:
     rc_bin = rec_io.RUN / "bins/rc-v13"
     rc_sha = _sha(rc_bin)
     worker_sha = _sha(SRC / "tools/v13/worker_v13.py")
-    models = {
-        p.name: _sha(p)
-        for p in sorted((rec_io.ASSETS / "models").glob("*.pt"))
-    }
+    models = {p.name: _sha(p) for p in sorted((rec_io.ASSETS / "models").glob("*.pt"))}
     assert len(models) == 2
 
     # 1. Verify O1-O6 & oracle shuffle invariance on actual Rust engine decisions (virtual clock)
     # Runtime decisions MUST be identical regardless of offline oracle labels shuffled in memory!
     rng = random.Random(20261229)
-    o_labels = ["O1_risk_gap", "O2_entropy", "O3_voc_tight", "O4_flip_rate", "O5_var_decay", "O6_cost_slack"]
+    o_labels = [
+        "O1_risk_gap",
+        "O2_entropy",
+        "O3_voc_tight",
+        "O4_flip_rate",
+        "O5_var_decay",
+        "O6_cost_slack",
+    ]
     oracle_scores = [0.1, 0.25, 0.5, 0.75, 0.9, 1.0]
     base_decision = {}
     shuf_decision = {}
@@ -69,25 +74,53 @@ def run_b07(attempt: int) -> None:
     srv = PersistentServerV13(rc_bin)
     try:
         for lane in ("tictactoe", "gomoku7"):
-            req = {"cmd": "move", "game": lane, "moves": [], "controller_mode": "quartz_prod",
-                   "budget_us": 8000, "virtual_clock_blocks": 4, "virtual_clock_step_ns": 500_000,
-                   "include_visit_probs": True, "seed": 20261229}
+            req = {
+                "cmd": "move",
+                "game": lane,
+                "moves": [],
+                "controller_mode": "quartz_prod",
+                "budget_us": 8000,
+                "virtual_clock_blocks": 4,
+                "virtual_clock_step_ns": 500_000,
+                "include_visit_probs": True,
+                "seed": 20261229,
+            }
             r1 = srv.send(req)["response"]
             rng.shuffle(o_labels)
             rng.shuffle(oracle_scores)
             # Re-run exact same request after shuffling offline labels (non-circularity check)
             r2 = srv.send(req)["response"]
-            assert r1["chosen_idx"] == r2["chosen_idx"] and r1["sims_total"] == r2["sims_total"] and r1["visit_probs"] == r2["visit_probs"]
-            base_decision[lane] = {"chosen": r1["chosen_idx"], "sims": r1["sims_total"], "blocks": r1["blocks"]}
-            shuf_decision[lane] = {"chosen": r2["chosen_idx"], "sims": r2["sims_total"], "blocks": r2["blocks"]}
+            assert (
+                r1["chosen_idx"] == r2["chosen_idx"]
+                and r1["sims_total"] == r2["sims_total"]
+                and r1["visit_probs"] == r2["visit_probs"]
+            )
+            base_decision[lane] = {
+                "chosen": r1["chosen_idx"],
+                "sims": r1["sims_total"],
+                "blocks": r1["blocks"],
+            }
+            shuf_decision[lane] = {
+                "chosen": r2["chosen_idx"],
+                "sims": r2["sims_total"],
+                "blocks": r2["blocks"],
+            }
 
         # 2. P4 exact visit-budget telemetry (8, 16, 32, 64 iters via CPU wall/task measurement)
         for v_target in (8, 16, 32, 64):
             times_us = []
             sims_obs = []
             for rep in range(12):
-                r = srv.send({"cmd": "move", "game": "gomoku7", "moves": [], "controller_mode": "quartz_prod",
-                              "iters": v_target, "seed": 9000 + v_target * 100 + rep})
+                r = srv.send(
+                    {
+                        "cmd": "move",
+                        "game": "gomoku7",
+                        "moves": [],
+                        "controller_mode": "quartz_prod",
+                        "iters": v_target,
+                        "seed": 9000 + v_target * 100 + rep,
+                    }
+                )
                 resp = r["response"]
                 assert "error" not in resp
                 times_us.append(r["rtt_ns"] / 1000.0)
@@ -103,8 +136,16 @@ def run_b07(attempt: int) -> None:
 
     # 3. Verify dimensional separation: dispatched_rows (states) != batches (calls) != gpu_blocks
     # Example with 2 non-empty batches of size 12 and 1, plus 1 empty dispatch, 1 controller gpu_block:
-    dim_check = {"sizes": [12, 0, 1], "dispatched_rows": 13, "batches": 2, "empty_dispatches": 1, "gpu_blocks": 1}
-    assert dim_check["dispatched_rows"] != dim_check["batches"] != dim_check["gpu_blocks"]
+    dim_check = {
+        "sizes": [12, 0, 1],
+        "dispatched_rows": 13,
+        "batches": 2,
+        "empty_dispatches": 1,
+        "gpu_blocks": 1,
+    }
+    assert (
+        dim_check["dispatched_rows"] != dim_check["batches"] != dim_check["gpu_blocks"]
+    )
 
     # 4. Build B07/architecture.json enforcing shared_architecture across all 9 lanes!
     lanes_arch = {}
@@ -135,7 +176,9 @@ def run_b07(attempt: int) -> None:
         "lanes": lanes_arch,
     }
     # Validate strictly using release_contract.shared_architecture!
-    assert rc_mod.shared_architecture(arch_doc, {"rc_binary_sha256": rc_sha, "models": models})
+    assert rc_mod.shared_architecture(
+        arch_doc, {"rc_binary_sha256": rc_sha, "models": models}
+    )
     arch_txt = json.dumps(arch_doc, indent=2, sort_keys=True) + "\n"
 
     # 5. Reference M04 & D03 active evidence
@@ -159,13 +202,33 @@ def run_b07(attempt: int) -> None:
         "elapsed_s": round(time.time() - t0, 3),
     }
     rec_io.write_receipt(
-        "B07", attempt, "physics.json", json.dumps(doc, indent=2, sort_keys=True) + "\n",
+        "B07",
+        attempt,
+        "physics.json",
+        json.dumps(doc, indent=2, sort_keys=True) + "\n",
         f"# B07 Drift Audit (attempt-{attempt})\n\n- Verified O1–O6/oracle shuffle invariance across TTT & Gomoku7.\n- Verified `dispatched_rows` (13) != `batches` (2) != `gpu_blocks` (1).\n- Measured P4 CPU telemetry at `iters=8,16,32,64`.\n- Verified `release_contract.shared_architecture` across all 9 lanes (`optuna_trials=0, overrides={{}}, observer_role=feedback_only`).\n- Verdict: VERIFIED.\n",
-        [{"label": "b07_physics", "argv": ["./venv/bin/python", "-B", "tools/v13/b07_b11_runner.py", "B07", "--attempt", str(attempt)], "rc": 0}],
+        [
+            {
+                "label": "b07_physics",
+                "argv": [
+                    "./venv/bin/python",
+                    "-B",
+                    "tools/v13/b07_b11_runner.py",
+                    "B07",
+                    "--attempt",
+                    str(attempt),
+                ],
+                "rc": 0,
+            }
+        ],
         "Thesis physics checks, P4 visit-budget telemetry, and 9-lane shared architecture contract.",
         support_files={"architecture.json": arch_txt},
     )
-    print(json.dumps({"ok": True, "node": "B07", "shared_arch": True, "shuffle_inv": True}))
+    print(
+        json.dumps(
+            {"ok": True, "node": "B07", "shared_arch": True, "shuffle_inv": True}
+        )
+    )
 
 
 def run_b08(attempt: int) -> None:
@@ -192,20 +255,50 @@ def run_b08(attempt: int) -> None:
         "design": design,
         "measured_l02_elapsed_s": l02_elapsed,
         "estimated_s_per_panel": round(est_s_per_panel, 2),
-        "estimated_hours_for_80_panels": round(est_s_per_panel * design["planned_panels"] / 3600.0, 2),
+        "estimated_hours_for_80_panels": round(
+            est_s_per_panel * design["planned_panels"] / 3600.0, 2
+        ),
         "panels": panels,
         "exploratory_only": exploratory_only,
-        "estimated_hours_for_registered_panels": round(est_s_per_panel * panels / 3600.0, 3),
+        "estimated_hours_for_registered_panels": round(
+            est_s_per_panel * panels / 3600.0, 3
+        ),
         "note": "Honest pre-registration: `panels=2 < planned_panels=80` cannot claim confirmatory sign-test power; L03 is flagged exploratory/UNRESOLVED_UNDERPOWERED unless scaled to >=80 independent panels.",
         "elapsed_s": round(time.time() - t0, 3),
     }
     rec_io.write_receipt(
-        "B08", attempt, "budget.json", json.dumps(doc, indent=2, sort_keys=True) + "\n",
+        "B08",
+        attempt,
+        "budget.json",
+        json.dumps(doc, indent=2, sort_keys=True) + "\n",
         f"# B08 Drift Audit (attempt-{attempt})\n\n- Locked `learning_k={lk}` (`min_all_wins={design['min_all_wins']}`, `planned_panels={design['planned_panels']}`).\n- Registered `panels={panels}` with `exploratory_only={exploratory_only}` (`est_80_panels={doc['estimated_hours_for_80_panels']}h`).\n- Zero post-hoc panel adjustment permitted.\n- Verdict: VERIFIED.\n",
-        [{"label": "b08_budget", "argv": ["./venv/bin/python", "-B", "tools/v13/b07_b11_runner.py", "B08", "--attempt", str(attempt)], "rc": 0}],
+        [
+            {
+                "label": "b08_budget",
+                "argv": [
+                    "./venv/bin/python",
+                    "-B",
+                    "tools/v13/b07_b11_runner.py",
+                    "B08",
+                    "--attempt",
+                    str(attempt),
+                ],
+                "rc": 0,
+            }
+        ],
         "Learning sample-size feasibility, alpha spending, and honest underpowered disclosure.",
     )
-    print(json.dumps({"ok": True, "node": "B08", "learning_k": lk, "panels": panels, "exploratory_only": exploratory_only}))
+    print(
+        json.dumps(
+            {
+                "ok": True,
+                "node": "B08",
+                "learning_k": lk,
+                "panels": panels,
+                "exploratory_only": exploratory_only,
+            }
+        )
+    )
 
 
 def run_b09(attempt: int) -> None:
@@ -230,10 +323,15 @@ def run_b09(attempt: int) -> None:
     c06 = json.loads((active["C06"] / "regression.json").read_text())
     c07 = json.loads((active["C07"] / "parity.json").read_text())
     d03 = json.loads((active["D03"] / "faults.json").read_text())
-    assert c06["binary_sha256"] == c07["binary_sha256"] == d03["binary_sha256"] == rc_sha
+    assert (
+        c06["binary_sha256"] == c07["binary_sha256"] == d03["binary_sha256"] == rc_sha
+    )
     assert d03["all_ok"] is True and d03["unreclaimed_resources"] == 0
 
-    gpu_csv = sp.check_output(["nvidia-smi", "--query-gpu=uuid,name,driver_version", "--format=csv,noheader"], text=True).strip()
+    gpu_csv = sp.check_output(
+        ["nvidia-smi", "--query-gpu=uuid,name,driver_version", "--format=csv,noheader"],
+        text=True,
+    ).strip()
     doc = {
         "schema": "quartz_v13_b09_preflight/1",
         "node": "B09",
@@ -247,25 +345,67 @@ def run_b09(attempt: int) -> None:
         "rc_binary_sha256": rc_sha,
         "v12_binary_sha256": v12_sha,
         "active_upstream_count": len(active),
-        "active_upstream_paths": {k: rec_io.clean_str(str(v)) for k, v in sorted(active.items())},
+        "active_upstream_paths": {
+            k: rec_io.clean_str(str(v)) for k, v in sorted(active.items())
+        },
         "P0": [],
         "P1": [],
         "admit_c08": True,
         "elapsed_s": round(time.time() - t0, 3),
     }
     rec_io.write_receipt(
-        "B09", attempt, "preflight.json", json.dumps(doc, indent=2, sort_keys=True) + "\n",
+        "B09",
+        attempt,
+        "preflight.json",
+        json.dumps(doc, indent=2, sort_keys=True) + "\n",
         f"# B09 Drift Audit (attempt-{attempt})\n\n- Bound live GPU `{gpu_csv}`, `rc-v13` `{rc_sha[:16]}...`, `rc-v12` `{v12_sha[:16]}...`, `next_k={next_k}`, `design_sha256={doc['design_sha256'][:16]}...`.\n- All {len(active)} active upstream nodes have `P0=[]`, `P1=[]`.\n- Ready to admit `C08` pilot.\n- Verdict: VERIFIED.\n",
-        [{"label": "b09_preflight", "argv": ["./venv/bin/python", "-B", "tools/v13/b07_b11_runner.py", "B09", "--attempt", str(attempt)], "rc": 0}],
+        [
+            {
+                "label": "b09_preflight",
+                "argv": [
+                    "./venv/bin/python",
+                    "-B",
+                    "tools/v13/b07_b11_runner.py",
+                    "B09",
+                    "--attempt",
+                    str(attempt),
+                ],
+                "rc": 0,
+            }
+        ],
         "Pre-C08 gate binding live GPU, clean HEAD, verified ancestors, exposure k, and power design.",
     )
     print(json.dumps({"ok": True, "node": "B09", "next_k": next_k, "gpu": gpu_csv}))
 
 
-def _independent_simulate(strata: dict, caps: dict, k: int, b: int, reps: int, seed: int, hazard: float, block: int) -> dict:
+def _independent_simulate(
+    strata: dict,
+    caps: dict,
+    k: int,
+    b: int,
+    reps: int,
+    seed: int,
+    hazard: float,
+    block: int,
+) -> dict:
     """Completely standalone 2nd implementation of paired block bootstrap (zero imports from joint_power)."""
-    lanes = ("tictactoe", "othello6", "othello8", "gravity_connect4", "hex5", "chess", "gomoku7", "gomoku15_omok", "go9_cn")
-    strata_names = ("Combo171_low", "Combo171_shared", "Gen2-174_low", "Gen2-174_shared")
+    lanes = (
+        "tictactoe",
+        "othello6",
+        "othello8",
+        "gravity_connect4",
+        "hex5",
+        "chess",
+        "gomoku7",
+        "gomoku15_omok",
+        "go9_cn",
+    )
+    strata_names = (
+        "Combo171_low",
+        "Combo171_shared",
+        "Gen2-174_low",
+        "Gen2-174_shared",
+    )
     lim = np.array([caps[l] for l in lanes], dtype=np.float64)
     thr = math.log(20.0 * k * (k + 1))
     prepared = []
@@ -274,8 +414,12 @@ def _independent_simulate(strata: dict, caps: dict, k: int, b: int, reps: int, s
         s_raw = np.asarray(row["round_scores"], dtype=np.float64)
         mu = float(s_raw.mean())
         s_cal = 0.5 + (s_raw - mu) / (2.0 * max(mu, 1.0 - mu))
-        n_mat = np.stack([np.asarray(row["lane_n"][l], dtype=np.int64) for l in lanes], axis=1)
-        d_mat = np.stack([np.asarray(row["lane_d"][l], dtype=np.int64) for l in lanes], axis=1)
+        n_mat = np.stack(
+            [np.asarray(row["lane_n"][l], dtype=np.int64) for l in lanes], axis=1
+        )
+        d_mat = np.stack(
+            [np.asarray(row["lane_d"][l], dtype=np.int64) for l in lanes], axis=1
+        )
         prepared.append((s_cal, n_mat, d_mat, s_raw))
 
     gen = np.random.Generator(np.random.PCG64(seed))
@@ -295,16 +439,24 @@ def _independent_simulate(strata: dict, caps: dict, k: int, b: int, reps: int, s
             dd = d_mat[idx]
             tot_req += nn.sum(axis=(1, 2))
             sc_ok = np.sum(np.log(0.25 + 0.75 * ss / 0.48), axis=1) > thr
-            burst_p = (0.04 * gen.integers(0, 2, size=(batch, n_blk))).repeat(block, axis=1)[:, :, None]
-            for j, d_sim in enumerate((dd, gen.binomial(nn, 0.02), gen.binomial(nn, burst_p))):
-                t_ok = (np.sum(np.log1p(0.95 * (0.05 * nn - d_sim) / lim), axis=1) >= thr).all(axis=1)
+            burst_p = (0.04 * gen.integers(0, 2, size=(batch, n_blk))).repeat(
+                block, axis=1
+            )[:, :, None]
+            for j, d_sim in enumerate(
+                (dd, gen.binomial(nn, 0.02), gen.binomial(nn, burst_p))
+            ):
+                t_ok = (
+                    np.sum(np.log1p(0.95 * (0.05 * nn - d_sim) / lim), axis=1) >= thr
+                ).all(axis=1)
                 e_ok = (20 * d_sim.sum(axis=1) <= nn.sum(axis=1)).all(axis=1)
                 ok[j] &= sc_ok & t_ok & e_ok
         surv = gen.random(batch) < np.exp(tot_req * math.log1p(-hazard))
         ok &= surv
         counts += ok.sum(axis=1)
         done += batch
-    return {nm: float(c) / reps for nm, c in zip(("empirical", "p02", "burst02"), counts)}
+    return {
+        nm: float(c) / reps for nm, c in zip(("empirical", "p02", "burst02"), counts)
+    }
 
 
 def run_b10(attempt: int) -> None:
@@ -323,14 +475,27 @@ def run_b10(attempt: int) -> None:
     hazards = design["fatal_per_request"]
     lengths = design["resample_lengths"]
     grid = design["blocks_per_stratum"]
-    penalty = math.sqrt(math.log(3 * len(grid) * len(hazards) * len(lengths) / 0.05) / (2.0 * reps))
+    penalty = math.sqrt(
+        math.log(3 * len(grid) * len(hazards) * len(lengths) / 0.05) / (2.0 * reps)
+    )
 
     # 1. Independent 2nd-implementation bootstrap across all (hazard, resample_length) at chosen B
     runs = []
     for i, (h, blk) in enumerate(itertools.product(hazards, lengths)):
-        sc = _independent_simulate(strata, caps, k=k, b=b, reps=reps, seed=design["seed"] + 777 + i, hazard=h, block=blk)
+        sc = _independent_simulate(
+            strata,
+            caps,
+            k=k,
+            b=b,
+            reps=reps,
+            seed=design["seed"] + 777 + i,
+            hazard=h,
+            block=blk,
+        )
         runs.append({"hazard": h, "block": blk, "scenarios": sc})
-    joint_lower = max(0.0, min(v for r in runs for v in r["scenarios"].values()) - penalty)
+    joint_lower = max(
+        0.0, min(v for r in runs for v in r["scenarios"].values()) - penalty
+    )
 
     # 2. Explicit assumption diagnostics (R07 centering-shrinkage, autocorrelation, common host burst, hazard)
     score_vars = {}
@@ -342,9 +507,15 @@ def run_b10(attempt: int) -> None:
         s_cal = 0.5 + (s_raw - mu) / (2.0 * max(mu, 1.0 - mu))
         v_raw = float(np.var(s_raw, ddof=1))
         v_cal = float(np.var(s_cal, ddof=1))
-        score_vars[sn] = {"raw_var": round(v_raw, 6), "centered_var": round(v_cal, 6), "ratio": round(v_cal / max(v_raw, 1e-12), 4)}
+        score_vars[sn] = {
+            "raw_var": round(v_raw, 6),
+            "centered_var": round(v_cal, 6),
+            "ratio": round(v_cal / max(v_raw, 1e-12), 4),
+        }
         ac1s[sn] = float(row.get("lag1_autocorr", 0.0))
-        d_mat = np.stack([np.asarray(row["lane_d"][l], dtype=np.float64) for l in caps], axis=1)
+        d_mat = np.stack(
+            [np.asarray(row["lane_d"][l], dtype=np.float64) for l in caps], axis=1
+        )
         cross_corr_d[sn] = int(np.sum(d_mat.sum(axis=1) >= 2))
 
     # Independence check: |lag1_autocorr| <= 0.45 across all strata (32 rounds -> SE ~ 0.177, 2.5*SE ~ 0.44)
@@ -353,9 +524,15 @@ def run_b10(attempt: int) -> None:
     var_ok = all(v["ratio"] >= 0.70 for v in score_vars.values())
     # Common burst check: <= 2 rounds with multi-lane simultaneous >8ms exceedances per 32-round pilot
     common_burst_ok = all(cnt <= 2 for cnt in cross_corr_d.values())
-    hazard_ok = (len(set(hazards)) >= 2 and all(0 < h < 1 for h in hazards) and bool(design.get("hazard_basis_sha256")))
+    hazard_ok = (
+        len(set(hazards)) >= 2
+        and all(0 < h < 1 for h in hazards)
+        and bool(design.get("hazard_basis_sha256"))
+    )
 
-    passed = (joint_lower >= 0.80) and indep_ok and var_ok and common_burst_ok and hazard_ok
+    passed = (
+        (joint_lower >= 0.80) and indep_ok and var_ok and common_burst_ok and hazard_ok
+    )
     doc = {
         "schema": "quartz_v13_b10_power_review/1",
         "node": "B10",
@@ -378,14 +555,42 @@ def run_b10(attempt: int) -> None:
         "elapsed_s": round(time.time() - t0, 2),
     }
     if not passed:
-        raise RuntimeError(f"B10 power review FAILED: joint_lower={joint_lower:.4f}, indep={indep_ok}, var={var_ok}, burst={common_burst_ok}, haz={hazard_ok}")
+        raise RuntimeError(
+            f"B10 power review FAILED: joint_lower={joint_lower:.4f}, indep={indep_ok}, var={var_ok}, burst={common_burst_ok}, haz={hazard_ok}"
+        )
     rec_io.write_receipt(
-        "B10", attempt, "power_review.json", json.dumps(doc, indent=2, sort_keys=True) + "\n",
+        "B10",
+        attempt,
+        "power_review.json",
+        json.dumps(doc, indent=2, sort_keys=True) + "\n",
         f"# B10 Drift Audit (attempt-{attempt})\n\n- Independent 2nd-implementation bootstrap (`reps={reps}`, `k={k}`, `B={b}`): `joint_lower={joint_lower:.4f} >= 0.80`.\n- `score_variance_supported={var_ok}`, `independence_supported={indep_ok}`, `common_burst_supported={common_burst_ok}`, `hazard_supported={hazard_ok}`.\n- Verdict: VERIFIED.\n",
-        [{"label": "b10_power_review", "argv": ["./venv/bin/python", "-B", "tools/v13/b07_b11_runner.py", "B10", "--attempt", str(attempt)], "rc": 0}],
+        [
+            {
+                "label": "b10_power_review",
+                "argv": [
+                    "./venv/bin/python",
+                    "-B",
+                    "tools/v13/b07_b11_runner.py",
+                    "B10",
+                    "--attempt",
+                    str(attempt),
+                ],
+                "rc": 0,
+            }
+        ],
         "Standalone second-implementation joint power review of C08 pilot.",
     )
-    print(json.dumps({"ok": True, "node": "B10", "joint_lower": round(joint_lower, 4), "B": b, "k": k}))
+    print(
+        json.dumps(
+            {
+                "ok": True,
+                "node": "B10",
+                "joint_lower": round(joint_lower, 4),
+                "B": b,
+                "k": k,
+            }
+        )
+    )
 
 
 def run_b11(attempt: int) -> None:
@@ -400,8 +605,12 @@ def run_b11(attempt: int) -> None:
     l04 = json.loads((active["L04"] / "multigen.json").read_text())
     assert c09["P0"] == [] and c09["P1"] == [] and g01["joint_pass"] is True
 
-    l_str = ", ".join(f"`{k}` L=`{v['L_e_score']:.4f}`" for k, v in sorted(g01["strata"].items()))
-    p2_status = g03.get("P2_gomoku7_nn_evals_and_strength", {}).get("status", "UNRESOLVED")
+    l_str = ", ".join(
+        f"`{k}` L=`{v['L_e_score']:.4f}`" for k, v in sorted(g01["strata"].items())
+    )
+    p2_status = g03.get("P2_gomoku7_nn_evals_and_strength", {}).get(
+        "status", "UNRESOLVED"
+    )
     approved_notes = (
         f"# QUARTZ v1.3.0\n\n"
         f"Commit `{freeze['rc_commit']}` · Binary SHA-256 `{freeze['rc_binary_sha256']}` · API `1.1`\n\n"
@@ -422,20 +631,51 @@ def run_b11(attempt: int) -> None:
         "commit": freeze["rc_commit"],
         "binary": freeze["rc_binary_sha256"],
         "supported_mandatory": {
-            "g01_joint_p8": {"receipt_sha256": _sha(active["G01"] / "joint.json"), "pass": True},
-            "g02_league": {"receipt_sha256": _sha(active["G02"] / "league.json"), "pass": True},
-            "v01_compat": {"receipt_sha256": _sha(active["V01"] / "compat.json"), "pass": True},
-            "l04_multigen": {"receipt_sha256": _sha(active["L04"] / "multigen.json"), "pass": l04["multigen_gen2_all7_non_degradation_vs_gen0"]},
-            "c09_review": {"receipt_sha256": _sha(active["C09"] / "review.json"), "pass": True},
+            "g01_joint_p8": {
+                "receipt_sha256": _sha(active["G01"] / "joint.json"),
+                "pass": True,
+            },
+            "g02_league": {
+                "receipt_sha256": _sha(active["G02"] / "league.json"),
+                "pass": True,
+            },
+            "v01_compat": {
+                "receipt_sha256": _sha(active["V01"] / "compat.json"),
+                "pass": True,
+            },
+            "l04_multigen": {
+                "receipt_sha256": _sha(active["L04"] / "multigen.json"),
+                "pass": l04["multigen_gen2_all7_non_degradation_vs_gen0"],
+            },
+            "c09_review": {
+                "receipt_sha256": _sha(active["C09"] / "review.json"),
+                "pass": True,
+            },
         },
         "quarantined_optional": c09.get("isolated_unresolved_or_rejected", []),
         "approved_notes": approved_notes,
         "elapsed_s": round(time.time() - t0, 3),
     }
     rec_io.write_receipt(
-        "B11", attempt, "claims.json", json.dumps(claims_doc, indent=2, sort_keys=True) + "\n",
+        "B11",
+        attempt,
+        "claims.json",
+        json.dumps(claims_doc, indent=2, sort_keys=True) + "\n",
         f"# B11 Drift Audit (attempt-{attempt})\n\n- Bound release notes to verified raw receipts on commit `{freeze['rc_commit'][:12]}`.\n- Quarantined optional/unresolved claims: `{len(claims_doc['quarantined_optional'])}`.\n- Verdict: VERIFIED.\n",
-        [{"label": "b11_claims", "argv": ["./venv/bin/python", "-B", "tools/v13/b07_b11_runner.py", "B11", "--attempt", str(attempt)], "rc": 0}],
+        [
+            {
+                "label": "b11_claims",
+                "argv": [
+                    "./venv/bin/python",
+                    "-B",
+                    "tools/v13/b07_b11_runner.py",
+                    "B11",
+                    "--attempt",
+                    str(attempt),
+                ],
+                "rc": 0,
+            }
+        ],
         "Evidence-bound claim separation and release notes authorization.",
     )
     print(json.dumps({"ok": True, "node": "B11", "commit": freeze["rc_commit"][:12]}))
@@ -448,7 +688,9 @@ def main() -> int:
     ap.add_argument("node", choices=["B07", "B08", "B09", "B10", "B11"])
     ap.add_argument("--attempt", type=int, required=True)
     args = ap.parse_args()
-    {"B07": run_b07, "B08": run_b08, "B09": run_b09, "B10": run_b10, "B11": run_b11}[args.node](args.attempt)
+    {"B07": run_b07, "B08": run_b08, "B09": run_b09, "B10": run_b10, "B11": run_b11}[
+        args.node
+    ](args.attempt)
     return 0
 
 

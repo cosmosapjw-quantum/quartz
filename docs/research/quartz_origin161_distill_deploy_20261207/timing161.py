@@ -12,6 +12,7 @@ same roots, budgets and rotation; kappa_h = paired ratio of query CPU of width h
 Estimators (analysis161 timing): min over repeats; paired per-root log-ratios; game-cluster bootstrap;
 lanes within family; six families equal.
 """
+
 import argparse
 import gzip
 import json
@@ -27,9 +28,11 @@ OUT = E.RUN / "timing161"
 BUDGETS = (32, 128)
 REPEATS = 3
 ROOTS = 64
-BUNDLE_ARMS = [("b160_V", E.BINARY160, E.BINARY160_SHA, {"QUARTZ160_V": "1"}),
-               ("b161_V", E.BINARY161, None, {"QUARTZ160_V": "1"}),
-               ("b161_V2", E.BINARY161, None, {"QUARTZ161_V2": "1"})]
+BUNDLE_ARMS = [
+    ("b160_V", E.BINARY160, E.BINARY160_SHA, {"QUARTZ160_V": "1"}),
+    ("b161_V", E.BINARY161, None, {"QUARTZ160_V": "1"}),
+    ("b161_V2", E.BINARY161, None, {"QUARTZ161_V2": "1"}),
+]
 WIDTHS = (32, 64, 128)
 
 
@@ -42,8 +45,14 @@ def query(native, model, n, sd):
     before = E.minor_faults(native.p.pid)
     r = native.fixed(model, n, sd)
     after = E.minor_faults(native.p.pid)
-    return (r["cpu_used_at_stop_ns"], r["initialization_cpu_ns"], r["iterations"], r.get("cpu_clock_reads") or 0,
-            after - before, r["chosen"]["move_id"])
+    return (
+        r["cpu_used_at_stop_ns"],
+        r["initialization_cpu_ns"],
+        r["iterations"],
+        r.get("cpu_clock_reads") or 0,
+        after - before,
+        r["chosen"]["move_id"],
+    )
 
 
 def panel(lane, tag, arms):
@@ -51,7 +60,11 @@ def panel(lane, tag, arms):
     roots = test_roots(lane, ROOTS)
     names = [a[0] for a in arms]
     fields = ("cpu", "init", "iters", "reads", "faults", "chosen")
-    data = {(f, n): np.zeros((ROOTS, len(BUDGETS), REPEATS), dtype=np.int64) for f in fields for n in names}
+    data = {
+        (f, n): np.zeros((ROOTS, len(BUDGETS), REPEATS), dtype=np.int64)
+        for f in fields
+        for n in names
+    }
     natives, lives, load = {}, {}, []
     try:
         for name, binary, digest, env, model in arms:
@@ -68,7 +81,12 @@ def panel(lane, tag, arms):
                 for rep in range(REPEATS):
                     shift = (i + j + rep) % len(names)
                     for name in names[shift:] + names[:shift]:
-                        out = query(natives[name], models[name], n, E.seed("timing161", lane, root["id"], n, rep))
+                        out = query(
+                            natives[name],
+                            models[name],
+                            n,
+                            E.seed("timing161", lane, root["id"], n, rep),
+                        )
                         for f, v in zip(fields, out):
                             data[(f, name)][i, j, rep] = v
             for name in names:
@@ -89,7 +107,16 @@ def timing_lane(lane):
     frozen = str(E.frozen_model(lane))
     bundle = [(n, b, d, env, frozen) for n, b, d, env in BUNDLE_ARMS]
     c04 = E.RUN / "learning161" / "c04" / lane
-    widths = [(f"w{h}", E.BINARY161, None, {"QUARTZ161_V2": "1"}, str(c04 / f"L_w{h}_s1595101.bin")) for h in WIDTHS]
+    widths = [
+        (
+            f"w{h}",
+            E.BINARY161,
+            None,
+            {"QUARTZ161_V2": "1"},
+            str(c04 / f"L_w{h}_s1595101.bin"),
+        )
+        for h in WIDTHS
+    ]
     a1, lives1, roots, games = panel(lane, "bundle", bundle)
     a2, lives2, _, _ = panel(lane, "widths", widths)
     arrays = {f"bundle__{k}": v for k, v in a1.items()}
@@ -98,11 +125,23 @@ def timing_lane(lane):
     temporary = final.with_name("pending_" + final.name)
     np.savez_compressed(temporary, **arrays)
     temporary.rename(final)
-    E.write(OUT / f"{lane}.json", dict(schema="origin161_timing_panel/v1", lane=lane, roots=roots, games=games,
-                                       bundle_arms=[a[0] for a in bundle], width_models=[w[4] for w in widths],
-                                       lives=dict(bundle=lives1, widths=lives2), npz_sha256=E.sha(final),
-                                       native_cpu_ns=sum(v["cpu_ns"] for v in list(lives1.values()) + list(lives2.values())),
-                                       producer_sha256=E.sha(__file__)))
+    E.write(
+        OUT / f"{lane}.json",
+        dict(
+            schema="origin161_timing_panel/v1",
+            lane=lane,
+            roots=roots,
+            games=games,
+            bundle_arms=[a[0] for a in bundle],
+            width_models=[w[4] for w in widths],
+            lives=dict(bundle=lives1, widths=lives2),
+            npz_sha256=E.sha(final),
+            native_cpu_ns=sum(
+                v["cpu_ns"] for v in list(lives1.values()) + list(lives2.values())
+            ),
+            producer_sha256=E.sha(__file__),
+        ),
+    )
     print("TIMING161", lane, round(float(np.mean(a1["load"])), 1), flush=True)
     return dict(lane=lane)
 
@@ -110,23 +149,40 @@ def timing_lane(lane):
 def main():
     import concurrent.futures
     import multiprocessing
+
     parser = argparse.ArgumentParser()
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--lane", action="append")
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
-    order = sorted(args.lane or E.lanes(), key=lambda lane: -{"go": 3, "gomoku": 2}.get(E.family(lane), 1))
+    order = sorted(
+        args.lane or E.lanes(),
+        key=lambda lane: -{"go": 3, "gomoku": 2}.get(E.family(lane), 1),
+    )
     load0 = os.getloadavg()
 
     def run():
         context = multiprocessing.get_context("spawn")
-        with concurrent.futures.ProcessPoolExecutor(max_workers=args.workers, mp_context=context) as pool:
+        with concurrent.futures.ProcessPoolExecutor(
+            max_workers=args.workers, mp_context=context
+        ) as pool:
             return list(pool.map(timing_lane, order))
 
     value, cost = E.invocation_cost(run)
-    E.write(E.RUN / "cost161" / f"timing-{time.strftime('%Y%m%dT%H%M%S')}.json",
-            dict(schema="origin161_command_cost/v1", command="timing", argv=sys.argv[1:], workers=args.workers,
-                 lanes=order, cost=cost, result=value, load_at_start=load0, load_at_end=os.getloadavg()))
+    E.write(
+        E.RUN / "cost161" / f"timing-{time.strftime('%Y%m%dT%H%M%S')}.json",
+        dict(
+            schema="origin161_command_cost/v1",
+            command="timing",
+            argv=sys.argv[1:],
+            workers=args.workers,
+            lanes=order,
+            cost=cost,
+            result=value,
+            load_at_start=load0,
+            load_at_end=os.getloadavg(),
+        ),
+    )
     print("COMMAND161 timing", json.dumps(cost), flush=True)
 
 

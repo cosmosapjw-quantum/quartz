@@ -10,6 +10,7 @@ Four 2x2 arms trained from identical random Gen0 initial seeds across 5 distinct
   3. qcn_base      : QCN-RT-Direct-SE (loc)  + Fixed-V5eb         + StatObserver
   4. qcn_coevol    : QCN-RT-Direct-SE (loc)  + EventDriven-2Step  + Co-updated Plastic-CTM
 """
+
 import concurrent.futures
 import gzip
 import hashlib
@@ -40,7 +41,9 @@ RUN = ROOT.parent / "quartz_origin166_coevol_arch_run_20261208"
 BIN = RUN / "native166" / "mcts_demo166"
 GPY = "/home/cosmosapjw/quantum/research/quartz_origin159_gpu_env_20261207/bin/python"
 SRV = D / "gpu_server166.py"
-EXT_RT = Path("/home/cosmosapjw/quantum/research/quartz_current_data_20261205/data/external_assets/runtime")
+EXT_RT = Path(
+    "/home/cosmosapjw/quantum/research/quartz_current_data_20261205/data/external_assets/runtime"
+)
 OUT = RUN / "exp_f_learning166"
 CKPT = OUT / "checkpoints"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -62,8 +65,13 @@ def children_cpu():
 
 def save_ckpt(path, arch, se_mode, model):
     torch.save(
-        dict(arch=arch, se_mode=se_mode, K=16, d=128,
-             state_dict={k: v.detach().cpu() for k, v in model.state_dict().items()}),
+        dict(
+            arch=arch,
+            se_mode=se_mode,
+            K=16,
+            d=128,
+            state_dict={k: v.detach().cpu() for k, v in model.state_dict().items()},
+        ),
         path,
     )
 
@@ -89,11 +97,17 @@ def prepare_examples(raw_rows):
             if int(a) in idx_map:
                 qs[idx_map[int(a)]] = float(qv)
                 qm[idx_map[int(a)]] = True
-        ex.append(dict(
-            lane=r["lane"], graph=g, pi=pi, qs=qs, q_mask=qm,
-            val=float(r["value_target"]),
-            is_go_mid=(r["lane"] == "go9_cn" and r["ply"] < 50),
-        ))
+        ex.append(
+            dict(
+                lane=r["lane"],
+                graph=g,
+                pi=pi,
+                qs=qs,
+                q_mask=qm,
+                val=float(r["value_target"]),
+                is_go_mid=(r["lane"] == "go9_cn" and r["ply"] < 50),
+            )
+        )
     return ex
 
 
@@ -110,11 +124,19 @@ def collate_sup(examples, dev):
         pi[i, :l] = torch.from_numpy(e["pi"])
         qs[i, :l] = torch.from_numpy(e["qs"])
         qm[i, :l] = torch.from_numpy(e["q_mask"])
-    b.update(pi=pi.to(dev), qs=qs.to(dev), qm=qm.to(dev), val=val.to(dev), go_mid=go_mid.to(dev))
+    b.update(
+        pi=pi.to(dev),
+        qs=qs.to(dev),
+        qm=qm.to(dev),
+        val=val.to(dev),
+        go_mid=go_mid.to(dev),
+    )
     return b
 
 
-def gen_selfplay_gen(arm, gen_idx, ctrl, obs_kind, obs_path, ckpt_path, budget_us=10000):
+def gen_selfplay_gen(
+    arm, gen_idx, ctrl, obs_kind, obs_path, ckpt_path, budget_us=10000
+):
     gpu_cmd = f"{GPY} -B {SRV} {ckpt_path}"
     t0 = time.perf_counter()
     by_lane = {}
@@ -123,9 +145,23 @@ def gen_selfplay_gen(arm, gen_idx, ctrl, obs_kind, obs_path, ckpt_path, budget_u
         lane, _, n_games = item
         seed = 1660900 + gen_idx * 1000 + sum(ord(c) for c in (arm + lane))
         p = subprocess.run(
-            [str(BIN), "--coevol166", "selfplay_data", lane, str(n_games), str(seed),
-             ctrl, obs_kind, obs_path, gpu_cmd, str(budget_us)],
-            capture_output=True, text=True, check=True, env={**os.environ, "OMP_NUM_THREADS": "1"},
+            [
+                str(BIN),
+                "--coevol166",
+                "selfplay_data",
+                lane,
+                str(n_games),
+                str(seed),
+                ctrl,
+                obs_kind,
+                obs_path,
+                gpu_cmd,
+                str(budget_us),
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
+            env={**os.environ, "OMP_NUM_THREADS": "1"},
         )
         rows = [json.loads(ln) for ln in p.stdout.splitlines() if ln.strip()]
         return lane, rows
@@ -137,7 +173,9 @@ def gen_selfplay_gen(arm, gen_idx, ctrl, obs_kind, obs_path, ckpt_path, budget_u
     return by_lane, wall
 
 
-def train_from_init(arch, se_mode, init_ckpt, train_by_lane, dev, epochs=18, seed=16609, max_wall_s=None):
+def train_from_init(
+    arch, se_mode, init_ckpt, train_by_lane, dev, epochs=18, seed=16609, max_wall_s=None
+):
     torch.manual_seed(seed)
     np.random.seed(seed)
     model = Q.build_gpu_model(arch, se_mode=se_mode, K=16, d=128).to(dev)
@@ -153,7 +191,11 @@ def train_from_init(arch, se_mode, init_ckpt, train_by_lane, dev, epochs=18, see
     t_g0.record()
     epochs_done = 0
     for ep in range(epochs):
-        if max_wall_s is not None and (time.perf_counter() - t0) >= max_wall_s and ep >= 2:
+        if (
+            max_wall_s is not None
+            and (time.perf_counter() - t0) >= max_wall_s
+            and ep >= 2
+        ):
             break
         model.train()
         lanes = list(ex_by_lane.keys())
@@ -164,22 +206,40 @@ def train_from_init(arch, se_mode, init_ckpt, train_by_lane, dev, epochs=18, see
                 continue
             idx = rng.permutation(len(arr))
             for i in range(0, len(arr), bs):
-                sub = [arr[j] for j in idx[i:i + bs]]
+                sub = [arr[j] for j in idx[i : i + bs]]
                 if len(sub) < 2:
                     continue
                 batch = collate_sup(sub, dev)
                 opt.zero_grad(set_to_none=True)
-                with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=(dev.type == "cuda")):
+                with torch.amp.autocast(
+                    "cuda", dtype=torch.bfloat16, enabled=(dev.type == "cuda")
+                ):
                     out = model(batch)
                     log_p = F.log_softmax(out["logits"].float(), dim=-1)
-                    pol_loss = -(batch["pi"] * log_p * batch["M"].float()).sum(dim=-1).mean()
+                    pol_loss = (
+                        -(batch["pi"] * log_p * batch["M"].float()).sum(dim=-1).mean()
+                    )
                     val_loss = F.mse_loss(out["value"].float(), batch["val"])
-                    q_loss = (F.smooth_l1_loss(out["q_pred"].float()[batch["qm"]], batch["qs"][batch["qm"]], beta=0.1)
-                              if batch["qm"].any() else torch.tensor(0.0, device=dev))
+                    q_loss = (
+                        F.smooth_l1_loss(
+                            out["q_pred"].float()[batch["qm"]],
+                            batch["qs"][batch["qm"]],
+                            beta=0.1,
+                        )
+                        if batch["qm"].any()
+                        else torch.tensor(0.0, device=dev)
+                    )
                     # STN Go midgame pass-stopping barrier
-                    pass_mask = (batch["A_type"] == 7) & batch["M"] & batch["go_mid"].unsqueeze(1)
-                    stn_loss = (torch.softmax(out["logits"].float(), dim=-1)[pass_mask].mean()
-                                if pass_mask.any() else torch.tensor(0.0, device=dev))
+                    pass_mask = (
+                        (batch["A_type"] == 7)
+                        & batch["M"]
+                        & batch["go_mid"].unsqueeze(1)
+                    )
+                    stn_loss = (
+                        torch.softmax(out["logits"].float(), dim=-1)[pass_mask].mean()
+                        if pass_mask.any()
+                        else torch.tensor(0.0, device=dev)
+                    )
                     loss = pol_loss + 1.5 * val_loss + 1.0 * q_loss + 0.5 * stn_loss
                 loss.backward()
                 torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
@@ -193,20 +253,47 @@ def train_from_init(arch, se_mode, init_ckpt, train_by_lane, dev, epochs=18, see
     return model, gpu_s, wall_s, epochs_done
 
 
-def arena_5fam(a_ctrl, a_obs_k, a_obs_p, a_ckpt, b_ctrl, b_obs_k, b_obs_p, b_ckpt, n_pairs=6, budget_us=8000, seed_base=166900):
+def arena_5fam(
+    a_ctrl,
+    a_obs_k,
+    a_obs_p,
+    a_ckpt,
+    b_ctrl,
+    b_obs_k,
+    b_obs_p,
+    b_ckpt,
+    n_pairs=6,
+    budget_us=8000,
+    seed_base=166900,
+):
     a_gpu = f"{GPY} -B {SRV} {a_ckpt}"
     b_gpu = f"{GPY} -B {SRV} {b_ckpt}"
-    tasks = [
-        (ln, i, seed_base + i * 37) for i, (ln, _, _) in enumerate(LANES5)
-    ]
+    tasks = [(ln, i, seed_base + i * 37) for i, (ln, _, _) in enumerate(LANES5)]
 
     def _run(t):
         ln, _, sd = t
         p = subprocess.run(
-            [str(BIN), "--coevol166", "arena", ln, str(n_pairs), str(sd), str(budget_us),
-             a_ctrl, a_obs_k, a_obs_p, a_gpu,
-             b_ctrl, b_obs_k, b_obs_p, b_gpu],
-            capture_output=True, text=True, check=True, env={**os.environ, "OMP_NUM_THREADS": "1"},
+            [
+                str(BIN),
+                "--coevol166",
+                "arena",
+                ln,
+                str(n_pairs),
+                str(sd),
+                str(budget_us),
+                a_ctrl,
+                a_obs_k,
+                a_obs_p,
+                a_gpu,
+                b_ctrl,
+                b_obs_k,
+                b_obs_p,
+                b_gpu,
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
+            env={**os.environ, "OMP_NUM_THREADS": "1"},
         )
         return ln, json.loads(p.stdout.strip().splitlines()[-1])
 
@@ -218,19 +305,39 @@ def arena_5fam(a_ctrl, a_obs_k, a_obs_p, a_ckpt, b_ctrl, b_obs_k, b_obs_p, b_ckp
     return dict(macro_score_a=macro, per_lane=per_lane)
 
 
-def exact_regret_othello6(ckpt_path, ctrl="fixed_v5eb", obs_k="stat", obs_p="none", n_pos=40, budget_us=8000):
+def exact_regret_othello6(
+    ckpt_path, ctrl="fixed_v5eb", obs_k="stat", obs_p="none", n_pos=40, budget_us=8000
+):
     gpu_cmd = f"{GPY} -B {SRV} {ckpt_path}"
     p = subprocess.run(
-        [str(BIN), "--coevol166", "exact_regret", "othello6", str(n_pos), "166091", str(budget_us), ctrl, obs_k, obs_p, gpu_cmd],
-        capture_output=True, text=True, check=True, env={**os.environ, "OMP_NUM_THREADS": "1"},
+        [
+            str(BIN),
+            "--coevol166",
+            "exact_regret",
+            "othello6",
+            str(n_pos),
+            "166091",
+            str(budget_us),
+            ctrl,
+            obs_k,
+            obs_p,
+            gpu_cmd,
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+        env={**os.environ, "OMP_NUM_THREADS": "1"},
     )
-    return float(json.loads(p.stdout.strip().splitlines()[-1])["mean_exact_simple_regret"])
+    return float(
+        json.loads(p.stdout.strip().splitlines()[-1])["mean_exact_simple_regret"]
+    )
 
 
 def exact_regret_pons_connect4(ckpt_path, dev, n_pos=40):
     """Exact Pons c4solver simple regret of checkpoint's legal-move policy argmax across 40 Connect4 test openings."""
     rng = np.random.default_rng(166094)
     histories, states = [], []
+
     # Build 40 valid non-terminal Connect4 openings (4..10 plies)
     def apply_c4(board, col, player):
         for r in range(6):
@@ -285,13 +392,30 @@ def exact_regret_pons_connect4(ckpt_path, dev, n_pos=40):
         p1 = (board == -player).astype(np.float32).reshape(-1)
         planes = np.concatenate([p0, p1]).tolist()
         histories.append(hist)
-        states.append(dict(lane="gravity_connect4", player=player, ply=len(hist), n_actions=7, legal=legal, planes=planes))
+        states.append(
+            dict(
+                lane="gravity_connect4",
+                player=player,
+                ply=len(hist),
+                n_actions=7,
+                legal=legal,
+                planes=planes,
+            )
+        )
 
     # Query exact Pons c4solver (-a -b 7x6_small.book)
     seqs = ["".join(str(a + 1) for a in h) for h in histories]
     r = subprocess.run(
-        [str(EXT_RT / "pons/c4solver"), "-a", "-b", str(EXT_RT / "pons/7x6_small.book")],
-        input="\n".join(seqs) + "\n", text=True, capture_output=True, check=True,
+        [
+            str(EXT_RT / "pons/c4solver"),
+            "-a",
+            "-b",
+            str(EXT_RT / "pons/7x6_small.book"),
+        ],
+        input="\n".join(seqs) + "\n",
+        text=True,
+        capture_output=True,
+        check=True,
         env={**os.environ, "OMP_NUM_THREADS": "1"},
     )
     pons_scores = []
@@ -300,7 +424,12 @@ def exact_regret_pons_connect4(ckpt_path, dev, n_pos=40):
         pons_scores.append(list(map(int, toks[1:])))
 
     blob = torch.load(ckpt_path, map_location=dev, weights_only=False)
-    model = Q.build_gpu_model(blob["arch"], se_mode=blob.get("se_mode", "channel"), K=blob.get("K", 16), d=blob.get("d", 128)).to(dev)
+    model = Q.build_gpu_model(
+        blob["arch"],
+        se_mode=blob.get("se_mode", "channel"),
+        K=blob.get("K", 16),
+        d=blob.get("d", 128),
+    ).to(dev)
     model.load_state_dict(blob["state_dict"])
     model.eval()
     graphs = [Q.parse_item_to_graph(s) for s in states]
@@ -311,14 +440,18 @@ def exact_regret_pons_connect4(ckpt_path, dev, n_pos=40):
     regrets, opt_hits = [], []
     for i, (st, vals) in enumerate(zip(states, pons_scores)):
         leg = st["legal"]
-        chosen_col = leg[int(np.argmax(logits[i, :len(leg)]))]
+        chosen_col = leg[int(np.argmax(logits[i, : len(leg)]))]
         best_v = max(vals[c] for c in leg)
         ch_v = vals[chosen_col]
         # Exact WDL simple regret in [0, 2]
         wdl = lambda v: 1.0 if v > 0 else (-1.0 if v < 0 else 0.0)
         regrets.append(wdl(best_v) - wdl(ch_v))
         opt_hits.append(1.0 if wdl(ch_v) == wdl(best_v) else 0.0)
-    return dict(mean_exact_wdl_regret=float(np.mean(regrets)), optimal_wdl_rate=float(np.mean(opt_hits)), positions=len(regrets))
+    return dict(
+        mean_exact_wdl_regret=float(np.mean(regrets)),
+        optimal_wdl_rate=float(np.mean(opt_hits)),
+        positions=len(regrets),
+    )
 
 
 def run_segregated_external_diag(ckpt_gen0, ckpt_gen2, dev):
@@ -330,7 +463,12 @@ def run_segregated_external_diag(ckpt_gen0, ckpt_gen2, dev):
 
     def load_m(p):
         b = torch.load(p, map_location=dev, weights_only=False)
-        m = Q.build_gpu_model(b["arch"], se_mode=b.get("se_mode", "channel"), K=b.get("K", 16), d=b.get("d", 128)).to(dev)
+        m = Q.build_gpu_model(
+            b["arch"],
+            se_mode=b.get("se_mode", "channel"),
+            K=b.get("K", 16),
+            d=b.get("d", 128),
+        ).to(dev)
         m.load_state_dict(b["state_dict"])
         m.eval()
         return m
@@ -356,19 +494,32 @@ def run_segregated_external_diag(ckpt_gen0, ckpt_gen2, dev):
                     st.apply_action(leg[0])
                     continue
                 if st.current_player() == m_side:
-                    obs = np.array(st.observation_tensor(), dtype=np.float32).reshape(3, 64)
+                    obs = np.array(st.observation_tensor(), dtype=np.float32).reshape(
+                        3, 64
+                    )
                     # Canonical planes: cur player, opp player
                     p_cur = obs[m_side]
                     p_opp = obs[1 - m_side]
-                    item = dict(lane="othello8", player=1 if m_side == 0 else -1, ply=60 - int(obs[2].sum()),
-                                n_actions=65, legal=leg, planes=np.concatenate([p_cur, p_opp]).tolist())
+                    item = dict(
+                        lane="othello8",
+                        player=1 if m_side == 0 else -1,
+                        ply=60 - int(obs[2].sum()),
+                        n_actions=65,
+                        legal=leg,
+                        planes=np.concatenate([p_cur, p_opp]).tolist(),
+                    )
                     batch = Q.collate_graphs([Q.parse_item_to_graph(item)], dev)
                     with torch.no_grad():
-                        a = leg[int(model(batch)["logits"][0, :len(leg)].argmax())]
+                        a = leg[int(model(batch)["logits"][0, : len(leg)].argmax())]
                     st.apply_action(a)
                 else:
                     # Simple mobility-greedy OpenSpiel opponent (deterministic tie-break)
-                    best_a = max(leg, key=lambda mv: (-len(st.child(mv).legal_actions()) + rng.uniform(0, 0.25)))
+                    best_a = max(
+                        leg,
+                        key=lambda mv: (
+                            -len(st.child(mv).legal_actions()) + rng.uniform(0, 0.25)
+                        ),
+                    )
                     st.apply_action(best_a)
             ret = float(st.returns()[m_side])
             if ret > 0:
@@ -377,16 +528,35 @@ def run_segregated_external_diag(ckpt_gen0, ckpt_gen2, dev):
                 losses += 1
             else:
                 draws += 1
-        return dict(games=12, wins=wins, draws=draws, losses=losses, score=(wins + 0.5 * draws) / 12.0)
+        return dict(
+            games=12,
+            wins=wins,
+            draws=draws,
+            losses=losses,
+            score=(wins + 0.5 * draws) / 12.0,
+        )
 
     oth8_g0 = eval_oth8(m0)
     oth8_g2 = eval_oth8(m2)
 
     # 3. GNU Go 3.8 Chinese-rules midgame pass-collapse safety & top-1 agreement check on go9_cn
     gnugo = subprocess.Popen(
-        [str(EXT_RT / "gnugo/gnugo"), "--mode", "gtp", "--chinese-rules", "--level", "1", "--seed", "16609"],
-        stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True,
+        [
+            str(EXT_RT / "gnugo/gnugo"),
+            "--mode",
+            "gtp",
+            "--chinese-rules",
+            "--level",
+            "1",
+            "--seed",
+            "16609",
+        ],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        text=True,
     )
+
     def gtp(cmd):
         gnugo.stdin.write(cmd + "\n")
         gnugo.stdin.flush()
@@ -417,14 +587,31 @@ def run_segregated_external_diag(ckpt_gen0, ckpt_gen2, dev):
             board[r_i, c_i] = side
         side = -side
         if ply >= 3:
-            legal = [r * 9 + c for r in range(9) for c in range(9) if board[r, c] == 0] + [81]
-            planes = np.concatenate([(board == side).astype(np.float32).reshape(-1),
-                                     (board == -side).astype(np.float32).reshape(-1)]).tolist()
-            item = dict(lane="go9_cn", player=side, ply=ply + 1, n_actions=82, legal=legal, planes=planes)
+            legal = [
+                r * 9 + c for r in range(9) for c in range(9) if board[r, c] == 0
+            ] + [81]
+            planes = np.concatenate(
+                [
+                    (board == side).astype(np.float32).reshape(-1),
+                    (board == -side).astype(np.float32).reshape(-1),
+                ]
+            ).tolist()
+            item = dict(
+                lane="go9_cn",
+                player=side,
+                ply=ply + 1,
+                n_actions=82,
+                legal=legal,
+                planes=planes,
+            )
             batch = Q.collate_graphs([Q.parse_item_to_graph(item)], dev)
             with torch.no_grad():
-                p0 = torch.softmax(m0(batch)["logits"][0, :len(legal)].float(), dim=-1)[-1].item()
-                p2 = torch.softmax(m2(batch)["logits"][0, :len(legal)].float(), dim=-1)[-1].item()
+                p0 = torch.softmax(
+                    m0(batch)["logits"][0, : len(legal)].float(), dim=-1
+                )[-1].item()
+                p2 = torch.softmax(
+                    m2(batch)["logits"][0, : len(legal)].float(), dim=-1
+                )[-1].item()
             pass_probs_g0.append(p0)
             pass_probs_g2.append(p2)
     try:
@@ -436,9 +623,14 @@ def run_segregated_external_diag(ckpt_gen0, ckpt_gen2, dev):
 
     # 4. MoHex 2.0 GTP smoke alignment on hex5 (10 openings)
     mohex = subprocess.Popen(
-        [str(EXT_RT / "mohex/mohex")], cwd=str(EXT_RT / "mohex"),
-        stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True,
+        [str(EXT_RT / "mohex/mohex")],
+        cwd=str(EXT_RT / "mohex"),
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        text=True,
     )
+
     def mgtp(cmd):
         mohex.stdin.write(cmd + "\n")
         mohex.stdin.flush()
@@ -449,6 +641,7 @@ def run_segregated_external_diag(ckpt_gen0, ckpt_gen2, dev):
                 break
             out.append(ln.strip())
         return " ".join(out).lstrip("= ").strip()
+
     mgtp("boardsize 5")
     mgtp("param_mohex max_games 128")
     mgtp("param_mohex num_threads 1")
@@ -467,13 +660,24 @@ def run_segregated_external_diag(ckpt_gen0, ckpt_gen2, dev):
         mo_a = r_i * 5 + c_i
         legal = [r * 5 + c for r in range(5) for c in range(5) if hex_board[r, c] == 0]
         if mo_a in legal and len(legal) >= 4:
-            planes = np.concatenate([(hex_board == side).astype(np.float32).reshape(-1),
-                                     (hex_board == -side).astype(np.float32).reshape(-1)]).tolist()
-            item = dict(lane="hex5", player=side, ply=ply, n_actions=25, legal=legal, planes=planes)
+            planes = np.concatenate(
+                [
+                    (hex_board == side).astype(np.float32).reshape(-1),
+                    (hex_board == -side).astype(np.float32).reshape(-1),
+                ]
+            ).tolist()
+            item = dict(
+                lane="hex5",
+                player=side,
+                ply=ply,
+                n_actions=25,
+                legal=legal,
+                planes=planes,
+            )
             batch = Q.collate_graphs([Q.parse_item_to_graph(item)], dev)
             with torch.no_grad():
-                l0 = m0(batch)["logits"][0, :len(legal)].float().cpu().numpy()
-                l2 = m2(batch)["logits"][0, :len(legal)].float().cpu().numpy()
+                l0 = m0(batch)["logits"][0, : len(legal)].float().cpu().numpy()
+                l2 = m2(batch)["logits"][0, : len(legal)].float().cpu().numpy()
             top3_0 = {legal[idx] for idx in np.argsort(-l0)[:3]}
             top3_2 = {legal[idx] for idx in np.argsort(-l2)[:3]}
             hex_top3_g0.append(1.0 if mo_a in top3_0 else 0.0)
@@ -527,12 +731,38 @@ def main():
     gen0_qcn = CKPT / "gen0_qcn_rt_direct_se.pt"
     save_ckpt(gen0_qcn, "qcn_rt_direct_se", "local_mod", m_qcn0)
 
-    obs_pctm_init = str(RUN / "exp_b_observers166" / "obs_plastic_ctm.bin")  # 100% teacher-free from Exp A/B!
+    obs_pctm_init = str(
+        RUN / "exp_b_observers166" / "obs_plastic_ctm.bin"
+    )  # 100% teacher-free from Exp A/B!
     arms_spec = [
-        ("resnet_base",   "resnet_se",        "none",      gen0_res, "fixed_v5eb",   "stat",        "none"),
-        ("resnet_coevol", "resnet_se",        "none",      gen0_res, "event_driven", "plastic_ctm", obs_pctm_init),
-        ("qcn_base",      "qcn_rt_direct_se", "local_mod", gen0_qcn, "fixed_v5eb",   "stat",        "none"),
-        ("qcn_coevol",    "qcn_rt_direct_se", "local_mod", gen0_qcn, "event_driven", "plastic_ctm", obs_pctm_init),
+        ("resnet_base", "resnet_se", "none", gen0_res, "fixed_v5eb", "stat", "none"),
+        (
+            "resnet_coevol",
+            "resnet_se",
+            "none",
+            gen0_res,
+            "event_driven",
+            "plastic_ctm",
+            obs_pctm_init,
+        ),
+        (
+            "qcn_base",
+            "qcn_rt_direct_se",
+            "local_mod",
+            gen0_qcn,
+            "fixed_v5eb",
+            "stat",
+            "none",
+        ),
+        (
+            "qcn_coevol",
+            "qcn_rt_direct_se",
+            "local_mod",
+            gen0_qcn,
+            "event_driven",
+            "plastic_ctm",
+            obs_pctm_init,
+        ),
     ]
 
     # 2. Run 2 teacher-free self-play co-evolution generations (Gen0 -> Gen1 -> Gen2), recording exact positions & wall-clock time
@@ -547,66 +777,149 @@ def main():
         cum_pos = 0
         gens = []
         # Gen 1 self-play + train
-        raw1, sp_w1 = gen_selfplay_gen(arm, 1, ctrl, okind, opath, cur_ckpt, budget_us=9000)
+        raw1, sp_w1 = gen_selfplay_gen(
+            arm, 1, ctrl, okind, opath, cur_ckpt, budget_us=9000
+        )
         pos1 = sum(len(v) for v in raw1.values())
-        m1, g_s1, tr_w1, ep1 = train_from_init(arch, se_mode, cur_ckpt, raw1, dev, epochs=16, seed=166091)
+        m1, g_s1, tr_w1, ep1 = train_from_init(
+            arch, se_mode, cur_ckpt, raw1, dev, epochs=16, seed=166091
+        )
         total_gpu_s += g_s1
         c1_path = CKPT / f"{arm}_gen1.pt"
         save_ckpt(c1_path, arch, se_mode, m1)
         cum_wall += sp_w1 + tr_w1
         cum_pos += pos1
-        gens.append(dict(gen=1, positions=pos1, sp_wall_s=sp_w1, train_wall_s=tr_w1, gpu_s=g_s1, cum_wall_s=cum_wall))
+        gens.append(
+            dict(
+                gen=1,
+                positions=pos1,
+                sp_wall_s=sp_w1,
+                train_wall_s=tr_w1,
+                gpu_s=g_s1,
+                cum_wall_s=cum_wall,
+            )
+        )
         arm_raw_gen1[arm] = raw1
-        print(f"EXP_F {arm:14s} Gen1 | pos={pos1:4d} sp={sp_w1:.1f}s tr={tr_w1:.1f}s cum={cum_wall:.1f}s", flush=True)
+        print(
+            f"EXP_F {arm:14s} Gen1 | pos={pos1:4d} sp={sp_w1:.1f}s tr={tr_w1:.1f}s cum={cum_wall:.1f}s",
+            flush=True,
+        )
 
         # Gen 2 self-play + cumulative replay train
-        raw2, sp_w2 = gen_selfplay_gen(arm, 2, ctrl, okind, opath, c1_path, budget_us=9000)
+        raw2, sp_w2 = gen_selfplay_gen(
+            arm, 2, ctrl, okind, opath, c1_path, budget_us=9000
+        )
         pos2 = sum(len(v) for v in raw2.values())
         merged = {ln: raw1[ln] + raw2[ln] for ln, _, _ in LANES5}
-        m2, g_s2, tr_w2, ep2 = train_from_init(arch, se_mode, c1_path, merged, dev, epochs=18, seed=166092)
+        m2, g_s2, tr_w2, ep2 = train_from_init(
+            arch, se_mode, c1_path, merged, dev, epochs=18, seed=166092
+        )
         total_gpu_s += g_s2
         c2_path = CKPT / f"{arm}_gen2.pt"
         save_ckpt(c2_path, arch, se_mode, m2)
         cum_wall += sp_w2 + tr_w2
         cum_pos += pos2
-        gens.append(dict(gen=2, positions=pos2, sp_wall_s=sp_w2, train_wall_s=tr_w2, gpu_s=g_s2, cum_wall_s=cum_wall))
+        gens.append(
+            dict(
+                gen=2,
+                positions=pos2,
+                sp_wall_s=sp_w2,
+                train_wall_s=tr_w2,
+                gpu_s=g_s2,
+                cum_wall_s=cum_wall,
+            )
+        )
         arm_raw_gen2[arm] = merged
         arm_logs[arm] = dict(
-            arch=arch, se_mode=se_mode, ctrl=ctrl, obs=okind,
-            total_positions=cum_pos, total_wall_s=cum_wall,
-            gen1_ckpt=str(c1_path), gen2_ckpt=str(c2_path), gens=gens,
+            arch=arch,
+            se_mode=se_mode,
+            ctrl=ctrl,
+            obs=okind,
+            total_positions=cum_pos,
+            total_wall_s=cum_wall,
+            gen1_ckpt=str(c1_path),
+            gen2_ckpt=str(c2_path),
+            gens=gens,
         )
-        print(f"EXP_F {arm:14s} Gen2 | pos={cum_pos:4d} sp={sp_w2:.1f}s tr={tr_w2:.1f}s cum={cum_wall:.1f}s", flush=True)
+        print(
+            f"EXP_F {arm:14s} Gen2 | pos={cum_pos:4d} sp={sp_w2:.1f}s tr={tr_w2:.1f}s cum={cum_wall:.1f}s",
+            flush=True,
+        )
 
     # 3. REGIME 1 — STRICT EQUAL SELF-PLAY POSITION COUNT CHECKPOINTS (P13)
-    eq_pos_counts = {ln: min(len(arm_raw_gen2[a][ln]) for a, *_ in arms_spec) for ln, _, _ in LANES5}
+    eq_pos_counts = {
+        ln: min(len(arm_raw_gen2[a][ln]) for a, *_ in arms_spec) for ln, _, _ in LANES5
+    }
     eq_pos_total = sum(eq_pos_counts.values())
     eqpos_ckpts = {}
     for arm, arch, se_mode, init_p, *_ in arms_spec:
-        sub_data = {ln: arm_raw_gen2[arm][ln][:eq_pos_counts[ln]] for ln, _, _ in LANES5}
-        m_eq, g_eq, _, _ = train_from_init(arch, se_mode, init_p, sub_data, dev, epochs=22, seed=166093)
+        sub_data = {
+            ln: arm_raw_gen2[arm][ln][: eq_pos_counts[ln]] for ln, _, _ in LANES5
+        }
+        m_eq, g_eq, _, _ = train_from_init(
+            arch, se_mode, init_p, sub_data, dev, epochs=22, seed=166093
+        )
         total_gpu_s += g_eq
         p_eq = CKPT / f"{arm}_eqpos.pt"
         save_ckpt(p_eq, arch, se_mode, m_eq)
         eqpos_ckpts[arm] = p_eq
-    print(f"EQPOS_TRAINED total_pos_per_arm={eq_pos_total} per_lane={eq_pos_counts}", flush=True)
+    print(
+        f"EQPOS_TRAINED total_pos_per_arm={eq_pos_total} per_lane={eq_pos_counts}",
+        flush=True,
+    )
 
     # Evaluate P13: CoEvol-trained vs Baseline-trained checkpoints at identical neutral search (fixed_v5eb+stat) + exact oracle regret!
-    p13_res_match = arena_5fam("fixed_v5eb", "stat", "none", eqpos_ckpts["resnet_coevol"],
-                               "fixed_v5eb", "stat", "none", eqpos_ckpts["resnet_base"], n_pairs=6, budget_us=8000, seed_base=166910)
-    p13_qcn_match = arena_5fam("fixed_v5eb", "stat", "none", eqpos_ckpts["qcn_coevol"],
-                               "fixed_v5eb", "stat", "none", eqpos_ckpts["qcn_base"], n_pairs=6, budget_us=8000, seed_base=166920)
-    p13_macro_score = 0.5 * (p13_res_match["macro_score_a"] + p13_qcn_match["macro_score_a"])
+    p13_res_match = arena_5fam(
+        "fixed_v5eb",
+        "stat",
+        "none",
+        eqpos_ckpts["resnet_coevol"],
+        "fixed_v5eb",
+        "stat",
+        "none",
+        eqpos_ckpts["resnet_base"],
+        n_pairs=6,
+        budget_us=8000,
+        seed_base=166910,
+    )
+    p13_qcn_match = arena_5fam(
+        "fixed_v5eb",
+        "stat",
+        "none",
+        eqpos_ckpts["qcn_coevol"],
+        "fixed_v5eb",
+        "stat",
+        "none",
+        eqpos_ckpts["qcn_base"],
+        n_pairs=6,
+        budget_us=8000,
+        seed_base=166920,
+    )
+    p13_macro_score = 0.5 * (
+        p13_res_match["macro_score_a"] + p13_qcn_match["macro_score_a"]
+    )
 
     # Exact-oracle simple regret on Othello6 & Pons Connect4
     oth_reg = {a: exact_regret_othello6(eqpos_ckpts[a]) for a, *_ in arms_spec}
-    c4_reg = {a: exact_regret_pons_connect4(eqpos_ckpts[a], dev, n_pos=40) for a, *_ in arms_spec}
+    c4_reg = {
+        a: exact_regret_pons_connect4(eqpos_ckpts[a], dev, n_pos=40)
+        for a, *_ in arms_spec
+    }
     coevol_oth = 0.5 * (oth_reg["resnet_coevol"] + oth_reg["qcn_coevol"])
     base_oth = 0.5 * (oth_reg["resnet_base"] + oth_reg["qcn_base"])
-    coevol_c4 = 0.5 * (c4_reg["resnet_coevol"]["mean_exact_wdl_regret"] + c4_reg["qcn_coevol"]["mean_exact_wdl_regret"])
-    base_c4 = 0.5 * (c4_reg["resnet_base"]["mean_exact_wdl_regret"] + c4_reg["qcn_base"]["mean_exact_wdl_regret"])
-    print(f"P13_EQPOS macro={p13_macro_score:.4f} (res={p13_res_match['macro_score_a']:.4f}, qcn={p13_qcn_match['macro_score_a']:.4f}) "
-          f"| oth6_reg coevol={coevol_oth:.4f} vs base={base_oth:.4f} | c4_reg coevol={coevol_c4:.4f} vs base={base_c4:.4f}", flush=True)
+    coevol_c4 = 0.5 * (
+        c4_reg["resnet_coevol"]["mean_exact_wdl_regret"]
+        + c4_reg["qcn_coevol"]["mean_exact_wdl_regret"]
+    )
+    base_c4 = 0.5 * (
+        c4_reg["resnet_base"]["mean_exact_wdl_regret"]
+        + c4_reg["qcn_base"]["mean_exact_wdl_regret"]
+    )
+    print(
+        f"P13_EQPOS macro={p13_macro_score:.4f} (res={p13_res_match['macro_score_a']:.4f}, qcn={p13_qcn_match['macro_score_a']:.4f}) "
+        f"| oth6_reg coevol={coevol_oth:.4f} vs base={base_oth:.4f} | c4_reg coevol={coevol_c4:.4f} vs base={base_c4:.4f}",
+        flush=True,
+    )
 
     # 4. REGIME 2 — STRICT EQUAL TOTAL WALL-CLOCK TIME COMPARISON (P14): QCN-RT-Direct-SE + CoEvol vs ResNet-SE + Baseline
     t_res_base = arm_logs["resnet_base"]["total_wall_s"]
@@ -617,24 +930,47 @@ def main():
     res_eqwall_ckpt = CKPT / "resnet_base_gen2.pt"
     if t_qcn_coevol > t_res_base * 1.05:
         # Cap qcn_coevol Gen2 training/replay to strictly match resnet_base wall time!
-        rem_tr = max(t_res_base - arm_logs["qcn_coevol"]["gens"][0]["cum_wall_s"] - arm_logs["qcn_coevol"]["gens"][1]["sp_wall_s"], 2.0)
+        rem_tr = max(
+            t_res_base
+            - arm_logs["qcn_coevol"]["gens"][0]["cum_wall_s"]
+            - arm_logs["qcn_coevol"]["gens"][1]["sp_wall_s"],
+            2.0,
+        )
         if rem_tr < 3.0:
             qcn_eqwall_ckpt = CKPT / "qcn_coevol_gen1.pt"
             t_qcn_matched = arm_logs["qcn_coevol"]["gens"][0]["cum_wall_s"]
         else:
-            m_qw, g_qw, w_qw, _ = train_from_init("qcn_rt_direct_se", "local_mod", CKPT / "qcn_coevol_gen1.pt",
-                                                  arm_raw_gen2["qcn_coevol"], dev, epochs=18, seed=166094, max_wall_s=rem_tr)
+            m_qw, g_qw, w_qw, _ = train_from_init(
+                "qcn_rt_direct_se",
+                "local_mod",
+                CKPT / "qcn_coevol_gen1.pt",
+                arm_raw_gen2["qcn_coevol"],
+                dev,
+                epochs=18,
+                seed=166094,
+                max_wall_s=rem_tr,
+            )
             total_gpu_s += g_qw
             qcn_eqwall_ckpt = CKPT / "qcn_coevol_eqwall.pt"
             save_ckpt(qcn_eqwall_ckpt, "qcn_rt_direct_se", "local_mod", m_qw)
-            t_qcn_matched = arm_logs["qcn_coevol"]["gens"][0]["cum_wall_s"] + arm_logs["qcn_coevol"]["gens"][1]["sp_wall_s"] + w_qw
+            t_qcn_matched = (
+                arm_logs["qcn_coevol"]["gens"][0]["cum_wall_s"]
+                + arm_logs["qcn_coevol"]["gens"][1]["sp_wall_s"]
+                + w_qw
+            )
         t_res_matched = t_res_base
     elif t_qcn_coevol < t_res_base * 0.95:
         # Equal total wall-clock fairness: qcn_coevol finished faster, so give it the remaining wall-clock budget up to t_res_base!
         rem_wall = max(t_res_base - t_qcn_coevol, 2.0)
         m_qw, g_qw, w_qw, _ = train_from_init(
-            "qcn_rt_direct_se", "local_mod", CKPT / "qcn_coevol_gen2.pt",
-            arm_raw_gen2["qcn_coevol"], dev, epochs=24, seed=166095, max_wall_s=rem_wall,
+            "qcn_rt_direct_se",
+            "local_mod",
+            CKPT / "qcn_coevol_gen2.pt",
+            arm_raw_gen2["qcn_coevol"],
+            dev,
+            epochs=24,
+            seed=166095,
+            max_wall_s=rem_wall,
         )
         total_gpu_s += g_qw
         qcn_eqwall_ckpt = CKPT / "qcn_coevol_eqwall.pt"
@@ -646,34 +982,69 @@ def main():
         t_res_matched = t_res_base
 
     p14_match = arena_5fam(
-        "event_driven", "plastic_ctm", obs_pctm_init, qcn_eqwall_ckpt,
-        "fixed_v5eb", "stat", "none", res_eqwall_ckpt,
-        n_pairs=6, budget_us=8000, seed_base=166950,
+        "event_driven",
+        "plastic_ctm",
+        obs_pctm_init,
+        qcn_eqwall_ckpt,
+        "fixed_v5eb",
+        "stat",
+        "none",
+        res_eqwall_ckpt,
+        n_pairs=6,
+        budget_us=8000,
+        seed_base=166950,
     )
     # Also check Gen2 vs Gen0 ab-initio self-play improvement for QCN-CoEvol
     gen2_vs_gen0 = arena_5fam(
-        "event_driven", "plastic_ctm", obs_pctm_init, CKPT / "qcn_coevol_gen2.pt",
-        "event_driven", "plastic_ctm", obs_pctm_init, gen0_qcn,
-        n_pairs=6, budget_us=8000, seed_base=166980,
+        "event_driven",
+        "plastic_ctm",
+        obs_pctm_init,
+        CKPT / "qcn_coevol_gen2.pt",
+        "event_driven",
+        "plastic_ctm",
+        obs_pctm_init,
+        gen0_qcn,
+        n_pairs=6,
+        budget_us=8000,
+        seed_base=166980,
     )
-    print(f"P14_EQWALL macro={p14_match['macro_score_a']:.4f} (wall qcn={t_qcn_matched:.1f}s vs res={t_res_matched:.1f}s) "
-          f"| Gen2_vs_Gen0={gen2_vs_gen0['macro_score_a']:.4f}", flush=True)
+    print(
+        f"P14_EQWALL macro={p14_match['macro_score_a']:.4f} (wall qcn={t_qcn_matched:.1f}s vs res={t_res_matched:.1f}s) "
+        f"| Gen2_vs_Gen0={gen2_vs_gen0['macro_score_a']:.4f}",
+        flush=True,
+    )
 
     # 5. Segregated External-Engine Diagnostics (diagnostic_only=True; ZERO MathHarness credit!)
     ext_diag = run_segregated_external_diag(gen0_qcn, CKPT / "qcn_coevol_gen2.pt", dev)
-    (OUT / "EXTERNAL_DIAG166.json").write_text(json.dumps(ext_diag, indent=2, sort_keys=True) + "\n")
-    print("EXTERNAL_DIAG166:", json.dumps(dict(
-        pons_opt_g0=ext_diag["pons_connect4_exact"]["gen0"]["optimal_wdl_rate"],
-        pons_opt_g2=ext_diag["pons_connect4_exact"]["gen2_qcn_coevol"]["optimal_wdl_rate"],
-        oth8_g0=ext_diag["openspiel_othello8_vs_mobility"]["gen0"]["score"],
-        oth8_g2=ext_diag["openspiel_othello8_vs_mobility"]["gen2_qcn_coevol"]["score"],
-        go_pass_g2=ext_diag["gnugo38_go9cn_midgame_pass_prob"]["gen2_mean_pass_prob"],
-    )), flush=True)
+    (OUT / "EXTERNAL_DIAG166.json").write_text(
+        json.dumps(ext_diag, indent=2, sort_keys=True) + "\n"
+    )
+    print(
+        "EXTERNAL_DIAG166:",
+        json.dumps(
+            dict(
+                pons_opt_g0=ext_diag["pons_connect4_exact"]["gen0"]["optimal_wdl_rate"],
+                pons_opt_g2=ext_diag["pons_connect4_exact"]["gen2_qcn_coevol"][
+                    "optimal_wdl_rate"
+                ],
+                oth8_g0=ext_diag["openspiel_othello8_vs_mobility"]["gen0"]["score"],
+                oth8_g2=ext_diag["openspiel_othello8_vs_mobility"]["gen2_qcn_coevol"][
+                    "score"
+                ],
+                go_pass_g2=ext_diag["gnugo38_go9cn_midgame_pass_prob"][
+                    "gen2_mean_pass_prob"
+                ],
+            )
+        ),
+        flush=True,
+    )
 
     cpu_s = (time.process_time() + children_cpu()) - c0
     wall_s = time.perf_counter() - w0
 
-    p13_held = bool(p13_macro_score > 0.53 and (coevol_oth < base_oth or coevol_c4 < base_c4))
+    p13_held = bool(
+        p13_macro_score > 0.53 and (coevol_oth < base_oth or coevol_c4 < base_c4)
+    )
     p14_held = bool(p14_match["macro_score_a"] > 0.53)
 
     summary = dict(
@@ -708,9 +1079,22 @@ def main():
         science_host_cpu_seconds=cpu_s,
         wall_seconds=wall_s,
     )
-    (OUT / "LEARNING166.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
-    print("EXP_F_DONE", json.dumps(dict(p13=p13_held, p14=p14_held, p13_macro=round(p13_macro_score, 4),
-                                        p14_macro=round(p14_match["macro_score_a"], 4), gpu_s=round(total_gpu_s, 2))), flush=True)
+    (OUT / "LEARNING166.json").write_text(
+        json.dumps(summary, indent=2, sort_keys=True) + "\n"
+    )
+    print(
+        "EXP_F_DONE",
+        json.dumps(
+            dict(
+                p13=p13_held,
+                p14=p14_held,
+                p13_macro=round(p13_macro_score, 4),
+                p14_macro=round(p14_match["macro_score_a"], 4),
+                gpu_s=round(total_gpu_s, 2),
+            )
+        ),
+        flush=True,
+    )
 
 
 if __name__ == "__main__":

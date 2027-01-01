@@ -1,4 +1,5 @@
 """Origin174 C09/C10 release integrity and zero-trust verification tests."""
+
 from __future__ import annotations
 
 import json

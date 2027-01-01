@@ -4,6 +4,7 @@ Mattar-Daw EVB KL surprise weighting statistics across REPAIR8_164 training rows
 
 Writes RUN/probe164/CLS_DESIGN164.json.
 """
+
 import gzip
 import json
 import sys
@@ -26,8 +27,10 @@ def main():
         tr = T.labelled_rows(lane)
         tr_meta = (
             json.load(gzip.open(T.OUT159 / "data" / lane / "train.rows.json.gz", "rt"))
-            + json.load(gzip.open(T.OUT160 / "data" / lane / "train2.rows.json.gz", "rt"))
-        )[:T.ROWS]
+            + json.load(
+                gzip.open(T.OUT160 / "data" / lane / "train2.rows.json.gz", "rt")
+            )
+        )[: T.ROWS]
         par = np.array([len(m["history"]) % 2 for m in tr_meta], dtype=np.int64)
         w, _, _ = T.read_model(E.frozen_model(lane))
         x = tr["x"].astype(np.float64)
@@ -35,13 +38,19 @@ def main():
         logits = z @ w["wp"].T + w["bp"]
         vp = np.tanh(z @ w["wv"] + w["bv"])
         ok = tr["legal"] >= 0
-        g = np.where(ok, np.take_along_axis(logits, np.where(ok, tr["legal"], 0), 1), -1e30)
+        g = np.where(
+            ok, np.take_along_axis(logits, np.where(ok, tr["legal"], 0), 1), -1e30
+        )
         g -= g.max(1, keepdims=True)
         ep = np.where(ok, np.exp(g), 0.0)
         prior = ep / np.maximum(ep.sum(1, keepdims=True), 1e-12)
         P = tr["P"].astype(np.float64)
         # D_KL(P_MCTS || prior_frozen)
-        kl = np.where(P > 1e-12, P * (np.log(np.maximum(P, 1e-12)) - np.log(np.maximum(prior, 1e-12))), 0.0).sum(1)
+        kl = np.where(
+            P > 1e-12,
+            P * (np.log(np.maximum(P, 1e-12)) - np.log(np.maximum(prior, 1e-12))),
+            0.0,
+        ).sum(1)
         w_evb = np.clip(1.0 + 0.5 * kl, 0.5, 3.0)
         v0 = float(tr["V"][par == 0].mean())
         v1 = float(tr["V"][par == 1].mean())
@@ -50,10 +59,10 @@ def main():
         lanes_out[lane] = dict(
             teacher_target_v0=v0,
             teacher_target_v1=v1,
-            teacher_bias_floor_sq=float(0.5 * (v0 ** 2 + v1 ** 2)),
+            teacher_bias_floor_sq=float(0.5 * (v0**2 + v1**2)),
             frozen_pred_v0=vp0,
             frozen_pred_v1=vp1,
-            frozen_pred_bias_sq=float(0.5 * (vp0 ** 2 + vp1 ** 2)),
+            frozen_pred_bias_sq=float(0.5 * (vp0**2 + vp1**2)),
             kl_mean=float(kl.mean()),
             kl_p90=float(np.percentile(kl, 90)),
             evb_weight_mean=float(w_evb.mean()),

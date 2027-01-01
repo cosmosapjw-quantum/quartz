@@ -1,14 +1,27 @@
 """Sealed role disjointness. History is the ordered move list including passes."""
+
 import hashlib
 import json
 import random
 from pathlib import Path
 
-LANES = ("tictactoe", "othello6", "othello8", "gravity_connect4", "hex5",
-         "chess", "gomoku7", "gomoku15_omok", "go9_cn")
+LANES = (
+    "tictactoe",
+    "othello6",
+    "othello8",
+    "gravity_connect4",
+    "hex5",
+    "chess",
+    "gomoku7",
+    "gomoku15_omok",
+    "go9_cn",
+)
 FINITE = frozenset(("tictactoe", "othello6", "othello8", "gravity_connect4"))
 ROLES = ("dev_pilot", "v01_search", "g01_p8", "g03_thesis", "g02_league")
-V12_BANK = Path.home() / "quantum/research/quartz_v12_convergence_20261215_run/attempt-5/C03/raw/bank.json"
+V12_BANK = (
+    Path.home()
+    / "quantum/research/quartz_v12_convergence_20261215_run/attempt-5/C03/raw/bank.json"
+)
 
 
 def digest(path):
@@ -17,7 +30,9 @@ def digest(path):
 
 
 def identifier(lane, moves):
-    return hashlib.sha256(f"{lane}:{json.dumps(moves, separators=(',', ':'))}".encode()).hexdigest()
+    return hashlib.sha256(
+        f"{lane}:{json.dumps(moves, separators=(',', ':'))}".encode()
+    ).hexdigest()
 
 
 def orbit(lane, moves):
@@ -26,18 +41,22 @@ def orbit(lane, moves):
         return tuple(moves)
     n = {"hex5": 5, "go9_cn": 9, "gomoku7": 7, "gomoku15_omok": 15}[lane]
     if lane == "hex5":
-        return min(tuple(moves), tuple(n*n-1-m for m in moves))
+        return min(tuple(moves), tuple(n * n - 1 - m for m in moves))
     seq = tuple(moves)
     variants = []
     for _ in range(4):
-        variants.extend((seq, tuple(m // n*n + n-1-m % n if m < n*n else m for m in seq)))
-        seq = tuple(m % n*n + n-1-m // n if m < n*n else m for m in seq)
+        variants.extend(
+            (seq, tuple(m // n * n + n - 1 - m % n if m < n * n else m for m in seq))
+        )
+        seq = tuple(m % n * n + n - 1 - m // n if m < n * n else m for m in seq)
     return min(variants)
 
 
 def exposures(root, exclude, extra=(), current=()):
     """Require all declared inputs. Include prior aborted schedules and all roles."""
-    files = set(root.glob("opening_bank_v13*.json")) | set(root.glob("G01*/**/schedule.jsonl"))
+    files = set(root.glob("opening_bank_v13*.json")) | set(
+        root.glob("G01*/**/schedule.jsonl")
+    )
     files.update(extra)
     files.discard(exclude)
     files.difference_update(current)
@@ -100,7 +119,10 @@ def load_bank(root, freeze):
     if path.parent != root or digest(path) != freeze["opening_bank_sha256"]:
         raise ValueError("wrong opening bank")
     obj = json.loads(path.read_bytes())
-    if obj["schema"] != "quartz_v13_opening_bank/2" or obj["k"] != freeze["confirmation_k"]:
+    if (
+        obj["schema"] != "quartz_v13_opening_bank/2"
+        or obj["k"] != freeze["confirmation_k"]
+    ):
         raise ValueError("wrong opening schema or k")
     # Ignore exactly this k's schedule, never other interrupted runs.
     files = root.glob(f"G01_k{obj['k']}/*/schedule.jsonl")
@@ -120,5 +142,14 @@ def schedule(pools, k, label, count):
         order.shuffle(lanes)
         for lane in lanes:
             op = draws[lane].choice(pools[lane])
-            yield (dict(stratum=label, round=r, lane=lane, opening_hash=op["opening_hash"],
-                        first_rc_p1=order.choice([True, False]), seed=order.randrange(2**52)), op)
+            yield (
+                dict(
+                    stratum=label,
+                    round=r,
+                    lane=lane,
+                    opening_hash=op["opening_hash"],
+                    first_rc_p1=order.choice([True, False]),
+                    seed=order.randrange(2**52),
+                ),
+                op,
+            )

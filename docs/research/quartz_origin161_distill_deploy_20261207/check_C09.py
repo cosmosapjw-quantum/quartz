@@ -7,6 +7,7 @@ registered arm and width; every completed game has an outcome in {-1, 0, 1}; cen
 Recount without analysis161: per matchup the pooled raw score and the six-family macro point estimate (lanes within
 family, families equal), compared with GAMES161.json.
 """
+
 import gzip
 import json
 
@@ -29,9 +30,15 @@ def main():
         bad = []
         if v["producer_sha256"] != producer:
             bad.append("producer")
-        if (v["cpu_budget_ns"], v["ply_limit"]) != (old["cpu_budget_ns"], old["ply_limit"]):
+        if (v["cpu_budget_ns"], v["ply_limit"]) != (
+            old["cpu_budget_ns"],
+            old["ply_limit"],
+        ):
             bad.append("budget_or_cap")
-        if v["binaries"] != dict(V2=C.read(C.RUN / "native161" / "BUILD161.json")["sha256"], V160=E.BINARY160_SHA):
+        if v["binaries"] != dict(
+            V2=C.read(C.RUN / "native161" / "BUILD161.json")["sha256"],
+            V160=E.BINARY160_SHA,
+        ):
             bad.append("binaries")
         deploy = fr["per_lane"][lane]["deploy"]
         if v["deploy"] != deploy:
@@ -47,8 +54,11 @@ def main():
         expect = {"V2_vs_V_frozen32": 96}
         if deploy["width"] < 32:
             expect["best_certified_student_vs_L_w32"] = 96
-            if any(r["candidate"] != f"{deploy['arm']}_w{deploy['width']}" for r in v["records"]
-                   if r["matchup"] == "best_certified_student_vs_L_w32"):
+            if any(
+                r["candidate"] != f"{deploy['arm']}_w{deploy['width']}"
+                for r in v["records"]
+                if r["matchup"] == "best_certified_student_vs_L_w32"
+            ):
                 bad.append("student_identity")
         if counts != expect:
             bad.append("counts")
@@ -58,19 +68,39 @@ def main():
     for key, lanes in by.items():
         fam, pooled = {}, []
         for lane, recs in lanes.items():
-            done = [(1 + r["candidate_outcome"]) / 2 for r in recs if r["status"] == "completed"]
+            done = [
+                (1 + r["candidate_outcome"]) / 2
+                for r in recs
+                if r["status"] == "completed"
+            ]
             pooled += done
             if done:
                 fam.setdefault(E.family(lane), []).append(float(np.mean(done)))
         macro = float(np.mean([np.mean(v) for v in fam.values()]))
-        recount[key] = dict(macro=macro, pooled=float(np.mean(pooled)), completed=len(pooled),
-                            agrees=abs(macro - produced[key]["score"]) < 1e-12 and len(pooled) == produced[key]["completed"])
-    checks = dict(lanes_23=len(by.get("V2_vs_V_frozen32", {})) == 23, integrity=not problems,
-                  recount_equal=all(r["agrees"] for r in recount.values()))
+        recount[key] = dict(
+            macro=macro,
+            pooled=float(np.mean(pooled)),
+            completed=len(pooled),
+            agrees=abs(macro - produced[key]["score"]) < 1e-12
+            and len(pooled) == produced[key]["completed"],
+        )
+    checks = dict(
+        lanes_23=len(by.get("V2_vs_V_frozen32", {})) == 23,
+        integrity=not problems,
+        recount_equal=all(r["agrees"] for r in recount.values()),
+    )
     value = dict(stage="C09", checks=checks, problems=problems, recount=recount)
     value["pass"] = bool(all(checks.values()))
     C.write(C.RUN / "pending_stage_drafts/C09_CHECK.json", value)
-    print("C09_CHECK", json.dumps(dict(passed=value["pass"], checks=checks, problems=problems, recount=recount)), flush=True)
+    print(
+        "C09_CHECK",
+        json.dumps(
+            dict(
+                passed=value["pass"], checks=checks, problems=problems, recount=recount
+            )
+        ),
+        flush=True,
+    )
 
 
 if __name__ == "__main__":

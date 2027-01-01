@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Generate verified evidence artifacts for C01 (red.json), C02 (environment.json), and C03 (schema.json)."""
+
 from __future__ import annotations
 
 import hashlib
@@ -26,7 +27,10 @@ def build_c01() -> None:
     assert log_p.is_file() and log_p.stat().st_size > 0
     txt = log_p.read_text(encoding="utf-8", errors="replace")
     failed = [ln.strip() for ln in txt.splitlines() if ln.startswith("FAILED ")]
-    passed_ctrl = "test_c01_negative_control_rejects_missing_game_and_virtual_request_scope PASSED" in txt
+    passed_ctrl = (
+        "test_c01_negative_control_rejects_missing_game_and_virtual_request_scope PASSED"
+        in txt
+    )
     assert len(failed) == 5 and passed_ctrl, (failed, passed_ctrl)
     red = {
         "schema": "quartz_v13_c01_red/1",
@@ -46,19 +50,67 @@ def build_c01() -> None:
         ],
     }
     (d / "red.json").write_text(json.dumps(red, indent=2, sort_keys=True) + "\n")
-    (d / "commands.jsonl").write_text(json.dumps({"label": "c01_red_pytest", "argv": ["pytest", "tests/test_v13_red_repro.py"], "env": {"QUARTZ_TEST_TARGET_MODE": "v12_red"}, "rc": 1, "expected_red": True}) + "\n")
+    (d / "commands.jsonl").write_text(
+        json.dumps(
+            {
+                "label": "c01_red_pytest",
+                "argv": ["pytest", "tests/test_v13_red_repro.py"],
+                "env": {"QUARTZ_TEST_TARGET_MODE": "v12_red"},
+                "rc": 1,
+                "expected_red": True,
+            }
+        )
+        + "\n"
+    )
     (d / "drift.md").write_text(
         "# C01 Drift Audit\n\n- Captured authentic RED failing logs against unmodified v1.2 binary (`rc-v12`), `coevol166.rs`, `worker174.py`, `train.py`, and raw `0.8508` AutoSim failure.\n"
         "- Negative control (behaviors v1.2 already rejects: `missing_game`, `invalid_budget_scope` on virtual clock) PASSED.\n- Verdict: PASS (red baseline locked prior to D02/C05 fixes).\n"
     )
-    (d / "audit.json").write_text(json.dumps({"node": "C01", "attempt": 1, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"n_failed_repros": 5, "neg_control_ok": True}}, indent=2) + "\n")
+    (d / "audit.json").write_text(
+        json.dumps(
+            {
+                "node": "C01",
+                "attempt": 1,
+                "status": "DONE",
+                "p0_findings": 0,
+                "p1_findings": 0,
+                "checks": {"n_failed_repros": 5, "neg_control_ok": True},
+            },
+            indent=2,
+        )
+        + "\n"
+    )
 
 
 def build_c02_c03() -> None:
-    p = sp.run([PY, "-B", "-m", "pytest", "tests/test_v13_harness.py", "-v"], cwd=SRC, text=True, capture_output=True, check=True)
+    p = sp.run(
+        [PY, "-B", "-m", "pytest", "tests/test_v13_harness.py", "-v"],
+        cwd=SRC,
+        text=True,
+        capture_output=True,
+        check=True,
+    )
     for node, out_name, tests, desc in (
-        ("C02", "environment.json", ["test_c02_lease_exclusive_and_release", "test_c02_checkpoint_corruption_rejected_and_seed_disjoint", "test_c02_external_ack_check"], "exclusive PID lease, atomic checkpoint hash verification, HMAC disjoint seeds, external ACK check"),
-        ("C03", "schema.json", ["test_c03_strict_json_and_bool_int_rejection", "test_c03_move_record_rejects_bad_sha_nan_time_inversion_and_missing_vp", "test_c03_p8_stratum_exact_boundaries"], "strict JSON/no-NaN/no-bool-as-int, SHA/perspective/visit_probs/time-inversion/schedule/terminal/split rejection, exact Fraction P8 evaluator"),
+        (
+            "C02",
+            "environment.json",
+            [
+                "test_c02_lease_exclusive_and_release",
+                "test_c02_checkpoint_corruption_rejected_and_seed_disjoint",
+                "test_c02_external_ack_check",
+            ],
+            "exclusive PID lease, atomic checkpoint hash verification, HMAC disjoint seeds, external ACK check",
+        ),
+        (
+            "C03",
+            "schema.json",
+            [
+                "test_c03_strict_json_and_bool_int_rejection",
+                "test_c03_move_record_rejects_bad_sha_nan_time_inversion_and_missing_vp",
+                "test_c03_p8_stratum_exact_boundaries",
+            ],
+            "strict JSON/no-NaN/no-bool-as-int, SHA/perspective/visit_probs/time-inversion/schedule/terminal/split rejection, exact Fraction P8 evaluator",
+        ),
     ):
         d = RUN / "attempt-1" / node
         d.mkdir(parents=True, exist_ok=True)
@@ -74,9 +126,33 @@ def build_c02_c03() -> None:
             "ts_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         }
         (d / out_name).write_text(json.dumps(obj, indent=2, sort_keys=True) + "\n")
-        (d / "commands.jsonl").write_text(json.dumps({"label": f"{node.lower()}_unit_tests", "argv": ["pytest", "tests/test_v13_harness.py", "-v"], "rc": 0}) + "\n")
-        (d / "drift.md").write_text(f"# {node} Drift Audit\n\n- Verified {desc}.\n- All {len(tests)} targeted tests PASSED.\n- Verdict: PASS.\n")
-        (d / "audit.json").write_text(json.dumps({"node": node, "attempt": 1, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"all_passed": True, "n_tests": len(tests)}}, indent=2) + "\n")
+        (d / "commands.jsonl").write_text(
+            json.dumps(
+                {
+                    "label": f"{node.lower()}_unit_tests",
+                    "argv": ["pytest", "tests/test_v13_harness.py", "-v"],
+                    "rc": 0,
+                }
+            )
+            + "\n"
+        )
+        (d / "drift.md").write_text(
+            f"# {node} Drift Audit\n\n- Verified {desc}.\n- All {len(tests)} targeted tests PASSED.\n- Verdict: PASS.\n"
+        )
+        (d / "audit.json").write_text(
+            json.dumps(
+                {
+                    "node": node,
+                    "attempt": 1,
+                    "status": "DONE",
+                    "p0_findings": 0,
+                    "p1_findings": 0,
+                    "checks": {"all_passed": True, "n_tests": len(tests)},
+                },
+                indent=2,
+            )
+            + "\n"
+        )
 
 
 if __name__ == "__main__":

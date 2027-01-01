@@ -8,6 +8,7 @@ Enforces:
 - Exact client `CLOCK_MONOTONIC` ns RTT per move paired with move outcomes.
 - Strictly refuses cross-play between mismatched evaluators or silent fallback.
 """
+
 from __future__ import annotations
 
 import gc
@@ -40,10 +41,14 @@ from tools.v13.worker_v13 import (  # noqa: E402
 
 
 def opening_canonical_hash(lane: str, moves: list[Any]) -> str:
-    return hashlib.sha256(f"{lane}:{json.dumps(moves, separators=(',', ':'))}".encode("utf-8")).hexdigest()
+    return hashlib.sha256(
+        f"{lane}:{json.dumps(moves, separators=(',', ':'))}".encode("utf-8")
+    ).hexdigest()
 
 
-def sample_openings_from_server(bin_path: Path, lane: str, n_pairs: int, seed: int) -> list[dict[str, Any]]:
+def sample_openings_from_server(
+    bin_path: Path, lane: str, n_pairs: int, seed: int
+) -> list[dict[str, Any]]:
     srv = PersistentServerV13(bin_path)
     out: list[dict[str, Any]] = []
     rem = int(n_pairs)
@@ -52,7 +57,14 @@ def sample_openings_from_server(bin_path: Path, lane: str, n_pairs: int, seed: i
         while rem > 0:
             take = min(2048, rem)
             cseed = (int(seed) + chunk_idx * 1000003) & 0x3FFFFFFF
-            r = srv.send({"cmd": "sample_openings", "lane": lane, "n_pairs": int(take), "seed": int(cseed)})
+            r = srv.send(
+                {
+                    "cmd": "sample_openings",
+                    "lane": lane,
+                    "n_pairs": int(take),
+                    "seed": int(cseed),
+                }
+            )
             resp = r["response"]
             if "error" in resp:
                 raise RuntimeError(f"sample_openings failed for {lane}: {resp}")
@@ -130,37 +142,69 @@ class PairedArenaSession:
                 self.net, self.ckpt_sha, self.key = load_checkpoint_file(self.ckpt_path)
 
             sample_item = load_sample_item(lane)
-            self.rc_worker = make_worker173(self.net, lane, sample_item, batch_tiers=DEFAULT_BATCH_TIERS_173)
-            self.ref_worker = make_worker173(self.net, lane, sample_item, batch_tiers=DEFAULT_BATCH_TIERS_173)
+            self.rc_worker = make_worker173(
+                self.net, lane, sample_item, batch_tiers=DEFAULT_BATCH_TIERS_173
+            )
+            self.ref_worker = make_worker173(
+                self.net, lane, sample_item, batch_tiers=DEFAULT_BATCH_TIERS_173
+            )
             td = Path(self._td.name)
             rc_trace = (trace_dir / f"{lane}_rc_worker.jsonl") if trace_dir else None
             ref_trace = (trace_dir / f"{lane}_ref_worker.jsonl") if trace_dir else None
             self.rc_sock = str(td / "rc.sock")
             self.ref_sock = str(td / "ref.sock")
-            self.rc_gs = SocketGpuServerV13(self.rc_worker, self.rc_sock, self.key, self.ckpt_sha, protocol_mode=rc_protocol, trace_path=rc_trace)
-            self.ref_gs = SocketGpuServerV13(self.ref_worker, self.ref_sock, self.key, self.ckpt_sha, protocol_mode=ref_protocol, trace_path=ref_trace)
+            self.rc_gs = SocketGpuServerV13(
+                self.rc_worker,
+                self.rc_sock,
+                self.key,
+                self.ckpt_sha,
+                protocol_mode=rc_protocol,
+                trace_path=rc_trace,
+            )
+            self.ref_gs = SocketGpuServerV13(
+                self.ref_worker,
+                self.ref_sock,
+                self.key,
+                self.ckpt_sha,
+                protocol_mode=ref_protocol,
+                trace_path=ref_trace,
+            )
 
-        base_env = {"Q170_CACHE_FAST": "1", "QUARTZ173_PROD": "1", "OMP_NUM_THREADS": "1", "RAYON_NUM_THREADS": "1"}
-        self.rc_srv = PersistentServerV13(self.rc_bin, env={**base_env, **(rc_env or {})})
-        self.ref_srv = PersistentServerV13(self.ref_bin, env={**base_env, **(ref_env or {})})
+        base_env = {
+            "Q170_CACHE_FAST": "1",
+            "QUARTZ173_PROD": "1",
+            "OMP_NUM_THREADS": "1",
+            "RAYON_NUM_THREADS": "1",
+        }
+        self.rc_srv = PersistentServerV13(
+            self.rc_bin, env={**base_env, **(rc_env or {})}
+        )
+        self.ref_srv = PersistentServerV13(
+            self.ref_bin, env={**base_env, **(ref_env or {})}
+        )
         self._configure_arm(self.rc_srv, self.rc_sock)
         self._configure_arm(self.ref_srv, self.ref_sock)
         if warmup_requests > 0:
             self._warmup(warmup_requests)
 
     def _configure_arm(self, srv: PersistentServerV13, sock_path: str) -> None:
-        r = srv.send({
-            "cmd": "configure_prod",
-            "lane": self.lane,
-            "gpu_spec": f"bin_io_fast_unix:{sock_path}",
-            "evaluator_path": str(self.ckpt_path),
-            "observer_path": str(self.obs_path),
-            "require_evaluator": True,
-            "clear_cache": True,
-        })["response"]
+        r = srv.send(
+            {
+                "cmd": "configure_prod",
+                "lane": self.lane,
+                "gpu_spec": f"bin_io_fast_unix:{sock_path}",
+                "evaluator_path": str(self.ckpt_path),
+                "observer_path": str(self.obs_path),
+                "require_evaluator": True,
+                "clear_cache": True,
+            }
+        )["response"]
         if r.get("configured") is not True:
             raise RuntimeError(f"configure_prod failed: {r}")
-        if r.get("evaluator_sha256") != self.ckpt_sha or r.get("observer_sha256") != self.obs_sha:
+        if (
+            r.get("evaluator_sha256") != self.ckpt_sha
+            or r.get("observer_sha256") != self.obs_sha
+        ):
             raise RuntimeError(f"configure_prod SHA mismatch: {r}")
 
     def _reset_game(self, srv: PersistentServerV13) -> None:
@@ -172,18 +216,20 @@ class PairedArenaSession:
         for i in range(n):
             for srv in (self.rc_srv, self.ref_srv):
                 self._reset_game(srv)
-                srv.send({
-                    "cmd": "move",
-                    "game": self.lane,
-                    "moves": [],
-                    "controller_mode": "quartz_prod",
-                    "budget_scope": "request",
-                    "budget_us": 8000,
-                    "budget_reserve_us": 1250,
-                    "hard_budget": True,
-                    "require_evaluator": True,
-                    "seed": 99000 + i,
-                })
+                srv.send(
+                    {
+                        "cmd": "move",
+                        "game": self.lane,
+                        "moves": [],
+                        "controller_mode": "quartz_prod",
+                        "budget_scope": "request",
+                        "budget_us": 8000,
+                        "budget_reserve_us": 1250,
+                        "hard_budget": True,
+                        "require_evaluator": True,
+                        "seed": 99000 + i,
+                    }
+                )
 
     def play_game(
         self,
@@ -216,7 +262,9 @@ class PairedArenaSession:
         moves = list(opening_moves)
         cur_player = int(opening["next_player"])
         open_plies = int(opening.get("open_plies", len(opening_moves)))
-        opening_hash = opening.get("opening_hash") or opening_canonical_hash(self.lane, opening_moves)
+        opening_hash = opening.get("opening_hash") or opening_canonical_hash(
+            self.lane, opening_moves
+        )
         move_logs: list[dict[str, Any]] = []
         rc_moves = 0
         ref_moves = 0
@@ -230,7 +278,7 @@ class PairedArenaSession:
             # Handles Othello passes where `next_player` does NOT flip after a move!
             # For Go, server returns next_player in {1, -1} (or {1, 2}); normalize 2 -> -1.
             norm_cur = -1 if cur_player == 2 else cur_player
-            is_rc_turn = (norm_cur == rc_player)
+            is_rc_turn = norm_cur == rc_player
             side = "rc" if is_rc_turn else "ref"
             srv = self.rc_srv if is_rc_turn else self.ref_srv
             ctrl = rc_ctrl if is_rc_turn else ref_ctrl
@@ -261,67 +309,120 @@ class PairedArenaSession:
                 try:
                     res = srv.send(req, timeout_ms=5000.0, keep_wire=True)
                 except Exception as exc:
-                    evidence_sink(dict(k=f"{prefix}/{srv.seq}", error=type(exc).__name__,
-                                       failed=srv.last_failed_wire, rtt_ns="infinite"))
+                    evidence_sink(
+                        dict(
+                            k=f"{prefix}/{srv.seq}",
+                            error=type(exc).__name__,
+                            failed=srv.last_failed_wire,
+                            rtt_ns="infinite",
+                        )
+                    )
                     raise
                 # Preserve failed replies too. Write before checking the server response.
-                evidence_sink(dict(k=f"{prefix}/{res['seq']}", s=side, l=self.lane, r=round_idx, sw=swap_idx,
-                                   ev=self.ckpt_sha, obs=self.obs_sha, binary=bin_sha,
-                                   **{key: val for key, val in res.items() if key != "response"}))
+                evidence_sink(
+                    dict(
+                        k=f"{prefix}/{res['seq']}",
+                        s=side,
+                        l=self.lane,
+                        r=round_idx,
+                        sw=swap_idx,
+                        ev=self.ckpt_sha,
+                        obs=self.obs_sha,
+                        binary=bin_sha,
+                        **{key: val for key, val in res.items() if key != "response"},
+                    )
+                )
             resp = res["response"]
             if "error" in resp:
-                raise RuntimeError(f"arena move error lane={self.lane} side={side} step={step}: {resp}")
+                raise RuntimeError(
+                    f"arena move error lane={self.lane} side={side} step={step}: {resp}"
+                )
             if resp.get("evaluator_sha256") != self.ckpt_sha:
                 raise RuntimeError(f"evaluator mismatch mid-game: {resp}")
             if use_stat:
-                if resp.get("observer_kind") != "stat" or resp.get("observer_sha256") is not None:
+                if (
+                    resp.get("observer_kind") != "stat"
+                    or resp.get("observer_sha256") is not None
+                ):
                     raise RuntimeError(f"expected stat observer mid-game: {resp}")
                 obs_logged = "stat"
             else:
                 if resp.get("observer_sha256") != self.obs_sha:
                     raise RuntimeError(f"observer mismatch mid-game: {resp}")
                 obs_logged = self.obs_sha
-            if resp.get("evaluator_loaded") is not True or resp.get("clock") != expected_clock:
-                raise RuntimeError(f"invalid live GPU {expected_clock} response: {resp}")
+            if (
+                resp.get("evaluator_loaded") is not True
+                or resp.get("clock") != expected_clock
+            ):
+                raise RuntimeError(
+                    f"invalid live GPU {expected_clock} response: {resp}"
+                )
 
             key = f"{trial_id}/{stratum}/{round_idx}/{self.lane}/{pair_idx}/{swap_idx}/{step}/{side}/{res['seq']}"
-            move_logs.append({
-                "key": key,
-                "side": side,
-                "lane": self.lane,
-                "round": round_idx,
-                "pair": pair_idx,
-                "swap": swap_idx,
-                "ply": step,
-                "rtt_ns": res["rtt_ns"],
-                "ser_ns": res["ser_ns"],
-                "parse_ns": res["parse_ns"],
-                "e2e_ns": res["e2e_ns"],
-                "t_send_mono_ns": res["t_send_mono_ns"],
-                "t_recv_mono_ns": res["t_recv_mono_ns"],
-                "binary_sha256": bin_sha,
-                "evaluator_sha256": self.ckpt_sha,
-                "observer_sha256": obs_logged,
-                "response": {
-                    k: resp.get(k)
-                    for k in (
-                        "move", "chosen_idx", "move_str", "sims_total", "blocks", "gpu_blocks",
-                        "focus_blocks", "wall_ms", "request_wall_ms", "prefetch0_ms", "block0_ms",
-                        "block0_overrun", "deadline_miss", "request_deadline_miss", "early_stopped",
-                        "evaluator_loaded", "evaluator_sha256", "observer_sha256", "clock",
-                        "budget_scope", "budget_us", "budget_reserve_us", "search_budget_us",
-                        "optional_skipped", "root_value", "visit_probs", "next_player",
-                        "next_is_terminal", "next_legal_count",
-                    )
-                    if k in resp
-                },
-            })
+            move_logs.append(
+                {
+                    "key": key,
+                    "side": side,
+                    "lane": self.lane,
+                    "round": round_idx,
+                    "pair": pair_idx,
+                    "swap": swap_idx,
+                    "ply": step,
+                    "rtt_ns": res["rtt_ns"],
+                    "ser_ns": res["ser_ns"],
+                    "parse_ns": res["parse_ns"],
+                    "e2e_ns": res["e2e_ns"],
+                    "t_send_mono_ns": res["t_send_mono_ns"],
+                    "t_recv_mono_ns": res["t_recv_mono_ns"],
+                    "binary_sha256": bin_sha,
+                    "evaluator_sha256": self.ckpt_sha,
+                    "observer_sha256": obs_logged,
+                    "response": {
+                        k: resp.get(k)
+                        for k in (
+                            "move",
+                            "chosen_idx",
+                            "move_str",
+                            "sims_total",
+                            "blocks",
+                            "gpu_blocks",
+                            "focus_blocks",
+                            "wall_ms",
+                            "request_wall_ms",
+                            "prefetch0_ms",
+                            "block0_ms",
+                            "block0_overrun",
+                            "deadline_miss",
+                            "request_deadline_miss",
+                            "early_stopped",
+                            "evaluator_loaded",
+                            "evaluator_sha256",
+                            "observer_sha256",
+                            "clock",
+                            "budget_scope",
+                            "budget_us",
+                            "budget_reserve_us",
+                            "search_budget_us",
+                            "optional_skipped",
+                            "root_value",
+                            "visit_probs",
+                            "next_player",
+                            "next_is_terminal",
+                            "next_legal_count",
+                        )
+                        if k in resp
+                    },
+                }
+            )
             if is_rc_turn:
                 rc_moves += 1
             else:
                 ref_moves += 1
-            if evidence_sink is not None and (resp.get("budget_scope") != "request"
-                    or resp.get("budget_us") != 8000 or resp.get("budget_reserve_us") != 1250):
+            if evidence_sink is not None and (
+                resp.get("budget_scope") != "request"
+                or resp.get("budget_us") != 8000
+                or resp.get("budget_reserve_us") != 1250
+            ):
                 raise ValueError("inconsistent P8 response")
             tok = resp["move_str"] if self.lane == "chess" else int(resp["chosen_idx"])
             moves.append(tok)
@@ -333,14 +434,24 @@ class PairedArenaSession:
                 and resp.get("next_player") == 1
                 and resp.get("next_outcome_p1") == 0
             )
-            if resp.get("next_is_terminal") is True or int(resp.get("next_legal_count", 1)) == 0:
+            if (
+                resp.get("next_is_terminal") is True
+                or int(resp.get("next_legal_count", 1)) == 0
+            ):
                 if evidence_sink is not None and not (
-                    (resp.get("next_is_terminal") is True and resp.get("next_outcome_p1") in (-1, 0, 1))
+                    (
+                        resp.get("next_is_terminal") is True
+                        and resp.get("next_outcome_p1") in (-1, 0, 1)
+                    )
                     or omok_no_legal_draw
                 ):
                     raise ValueError("terminal result missing")
                 terminal = True
-                outcome_p1 = float(resp.get("next_outcome_p1", 0.0)) if resp.get("next_is_terminal") is True else 0.0
+                outcome_p1 = (
+                    float(resp.get("next_outcome_p1", 0.0))
+                    if resp.get("next_is_terminal") is True
+                    else 0.0
+                )
                 break
             cur_player = int(resp["next_player"])
         else:
@@ -397,7 +508,9 @@ class PairedArenaSession:
                 except Exception:
                     pass
         self._td.cleanup()
-        had_gpu = self.rc_worker is not None or self.ref_worker is not None or self._owns_net
+        had_gpu = (
+            self.rc_worker is not None or self.ref_worker is not None or self._owns_net
+        )
         self.rc_worker = None
         self.ref_worker = None
         if self._owns_net:
@@ -406,6 +519,7 @@ class PairedArenaSession:
             gc.collect()
             try:
                 import torch
+
                 if torch.cuda.is_initialized():
                     torch.cuda.synchronize()
             except Exception:

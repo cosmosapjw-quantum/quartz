@@ -5,6 +5,7 @@ Compares (a) the NN prior/value from the Python training encoder with
 (b) the A1 search through the Rust server on the same position, to separate
 "weak evaluator" from "broken encoding path" as causes of missed blocks.
 """
+
 import json
 import os
 import sys
@@ -38,15 +39,30 @@ def main():
     enc = GomokuEncoder(7, 4)
     feats = enc.encode(board, player)
     with torch.inference_mode():
-        logits, v = model(torch.from_numpy(np.asarray(feats, dtype=np.float32)).unsqueeze(0))
+        logits, v = model(
+            torch.from_numpy(np.asarray(feats, dtype=np.float32)).unsqueeze(0)
+        )
     legal = [i for i in range(49) if board[i] == 0]
     pri = torch.softmax(logits[0, legal], 0).numpy()
     order = np.argsort(-pri)[:6]
-    print("python-encoder prior top6", [(legal[j], round(float(pri[j]), 4)) for j in order],
-          "prior(block=3)", round(float(pri[legal.index(3)]), 4), "value", float(v))
+    print(
+        "python-encoder prior top6",
+        [(legal[j], round(float(pri[j]), 4)) for j in order],
+        "prior(block=3)",
+        round(float(pri[legal.index(3)]), 4),
+        "value",
+        float(v),
+    )
     res = side.client.search_move(board, player, side.cfg["penalty_mode"])
     pol = sorted(res.get("policy", []), key=lambda e: -e[1])[:6]
-    print("rust A1 search best", res.get("best_move"), "visit policy top6", pol, "value", res.get("value"))
+    print(
+        "rust A1 search best",
+        res.get("best_move"),
+        "visit policy top6",
+        pol,
+        "value",
+        res.get("value"),
+    )
     side.close()
 
 

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Independent machine check for Origin165 C03: D4-komi Chinese-Go repair (I7, I8) and CLS follow-up."""
+
 import sys
 import common165 as C
 import engine165 as E
@@ -18,7 +19,9 @@ def main():
     # Verify I8 (all 14 inherited Origin164 repaired checkpoints SHA-256 bit-identical)
     i8_mismatches = 0
     for l in E.REPAIR14_INHERITED164:
-        if E.sha(E.RUN / "models165/repaired" / f"{l}.bin") != E.sha(E.RUN164 / "models164/repaired" / f"{l}.bin"):
+        if E.sha(E.RUN / "models165/repaired" / f"{l}.bin") != E.sha(
+            E.RUN164 / "models164/repaired" / f"{l}.bin"
+        ):
             i8_mismatches += 1
     i8_ok = i8_mismatches == 0
 
@@ -30,7 +33,9 @@ def main():
         w = rec["candidates"][rec["winner"]]
         o164 = rec["candidates"]["origin164"]
         frz = rec["candidates"]["frozen"]
-        improved_pass = w["cal_midgame_pass_rate"] <= max(o164["cal_midgame_pass_rate"], 0.03)
+        improved_pass = w["cal_midgame_pass_rate"] <= max(
+            o164["cal_midgame_pass_rate"], 0.03
+        )
         improved_reg = w["cal_regret_eb_N32"] <= o164["cal_regret_eb_N32"] + 0.015
         low_fanout = w["cal_fanout_N32"] < 0.20
         cal_summary[lane] = dict(
@@ -51,10 +56,17 @@ def main():
             cal_improved = False
 
     cls_ok = len(cls["runs"]) == 4 and all(
-        (E.RUN / "models165/cls_followup" / k / "go9_cn.bin").exists() for k in cls["runs"]
+        (E.RUN / "models165/cls_followup" / k / "go9_cn.bin").exists()
+        for k in cls["runs"]
     )
     gpu_s = s1["gpu_seconds_total"] + s2["gpu_seconds_total"] + cls["gpu_seconds_total"]
-    ok = bool(i7_ok and i8_ok and cal_improved and cls_ok and len(sel["repair16_deployed_sha256"]) == 16)
+    ok = bool(
+        i7_ok
+        and i8_ok
+        and cal_improved
+        and cls_ok
+        and len(sel["repair16_deployed_sha256"]) == 16
+    )
     res = dict(
         stage="C03",
         pass_=ok,

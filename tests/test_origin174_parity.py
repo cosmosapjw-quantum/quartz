@@ -1,4 +1,5 @@
 """Origin174 C04 parity, TT invalidation/eviction, rollback, and legacy isolation tests."""
+
 from __future__ import annotations
 
 import json
@@ -15,7 +16,9 @@ BIN = Path(
 )
 
 
-def _run_server_cmds(cmds: list[dict], env_extra: dict[str, str] | None = None) -> tuple[list[dict], str]:
+def _run_server_cmds(
+    cmds: list[dict], env_extra: dict[str, str] | None = None
+) -> tuple[list[dict], str]:
     env = dict(os.environ, OMP_NUM_THREADS="1")
     if env_extra:
         env.update(env_extra)
@@ -68,7 +71,9 @@ def test_c04_cpu_virtual_clock_parity_across_all_9_lanes_and_warm_tt():
             ]
         )
         m0 = res0[1]
-        assert "move" in m0 and m0["search_path"] == "coevol166::run_coevol_search_ex", m0
+        assert (
+            "move" in m0 and m0["search_path"] == "coevol166::run_coevol_search_ex"
+        ), m0
         m0_idx = int(m0["chosen_idx"])
         m0_tok = m0["move_str"] if lane == "chess" else m0_idx
 
@@ -133,18 +138,36 @@ def test_c04_cpu_virtual_clock_parity_across_all_9_lanes_and_warm_tt():
 def test_c04_tt_rollback_and_4mib_cap_eviction_and_baseline_isolation():
     # 1. QUARTZ163_TT_REUSE=0 rollback -> strictly 0 B peak TT pool
     cmds = [
-        {"cmd": "move", "game": "chess", "moves": [], "controller_mode": "quartz_prod", "iters": 16}
+        {
+            "cmd": "move",
+            "game": "chess",
+            "moves": [],
+            "controller_mode": "quartz_prod",
+            "iters": 16,
+        }
         for _ in range(10)
     ] + [{"cmd": "tt_stats"}]
-    out_rb, _ = _run_server_cmds(cmds, env_extra={"QUARTZ163_TT_REUSE": "0", "QUARTZ173_PROD": "1"})
+    out_rb, _ = _run_server_cmds(
+        cmds, env_extra={"QUARTZ163_TT_REUSE": "0", "QUARTZ173_PROD": "1"}
+    )
     tt_rb = out_rb[-1]
-    assert tt_rb["peak_bytes"] == 0 and tt_rb["live_bytes"] == 0 and tt_rb["puts"] == 0, tt_rb
+    assert (
+        tt_rb["peak_bytes"] == 0 and tt_rb["live_bytes"] == 0 and tt_rb["puts"] == 0
+    ), tt_rb
 
     # 2. Live 4 MiB TT pool cap -> cap_evicts > 0 and peak <= 4 MiB
     cap_cmds = []
     for i in range(60):
         g = ("chess", "gomoku15_free", "go9_cn")[i % 3]
-        cap_cmds.append({"cmd": "move", "game": g, "moves": [], "controller_mode": "quartz_prod", "iters": 32})
+        cap_cmds.append(
+            {
+                "cmd": "move",
+                "game": g,
+                "moves": [],
+                "controller_mode": "quartz_prod",
+                "iters": 32,
+            }
+        )
     cap_cmds.append({"cmd": "tt_stats"})
     out_cap, _ = _run_server_cmds(
         cap_cmds, env_extra={"QUARTZ164_TT_POOL_CAP_MIB": "4", "QUARTZ173_PROD": "1"}
@@ -154,7 +177,16 @@ def test_c04_tt_rollback_and_4mib_cap_eviction_and_baseline_isolation():
 
     # 3. Baseline mode remains strictly isolated from coevol166 prod dispatch
     out_base, _ = _run_server_cmds(
-        [{"cmd": "move", "game": "tictactoe", "board": [1, 1, 0, -1, -1, 0, 0, 0, 0], "player": 1, "controller_mode": "baseline", "iters": 16}]
+        [
+            {
+                "cmd": "move",
+                "game": "tictactoe",
+                "board": [1, 1, 0, -1, -1, 0, 0, 0, 0],
+                "player": 1,
+                "controller_mode": "baseline",
+                "iters": 16,
+            }
+        ]
     )
     assert out_base[0]["search_path"] == "mcts_server::baseline_isolated"
     assert out_base[0]["move"] == 2

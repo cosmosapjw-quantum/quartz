@@ -19,6 +19,7 @@ Subcommands:
   --mode probe  (C06): Held-out test-root alignment / exact-oracle regret of V2_frozen vs V4_rep16.
   --mode games  (C09): Matched-opening terminal matches of V2_frozen vs External and V4_rep16 vs External.
 """
+
 import argparse
 import gzip
 import json
@@ -38,15 +39,24 @@ import engine164 as E
 RT = E.EXT_RUNTIME
 GPY = "/home/cosmosapjw/quantum/research/quartz_origin159_gpu_env_20261207/bin/python"
 OPENSPIEL_SITE = next((RT / "open_spiel/venv/lib").glob("python*/site-packages"))
-ENV_CLEAN = {**os.environ, "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}
+ENV_CLEAN = {
+    **os.environ,
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+}
 
 
 class LineProc:
     def __init__(self, argv, cwd=None):
         self.p = subprocess.Popen(
             list(map(str, argv)),
-            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-            cwd=str(cwd) if cwd else None, env=ENV_CLEAN, bufsize=0,
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            cwd=str(cwd) if cwd else None,
+            env=ENV_CLEAN,
+            bufsize=0,
         )
         self.buf = b""
 
@@ -127,11 +137,27 @@ class GtpEngine:
         if self.engine == "mohex":
             self.p = LineProc([RT / "mohex/mohex"], cwd=RT / "mohex")
         else:
-            self.p = LineProc([RT / "gnugo/gnugo", "--mode", "gtp", self.rule, "--level", "1", "--seed", "1647901"])
+            self.p = LineProc(
+                [
+                    RT / "gnugo/gnugo",
+                    "--mode",
+                    "gtp",
+                    self.rule,
+                    "--level",
+                    "1",
+                    "--seed",
+                    "1647901",
+                ]
+            )
         for cmd in (f"boardsize {self.n}", "clear_board"):
             self.cmd(cmd)
         if self.engine == "mohex":
-            for cmd in ("param_mohex max_games 256", "param_mohex max_time 1", "param_mohex num_threads 1", "param_mohex reuse_subtree 0"):
+            for cmd in (
+                "param_mohex max_games 256",
+                "param_mohex max_time 1",
+                "param_mohex num_threads 1",
+                "param_mohex reuse_subtree 0",
+            ):
                 self.cmd(cmd)
         else:
             self.cmd("komi 7.5")
@@ -149,17 +175,21 @@ class GtpEngine:
         prefix = "=" + str(self.i)
         if not raw.startswith(prefix):
             raise RuntimeError(f"GTP rejected {s}: {raw}")
-        return raw[len(prefix):].strip()
+        return raw[len(prefix) :].strip()
 
     def reset_history(self, history):
         self.cmd("clear_board")
         side = 1
         for mv in history:
-            self.cmd(f"play {'black' if side == 1 else 'white'} {go_coord(mv, self.n, self.engine != 'mohex')}")
+            self.cmd(
+                f"play {'black' if side == 1 else 'white'} {go_coord(mv, self.n, self.engine != 'mohex')}"
+            )
             side = -side
 
     def play(self, mv, side):
-        self.cmd(f"play {'black' if side == 1 else 'white'} {go_coord(mv, self.n, self.engine != 'mohex')}")
+        self.cmd(
+            f"play {'black' if side == 1 else 'white'} {go_coord(mv, self.n, self.engine != 'mohex')}"
+        )
 
     def genmove(self, side):
         try:
@@ -186,12 +216,16 @@ class StockfishEngine:
         self.p.until(lambda s: s == "uciok")
         self.p.send("setoption name Threads value 1")
         self.p.send("setoption name Hash value 16")
-        self.p.send(f"setoption name UCI_Chess960 value {'true' if chess960 else 'false'}")
+        self.p.send(
+            f"setoption name UCI_Chess960 value {'true' if chess960 else 'false'}"
+        )
         self.p.send("isready")
         self.p.until(lambda s: s == "readyok")
 
     def bestmove(self, fen, uci_moves, nodes=512):
-        pos = f"position fen {fen}" + (f" moves {' '.join(uci_moves)}" if uci_moves else "")
+        pos = f"position fen {fen}" + (
+            f" moves {' '.join(uci_moves)}" if uci_moves else ""
+        )
         self.p.send(pos)
         self.p.send(f"go nodes {nodes}")
         out = self.p.until(lambda s: s.startswith("bestmove "))
@@ -205,7 +239,9 @@ class RapfiSearchEngine:
     def __init__(self, n, rule):
         self.n = n
         self.rule = rule
-        self.p = LineProc([RT / "rapfi_search/pbrain-rapfi-linux-clang-avx2"], cwd=RT / "rapfi_search")
+        self.p = LineProc(
+            [RT / "rapfi_search/pbrain-rapfi-linux-clang-avx2"], cwd=RT / "rapfi_search"
+        )
         self.p.send(f"START {n}")
         st = self.p.until(lambda s: s.startswith("OK") or s.startswith("ERROR"))
         if st[-1].startswith("ERROR"):
@@ -220,7 +256,9 @@ class RapfiSearchEngine:
         for i, a in enumerate(history):
             self.p.send(f"{a % self.n},{a // self.n},{1 if i % 2 == side else 2}")
         self.p.send("DONE")
-        out = self.p.until(lambda s: bool(re.fullmatch(r"\d{1,2},\d{1,2}", s)) or s.startswith("ERROR"))
+        out = self.p.until(
+            lambda s: bool(re.fullmatch(r"\d{1,2},\d{1,2}", s)) or s.startswith("ERROR")
+        )
         if out[-1].startswith("ERROR"):
             raise RuntimeError(out[-1])
         x, y = map(int, out[-1].split(","))
@@ -233,7 +271,10 @@ class RapfiSearchEngine:
 class RapfiNnueEval:
     def __init__(self):
         model = RT / "rapfi_nnue/mix9svqfreestyle_bsmix.bin.lz4"
-        self.p = LineProc([RT / "rapfi_nnue/pbrain-rapfi", "--quartz-eval", model], cwd=RT / "rapfi_nnue")
+        self.p = LineProc(
+            [RT / "rapfi_nnue/pbrain-rapfi", "--quartz-eval", model],
+            cwd=RT / "rapfi_nnue",
+        )
         st = self.p.until(lambda s: not s.startswith("MESSAGE "))[-1]
         assert st.startswith("QZ_READY"), st
         self.seq = 0
@@ -261,7 +302,12 @@ def pons_batch(histories):
     seqs = ["".join(str(a + 1) for a in h) for h in histories]
     r = subprocess.run(
         [str(RT / "pons/c4solver"), "-a", "-b", str(RT / "pons/7x6_small.book")],
-        input="\n".join(seqs) + "\n", text=True, capture_output=True, timeout=60, env=ENV_CLEAN, check=True,
+        input="\n".join(seqs) + "\n",
+        text=True,
+        capture_output=True,
+        timeout=60,
+        env=ENV_CLEAN,
+        check=True,
     )
     out = []
     for line in r.stdout.strip().splitlines():
@@ -284,9 +330,11 @@ def ttt_oracle_batch(histories):
         if str(OPENSPIEL_SITE) not in sys.path:
             sys.path.insert(0, str(OPENSPIEL_SITE))
         import pyspiel
+
         _TTT_GAME = pyspiel.load_game("tic_tac_toe")
     g = _TTT_GAME
     cache = _TTT_CACHE
+
     def mm(st):
         if st.is_terminal():
             return int(st.returns()[0])
@@ -297,13 +345,17 @@ def ttt_oracle_batch(histories):
         ans = max(vs) if st.current_player() == 0 else min(vs)
         cache[k] = ans
         return ans
+
     out = []
     for hist in histories:
         st = g.new_initial_state()
         for a in hist:
             st.apply_action(a)
         cur = st.current_player()
-        vals = {a: (mm(st.child(a)) if cur == 0 else -mm(st.child(a))) for a in st.legal_actions()}
+        vals = {
+            a: (mm(st.child(a)) if cur == 0 else -mm(st.child(a)))
+            for a in st.legal_actions()
+        }
         bv = max(vals.values())
         out.append((bv, {a for a, v in vals.items() if v == bv}, vals))
     return out
@@ -311,6 +363,7 @@ def ttt_oracle_batch(histories):
 
 class Nn7Process:
     """Persistent GPY subprocess serving NN7_X1.pt inference over JSON lines (canonical engine_nohistory_all8)."""
+
     def __init__(self):
         code = f"""
 import json, math, sys, numpy as np, torch
@@ -319,7 +372,7 @@ from quartz.models_torch import AlphaZeroNet
 from quartz.training_catalog import GAME_CONFIGS
 from quartz.game_adapters import GomokuGameAdapter
 torch.set_num_threads(1)
-ck = torch.load("{RT / 'nn7/NN7_X1.pt'}", map_location="cpu", weights_only=True)
+ck = torch.load("{RT / "nn7/NN7_X1.pt"}", map_location="cpu", weights_only=True)
 w = ck.get("model_state_dict", ck)
 cfg = dict(GAME_CONFIGS["gomoku7"])
 for k in ("blocks","filters","vh","ch","board","actions"):
@@ -383,9 +436,13 @@ def run_probe():
     def load_choices(lane, k_roots):
         meta = E.read(eval_dir / f"{lane}.json")
         a = np.load(eval_dir / f"{lane}.npz")
-        rows = json.load(gzip.open(E.OUT159 / "data" / lane / "test.rows.json.gz", "rt"))[:k_roots]
+        rows = json.load(
+            gzip.open(E.OUT159 / "data" / lane / "test.rows.json.gz", "rt")
+        )[:k_roots]
         k_fz = meta["models"].index("frozen")
-        k_rp = meta["models"].index("repaired") if "repaired" in meta["models"] else k_fz
+        k_rp = (
+            meta["models"].index("repaired") if "repaired" in meta["models"] else k_fz
+        )
         # budget index 0 => N=32
         mv_v2 = [int(a["test__chosen_last"][k_fz, 0, i]) for i in range(k_roots)]
         mv_v4 = [int(a["test__chosen_hybrid"][k_rp, 0, i]) for i in range(k_roots)]
@@ -396,28 +453,62 @@ def run_probe():
     rows, mv_v2, mv_v4, mv_eb = load_choices("tictactoe", 64)
     oracles = ttt_oracle_batch([r["history"] for r in rows])
     results["open_spiel__tictactoe"] = dict(
-        engine="open_spiel", family="tictactoe", lane="tictactoe", roots=64, metric="exact_optimal_move_rate",
-        V2_frozen=float(np.mean([m in bset for m, (_, bset, _) in zip(mv_v2, oracles)])),
+        engine="open_spiel",
+        family="tictactoe",
+        lane="tictactoe",
+        roots=64,
+        metric="exact_optimal_move_rate",
+        V2_frozen=float(
+            np.mean([m in bset for m, (_, bset, _) in zip(mv_v2, oracles)])
+        ),
         V4_rep16=float(np.mean([m in bset for m, (_, bset, _) in zip(mv_v4, oracles)])),
-        V2eb_rep16=float(np.mean([m in bset for m, (_, bset, _) in zip(mv_eb, oracles)])),
+        V2eb_rep16=float(
+            np.mean([m in bset for m, (_, bset, _) in zip(mv_eb, oracles)])
+        ),
     )
 
     # 2. Pons exact Connect4 solver (64 roots)
     rows, mv_v2, mv_v4, mv_eb = load_choices("gravity_connect4", 64)
     oracles = pons_batch([r["history"] for r in rows])
     results["pons__gravity_connect4"] = dict(
-        engine="pons", family="connect4", lane="gravity_connect4", roots=64, metric="exact_optimal_move_rate",
-        V2_frozen=float(np.mean([m in bset for m, (_, bset, _) in zip(mv_v2, oracles)])),
+        engine="pons",
+        family="connect4",
+        lane="gravity_connect4",
+        roots=64,
+        metric="exact_optimal_move_rate",
+        V2_frozen=float(
+            np.mean([m in bset for m, (_, bset, _) in zip(mv_v2, oracles)])
+        ),
         V4_rep16=float(np.mean([m in bset for m, (_, bset, _) in zip(mv_v4, oracles)])),
-        V2eb_rep16=float(np.mean([m in bset for m, (_, bset, _) in zip(mv_eb, oracles)])),
-        V2_wdl_regret=float(np.mean([(1 if bv > 0 else -1 if bv < 0 else 0) - (1 if vs[m] > 0 else -1 if vs[m] < 0 else 0) for m, (bv, _, vs) in zip(mv_v2, oracles)])),
-        V4_wdl_regret=float(np.mean([(1 if bv > 0 else -1 if bv < 0 else 0) - (1 if vs[m] > 0 else -1 if vs[m] < 0 else 0) for m, (bv, _, vs) in zip(mv_v4, oracles)])),
+        V2eb_rep16=float(
+            np.mean([m in bset for m, (_, bset, _) in zip(mv_eb, oracles)])
+        ),
+        V2_wdl_regret=float(
+            np.mean(
+                [
+                    (1 if bv > 0 else -1 if bv < 0 else 0)
+                    - (1 if vs[m] > 0 else -1 if vs[m] < 0 else 0)
+                    for m, (bv, _, vs) in zip(mv_v2, oracles)
+                ]
+            )
+        ),
+        V4_wdl_regret=float(
+            np.mean(
+                [
+                    (1 if bv > 0 else -1 if bv < 0 else 0)
+                    - (1 if vs[m] > 0 else -1 if vs[m] < 0 else 0)
+                    for m, (bv, _, vs) in zip(mv_v4, oracles)
+                ]
+            )
+        ),
     )
 
     # 3. Stockfish UCI (chess & chess960, 32 roots each)
     b164 = E.read(E.RUN / "native164" / "BUILD164.json")["sha256"]
     E.protocol_log("lifetime")
-    E.bind_binary(E.BINARY164, b164, kernel="transposed", extra_env={"QUARTZ161_V2": "1"})
+    E.bind_binary(
+        E.BINARY164, b164, kernel="transposed", extra_env={"QUARTZ161_V2": "1"}
+    )
     for lane in ("chess", "chess960"):
         rows, mv_v2, mv_v4, mv_eb = load_choices(lane, 32)
         sf = StockfishEngine(chess960=(lane == "chess960"))
@@ -443,8 +534,14 @@ def run_probe():
             sf.close()
             nat.close()
         results[f"stockfish__{lane}"] = dict(
-            engine="stockfish", family="chess", lane=lane, roots=32, metric="top1_agreement",
-            V2_frozen=ag2 / 32.0, V4_rep16=ag4 / 32.0, V2eb_rep16=age / 32.0,
+            engine="stockfish",
+            family="chess",
+            lane=lane,
+            roots=32,
+            metric="top1_agreement",
+            V2_frozen=ag2 / 32.0,
+            V4_rep16=ag4 / 32.0,
+            V2eb_rep16=age / 32.0,
         )
 
     # 4. MoHex GTP (hex5, 32 roots)
@@ -466,8 +563,15 @@ def run_probe():
         mh.close()
     denom_mh = max(1, valid_mh)
     results["mohex__hex5"] = dict(
-        engine="mohex", family="hex", lane="hex5", roots=32, valid_non_resign_roots=valid_mh, metric="top1_agreement",
-        V2_frozen=ag2 / denom_mh, V4_rep16=ag4 / denom_mh, V2eb_rep16=age / denom_mh,
+        engine="mohex",
+        family="hex",
+        lane="hex5",
+        roots=32,
+        valid_non_resign_roots=valid_mh,
+        metric="top1_agreement",
+        V2_frozen=ag2 / denom_mh,
+        V4_rep16=ag4 / denom_mh,
+        V2eb_rep16=age / denom_mh,
     )
 
     # 5. GNU Go GTP (repaired Go lanes: go9_jp, go9_cn, go13_jp, go13_cn, 24 roots each)
@@ -496,9 +600,17 @@ def run_probe():
         finally:
             gg.close()
         results[f"gnugo__{lane}"] = dict(
-            engine="gnugo", family="go", lane=lane, roots=24, metric="top1_agreement",
-            V2_frozen=ag2 / 24.0, V4_rep16=ag4 / 24.0, V2eb_rep16=age / 24.0,
-            pass_rate_V2=pass2 / 24.0, pass_rate_V4=pass4 / 24.0, pass_rate_gnugo=pass_gg / 24.0,
+            engine="gnugo",
+            family="go",
+            lane=lane,
+            roots=24,
+            metric="top1_agreement",
+            V2_frozen=ag2 / 24.0,
+            V4_rep16=ag4 / 24.0,
+            V2eb_rep16=age / 24.0,
+            pass_rate_V2=pass2 / 24.0,
+            pass_rate_V4=pass4 / 24.0,
+            pass_rate_gnugo=pass_gg / 24.0,
         )
 
     # 6. Rapfi search (Gomocup: gomoku9, gomoku15_std, gomoku15_renju, gomoku15_free, 24 roots each)
@@ -520,8 +632,14 @@ def run_probe():
         finally:
             rf.close()
         results[f"rapfi_search__{lane}"] = dict(
-            engine="rapfi_search", family="gomoku", lane=lane, roots=24, metric="top1_agreement",
-            V2_frozen=ag2 / 24.0, V4_rep16=ag4 / 24.0, V2eb_rep16=age / 24.0,
+            engine="rapfi_search",
+            family="gomoku",
+            lane=lane,
+            roots=24,
+            metric="top1_agreement",
+            V2_frozen=ag2 / 24.0,
+            V4_rep16=ag4 / 24.0,
+            V2eb_rep16=age / 24.0,
         )
 
     # 7. Rapfi NNUE (--quartz-eval: rapfi15 & gomoku15_free, 64 roots each; gives continuous policy mass!)
@@ -540,9 +658,17 @@ def run_probe():
                 p4.append(pol[mv_v4[i]])
                 pe.append(pol[mv_eb[i]])
             results[f"rapfi_nnue__{lane}"] = dict(
-                engine="rapfi_nnue", family="gomoku", lane=lane, roots=64, metric="nnue_policy_mass_and_top1",
-                V2_frozen=float(np.mean(p2)), V4_rep16=float(np.mean(p4)), V2eb_rep16=float(np.mean(pe)),
-                top1_V2=ag2 / 64.0, top1_V4=ag4 / 64.0, top1_V2eb=age / 64.0,
+                engine="rapfi_nnue",
+                family="gomoku",
+                lane=lane,
+                roots=64,
+                metric="nnue_policy_mass_and_top1",
+                V2_frozen=float(np.mean(p2)),
+                V4_rep16=float(np.mean(p4)),
+                V2eb_rep16=float(np.mean(pe)),
+                top1_V2=ag2 / 64.0,
+                top1_V4=ag4 / 64.0,
+                top1_V2eb=age / 64.0,
             )
     finally:
         rn.close()
@@ -551,7 +677,11 @@ def run_probe():
     rows, mv_v2, mv_v4, mv_eb = load_choices("gomoku7", 64)
     nn7_res = nn7_eval_batch([r["history"] for r in rows])
     results["nn7__gomoku7"] = dict(
-        engine="nn7", family="gomoku", lane="gomoku7", roots=64, metric="nn7_policy_mass_and_top1",
+        engine="nn7",
+        family="gomoku",
+        lane="gomoku7",
+        roots=64,
+        metric="nn7_policy_mass_and_top1",
         V2_frozen=float(np.mean([r["pol"][str(m)] for m, r in zip(mv_v2, nn7_res)])),
         V4_rep16=float(np.mean([r["pol"][str(m)] for m, r in zip(mv_v4, nn7_res)])),
         V2eb_rep16=float(np.mean([r["pol"][str(m)] for m, r in zip(mv_eb, nn7_res)])),
@@ -605,7 +735,19 @@ def play_external_match(lane, engine_name, arm_label, env, model_path, openings)
     out_dir = E.RUN / "external164" / "match_logs"
     out_dir.mkdir(parents=True, exist_ok=True)
     nat = E.Native(out_dir / f"{lane}_{engine_name}_{arm_label}.jsonl")
-    max_plies = 9 if lane == "tictactoe" else 42 if lane == "gravity_connect4" else 25 if lane == "hex5" else 160 if lane.startswith("go") else 180 if lane.startswith("chess") else 120
+    max_plies = (
+        9
+        if lane == "tictactoe"
+        else 42
+        if lane == "gravity_connect4"
+        else 25
+        if lane == "hex5"
+        else 160
+        if lane.startswith("go")
+        else 180
+        if lane.startswith("chess")
+        else 120
+    )
 
     # Initialize persistent external engine where applicable
     ext = None
@@ -637,7 +779,9 @@ def play_external_match(lane, engine_name, arm_label, env, model_path, openings)
                     fen0 = st0["metadata"]["fen"]
                     cur = st0
                     for mv in op_hist:
-                        uci_hist.append(next(x["wire"] for x in cur["legal"] if x["move_id"] == mv))
+                        uci_hist.append(
+                            next(x["wire"] for x in cur["legal"] if x["move_id"] == mv)
+                        )
                         cur = nat.step(mv, features=False)
                     st = cur
                 else:
@@ -650,7 +794,13 @@ def play_external_match(lane, engine_name, arm_label, env, model_path, openings)
                 while not st["terminal"] and plies < max_plies:
                     cur_side = st["current_player"]
                     if cur_side == own_side:
-                        sr = nat.fixed(str(model_path), 32, E.seed("ext_game164", lane, arm_label, oi, own_first, plies))
+                        sr = nat.fixed(
+                            str(model_path),
+                            32,
+                            E.seed(
+                                "ext_game164", lane, arm_label, oi, own_first, plies
+                            ),
+                        )
                         mv = int(sr["chosen"]["move_id"])
                     else:
                         if engine_name == "open_spiel":
@@ -661,13 +811,17 @@ def play_external_match(lane, engine_name, arm_label, env, model_path, openings)
                             mv = min(bset)
                         elif engine_name == "stockfish":
                             w_best = ext.bestmove(fen0, uci_hist, nodes=256)
-                            mv = next(x["move_id"] for x in st["legal"] if x["wire"] == w_best)
+                            mv = next(
+                                x["move_id"] for x in st["legal"] if x["wire"] == w_best
+                            )
                         elif engine_name in ("mohex", "gnugo"):
                             mv = ext.genmove(cur_side)
                             if mv == "resign":
                                 ext_resigned = True
                                 break
-                            if mv is None or mv not in {x["move_id"] for x in st["legal"]}:
+                            if mv is None or mv not in {
+                                x["move_id"] for x in st["legal"]
+                            }:
                                 mv = st["legal"][0]["move_id"]
                         elif engine_name == "rapfi_search":
                             mv = ext.move(st["history"])
@@ -676,7 +830,9 @@ def play_external_match(lane, engine_name, arm_label, env, model_path, openings)
                         elif engine_name == "nn7":
                             mv = int(ext.eval_one(st["history"])["best"])
                     if engine_name == "stockfish":
-                        uci_hist.append(next(x["wire"] for x in st["legal"] if x["move_id"] == mv))
+                        uci_hist.append(
+                            next(x["wire"] for x in st["legal"] if x["move_id"] == mv)
+                        )
                     elif engine_name in ("mohex", "gnugo") and cur_side == own_side:
                         ext.play(mv, cur_side)
                     st = nat.step(mv, features=False)
@@ -701,7 +857,14 @@ def play_external_match(lane, engine_name, arm_label, env, model_path, openings)
             ext.close()
     comp = wins + draws + losses
     score = (wins + 0.5 * draws) / comp if comp > 0 else 0.5
-    return dict(wins=wins, draws=draws, losses=losses, censored=censored, completed=comp, score=score)
+    return dict(
+        wins=wins,
+        draws=draws,
+        losses=losses,
+        censored=censored,
+        completed=comp,
+        score=score,
+    )
 
 
 def run_games():
@@ -721,17 +884,38 @@ def run_games():
     ]
     matches = {}
     for lane, eng, n_op in specs:
-        rows = json.load(gzip.open(E.OUT159 / "data" / lane / "test.rows.json.gz", "rt"))[:n_op]
+        rows = json.load(
+            gzip.open(E.OUT159 / "data" / lane / "test.rows.json.gz", "rt")
+        )[:n_op]
         openings = [r["history"] for r in rows]
-        r_v2 = play_external_match(lane, eng, "V2_frozen", {"QUARTZ161_V2": "1"}, E.frozen_model(lane), openings)
-        r_v4 = play_external_match(lane, eng, "V4_rep16", {"QUARTZ163_V4": "1"}, E.repaired_model(lane), openings)
+        r_v2 = play_external_match(
+            lane,
+            eng,
+            "V2_frozen",
+            {"QUARTZ161_V2": "1"},
+            E.frozen_model(lane),
+            openings,
+        )
+        r_v4 = play_external_match(
+            lane,
+            eng,
+            "V4_rep16",
+            {"QUARTZ163_V4": "1"},
+            E.repaired_model(lane),
+            openings,
+        )
         matches[f"{eng}__{lane}"] = dict(
-            engine=eng, family=E.family(lane), lane=lane, openings=n_op,
-            V2_frozen=r_v2, V4_rep16=r_v4, delta=r_v4["score"] - r_v2["score"],
+            engine=eng,
+            family=E.family(lane),
+            lane=lane,
+            openings=n_op,
+            V2_frozen=r_v2,
+            V4_rep16=r_v4,
+            delta=r_v4["score"] - r_v2["score"],
         )
         print(
             f"HETERO_GAME164 {eng:12s} {lane:16s} V2={r_v2['score']:.3f} ({r_v2['wins']}/{r_v2['draws']}/{r_v2['losses']}) "
-            f"V4={r_v4['score']:.3f} ({r_v4['wins']}/{r_v4['draws']}/{r_v4['losses']}) delta={r_v4['score']-r_v2['score']:+.3f}",
+            f"V4={r_v4['score']:.3f} ({r_v4['wins']}/{r_v4['draws']}/{r_v4['losses']}) delta={r_v4['score'] - r_v2['score']:+.3f}",
             flush=True,
         )
     mean_v2 = float(np.mean([v["V2_frozen"]["score"] for v in matches.values()]))
@@ -743,13 +927,19 @@ def run_games():
         engines_used=sorted({v["engine"] for v in matches.values()}),
         families_covered=sorted({v["family"] for v in matches.values()}),
         matches=matches,
-        aggregate=dict(mean_V2_frozen=mean_v2, mean_V4_rep16=mean_v4, delta=mean_v4 - mean_v2),
+        aggregate=dict(
+            mean_V2_frozen=mean_v2, mean_V4_rep16=mean_v4, delta=mean_v4 - mean_v2
+        ),
         allin_cpu_ns=int((time.process_time() - c0) * 1e9),
         wall_s=time.perf_counter() - t0,
         producer_sha256=E.sha(__file__),
     )
     E.write(out_dir / "HETERO_GAMES164.json", out)
-    print("HETERO_GAMES164_DONE", f"V2={mean_v2:.3f} V4={mean_v4:.3f} delta={mean_v4-mean_v2:+.3f}", flush=True)
+    print(
+        "HETERO_GAMES164_DONE",
+        f"V2={mean_v2:.3f} V4={mean_v4:.3f} delta={mean_v4 - mean_v2:+.3f}",
+        flush=True,
+    )
 
 
 def main():

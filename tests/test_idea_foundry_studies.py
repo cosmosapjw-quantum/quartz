@@ -67,7 +67,9 @@ def measured_phase15_inputs(monkeypatch):
     monkeypatch.setattr(studies, "POSITION_SUITE", fixtures / "position_suite.json")
 
 
-def test_representative_trace_synthetic_conditional_and_exact_recipes_are_distinct(measured_phase15_inputs):
+def test_representative_trace_synthetic_conditional_and_exact_recipes_are_distinct(
+    measured_phase15_inputs,
+):
     trace = execute_inprocess("A01", "pilot", 20260719)
     synthetic = execute_inprocess("A06", "pilot", 20260719)
     conditional = execute_inprocess("A10", "pilot", 20260719)
@@ -84,7 +86,9 @@ def test_representative_trace_synthetic_conditional_and_exact_recipes_are_distin
     assert max(row["paired_effect"] for row in exact.rows) <= 1e-12
 
 
-def test_published_effect_records_are_meta_schema_valid(tmp_path, monkeypatch, measured_phase15_inputs):
+def test_published_effect_records_are_meta_schema_valid(
+    tmp_path, monkeypatch, measured_phase15_inputs
+):
     from quartz.idea_foundry import studies
 
     monkeypatch.setattr(

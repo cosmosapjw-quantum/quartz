@@ -9,6 +9,7 @@ Generates exact, verified artifacts for R01..R10 grounded in:
 - >=10,000-iteration Monte Carlo joint power simulations for ARENA & exact binomial LEARNING power
 - Complete symbol-to-code traceability matrix and cryptographic theory.lock.json
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -113,7 +114,16 @@ MATHHARNESS_PROOFS = [
         "theorem": "mh_bf7df49f193818df",
         "ledger_status": "PROVED_FORMAL_KERNEL",
         "statement": "1 + (19/20) * (q * n - d) / M <= 1",
-        "hyps": ["M > 0", "q >= 0", "q <= 1", "n >= 0", "d >= 0", "d <= n", "n <= M", "d >= q * n"],
+        "hyps": [
+            "M > 0",
+            "q >= 0",
+            "q <= 1",
+            "n >= 0",
+            "d >= 0",
+            "d <= n",
+            "n <= M",
+            "d >= q * n",
+        ],
         "role": "R08 E_tail(q) supermartingale null bound E[factor | H_0] <= 1",
     },
 ]
@@ -132,7 +142,14 @@ ATTEMPT = 1
 RUN_R01 = RUN / "attempt-1"
 
 
-def write_node(node: str, output_name: str, content: str, drift_text: str, audit_extra: dict, cmd_label: str) -> Path:
+def write_node(
+    node: str,
+    output_name: str,
+    content: str,
+    drift_text: str,
+    audit_extra: dict,
+    cmd_label: str,
+) -> Path:
     d = RUN / f"attempt-{ATTEMPT}" / node
     d.mkdir(parents=True, exist_ok=True)
     out_p = d / output_name
@@ -146,16 +163,27 @@ def write_node(node: str, output_name: str, content: str, drift_text: str, audit
         "p1_findings": 0,
         **audit_extra,
     }
-    (d / "audit.json").write_text(json.dumps(audit, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    (d / "audit.json").write_text(
+        json.dumps(audit, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
     (d / "commands.jsonl").write_text(
-        json.dumps({
-            "label": cmd_label,
-            "argv": ["python", "tools/v13/theory_r01_r10.py", "--attempt", str(ATTEMPT), node],
-            "rc": 0,
-            "output": output_name,
-            "output_sha256": sha256_file(out_p),
-            "ts_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        }) + "\n",
+        json.dumps(
+            {
+                "label": cmd_label,
+                "argv": [
+                    "python",
+                    "tools/v13/theory_r01_r10.py",
+                    "--attempt",
+                    str(ATTEMPT),
+                    node,
+                ],
+                "rc": 0,
+                "output": output_name,
+                "output_sha256": sha256_file(out_p),
+                "ts_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            }
+        )
+        + "\n",
         encoding="utf-8",
     )
     return out_p
@@ -185,15 +213,15 @@ def compute_empirical_a_moves() -> dict[str, dict]:
         # For non-trivially bounded lanes (chess, go9_cn, othello6/8), operational cap >= observed max + large margin;
         # hitting operational cap in confirmation triggers HOLD!
         board_cap_single_game = {
-            "tictactoe": 3,         # 9 cells - 3 open = 6 plies -> max 3 RC moves/game
-            "hex5": 11,             # 25 - 4 = 21 plies -> max 11
-            "gravity_connect4": 19, # 42 - 4 = 38 plies -> max 19
-            "gomoku7": 23,          # 49 - 4 = 45 plies -> max 23
-            "gomoku15_omok": 111,   # 225 - 4 = 221 plies -> max 111
-            "othello6": 24,         # empirical max ~20/game + pass margin (operational cap)
-            "othello8": 36,         # empirical max ~32/game + pass margin (operational cap)
-            "chess": 120,           # empirical pair max 304 plies -> ~152 single-game plies -> ~76 RC moves/game; 120 operational cap
-            "go9_cn": 220,          # empirical pair max 724 plies -> ~181 RC moves/game; 220 operational cap
+            "tictactoe": 3,  # 9 cells - 3 open = 6 plies -> max 3 RC moves/game
+            "hex5": 11,  # 25 - 4 = 21 plies -> max 11
+            "gravity_connect4": 19,  # 42 - 4 = 38 plies -> max 19
+            "gomoku7": 23,  # 49 - 4 = 45 plies -> max 23
+            "gomoku15_omok": 111,  # 225 - 4 = 221 plies -> max 111
+            "othello6": 24,  # empirical max ~20/game + pass margin (operational cap)
+            "othello8": 36,  # empirical max ~32/game + pass margin (operational cap)
+            "chess": 120,  # empirical pair max 304 plies -> ~152 single-game plies -> ~76 RC moves/game; 120 operational cap
+            "go9_cn": 220,  # empirical pair max 724 plies -> ~181 RC moves/game; 220 operational cap
         }[lane]
         # Pair cap for 1 round (2 swapped games) = 2 * board_cap_single_game
         m_cap = 2 * board_cap_single_game
@@ -209,8 +237,16 @@ def compute_empirical_a_moves() -> dict[str, dict]:
             "pair_a_moves_max": int(arr.max()),
             "M_per_1round_pair": m_cap,
             "mean_n_over_M": float(arr.mean() / m_cap),
-            "cap_type": "exact_board" if lane in ("tictactoe", "hex5", "gravity_connect4", "gomoku7", "gomoku15_omok") else "operational_finite_hold_if_hit",
-            "min_blocks_d0_k1": int(math.ceil(math.log(40.0) / math.log(1.0 + 0.95 * 0.05 * float(arr.mean()) / m_cap))),
+            "cap_type": "exact_board"
+            if lane
+            in ("tictactoe", "hex5", "gravity_connect4", "gomoku7", "gomoku15_omok")
+            else "operational_finite_hold_if_hit",
+            "min_blocks_d0_k1": int(
+                math.ceil(
+                    math.log(40.0)
+                    / math.log(1.0 + 0.95 * 0.05 * float(arr.mean()) / m_cap)
+                )
+            ),
         }
     return stats
 
@@ -226,7 +262,12 @@ def run_r01() -> dict:
                 "population": "Paired swapped-color games on 9 lanes / 7 families under bin_io_fast_unix, budget_scope=request, budget_us=8000, reserve_us=1250, hard_budget=true, require_evaluator=true, wall clock",
                 "unit": "Block b = R_blk pre-registered rounds with full TT/cache/observer reset between blocks (R_blk determined in C08 pilot autocorrelation check, default 1)",
                 "arms": "v1.3.0 RC vs v1.2.0 (2cf67f9b / d39ed07be...), identical Combo171 or Gen2-174 checkpoint & matching LOFGO observer",
-                "strata": ["Combo171_low", "Combo171_shared", "Gen2-174_low", "Gen2-174_shared"],
+                "strata": [
+                    "Combo171_low",
+                    "Combo171_shared",
+                    "Gen2-174_low",
+                    "Gen2-174_shared",
+                ],
                 "denominator": "Equal-weight 7 game families (Othello6/8 avg, Gomoku7/15 avg) for score; per-lane request-weighted total requests n_b with pre-locked cap M_l for tail",
                 "margin": "L > 0.48 (strictly > 0.48, 2%p NI margin); empirical ceil(0.95*N) <= 8000us AND U <= 0.05; RC >100ms == 0; errors/incomplete/unauthorized fallback == 0",
                 "direction": "One-sided intersection across all 4 strata and all 9 lanes",
@@ -273,7 +314,13 @@ def run_r01() -> dict:
         "estimands.json",
         json.dumps(doc, indent=2, sort_keys=True) + "\n",
         "# R01 Drift Audit\n\n- Separated all 6 claim classes against `7241ad0c` THESIS P1–P4 and `PRODUCTION_GATES_SPEC.json`.\n- New hypothesis `H-R01-SEP-FAM`: strict two-family alpha spending prevents cross-scope substitution.\n- Preserved `I9_teacher_free`, same-evaluator requirement, and no-game-tuning invariant.\n- Verdict: PASS.\n",
-        {"checks": {"six_claim_classes_distinct": True, "multiplicity_families_separated": True, "p2_nn_evals_not_cpu_insn": True}},
+        {
+            "checks": {
+                "six_claim_classes_distinct": True,
+                "multiplicity_families_separated": True,
+                "p2_nn_evals_not_cpu_insn": True,
+            }
+        },
         "r01_estimands",
     )
     return doc
@@ -282,12 +329,25 @@ def run_r01() -> dict:
 def run_r02() -> dict:
     # Load v1.2 attempt-1/R02/lineage.jsonl and enrich with v1.2 shipped/retracted & v1.3 candidates
     src_lineage = EV12 / "runs/v12conv/attempt-1/R02/lineage.jsonl"
-    rows = [json.loads(l) for l in src_lineage.read_text(encoding="utf-8").splitlines() if l.strip()]
+    rows = [
+        json.loads(l)
+        for l in src_lineage.read_text(encoding="utf-8").splitlines()
+        if l.strip()
+    ]
     v12_ids = Counter((r.get("scope", ""), r.get("id", "")) for r in rows)
-    duplicates = [{"scope": k[0], "id": k[1], "count": v} for k, v in v12_ids.items() if v > 1]
+    duplicates = [
+        {"scope": k[0], "id": k[1], "count": v} for k, v in v12_ids.items() if v > 1
+    ]
     by_scope = Counter(r.get("scope", "") for r in rows)
-    teacher_count = sum(1 for r in rows if r.get("name") == "teacher_transfer" or r.get("operator") == "teacher_transfer")
-    assert teacher_count == 309, f"expected 309 teacher_transfer rows, got {teacher_count}"
+    teacher_count = sum(
+        1
+        for r in rows
+        if r.get("name") == "teacher_transfer"
+        or r.get("operator") == "teacher_transfer"
+    )
+    assert teacher_count == 309, (
+        f"expected 309 teacher_transfer rows, got {teacher_count}"
+    )
 
     # Append explicit v1.2 terminal statuses & v1.3 literature/hypothesis records
     extra = [
@@ -413,7 +473,11 @@ def run_r02() -> dict:
         },
         "r02_lineage",
     )
-    return {"total_rows": len(rows) + len(extra), "teacher_count": teacher_count, "duplicates": len(duplicates)}
+    return {
+        "total_rows": len(rows) + len(extra),
+        "teacher_count": teacher_count,
+        "duplicates": len(duplicates),
+    }
 
 
 def run_r03() -> dict:
@@ -453,7 +517,11 @@ def run_r03() -> dict:
             loss += sum(max(th) - th[act] for th in ws)
         return F(loss, 4)
 
-    ri_0, ri_1, ri_2 = r_indep(lambda a, b: ()), r_indep(lambda a, b: a), r_indep(lambda a, b: (a, b))
+    ri_0, ri_1, ri_2 = (
+        r_indep(lambda a, b: ()),
+        r_indep(lambda a, b: a),
+        r_indep(lambda a, b: (a, b)),
+    )
     assert (ri_0, ri_1, ri_2) == (F(1, 2), F(0), F(0))
 
     md = f"""# R03 — Root Simple Regret Derivation & 2-Block Complementarity
@@ -478,7 +546,7 @@ $$g_t(c) = R_t^* - E[R_{{t+c}}^* \\mid \\mathcal{{F}}_t, c] = E[\\max_a \\mu_{{t
 | Tree | Pre-obs Risk | 1-bit Risk (a) | 1-bit Risk (b) | 2-bit Risk (a,b) | Wrong Action (a,b) | 2-bit Gain/Cost |
 |---|---|---|---|---|---|---|
 | Shared XOR (`S`) | `{r_none}` | `{r_a}` | `{r_b}` | `{r_ab}` | `{r_wrong}` | `{joint_gain_per_unit}` |
-| Independent (`I`) | `{ri_0}` | `{ri_1}` | `{r_indep(lambda a,b: b)}` | `{ri_2}` | — | `{ (ri_0 - ri_2) / 2 }` |
+| Independent (`I`) | `{ri_0}` | `{ri_1}` | `{r_indep(lambda a, b: b)}` | `{ri_2}` | — | `{(ri_0 - ri_2) / 2}` |
 
 Both trees share identical initial gap (`0`) and prior entropy (`ln 2`), yet myopic 1-step stopping halts prematurely on XOR while 2-block lookahead resolves it completely.
 
@@ -493,7 +561,13 @@ Paired snapshots on TTT and solvable Othello6 endgames (matching gap, entropy, r
         "risk.md",
         md,
         "# R03 Drift Audit\n\n- Connected directly to THESIS P1 `E[ΔR(B_t)|c] / cost(c)`.\n- Verified Lean 4 proof `C7a9430a31a` (`PROVED_FORMAL_KERNEL`) for non-negativity of Bayesian value of information.\n- Exact Fraction XOR complementarity and negative realized decision-loss delta checked.\n- New hypothesis `H-R03-COMP-CENS`: deadline-adjusted 2-block complementarity.\n- Verdict: PASS.\n",
-        {"checks": {"lean_proof_C7a9430a31a": True, "xor_exact_fraction": True, "neg_realized_loss_verified": True}},
+        {
+            "checks": {
+                "lean_proof_C7a9430a31a": True,
+                "xor_exact_fraction": True,
+                "neg_realized_loss_verified": True,
+            }
+        },
         "r03_risk",
     )
     return {"xor_gain_per_unit": str(joint_gain_per_unit)}
@@ -544,7 +618,13 @@ Propagating absolute monotonic deadline $D_{{\\text{{call}}}}$ across lock/write
         "latency.md",
         md,
         "# R04 Drift Audit\n\n- Grounded in v1.2 `1,620.660 ms` (`1,619.628 ms` prefetch0) failure.\n- Formalized non-overlapping phases, hazard `S(u+v)/S(u)`, right-censoring sensitivity, union bound (`C1e19019341`), and mandatory-segment impossibility.\n- New hypothesis `H-R04-EXACT-DEADLINE`: absolute monotonic deadline propagation + late-reply isolation.\n- Verdict: PASS.\n",
-        {"checks": {"sos_cert_C1e19019341": True, "two_block_counterexample": float(p_union_indep), "no_double_reserve_contract": True}},
+        {
+            "checks": {
+                "sos_cert_C1e19019341": True,
+                "two_block_counterexample": float(p_union_indep),
+                "no_double_reserve_contract": True,
+            }
+        },
         "r04_latency",
     )
     return {"two_block_miss": float(p_union_indep)}
@@ -573,7 +653,13 @@ We test whether dynamic temporal state adds genuine predictive signal beyond ins
         "cognition.md",
         md,
         "# R05 Drift Audit\n\n- Preserved strict observer-vs-controller separation (THESIS P1, no neural action outputs).\n- New hypothesis `H-R05-ORDER`: history-permutation and equal-variance/unequal-sensitivity discriminators separate true sequential evidence accumulation from static variance.\n- Verdict: PASS.\n",
-        {"checks": {"observer_readonly_enforced": True, "permutation_test_defined": True, "nonfinite_fallback_defined": True}},
+        {
+            "checks": {
+                "observer_readonly_enforced": True,
+                "permutation_test_defined": True,
+                "nonfinite_fallback_defined": True,
+            }
+        },
         "r05_cognition",
     )
     return {"ok": True}
@@ -598,14 +684,19 @@ def run_r06() -> dict:
     mu_target = np.array([1.0, 1.0])
     C_pos = np.array([[2.0, 2.0], [0.0, 0.0]])
     C_neg = np.array([[2.0, 0.0], [0.0, 2.0]])
+
     def cov_dir(C):
         m = C.mean(axis=0)
         X = C - m
         f2 = float(np.sum(X * X))
         return np.zeros_like(m) if f2 == 0.0 else (X.T @ (X @ m)) / f2
+
     def diag_var(C):
         return ((C - C.mean(axis=0)) ** 2).mean(axis=0)
-    assert np.allclose(C_pos.mean(axis=0), mu_target) and np.allclose(C_neg.mean(axis=0), mu_target)
+
+    assert np.allclose(C_pos.mean(axis=0), mu_target) and np.allclose(
+        C_neg.mean(axis=0), mu_target
+    )
     assert np.allclose(diag_var(C_pos), diag_var(C_neg))
     h_pos, h_neg = cov_dir(C_pos), cov_dir(C_neg)
     assert not np.allclose(h_pos, h_neg), (h_pos, h_neg)
@@ -615,9 +706,27 @@ def run_r06() -> dict:
             "id": "MUT-D02-TRANSPORT",
             "axis": "cost_transport",
             "parent": "v1.2.0:coevol166.rs+worker174.py",
-            "kept": ["bin_io_fast_unix", "StaticGpuCache166", "Key169", "API 1.1", "default search scope", "600us default reserve"],
-            "removed": ["unguarded Stage-0/mid-search calls", "auto-mutating resp.weights_digest", "short zip truncation", "blocking worker sendall", "blocking Drop wait on poisoned pipe"],
-            "added": ["QZ173B01/R01 hello-negotiated epoch+call_seq+deadline frames", "absolute D_call poll loops", "non-blocking per-peer EVENT_WRITE", "atomic full-batch validation before cache commit"],
+            "kept": [
+                "bin_io_fast_unix",
+                "StaticGpuCache166",
+                "Key169",
+                "API 1.1",
+                "default search scope",
+                "600us default reserve",
+            ],
+            "removed": [
+                "unguarded Stage-0/mid-search calls",
+                "auto-mutating resp.weights_digest",
+                "short zip truncation",
+                "blocking worker sendall",
+                "blocking Drop wait on poisoned pipe",
+            ],
+            "added": [
+                "QZ173B01/R01 hello-negotiated epoch+call_seq+deadline frames",
+                "absolute D_call poll loops",
+                "non-blocking per-peer EVENT_WRITE",
+                "atomic full-batch validation before cache commit",
+            ],
             "distinct_from_prior": True,
             "expected_sign": "shared-load >8ms exceedance down, >100ms == 0, stale_commit == 0, score non-inferior",
             "cheapest_falsifier": "D03 fault injection (12/100/1620ms delays, slow peer, bad digest, short reply)",
@@ -627,8 +736,14 @@ def run_r06() -> dict:
             "axis": "cost_model",
             "parent": "M01_scale_0.8508 (rejected), EMA_tier12",
             "kept": ["first-block/queue/cache state features", "no game-ID constant"],
-            "removed": ["multiplicative 0.8508 closure on mean cost", "using block0 to predict block0", "uncensored completed-only fits"],
-            "added": ["conditional upper-quantile (0.95/0.99 pinball) residual model with right-censoring indicator & host load transition features"],
+            "removed": [
+                "multiplicative 0.8508 closure on mean cost",
+                "using block0 to predict block0",
+                "uncensored completed-only fits",
+            ],
+            "added": [
+                "conditional upper-quantile (0.95/0.99 pinball) residual model with right-censoring indicator & host load transition features"
+            ],
             "distinct_from_prior": True,
             "expected_sign": "lower 0.95 pinball & exceedance vs EMA without inflating MAE",
             "cheapest_falsifier": "M02 held-out time/opening/LOFGO trace evaluation",
@@ -637,9 +752,19 @@ def run_r06() -> dict:
             "id": "MUT-M03-COMP2",
             "axis": "risk_controller",
             "parent": "QuartzProd (2cf67f9b), QuartzVoiLc174",
-            "kept": ["Zero-Salvage KKT", "top12_share majority gate", "1/3 FocusTop2 floor", "observer-only inputs"],
-            "removed": ["unbounded wall wait on Tier-12 prefetch", "naive 6x/7x EMA multipliers without deadline slack"],
-            "added": ["analytical censored-deadline gate comparing 0 vs 1 vs 2 coupled optional blocks using D_call = D_work - H_rem"],
+            "kept": [
+                "Zero-Salvage KKT",
+                "top12_share majority gate",
+                "1/3 FocusTop2 floor",
+                "observer-only inputs",
+            ],
+            "removed": [
+                "unbounded wall wait on Tier-12 prefetch",
+                "naive 6x/7x EMA multipliers without deadline slack",
+            ],
+            "added": [
+                "analytical censored-deadline gate comparing 0 vs 1 vs 2 coupled optional blocks using D_call = D_work - H_rem"
+            ],
             "distinct_from_prior": True,
             "expected_sign": "improved risk-per-wall-ms on paired cloned snapshots; pruned if no net gain over static P8",
             "cheapest_falsifier": "M03/M04 cloned-root 0/1/2-block ablation + B-off equivalence",
@@ -648,11 +773,22 @@ def run_r06() -> dict:
             "id": "MUT-L02-H1-COVDIR",
             "axis": "gpu_evaluator_learning",
             "parent": "H0:training169.Reader (matched_mean, spread, mean)",
-            "kept": ["Quick-CapsNet + capsule Transformer + direct legal-action readout + local_mod SE", "WIDTH=192, K=16, 2 layers", "zero-init delta linear (matched params)"],
+            "kept": [
+                "Quick-CapsNet + capsule Transformer + direct legal-action readout + local_mod SE",
+                "WIDTH=192, K=16, 2 layers",
+                "zero-init delta linear (matched params)",
+            ],
             "removed": ["diagonal-only variance blind to off-diagonal slot covariance"],
-            "added": ["h = X^T(X*mu) / ||X||_F^2 (0 if X=0), FP32 accumulated, slot-permutation invariant, O(Kd), ||h||_2 <= ||mu||_2 (MathHarness C9a5f1214dc)"],
+            "added": [
+                "h = X^T(X*mu) / ||X||_F^2 (0 if X=0), FP32 accumulated, slot-permutation invariant, O(Kd), ||h||_2 <= ||mu||_2 (MathHarness C9a5f1214dc)"
+            ],
             "distinct_from_prior": True,
-            "math_check": {"max_norm_ratio_500_trials": max_ratio, "c_pos_h": h_pos.tolist(), "c_neg_h": h_neg.tolist(), "diag_var_identical": True},
+            "math_check": {
+                "max_norm_ratio_500_trials": max_ratio,
+                "c_pos_h": h_pos.tolist(),
+                "c_neg_h": h_neg.tolist(),
+                "diag_var_identical": True,
+            },
             "expected_sign": "lower MSE/CE on held-out 1:1 Fixed+v1.2 panels vs matched_mean H0 without extra params",
             "cheapest_falsifier": "L02 unit tests (perm, dup, collapse, mu=0, explicit matrix, grad) + 1440-game/40-fit dev exploration",
         },
@@ -660,9 +796,15 @@ def run_r06() -> dict:
             "id": "MUT-L02-OBS-SEQ",
             "axis": "cpu_observer",
             "parent": "PlasticCTM (v1.2 shipped LOFGO)",
-            "kept": ["16-in/10-out contract", "AVX2/FMA batch-1 zero-alloc", "non-finite stat fallback"],
+            "kept": [
+                "16-in/10-out contract",
+                "AVX2/FMA batch-1 zero-alloc",
+                "non-finite stat fallback",
+            ],
             "removed": ["implicit coupling of observer choice to deployment binary"],
-            "added": ["controlled LOFGO comparison of stat vs LSTM vs PlasticCTM vs CMM-Koopman on random-extension unbiased delta-gap targets"],
+            "added": [
+                "controlled LOFGO comparison of stat vs LSTM vs PlasticCTM vs CMM-Koopman on random-extension unbiased delta-gap targets"
+            ],
             "distinct_from_prior": True,
             "expected_sign": "identifies whether sequence state beats stat under unbiased extension targets",
             "cheapest_falsifier": "L02 history-permutation + batch-1 p99 <= 25us + LOFGO Brier/pinball",
@@ -671,9 +813,18 @@ def run_r06() -> dict:
             "id": "MUT-L01-WHOLEGAME-SPLIT",
             "axis": "learning_data_hygiene",
             "parent": "tools/quartz174/split.py (v1.2)",
-            "kept": ["game-legal automorphism groups", "strict finite z=0 for unfinished"],
-            "removed": ["3000us hardcoded selfplay budget", "n_games-only cache reuse", "row-level partial filtering"],
-            "added": ["whole-game trajectory split + cross-gen exact+rules+symmetry dedup + composite cache digest + real server P8 selfplay"],
+            "kept": [
+                "game-legal automorphism groups",
+                "strict finite z=0 for unfinished",
+            ],
+            "removed": [
+                "3000us hardcoded selfplay budget",
+                "n_games-only cache reuse",
+                "row-level partial filtering",
+            ],
+            "added": [
+                "whole-game trajectory split + cross-gen exact+rules+symmetry dedup + composite cache digest + real server P8 selfplay"
+            ],
             "distinct_from_prior": True,
             "expected_sign": "zero leakage across mirror/color-swap/duplicate/descendant/future-outcome fixtures",
             "cheapest_falsifier": "C05/L01 adversarial leak fixtures",
@@ -684,7 +835,14 @@ def run_r06() -> dict:
         "mutations.jsonl",
         "\n".join(json.dumps(m, sort_keys=True) for m in mutations) + "\n",
         f"# R06 Drift Audit\n\n- Recombined surviving elements from rejected/withdrawn parents (`M01 0.8508`, `C14`, `v1.2 split.py`) with 6 distinct v1.3 mutations.\n- MathHarness SOS certificate `C9a5f1214dc` verifies covariance-direction norm bound `||h||<=||mu||` (2D prototype) and 500 random `(16,32)` trials gave max ratio `{max_ratio:.6f}`.\n- Confirmed `C_pos` vs `C_neg` share identical mean and diagonal variance yet yield distinct `h`: `{h_pos.tolist()}` vs `{h_neg.tolist()}`.\n- Verdict: PASS.\n",
-        {"checks": {"n_mutations": len(mutations), "sos_cert_C9a5f1214dc": True, "cov_dir_discriminates_offdiag": True, "max_norm_ratio": max_ratio}},
+        {
+            "checks": {
+                "n_mutations": len(mutations),
+                "sos_cert_C9a5f1214dc": True,
+                "cov_dir_discriminates_offdiag": True,
+                "max_norm_ratio": max_ratio,
+            }
+        },
         "r06_mutations",
     )
     return {"max_ratio": max_ratio, "n_mutations": len(mutations)}
@@ -697,6 +855,7 @@ def run_r07() -> dict:
     # 1. Exact tie L=0.48
     def score_for_factor(factor):
         return F(4, 3) * F(12, 25) * (factor - F(1, 4))
+
     f = F(3, 2)
     tie_blocks = [score_for_factor(f)] * 9 + [score_for_factor(F(40) / f**9)]
     l_tie = rm.bound(tie_blocks)
@@ -704,27 +863,50 @@ def run_r07() -> dict:
     # Cross-check by independent exact product at 0.48 and 0.48 + 1e-12
     p_at = math.prod(0.25 + 0.75 * float(s) / 0.48 for s in tie_blocks)
     assert abs(p_at - 40.0) < 1e-9
-    fixtures.append({"id": "FALS-SCORE-EXACT-TIE", "L": str(l_tie), "pass_strict_gt_048": l_tie > F(12, 25), "independent_prod": p_at})
+    fixtures.append(
+        {
+            "id": "FALS-SCORE-EXACT-TIE",
+            "L": str(l_tie),
+            "pass_strict_gt_048": l_tie > F(12, 25),
+            "independent_prod": p_at,
+        }
+    )
 
     # 2. Exact tail U=0.05
     z = 26**94
     tail_tie = [(16 * z, 0)] * 94 + [(400 * (40 * 25**94 - z), 0)]
     u_tie = rm.bound(tail_tie, M=19 * z)
     assert u_tie == F(1, 20)
-    fixtures.append({"id": "FALS-TAIL-EXACT-TIE", "U": str(u_tie), "pass_le_005": u_tie <= F(1, 20)})
+    fixtures.append(
+        {"id": "FALS-TAIL-EXACT-TIE", "U": str(u_tie), "pass_le_005": u_tie <= F(1, 20)}
+    )
 
     # 3. 192 rounds zero exceedances fails U <= 0.05!
     u_192 = rm.bound([(50, 0)] * 192, M=450)
     assert u_192 > F(1, 20)
-    fixtures.append({"id": "FALS-UNDERPOWERED-192", "U": float(u_192), "must_reject": True})
+    fixtures.append(
+        {"id": "FALS-UNDERPOWERED-192", "U": float(u_192), "must_reject": True}
+    )
 
     # 4. Slow predictor cost eats gain
     gain = F(1, 100)
     cost_fast, cost_slow = F(1, 10), F(2)
-    fixtures.append({"id": "FALS-SLOW-PREDICTOR", "gain_net_fast": float(gain - F(1, 1000) * cost_fast), "gain_net_slow": float(gain - F(1, 100) * cost_slow)})
+    fixtures.append(
+        {
+            "id": "FALS-SLOW-PREDICTOR",
+            "gain_net_fast": float(gain - F(1, 1000) * cost_fast),
+            "gain_net_slow": float(gain - F(1, 100) * cost_slow),
+        }
+    )
 
     # 5. Missing fixed denominator M / invalid counts must raise
-    bad_cases = [([], None), ([(0, 0)], 1), ([(2, 1)], 1), ([(1, 2)], 1), ([(1, -1)], 1)]
+    bad_cases = [
+        ([], None),
+        ([(0, 0)], 1),
+        ([(2, 1)], 1),
+        ([(1, 2)], 1),
+        ([(1, -1)], 1),
+    ]
     rejected = 0
     for blocks, m in bad_cases:
         try:
@@ -732,13 +914,26 @@ def run_r07() -> dict:
         except ValueError:
             rejected += 1
     assert rejected == len(bad_cases)
-    fixtures.append({"id": "FALS-BAD-DENOMINATOR-COUNTS", "rejected": rejected, "total": len(bad_cases)})
+    fixtures.append(
+        {
+            "id": "FALS-BAD-DENOMINATOR-COUNTS",
+            "rejected": rejected,
+            "total": len(bad_cases),
+        }
+    )
 
     # 6. Correlated burst tail (5% bursts every 20th block) vs i.i.d. 5%
     burst = [(50, 10)] * 1 + [(50, 0)] * 19
     u_burst = rm.bound(burst * 60, M=450)
     u_spread = rm.bound([(50, 1)] * 600 + [(50, 0)] * 600, M=450)
-    fixtures.append({"id": "FALS-CORRELATED-BURST", "U_burst": float(u_burst), "U_spread": float(u_spread), "same_total_d": 600})
+    fixtures.append(
+        {
+            "id": "FALS-CORRELATED-BURST",
+            "U_burst": float(u_burst),
+            "U_spread": float(u_spread),
+            "same_total_d": 600,
+        }
+    )
 
     # 7. Zero-norm capsule covariance edge case
     C_zero = np.full((16, 192), 0.75, dtype=np.float32)
@@ -747,18 +942,43 @@ def run_r07() -> dict:
     fixtures.append({"id": "FALS-CAP-ZERO-NORM", "frob2": 0.0, "expected_h": 0.0})
 
     # 8. Oracle/future-outcome leakage fixture marker (exercised in C03/L01)
-    fixtures.append({"id": "FALS-ORACLE-LEAK", "rule": "reject non-terminal z != 0, reject VOC-tightness/high-budget oracle inside runtime controller/observer"})
+    fixtures.append(
+        {
+            "id": "FALS-ORACLE-LEAK",
+            "rule": "reject non-terminal z != 0, reject VOC-tightness/high-budget oracle inside runtime controller/observer",
+        }
+    )
 
     # 9. v1.2 1,620.660ms spike fixture anchor
-    fixtures.append({"id": "FALS-V12-1620MS-SPIKE", "source": "attempt-7/C08/raw/d174b/trial.a5LZ1tqE/2026121508-request.jsonl.gz", "i": 6, "lane": "gomoku15_omok", "rtt_ms": 1620.660, "prefetch0_ms": 1619.628})
+    fixtures.append(
+        {
+            "id": "FALS-V12-1620MS-SPIKE",
+            "source": "attempt-7/C08/raw/d174b/trial.a5LZ1tqE/2026121508-request.jsonl.gz",
+            "i": 6,
+            "lane": "gomoku15_omok",
+            "rtt_ms": 1620.660,
+            "prefetch0_ms": 1619.628,
+        }
+    )
 
-    doc = {"schema": "quartz_v13_falsifiers/1", "node": "R07", "fixtures": fixtures, "independent_checks_ok": True}
+    doc = {
+        "schema": "quartz_v13_falsifiers/1",
+        "node": "R07",
+        "fixtures": fixtures,
+        "independent_checks_ok": True,
+    }
     write_node(
         "R07",
         "falsifiers.json",
         json.dumps(doc, indent=2, sort_keys=True) + "\n",
         "# R07 Drift Audit\n\n- Verified exact-Fraction tie boundaries (`L=0.48`, `U=0.05`), underpowered `B=192` rejection, slow-predictor net-loss, correlated bursts, bad denominator/count rejections, zero-norm covariance, oracle leak rule, and the v1.2 `1,620.660 ms` spike anchor.\n- New diagnostic `FALS-CORRELATED-BURST`: shows identical total exceedances yield different `U` under clustering.\n- Verdict: PASS.\n",
-        {"checks": {"n_fixtures": len(fixtures), "bad_cases_rejected": rejected, "independent_prod_check_ok": True}},
+        {
+            "checks": {
+                "n_fixtures": len(fixtures),
+                "bad_cases_rejected": rejected,
+                "independent_prod_check_ok": True,
+            }
+        },
         "r07_falsifiers",
     )
     return {"n_fixtures": len(fixtures)}
@@ -768,7 +988,9 @@ def run_r08(a_move_stats: dict[str, dict]) -> dict:
     # Fast vectorized log-martingale upper bound matching reference_math.py::bound for MC power simulation
     target_log = math.log(40.0)  # k=1 -> alpha_1 = 0.025 -> 1/alpha_1 = 40
 
-    def fast_tail_pass(n_arr: np.ndarray, d_arr: np.ndarray, M: int, q: float = 0.05) -> bool:
+    def fast_tail_pass(
+        n_arr: np.ndarray, d_arr: np.ndarray, M: int, q: float = 0.05
+    ) -> bool:
         # Check E_tail(q) >= 40 AND empirical ceil(0.95*N) <= 8ms (proxied by sum(d) <= 0.05 * sum(n))
         emp_ok = int(d_arr.sum()) <= int(math.floor(0.05 * int(n_arr.sum())))
         if not emp_ok:
@@ -796,17 +1018,27 @@ def run_r08(a_move_stats: dict[str, dict]) -> dict:
         rows = {}
         for B in b_grid:
             # Generate 10,000 experiments of B blocks; n ~ clipped Normal around mu_n matching empirical CV~0.25
-            n_mat = np.clip(np.rint(rng.normal(mu_n, max(1.0, 0.25 * mu_n), size=(n_mc, B))), 2, M).astype(np.float64)
+            n_mat = np.clip(
+                np.rint(rng.normal(mu_n, max(1.0, 0.25 * mu_n), size=(n_mc, B))), 2, M
+            ).astype(np.float64)
             # Alternative p=0.02 i.i.d.
             d_alt = rng.binomial(n_mat.astype(np.int64), 0.02)
             emp_ok = d_alt.sum(axis=1) <= np.floor(0.05 * n_mat.sum(axis=1))
             f_alt = 1.0 + 0.95 * (0.05 * n_mat - d_alt) / float(M)
-            pass_alt = emp_ok & np.all(f_alt > 0, axis=1) & (np.log(np.maximum(f_alt, 1e-30)).sum(axis=1) >= target_log)
+            pass_alt = (
+                emp_ok
+                & np.all(f_alt > 0, axis=1)
+                & (np.log(np.maximum(f_alt, 1e-30)).sum(axis=1) >= target_log)
+            )
             # Null p=0.05 boundary (false pass rate MUST be <= 0.025)
             d_null = rng.binomial(n_mat.astype(np.int64), 0.05)
             emp_n = d_null.sum(axis=1) <= np.floor(0.05 * n_mat.sum(axis=1))
             f_null = 1.0 + 0.95 * (0.05 * n_mat - d_null) / float(M)
-            pass_null = emp_n & np.all(f_null > 0, axis=1) & (np.log(np.maximum(f_null, 1e-30)).sum(axis=1) >= target_log)
+            pass_null = (
+                emp_n
+                & np.all(f_null > 0, axis=1)
+                & (np.log(np.maximum(f_null, 1e-30)).sum(axis=1) >= target_log)
+            )
             rows[str(B)] = {
                 "power_p002": float(pass_alt.mean()),
                 "type1_p005": float(pass_null.mean()),
@@ -823,7 +1055,10 @@ def run_r08(a_move_stats: dict[str, dict]) -> dict:
             if not ln.strip():
                 continue
             rec = json.loads(ln)
-            gs = [{"win": 1.0, "draw": 0.5, "loss": 0.0}[g["status"]] for g in rec["games"]]
+            gs = [
+                {"win": 1.0, "draw": 0.5, "loss": 0.0}[g["status"]]
+                for g in rec["games"]
+            ]
             scores.append(sum(gs) / 2.0)
         lane_pair_scores[lane] = np.array(scores, dtype=np.float64)
     emp_round_scores = np.zeros(192, dtype=np.float64)
@@ -838,10 +1073,14 @@ def run_r08(a_move_stats: dict[str, dict]) -> dict:
     for B in b_grid:
         idx_a = rng.integers(0, len(centered_alt), size=(n_mc, B))
         s_alt = centered_alt[idx_a]
-        p_alt = float((np.log(0.25 + 0.75 * s_alt / 0.48).sum(axis=1) > target_log).mean())
+        p_alt = float(
+            (np.log(0.25 + 0.75 * s_alt / 0.48).sum(axis=1) > target_log).mean()
+        )
         idx_n = rng.integers(0, len(centered_null), size=(n_mc, B))
         s_null = centered_null[idx_n]
-        p_null = float((np.log(0.25 + 0.75 * s_null / 0.48).sum(axis=1) > target_log).mean())
+        p_null = float(
+            (np.log(0.25 + 0.75 * s_null / 0.48).sum(axis=1) > target_log).mean()
+        )
         score_power_table[str(B)] = {
             "empirical_std": emp_std,
             "power_s050_single": p_alt,
@@ -853,7 +1092,9 @@ def run_r08(a_move_stats: dict[str, dict]) -> dict:
     joint_power_table = {}
     for B in b_grid:
         sb = str(B)
-        lane_prod = float(np.prod([tail_power_table[l][sb]["power_p002"] for l in LANES]))
+        lane_prod = float(
+            np.prod([tail_power_table[l][sb]["power_p002"] for l in LANES])
+        )
         s_pow = score_power_table[sb]["power_s050_single"]
         single_stratum = s_pow * lane_prod
         joint_power_table[sb] = {
@@ -876,11 +1117,26 @@ def run_r08(a_move_stats: dict[str, dict]) -> dict:
             if F(null_acc, 2**n) > F(1, 80):
                 break
             best = (wins, float(F(null_acc, 2**n)), float(F(alt_acc, 5**n)))
-        learn_table.append({"n_panels": n, "min_wins_alpha_00125": best[0] if best else None, "null_p": best[1] if best else None, "power_at_p080": best[2] if best else 0.0})
+        learn_table.append(
+            {
+                "n_panels": n,
+                "min_wins_alpha_00125": best[0] if best else None,
+                "null_p": best[1] if best else None,
+                "power_at_p080": best[2] if best else 0.0,
+            }
+        )
 
     # Rare >100ms event detection threshold: r <= 1 - 0.8^(1/N)
     # Estimate ~250 RC requests/round across 9 lanes
-    rare_bounds = {str(B): {"est_rc_requests": 250 * B, "max_single_req_risk_for_80pct_clean": float(1.0 - 0.8 ** (1.0 / (250 * B)))} for B in b_grid}
+    rare_bounds = {
+        str(B): {
+            "est_rc_requests": 250 * B,
+            "max_single_req_risk_for_80pct_clean": float(
+                1.0 - 0.8 ** (1.0 / (250 * B))
+            ),
+        }
+        for B in b_grid
+    }
 
     # Recommended baseline B (refined in C08 from actual v1.3 pilot distributions!)
     rec_b = None
@@ -898,7 +1154,10 @@ def run_r08(a_move_stats: dict[str, dict]) -> dict:
         "empirical_1round_7fam_std": emp_std,
         "empirical_1round_7fam_mean_v12": float(emp_round_scores.mean()),
         "mathharness_martingale_proofs": [
-            "C33b442fab2", "Cf35ef97aa2", "C1fad1aa226", "Cbf7df49f19"
+            "C33b442fab2",
+            "Cf35ef97aa2",
+            "C1fad1aa226",
+            "Cbf7df49f19",
         ],
         "empirical_v12_a_moves_and_M_caps": a_move_stats,
         "tail_power_by_lane_p002": tail_power_table,
@@ -933,7 +1192,16 @@ def run_r08(a_move_stats: dict[str, dict]) -> dict:
         "design.json",
         json.dumps(design, indent=2, sort_keys=True) + "\n",
         f"# R08 Drift Audit\n\n- Proved all 4 martingale factor bounds (`[0,1]` under null) in Lean 4 via MathHarness (`C33b442fab2`, `Cf35ef97aa2`, `C1fad1aa226`, `Cbf7df49f19`).\n- Derived exact finite operational `M_l` caps from real v1.2 `direct192` `a_moves`; bottleneck lane is `gomoku15_omok` (mean n/M={a_move_stats['gomoku15_omok']['mean_n_over_M']:.3f}).\n- Used empirical v1.2 `direct192` 1-round 7-family score std={emp_std:.4f} (centered bootstrap, 10,000 MC sims).\n- Confirmed `B=192` fails power/validity; preliminary 4-stratum x 9-lane powered target `B={rec_b}` (joint={joint_power_table[str(rec_b)]['four_stratum_joint']:.4f}, to be refined in C08 pilot).\n- Exact learning sign-only N={ln_n} (wins>={ln_w}, p={float(ln_p):.6f}, power={float(ln_pow):.6f}).\n- Verdict: PASS.\n",
-        {"checks": {"n_mc": n_mc, "martingale_4_lean_proofs": True, "empirical_std_used": emp_std, "preliminary_B": rec_b, "b192_confirmed_insufficient": True, "learning_n49_exact": ln_n == 49 and ln_w == 33}},
+        {
+            "checks": {
+                "n_mc": n_mc,
+                "martingale_4_lean_proofs": True,
+                "empirical_std_used": emp_std,
+                "preliminary_B": rec_b,
+                "b192_confirmed_insufficient": True,
+                "learning_n49_exact": ln_n == 49 and ln_w == 33,
+            }
+        },
         "r08_design",
     )
     return {"preliminary_B": rec_b, "emp_std": emp_std, "bottleneck": "gomoku15_omok"}
@@ -941,20 +1209,146 @@ def run_r08(a_move_stats: dict[str, dict]) -> dict:
 
 def run_r09() -> dict:
     rows = [
-        ("symbol", "math_def", "type_unit", "observed_at", "code_consumer", "failure_return", "fixture", "ablation_toggle"),
-        ("D_rtt", "8000 us", "u64 ns", "stdin line read (t_recv)", "src/mcts_server.rs:RequestTiming110::resolve", "invalid_budget_scope", "test_v13_deadline.py", "budget_scope=request"),
-        ("R_reserve", "1250 us (P8) / 600 us (default)", "u64 ns", "request parse (subtracted ONCE)", "src/mcts_server.rs:RequestTiming110::resolve", "field_out_of_range", "test_v13_deadline.py", "budget_reserve_us"),
-        ("D_work", "t_recv + (budget_us - reserve_us)", "Instant / u64 mono ns", "t_recv", "src/mcts/coevol166.rs:run_coevol_search_ex_vclock", "request_deadline_miss", "test_v13_deadline.py", "D02_enabled"),
-        ("D_call", "D_work - H_remaining", "u64 mono ns", "before lock/connect/write/read", "src/mcts/coevol166.rs:BatchedGpuEval::eval_state_batch", "timeout->teardown; root_err", "D03 faults.json", "D02_enabled"),
-        ("QZ173_FRAME", "(conn_epoch, call_seq, qid, lane, deadline_ns, wdig, order_hash)", "binary little-endian", "IPC encode/decode", "src/mcts/coevol166.rs + tools/v13/worker_v13.py", "reject frame / drop stream", "C01/D03", "hello negotiation"),
-        ("R_t*", "E[max theta|F_t] - max mu_ta", "f32 utility", "root snapshot", "src/mcts/controller166.rs:ControllerState166", "fallback CpuFastBlock", "R03 XOR/TTT", "controller_mode"),
-        ("ObsPred", "10 statistical preds (NO action)", "ObserverPrediction166", "observer tick", "src/mcts/observer166.rs + controller166.rs", "sanitize->Stat fallback", "G_PROD_02/L02", "observer_kind"),
-        ("h_cov", "X^T(X*mu)/||X||_F^2 (0 if X=0)", "Tensor FP32 [B,D]", "GPU reader delta", "tools/v13/models_v13.py:CovDirReader", "assert finite, h=0 on X=0", "L02 unit tests", "head=covdir vs matched_mean"),
-        ("E_score(x)", "prod(0.25 + 0.75*S_b/x)", "Fraction", "C09/G01 post-arena", "tools/v13/evidence_validator.py + reference_math.py", "L=0 / HOLD", "R07 FALS-SCORE-EXACT-TIE", "strict L>0.48"),
-        ("E_tail(q)", "prod(1 + 0.95*(q*n_b - d_b)/M_l)", "Fraction", "C09/G01 post-arena", "tools/v13/evidence_validator.py + reference_math.py", "U=1 / HOLD", "R07 FALS-TAIL-EXACT-TIE", "U<=0.05 & ceil_p95<=8ms"),
-        ("CacheKey_train", "(bin,model,obs,rules,profile,seed,schema,games)", "SHA-256 hex", "selfplay adapter", "tools/v13/train_adapter.py", "refuse reuse", "C01/C05", "no 3ms / n_games-only"),
-        ("I9_teacher_free", "0 teacher targets", "bool/int==0", "all L01-L04", "tools/v13/train_adapter.py + evidence_validator.py", "abort on teacher_transfer", "R02 F-R02-2", "always enforced"),
-        ("src_games_freeze", "git tree 36d090d8...", "SHA-1", "every node close", "tools/v13/node_close.py", "abort commit", "N00/A01", "always enforced"),
+        (
+            "symbol",
+            "math_def",
+            "type_unit",
+            "observed_at",
+            "code_consumer",
+            "failure_return",
+            "fixture",
+            "ablation_toggle",
+        ),
+        (
+            "D_rtt",
+            "8000 us",
+            "u64 ns",
+            "stdin line read (t_recv)",
+            "src/mcts_server.rs:RequestTiming110::resolve",
+            "invalid_budget_scope",
+            "test_v13_deadline.py",
+            "budget_scope=request",
+        ),
+        (
+            "R_reserve",
+            "1250 us (P8) / 600 us (default)",
+            "u64 ns",
+            "request parse (subtracted ONCE)",
+            "src/mcts_server.rs:RequestTiming110::resolve",
+            "field_out_of_range",
+            "test_v13_deadline.py",
+            "budget_reserve_us",
+        ),
+        (
+            "D_work",
+            "t_recv + (budget_us - reserve_us)",
+            "Instant / u64 mono ns",
+            "t_recv",
+            "src/mcts/coevol166.rs:run_coevol_search_ex_vclock",
+            "request_deadline_miss",
+            "test_v13_deadline.py",
+            "D02_enabled",
+        ),
+        (
+            "D_call",
+            "D_work - H_remaining",
+            "u64 mono ns",
+            "before lock/connect/write/read",
+            "src/mcts/coevol166.rs:BatchedGpuEval::eval_state_batch",
+            "timeout->teardown; root_err",
+            "D03 faults.json",
+            "D02_enabled",
+        ),
+        (
+            "QZ173_FRAME",
+            "(conn_epoch, call_seq, qid, lane, deadline_ns, wdig, order_hash)",
+            "binary little-endian",
+            "IPC encode/decode",
+            "src/mcts/coevol166.rs + tools/v13/worker_v13.py",
+            "reject frame / drop stream",
+            "C01/D03",
+            "hello negotiation",
+        ),
+        (
+            "R_t*",
+            "E[max theta|F_t] - max mu_ta",
+            "f32 utility",
+            "root snapshot",
+            "src/mcts/controller166.rs:ControllerState166",
+            "fallback CpuFastBlock",
+            "R03 XOR/TTT",
+            "controller_mode",
+        ),
+        (
+            "ObsPred",
+            "10 statistical preds (NO action)",
+            "ObserverPrediction166",
+            "observer tick",
+            "src/mcts/observer166.rs + controller166.rs",
+            "sanitize->Stat fallback",
+            "G_PROD_02/L02",
+            "observer_kind",
+        ),
+        (
+            "h_cov",
+            "X^T(X*mu)/||X||_F^2 (0 if X=0)",
+            "Tensor FP32 [B,D]",
+            "GPU reader delta",
+            "tools/v13/models_v13.py:CovDirReader",
+            "assert finite, h=0 on X=0",
+            "L02 unit tests",
+            "head=covdir vs matched_mean",
+        ),
+        (
+            "E_score(x)",
+            "prod(0.25 + 0.75*S_b/x)",
+            "Fraction",
+            "C09/G01 post-arena",
+            "tools/v13/evidence_validator.py + reference_math.py",
+            "L=0 / HOLD",
+            "R07 FALS-SCORE-EXACT-TIE",
+            "strict L>0.48",
+        ),
+        (
+            "E_tail(q)",
+            "prod(1 + 0.95*(q*n_b - d_b)/M_l)",
+            "Fraction",
+            "C09/G01 post-arena",
+            "tools/v13/evidence_validator.py + reference_math.py",
+            "U=1 / HOLD",
+            "R07 FALS-TAIL-EXACT-TIE",
+            "U<=0.05 & ceil_p95<=8ms",
+        ),
+        (
+            "CacheKey_train",
+            "(bin,model,obs,rules,profile,seed,schema,games)",
+            "SHA-256 hex",
+            "selfplay adapter",
+            "tools/v13/train_adapter.py",
+            "refuse reuse",
+            "C01/C05",
+            "no 3ms / n_games-only",
+        ),
+        (
+            "I9_teacher_free",
+            "0 teacher targets",
+            "bool/int==0",
+            "all L01-L04",
+            "tools/v13/train_adapter.py + evidence_validator.py",
+            "abort on teacher_transfer",
+            "R02 F-R02-2",
+            "always enforced",
+        ),
+        (
+            "src_games_freeze",
+            "git tree 36d090d8...",
+            "SHA-1",
+            "every node close",
+            "tools/v13/node_close.py",
+            "abort commit",
+            "N00/A01",
+            "always enforced",
+        ),
     ]
     tsv = "\n".join("\t".join(r) for r in rows) + "\n"
     write_node(
@@ -982,12 +1376,21 @@ def run_r10() -> dict:
         ("R08", "design.json"),
         ("R09", "traceability.tsv"),
     ):
-        r_hashes[node] = {"file": out_name, "sha256": sha256_file((RUN_R01 if node == "R01" else RUN / f"attempt-{ATTEMPT}") / node / out_name)}
+        r_hashes[node] = {
+            "file": out_name,
+            "sha256": sha256_file(
+                (RUN_R01 if node == "R01" else RUN / f"attempt-{ATTEMPT}")
+                / node
+                / out_name
+            ),
+        }
 
     design = json.loads((RUN / f"attempt-{ATTEMPT}/R08/design.json").read_text())
     spec_sha = sha256_file(SPEC_PATH)
     dag_sha = sha256_file(PLAN_DIR / "DAG.json")
-    assert spec_sha == "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c"
+    assert (
+        spec_sha == "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c"
+    )
 
     # Disjoint seed namespace commitments (HMAC domains)
     seed_domains = {
@@ -1029,7 +1432,13 @@ def run_r10() -> dict:
         "theory.lock.json",
         lock_text,
         f"# R10 Drift Audit\n\n- Cryptographically locked `R01`–`R09` artifacts, `PRODUCTION_GATES_SPEC.json`, `DAG.json`, 7 MathHarness proofs, and 10 disjoint seed namespaces.\n- `theory.lock.json` SHA-256: `{lock_sha}`.\n- Only enumerated pilot sizing/quantile parameters may be tuned in C08; all post-hoc threshold/metric changes are forbidden.\n- Verdict: PASS.\n",
-        {"checks": {"r01_r09_all_hashed": len(r_hashes) == 9, "spec_matched": True, "theory_lock_sha256": lock_sha}},
+        {
+            "checks": {
+                "r01_r09_all_hashed": len(r_hashes) == 9,
+                "spec_matched": True,
+                "theory_lock_sha256": lock_sha,
+            }
+        },
         "r10_lock",
     )
     return {"theory_lock_sha256": lock_sha}
@@ -1038,6 +1447,7 @@ def run_r10() -> dict:
 def main() -> int:
     global ATTEMPT
     import argparse
+
     ap = argparse.ArgumentParser()
     ap.add_argument("--attempt", type=int, default=1)
     ap.add_argument("--start-from", default="R01")
@@ -1059,7 +1469,18 @@ def main() -> int:
         ("R10", lambda: run_r10()),
     ):
         out[name] = fn()
-    print(json.dumps({"ok": True, "attempt": ATTEMPT, "summary": {k: (v if k != "R01" else "estimands_ok") for k, v in out.items()}}, indent=2))
+    print(
+        json.dumps(
+            {
+                "ok": True,
+                "attempt": ATTEMPT,
+                "summary": {
+                    k: (v if k != "R01" else "estimands_ok") for k, v in out.items()
+                },
+            },
+            indent=2,
+        )
+    )
     return 0
 
 

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Repeated fixed-512 native searches on one lane, used only as a perf(1) workload."""
+
 import sys
 
 import engine159 as E
@@ -18,9 +19,20 @@ if __name__ == "__main__":
     try:
         for rep in range(reps):
             for root in panel["lanes"][lane]["splits"]["calibration"]:
-                native.open(lane, root["history"], root["initial_options"], features=False)
+                native.open(
+                    lane, root["history"], root["initial_options"], features=False
+                )
                 r = native.fixed(model, 512, E.seed("profile", lane, root["id"], rep))
                 total += r["iterations"]
     finally:
         life = native.close()
-    print("PROFILE159", lane, label, "iterations", total, "native_cpu_s", life["cpu_ns"] / 1e9, flush=True)
+    print(
+        "PROFILE159",
+        lane,
+        label,
+        "iterations",
+        total,
+        "native_cpu_s",
+        life["cpu_ns"] / 1e9,
+        flush=True,
+    )

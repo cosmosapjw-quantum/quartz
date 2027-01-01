@@ -10,6 +10,7 @@ release with QUARTZ161_V2=1 (V2) and the C02 executable with QUARTZ161_V2=1, QUA
 (the C06-C07 configuration, "V2L"). Output: RUN/probe162/order/<lane>.json with every chosen move.
 usage: probe_order162.py LANE [ROOTS]
 """
+
 import json
 import sys
 
@@ -30,10 +31,23 @@ def models(lane):
 
 def bind(arm):
     if arm == "V2":
-        E.bind_binary(E.BINARY161, E.BINARY161_SHA, kernel="transposed", extra_env={"QUARTZ161_V2": "1"})
+        E.bind_binary(
+            E.BINARY161,
+            E.BINARY161_SHA,
+            kernel="transposed",
+            extra_env={"QUARTZ161_V2": "1"},
+        )
     else:
-        E.bind_binary(E.BINARY162, E.read(E.RUN / "native162" / "BUILD162.json")["sha256"], kernel="transposed",
-                      extra_env={"QUARTZ161_V2": "1", "QUARTZ162_LAZY_TT": "1", "QUARTZ162_TIE": "last"})
+        E.bind_binary(
+            E.BINARY162,
+            E.read(E.RUN / "native162" / "BUILD162.json")["sha256"],
+            kernel="transposed",
+            extra_env={
+                "QUARTZ161_V2": "1",
+                "QUARTZ162_LAZY_TT": "1",
+                "QUARTZ162_TIE": "last",
+            },
+        )
 
 
 def run(lane, rows, arm, order, mode):
@@ -51,7 +65,11 @@ def run(lane, rows, arm, order, mode):
             for p in range(passes):
                 for name, path in order:
                     for n in BUDGETS:
-                        r = native.fixed(path, n, L.stable_seed("origin159", "eval", lane, row["id"], n))
+                        r = native.fixed(
+                            path,
+                            n,
+                            L.stable_seed("origin159", "eval", lane, row["id"], n),
+                        )
                         out[f"{row['id']}|{name}|{n}|{p}"] = r["chosen"]["move_id"]
             native.forget()
     finally:
@@ -61,15 +79,21 @@ def run(lane, rows, arm, order, mode):
 
 def main(lane, count):
     import gzip
+
     with gzip.open(E.OUT159 / "data" / lane / "test.rows.json.gz", "rt") as f:
         rows = json.load(f)[:count]
     ms = models(lane)
     result = {}
     for arm in ("V2", "V2L"):
-        result[arm] = dict(forward=run(lane, rows, arm, ms, "forward"), backward=run(lane, rows, arm, ms[::-1], "backward"),
-                           isolated=run(lane, rows, arm, ms, "isolated"), repeat=run(lane, rows, arm, ms, "repeat"))
+        result[arm] = dict(
+            forward=run(lane, rows, arm, ms, "forward"),
+            backward=run(lane, rows, arm, ms[::-1], "backward"),
+            isolated=run(lane, rows, arm, ms, "isolated"),
+            repeat=run(lane, rows, arm, ms, "repeat"),
+        )
     old = E.read(E.OUT161 / "frontier161" / f"{lane}.json")
     import numpy as np
+
     a = np.load(E.OUT161 / "frontier161" / f"{lane}.npz")
     c07 = {}
     for row_index, row in enumerate(rows):
@@ -77,7 +101,9 @@ def main(lane, count):
             if name in old["models"]:
                 k = old["models"].index(name)
                 for j, n in enumerate(BUDGETS):
-                    c07[f"{row['id']}|{name}|{n}|0"] = int(a["test__chosen"][k, j, row_index])
+                    c07[f"{row['id']}|{name}|{n}|0"] = int(
+                        a["test__chosen"][k, j, row_index]
+                    )
     summary = {}
     ref = result["V2"]["isolated"]
     for arm, seqs in result.items():
@@ -85,12 +111,24 @@ def main(lane, count):
             keys = [k for k in d if k.endswith("|0")]
             summary[f"{arm}_{mode}_vs_V2_isolated"] = sum(d[k] != ref[k] for k in keys)
             if mode == "repeat":
-                summary[f"{arm}_repeat_second_vs_first"] = sum(d[k] != d[k[:-1] + "1"] for k in keys)
-            summary[f"{arm}_{mode}_vs_C07"] = sum(d[k] != c07[k] for k in keys if k in c07)
+                summary[f"{arm}_repeat_second_vs_first"] = sum(
+                    d[k] != d[k[:-1] + "1"] for k in keys
+                )
+            summary[f"{arm}_{mode}_vs_C07"] = sum(
+                d[k] != c07[k] for k in keys if k in c07
+            )
     summary["queries_per_sequence"] = len(rows) * len(ms) * len(BUDGETS)
     summary["c07_comparable"] = len(c07)
-    value = dict(schema="origin162_order_probe/v1", lane=lane, roots=[r["id"] for r in rows], models=[m[0] for m in ms],
-                 summary=summary, chosen=result, c07=c07, producer_sha256=E.sha(__file__))
+    value = dict(
+        schema="origin162_order_probe/v1",
+        lane=lane,
+        roots=[r["id"] for r in rows],
+        models=[m[0] for m in ms],
+        summary=summary,
+        chosen=result,
+        c07=c07,
+        producer_sha256=E.sha(__file__),
+    )
     E.write(E.RUN / "probe162" / "order" / f"{lane}.json", value)
     print("ORDER162", lane, json.dumps(summary), flush=True)
 

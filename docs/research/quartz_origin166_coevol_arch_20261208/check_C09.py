@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Independent verifier for Origin166 C09 (Experiment F)."""
+
 import json
 from pathlib import Path
 
@@ -23,8 +24,12 @@ out = dict(
     i9_zero_teacher=lf["i9_zero_teacher"],
     positions_per_arm_eqpos=lf["equal_position_regime"]["positions_per_arm"],
     p13_macro=lf["equal_position_regime"]["macro_coevol_vs_base"],
-    p14_macro=lf["equal_wall_clock_regime"]["qcn_coevol_vs_resnet_base"]["macro_score_a"],
-    gen2_vs_gen0_macro=lf["equal_wall_clock_regime"]["qcn_coevol_gen2_vs_gen0"]["macro_score_a"],
+    p14_macro=lf["equal_wall_clock_regime"]["qcn_coevol_vs_resnet_base"][
+        "macro_score_a"
+    ],
+    gen2_vs_gen0_macro=lf["equal_wall_clock_regime"]["qcn_coevol_gen2_vs_gen0"][
+        "macro_score_a"
+    ],
     p13_held=lf["p13_held"],
     p14_held=lf["p14_held"],
     science_gpu_seconds=lf["science_gpu_seconds"],
@@ -33,5 +38,7 @@ out = dict(
     **{"pass": ok},
 )
 (DRAFTS / "C09_CHECK.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
-print("CHECK_C09:", out["pass"], "P13/P14:", out["p13_held"], out["p14_held"], flush=True)
+print(
+    "CHECK_C09:", out["pass"], "P13/P14:", out["p13_held"], out["p14_held"], flush=True
+)
 assert out["pass"]

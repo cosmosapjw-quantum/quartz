@@ -149,7 +149,9 @@ def extract_color_swapped_pair_scores(
         if eb == player_a and ew == player_b:
             scored.append(("ab", float(sb), tuple(getattr(rec, "opening", []) or [])))
         elif eb == player_b and ew == player_a:
-            scored.append(("ba", 1.0 - float(sb), tuple(getattr(rec, "opening", []) or [])))
+            scored.append(
+                ("ba", 1.0 - float(sb), tuple(getattr(rec, "opening", []) or []))
+            )
     pairs: list[float] = []
     idx = 0
     while idx + 1 < len(scored):
@@ -328,7 +330,7 @@ def fit_bradley_terry_elo(
 
     # Build adjacency for connected components (deterministic order)
     adj: dict[str, list[str]] = {p: [] for p in sorted_players}
-    for (u, v) in agg:
+    for u, v in agg:
         adj[u].append(v)
         adj[v].append(u)
 

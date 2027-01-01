@@ -12,6 +12,7 @@ The original credit source was read without execution from C06-era remote
 docs and is pinned to SHA256 16081529... below. It is retained here to make
 the old-accepts/new-rejects witness independently repeatable.
 """
+
 import ast
 import collections
 import copy
@@ -188,11 +189,29 @@ if not RECONCILER_PATH.is_file():
 RECONCILER_SOURCE = RECONCILER_PATH.read_bytes()
 NUMERICS_SOURCE = (BUILD / "NUMERICS155.md").read_bytes()
 LANES = [
-    "chess", "chess960", "go13_cn", "go13_jp", "go13_kr", "go19_cn",
-    "go19_jp", "go19_kr", "go5_cn", "go9_cn", "go9_jp", "go9_kr",
-    "gomoku15_caro", "gomoku15_free", "gomoku15_omok", "gomoku15_renju",
-    "gomoku15_std", "gomoku7", "gomoku9", "gravity_connect4", "hex5",
-    "rapfi15", "tictactoe",
+    "chess",
+    "chess960",
+    "go13_cn",
+    "go13_jp",
+    "go13_kr",
+    "go19_cn",
+    "go19_jp",
+    "go19_kr",
+    "go5_cn",
+    "go9_cn",
+    "go9_jp",
+    "go9_kr",
+    "gomoku15_caro",
+    "gomoku15_free",
+    "gomoku15_omok",
+    "gomoku15_renju",
+    "gomoku15_std",
+    "gomoku7",
+    "gomoku9",
+    "gravity_connect4",
+    "hex5",
+    "rapfi15",
+    "tictactoe",
 ]
 OBSERVATIONS = []
 
@@ -209,15 +228,21 @@ def compile_selected(source, filename, functions, constants=(), namespace=None):
     tree = ast.parse(source, filename)
     selected = []
     for node in tree.body:
-        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name in functions:
+        if (
+            isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+            and node.name in functions
+        ):
             assert not node.decorator_list, "Only pure undecorated fixture helpers"
             selected.append(node)
         elif isinstance(node, ast.Assign) and any(
-            isinstance(target, ast.Name) and target.id in constants for target in node.targets
+            isinstance(target, ast.Name) and target.id in constants
+            for target in node.targets
         ):
             ast.literal_eval(node.value)
             selected.append(node)
-    assert {node.name for node in selected if isinstance(node, ast.FunctionDef)} == set(functions)
+    assert {node.name for node in selected if isinstance(node, ast.FunctionDef)} == set(
+        functions
+    )
     target = {} if namespace is None else namespace
     exec(compile(ast.Module(body=selected, type_ignores=[]), filename, "exec"), target)
     return target
@@ -228,10 +253,14 @@ class VirtualPath(PurePosixPath):
 
     def glob(self, pattern):
         assert pattern == "*.json"
-        return iter(sorted(
-            VirtualPath(key) for key in self.files
-            if VirtualPath(key).parent == self and VirtualPath(key).suffix == ".json"
-        ))
+        return iter(
+            sorted(
+                VirtualPath(key)
+                for key in self.files
+                if VirtualPath(key).parent == self
+                and VirtualPath(key).suffix == ".json"
+            )
+        )
 
 
 D = VirtualPath("/synthetic155/docs")
@@ -248,23 +277,34 @@ class Fixture:
         self.R = types.ModuleType("research155")
         self.R.__file__ = str(BUILD / "research155.py")
         compile_selected(
-            RESEARCH_SOURCE, self.R.__file__,
+            RESEARCH_SOURCE,
+            self.R.__file__,
             {"family", "cost_specs", "game_specs"},
-            {"FAMILIES", "SEEDS", "ARMS", "LABELS"}, self.R.__dict__,
+            {"FAMILIES", "SEEDS", "ARMS", "LABELS"},
+            self.R.__dict__,
         )
         self.R.lanes = lambda: list(LANES)
-        self.R.roots = lambda lane, split: [{
-            "synthetic_fixture": True, "lane": lane, "split": split,
-            "history": [], "initial_options": {},
-        }]
+        self.R.roots = lambda lane, split: [
+            {
+                "synthetic_fixture": True,
+                "lane": lane,
+                "split": split,
+                "history": [],
+                "initial_options": {},
+            }
+        ]
         self.A = types.ModuleType("analyze155")
         self.A.__file__ = str(BUILD / "analyze155.py")
         self.A.__dict__.update(
-            R=self.R, collections=collections, statistics=statistics,
+            R=self.R,
+            collections=collections,
+            statistics=statistics,
         )
         compile_selected(
-            ANALYZER_SOURCE, self.A.__file__,
-            {"macro", "bounds", "game_summary"}, namespace=self.A.__dict__,
+            ANALYZER_SOURCE,
+            self.A.__file__,
+            {"macro", "bounds", "game_summary"},
+            namespace=self.A.__dict__,
         )
         self.put(self.A.__file__, ANALYZER_SOURCE)
         self.put(D / "reconcile_fit155.py", RECONCILER_SOURCE)
@@ -276,8 +316,14 @@ class Fixture:
             "lanes": LANES,
             "seeds": list(self.R.SEEDS),
             "cost": {
-                "contexts": ["repeat_root", "forward_descendant", "trained_epoch", "repeat8"],
-                "caps": [16, 32], "resource_modes": ["fixed_logical", "cpu"],
+                "contexts": [
+                    "repeat_root",
+                    "forward_descendant",
+                    "trained_epoch",
+                    "repeat8",
+                ],
+                "caps": [16, 32],
+                "resource_modes": ["fixed_logical", "cpu"],
             },
         }
         self.put(D / "PLAN155.json", plan)
@@ -287,17 +333,33 @@ class Fixture:
         for window in (0, 1):
             for spec in self.R.cost_specs(window):
                 cell = {
-                    "status": "completed", "cell": spec, "plan_sha256": plan_sha,
+                    "status": "completed",
+                    "cell": spec,
+                    "plan_sha256": plan_sha,
                     "binary_sha256": plan["binary_sha256"],
-                    "native_process": {"exit_code": 0, "cpu_ns": totals[spec["arm"]] - 100},
-                    "client_cpu_ns": 100, "allin_cpu_ns": totals[spec["arm"]],
+                    "native_process": {
+                        "exit_code": 0,
+                        "cpu_ns": totals[spec["arm"]] - 100,
+                    },
+                    "client_cpu_ns": 100,
+                    "allin_cpu_ns": totals[spec["arm"]],
                 }
                 path = RUN / "cost155" / (spec["id"] + ".json")
                 self.put(path, cell)
                 cost_raw[spec["id"]] = self.sha(path)
-                grid[tuple(spec[key] for key in (
-                    "window", "lane", "context", "cap", "resource", "arm"
-                ))] = cell
+                grid[
+                    tuple(
+                        spec[key]
+                        for key in (
+                            "window",
+                            "lane",
+                            "context",
+                            "cap",
+                            "resource",
+                            "arm",
+                        )
+                    )
+                ] = cell
         pairs = []
         comparisons = ("M/F", "G/F", "C/F", "Z/F", "G/M", "G/C")
         for window in (0, 1):
@@ -309,50 +371,81 @@ class Fixture:
                                 a, b = comparison.split("/")
                                 aa = grid[window, lane, context, cap, resource, a]
                                 bb = grid[window, lane, context, cap, resource, b]
-                                raw_sha = {"base": cost_raw[bb["cell"]["id"]],
-                                           "candidate": cost_raw[aa["cell"]["id"]]}
+                                raw_sha = {
+                                    "base": cost_raw[bb["cell"]["id"]],
+                                    "candidate": cost_raw[aa["cell"]["id"]],
+                                }
                                 ratio = aa["allin_cpu_ns"] / bb["allin_cpu_ns"]
-                                pairs.append({
-                                    "id": f"{window}|{lane}|{context}|{cap}|{resource}|{comparison}",
-                                    "window": window, "lane": lane, "family": self.R.family(lane),
-                                    "context": context, "cap": cap, "resource": resource,
-                                    "comparison": comparison,
-                                    "base_id": bb["cell"]["id"], "candidate_id": aa["cell"]["id"],
-                                    "raw_sha256": raw_sha,
-                                    "pair_sha256": digest(json.dumps(raw_sha, sort_keys=True).encode()),
-                                    "cpu_ratio": ratio, "log2_cpu_ratio": math.log2(ratio),
-                                })
+                                pairs.append(
+                                    {
+                                        "id": f"{window}|{lane}|{context}|{cap}|{resource}|{comparison}",
+                                        "window": window,
+                                        "lane": lane,
+                                        "family": self.R.family(lane),
+                                        "context": context,
+                                        "cap": cap,
+                                        "resource": resource,
+                                        "comparison": comparison,
+                                        "base_id": bb["cell"]["id"],
+                                        "candidate_id": aa["cell"]["id"],
+                                        "raw_sha256": raw_sha,
+                                        "pair_sha256": digest(
+                                            json.dumps(raw_sha, sort_keys=True).encode()
+                                        ),
+                                        "cpu_ratio": ratio,
+                                        "log2_cpu_ratio": math.log2(ratio),
+                                    }
+                                )
         self.put(D / "COST_PAIRS155_ALL.json", pairs)
         cost = {}
         for resource in plan["cost"]["resource_modes"]:
             cost[resource] = {}
             for comparison in comparisons:
-                rows = [row for row in pairs if row["resource"] == resource
-                        and row["comparison"] == comparison]
+                rows = [
+                    row
+                    for row in pairs
+                    if row["resource"] == resource and row["comparison"] == comparison
+                ]
                 value = self.A.macro(rows, "log2_cpu_ratio")
                 value["macro_cpu_geomean_ratio"] = 2 ** value["macro"]
                 value["windows"] = {
-                    str(w): 2 ** self.A.macro(
+                    str(w): 2
+                    ** self.A.macro(
                         [row for row in rows if row["window"] == w], "log2_cpu_ratio"
-                    )["macro"] for w in (0, 1)
+                    )["macro"]
+                    for w in (0, 1)
                 }
                 cost[resource][comparison] = value
         fits = {}
-        losses = {"F": 1.0, "M": .9, "G": .8, "D": .75, "P": .7}
+        losses = {"F": 1.0, "M": 0.9, "G": 0.8, "D": 0.75, "P": 0.7}
         for lane in LANES:
             for seed in self.R.SEEDS:
                 for label in self.R.LABELS:
                     value = losses[label]
                     record = {
-                        "status": "completed", "lane": lane, "seed": seed, "arm": label,
+                        "status": "completed",
+                        "lane": lane,
+                        "seed": seed,
+                        "arm": label,
                         "plan_sha256": plan_sha,
-                        "final_sha256": digest(f"synthetic-model:{lane}:{seed}:{label}".encode()),
-                        "heldout_reference": {"test": {
-                            "loss": value, "hinge_excess": value / 2,
-                            "raw_class_worst_member_proxy_regret": value / 3,
-                        }},
+                        "final_sha256": digest(
+                            f"synthetic-model:{lane}:{seed}:{label}".encode()
+                        ),
+                        "heldout_reference": {
+                            "test": {
+                                "loss": value,
+                                "hinge_excess": value / 2,
+                                "raw_class_worst_member_proxy_regret": value / 3,
+                            }
+                        },
                     }
-                    path = RUN / "learning155/models" / lane / str(seed) / (label + ".fit.json")
+                    path = (
+                        RUN
+                        / "learning155/models"
+                        / lane
+                        / str(seed)
+                        / (label + ".fit.json")
+                    )
                     self.put(path, record)
                     fits[lane, seed, label] = (record, self.sha(path))
         learning = []
@@ -369,14 +462,21 @@ class Fixture:
                     aa, a_sha = fits[lane, seed, a]
                     bb, b_sha = fits[lane, seed, b]
                     row = {
-                        "id": f"{lane}|{seed}|{comparison}", "lane": lane,
-                        "family": self.R.family(lane), "seed": seed, "comparison": comparison,
+                        "id": f"{lane}|{seed}|{comparison}",
+                        "lane": lane,
+                        "family": self.R.family(lane),
+                        "seed": seed,
+                        "comparison": comparison,
                         "alias": aa["final_sha256"] == bb["final_sha256"],
                         "raw_sha256": {"candidate": a_sha, "baseline": b_sha},
                     }
-                    row.update({metric: bb["heldout_reference"]["test"][raw_metric]
-                                - aa["heldout_reference"]["test"][raw_metric]
-                                for metric, raw_metric in metrics.items()})
+                    row.update(
+                        {
+                            metric: bb["heldout_reference"]["test"][raw_metric]
+                            - aa["heldout_reference"]["test"][raw_metric]
+                            for metric, raw_metric in metrics.items()
+                        }
+                    )
                     learning.append(row)
         self.put(D / "LEARNING_PAIRS155_ALL.json", learning)
         learning_summary = {}
@@ -388,8 +488,11 @@ class Fixture:
         games, game_raw = [], {}
         for spec in self.R.game_specs():
             game = {
-                "spec": spec, "plan_sha256": plan_sha, "status": "completed",
-                "strength_credit_eligible": True, "candidate_outcome": 0,
+                "spec": spec,
+                "plan_sha256": plan_sha,
+                "status": "completed",
+                "strength_credit_eligible": True,
+                "candidate_outcome": 0,
                 "overlap_encounters": [],
             }
             path = RUN / "learning155/games" / (spec["id"] + ".json")
@@ -402,20 +505,34 @@ class Fixture:
             ("weight", ("M/F", "G/F", "D/G", "P/D")),
         ):
             game_summary[kind] = {
-                comparison: self.A.game_summary([
-                    game for game in games if game["spec"]["kind"] == kind
-                    and game["spec"]["comparison"] == comparison
-                ]) for comparison in contrasts
+                comparison: self.A.game_summary(
+                    [
+                        game
+                        for game in games
+                        if game["spec"]["kind"] == kind
+                        and game["spec"]["comparison"] == comparison
+                    ]
+                )
+                for comparison in contrasts
             }
-        self.put(D / "RESULTS155.json", {
-            "windows": 2, "cost_cells": len(cost_raw), "native_game_total": len(games),
-            "training": {"fits": len(fits), "comparisons": learning_summary},
-            "analyzer_sha256": self.sha(self.A.__file__),
-            "reconciler_sha256": self.sha(D / "reconcile_fit155.py"), "plan_sha256": plan_sha,
-            "binary_sha256": plan["binary_sha256"], "panel_sha256": plan["panel_sha256"],
-            "cost": cost, "native_games": game_summary,
-            "raw_cost_sha256": cost_raw, "raw_game_sha256": game_raw,
-        })
+        self.put(
+            D / "RESULTS155.json",
+            {
+                "windows": 2,
+                "cost_cells": len(cost_raw),
+                "native_game_total": len(games),
+                "training": {"fits": len(fits), "comparisons": learning_summary},
+                "analyzer_sha256": self.sha(self.A.__file__),
+                "reconciler_sha256": self.sha(D / "reconcile_fit155.py"),
+                "plan_sha256": plan_sha,
+                "binary_sha256": plan["binary_sha256"],
+                "panel_sha256": plan["panel_sha256"],
+                "cost": cost,
+                "native_games": game_summary,
+                "raw_cost_sha256": cost_raw,
+                "raw_game_sha256": game_raw,
+            },
+        )
         assert len(cost_raw) == 3680 and len(fits) == 230 and len(games) == 506
 
     def put(self, path, value):
@@ -426,27 +543,40 @@ class Fixture:
 
     def sha(self, path):
         value = self.files[str(path)]
-        data = value if isinstance(value, bytes) else json.dumps(
-            value, sort_keys=True, separators=(",", ":"), allow_nan=False
-        ).encode()
+        data = (
+            value
+            if isinstance(value, bytes)
+            else json.dumps(
+                value, sort_keys=True, separators=(",", ":"), allow_nan=False
+            ).encode()
+        )
         return digest(data)
 
     def raw_hashes(self):
-        return {key: self.sha(key) for key in self.files if key.startswith(str(RUN) + "/")}
+        return {
+            key: self.sha(key) for key in self.files if key.startswith(str(RUN) + "/")
+        }
 
     def build(self, source):
         common = types.ModuleType("common155")
-        common.__dict__.update(D=D, RUN=RUN, read=self.read, sha=self.sha, write=forbidden_write)
+        common.__dict__.update(
+            D=D, RUN=RUN, read=self.read, sha=self.sha, write=forbidden_write
+        )
         harness = types.ModuleType("harness155")
         harness.credit = forbidden_write
         harness.PATH = D / "forbidden-harness.json"
         VirtualPath.files = self.files
         module = types.ModuleType("reviewed_credit155")
         module.__file__ = str(BUILD / "credit155.py")
-        with patch.dict(sys.modules, {
-            "common155": common, "harness155": harness, "analyze155": self.A,
-            "research155": self.R,
-        }):
+        with patch.dict(
+            sys.modules,
+            {
+                "common155": common,
+                "harness155": harness,
+                "analyze155": self.A,
+                "research155": self.R,
+            },
+        ):
             exec(compile(source, module.__file__, "exec"), module.__dict__)
             return module.build_credits()
 
@@ -475,41 +605,74 @@ class CreditReconciliationRegression(unittest.TestCase):
         self.assertEqual([p["context"] for p in old], [p["context"] for p in new])
         self.assertEqual([p["score"] for p in old], [p["score"] for p in new])
         for proposal in new:
-            self.assertEqual(proposal["metrics"]["score_source"]["results_sha256"],
-                             self.fx.sha(D / "RESULTS155.json"))
-            self.assertEqual(proposal["metrics"]["score_source"]["analyzer_sha256"],
-                             digest(ANALYZER_SOURCE))
-            self.assertEqual(proposal["metrics"]["score_source"]["reconciler_sha256"],
-                             digest(RECONCILER_SOURCE))
+            self.assertEqual(
+                proposal["metrics"]["score_source"]["results_sha256"],
+                self.fx.sha(D / "RESULTS155.json"),
+            )
+            self.assertEqual(
+                proposal["metrics"]["score_source"]["analyzer_sha256"],
+                digest(ANALYZER_SOURCE),
+            )
+            self.assertEqual(
+                proposal["metrics"]["score_source"]["reconciler_sha256"],
+                digest(RECONCILER_SOURCE),
+            )
         self.assertEqual(before, self.fx.raw_hashes())
-        OBSERVATIONS.append({"case": "unmodified", "old": "accepted", "new": "accepted",
-                             "contexts": 17, "components": 5290, "same_scores_and_contexts": True})
+        OBSERVATIONS.append(
+            {
+                "case": "unmodified",
+                "old": "accepted",
+                "new": "accepted",
+                "contexts": 17,
+                "components": 5290,
+                "same_scores_and_contexts": True,
+            }
+        )
 
     def test_01_results_scalar_tamper_raw_hashes_unchanged(self):
         before = self.fx.raw_hashes()
         baseline = self.fx.build(OLD_CREDIT_SOURCE)[0]["score"]
-        self.fx.files[str(D / "RESULTS155.json")]["cost"]["fixed_logical"]["M/F"]["macro"] += .125
+        self.fx.files[str(D / "RESULTS155.json")]["cost"]["fixed_logical"]["M/F"][
+            "macro"
+        ] += 0.125
         old = self.fx.build(OLD_CREDIT_SOURCE)
         self.assertEqual(len(old), 17)
-        self.assertAlmostEqual(old[0]["score"] - baseline, -.125)
+        self.assertAlmostEqual(old[0]["score"] - baseline, -0.125)
         rejection = self.expect_numeric_rejection()
         self.assertEqual(before, self.fx.raw_hashes())
-        OBSERVATIONS.append({"case": "RESULTS_cost_macro_plus_0.125", "old": "accepted",
-                             "old_score_change": old[0]["score"] - baseline,
-                             "new": "rejected", "rejection": rejection, "raw_hashes_unchanged": True})
+        OBSERVATIONS.append(
+            {
+                "case": "RESULTS_cost_macro_plus_0.125",
+                "old": "accepted",
+                "old_score_change": old[0]["score"] - baseline,
+                "new": "rejected",
+                "rejection": rejection,
+                "raw_hashes_unchanged": True,
+            }
+        )
 
     def test_02_pair_logratio_tamper_raw_hashes_unchanged(self):
         before = self.fx.raw_hashes()
         rows = self.fx.files[str(D / "COST_PAIRS155_ALL.json")]
-        row = next(row for row in rows if row["resource"] == "fixed_logical"
-                   and row["comparison"] == "M/F")
-        row["log2_cpu_ratio"] += .125
+        row = next(
+            row
+            for row in rows
+            if row["resource"] == "fixed_logical" and row["comparison"] == "M/F"
+        )
+        row["log2_cpu_ratio"] += 0.125
         old = self.fx.build(OLD_CREDIT_SOURCE)
         self.assertEqual(len(old), 17)
         rejection = self.expect_numeric_rejection()
         self.assertEqual(before, self.fx.raw_hashes())
-        OBSERVATIONS.append({"case": "cost_pair_log2_ratio_plus_0.125", "old": "accepted",
-                             "new": "rejected", "rejection": rejection, "raw_hashes_unchanged": True})
+        OBSERVATIONS.append(
+            {
+                "case": "cost_pair_log2_ratio_plus_0.125",
+                "old": "accepted",
+                "new": "rejected",
+                "rejection": rejection,
+                "raw_hashes_unchanged": True,
+            }
+        )
 
     def test_03_repeated_learning_pair_does_not_replace_missing_seed(self):
         before = self.fx.raw_hashes()
@@ -523,24 +686,35 @@ class CreditReconciliationRegression(unittest.TestCase):
         with self.assertRaises(AssertionError):
             self.fx.build(CURRENT_SOURCE)
         self.assertEqual(before, self.fx.raw_hashes())
-        OBSERVATIONS.append({"case": "one_learning_seed_replaced_by_duplicate", "old": "accepted",
-                             "old_components": old_components, "new": "rejected",
-                             "raw_hashes_unchanged": True})
+        OBSERVATIONS.append(
+            {
+                "case": "one_learning_seed_replaced_by_duplicate",
+                "old": "accepted",
+                "old_components": old_components,
+                "new": "rejected",
+                "raw_hashes_unchanged": True,
+            }
+        )
 
 
 if __name__ == "__main__":
-    suite = unittest.defaultTestLoader.loadTestsFromTestCase(CreditReconciliationRegression)
+    suite = unittest.defaultTestLoader.loadTestsFromTestCase(
+        CreditReconciliationRegression
+    )
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     unchanged = (BUILD / "credit155.py").read_bytes() == CURRENT_SOURCE
     report = {
         "schema": "origin155_independent_credit_regression/v1",
         "scope": "local synthetic in-memory receipt arithmetic only; no fits, games, archives, or credit application",
-        "old_credit_sha256": OLD_SHA, "new_credit_sha256": digest(CURRENT_SOURCE),
+        "old_credit_sha256": OLD_SHA,
+        "new_credit_sha256": digest(CURRENT_SOURCE),
         "analyzer_source_sha256": digest(ANALYZER_SOURCE),
         "reconciler_source_sha256": digest(RECONCILER_SOURCE),
         "research_source_sha256": digest(RESEARCH_SOURCE),
         "test_source_sha256": digest(Path(__file__).read_bytes()),
-        "tests_run": result.testsRun, "failures": len(result.failures), "errors": len(result.errors),
+        "tests_run": result.testsRun,
+        "failures": len(result.failures),
+        "errors": len(result.errors),
         "credit_source_unchanged_during_run": unchanged,
         "observations": OBSERVATIONS,
     }

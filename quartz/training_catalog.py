@@ -317,7 +317,10 @@ def apply_config_overrides(cfg, overrides):
         print(
             f"  [WARN] Ignoring unsupported config keys: {', '.join(sorted(unknown))}"
         )
-    if merged.get("fair_opening") and merged.get("_name") in {"gomoku15_renju", "renju"}:
+    if merged.get("fair_opening") and merged.get("_name") in {
+        "gomoku15_renju",
+        "renju",
+    }:
         raise ValueError(
             "fair_opening cannot be enabled for gomoku15_renju (Renju is excluded)"
         )

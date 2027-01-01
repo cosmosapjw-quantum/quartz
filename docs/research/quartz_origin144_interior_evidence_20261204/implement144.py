@@ -1,10 +1,17 @@
 from checkpoint144 import *
-def rep(s,a,b,n=1):
- assert s.count(a)==n,(a[:120],s.count(a),n);return s.replace(a,b)
-s=(ROOT/"src/mcts/hetero143.rs").read_text()
-i=s.index("fn risk_gate()")
-j=s.index("fn residual",i)
-s=s[:i]+'''fn conditional_optimal(p:&[f32],support:&[bool])->Vec<f32>{
+
+
+def rep(s, a, b, n=1):
+    assert s.count(a) == n, (a[:120], s.count(a), n)
+    return s.replace(a, b)
+
+
+s = (ROOT / "src/mcts/hetero143.rs").read_text()
+i = s.index("fn risk_gate()")
+j = s.index("fn residual", i)
+s = (
+    s[:i]
+    + """fn conditional_optimal(p:&[f32],support:&[bool])->Vec<f32>{
  assert_eq!(p.len(),support.len());let n=support.iter().filter(|&&x|x).count();assert!(n>0);
  let z:f32=p.iter().zip(support).filter_map(|(&x,&b)|b.then_some(x)).sum();
  p.iter().zip(support).map(|(&x,&b)|if !b{0.}else if z>0.{x/z}else{1./n as f32}).collect()
@@ -15,17 +22,25 @@ fn risk_gate()->Option<(u32,f64,f64)>{
  let t=a[0].parse().unwrap();let p:f64=a[1].parse().unwrap();let e:f64=a[2].parse().unwrap();
  assert!(matches!(t,12|32)&&[0.02,0.04].contains(&p)&&[0.75,1.25].contains(&e));Some((t,p,e))
 }
-'''+s[j:]
-s=rep(s,'''                        m,
+"""
+    + s[j:]
+)
+s = rep(
+    s,
+    """                        m,
                     )
                 }
-            })''','''                        m,
+            })""",
+    """                        m,
                     )*m as f64-0.005*m as f64
                 }
-            })''')
+            })""",
+)
 # Real rule replay, no NN purchase. Use only empirical interior states with complete legal edge coverage and positive visits.
-i=s.index("fn search<G:")
-s=s[:i]+'''fn interior144<G:GameState>(root:&G,h:&[G::Move],engine:&MctsEngine<G>,mem:&Memory<G::Move>,facts:&[Fact<G::Move>])->Value{
+i = s.index("fn search<G:")
+s = (
+    s[:i]
+    + """fn interior144<G:GameState>(root:&G,h:&[G::Move],engine:&MctsEngine<G>,mem:&Memory<G::Move>,facts:&[Fact<G::Move>])->Value{
  let mut rows=vec![];let mut examined=0;let mut skipped=0;let mut missing_node=0;let mut missing_visits=0;let mut mismatched_legal=0;
  for f in facts.iter().filter(|f|!f.terminal){
   if rows.len()>=4{break}
@@ -55,57 +70,130 @@ s=s[:i]+'''fn interior144<G:GameState>(root:&G,h:&[G::Move],engine:&MctsEngine<G
  }
  json!({"rows":rows,"examined":examined,"skipped":skipped,"missing_node":missing_node,"missing_visits":missing_visits,"mismatched_legal":mismatched_legal})
 }
-'''+s[i:]
-s=rep(s,'["B", "S", "S_old", "O", "P", "T", "R", "M", "F", "J", "V", "E", "N", "H", "A"]','["B","S","S_old","O","OX","M0","P","T","R","M","F","J","V","E","N","H","A"]')
-s=rep(s,'if matches!(arm, "N" | "H" | "A" | "O") || target.is_some() || time_target.is_some()','if matches!(arm,"N"|"H"|"A"|"O"|"OX"|"M0") || target.is_some() || time_target.is_some()')
-s=rep(s,'            if arm == "O" {','            if matches!(arm,"O"|"OX"|"M0") {')
-s=rep(s,'                    iterate143(&engine, scratch.as_mut().unwrap(), None, None, Some(&mut o));','                    iterate143(&engine,scratch.as_mut().unwrap(),None,None,if arm=="M0"{None}else{Some(&mut o)});')
-s=rep(s,'            let mut scan = !matches!(arm, "B" | "V" | "A" | "S" | "O");','            let mut scan = !matches!(arm,"B"|"V"|"A"|"S"|"O"|"OX"|"M0");')
-s=rep(s,'            if matches!(arm, "B" | "V" | "A" | "S" | "O") {','            if matches!(arm,"B"|"V"|"A"|"S"|"O"|"OX"|"M0"){')
-s=rep(s,'''                    && stop_gate.is_some_and(|(t, p)| {
+"""
+    + s[i:]
+)
+s = rep(
+    s,
+    '["B", "S", "S_old", "O", "P", "T", "R", "M", "F", "J", "V", "E", "N", "H", "A"]',
+    '["B","S","S_old","O","OX","M0","P","T","R","M","F","J","V","E","N","H","A"]',
+)
+s = rep(
+    s,
+    'if matches!(arm, "N" | "H" | "A" | "O") || target.is_some() || time_target.is_some()',
+    'if matches!(arm,"N"|"H"|"A"|"O"|"OX"|"M0") || target.is_some() || time_target.is_some()',
+)
+s = rep(
+    s, '            if arm == "O" {', '            if matches!(arm,"O"|"OX"|"M0") {'
+)
+s = rep(
+    s,
+    "                    iterate143(&engine, scratch.as_mut().unwrap(), None, None, Some(&mut o));",
+    '                    iterate143(&engine,scratch.as_mut().unwrap(),None,None,if arm=="M0"{None}else{Some(&mut o)});',
+)
+s = rep(
+    s,
+    '            let mut scan = !matches!(arm, "B" | "V" | "A" | "S" | "O");',
+    '            let mut scan = !matches!(arm,"B"|"V"|"A"|"S"|"O"|"OX"|"M0");',
+)
+s = rep(
+    s,
+    '            if matches!(arm, "B" | "V" | "A" | "S" | "O") {',
+    '            if matches!(arm,"B"|"V"|"A"|"S"|"O"|"OX"|"M0"){',
+)
+s = rep(
+    s,
+    """                    && stop_gate.is_some_and(|(t, p)| {
                         t == at
                             && at < cap
                             && r.as_ref()
                                 .is_some_and(|r| r["price"].as_f64().unwrap() <= p)
-                    })''','''                    && stop_gate.is_some_and(|(t,p,e)|t==at&&at<cap&&r.as_ref().is_some_and(|r|r["price"].as_f64().unwrap()<=p&&r["risk"].as_f64().unwrap()<=e))''')
+                    })""",
+    """                    && stop_gate.is_some_and(|(t,p,e)|t==at&&at<cap&&r.as_ref().is_some_and(|r|r["price"].as_f64().unwrap()<=p&&r["risk"].as_f64().unwrap()<=e))""",
+)
 # Count every actual edge read in observer's preflight, not just positive scans.
-s=rep(s,'''        if !terminal
+s = rep(
+    s,
+    """        if !terminal
             && !node
                 .read_edges()
                 .iter()
                 .any(|e| e.child.terminal_value.is_some())
         {
             return;
-        }''','''        if !terminal && !node.read_edges().iter().any(|e|{self.work.edge_reads+=1;e.child.terminal_value.is_some()}){return;}''')
-s=rep(s,'    assert_eq!(audited, total);\n    let best_i','''    assert_eq!(audited,total);
+        }""",
+    """        if !terminal && !node.read_edges().iter().any(|e|{self.work.edge_reads+=1;e.child.terminal_value.is_some()}){return;}""",
+)
+s = rep(
+    s,
+    "    assert_eq!(audited, total);\n    let best_i",
+    """    assert_eq!(audited,total);
     let exst=Instant::now();let excpu=thread_ns();
     let interior=if arm=="OX"{Some(interior144(s,h,&engine,mem,&events))}else{None};
     let export_wall=exst.elapsed().as_nanos() as u64;let export_cpu=thread_ns().saturating_sub(excpu);
     assert_eq!(calls,engine.evaluator_call_count());
-    let best_i''')
-s=rep(s,'"time_target143":time_target,','"interior144":interior,"export_wall_ns":export_wall,"export_cpu_ns":export_cpu,"time_target143":time_target,')
-s=s.replace('1431000..1431064','1441000..1441064').replace('1432000..1432024','1442000..1442024').replace('1432500..1432524','1442500..1442524').replace('1433000..1433024','1443000..1443024').replace('1434000, 1434001','1444000, 1444001').replace('1435000..1435024','1445000..1445012').replace('1435000, 1435001','1445000, 1445001').replace('1436000, 1436001','1446000, 1446001')
-s=rep(s,'''                max_depth: 6,
+    let best_i""",
+)
+s = rep(
+    s,
+    '"time_target143":time_target,',
+    '"interior144":interior,"export_wall_ns":export_wall,"export_cpu_ns":export_cpu,"time_target143":time_target,',
+)
+s = (
+    s.replace("1431000..1431064", "1441000..1441064")
+    .replace("1432000..1432024", "1442000..1442024")
+    .replace("1432500..1432524", "1442500..1442524")
+    .replace("1433000..1433024", "1443000..1443024")
+    .replace("1434000, 1434001", "1444000, 1444001")
+    .replace("1435000..1435024", "1445000..1445012")
+    .replace("1435000, 1435001", "1445000, 1445001")
+    .replace("1436000, 1436001", "1446000, 1446001")
+)
+s = rep(
+    s,
+    """                max_depth: 6,
                 draw_value: 0.,
-                seed: Some(14111),''','''                max_depth: 16,
+                seed: Some(14111),""",
+    """                max_depth: 16,
                 draw_value: 0.,
-                seed: Some(14411),''')
-s=rep(s,'''                max_depth: 6,
+                seed: Some(14411),""",
+)
+s = rep(
+    s,
+    """                max_depth: 6,
                 draw_value: 0.,
-                seed: Some(14112),''','''                max_depth: 32,
+                seed: Some(14112),""",
+    """                max_depth: 32,
                 draw_value: 0.,
-                seed: Some(14412),''')
+                seed: Some(14412),""",
+)
 # Keep original B256 evaluator as root target? independent longer16 uses ref[0], identity explicitly recorded.
-s=rep(s,'            for arm in ["S", "O"] {','            for arm in ["S","OX","M0"] {')
-a=s.index('            let o = &teachers["O"];');b=s.index('            let mut extra',a);s=s[:a]+s[b:]
-s=rep(s,'                    let mut order = vec!["B", "S", "O"];','                    let mut order=vec!["B","S","M0","O"];')
-s=rep(s,'                    extra.insert("C".into(), c);','''                    extra.insert("C".into(),c);
+s = rep(
+    s, '            for arm in ["S", "O"] {', '            for arm in ["S","OX","M0"] {'
+)
+a = s.index('            let o = &teachers["O"];')
+b = s.index("            let mut extra", a)
+s = s[:a] + s[b:]
+s = rep(
+    s,
+    '                    let mut order = vec!["B", "S", "O"];',
+    '                    let mut order=vec!["B","S","M0","O"];',
+)
+s = rep(
+    s,
+    '                    extra.insert("C".into(), c);',
+    """                    extra.insert("C".into(),c);
                     for (name,cap) in [("F12",12),("F32",32)]{
                      extra.insert(name.into(),timed(&s,&h,&eval,prepare,child,"B",cap,seed,&mut Memory::default()).1);
-                    }''')
-s=s.replace('"--hetero143 LANE SPLIT [MODEL_DIR]"','"--hetero144 LANE SPLIT [MODEL_DIR]"').replace('fn hetero143_','fn hetero144_')
-i=s.index('    #[test]\n    fn hetero144_strict_ties')
-s=s[:i]+'''    #[test]
+                    }""",
+)
+s = s.replace(
+    '"--hetero143 LANE SPLIT [MODEL_DIR]"', '"--hetero144 LANE SPLIT [MODEL_DIR]"'
+).replace("fn hetero143_", "fn hetero144_")
+i = s.index("    #[test]\n    fn hetero144_strict_ties")
+s = (
+    s[:i]
+    + """    #[test]
     fn hetero144_support(){
      let q=conditional_optimal(&[0.2,0.3,0.5],&[true,true,false]);assert!((q[0]-0.4).abs()<1e-6&&(q[1]-0.6).abs()<1e-6&&q[2]==0.);
      assert_eq!(conditional_optimal(&[0.,0.,1.],&[true,true,false]),vec![0.5,0.5,0.]);
@@ -123,7 +211,18 @@ s=s[:i]+'''    #[test]
      }
      assert!(emitted>0);
     }
-'''+s[i:]
-(ROOT/"src/mcts/hetero144.rs").write_text(s)
-p=ROOT/"src/main.rs";s=subprocess.check_output(["git","show",BASE+":src/main.rs"],cwd=ROOT,text=True);a='    if args.get(1).is_some_and(|a|a=="--hetero143"){mcts::hetero143::cli(&args[2..]);return;}'
-p.write_text(rep(s,a,a+'\n    if args.get(1).is_some_and(|a|a=="--hetero144"){mcts::hetero144::cli(&args[2..]);return;}'))
+"""
+    + s[i:]
+)
+(ROOT / "src/mcts/hetero144.rs").write_text(s)
+p = ROOT / "src/main.rs"
+s = subprocess.check_output(["git", "show", BASE + ":src/main.rs"], cwd=ROOT, text=True)
+a = '    if args.get(1).is_some_and(|a|a=="--hetero143"){mcts::hetero143::cli(&args[2..]);return;}'
+p.write_text(
+    rep(
+        s,
+        a,
+        a
+        + '\n    if args.get(1).is_some_and(|a|a=="--hetero144"){mcts::hetero144::cli(&args[2..]);return;}',
+    )
+)

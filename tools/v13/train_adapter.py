@@ -9,6 +9,7 @@ Fixes v1.2 `tools/quartz174/train.py` defects:
 3. Enforces strict whole-game trajectory splitting and cross-generation exact+rules+symmetry
    deduplication against frozen eval sets.
 """
+
 from __future__ import annotations
 
 import gzip
@@ -29,9 +30,19 @@ if str(SRC) not in sys.path:
 if str(DOC173) not in sys.path:
     sys.path.insert(0, str(DOC173))
 
-from tools.quartz174.split import GAME_SYMMETRY_GROUP, LANE_ACTIONS, symmetry_orbit_key_v174  # noqa: E402
+from tools.quartz174.split import (
+    GAME_SYMMETRY_GROUP,
+    LANE_ACTIONS,
+    symmetry_orbit_key_v174,
+)  # noqa: E402
 from tools.v13.client_v13 import PersistentServerV13  # noqa: E402
-from tools.v13.worker_v13 import DEFAULT_BATCH_TIERS_173, SocketGpuServerV13, load_checkpoint_file, load_sample_item, make_worker173  # noqa: E402
+from tools.v13.worker_v13 import (
+    DEFAULT_BATCH_TIERS_173,
+    SocketGpuServerV13,
+    load_checkpoint_file,
+    load_sample_item,
+    make_worker173,
+)  # noqa: E402
 
 SCHEMA_VERSION = "quartz_v13_selfplay_panel/1"
 
@@ -68,10 +79,14 @@ def compute_panel_cache_key(
         "ctrl_mode": ctrl_mode,
         "obs_kind": obs_kind,
     }
-    return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+    return hashlib.sha256(
+        json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
 
 
-def verify_cache_reusable(meta_path: Path, expected_key: str, expected_n_games: int) -> bool:
+def verify_cache_reusable(
+    meta_path: Path, expected_key: str, expected_n_games: int
+) -> bool:
     if not meta_path.is_file():
         return False
     try:
@@ -100,7 +115,13 @@ def exact_rules_state_key(lane: str, r: dict[str, Any]) -> tuple[Any, ...]:
         str(r.get("go_ruleset", "")),
         float(r.get("komi", 0.0)),
     )
-    return (lane, int(r["player"]), arr.tobytes(), tuple(sorted(int(a) for a in r["legal"])), extra)
+    return (
+        lane,
+        int(r["player"]),
+        arr.tobytes(),
+        tuple(sorted(int(a) for a in r["legal"])),
+        extra,
+    )
 
 
 def split_whole_games_disjoint(
@@ -156,35 +177,45 @@ def run_tiny_server_request_p8_roundtrip(
     """Verify server-layer P8 request self-play round-trip returns real request/reserve/evaluator fields."""
     net, ckpt_sha, key = load_checkpoint_file(ckpt_path)
     obs_sha = sha256_file(obs_path)
-    worker = make_worker173(net, lane, load_sample_item(lane), batch_tiers=DEFAULT_BATCH_TIERS_173)
+    worker = make_worker173(
+        net, lane, load_sample_item(lane), batch_tiers=DEFAULT_BATCH_TIERS_173
+    )
     with tempfile.TemporaryDirectory(dir="/tmp") as td:
         sock = str(Path(td) / "rt.sock")
-        gs = SocketGpuServerV13(worker, sock, key, ckpt_sha, protocol_mode=protocol_mode)
-        srv = PersistentServerV13(bin_path, env={"Q170_CACHE_FAST": "1", "QUARTZ173_PROD": "1"})
+        gs = SocketGpuServerV13(
+            worker, sock, key, ckpt_sha, protocol_mode=protocol_mode
+        )
+        srv = PersistentServerV13(
+            bin_path, env={"Q170_CACHE_FAST": "1", "QUARTZ173_PROD": "1"}
+        )
         try:
-            cfg = srv.send({
-                "cmd": "configure_prod",
-                "lane": lane,
-                "gpu_spec": f"bin_io_fast_unix:{sock}",
-                "evaluator_path": str(ckpt_path),
-                "observer_path": str(obs_path),
-                "require_evaluator": True,
-                "clear_cache": True,
-            })
+            cfg = srv.send(
+                {
+                    "cmd": "configure_prod",
+                    "lane": lane,
+                    "gpu_spec": f"bin_io_fast_unix:{sock}",
+                    "evaluator_path": str(ckpt_path),
+                    "observer_path": str(obs_path),
+                    "require_evaluator": True,
+                    "clear_cache": True,
+                }
+            )
             assert cfg["response"].get("configured") is True, cfg
-            mv = srv.send({
-                "cmd": "move",
-                "game": lane,
-                "moves": [],
-                "controller_mode": "quartz_prod",
-                "budget_scope": "request",
-                "budget_us": 8000,
-                "budget_reserve_us": 1250,
-                "hard_budget": True,
-                "require_evaluator": True,
-                "include_visit_probs": True,
-                "seed": 174,
-            })
+            mv = srv.send(
+                {
+                    "cmd": "move",
+                    "game": lane,
+                    "moves": [],
+                    "controller_mode": "quartz_prod",
+                    "budget_scope": "request",
+                    "budget_us": 8000,
+                    "budget_reserve_us": 1250,
+                    "hard_budget": True,
+                    "require_evaluator": True,
+                    "include_visit_probs": True,
+                    "seed": 174,
+                }
+            )
             r = mv["response"]
             assert r.get("budget_scope") == "request", r
             assert r.get("budget_us") == 8000, r
@@ -192,7 +223,9 @@ def run_tiny_server_request_p8_roundtrip(
             assert r.get("clock") == "wall", r
             assert r.get("evaluator_sha256") == ckpt_sha, r
             assert r.get("observer_sha256") == obs_sha, r
-            assert isinstance(r.get("visit_probs"), list) and len(r["visit_probs"]) > 0, r
+            assert (
+                isinstance(r.get("visit_probs"), list) and len(r["visit_probs"]) > 0
+            ), r
             return {
                 "lane": lane,
                 "rtt_ms": mv["rtt_ms"],

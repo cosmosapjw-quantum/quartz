@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Independent machine check for Origin165 C01."""
+
 import sys
 import common165 as C
 import engine165 as E

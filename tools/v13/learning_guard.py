@@ -1,4 +1,5 @@
 """QUARTZ learning contracts. Never substitute the unfiltered pool on exhaustion."""
+
 from collections import defaultdict
 import math
 import random
@@ -28,11 +29,16 @@ def panel_design(k: int) -> dict:
                 break
         cutoff = w + 1
         # Exact upper tail at 4/5. The failure budget is 1/80 per endpoint.
-        prob = sum(math.comb(n, i) * 4**i for i in range(cutoff, n+1))
+        prob = sum(math.comb(n, i) * 4**i for i in range(cutoff, n + 1))
         if 80 * prob >= 79 * 5**n:
-            return {"alpha": 1 / denominator, "min_all_wins": (denominator - 1).bit_length(),
-                    "planned_panels": n, "critical_wins": cutoff, "endpoint_power": prob / 5**n,
-                    "sign_power_lower": 1 - 16 * ((5**n - prob) / 5**n)}
+            return {
+                "alpha": 1 / denominator,
+                "min_all_wins": (denominator - 1).bit_length(),
+                "planned_panels": n,
+                "critical_wins": cutoff,
+                "endpoint_power": prob / 5**n,
+                "sign_power_lower": 1 - 16 * ((5**n - prob) / 5**n),
+            }
     raise LearningHold("sign design exceeds 1024 panels")
 
 
@@ -66,7 +72,11 @@ def learning_claim(fits, k, n, left, right):
         for loss in ("mse", "ce"):
             ds = []
             for family in FAMILIES:
-                values = [f[seed]["family_" + loss][family] for f in (a, b) for seed in sorted(a)]
+                values = [
+                    f[seed]["family_" + loss][family]
+                    for f in (a, b)
+                    for seed in sorted(a)
+                ]
                 if not all(math.isfinite(z) and z >= 0 for z in values):
                     raise LearningHold("invalid loss")
                 delta = fmean(values[:2]) - fmean(values[2:])
@@ -76,19 +86,28 @@ def learning_claim(fits, k, n, left, right):
     claims = {}
     for name, vals in effects.items():
         wins = sum(x > 0 for x in vals)
-        pvalue = sum(math.comb(n, i) for i in range(wins, n+1)) / 2**n
-        claims[name] = {"wins": wins, "mean_delta": fmean(vals), "p": pvalue,
-                        "pass": pvalue <= design["alpha"] and fmean(vals) > 0}
+        pvalue = sum(math.comb(n, i) for i in range(wins, n + 1)) / 2**n
+        claims[name] = {
+            "wins": wins,
+            "mean_delta": fmean(vals),
+            "p": pvalue,
+            "pass": pvalue <= design["alpha"] and fmean(vals) > 0,
+        }
     if n < design["planned_panels"]:
         status = "UNRESOLVED_UNDERPOWERED"
     else:
-        status = "SUPPORTED" if all(row["pass"] for row in claims.values()) else "NOT_SUPPORTED"
+        status = (
+            "SUPPORTED"
+            if all(row["pass"] for row in claims.values())
+            else "NOT_SUPPORTED"
+        )
     return {"design": design, "endpoints": claims, "status": status}
 
 
 def _key(lane, row):
     from tools.v13.train_adapter import exact_rules_state_key
     from tools.quartz174.split import symmetry_orbit_key_v174
+
     if row["lane"] != lane:
         raise LearningHold(f"{lane}: wrong lane")
     return exact_rules_state_key(lane, row), symmetry_orbit_key_v174(lane, row)
@@ -96,6 +115,7 @@ def _key(lane, row):
 
 class Exclusion:
     """A frozen opponent split. Round-trip validate the selected training rows."""
+
     def __init__(self, lane, rows):
         if not rows:
             raise LearningHold(f"{lane}: missing reference")
@@ -132,19 +152,31 @@ class Exclusion:
                 selected.append(game)
         if not selected:
             raise LearningHold(f"{self.lane}: exhausted whole-game pool {drops}")
-        return selected, dict(lane=self.lane, input_games=len(games), kept_games=len(selected), dropped=drops)
+        return selected, dict(
+            lane=self.lane,
+            input_games=len(games),
+            kept_games=len(selected),
+            dropped=drops,
+        )
 
     def batch(self, rows, build):
         from tools.quartz174.split import validate_rows_strict_v174
+
         validate_rows_strict_v174(self.lane, rows)
         for row in rows:
             why = self.conflict(row)
             if why:
                 raise LearningHold(f"{self.lane}: {why} in final batch")
             policy = row["visit_probs"]
-            if (not policy or len(dict(policy)) != len(policy) or
-                    any(a not in row["legal"] or not math.isfinite(p) or p < 0 for a, p in policy)
-                    or not math.isclose(math.fsum(p for a, p in policy), 1., abs_tol=1e-3)):
+            if (
+                not policy
+                or len(dict(policy)) != len(policy)
+                or any(
+                    a not in row["legal"] or not math.isfinite(p) or p < 0
+                    for a, p in policy
+                )
+                or not math.isclose(math.fsum(p for a, p in policy), 1.0, abs_tol=1e-3)
+            ):
                 raise LearningHold(f"{self.lane}: invalid policy")
             if row["terminal_z"] != row["z"]:
                 raise LearningHold(f"{self.lane}: conflicting value targets")
@@ -160,10 +192,13 @@ def opening_pools(encoder, binary, lanes, stage):
     from tools.quartz174.split import symmetry_orbit_key_v174
     from tools.v13.client_v13 import PersistentServerV13
     from contextlib import closing
+
     base_stage = stage.split("_", 1)[0]
     index = ("L02", "L03", "L04").index(base_stage)
     banks = {"eval": {}, "train": {}}
-    with closing(PersistentServerV13(binary, env={"QUARTZ_V12_RULES_PROBE": "1"})) as probe:
+    with closing(
+        PersistentServerV13(binary, env={"QUARTZ_V12_RULES_PROBE": "1"})
+    ) as probe:
         for lane in lanes:
             depth = (3 if lane == "tictactoe" else 6) + index
             rng = random.Random(f"quartz/learning/v2/{stage}/{lane}")
@@ -176,20 +211,35 @@ def opening_pools(encoder, binary, lanes, stage):
                         break
                     action = rng.choice(state["legal"])
                     if lane == "chess":
-                        actions = probe.send({"cmd": "move", "game": lane, "moves": names,
-                                              "diagnostic_legal_only": True})["response"]["actions"]
+                        actions = probe.send(
+                            {
+                                "cmd": "move",
+                                "game": lane,
+                                "moves": names,
+                                "diagnostic_legal_only": True,
+                            }
+                        )["response"]["actions"]
                         names.append(dict(actions)[action][1])
                     ids.append(action)
                     state = encoder.read(lane, ids)
                 if len(ids) != depth or state["finished"] or not state["legal"]:
                     continue
                 key = symmetry_orbit_key_v174(lane, state)
-                unique.setdefault(key, {"moves": names if lane == "chess" else ids,
-                                        "indices": ids, "opening_hash": key[2], "open_plies": depth})
+                unique.setdefault(
+                    key,
+                    {
+                        "moves": names if lane == "chess" else ids,
+                        "indices": ids,
+                        "opening_hash": key[2],
+                        "open_plies": depth,
+                    },
+                )
                 if len(unique) == 32:
                     break
             if len(unique) != 32:
-                raise LearningHold(f"{lane}: {len(unique)} legal opening orbits, 32 required")
+                raise LearningHold(
+                    f"{lane}: {len(unique)} legal opening orbits, 32 required"
+                )
             items = list(unique.values())
             rng.shuffle(items)
             banks["eval"][lane] = items[:16]
@@ -200,8 +250,10 @@ def opening_pools(encoder, binary, lanes, stage):
 def sample_pool(pools, role, n, seed):
     if role not in ("eval", "train") or not 0 < n <= 16:
         raise LearningHold("invalid opening sample")
-    return {lane: random.Random(f"{seed}/{lane}").sample(values, n)
-            for lane, values in pools[role].items()}
+    return {
+        lane: random.Random(f"{seed}/{lane}").sample(values, n)
+        for lane, values in pools[role].items()
+    }
 
 
 def balanced_eval(lane, sources, prior):
@@ -225,7 +277,7 @@ def evaluation_weights(rows):
         raise LearningHold("empty evaluation set")
     out = []
     for metric in ("mse", "ce"):
-        weights = [0.] * len(rows)
+        weights = [0.0] * len(rows)
         for arm, games in by_arm.items():
             active = []
             for indices in games.values():
@@ -257,6 +309,7 @@ def replay_archived(raw):
     import json
     from collections import Counter
     from tools.v13.l02_architectures import ALL_LANES, load_panel_gz
+
     report = {}
     for name, count in (("L02_a4", 12), ("L03_a9", 10)):
         paths = sorted((raw / name / "data").glob("*.jsonl.gz"))
@@ -265,7 +318,10 @@ def replay_archived(raw):
         for path in paths:
             meta = path.with_name(path.name.removesuffix(".jsonl.gz") + ".meta.json")
             with path.open("rb") as stream:
-                if hashlib.file_digest(stream, "sha256").hexdigest() != json.loads(meta.read_text())["data_sha256"]:
+                if (
+                    hashlib.file_digest(stream, "sha256").hexdigest()
+                    != json.loads(meta.read_text())["data_sha256"]
+                ):
                     raise LearningHold(f"{path.name}: manifest mismatch")
         ev = [load_panel_gz(p) for p in paths if "eval" in p.name]
         guards = {l: Exclusion(l, flatten(ev[0][l] + ev[1][l])) for l in ALL_LANES}
@@ -286,9 +342,14 @@ def replay_archived(raw):
                     continue
                 size += guards[lane].batch(flatten(clean), len)
                 kept += 1
-        report[name] = {"cells": cells, "passed_cells": kept, "checked_rows": size,
-                        "files_checked": count, "exhausted_by_lane": dict(holds),
-                        "use": "historical_diagnostic_only"}
+        report[name] = {
+            "cells": cells,
+            "passed_cells": kept,
+            "checked_rows": size,
+            "files_checked": count,
+            "exhausted_by_lane": dict(holds),
+            "use": "historical_diagnostic_only",
+        }
     return report
 
 
@@ -296,6 +357,9 @@ if __name__ == "__main__":
     import argparse
     import json
     from pathlib import Path
+
     parser = argparse.ArgumentParser(description=replay_archived.__doc__)
     parser.add_argument("raw", type=Path)
-    print(json.dumps(replay_archived(parser.parse_args().raw), indent=2, sort_keys=True))
+    print(
+        json.dumps(replay_archived(parser.parse_args().raw), indent=2, sort_keys=True)
+    )

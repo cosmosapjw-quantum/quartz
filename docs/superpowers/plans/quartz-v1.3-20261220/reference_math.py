@@ -3,6 +3,7 @@ One bounded 7-family score and one (requests, >8ms) count per prelocked block.
 The ARENA conditional-null assumptions must hold. This cannot validate real logs.
 Toy worlds are equiprobable. Panel signs are independent conditional on test data.
 """
+
 from collections import Counter, defaultdict
 from fractions import Fraction as F
 from itertools import product
@@ -26,10 +27,12 @@ def bound(blocks, k=1, M=None):
         for n, d in data:
             require(type(n) is type(d) is int and 0 <= d <= n <= M, "bad counts")
         require(any(n for n, _ in data), "no requests")
+
         def delta(q, pair):
             return F(19, 20) * (q * pair[0] - pair[1]) / M
     else:
         require(all(type(s) in (int, F) and 0 <= s <= 1 for s in data), "bad score")
+
         def delta(x, s):
             return F(3, 4) * (s - x) / x
 
@@ -43,7 +46,7 @@ def bound(blocks, k=1, M=None):
             gap = fsum(count * log1p(t) for t, count in terms) - log(target)
             if abs(gap) > 1e-9:
                 return gap > 0
-        return prod((1 + t)**count for t, count in terms) >= target
+        return prod((1 + t) ** count for t, count in terms) >= target
 
     lo, hi = 0, scale + 1
     while hi - lo > 1:
@@ -95,30 +98,47 @@ def risk(observe, choose):
 def example():
     def bayes(mu):
         return int(mu[1] > mu[0])  # deterministic tie-break
+
     def both(a, b):
         return a, b
-    risks = [risk(obs, bayes) for obs in
-             (lambda a, b: (), lambda a, b: a, lambda a, b: b, both)]
+
+    risks = [
+        risk(obs, bayes)
+        for obs in (lambda a, b: (), lambda a, b: a, lambda a, b: b, both)
+    ]
     require(risks == [F(1, 2)] * 3 + [0], "XOR complementarity")
     require(risk(both, lambda mu: 1 - bayes(mu)) == 1, "actual action matters")
-    print("Illustrations only. XOR risks:", *risks,
-          "joint gain per unit (cost 1 per bit):", (risks[0] - risks[3]) / 2)
+    print(
+        "Illustrations only. XOR risks:",
+        *risks,
+        "joint gain per unit (cost 1 per bit):",
+        (risks[0] - risks[3]) / 2,
+    )
+
     # Exact equality L=0.48 by constructing ten factors multiplying to 40.
     def score(factor):
         return F(4, 3) * F(12, 25) * (factor - F(1, 4))
+
     f = F(3, 2)
     require(bound([score(f)] * 9 + [score(40 / f**9)]) == F(12, 25), "tie")
     # Synthetic U=0.05: 94 factors at 26/25 and an exact rational remainder.
     z = 26**94
-    counts = [(16*z, 0)] * 94 + [(400*(40*25**94 - z), 0)]
-    require(bound(counts, M=19*z) == F(1, 20), "tail equality")
+    counts = [(16 * z, 0)] * 94 + [(400 * (40 * 25**94 - z), 0)]
+    require(bound(counts, M=19 * z) == F(1, 20), "tail equality")
     require(bound([0]) == 0 and bound([(1, 1)], M=1) == 1, "extremes")
-    for r, d, expected in [(1200, 1, .04916754104), (192, 0, .18377686972)]:
+    for r, d, expected in [(1200, 1, 0.04916754104), (192, 0, 0.18377686972)]:
         u = bound([(50, d)] * r, M=450)
         require(abs(float(u) - expected) < 1e-10, "tail example")
         print(f"rounds={r} d={d} U={float(u):.12f}")
-    for args in [([],), ([2],), ([1], 0), ([(0, 0)], 1, 1),
-                 ([(2, 1)], 1, 1), ([(1, 2)], 1, 1), ([(1, -1)], 1, 1)]:
+    for args in [
+        ([],),
+        ([2],),
+        ([1], 0),
+        ([(0, 0)], 1, 1),
+        ([(2, 1)], 1, 1),
+        ([(1, 2)], 1, 1),
+        ([(1, -1)], 1, 1),
+    ]:
         try:
             bound(*args)
         except ValueError:
@@ -126,7 +146,9 @@ def example():
         raise RuntimeError(f"invalid input accepted: {args}")
     n, w, p, power = panel_size()
     require((n, w) == (49, 33), "sign example")
-    print(f"Sign-only example alpha=1/80 n={n} wins>={w} p={float(p):.6f} power={float(power):.6f}")
+    print(
+        f"Sign-only example alpha=1/80 n={n} wins>={w} p={float(p):.6f} power={float(power):.6f}"
+    )
 
 
 if __name__ == "__main__":

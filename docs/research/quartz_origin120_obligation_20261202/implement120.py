@@ -1,9 +1,24 @@
 from pathlib import Path
-def edit(p,a,b):
- p=Path(p);s=p.read_text();assert s.count(a)==1,(p,a[:80],s.count(a));p.write_text(s.replace(a,b))
-p="src/mcts/proof111.rs"
-edit(p,"/// Unsupported game/rule/terminal returns None to the original generic path.",Path("docs/research/quartz_origin120_obligation_20261202/native120.rs").read_text()+"\n/// Unsupported game/rule/terminal returns None to the original generic path.")
-edit(p,"    #[test]\n    fn origin119_frontier_resume()",'''    #[test]
+
+
+def edit(p, a, b):
+    p = Path(p)
+    s = p.read_text()
+    assert s.count(a) == 1, (p, a[:80], s.count(a))
+    p.write_text(s.replace(a, b))
+
+
+p = "src/mcts/proof111.rs"
+edit(
+    p,
+    "/// Unsupported game/rule/terminal returns None to the original generic path.",
+    Path("docs/research/quartz_origin120_obligation_20261202/native120.rs").read_text()
+    + "\n/// Unsupported game/rule/terminal returns None to the original generic path.",
+)
+edit(
+    p,
+    "    #[test]\n    fn origin119_frontier_resume()",
+    """    #[test]
     fn origin120_obligation_resume(){
         let mut rng=rand::rngs::StdRng::seed_from_u64(120);
         let mut distinct=0;
@@ -34,22 +49,54 @@ edit(p,"    #[test]\n    fn origin119_frontier_resume()",'''    #[test]
         assert_eq!(draw.pair120(),[INF120;2]);assert_eq!(draw.run120(0,1),0);
     }
     #[test]
-    fn origin119_frontier_resume()''')
-p="src/mcts/adaptive117.rs"
-edit(p,"            kind: if f & (1 << 30) != 0 {\n                if f & (1 << 25) != 0 && f & (1 << 27) != 0 {","""            kind: if f & (1 << 30) != 0 {
+    fn origin119_frontier_resume()""",
+)
+p = "src/mcts/adaptive117.rs"
+edit(
+    p,
+    "            kind: if f & (1 << 30) != 0 {\n                if f & (1 << 25) != 0 && f & (1 << 27) != 0 {",
+    """            kind: if f & (1 << 30) != 0 {
                 if f&(1<<26)!=0{
                     if f&(1<<25)!=0{11}else if f&(1<<27)!=0{12}else{10}
-                }else if f & (1 << 25) != 0 && f & (1 << 27) != 0 {""")
-edit(p,"    pub interval: [i8; 2],\n}","    pub interval: [i8; 2],\n    pub work_before120:Option<[u32;2]>,\n    pub work_after120:Option<[u32;2]>,\n    pub score120:Option<f64>,\n}")
-edit(p,"    pub slices119: Vec<Slice119>,","    pub slices119: Vec<Slice119>,\n    pub trace120:Vec<[u64;3]>,")
-edit(p,"    if policy.kind == 9 {","    if policy.kind == 9 || policy.kind == 12 {")
-edit(p,"        3..=9 => {","        3..=12 => {")
-edit(p,"        if let Some(k) = self.polarity118.filter(|k| *k >= 7) {","""        if let Some(k)=self.polarity118.filter(|k|*k>=10){self.prove120(a,b,moves,k);return;}
-        if let Some(k) = self.polarity118.filter(|k| *k >= 7) {""")
-edit(p,"                slices119: Vec::new(),","                slices119: Vec::new(),\n                trace120:Vec::new(),")
-edit(p,"                interval: bounds,\n            });","                interval: bounds,\n                work_before120:None,work_after120:None,score120:None,\n            });")
-edit(p,"                    slices119: std::mem::take(&mut slices[j]),","                    slices119: std::mem::take(&mut slices[j]),\n                    trace120:Vec::new(),")
-edit(p,"    pub fn overlay(&self, arms: &mut [Arm]) {",'''    // Conditional readout value under a latent binary endpoint surrogate.
+                }else if f & (1 << 25) != 0 && f & (1 << 27) != 0 {""",
+)
+edit(
+    p,
+    "    pub interval: [i8; 2],\n}",
+    "    pub interval: [i8; 2],\n    pub work_before120:Option<[u32;2]>,\n    pub work_after120:Option<[u32;2]>,\n    pub score120:Option<f64>,\n}",
+)
+edit(
+    p,
+    "    pub slices119: Vec<Slice119>,",
+    "    pub slices119: Vec<Slice119>,\n    pub trace120:Vec<[u64;3]>,",
+)
+edit(p, "    if policy.kind == 9 {", "    if policy.kind == 9 || policy.kind == 12 {")
+edit(p, "        3..=9 => {", "        3..=12 => {")
+edit(
+    p,
+    "        if let Some(k) = self.polarity118.filter(|k| *k >= 7) {",
+    """        if let Some(k)=self.polarity118.filter(|k|*k>=10){self.prove120(a,b,moves,k);return;}
+        if let Some(k) = self.polarity118.filter(|k| *k >= 7) {""",
+)
+edit(
+    p,
+    "                slices119: Vec::new(),",
+    "                slices119: Vec::new(),\n                trace120:Vec::new(),",
+)
+edit(
+    p,
+    "                interval: bounds,\n            });",
+    "                interval: bounds,\n                work_before120:None,work_after120:None,score120:None,\n            });",
+)
+edit(
+    p,
+    "                    slices119: std::mem::take(&mut slices[j]),",
+    "                    slices119: std::mem::take(&mut slices[j]),\n                    trace120:Vec::new(),",
+)
+edit(
+    p,
+    "    pub fn overlay(&self, arms: &mut [Arm]) {",
+    """    // Conditional readout value under a latent binary endpoint surrogate.
     // Not a calibrated probability of proof success.
     fn score120(arms:&[Arm],i:usize,g:i8,work:u32)->f64{
         if work==0||work>=proof111::INF120||arms[i].exact.is_some(){return 0.;}
@@ -113,8 +160,15 @@ edit(p,"    pub fn overlay(&self, arms: &mut [Arm]) {",'''    // Conditional rea
             }
         }
     }
-    pub fn overlay(&self, arms: &mut [Arm]) {''')
+    pub fn overlay(&self, arms: &mut [Arm]) {""",
+)
 # The actual snapshot includes prior? verified below by compile and tests.
-p="scripts/p2/p2bench.py";base=540057623+1073741824+67108864
-flags={"N120":base,"T120":base+33554432,"A120":base+134217728}
-edit(p,'    "J119": {"meta_cert": 2016452631},','    "J119": {"meta_cert": 2016452631},\n'+'\n'.join(f'    "{k}": {{"meta_cert": {v}}},' for k,v in flags.items()))
+p = "scripts/p2/p2bench.py"
+base = 540057623 + 1073741824 + 67108864
+flags = {"N120": base, "T120": base + 33554432, "A120": base + 134217728}
+edit(
+    p,
+    '    "J119": {"meta_cert": 2016452631},',
+    '    "J119": {"meta_cert": 2016452631},\n'
+    + "\n".join(f'    "{k}": {{"meta_cert": {v}}},' for k, v in flags.items()),
+)

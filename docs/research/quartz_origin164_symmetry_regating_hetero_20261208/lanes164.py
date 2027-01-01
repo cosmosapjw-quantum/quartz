@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """C10: compile per-lane Origin164 master table across all 23 lanes -> LANES164.json."""
+
 import json
 
 import common164 as C
@@ -25,26 +26,40 @@ def main():
         can = sel["canonical"]["hybrid"][lane]["deploy"]
         stb = sel["stability"]["hybrid"]["20000"][lane]
         rec = dict(
-            lane=lane, family=E.family(lane), repaired16_lane=is_rep16, repaired8_164_lane=is_rep8_164,
+            lane=lane,
+            family=E.family(lane),
+            repaired16_lane=is_rep16,
+            repaired8_164_lane=is_rep8_164,
             large12=is_large,
             timing=dict(
-                reuse_N32=t["ratio_reuse_process_N32"], reuse_N128=t["ratio_reuse_process_N128"],
-                v4_N32=t["ratio_v4_process_N32"], v4_N128=t["ratio_v4_process_N128"],
-                v5_N32=t["ratio_v5_process_N32"], v5_N128=t["ratio_v5_process_N128"],
-                v4_rb0_N32=t["ratio_v4_rb0_process_N32"], v4_rb0_N128=t["ratio_v4_rb0_process_N128"],
+                reuse_N32=t["ratio_reuse_process_N32"],
+                reuse_N128=t["ratio_reuse_process_N128"],
+                v4_N32=t["ratio_v4_process_N32"],
+                v4_N128=t["ratio_v4_process_N128"],
+                v5_N32=t["ratio_v5_process_N32"],
+                v5_N128=t["ratio_v5_process_N128"],
+                v4_rb0_N32=t["ratio_v4_rb0_process_N32"],
+                v4_rb0_N128=t["ratio_v4_rb0_process_N128"],
                 reused_buckets_N32=t["reused_median"]["b164_reuse_N32"],
                 reused_buckets_N128=t["reused_median"]["b164_reuse_N128"],
             ),
             evaluation=e,
             selection_20k_hybrid=dict(
-                canonical_arm=can["arm"], canonical_width=can["width"],
+                canonical_arm=can["arm"],
+                canonical_width=can["width"],
                 exact_canonical_match_rate=stb["exact_canonical_match_rate"],
                 modal_width_agreement=stb["modal_width_agreement"],
             ),
             games=dict(
-                V4_rep16_vs_V2_frozen32_23=g["V4_rep16_vs_V2_frozen32_23"]["per_lane"][lane],
-                V2hybrid_rep16_vs_V2_rep16_23=g["V2hybrid_rep16_vs_V2_rep16_23"]["per_lane"][lane],
-                V2eb_rep16_vs_V2_rep16_23=g["V2eb_rep16_vs_V2_rep16_23"]["per_lane"][lane],
+                V4_rep16_vs_V2_frozen32_23=g["V4_rep16_vs_V2_frozen32_23"]["per_lane"][
+                    lane
+                ],
+                V2hybrid_rep16_vs_V2_rep16_23=g["V2hybrid_rep16_vs_V2_rep16_23"][
+                    "per_lane"
+                ][lane],
+                V2eb_rep16_vs_V2_rep16_23=g["V2eb_rep16_vs_V2_rep16_23"]["per_lane"][
+                    lane
+                ],
             ),
         )
         if is_rep16:
@@ -53,7 +68,9 @@ def main():
             rec["repair8_164"] = dict(
                 cal_select=c04_sel[lane],
                 c06_test=ev["repair8_164"][lane],
-                own_ref_diag_only=(ev.get("segregated_own_evaluator_diagnostic") or {}).get("lanes", {}).get(lane),
+                own_ref_diag_only=(ev.get("segregated_own_evaluator_diagnostic") or {})
+                .get("lanes", {})
+                .get(lane),
                 cls_impact_eval=imp[lane],
                 cls_games_w8=g["SmallNN_evb_vs_frozen_w8"]["per_lane"][lane],
                 cls_games_w16=g["SmallNN_evb_vs_frozen_w16"]["per_lane"][lane],

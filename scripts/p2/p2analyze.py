@@ -16,6 +16,7 @@ Reported per (X arm, Y arm) group:
   * stop-reason histogram for X;
   * shadow diagnostics when X carries ``meta.shadow_certificate``.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -54,7 +55,9 @@ def boot(clusters, stat, n=4000, seed=12345):
 def boot_quantile(clusters, stat, q, n=4000, seed=6789):
     rng = random.Random(seed)
     keys = list(clusters)
-    vals = sorted(stat([clusters[keys[rng.randrange(len(keys))]] for _ in keys]) for _ in range(n))
+    vals = sorted(
+        stat([clusters[keys[rng.randrange(len(keys))]] for _ in keys]) for _ in range(n)
+    )
     return vals[min(len(vals) - 1, int(q * len(vals)))]
 
 
@@ -79,6 +82,7 @@ def summarize(rows, margin=0.05):
             num = sum(a[key] for c in sample for a in c[side])
             den = sum(a["moves"] for c in sample for a in c[side])
             return num / max(1, den)
+
         return f
 
     def ratio(key):
@@ -86,6 +90,7 @@ def summarize(rows, margin=0.05):
             x = per_move("X", key)(sample)
             y = per_move("Y", key)(sample)
             return x / y if y else float("nan")
+
         return f
 
     all_c = list(clusters.values())
@@ -114,7 +119,9 @@ def summarize(rows, margin=0.05):
     out["ratio_ec_ub95_one_sided"] = boot_quantile(clusters, ratio("ec"), 0.95, n=4000)
     wld = collections.Counter()
     for r in rows:
-        wld["win" if r["x_score"] == 1 else "loss" if r["x_score"] == 0 else "draw"] += 1
+        wld[
+            "win" if r["x_score"] == 1 else "loss" if r["x_score"] == 0 else "draw"
+        ] += 1
     out["x_wld"] = dict(wld)
     stops = collections.Counter()
     for r in rows:
@@ -137,8 +144,12 @@ def summarize(rows, margin=0.05):
                 sh[f"cert_{kind}"] += 1
                 sh[f"cert_{kind}_agree"] += int(cert["move"] == m["best"])
                 sh[f"cert_{kind}_ec"] += int(m.get("ec") or 0)
-                sh[f"cert_{kind}_search_safe"] += int(bool(cert.get("search_best_safe")))
-                sh[f"cert_{kind}_search_forced_win"] += int(bool(cert.get("search_best_forced_win")))
+                sh[f"cert_{kind}_search_safe"] += int(
+                    bool(cert.get("search_best_safe"))
+                )
+                sh[f"cert_{kind}_search_forced_win"] += int(
+                    bool(cert.get("search_best_forced_win"))
+                )
             fl = meta.get("first_exact_lock")
             it = int(m.get("it") or 0)
             if fl is not None and it:

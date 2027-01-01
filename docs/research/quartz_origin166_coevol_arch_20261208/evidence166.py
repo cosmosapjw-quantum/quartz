@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Collect machine-readable Origin166 evidence (EVIDENCE166.json) with 4 strictly non-overlapping compute buckets:
-  1. science_cpu_seconds (theory probes + C01/C02 verification + Exp A..F CPU & host CPU of GPU runs)
-  2. science_gpu_seconds (RTX 3070 GPU time in C01 contention + Exp B + Exp C + Exp F)
-  3. engineering_cpu_seconds (C02 release build + targeted tests + C08 clean git archive rebuild + 876 full tests)
-  4. backup_and_verification_cpu_seconds (PUBLICATION166.jsonl 20 stage checkpoints + RESTORE166.json restore check)
+1. science_cpu_seconds (theory probes + C01/C02 verification + Exp A..F CPU & host CPU of GPU runs)
+2. science_gpu_seconds (RTX 3070 GPU time in C01 contention + Exp B + Exp C + Exp F)
+3. engineering_cpu_seconds (C02 release build + targeted tests + C08 clean git archive rebuild + 876 full tests)
+4. backup_and_verification_cpu_seconds (PUBLICATION166.jsonl 20 stage checkpoints + RESTORE166.json restore check)
 """
+
 import json
 from pathlib import Path
 
@@ -41,7 +42,9 @@ def main():
 
     # Bucket 1: Science CPU seconds (including host CPU of GPU experiments)
     tp_cpu = float(tp.get("cpu_seconds", 0.0))
-    c01_cpu = float((c01.get("gpu_contention_bench") or {}).get("host_cpu_seconds", 0.0))
+    c01_cpu = float(
+        (c01.get("gpu_contention_bench") or {}).get("host_cpu_seconds", 0.0)
+    )
     c02_v_cpu = float(c02_v.get("verify_cpu_s", 0.0))
     c03_cpu = float(c03.get("science_cpu_seconds", 0.0))
     c04_cpu = float(c04.get("science_host_cpu_seconds", 0.0))
@@ -49,7 +52,17 @@ def main():
     c06_cpu = float(c06.get("science_cpu_seconds", 0.0))
     c07_cpu = float(c07.get("science_cpu_seconds", 0.0))
     c09_cpu = float(c09.get("science_host_cpu_seconds", 0.0))
-    total_science_cpu = tp_cpu + c01_cpu + c02_v_cpu + c03_cpu + c04_cpu + c05_cpu + c06_cpu + c07_cpu + c09_cpu
+    total_science_cpu = (
+        tp_cpu
+        + c01_cpu
+        + c02_v_cpu
+        + c03_cpu
+        + c04_cpu
+        + c05_cpu
+        + c06_cpu
+        + c07_cpu
+        + c09_cpu
+    )
 
     # Bucket 2: Science GPU seconds (strictly separated from host CPU!)
     c01_gpu = float((c01.get("gpu_contention_bench") or {}).get("gpu_seconds", 0.0))
@@ -86,13 +99,21 @@ def main():
         science=dict(
             device="NVIDIA GeForce RTX 3070 8 GB + AMD Ryzen 9 5900X 12C/24T (local workstation cosmosapjw)",
             by_stage_cpu_seconds=dict(
-                theory_probes_r01_r10=tp_cpu, c01_preflight=c01_cpu, c02_verify=c02_v_cpu,
-                c03_exp_a=c03_cpu, c04_exp_b_host=c04_cpu, c05_exp_c_host=c05_cpu,
-                c06_exp_d=c06_cpu, c07_exp_e=c07_cpu, c09_exp_f_host=c09_cpu,
+                theory_probes_r01_r10=tp_cpu,
+                c01_preflight=c01_cpu,
+                c02_verify=c02_v_cpu,
+                c03_exp_a=c03_cpu,
+                c04_exp_b_host=c04_cpu,
+                c05_exp_c_host=c05_cpu,
+                c06_exp_d=c06_cpu,
+                c07_exp_e=c07_cpu,
+                c09_exp_f_host=c09_cpu,
             ),
             by_stage_gpu_seconds=dict(
-                c01_contention=c01_gpu, c04_exp_b_observers=c04_gpu,
-                c05_exp_c_qcn_rt=c05_gpu, c09_exp_f_selfplay=c09_gpu,
+                c01_contention=c01_gpu,
+                c04_exp_b_observers=c04_gpu,
+                c05_exp_c_qcn_rt=c05_gpu,
+                c09_exp_f_selfplay=c09_gpu,
             ),
             total_science_cpu_seconds=total_science_cpu,
             total_science_gpu_seconds=total_science_gpu,

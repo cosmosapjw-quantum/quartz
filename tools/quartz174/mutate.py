@@ -1,6 +1,7 @@
 """Origin174 C06: Clone-normalized MathHarness weight update, exploratory-only candidate recovery
 (QuartzProd vs QuartzVoiLc174 vs FixedV5Eb + checkpoint head serving diagnostics on --server),
 and immutable deployment candidate freeze (`candidate.json`)."""
+
 from __future__ import annotations
 
 from collections import Counter, defaultdict
@@ -22,7 +23,9 @@ RUN = Path("/home/cosmosapjw/quantum/research/quartz_origin174_production_run")
 ATTEMPT = int(os.environ.get("QUARTZ174_ATTEMPT", "1"))
 BIN = Path(os.environ.get("QUARTZ174_BIN", str(RUN / "target/release/mcts_demo")))
 DOC173 = ROOT / "docs/research/quartz_origin173_prod_release_20261214"
-Q173_RUN = Path("/home/cosmosapjw/quantum/research/quartz_origin173_prod_release_20261214_run")
+Q173_RUN = Path(
+    "/home/cosmosapjw/quantum/research/quartz_origin173_prod_release_20261214_run"
+)
 
 os.environ["Q173_BIN"] = str(BIN)
 if str(ROOT) not in sys.path:
@@ -45,17 +48,26 @@ EXPLORATORY_MUTATION_SEED = 635905494
 EXPLORATORY_HEAD_SEED = 264184412
 
 
-def compute_clone_normalized_mathharness_weights(*, convergence=False) -> dict[str, Any]:
+def compute_clone_normalized_mathharness_weights(
+    *, convergence=False
+) -> dict[str, Any]:
     """Recompute clone-normalized MathHarness operator weights from all 1,392 historical rules
     (509 distinct behavior signatures) incorporating empirical gain, latency cost, and downside loss,
     and verify exact clone-duplication invariance (< 1e-12) against uniform-weight control."""
-    rows = [json.loads(l) for l in (DOC173 / "descendants173.jsonl").read_text().splitlines() if l.strip()]
+    rows = [
+        json.loads(l)
+        for l in (DOC173 / "descendants173.jsonl").read_text().splitlines()
+        if l.strip()
+    ]
     assert len(rows) == 1392, len(rows)
 
     if convergence:
         # R02: historical rows report microseconds. Keep Origin174 replay intact.
-        rows = [dict(r, sel_cost=float(r["us"]) / 400.0) for r in rows
-                if r["operator"] != "teacher_transfer"]
+        rows = [
+            dict(r, sel_cost=float(r["us"]) / 400.0)
+            for r in rows
+            if r["operator"] != "teacher_transfer"
+        ]
         if any(not math.isfinite(r["sel_cost"]) or r["sel_cost"] < 0 for r in rows):
             raise ValueError("invalid historical cost")
 
@@ -202,8 +214,20 @@ def evaluate_exploratory_controllers(net, ckpt_sha: str, key: int) -> dict[str, 
     }
     matchups = [
         ("quartz_prod_vs_fixed", "quartz_prod", "plastic_ctm", "fixed", "stat"),
-        ("quartz_voi_lc174_vs_fixed", "quartz_voi_lc174", "plastic_ctm", "fixed", "stat"),
-        ("quartz_voi_lc174_vs_quartz_prod", "quartz_voi_lc174", "plastic_ctm", "quartz_prod", "plastic_ctm"),
+        (
+            "quartz_voi_lc174_vs_fixed",
+            "quartz_voi_lc174",
+            "plastic_ctm",
+            "fixed",
+            "stat",
+        ),
+        (
+            "quartz_voi_lc174_vs_quartz_prod",
+            "quartz_voi_lc174",
+            "plastic_ctm",
+            "quartz_prod",
+            "plastic_ctm",
+        ),
     ]
     n_pairs_per_lane = 2  # 4 games/lane x 9 lanes = 36 games per matchup on exploratory panel (108 games total)
     results: dict[str, Any] = {}
@@ -215,18 +239,34 @@ def evaluate_exploratory_controllers(net, ckpt_sha: str, key: int) -> dict[str, 
             fam_U = defaultdict(list)
             all_a_ns = []
             for idx, lane in enumerate(ALL_LANES):
-                obs = OLD166 / "exp_b_observers166" / f"obs_lofgo_no_{FAMILY[lane]}_plastic_ctm.bin"
+                obs = (
+                    OLD166
+                    / "exp_b_observers166"
+                    / f"obs_lofgo_no_{FAMILY[lane]}_plastic_ctm.bin"
+                )
                 items = held(lane)
-                worker = make_worker173(net, lane, items[0], batch_tiers=DEFAULT_BATCH_TIERS_173)
+                worker = make_worker173(
+                    net, lane, items[0], batch_tiers=DEFAULT_BATCH_TIERS_173
+                )
                 with tempfile.TemporaryDirectory(dir="/tmp") as td:
                     sock = str(Path(td) / "eval_c06.sock")
                     gc.collect()
                     gc.disable()
                     gpu_srv = SocketGpuServer174(
-                        worker, sock, key, ckpt_sha, bin_in=True, bin_out=True, vectorized=True
+                        worker,
+                        sock,
+                        key,
+                        ckpt_sha,
+                        bin_in=True,
+                        bin_out=True,
+                        vectorized=True,
                     )
                     gpu_spec = f"bin_io_fast_unix:{sock}"
-                    env = {"Q170_CACHE_FAST": "1", "QUARTZ174_REQUIRE_EVALUATOR": "1", "QUARTZ173_PROD": "1"}
+                    env = {
+                        "Q170_CACHE_FAST": "1",
+                        "QUARTZ174_REQUIRE_EVALUATOR": "1",
+                        "QUARTZ173_PROD": "1",
+                    }
                     srv_a = PersistentServer174(BIN, env=env)
                     srv_b = PersistentServer174(BIN, env=env)
                     try:
@@ -270,7 +310,9 @@ def evaluate_exploratory_controllers(net, ckpt_sha: str, key: int) -> dict[str, 
                                     op["moves"],
                                     ca,
                                     cb,
-                                    seed=EXPLORATORY_MUTATION_SEED + idx * 1000 + pi * 13,
+                                    seed=EXPLORATORY_MUTATION_SEED
+                                    + idx * 1000
+                                    + pi * 13,
                                     budget_us=8000,
                                     max_plies=max_plies_map[lane],
                                 )
@@ -285,7 +327,9 @@ def evaluate_exploratory_controllers(net, ckpt_sha: str, key: int) -> dict[str, 
                 W_c = sum(1 for g in games if g["status"] == "win")
                 D_c = sum(1 for g in games if g["status"] == "draw")
                 L_c = sum(1 for g in games if g["status"] == "loss")
-                C_c = sum(1 for g in games if g["status"] not in ("win", "draw", "loss"))
+                C_c = sum(
+                    1 for g in games if g["status"] not in ("win", "draw", "loss")
+                )
                 N = len(games)
                 bound_L = (W_c + 0.5 * D_c) / N
                 bound_U = bound_L + C_c / N
@@ -331,12 +375,22 @@ def evaluate_exploratory_controllers(net, ckpt_sha: str, key: int) -> dict[str, 
 def benchmark_existing_checkpoints_serving() -> dict[str, Any]:
     """Compare existing checkpoints (CKPT_COMBO171 + Origin173 Gen2 mean/spread/matched_mean)
     on live serving latency (B1/B12/B48 on chess/gomoku15_omok/go9_cn) alongside N00 diagnostic MSE/CE."""
-    n00_base = json.loads((ROOT / "docs/research/quartz_origin174/baseline.json").read_text())
-    ex0 = n00_base["reproduced_defects"]["P1-02_gen0_overlap_and_head_order"]["excluding_gen0"]
+    n00_base = json.loads(
+        (ROOT / "docs/research/quartz_origin174/baseline.json").read_text()
+    )
+    ex0 = n00_base["reproduced_defects"]["P1-02_gen0_overlap_and_head_order"][
+        "excluding_gen0"
+    ]
     ckpts = {
         "ckpt_combo171_gen0": (CKPT_COMBO171, ex0["gen0"]),
-        "gen2_173_mean_s1731": (Q173_RUN / "fit173_gen2_s1731_mean.pt", ex0["gen2_mean"]),
-        "gen2_173_spread_s1731": (Q173_RUN / "fit173_gen2_s1731_spread.pt", ex0["gen2_spread"]),
+        "gen2_173_mean_s1731": (
+            Q173_RUN / "fit173_gen2_s1731_mean.pt",
+            ex0["gen2_mean"],
+        ),
+        "gen2_173_spread_s1731": (
+            Q173_RUN / "fit173_gen2_s1731_spread.pt",
+            ex0["gen2_spread"],
+        ),
         "gen2_173_matched_mean_s1731": (
             Q173_RUN / "fit173_gen2_s1731_matched_mean.pt",
             ex0["gen2_matched_mean"],
@@ -349,7 +403,9 @@ def benchmark_existing_checkpoints_serving() -> dict[str, Any]:
             lane_lat = {}
             for lane in ("chess", "gomoku15_omok", "go9_cn"):
                 items = held(lane)
-                worker = make_worker173(net, lane, items[0], batch_tiers=DEFAULT_BATCH_TIERS_173)
+                worker = make_worker173(
+                    net, lane, items[0], batch_tiers=DEFAULT_BATCH_TIERS_173
+                )
                 b_ms = {}
                 for B in (1, 12, 48):
                     rows = [items[i % len(items)] for i in range(B)]
@@ -387,17 +443,29 @@ def evaluate_exploratory_wide169_othello_check() -> dict[str, Any]:
         for idx, lane in enumerate(("othello6", "othello8")):
             obs = OLD166 / "exp_b_observers166" / "obs_lofgo_no_othello_plastic_ctm.bin"
             items = held(lane)
-            worker = make_worker173(net, lane, items[0], batch_tiers=DEFAULT_BATCH_TIERS_173)
+            worker = make_worker173(
+                net, lane, items[0], batch_tiers=DEFAULT_BATCH_TIERS_173
+            )
             max_p = 40 if lane == "othello6" else 68
             with tempfile.TemporaryDirectory(dir="/tmp") as td:
                 sock = str(Path(td) / f"eval_c06_wide_{lane}.sock")
                 gc.collect()
                 gc.disable()
                 gpu_srv = SocketGpuServer174(
-                    worker, sock, key, wide_sha, bin_in=True, bin_out=True, vectorized=True
+                    worker,
+                    sock,
+                    key,
+                    wide_sha,
+                    bin_in=True,
+                    bin_out=True,
+                    vectorized=True,
                 )
                 gpu_spec = f"bin_io_fast_unix:{sock}"
-                env = {"Q170_CACHE_FAST": "1", "QUARTZ174_REQUIRE_EVALUATOR": "1", "QUARTZ173_PROD": "1"}
+                env = {
+                    "Q170_CACHE_FAST": "1",
+                    "QUARTZ174_REQUIRE_EVALUATOR": "1",
+                    "QUARTZ173_PROD": "1",
+                }
                 srv_a = PersistentServer174(BIN, env=env)
                 srv_b = PersistentServer174(BIN, env=env)
                 try:
@@ -476,7 +544,11 @@ def evaluate_exploratory_wide169_othello_check() -> dict[str, Any]:
             )
     del net
     torch.cuda.empty_cache()
-    return {"checkpoint_sha256": wide_sha, "exploratory_seed_base": EXPLORATORY_MUTATION_SEED + 7000, "lanes": out}
+    return {
+        "checkpoint_sha256": wide_sha,
+        "exploratory_seed_base": EXPLORATORY_MUTATION_SEED + 7000,
+        "lanes": out,
+    }
 
 
 def main():
@@ -524,7 +596,11 @@ def main():
     observer_manifest = {}
     for fam in sorted(set(FAMILY.values())):
         op = OLD166 / "exp_b_observers166" / f"obs_lofgo_no_{fam}_plastic_ctm.bin"
-        observer_manifest[fam] = {"path": str(op), "sha256": digest(op), "size_bytes": op.stat().st_size}
+        observer_manifest[fam] = {
+            "path": str(op),
+            "sha256": digest(op),
+            "size_bytes": op.stat().st_size,
+        }
 
     report = {
         "schema": "origin174_candidate_c06/v1",

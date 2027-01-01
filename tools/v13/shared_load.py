@@ -9,6 +9,7 @@ Components:
    - Scheduled on absolute 4ms ticks; skips late ticks without backlog buildup and records misses.
    - Target >=95% scheduled burst issue rate during each shared confirmation round.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -43,7 +44,18 @@ def _cpu_worker(core_id: int, stop_ev, stats_queue) -> None:
         iters += 50000
     wall_s = max(1e-9, time.monotonic() - t0_wall)
     cpu_s = time.process_time() - t0_cpu
-    stats_queue.put({"kind": "cpu", "core": core_id, "physical": physical, "pid": os.getpid(), "wall_s": wall_s, "cpu_s": cpu_s, "duty": cpu_s / wall_s, "iters": iters})
+    stats_queue.put(
+        {
+            "kind": "cpu",
+            "core": core_id,
+            "physical": physical,
+            "pid": os.getpid(),
+            "wall_s": wall_s,
+            "cpu_s": cpu_s,
+            "duty": cpu_s / wall_s,
+            "iters": iters,
+        }
+    )
     stats_queue.close()
     stats_queue.join_thread()
     sys.stdout.flush()
@@ -51,7 +63,17 @@ def _cpu_worker(core_id: int, stop_ev, stats_queue) -> None:
     os._exit(0)
 
 
-def _gpu_worker(stop_ev, ready_ev, stats_queue, *, n: int = 1024, period_ms: float = 4.0, burst_target_ms: float = 1.0, calibrate_s: float = 30.0, fixed_burst_k: int | None = None) -> None:
+def _gpu_worker(
+    stop_ev,
+    ready_ev,
+    stats_queue,
+    *,
+    n: int = 1024,
+    period_ms: float = 4.0,
+    burst_target_ms: float = 1.0,
+    calibrate_s: float = 30.0,
+    fixed_burst_k: int | None = None,
+) -> None:
     os.sched_setaffinity(0, {9})
     import torch
 
@@ -90,7 +112,11 @@ def _gpu_worker(stop_ev, ready_ev, stats_queue, *, n: int = 1024, period_ms: flo
         durs.sort()
         med_ms = durs[len(durs) // 2]
         k_burst = max(1, int(round(burst_target_ms / max(0.05, med_ms))))
-        cal_ms = {"single_mm_median_ms": med_ms, "k_burst": k_burst, "samples": len(durs)}
+        cal_ms = {
+            "single_mm_median_ms": med_ms,
+            "k_burst": k_burst,
+            "samples": len(durs),
+        }
 
     period_ns = int(period_ms * 1_000_000)
     epoch = t_next = time.monotonic_ns()
@@ -128,23 +154,28 @@ def _gpu_worker(stop_ev, ready_ev, stats_queue, *, n: int = 1024, period_ms: flo
 
     wall_s = max(1e-9, time.monotonic() - t0_wall)
     lateness_ns.sort()
-    stats_queue.put({
-        "kind": "gpu",
-        "n": n,
-        "scratch_mib": scratch_mib,
-        "k_burst": k_burst,
-        "period_ms": period_ms,
-        "tf32": False,
-        "calibration": cal_ms,
-        "wall_s": wall_s,
-        "epoch_ns": epoch, "missing_ranges": missing_ranges,
-        "scheduled": scheduled,
-        "issued": issued,
-        "missed": missed,
-        "issue_rate": issued / max(1, scheduled),
-        "lateness_p95_ms": (lateness_ns[int(0.95 * (len(lateness_ns) - 1))] / 1e6) if lateness_ns else 0.0,
-        "lateness_max_ms": (lateness_ns[-1] / 1e6) if lateness_ns else 0.0,
-    })
+    stats_queue.put(
+        {
+            "kind": "gpu",
+            "n": n,
+            "scratch_mib": scratch_mib,
+            "k_burst": k_burst,
+            "period_ms": period_ms,
+            "tf32": False,
+            "calibration": cal_ms,
+            "wall_s": wall_s,
+            "epoch_ns": epoch,
+            "missing_ranges": missing_ranges,
+            "scheduled": scheduled,
+            "issued": issued,
+            "missed": missed,
+            "issue_rate": issued / max(1, scheduled),
+            "lateness_p95_ms": (lateness_ns[int(0.95 * (len(lateness_ns) - 1))] / 1e6)
+            if lateness_ns
+            else 0.0,
+            "lateness_max_ms": (lateness_ns[-1] / 1e6) if lateness_ns else 0.0,
+        }
+    )
     torch.cuda.synchronize()
     stats_queue.close()
     stats_queue.join_thread()
@@ -158,7 +189,11 @@ def calibrate_only(calibrate_s: float = 30.0) -> dict:
     stop_ev = ctx.Event()
     ready_ev = ctx.Event()
     q = ctx.Queue()
-    p = ctx.Process(target=_gpu_worker, args=(stop_ev, ready_ev, q), kwargs={"calibrate_s": calibrate_s})
+    p = ctx.Process(
+        target=_gpu_worker,
+        args=(stop_ev, ready_ev, q),
+        kwargs={"calibrate_s": calibrate_s},
+    )
     p.start()
     ready_ev.wait(timeout=calibrate_s + 30.0)
     time.sleep(2.0)
@@ -171,9 +206,13 @@ def calibrate_only(calibrate_s: float = 30.0) -> dict:
     return res
 
 
-def run_shared_load_daemon(cores: tuple[int, int], k_burst: int, out_json: Path, ready_flag: Path) -> int:
+def run_shared_load_daemon(
+    cores: tuple[int, int], k_burst: int, out_json: Path, ready_flag: Path
+) -> int:
     if ready_flag.exists() or out_json.exists() or cores[0] == cores[1] or k_burst <= 0:
-        raise ValueError("shared load requires fresh output, two cores and a positive burst")
+        raise ValueError(
+            "shared load requires fresh output, two cores and a positive burst"
+        )
     ctx = mp.get_context("spawn")
     stop_ev = ctx.Event()
     ready_ev = ctx.Event()
@@ -187,10 +226,16 @@ def run_shared_load_daemon(cores: tuple[int, int], k_burst: int, out_json: Path,
 
     p_c0 = ctx.Process(target=_cpu_worker, args=(cores[0], stop_ev, q))
     p_c1 = ctx.Process(target=_cpu_worker, args=(cores[1], stop_ev, q))
-    p_g = ctx.Process(target=_gpu_worker, args=(stop_ev, ready_ev, q), kwargs={"fixed_burst_k": k_burst})
+    p_g = ctx.Process(
+        target=_gpu_worker,
+        args=(stop_ev, ready_ev, q),
+        kwargs={"fixed_burst_k": k_burst},
+    )
     for p in (p_c0, p_c1, p_g):
         p.start()
-    if not ready_ev.wait(timeout=30.0) or not all(p.is_alive() for p in (p_c0, p_c1, p_g)):
+    if not ready_ev.wait(timeout=30.0) or not all(
+        p.is_alive() for p in (p_c0, p_c1, p_g)
+    ):
         stop_ev.set()
     else:
         tmp = ready_flag.with_suffix(".starting")
@@ -208,8 +253,18 @@ def run_shared_load_daemon(cores: tuple[int, int], k_burst: int, out_json: Path,
             break
     gpu_s = next((s for s in stats if s["kind"] == "gpu"), None)
     cpu_s = [s for s in stats if s["kind"] == "cpu"]
-    ok = bool(gpu_s and gpu_s["issue_rate"] >= 0.95 and len({tuple(c["physical"]) for c in cpu_s}) == 2 and all(c["duty"] >= 0.90 for c in cpu_s))
-    out_json.write_text(json.dumps({"contract_ok": ok, "gpu": gpu_s, "cpu": cpu_s, "cpus": cpu_s}, indent=2) + "\n")
+    ok = bool(
+        gpu_s
+        and gpu_s["issue_rate"] >= 0.95
+        and len({tuple(c["physical"]) for c in cpu_s}) == 2
+        and all(c["duty"] >= 0.90 for c in cpu_s)
+    )
+    out_json.write_text(
+        json.dumps(
+            {"contract_ok": ok, "gpu": gpu_s, "cpu": cpu_s, "cpus": cpu_s}, indent=2
+        )
+        + "\n"
+    )
     for p in (p_c0, p_c1, p_g):
         p.join(timeout=10.0)
         if p.is_alive():
@@ -235,7 +290,9 @@ def main() -> int:
         args.out.write_text(json.dumps(res, indent=2) + "\n")
         print(json.dumps(res, indent=2))
         return 0
-    return run_shared_load_daemon((args.cores[0], args.cores[1]), args.k_burst, args.out, args.ready)
+    return run_shared_load_daemon(
+        (args.cores[0], args.cores[1]), args.k_burst, args.out, args.ready
+    )
 
 
 if __name__ == "__main__":

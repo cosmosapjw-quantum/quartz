@@ -7,6 +7,7 @@ accumulated in FP32, slot-permutation invariant, O(Kd) time/memory, exact matche
 with `matched_mean` (`delta: Linear(WIDTH, WIDTH, bias=False)` initialized to 0).
 Mathematical spectral norm bound: ||h||_2 <= ||mu||_2 (MathHarness SOS C9a5f1214dc).
 """
+
 from __future__ import annotations
 
 import sys
@@ -110,7 +111,9 @@ class ReaderV13(nn.Module):
         self.cov_eps = cov_eps
 
         se_mode = "local_mod" if use_se else "none"
-        self.core = Q.QcnRtNet("qcn_rt_direct_se", d=width, K=k_slots, n_layers=n_layers, se_mode=se_mode)
+        self.core = Q.QcnRtNet(
+            "qcn_rt_direct_se", d=width, K=k_slots, n_layers=n_layers, se_mode=se_mode
+        )
         self.core.stem = Lattice(width)
         self.core.tr = Router(self.core.tr, use_transformer)
         self.delta = nn.Linear(width, width, bias=False)

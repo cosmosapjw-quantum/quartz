@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """C10: compile compact figure plotting data (FIGDATA165.json) for all five Origin165 figures."""
+
 import json
 
 import common165 as C
@@ -79,7 +80,11 @@ def main():
         v5eb_N32=tm["ratios"]["v5eb_process_N32"]["ratio"],
         v5eb_N128=tm["ratios"]["v5eb_process_N128"]["ratio"],
         large12_N128=[
-            dict(lane=l, reuse=tm["per_lane"][l]["ratio_reuse_process_N128"], v5eb=tm["per_lane"][l]["ratio_v5eb_process_N128"])
+            dict(
+                lane=l,
+                reuse=tm["per_lane"][l]["ratio_reuse_process_N128"],
+                v5eb=tm["per_lane"][l]["ratio_v5eb_process_N128"],
+            )
             for l in E.LARGE12
         ],
         abinitio_speed=ab_sp["lanes"],
@@ -95,10 +100,18 @@ def main():
     fig4 = dict(
         per_lane_23={
             l: dict(
-                v5eb=g["panels"]["V5eb_rep16_165_vs_V2_frozen32_23"]["per_lane"][l]["score"],
-                v5eb_fail=g["panels"]["V5eb_rep16_165_vs_V2_frozen32_23"]["per_lane"][l]["g6_lane_fail"],
-                v2eb=g["panels"]["V2eb_rep16_165_vs_V2_rep16_165_23"]["per_lane"][l]["score"],
-                v2eb_fail=g["panels"]["V2eb_rep16_165_vs_V2_rep16_165_23"]["per_lane"][l]["g6_lane_fail"],
+                v5eb=g["panels"]["V5eb_rep16_165_vs_V2_frozen32_23"]["per_lane"][l][
+                    "score"
+                ],
+                v5eb_fail=g["panels"]["V5eb_rep16_165_vs_V2_frozen32_23"]["per_lane"][
+                    l
+                ]["g6_lane_fail"],
+                v2eb=g["panels"]["V2eb_rep16_165_vs_V2_rep16_165_23"]["per_lane"][l][
+                    "score"
+                ],
+                v2eb_fail=g["panels"]["V2eb_rep16_165_vs_V2_rep16_165_23"]["per_lane"][
+                    l
+                ]["g6_lane_fail"],
             )
             for l in E.lanes()
         },
@@ -106,10 +119,18 @@ def main():
         macro_v2eb_23=g["panels"]["V2eb_rep16_165_vs_V2_rep16_165_23"]["score"],
         abinitio_matches={
             l: dict(
-                w8_vs_g0=g["panels"]["AbInitio_w8_G3_vs_Gen0_w8"]["per_lane"][l]["score"],
-                w16_vs_g0=g["panels"]["AbInitio_w16_G3_vs_Gen0_w16"]["per_lane"][l]["score"],
-                w8_vs_w32=g["panels"]["AbInitio_w8_G3_V5eb_vs_V2_frozen32"]["per_lane"][l]["score"],
-                w16_vs_w32=g["panels"]["AbInitio_w16_G3_V5eb_vs_V2_frozen32"]["per_lane"][l]["score"],
+                w8_vs_g0=g["panels"]["AbInitio_w8_G3_vs_Gen0_w8"]["per_lane"][l][
+                    "score"
+                ],
+                w16_vs_g0=g["panels"]["AbInitio_w16_G3_vs_Gen0_w16"]["per_lane"][l][
+                    "score"
+                ],
+                w8_vs_w32=g["panels"]["AbInitio_w8_G3_V5eb_vs_V2_frozen32"]["per_lane"][
+                    l
+                ]["score"],
+                w16_vs_w32=g["panels"]["AbInitio_w16_G3_V5eb_vs_V2_frozen32"][
+                    "per_lane"
+                ][l]["score"],
             )
             for l in E.ABINITIO8_165
         },
@@ -119,23 +140,34 @@ def main():
             w8_w32=g["panels"]["AbInitio_w8_G3_V5eb_vs_V2_frozen32"]["score"],
             w16_w32=g["panels"]["AbInitio_w16_G3_V5eb_vs_V2_frozen32"]["score"],
         ),
-        deploy_levels={s: dict(level=v["level"], blockers=v["blockers"]) for s, v in dep["subjects"].items()},
+        deploy_levels={
+            s: dict(level=v["level"], blockers=v["blockers"])
+            for s, v in dep["subjects"].items()
+        },
     )
 
     # Fig 5: Segregated 8-engine matches + 15-prediction audit + R09 convergence & MathHarness165
     fig5 = dict(
         external_matches={
             k: dict(
-                engine=v["engine"], lane=v["lane"],
-                v2=v["V2_frozen"]["score"], v5eb=v["V5eb_rep165"]["score"],
+                engine=v["engine"],
+                lane=v["lane"],
+                v2=v["V2_frozen"]["score"],
+                v5eb=v["V5eb_rep165"]["score"],
                 ab16=v["AbInitio_w16_G3"]["score"] if "AbInitio_w16_G3" in v else None,
             )
             for k, v in ext_g["matches"].items()
         },
         external_agg=ext_g["aggregate"],
         predictions_counts=pred["counts"],
-        predictions_by_id={k: dict(verdict=v["verdict"], stage=v["stage"], topic=v["topic"]) for k, v in pred["predictions"].items()},
-        convergence_lines={k: dict(previous=v.get("previous"), verdict=v["verdict"]) for k, v in conv["lines"].items()},
+        predictions_by_id={
+            k: dict(verdict=v["verdict"], stage=v["stage"], topic=v["topic"])
+            for k, v in pred["predictions"].items()
+        },
+        convergence_lines={
+            k: dict(previous=v.get("previous"), verdict=v["verdict"])
+            for k, v in conv["lines"].items()
+        },
         round_verdict=conv["round_verdict"],
         judgments=judg,
     )
@@ -150,7 +182,14 @@ def main():
         producer_sha256=C.sha(__file__),
     )
     C.write(C.D / "FIGDATA165.json", out)
-    print("FIGDATA165 written", len(fig1), "CN2 lanes,", len(judg), "judgments", flush=True)
+    print(
+        "FIGDATA165 written",
+        len(fig1),
+        "CN2 lanes,",
+        len(judg),
+        "judgments",
+        flush=True,
+    )
 
 
 if __name__ == "__main__":

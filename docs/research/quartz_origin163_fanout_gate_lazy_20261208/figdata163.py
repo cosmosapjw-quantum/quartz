@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """C10: compile compact figure plotting data (FIGDATA163.json) for all five Origin163 figures."""
+
 import json
 
 import common163 as C
@@ -24,19 +25,21 @@ def main():
         d = ev["repair8"][l]
         g_rep = g["panels"]["V4_rep_vs_V2_frozen32_repair8"]["per_lane"][l]
         g_fz = g["panels"]["V4_frozen_vs_V2_frozen32"]["per_lane"][l]
-        fig1.append(dict(
-            lane=l,
-            frozen_fanout_N32=d["frozen_fanout_N32"],
-            repaired_fanout_N32=d["repaired_fanout_N32"],
-            frozen_ref_diff_N32=d["diff_hyb_N32"],
-            own_ref_diag_diff_N32=own[l]["diff_N32"] if l in own else None,
-            v4_rep_game_score=g_rep["score"],
-            v4_rep_game_completed=g_rep["completed"],
-            v4_frozen_game_score=g_fz["score"],
-            v4_frozen_game_completed=g_fz["completed"],
-            frozen_pass_top1=d["frozen_pass_top1"],
-            repaired_pass_top1=d["repaired_pass_top1"],
-        ))
+        fig1.append(
+            dict(
+                lane=l,
+                frozen_fanout_N32=d["frozen_fanout_N32"],
+                repaired_fanout_N32=d["repaired_fanout_N32"],
+                frozen_ref_diff_N32=d["diff_hyb_N32"],
+                own_ref_diag_diff_N32=own[l]["diff_N32"] if l in own else None,
+                v4_rep_game_score=g_rep["score"],
+                v4_rep_game_completed=g_rep["completed"],
+                v4_frozen_game_score=g_fz["score"],
+                v4_frozen_game_completed=g_fz["completed"],
+                frozen_pass_top1=d["frozen_pass_top1"],
+                repaired_pass_top1=d["repaired_pass_top1"],
+            )
+        )
 
     # Fig 2: Timing ablation (LARGE12 N=128 per-lane + 6-family macro N=32/N=128 + G4 overshoots)
     fig2_large12 = [
@@ -51,8 +54,10 @@ def main():
     ]
     fig2_macro = {
         k: dict(
-            N32=tm["ratios"][f"{k}_N32"]["ratio"], N32_ci=tm["ratios"][f"{k}_N32"]["ci95"],
-            N128=tm["ratios"][f"{k}_N128"]["ratio"], N128_ci=tm["ratios"][f"{k}_N128"]["ci95"],
+            N32=tm["ratios"][f"{k}_N32"]["ratio"],
+            N32_ci=tm["ratios"][f"{k}_N32"]["ci95"],
+            N128=tm["ratios"][f"{k}_N128"]["ratio"],
+            N128_ci=tm["ratios"][f"{k}_N128"]["ci95"],
             large12_N128=tm["subsets"][k]["N128"]["large12_geomean"],
             small11_N32=tm["subsets"][k]["N32"]["small11_geomean"],
             small11_N128=tm["subsets"][k]["N128"]["small11_geomean"],
@@ -62,38 +67,63 @@ def main():
 
     # Fig 3: Post-repair rules (6 families hybrid vs last, Item 4 q vs prior by family) + B=20,000 stability
     fig3 = dict(
-        hybrid_vs_last_N32_families=ev["rules_repaired23"]["hybrid_vs_last_N32"]["families"],
-        hybrid_vs_last_N128_families=ev["rules_repaired23"]["hybrid_vs_last_N128"]["families"],
-        item4_by_family_N32=ev["item4_q_vs_prior_repaired23"]["conditional_by_family_N32"],
-        item4_uncond_N32=ev["item4_q_vs_prior_repaired23"]["unconditional_top1_contribution_N32"]["families"],
+        hybrid_vs_last_N32_families=ev["rules_repaired23"]["hybrid_vs_last_N32"][
+            "families"
+        ],
+        hybrid_vs_last_N128_families=ev["rules_repaired23"]["hybrid_vs_last_N128"][
+            "families"
+        ],
+        item4_by_family_N32=ev["item4_q_vs_prior_repaired23"][
+            "conditional_by_family_N32"
+        ],
+        item4_uncond_N32=ev["item4_q_vs_prior_repaired23"][
+            "unconditional_top1_contribution_N32"
+        ]["families"],
         selection_summary=sel["summary"],
     )
 
     # Fig 4: Low-load games across all panels + Go13 pass shares + per-lane V4_rep scores + gate levels
     fig4 = dict(
         panels={
-            k: dict(score=v["score"], ci95=v["ci95"], max_entry=v["max_baseline_entry_ratio"],
-                    failures=v["g6_per_lane_failures"])
+            k: dict(
+                score=v["score"],
+                ci95=v["ci95"],
+                max_entry=v["max_baseline_entry_ratio"],
+                failures=v["g6_per_lane_failures"],
+            )
             for k, v in g["panels"].items()
         },
         v4_rep_23_per_lane={
-            l: dict(score=v["score"], ci95=v["ci95"], wu95=v["wilson_u95"],
-                    completed=v["completed"], fail=v["g6_lane_fail"],
-                    repaired=(l in E.REPAIR8), base_entry=v["baseline_entry_ratio"])
+            l: dict(
+                score=v["score"],
+                ci95=v["ci95"],
+                wu95=v["wilson_u95"],
+                completed=v["completed"],
+                fail=v["g6_lane_fail"],
+                repaired=(l in E.REPAIR8),
+                base_entry=v["baseline_entry_ratio"],
+            )
             for l, v in g["panels"]["V4_rep_vs_V2_frozen32_23"]["per_lane"].items()
         },
         go13_pass=g["p1c_go13_pass"],
-        deploy_levels={s: dict(level=v["level"], blockers=v["blockers"]) for s, v in dep["subjects"].items()},
+        deploy_levels={
+            s: dict(level=v["level"], blockers=v["blockers"])
+            for s, v in dep["subjects"].items()
+        },
     )
 
     # Fig 5: Stage judgments (R01-C10) + R09 convergence + prediction summary
     fig5 = dict(
         judgments=judg,
         predictions_counts=pred["counts"],
-        predictions_by_id={k: dict(verdict=v["verdict"], line=v["line"], stage=v["stage"])
-                           for k, v in pred["predictions"].items()},
-        convergence_lines={k: dict(previous=v.get("previous"), verdict=v["verdict"])
-                           for k, v in conv["lines"].items()},
+        predictions_by_id={
+            k: dict(verdict=v["verdict"], line=v["line"], stage=v["stage"])
+            for k, v in pred["predictions"].items()
+        },
+        convergence_lines={
+            k: dict(previous=v.get("previous"), verdict=v["verdict"])
+            for k, v in conv["lines"].items()
+        },
         round_verdict=conv["round_verdict"],
     )
 
@@ -107,7 +137,14 @@ def main():
         producer_sha256=C.sha(__file__),
     )
     C.write(C.D / "FIGDATA163.json", out)
-    print("FIGDATA163 written", len(fig1), "repair lanes,", len(judg), "judgments", flush=True)
+    print(
+        "FIGDATA163 written",
+        len(fig1),
+        "repair lanes,",
+        len(judg),
+        "judgments",
+        flush=True,
+    )
 
 
 if __name__ == "__main__":

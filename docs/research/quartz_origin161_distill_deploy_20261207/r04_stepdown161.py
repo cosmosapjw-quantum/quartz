@@ -11,14 +11,18 @@ budget is (1 + #{replicates >= delta}) / (B + 1) and the width p-value is the la
 The selected width is the smallest rejected width (32 if none). Validation: the selected width's test
 upper bounds at both budgets are <= delta.
 """
+
 import json
 import sys
 from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, "/home/cosmosapjw/quantum/research/quartz_origin160_complete_cost_20261207/docs/research/quartz_origin160_complete_cost_20261207")
-import analysis160 as A                       # read-only use of the Origin160 estimator
+sys.path.insert(
+    0,
+    "/home/cosmosapjw/quantum/research/quartz_origin160_complete_cost_20261207/docs/research/quartz_origin160_complete_cost_20261207",
+)
+import analysis160 as A  # read-only use of the Origin160 estimator
 import engine161 as E
 
 ALPHA, DELTA, ORDER = 0.05, 0.010, (16, 8, 4, 2)
@@ -28,11 +32,15 @@ def lane_pvalues(lane):
     meta = A.read(A.OUT / "frontier" / "r4096" / f"{lane}.json")
     a = np.load(A.OUT / "frontier" / "r4096" / f"{lane}.npz")
     names = meta["models"]
-    boots = {"cal": A.Boot(meta["calibration_games"], "frontier:cal:" + lane),
-             "test": A.Boot(meta["test_games"], "frontier:test:" + lane)}
+    boots = {
+        "cal": A.Boot(meta["calibration_games"], "frontier:cal:" + lane),
+        "test": A.Boot(meta["test_games"], "frontier:test:" + lane),
+    }
+
     def per_root(split, h, j):
         idx = [names.index(f"w{h}_F_r4096_es_s{s}") for s in A.SEEDS]
         return a[f"{split}__regret_typed"][idx, j, :].mean(0)
+
     out = {}
     for split in ("cal", "test"):
         for h in ORDER:
@@ -74,17 +82,39 @@ def main():
         f = fixed(p_cal)
         hsel, rejected = holm(p_cal)
         valid = lambda h: h == 32 or pv[("test", h)]["upper"] <= DELTA
-        rows[lane] = dict(p_cal={str(h): p_cal[h] for h in ORDER}, fixed=f, holm=hsel, holm_rejected=rejected,
-                          fixed_valid=bool(valid(f)), holm_valid=bool(valid(hsel)),
-                          test_upper={str(h): pv[("test", h)]["upper"] for h in ORDER})
+        rows[lane] = dict(
+            p_cal={str(h): p_cal[h] for h in ORDER},
+            fixed=f,
+            holm=hsel,
+            holm_rejected=rejected,
+            fixed_valid=bool(valid(f)),
+            holm_valid=bool(valid(hsel)),
+            test_upper={str(h): pv[("test", h)]["upper"] for h in ORDER},
+        )
     summary = {}
     for proc in ("fixed", "holm"):
         smaller = [l for l, r in rows.items() if r[proc] < 32]
-        summary[proc] = dict(lanes_smaller=len(smaller), validated=sum(rows[l][f"{proc}_valid"] for l in smaller),
-                             counts={str(h): sum(r[proc] == h for r in rows.values()) for h in (2, 4, 8, 16, 32)})
-    differ = {l: (r["fixed"], r["holm"]) for l, r in rows.items() if r["fixed"] != r["holm"]}
-    value = dict(schema="origin161_stepdown_reanalysis/v1", alpha=ALPHA, delta=DELTA, order=list(ORDER),
-                 summary=summary, lanes_where_procedures_differ=differ, per_lane=rows, producer_sha256=E.sha(__file__))
+        summary[proc] = dict(
+            lanes_smaller=len(smaller),
+            validated=sum(rows[l][f"{proc}_valid"] for l in smaller),
+            counts={
+                str(h): sum(r[proc] == h for r in rows.values())
+                for h in (2, 4, 8, 16, 32)
+            },
+        )
+    differ = {
+        l: (r["fixed"], r["holm"]) for l, r in rows.items() if r["fixed"] != r["holm"]
+    }
+    value = dict(
+        schema="origin161_stepdown_reanalysis/v1",
+        alpha=ALPHA,
+        delta=DELTA,
+        order=list(ORDER),
+        summary=summary,
+        lanes_where_procedures_differ=differ,
+        per_lane=rows,
+        producer_sha256=E.sha(__file__),
+    )
     E.write(E.RUN / "theory161" / "STEPDOWN161.json", value)
     print("STEPDOWN161", json.dumps(dict(summary=summary, differ=differ)))
 

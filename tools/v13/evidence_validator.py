@@ -6,6 +6,7 @@ Rejects:
 - time inversions, missing costs, split leakage, stale/wrong visit_probs
 - invalid E_score / E_tail bounds or exact tie passed as strict inequality
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -16,7 +17,9 @@ from fractions import Fraction as F
 from pathlib import Path
 from typing import Any
 
-PLAN_DIR = Path(__file__).resolve().parents[2] / "docs/superpowers/plans/quartz-v1.3-20261220"
+PLAN_DIR = (
+    Path(__file__).resolve().parents[2] / "docs/superpowers/plans/quartz-v1.3-20261220"
+)
 if str(PLAN_DIR) not in sys.path:
     sys.path.insert(0, str(PLAN_DIR))
 import reference_math as rm  # noqa: E402
@@ -34,7 +37,9 @@ def strict_int(v: Any, name: str) -> int:
 
 def strict_num(v: Any, name: str) -> float:
     if type(v) not in (int, float):
-        raise EvidenceError(f"{name}: expected number (not bool), got {type(v).__name__}")
+        raise EvidenceError(
+            f"{name}: expected number (not bool), got {type(v).__name__}"
+        )
     f = float(v)
     if not math.isfinite(f):
         raise EvidenceError(f"{name}: non-finite value {v}")
@@ -56,8 +61,22 @@ def load_strict_json(raw: bytes | str) -> Any:
     return json.loads(raw, object_pairs_hook=_no_dup, parse_constant=_no_const)
 
 
-def validate_move_record(rec: dict[str, Any], expected_eval_sha: str | None = None, expected_obs_sha: str | None = None, require_visit_probs: bool = True) -> None:
-    for req_key in ("key", "side", "lane", "rtt_ns", "response", "binary_sha256", "evaluator_sha256", "observer_sha256"):
+def validate_move_record(
+    rec: dict[str, Any],
+    expected_eval_sha: str | None = None,
+    expected_obs_sha: str | None = None,
+    require_visit_probs: bool = True,
+) -> None:
+    for req_key in (
+        "key",
+        "side",
+        "lane",
+        "rtt_ns",
+        "response",
+        "binary_sha256",
+        "evaluator_sha256",
+        "observer_sha256",
+    ):
         if req_key not in rec:
             raise EvidenceError(f"missing move field: {req_key}")
     rtt = strict_int(rec["rtt_ns"], "rtt_ns")
@@ -76,12 +95,19 @@ def validate_move_record(rec: dict[str, Any], expected_eval_sha: str | None = No
             raise EvidenceError(f"time inversion: t_recv {tr} < t_send {ts}")
     # Evaluator & observer SHA check
     if expected_eval_sha is not None and rec["evaluator_sha256"] != expected_eval_sha:
-        raise EvidenceError(f"evaluator SHA mismatch: {rec['evaluator_sha256']} != {expected_eval_sha}")
+        raise EvidenceError(
+            f"evaluator SHA mismatch: {rec['evaluator_sha256']} != {expected_eval_sha}"
+        )
     if expected_obs_sha is not None and rec["observer_sha256"] != expected_obs_sha:
-        raise EvidenceError(f"observer SHA mismatch: {rec['observer_sha256']} != {expected_obs_sha}")
+        raise EvidenceError(
+            f"observer SHA mismatch: {rec['observer_sha256']} != {expected_obs_sha}"
+        )
     if resp.get("evaluator_loaded") is not True:
         raise EvidenceError("evaluator_loaded must be strictly true")
-    if expected_eval_sha is not None and resp.get("evaluator_sha256") != expected_eval_sha:
+    if (
+        expected_eval_sha is not None
+        and resp.get("evaluator_sha256") != expected_eval_sha
+    ):
         raise EvidenceError("response evaluator_sha256 mismatch")
     # Cost fields must be present and finite
     for cost_k in ("sims_total", "blocks", "gpu_blocks"):
@@ -110,7 +136,11 @@ def validate_move_record(rec: dict[str, Any], expected_eval_sha: str | None = No
             raise EvidenceError(f"visit_probs sum {s} != 1.0")
 
 
-def validate_schedule_join(expected_ids: list[str], actual_records: list[dict[str, Any]], id_field: str = "game_id") -> None:
+def validate_schedule_join(
+    expected_ids: list[str],
+    actual_records: list[dict[str, Any]],
+    id_field: str = "game_id",
+) -> None:
     if not expected_ids:
         raise EvidenceError("empty expected schedule")
     exp_set = set(expected_ids)
@@ -128,7 +158,9 @@ def validate_schedule_join(expected_ids: list[str], actual_records: list[dict[st
         seen.add(gid)
     missing = exp_set - seen
     if missing:
-        raise EvidenceError(f"missing {len(missing)} scheduled records, e.g. {sorted(missing)[:5]}")
+        raise EvidenceError(
+            f"missing {len(missing)} scheduled records, e.g. {sorted(missing)[:5]}"
+        )
 
 
 def validate_terminal_games(games: list[dict[str, Any]]) -> None:
@@ -143,7 +175,9 @@ def validate_terminal_games(games: list[dict[str, Any]]) -> None:
             raise EvidenceError(f"operational max-ply cap hit: {g.get('game_id')}")
 
 
-def validate_split_disjoint(train_keys: set[Any], eval_keys: set[Any], label: str = "split") -> None:
+def validate_split_disjoint(
+    train_keys: set[Any], eval_keys: set[Any], label: str = "split"
+) -> None:
     overlap = train_keys & eval_keys
     if overlap:
         raise EvidenceError(f"{label} leakage: {len(overlap)} overlapping keys")
@@ -172,10 +206,20 @@ def evaluate_p8_stratum(
     lanes_out = {}
     all_lanes_ok = True
     expected_lanes = {
-        "tictactoe", "othello6", "othello8", "gravity_connect4",
-        "hex5", "chess", "gomoku7", "gomoku15_omok", "go9_cn",
+        "tictactoe",
+        "othello6",
+        "othello8",
+        "gravity_connect4",
+        "hex5",
+        "chess",
+        "gomoku7",
+        "gomoku15_omok",
+        "go9_cn",
     }
-    if set(lane_block_counts.keys()) != expected_lanes or set(lane_rtts_ns.keys()) != expected_lanes:
+    if (
+        set(lane_block_counts.keys()) != expected_lanes
+        or set(lane_rtts_ns.keys()) != expected_lanes
+    ):
         raise EvidenceError("must contain all 9 lanes exactly")
     for lane in sorted(expected_lanes):
         M = strict_int(lane_caps_M[lane], f"M[{lane}]")
@@ -184,7 +228,9 @@ def evaluate_p8_stratum(
         if not rtts or not pairs:
             raise EvidenceError(f"empty lane data: {lane}")
         if sum(n for n, _ in pairs) != len(rtts):
-            raise EvidenceError(f"lane {lane} count mismatch between blocks and RTT list")
+            raise EvidenceError(
+                f"lane {lane} count mismatch between blocks and RTT list"
+            )
         if sum(d for _, d in pairs) != sum(1 for x in rtts if x > 8_000_000):
             raise EvidenceError(f"lane {lane} exceedance count mismatch")
         U = rm.bound(pairs, k=k, M=M)

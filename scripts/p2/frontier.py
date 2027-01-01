@@ -10,6 +10,7 @@ of X with the one-sided lower bound, Elo.  Then
     bound exceeds Y's upper bound.
 Usage: frontier.py [--margin 0.05] FILE.jsonl ...
 """
+
 from __future__ import annotations
 
 import json
@@ -37,34 +38,56 @@ def main(argv):
         rows = load([f])
         refs.add(rows[0]["y"])
         s = summarize(rows, margin=margin)
-        pts.append({"arm": rows[0]["x"], "games": s["games"], "ratio": s["ratio_ec"],
-                    "ratio_ub95": s["ratio_ec_ub95_one_sided"], "score": s["score_x"],
-                    "score_ci95": s["score_x_ci95"], "score_lb95": s["score_x_lb95_one_sided"],
-                    "elo": elo(s["score_x"]), "ec_x": s["X_ec_per_move"], "ec_ref": s["Y_ec_per_move"]})
+        pts.append(
+            {
+                "arm": rows[0]["x"],
+                "games": s["games"],
+                "ratio": s["ratio_ec"],
+                "ratio_ub95": s["ratio_ec_ub95_one_sided"],
+                "score": s["score_x"],
+                "score_ci95": s["score_x_ci95"],
+                "score_lb95": s["score_x_lb95_one_sided"],
+                "elo": elo(s["score_x"]),
+                "ec_x": s["X_ec_per_move"],
+                "ec_ref": s["Y_ec_per_move"],
+            }
+        )
     assert len(refs) == 1, refs
     pts.sort(key=lambda p: p["ratio"])
     print(f"reference: {refs.pop()}  (non-inferiority bound {0.5 - margin:.2f})")
-    print("| arm | games | NN evals/move (ref) | ratio | ub95 | score [95% CI] | lb95 | Elo |")
+    print(
+        "| arm | games | NN evals/move (ref) | ratio | ub95 | score [95% CI] | lb95 | Elo |"
+    )
     print("|---|---|---|---|---|---|---|---|")
     for p in pts:
         lo, hi = p["score_ci95"]
-        print(f"| {p['arm']} | {p['games']} | {p['ec_x']:.1f} ({p['ec_ref']:.1f}) | {p['ratio']:.3f} | "
-              f"{p['ratio_ub95']:.3f} | {p['score']:.3f} [{lo:.3f}, {hi:.3f}] | {p['score_lb95']:.3f} | "
-              f"{p['elo']:+.0f} |")
+        print(
+            f"| {p['arm']} | {p['games']} | {p['ec_x']:.1f} ({p['ec_ref']:.1f}) | {p['ratio']:.3f} | "
+            f"{p['ratio_ub95']:.3f} | {p['score']:.3f} [{lo:.3f}, {hi:.3f}] | {p['score_lb95']:.3f} | "
+            f"{p['elo']:+.0f} |"
+        )
     ok = [p for p in pts if p["score_lb95"] > 0.5 - margin]
     if ok:
         best = min(ok, key=lambda p: p["ratio_ub95"])
-        print(f"\nequal-strength cost: cheapest non-inferior arm {best['arm']} at ratio {best['ratio']:.3f} "
-              f"(ub95 {best['ratio_ub95']:.3f})")
+        print(
+            f"\nequal-strength cost: cheapest non-inferior arm {best['arm']} at ratio {best['ratio']:.3f} "
+            f"(ub95 {best['ratio_ub95']:.3f})"
+        )
     dom = []
     for a in pts:
         for b in pts:
             if a is b:
                 continue
-            if a["ratio_ub95"] <= b["ratio"] and a["score_ci95"][0] > b["score_ci95"][1]:
+            if (
+                a["ratio_ub95"] <= b["ratio"]
+                and a["score_ci95"][0] > b["score_ci95"][1]
+            ):
                 dom.append(f"{a['arm']} dominates {b['arm']}")
     if dom:
-        print("dominance (cheaper or equal cost, score CI strictly above): " + "; ".join(dom))
+        print(
+            "dominance (cheaper or equal cost, score CI strictly above): "
+            + "; ".join(dom)
+        )
     json.dump(pts, sys.stderr, indent=1)
 
 

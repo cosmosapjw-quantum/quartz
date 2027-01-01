@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Origin165 C01: Contract, hardware, parent provenance, and read-only co-tenant preflight."""
+
 import json
 import os
 import subprocess
@@ -27,12 +28,15 @@ def main():
 
     # Check CUDA GPU via GPY
     gpu_raw = subprocess.check_output(
-        [GPY, "-c",
-         "import json, torch; "
-         "p=torch.cuda.get_device_properties(0); "
-         "free,tot=torch.cuda.mem_get_info(0); "
-         "print(json.dumps({'cuda': torch.cuda.is_available(), 'torch': torch.__version__, "
-         "'name': p.name, 'free_mib': round(free/1048576,1), 'total_mib': round(tot/1048576,1)}))"],
+        [
+            GPY,
+            "-c",
+            "import json, torch; "
+            "p=torch.cuda.get_device_properties(0); "
+            "free,tot=torch.cuda.mem_get_info(0); "
+            "print(json.dumps({'cuda': torch.cuda.is_available(), 'torch': torch.__version__, "
+            "'name': p.name, 'free_mib': round(free/1048576,1), 'total_mib': round(tot/1048576,1)}))",
+        ],
         text=True,
     )
     gpu_info = json.loads(gpu_raw)
@@ -75,8 +79,13 @@ def main():
         producer_sha256=E.sha(__file__),
     )
     E.write(E.RUN / "CONTRACT165.json", contract)
-    print("C01_PREFLIGHT_OK", gpu_info["name"], f"free_vram={gpu_info['free_mib']}MiB",
-          f"avail_ram={mem['MemAvailable']}MiB", f"load={contract['host_loadavg'][0]:.2f}")
+    print(
+        "C01_PREFLIGHT_OK",
+        gpu_info["name"],
+        f"free_vram={gpu_info['free_mib']}MiB",
+        f"avail_ram={mem['MemAvailable']}MiB",
+        f"load={contract['host_loadavg'][0]:.2f}",
+    )
 
 
 if __name__ == "__main__":

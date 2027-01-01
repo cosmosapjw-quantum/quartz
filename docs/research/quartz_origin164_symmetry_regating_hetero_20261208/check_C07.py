@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Independent verification of Origin164 C07 (CLS small-NN impact evaluation + B=20,000 Holm 32-seed stability)."""
+
 import json
 import sys
 
@@ -22,12 +23,30 @@ def main():
         problems.append("impact_lanes_mismatch")
 
     agg = imp["aggregate"]
-    ce_w8_ok = agg["repaired_evb_w8"]["mean_ce_vs_repaired_prior"] < agg["frozen_teacher_w8"]["mean_ce_vs_repaired_prior"]
-    ce_w16_ok = agg["repaired_evb_w16"]["mean_ce_vs_repaired_prior"] < agg["frozen_teacher_w16"]["mean_ce_vs_repaired_prior"]
-    bias_w8_ok = agg["repaired_evb_w8"]["mean_parity_bias_l1"] < agg["frozen_teacher_w8"]["mean_parity_bias_l1"]
-    bias_w16_ok = agg["repaired_evb_w16"]["mean_parity_bias_l1"] < agg["frozen_teacher_w16"]["mean_parity_bias_l1"]
-    fo_w8_ok = agg["repaired_evb_w8"]["mean_fanout_N32"] < agg["frozen_teacher_w8"]["mean_fanout_N32"]
-    fo_w16_ok = agg["repaired_evb_w16"]["mean_fanout_N32"] < agg["frozen_teacher_w16"]["mean_fanout_N32"]
+    ce_w8_ok = (
+        agg["repaired_evb_w8"]["mean_ce_vs_repaired_prior"]
+        < agg["frozen_teacher_w8"]["mean_ce_vs_repaired_prior"]
+    )
+    ce_w16_ok = (
+        agg["repaired_evb_w16"]["mean_ce_vs_repaired_prior"]
+        < agg["frozen_teacher_w16"]["mean_ce_vs_repaired_prior"]
+    )
+    bias_w8_ok = (
+        agg["repaired_evb_w8"]["mean_parity_bias_l1"]
+        < agg["frozen_teacher_w8"]["mean_parity_bias_l1"]
+    )
+    bias_w16_ok = (
+        agg["repaired_evb_w16"]["mean_parity_bias_l1"]
+        < agg["frozen_teacher_w16"]["mean_parity_bias_l1"]
+    )
+    fo_w8_ok = (
+        agg["repaired_evb_w8"]["mean_fanout_N32"]
+        < agg["frozen_teacher_w8"]["mean_fanout_N32"]
+    )
+    fo_w16_ok = (
+        agg["repaired_evb_w16"]["mean_fanout_N32"]
+        < agg["frozen_teacher_w16"]["mean_fanout_N32"]
+    )
 
     s_hyb_20k = sel["summary"]["hybrid"]["20000"]
     p5b = bool(
@@ -46,16 +65,26 @@ def main():
             bias_improved_both_widths=bool(bias_w8_ok and bias_w16_ok),
             fanout_improved_both_widths=bool(fo_w8_ok and fo_w16_ok),
         ),
-        predictions=dict(P5b=p5b, P5a_static_part=bool(ce_w8_ok and ce_w16_ok and bias_w8_ok and bias_w16_ok)),
+        predictions=dict(
+            P5b=p5b,
+            P5a_static_part=bool(ce_w8_ok and ce_w16_ok and bias_w8_ok and bias_w16_ok),
+        ),
         problems=problems,
         **{"pass": not problems},
     )
     C.write(C.RUN / "pending_stage_drafts" / "C07_CHECK.json", out)
-    print("C07_CHECK", json.dumps(dict(
-        passed=out["pass"], preds=out["predictions"],
-        impact_checks=out["impact_checks"],
-        hyb_20k=s_hyb_20k, problems=problems,
-    )))
+    print(
+        "C07_CHECK",
+        json.dumps(
+            dict(
+                passed=out["pass"],
+                preds=out["predictions"],
+                impact_checks=out["impact_checks"],
+                hyb_20k=s_hyb_20k,
+                problems=problems,
+            )
+        ),
+    )
     if not out["pass"]:
         sys.exit(2)
 

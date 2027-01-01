@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Origin165 C05 (R08 G5d): long-session multi-TypeId TT_REUSE server audit under QUARTZ165_V5_EB=1."""
+
 import gzip
 import json
 import time
@@ -43,7 +44,9 @@ def run_stress(arm, env, rounds):
             for lane in lanes:
                 row = roots_by_lane[lane][(rnd - 1) % 16]
                 native.open(lane, row["history"], features=False)
-                r = native.fixed(models_by_lane[lane], 32, E.seed("server_audit165", arm, rnd, lane))
+                r = native.fixed(
+                    models_by_lane[lane], 32, E.seed("server_audit165", arm, rnd, lane)
+                )
                 o164 = r["memory"].get("origin164") or {}
                 live = int(o164.get("tt_pool_live_bytes", 0))
                 if live > max_pool_bytes:
@@ -53,16 +56,22 @@ def run_stress(arm, env, rounds):
                 native.forget()
             if rnd in (1, 5, 10, 20, 40, 80, 120, 160, 200) or rnd == rounds:
                 rss, hwm = proc_mem_kib(native.p.pid)
-                trajectory.append(dict(
-                    round=rnd,
-                    queries=queries,
-                    vm_rss_mib=round(rss / 1024.0, 2),
-                    vm_hwm_mib=round(hwm / 1024.0, 2),
-                    pool_live_mib=round(int(last_stats.get("tt_pool_live_bytes", 0)) / (1024 * 1024), 3),
-                    pool_hits=int(last_stats.get("tt_pool_hits", 0)),
-                    pool_puts=int(last_stats.get("tt_pool_puts", 0)),
-                    pool_cap_evicts=int(last_stats.get("tt_pool_cap_evicts", 0)),
-                ))
+                trajectory.append(
+                    dict(
+                        round=rnd,
+                        queries=queries,
+                        vm_rss_mib=round(rss / 1024.0, 2),
+                        vm_hwm_mib=round(hwm / 1024.0, 2),
+                        pool_live_mib=round(
+                            int(last_stats.get("tt_pool_live_bytes", 0))
+                            / (1024 * 1024),
+                            3,
+                        ),
+                        pool_hits=int(last_stats.get("tt_pool_hits", 0)),
+                        pool_puts=int(last_stats.get("tt_pool_puts", 0)),
+                        pool_cap_evicts=int(last_stats.get("tt_pool_cap_evicts", 0)),
+                    )
+                )
     finally:
         life = native.close()
     r20 = next((x for x in trajectory if x["round"] == 20), trajectory[0])
@@ -76,7 +85,10 @@ def run_stress(arm, env, rounds):
         cpu_ns=life["cpu_ns"],
         max_pool_bytes=max_pool_bytes,
         max_pool_mib=round(max_pool_bytes / (1024 * 1024), 3),
-        cap_mib=round(int(last_stats.get("tt_pool_cap_bytes", 32 * 1024 * 1024)) / (1024 * 1024), 2),
+        cap_mib=round(
+            int(last_stats.get("tt_pool_cap_bytes", 32 * 1024 * 1024)) / (1024 * 1024),
+            2,
+        ),
         rss_round20_mib=r20["vm_rss_mib"],
         rss_final_mib=r_end["vm_rss_mib"],
         rss_drift_r20_to_end_mib=rss_drift_mib,
@@ -88,8 +100,18 @@ def run_stress(arm, env, rounds):
 
 def main():
     def run():
-        v5eb = run_stress("V5eb_200rounds", {"QUARTZ165_V5_EB": "1", "QUARTZ164_TT_PROFILE": "1"}, 200)
-        rb0 = run_stress("V5eb_rollback0_20rounds", {"QUARTZ165_V5_EB": "1", "QUARTZ163_TT_REUSE": "0", "QUARTZ164_TT_PROFILE": "1"}, 20)
+        v5eb = run_stress(
+            "V5eb_200rounds", {"QUARTZ165_V5_EB": "1", "QUARTZ164_TT_PROFILE": "1"}, 200
+        )
+        rb0 = run_stress(
+            "V5eb_rollback0_20rounds",
+            {
+                "QUARTZ165_V5_EB": "1",
+                "QUARTZ163_TT_REUSE": "0",
+                "QUARTZ164_TT_PROFILE": "1",
+            },
+            20,
+        )
         return v5eb, rb0
 
     (v5eb, rb0), cost = E.invocation_cost(run)
@@ -110,8 +132,15 @@ def main():
         producer_sha256=E.sha(__file__),
     )
     E.write(E.RUN / "timing165" / "TT_SERVER_AUDIT165.json", out)
-    E.write(E.RUN / "cost165" / f"server_audit-{time.strftime('%Y%m%dT%H%M%S')}.json",
-            dict(schema="origin165_command_cost/v1", command="server_audit", workers=1, cost=cost))
+    E.write(
+        E.RUN / "cost165" / f"server_audit-{time.strftime('%Y%m%dT%H%M%S')}.json",
+        dict(
+            schema="origin165_command_cost/v1",
+            command="server_audit",
+            workers=1,
+            cost=cost,
+        ),
+    )
     print(
         "TT_SERVER_AUDIT165",
         "PASS" if g5d_pass else "FAIL",

@@ -1,11 +1,21 @@
 from pathlib import Path
-def edit(p,a,b):
- p=Path(p);s=p.read_text();assert s.count(a)==1,(p,a[:80],s.count(a));p.write_text(s.replace(a,b))
-p="src/mcts/proof111.rs"
-src=Path("docs/research/quartz_origin119_frontier_20261202/native119.rs").read_text()
-anchor="/// Unsupported game/rule/terminal returns None to the original generic path."
-edit(p,anchor,src+"\n"+anchor)
-edit(p,"    #[test]\n    fn origin118_goal_polarity_bounds()",'''    #[test]
+
+
+def edit(p, a, b):
+    p = Path(p)
+    s = p.read_text()
+    assert s.count(a) == 1, (p, a[:80], s.count(a))
+    p.write_text(s.replace(a, b))
+
+
+p = "src/mcts/proof111.rs"
+src = Path("docs/research/quartz_origin119_frontier_20261202/native119.rs").read_text()
+anchor = "/// Unsupported game/rule/terminal returns None to the original generic path."
+edit(p, anchor, src + "\n" + anchor)
+edit(
+    p,
+    "    #[test]\n    fn origin118_goal_polarity_bounds()",
+    """    #[test]
     fn origin119_frontier_resume(){
         let mut rng=rand::rngs::StdRng::seed_from_u64(119);
         for _ in 0..192{
@@ -31,35 +41,71 @@ edit(p,"    #[test]\n    fn origin118_goal_polarity_bounds()",'''    #[test]
         }
     }
     #[test]
-    fn origin118_goal_polarity_bounds()''')
-p="src/mcts/adaptive117.rs"
-edit(p,"                if f & (1 << 25) != 0 {\n                    4","""                if f&(1<<25)!=0&&f&(1<<27)!=0{7}
+    fn origin118_goal_polarity_bounds()""",
+)
+p = "src/mcts/adaptive117.rs"
+edit(
+    p,
+    "                if f & (1 << 25) != 0 {\n                    4",
+    """                if f&(1<<25)!=0&&f&(1<<27)!=0{7}
                 else if f&(1<<25)!=0&&f&(1<<28)!=0{8}
                 else if f&(1<<27)!=0&&f&(1<<28)!=0{9}
                 else if f & (1 << 25) != 0 {
-                    4""")
-edit(p,"#[derive(Debug, Serialize)]\npub struct Branch {","""#[derive(Debug, Serialize)]
+                    4""",
+)
+edit(
+    p,
+    "#[derive(Debug, Serialize)]\npub struct Branch {",
+    """#[derive(Debug, Serialize)]
 pub struct Slice119 {
     pub ordinal:usize,pub goal:i8,pub budget:u32,pub before:u32,pub paid:u32,pub interval:[i8;2],
 }
 #[derive(Debug, Serialize)]
-pub struct Branch {""")
-edit(p,"    pub goal118: Option<i8>,","    pub goal118: Option<i8>,\n    pub interval119:Option<[i8;2]>,\n    pub slices119:Vec<Slice119>,")
-edit(p,"    pub polarity118: Option<u32>,","    pub polarity118: Option<u32>,\n    pub incumbent119:Option<usize>,")
-edit(p,"    candidates.truncate(2);","""    let incumbent119=if policy.kind>=7{crate::mcts::causal115::recommend(arms,false)}else{None};
+pub struct Branch {""",
+)
+edit(
+    p,
+    "    pub goal118: Option<i8>,",
+    "    pub goal118: Option<i8>,\n    pub interval119:Option<[i8;2]>,\n    pub slices119:Vec<Slice119>,",
+)
+edit(
+    p,
+    "    pub polarity118: Option<u32>,",
+    "    pub polarity118: Option<u32>,\n    pub incumbent119:Option<usize>,",
+)
+edit(
+    p,
+    "    candidates.truncate(2);",
+    """    let incumbent119=if policy.kind>=7{crate::mcts::causal115::recommend(arms,false)}else{None};
     if policy.kind==9 {
         if let Some(i)=incumbent119{
             if let Some(j)=candidates.iter().position(|&x|x==i){candidates.swap(0,j);}
         }
     }
-    candidates.truncate(2);""")
-edit(p,"        3..=6 => {","        3..=9 => {")
-edit(p,"        proofs: Vec::new(),\n        polarity118:","        proofs: Vec::new(),\n        incumbent119,\n        polarity118:")
-edit(p,"        assert_eq!(self.action, 3);\n        for (j, &i)","""        assert_eq!(self.action, 3);
+    candidates.truncate(2);""",
+)
+edit(p, "        3..=6 => {", "        3..=9 => {")
+edit(
+    p,
+    "        proofs: Vec::new(),\n        polarity118:",
+    "        proofs: Vec::new(),\n        incumbent119,\n        polarity118:",
+)
+edit(
+    p,
+    "        assert_eq!(self.action, 3);\n        for (j, &i)",
+    """        assert_eq!(self.action, 3);
         if let Some(k)=self.polarity118.filter(|k|*k>=7){self.prove119(a,b,moves,k);return;}
-        for (j, &i)""")
-edit(p,"                goal118,\n                work,","                goal118,\n                interval119:None,\n                slices119:Vec::new(),\n                work,")
-edit(p,"    pub fn overlay(&self, arms: &mut [Arm]) {",'''    fn prove119(&mut self,a:u64,b:u64,moves:&[usize],kind:u32){
+        for (j, &i)""",
+)
+edit(
+    p,
+    "                goal118,\n                work,",
+    "                goal118,\n                interval119:None,\n                slices119:Vec::new(),\n                work,",
+)
+edit(
+    p,
+    "    pub fn overlay(&self, arms: &mut [Arm]) {",
+    """    fn prove119(&mut self,a:u64,b:u64,moves:&[usize],kind:u32){
         use proof111::Frontier119;
         let n=self.candidates.len();
         let mut trees:Vec<Option<Frontier119>>=(0..n).map(|_|None).collect();
@@ -104,8 +150,18 @@ edit(p,"    pub fn overlay(&self, arms: &mut [Arm]) {",'''    fn prove119(&mut s
             }
         }
     }
-    pub fn overlay(&self, arms: &mut [Arm]) {''')
-p="scripts/p2/p2bench.py"
-base=540057623+1073741824
-flags={"G119":base+33554432+134217728,"D119":base+33554432+268435456,"J119":base+134217728+268435456}
-edit(p,'    "X118": {"meta_cert": 1882234903},','    "X118": {"meta_cert": 1882234903},\n'+'\n'.join(f'    "{k}": {{"meta_cert": {v}}},' for k,v in flags.items()))
+    pub fn overlay(&self, arms: &mut [Arm]) {""",
+)
+p = "scripts/p2/p2bench.py"
+base = 540057623 + 1073741824
+flags = {
+    "G119": base + 33554432 + 134217728,
+    "D119": base + 33554432 + 268435456,
+    "J119": base + 134217728 + 268435456,
+}
+edit(
+    p,
+    '    "X118": {"meta_cert": 1882234903},',
+    '    "X118": {"meta_cert": 1882234903},\n'
+    + "\n".join(f'    "{k}": {{"meta_cert": {v}}},' for k, v in flags.items()),
+)

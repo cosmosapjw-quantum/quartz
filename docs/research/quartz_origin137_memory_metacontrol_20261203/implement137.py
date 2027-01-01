@@ -1,8 +1,17 @@
 from checkpoint137 import *
-def rep(s,a,b):
- assert s.count(a)==1,(a[:160],s.count(a));return s.replace(a,b)
-p=ROOT/"src/mcts/proof130.rs";s=p.read_text()
-s=rep(s,"    fn ablate137(&mut self, _selection: &str) -> Vec<Certificate131> { Vec::new() }",'''    fn ablate137(&mut self, selection: &str) -> Vec<Certificate131> {
+
+
+def rep(s, a, b):
+    assert s.count(a) == 1, (a[:160], s.count(a))
+    return s.replace(a, b)
+
+
+p = ROOT / "src/mcts/proof130.rs"
+s = p.read_text()
+s = rep(
+    s,
+    "    fn ablate137(&mut self, _selection: &str) -> Vec<Certificate131> { Vec::new() }",
+    """    fn ablate137(&mut self, selection: &str) -> Vec<Certificate131> {
         assert!(!self.symmetric && self.aliases.is_empty(),"scoped nonsymmetric proof memory");
         let fields:Vec<_>=selection.split(':').collect();
         let target=if fields[0]=="drop" {
@@ -20,9 +29,13 @@ s=rep(s,"    fn ablate137(&mut self, _selection: &str) -> Vec<Certificate131> { 
         });
         gone.sort_unstable_by_key(|c|c.key);
         gone
-    }''')
-s=rep(s,'''        let mut ctrl = Controller::new134(variant.contains('W'), variant.contains('H'));
-        let prune133''','''        let mut ctrl = Controller::new134(variant.contains('W'), variant.contains('H'));
+    }""",
+)
+s = rep(
+    s,
+    """        let mut ctrl = Controller::new134(variant.contains('W'), variant.contains('H'));
+        let prune133""",
+    """        let mut ctrl = Controller::new134(variant.contains('W'), variant.contains('H'));
         // Research-only, deletion of authenticated facts, never injection.
         let memory137=if mode==18 {
             let spec=std::env::var("QUARTZ_MEMORY137").unwrap_or_default();
@@ -37,23 +50,44 @@ s=rep(s,'''        let mut ctrl = Controller::new134(variant.contains('W'), vari
                 } else {None}
             }
         } else {None};
-        let prune133''')
-s=rep(s,'''        if !variant135.is_empty() {
-            result["optimization135"]''','''        if let Some(r)=memory137 {result["memory137"]=r;}
+        let prune133""",
+)
+s = rep(
+    s,
+    """        if !variant135.is_empty() {
+            result["optimization135"]""",
+    """        if let Some(r)=memory137 {result["memory137"]=r;}
         if !variant135.is_empty() {
-            result["optimization135"]''')
+            result["optimization135"]""",
+)
 p.write_text(s)
-p=ROOT/"src/mcts/proof130_graph133.rs";s=p.read_text()
-s=rep(s,"fn gate137(_v:&str,_need:u32,_pivot:bool,_goal_cert:bool,_any_cert:bool)->bool { true }",'''fn gate137(v:&str,need:u32,pivot:bool,goal_cert:bool,any_cert:bool)->bool {
+p = ROOT / "src/mcts/proof130_graph133.rs"
+s = p.read_text()
+s = rep(
+    s,
+    "fn gate137(_v:&str,_need:u32,_pivot:bool,_goal_cert:bool,_any_cert:bool)->bool { true }",
+    """fn gate137(v:&str,need:u32,pivot:bool,goal_cert:bool,any_cert:bool)->bool {
     pivot && match v {"T137"=>need==1 && goal_cert,"U137"=>any_cert,_=>true}
-}''')
-s=rep(s,'''        "F00" | "F10" | "F01" | "F11" | "R10" | "R01" | "L10" | "L01" | "K" | "AK"
-''','''        "F00" | "F10" | "F01" | "F11" | "R10" | "R01" | "L10" | "L01" | "K" | "AK" | "T137" | "U137" | "Q" | "AQ"
-''')
-s=rep(s,'''        "F11" | "K" | "AK" => 1,''','''        "F11" | "K" | "AK" | "Q" | "AQ" => 1,
+}""",
+)
+s = rep(
+    s,
+    """        "F00" | "F10" | "F01" | "F11" | "R10" | "R01" | "L10" | "L01" | "K" | "AK"
+""",
+    """        "F00" | "F10" | "F01" | "F11" | "R10" | "R01" | "L10" | "L01" | "K" | "AK" | "T137" | "U137" | "Q" | "AQ"
+""",
+)
+s = rep(
+    s,
+    """        "F11" | "K" | "AK" => 1,""",
+    """        "F11" | "K" | "AK" | "Q" | "AQ" => 1,
         "T137" => 3*u8::from(at==4 && need==1),
-        "U137" => 3*u8::from(at==4),''')
-s=rep(s,'''fn plan135(ctrl: &Controller, key: Key, arms: &[Arm], generation: bool) -> Option<Plan> {''','''// Slot-local address identity: graph is borrowed immutably throughout the plan.
+        "U137" => 3*u8::from(at==4),""",
+)
+s = rep(
+    s,
+    """fn plan135(ctrl: &Controller, key: Key, arms: &[Arm], generation: bool) -> Option<Plan> {""",
+    """// Slot-local address identity: graph is borrowed immutably throughout the plan.
 fn need137(ctrl:&Controller,k:Key,g:i8,m:&mut HashMap<*const Entry,[u32;2]>)->u32 {
     let e=&ctrl.nodes[&k];
     let token=e as *const Entry;
@@ -67,21 +101,37 @@ fn need137(ctrl:&Controller,k:Key,g:i8,m:&mut HashMap<*const Entry,[u32;2]>)->u3
         } else {1};
     m.entry(token).or_insert([u32::MAX;2])[i]=n;n
 }
-fn plan135(ctrl: &Controller, key: Key, arms: &[Arm], generation: bool, compact:bool) -> Option<Plan> {''')
-s=rep(s,'''    let mut memo = HashMap::new();
-    let epoch = if generation {''','''    let mut memo = HashMap::new();
+fn plan135(ctrl: &Controller, key: Key, arms: &[Arm], generation: bool, compact:bool) -> Option<Plan> {""",
+)
+s = rep(
+    s,
+    """    let mut memo = HashMap::new();
+    let epoch = if generation {""",
+    """    let mut memo = HashMap::new();
     let mut slot_memo=HashMap::new();
-    let epoch = if generation {''')
-s=rep(s,'''            need136(ctrl, k, g, epoch)
+    let epoch = if generation {""",
+)
+s = rep(
+    s,
+    """            need136(ctrl, k, g, epoch)
         } else {
-            need135(ctrl, k, g, &mut memo)''','''            need136(ctrl, k, g, epoch)
+            need135(ctrl, k, g, &mut memo)""",
+    """            need136(ctrl, k, g, epoch)
         } else if compact {
             need137(ctrl,k,g,&mut slot_memo)
         } else {
-            need135(ctrl, k, g, &mut memo)''')
-s=rep(s,'''        plan135(ctrl, key, arms, matches!(variant135, "K" | "AK"))''','''        plan135(ctrl, key, arms, matches!(variant135, "K" | "AK"),matches!(variant135,"Q"|"AQ"))''')
-s=rep(s,'''    let planner_ns = start.elapsed().as_nanos() as u64;
-    let planner_cpu135''','''    let mut feature137=None;
+            need135(ctrl, k, g, &mut memo)""",
+)
+s = rep(
+    s,
+    """        plan135(ctrl, key, arms, matches!(variant135, "K" | "AK"))""",
+    """        plan135(ctrl, key, arms, matches!(variant135, "K" | "AK"),matches!(variant135,"Q"|"AQ"))""",
+)
+s = rep(
+    s,
+    """    let planner_ns = start.elapsed().as_nanos() as u64;
+    let planner_cpu135""",
+    """    let mut feature137=None;
     if matches!(variant135,"T137"|"U137") {
         let base=meta132::regret(&bs);
         let any_cert=pivot && effects.iter().any(|x|x[2].as_i64()==Some(i64::from(base)));
@@ -98,23 +148,45 @@ s=rep(s,'''    let planner_ns = start.elapsed().as_nanos() as u64;
         feature137=Some(feature);
     }
     let planner_ns = start.elapsed().as_nanos() as u64;
-    let planner_cpu135''')
-s=rep(s,'''    let band = matches!(variant135, "A" | "AD" | "AV" | "AK");''','''    let band = matches!(variant135, "A" | "AD" | "AV" | "AK" | "AQ");''')
-s=rep(s,'''    if active {
-        receipt["policy135"]''','''    if let Some(f)=feature137 {receipt["feature137"]=f;}
+    let planner_cpu135""",
+)
+s = rep(
+    s,
+    """    let band = matches!(variant135, "A" | "AD" | "AV" | "AK");""",
+    """    let band = matches!(variant135, "A" | "AD" | "AV" | "AK" | "AQ");""",
+)
+s = rep(
+    s,
+    """    if active {
+        receipt["policy135"]""",
+    """    if let Some(f)=feature137 {receipt["feature137"]=f;}
     if active {
-        receipt["policy135"]''')
+        receipt["policy135"]""",
+)
 p.write_text(s)
 # Independent replay of structure-gated acquisition. Existing proof replay unchanged for other variants.
-p=ROOT/"docs/research/quartz_origin136_causal_metacontrol_20261203/reference136.py";s=p.read_text()
-s=rep(s,'''("F00","F10","F01","F11","R10","R01","L10","L01","K","AK") or model_valid(v)''','''("F00","F10","F01","F11","R10","R01","L10","L01","K","AK","T137","U137","Q","AQ") or model_valid(v)''')
-s=rep(s,'''def action(v,at,need):
- if model_valid(v):''','''def action(v,at,need):
+p = ROOT / "docs/research/quartz_origin136_causal_metacontrol_20261203/reference136.py"
+s = p.read_text()
+s = rep(
+    s,
+    """("F00","F10","F01","F11","R10","R01","L10","L01","K","AK") or model_valid(v)""",
+    """("F00","F10","F01","F11","R10","R01","L10","L01","K","AK","T137","U137","Q","AQ") or model_valid(v)""",
+)
+s = rep(
+    s,
+    """def action(v,at,need):
+ if model_valid(v):""",
+    """def action(v,at,need):
  if v=="T137":return 3*int(at==4 and need==1)
  if v=="U137":return 3*int(at==4)
- if model_valid(v):''')
-s=rep(s,'''def replay(g,root,start,emp,rec,mode,oracle,Obligation):''','''def replay136(g,root,start,emp,rec,mode,oracle,Obligation):''')
-s+='''
+ if model_valid(v):""",
+)
+s = rep(
+    s,
+    """def replay(g,root,start,emp,rec,mode,oracle,Obligation):""",
+    """def replay136(g,root,start,emp,rec,mode,oracle,Obligation):""",
+)
+s += """
 def feature(g,root,start,bs,p):
  target=p["path"][0];leaf=p["path"][-1];goal=p["root_goal"];effects=[];pivot=False
  if leaf!=target:
@@ -147,5 +219,5 @@ def replay(g,root,start,emp,rec,mode,oracle,Obligation):
     return None,Counter(skipped133=1,declined135=1)
    assert policy["reason"]=="admitted" and not rec["skipped"]
  return replay136(g,root,start,emp,rec,mode,oracle,Obligation)
-'''
-(D/"reference137.py").write_text(s)
+"""
+(D / "reference137.py").write_text(s)

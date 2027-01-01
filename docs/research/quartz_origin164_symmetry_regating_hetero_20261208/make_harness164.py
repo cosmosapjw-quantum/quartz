@@ -3,6 +3,7 @@
 163 -> 164, 162 -> 163, 161 -> 162, 160 -> 161 replacements; parent SHAs = final163
 MATHHARNESS163/MUTATIONS163; context accounting 1,211 + 20 = 1,231; Origin164 units and
 direct consumers added explicitly (C10)."""
+
 import hashlib
 from pathlib import Path
 
@@ -34,7 +35,9 @@ for tok, new in zip(tokens, NEW_PARENT):
     assert text.count(tok) == 1
     text = text.replace(tok, new)
 
-old_count = "dict(inherited163=1191, final163_candidates_added=20, retained164_contexts=1211)"
+old_count = (
+    "dict(inherited163=1191, final163_candidates_added=20, retained164_contexts=1211)"
+)
 assert text.count(old_count) == 1, "expected 1 occurrence of context_accounting check"
 text = text.replace(
     old_count,
@@ -44,20 +47,20 @@ text = text.replace(
 # Add Origin164 units
 units_anchor = '    ("selection", "bootstrap_seed_width_flip_rate"),            # new164: R06/C07 32-seed B=20,000 Holm stability, diagnostic\n}'
 assert text.count(units_anchor) == 1, "units anchor not found"
-new_units = '''    ("selection", "bootstrap_seed_width_flip_rate"),            # inherited163: 32-seed B=20,000 Holm stability, diagnostic
+new_units = """    ("selection", "bootstrap_seed_width_flip_rate"),            # inherited163: 32-seed B=20,000 Holm stability, diagnostic
     ("learning", "unrepaired_parity_saturation_diag"),          # new164: R01 15-lane saturation audit, diagnostic
     ("cost", "complete_cpu_saving_v5_vs_V2"),                   # new164: R03/C05 V5 complete CPU ablation, diagnostic
     ("cost", "server_lifecycle_g5d_audit"),                     # new164: R03/C05 4,600-query multi-TypeId G5d audit, diagnostic
     ("decision", "typed_regret_difference_eb_minus_last"),      # new164: R04/C06 Empirical-Bayes striatal rule eb regret delta
     ("learning", "cls_small_nn_impact_diag"),                   # new164: R05/C07 144-model CLS small-NN held-out diagnostic
     ("learning", "hetero_external_8engine_diag"),               # new164: R06/C06/C09 segregated 8-engine external diagnostic
-}'''
+}"""
 text = text.replace(units_anchor, new_units)
 
 # Replace DIRECT_CONSUMERS block for Origin164
 dc_start = text.index("DIRECT_CONSUMERS = {")
 dc_end = text.index("}\nNON_EMPIRICAL", dc_start) + 1
-new_dc = '''DIRECT_CONSUMERS = {
+new_dc = """DIRECT_CONSUMERS = {
     "diag:unrepaired_parity_saturation": "N164-R01",
     "repair164:regret_vs_frozen": "N164-R02",
     "repair164:fanout_and_parity_N32": "N164-R02",
@@ -78,7 +81,7 @@ new_dc = '''DIRECT_CONSUMERS = {
     "games:V4_rep16_vs_V2_frozen32_23": "N164-R08",
     "games:V4_rep16_vs_V2_frozen32_repair8_164": "N164-R02",
     "gate:deploy_level164": "N164-R08",
-}'''
+}"""
 text = text[:dc_start] + new_dc + text[dc_end:]
 
 for digest in NEW_PARENT:

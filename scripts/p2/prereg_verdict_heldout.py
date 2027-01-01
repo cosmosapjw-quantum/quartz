@@ -10,6 +10,7 @@ plan: opening set, evaluator hash, binary hash, split label.
 
 Usage: prereg_verdict_heldout.py HELDOUT_DIR PREREG_HELDOUT.json > VERDICT.json
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -20,8 +21,17 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from p2analyze import load, summarize  # noqa: E402
 
-KEYS = ("games", "openings", "score_x", "score_x_ci95", "score_x_lb95_one_sided",
-        "ratio_ec", "ratio_ec_ci95", "ratio_ec_ub95_one_sided", "x_wld")
+KEYS = (
+    "games",
+    "openings",
+    "score_x",
+    "score_x_ci95",
+    "score_x_lb95_one_sided",
+    "ratio_ec",
+    "ratio_ec_ci95",
+    "ratio_ec_ub95_one_sided",
+    "x_wld",
+)
 
 
 def tag(x, y):
@@ -50,20 +60,36 @@ def main(hdir, prereg_path):
         assert man["openings_file_sha256"] == sha
         s = summarize(rows, margin=0.05)
         d = {k: s.get(k) for k in KEYS}
-        d.update(x=x, y=y, x_manifest=s.get("x_manifest"), y_manifest=s.get("y_manifest"),
-                 noninferior_at_0_05=s["score_x_lb95_one_sided"] > 0.45)
+        d.update(
+            x=x,
+            y=y,
+            x_manifest=s.get("x_manifest"),
+            y_manifest=s.get("y_manifest"),
+            noninferior_at_0_05=s["score_x_lb95_one_sided"] > 0.45,
+        )
         return d
 
     p = pr["primary"]
     prim = run(p["x"], p["y"])
-    out = {"prereg_written": pr["written"], "openings_sha256": sha, "primary": prim, "secondary": {}}
+    out = {
+        "prereg_written": pr["written"],
+        "openings_sha256": sha,
+        "primary": prim,
+        "secondary": {},
+    }
     if prim is not None:
         cost_ok = prim["ratio_ec_ub95_one_sided"] <= 0.70
         qual_ok = prim["score_x_lb95_one_sided"] > 0.45
-        prim.update(cost_success=cost_ok, quality_success=qual_ok,
-                    complete_sample=prim["games"] == pr["sample"]["games_per_comparison"],
-                    verdict=("P2 achieved on held-out openings (EXIT1)" if (cost_ok and qual_ok)
-                             else "P2 NOT achieved on held-out openings (EXIT1)"))
+        prim.update(
+            cost_success=cost_ok,
+            quality_success=qual_ok,
+            complete_sample=prim["games"] == pr["sample"]["games_per_comparison"],
+            verdict=(
+                "P2 achieved on held-out openings (EXIT1)"
+                if (cost_ok and qual_ok)
+                else "P2 NOT achieved on held-out openings (EXIT1)"
+            ),
+        )
     for sec in pr["secondary"]:
         out["secondary"][sec["id"]] = run(sec["x"], sec["y"])
     json.dump(out, sys.stdout, indent=1, default=str)

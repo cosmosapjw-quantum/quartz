@@ -2,6 +2,7 @@
 
 Subclasses Origin170's SocketGpuServer170 without modifying any historical Origin165-173 files.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -83,6 +84,7 @@ class SocketGpuServer174(SocketGpuServer170):
             + "\n"
         ).encode()
         pending = []
+
         def _drop_peer(mux, p):
             try:
                 mux.unregister(p)
@@ -102,7 +104,9 @@ class SocketGpuServer174(SocketGpuServer170):
                         conn, _ = self.server.accept()
                         conn.setblocking(False)
                         conn.sendall(hello)
-                        self.mux.register(conn, selectors.EVENT_READ, dict(buf=bytearray(), t0=None))
+                        self.mux.register(
+                            conn, selectors.EVENT_READ, dict(buf=bytearray(), t0=None)
+                        )
                     except OSError:
                         pass
                     continue
@@ -147,7 +151,11 @@ class SocketGpuServer174(SocketGpuServer170):
                                 conn, _ = self.server.accept()
                                 conn.setblocking(False)
                                 conn.sendall(hello)
-                                self.mux.register(conn, selectors.EVENT_READ, dict(buf=bytearray(), t0=None))
+                                self.mux.register(
+                                    conn,
+                                    selectors.EVENT_READ,
+                                    dict(buf=bytearray(), t0=None),
+                                )
                             except OSError:
                                 pass
                             continue
@@ -178,7 +186,9 @@ class SocketGpuServer174(SocketGpuServer170):
                 t_p0 = time.perf_counter_ns()
                 try:
                     if self.bin_in:
-                        cmd, items = parse_bin_request(frame, self.worker.lane_id, self.worker.n * self.worker.ch)
+                        cmd, items = parse_bin_request(
+                            frame, self.worker.lane_id, self.worker.n * self.worker.ch
+                        )
                     else:
                         req = json.loads(frame)
                         cmd = req.get("cmd")
@@ -191,14 +201,25 @@ class SocketGpuServer174(SocketGpuServer170):
                     _drop_peer(self.mux, peer)
                     continue
                 rows = [it for it in items if len(it["legal"]) > 0]
-                batch_reqs.append((peer, items, len(rows), t_recv_ns - t0_ns, t_dispatch - t_recv_ns, t_p1 - t_p0))
+                batch_reqs.append(
+                    (
+                        peer,
+                        items,
+                        len(rows),
+                        t_recv_ns - t0_ns,
+                        t_dispatch - t_recv_ns,
+                        t_p1 - t_p0,
+                    )
+                )
                 all_rows.extend(rows)
             pending.clear()
             if not batch_reqs:
                 continue
 
             self.batch_sizes.append(len(all_rows))
-            vals, pack_ns, gpu_ns = self.worker.run_rows(all_rows, vectorized=self.vectorized)
+            vals, pack_ns, gpu_ns = self.worker.run_rows(
+                all_rows, vectorized=self.vectorized
+            )
             offset = 0
             for peer, items, n_rows, recv_ns, queue_ns, parse_ns in batch_reqs:
                 t_enc0 = time.perf_counter_ns()
@@ -208,12 +229,18 @@ class SocketGpuServer174(SocketGpuServer170):
                 if self.bin_out:
                     t_enc_mid = time.perf_counter_ns() - t_enc0
                     payload = encode_bin_response(
-                        self.weights_key, items, sub, [recv_ns, t_pack_total, gpu_ns, t_enc_mid, queue_ns]
+                        self.weights_key,
+                        items,
+                        sub,
+                        [recv_ns, t_pack_total, gpu_ns, t_enc_mid, queue_ns],
                     )
                 else:
                     t_enc_mid = time.perf_counter_ns() - t_enc0
                     payload = encode_json_response(
-                        self.weights_key, items, sub, [recv_ns, t_pack_total, gpu_ns, t_enc_mid, queue_ns]
+                        self.weights_key,
+                        items,
+                        sub,
+                        [recv_ns, t_pack_total, gpu_ns, t_enc_mid, queue_ns],
                     )
                 try:
                     peer.setblocking(True)
@@ -222,7 +249,9 @@ class SocketGpuServer174(SocketGpuServer170):
                 except OSError:
                     _drop_peer(self.mux, peer)
                 t_end = time.perf_counter_ns()
-                self.service_lat_ms.append((t_end - t_dispatch + queue_ns + recv_ns) / 1e6)
+                self.service_lat_ms.append(
+                    (t_end - t_dispatch + queue_ns + recv_ns) / 1e6
+                )
 
 
 __all__ = [

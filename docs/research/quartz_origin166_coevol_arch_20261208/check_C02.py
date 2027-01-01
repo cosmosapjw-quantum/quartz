@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Independent verifier for Origin166 C02."""
+
 import hashlib
 import json
 from pathlib import Path
@@ -15,7 +16,9 @@ bin_sha = hashlib.sha256((OUT / "mcts_demo166").read_bytes()).hexdigest()
 
 ok = bool(
     bin_sha == b["sha256"] == v["binary_sha256"]
-    and b["build_exit"] == 0 and b["unit_test_exit"] == 0 and b["unit_tests_failed"] == 0
+    and b["build_exit"] == 0
+    and b["unit_test_exit"] == 0
+    and b["unit_tests_failed"] == 0
     and b["unit_tests_passed"] >= 15
     and v["othello8_vs_openspiel"]["mismatches"] == 0
     and v["othello8_vs_openspiel"]["games"] == 500

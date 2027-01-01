@@ -11,6 +11,7 @@ Fixed-N panels (I1..I6, I8): 23 lanes x 32 test roots x N in {32, 128} = 1,472 q
   I7: CPU-budgeted deterministic replay (23 lanes x 16 roots = 368 queries)
   I8: mcts_demo164 V5 vs mcts_demo164 V4 (exact equivalence)
 """
+
 import argparse
 import concurrent.futures
 import gzip
@@ -34,8 +35,19 @@ ARMS = {
     "b164_reuse": ("164", dict(V2, QUARTZ163_TT_REUSE="1")),
     "b164_V2_hyb": ("164", dict(V2, QUARTZ162_TIE="hybrid")),
     "b164_V4_rb0": ("164", {"QUARTZ163_V4": "1", "QUARTZ163_TT_REUSE": "0"}),
-    "b164_reuse_cap4": ("164", dict(V2, QUARTZ163_TT_REUSE="1", QUARTZ164_TT_POOL_CAP_MIB="4", QUARTZ164_TT_PROFILE="1")),
-    "b164_tie_last": ("164", dict(V2, QUARTZ163_TT_REUSE="1", QUARTZ162_TIE="last", QUARTZ164_EB_REPORT="1")),
+    "b164_reuse_cap4": (
+        "164",
+        dict(
+            V2,
+            QUARTZ163_TT_REUSE="1",
+            QUARTZ164_TT_POOL_CAP_MIB="4",
+            QUARTZ164_TT_PROFILE="1",
+        ),
+    ),
+    "b164_tie_last": (
+        "164",
+        dict(V2, QUARTZ163_TT_REUSE="1", QUARTZ162_TIE="last", QUARTZ164_EB_REPORT="1"),
+    ),
     "b164_tie_prior": ("164", dict(V2, QUARTZ163_TT_REUSE="1", QUARTZ162_TIE="prior")),
     "b164_tie_q": ("164", dict(V2, QUARTZ163_TT_REUSE="1", QUARTZ162_TIE="q")),
     "b164_tie_eb": ("164", dict(V2, QUARTZ163_TT_REUSE="1", QUARTZ162_TIE="eb")),
@@ -63,17 +75,24 @@ def budget_of(lane):
 def record(r, row, budget):
     m = r["memory"]
     return dict(
-        root=row["id"], budget=budget, chosen=r["chosen"]["move_id"],
+        root=row["id"],
+        budget=budget,
+        chosen=r["chosen"]["move_id"],
         moves=[s["move_id"] for s in r["root_action_scores"]],
         visits=[s["visits"] for s in r["root_action_scores"]],
         q=[s["q"] for s in r["root_action_scores"]],
         prior=[[e["move_id"], e["prob"]] for e in r["root_evaluation"]["policy"]],
-        root_value=r["root_value"], iterations=r["iterations"], evaluator_calls=r["evaluator_calls"],
+        root_value=r["root_value"],
+        iterations=r["iterations"],
+        evaluator_calls=r["evaluator_calls"],
         tt_slots=m.get("tt_slots_before_drop"),
         source_arena_alive_after_drop=m.get("source_arena_alive_after_drop"),
-        offpath=m.get("retired_offpath_nodes"), retired=m.get("retired_nodes"),
+        offpath=m.get("retired_offpath_nodes"),
+        retired=m.get("retired_nodes"),
         cpu_ns=r["cpu_used_at_stop_ns"],
-        origin162=m.get("origin162"), origin163=m.get("origin163"), origin164=m.get("origin164"),
+        origin162=m.get("origin162"),
+        origin163=m.get("origin163"),
+        origin164=m.get("origin164"),
     )
 
 
@@ -85,7 +104,10 @@ def lane_panel(lane):
     rows = roots(lane, ROOTS)
     frozen = str(E.frozen_model(lane))
     result = dict(
-        schema="origin164_identity_panel/v1", lane=lane, arms={}, replay={},
+        schema="origin164_identity_panel/v1",
+        lane=lane,
+        arms={},
+        replay={},
         binary163_sha256=E.BINARY163_SHA,
         binary164_sha256=binary("164")[1],
     )
@@ -98,7 +120,12 @@ def lane_panel(lane):
             for row in rows:
                 for budget in BUDGETS:
                     native.open(lane, row["history"], features=False)
-                    r = native.fixed(frozen, budget, E.seed("identity164", lane, row["id"], budget), scores=True)
+                    r = native.fixed(
+                        frozen,
+                        budget,
+                        E.seed("identity164", lane, row["id"], budget),
+                        scores=True,
+                    )
                     records.append(record(r, row, budget))
                     native.forget()
         finally:
@@ -113,7 +140,12 @@ def lane_panel(lane):
         try:
             for row in rows[:REPLAY_ROOTS]:
                 native.open(lane, row["history"], features=False)
-                r = native.cpu(frozen, budget_ns, E.seed("identity164-replay", lane, row["id"]), scores=True)
+                r = native.cpu(
+                    frozen,
+                    budget_ns,
+                    E.seed("identity164-replay", lane, row["id"]),
+                    scores=True,
+                )
                 cpu_runs.append(record(r, row, budget_ns))
                 native.forget()
         finally:
@@ -124,14 +156,23 @@ def lane_panel(lane):
         try:
             for row, c in zip(rows[:REPLAY_ROOTS], cpu_runs):
                 native.open(lane, row["history"], features=False)
-                r = native.fixed(frozen, c["iterations"], E.seed("identity164-replay", lane, row["id"]), scores=True)
+                r = native.fixed(
+                    frozen,
+                    c["iterations"],
+                    E.seed("identity164-replay", lane, row["id"]),
+                    scores=True,
+                )
                 fixed_runs.append(record(r, row, c["iterations"]))
                 native.forget()
         finally:
             lives["replayfixed_" + arm] = native.close()
-        result["replay"][arm] = dict(cpu=cpu_runs, fixed=fixed_runs, budget_ns=budget_ns)
+        result["replay"][arm] = dict(
+            cpu=cpu_runs, fixed=fixed_runs, budget_ns=budget_ns
+        )
     result["native_processes"] = lives
-    result["allin_cpu_ns"] = time.process_time_ns() - cpu0 + sum(v["cpu_ns"] for v in lives.values())
+    result["allin_cpu_ns"] = (
+        time.process_time_ns() - cpu0 + sum(v["cpu_ns"] for v in lives.values())
+    )
     E.write(final, result)
     print("IDENTITY164", lane, flush=True)
     return dict(lane=lane)
@@ -144,18 +185,35 @@ def run_interleaved_cap4():
     if final.exists():
         return E.read(final)
     E.protocol_log("lifetime")
-    sample_lanes = ("chess", "gravity_connect4", "go13_cn", "gomoku15_omok", "hex5", "tictactoe")
+    sample_lanes = (
+        "chess",
+        "gravity_connect4",
+        "go13_cn",
+        "gomoku15_omok",
+        "hex5",
+        "tictactoe",
+    )
     queries = []
     for lane in sample_lanes:
         rows = roots(lane, 8)
         for row in rows:
             queries.append((lane, row, str(E.frozen_model(lane))))
     # Truly interleave across all 6 families repeatedly (48 queries x 2 rounds = 96 interleaved queries at N=128)
-    interleaved = [queries[f * 8 + r] for _ in range(2) for r in range(8) for f in range(6)]
+    interleaved = [
+        queries[f * 8 + r] for _ in range(2) for r in range(8) for f in range(6)
+    ]
     out_arms = {}
     for arm, env in (
         ("v2", V2),
-        ("cap4", dict(V2, QUARTZ163_TT_REUSE="1", QUARTZ164_TT_POOL_CAP_MIB="4", QUARTZ164_TT_PROFILE="1")),
+        (
+            "cap4",
+            dict(
+                V2,
+                QUARTZ163_TT_REUSE="1",
+                QUARTZ164_TT_POOL_CAP_MIB="4",
+                QUARTZ164_TT_PROFILE="1",
+            ),
+        ),
     ):
         E.bind_binary(*binary("164"), kernel="transposed", extra_env=env)
         native = E.Native(OUT / "logs" / f"interleaved_{arm}.jsonl")
@@ -163,7 +221,12 @@ def run_interleaved_cap4():
         try:
             for idx, (lane, row, model) in enumerate(interleaved):
                 native.open(lane, row["history"], features=False)
-                r = native.fixed(model, 128, E.seed("identity164-interleaved", idx, lane, row["id"]), scores=True)
+                r = native.fixed(
+                    model,
+                    128,
+                    E.seed("identity164-interleaved", idx, lane, row["id"]),
+                    scores=True,
+                )
                 recs.append(record(r, row, 128))
                 native.forget()
         finally:
@@ -173,9 +236,13 @@ def run_interleaved_cap4():
     max_live = 0
     max_evicts = 0
     for a, b in zip(out_arms["v2"], out_arms["cap4"]):
-        if (a["chosen"], a["visits"], a["q"], a["root_value"], a["evaluator_calls"]) != (
-            b["chosen"], b["visits"], b["q"], b["root_value"], b["evaluator_calls"]
-        ):
+        if (
+            a["chosen"],
+            a["visits"],
+            a["q"],
+            a["root_value"],
+            a["evaluator_calls"],
+        ) != (b["chosen"], b["visits"], b["q"], b["root_value"], b["evaluator_calls"]):
             mismatches += 1
         o164 = b.get("origin164") or {}
         max_live = max(max_live, int(o164.get("tt_pool_live_bytes", 0)))
@@ -200,11 +267,15 @@ def main():
     parser.add_argument("--workers", type=int, default=8)
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
-    order = sorted(E.lanes(), key=lambda lane: -{"go": 3, "gomoku": 2}.get(E.family(lane), 1))
+    order = sorted(
+        E.lanes(), key=lambda lane: -{"go": 3, "gomoku": 2}.get(E.family(lane), 1)
+    )
 
     def run():
         context = multiprocessing.get_context("spawn")
-        with concurrent.futures.ProcessPoolExecutor(max_workers=args.workers, mp_context=context) as pool:
+        with concurrent.futures.ProcessPoolExecutor(
+            max_workers=args.workers, mp_context=context
+        ) as pool:
             vals = list(pool.map(lane_panel, order))
         inter = run_interleaved_cap4()
         return dict(lanes=vals, interleaved=inter)
@@ -212,8 +283,15 @@ def main():
     value, cost = E.invocation_cost(run)
     E.write(
         E.RUN / "cost164" / f"identity-{time.strftime('%Y%m%dT%H%M%S')}.json",
-        dict(schema="origin164_command_cost/v1", command="identity", argv=sys.argv[1:],
-             workers=args.workers, lanes=order, cost=cost, result=value),
+        dict(
+            schema="origin164_command_cost/v1",
+            command="identity",
+            argv=sys.argv[1:],
+            workers=args.workers,
+            lanes=order,
+            cost=cost,
+            result=value,
+        ),
     )
     print("COMMAND164 identity", json.dumps(cost), flush=True)
 

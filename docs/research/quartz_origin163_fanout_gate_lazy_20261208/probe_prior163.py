@@ -4,6 +4,7 @@ and healthy comparators on training and calibration rows (no test-root selection
 
 Writes RUN/probe163/PRIOR_DIAG163.json.
 """
+
 import gzip
 import json
 import sys
@@ -19,20 +20,41 @@ sys.path.insert(0, str(P161))
 import train161 as T  # noqa: E402
 import engine163 as E  # noqa: E402
 
-LANES = ("go9_jp", "go9_cn", "go9_kr", "go13_cn", "go13_jp", "go13_kr",
-         "go19_cn", "go19_jp", "go19_kr", "gomoku15_caro", "rapfi15", "gomoku15_free", "chess")
-GROUPS = (("go9_cn", "go9_jp", "go9_kr"), ("go13_cn", "go13_jp", "go13_kr"), ("go19_cn", "go19_jp", "go19_kr"))
+LANES = (
+    "go9_jp",
+    "go9_cn",
+    "go9_kr",
+    "go13_cn",
+    "go13_jp",
+    "go13_kr",
+    "go19_cn",
+    "go19_jp",
+    "go19_kr",
+    "gomoku15_caro",
+    "rapfi15",
+    "gomoku15_free",
+    "chess",
+)
+GROUPS = (
+    ("go9_cn", "go9_jp", "go9_kr"),
+    ("go13_cn", "go13_jp", "go13_kr"),
+    ("go19_cn", "go19_jp", "go19_kr"),
+)
 
 
 def split_stats(w, actions, rows, meta, lane):
-    par = np.array([len(r["history"]) % 2 for r in meta[:len(rows["x"])]])
+    par = np.array([len(r["history"]) % 2 for r in meta[: len(rows["x"])]])
     x = rows["x"]
     z = np.maximum(x @ w["w1"].T + w["b1"], 0.0)
     logits = z @ w["wp"].T + w["bp"]
     ok = rows["legal"] >= 0
-    g = np.where(ok, np.take_along_axis(logits, np.where(ok, rows["legal"], 0), 1), -1e30)
+    g = np.where(
+        ok, np.take_along_axis(logits, np.where(ok, rows["legal"], 0), 1), -1e30
+    )
     top_act = rows["legal"][np.arange(len(x)), g.argmax(1)]
-    pass_id = actions - 1 if (lane.startswith("go") and not lane.startswith("gomoku")) else -1
+    pass_id = (
+        actions - 1 if (lane.startswith("go") and not lane.startswith("gomoku")) else -1
+    )
     out = {}
     for p in (0, 1):
         m = par == p
@@ -50,7 +72,9 @@ def split_stats(w, actions, rows, meta, lane):
         static_var_share = float(mean_L.var() / (Lp.var() + 1e-12))
         Lc = Lp - Lp.mean(1, keepdims=True)
         Ln = Lc / np.maximum(np.linalg.norm(Lc, axis=1, keepdims=True), 1e-12)
-        pair_lcorr = float(((Ln @ Ln.T).sum() - len(Lp)) / max(1, len(Lp) * (len(Lp) - 1)))
+        pair_lcorr = float(
+            ((Ln @ Ln.T).sum() - len(Lp)) / max(1, len(Lp) * (len(Lp) - 1))
+        )
         ta = top_act[m]
         vals, cnts = np.unique(ta, return_counts=True)
         order = np.argsort(-cnts)
@@ -81,10 +105,13 @@ def main():
     for lane in LANES:
         w, h, actions = T.read_model(T.FROZEN / f"{lane}.bin")
         tr_rows = T.labelled_rows(lane)
-        tr_meta = (json.load(gzip.open(T.OUT159 / "data" / lane / "train.rows.json.gz", "rt")) +
-                   json.load(gzip.open(T.OUT160 / "data" / lane / "train2.rows.json.gz", "rt")))
+        tr_meta = json.load(
+            gzip.open(T.OUT159 / "data" / lane / "train.rows.json.gz", "rt")
+        ) + json.load(gzip.open(T.OUT160 / "data" / lane / "train2.rows.json.gz", "rt"))
         cal_rows = T.sparse_rows(T.OUT159 / "data" / lane / "calibration.npz", 0, 128)
-        cal_meta = json.load(gzip.open(T.OUT159 / "data" / lane / "calibration.rows.json.gz", "rt"))[:128]
+        cal_meta = json.load(
+            gzip.open(T.OUT159 / "data" / lane / "calibration.rows.json.gz", "rt")
+        )[:128]
         lane_out[lane] = dict(
             actions=int(actions),
             init_bin_sha256=fm[lane]["provenance"]["init.bin"]["sha256"],
@@ -96,12 +123,17 @@ def main():
     for grp in GROUPS:
         ms = {l: T.read_model(T.FROZEN / f"{l}.bin")[0] for l in grp}
         l0, l1, l2 = grp
-        entry = dict(init_sha_equal=len({fm[l]["provenance"]["init.bin"]["sha256"] for l in grp}) == 1)
+        entry = dict(
+            init_sha_equal=len({fm[l]["provenance"]["init.bin"]["sha256"] for l in grp})
+            == 1
+        )
         for k in ("w1", "b1", "wp", "bp", "wv"):
             a, b, c = ms[l0][k].ravel(), ms[l1][k].ravel(), ms[l2][k].ravel()
-            entry[k] = dict(corr_01=float(np.corrcoef(a, b)[0, 1]),
-                            corr_02=float(np.corrcoef(a, c)[0, 1]),
-                            corr_12=float(np.corrcoef(b, c)[0, 1]))
+            entry[k] = dict(
+                corr_01=float(np.corrcoef(a, b)[0, 1]),
+                corr_02=float(np.corrcoef(a, c)[0, 1]),
+                corr_12=float(np.corrcoef(b, c)[0, 1]),
+            )
         group_corr["__".join(grp)] = entry
     out = dict(
         schema="origin163_prior_diag/v1",
@@ -112,9 +144,16 @@ def main():
         producer_sha256=E.sha(__file__),
     )
     E.write(E.RUN / "probe163" / "PRIOR_DIAG163.json", out)
-    print("PRIOR_DIAG163", len(lane_out), "go9_jp_p0_static", round(lane_out["go9_jp"]["cal0_127"]["p0"]["static_logit_var_share"], 3),
-          "go13_kr_p1_pass", round(lane_out["go13_kr"]["cal0_127"]["p1"]["pass_top1_share"], 3),
-          "go13_wp_corr", round(group_corr["go13_cn__go13_jp__go13_kr"]["wp"]["corr_02"], 5))
+    print(
+        "PRIOR_DIAG163",
+        len(lane_out),
+        "go9_jp_p0_static",
+        round(lane_out["go9_jp"]["cal0_127"]["p0"]["static_logit_var_share"], 3),
+        "go13_kr_p1_pass",
+        round(lane_out["go13_kr"]["cal0_127"]["p1"]["pass_top1_share"], 3),
+        "go13_wp_corr",
+        round(group_corr["go13_cn__go13_jp__go13_kr"]["wp"]["corr_02"], 5),
+    )
 
 
 if __name__ == "__main__":

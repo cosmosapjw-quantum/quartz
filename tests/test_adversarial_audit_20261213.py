@@ -170,17 +170,23 @@ def test_go_adapter_snapback_does_not_set_ko_point():
     # W(0,0) has neighbors (0,1)=empty and (1,0)=B -> lone White stone in atari.
     # Surrounding W at (1,1), (1,2), (0,3), (2,0) leaves {(0,1),(0,2)} with ONLY liberty (0,0).
     g._board[0 * 5 + 0] = -1  # W (0,0)
-    g._board[1 * 5 + 0] = 1   # B (1,0)
-    g._board[0 * 5 + 2] = 1   # B (0,2)
+    g._board[1 * 5 + 0] = 1  # B (1,0)
+    g._board[0 * 5 + 2] = 1  # B (0,2)
     g._board[0 * 5 + 3] = -1  # W (0,3)
     g._board[1 * 5 + 1] = -1  # W (1,1)
     g._board[1 * 5 + 2] = -1  # W (1,2)
     g._board[2 * 5 + 0] = -1  # W (2,0)
     g._player = 1
-    g.apply_move(1)  # B plays (0,1), captures W at (0,0); B group size == 2, libs == {(0,0)}
+    g.apply_move(
+        1
+    )  # B plays (0,1), captures W at (0,0); B group size == 2, libs == {(0,0)}
     assert g._board[0] == 0
-    assert g._ko_point is None, "snapback capture by 2-stone group must NOT create a ko ban"
-    assert 0 in g.legal_moves(), "White must be legally allowed to recapture immediately in snapback"
+    assert g._ko_point is None, (
+        "snapback capture by 2-stone group must NOT create a ko ban"
+    )
+    assert 0 in g.legal_moves(), (
+        "White must be legally allowed to recapture immediately in snapback"
+    )
     g.apply_move(0)  # White immediately recaptures snapback and removes B(0,1) & B(0,2)
     assert g._board[1] == 0 and g._board[2] == 0
 
@@ -350,7 +356,9 @@ def test_elo_logistic_scale_components_intransitivity_and_paired_variance():
     # Exact logistic odds check: expected score for +200 Elo is ~0.759747
     p_200 = elo_delta_to_expected_score(200.0)
     w = int(round(10000 * p_200))
-    fit = fit_bradley_terry_elo(["strong", "weak"], [("strong", "weak", float(w), 10000.0)])
+    fit = fit_bradley_terry_elo(
+        ["strong", "weak"], [("strong", "weak", float(w), 10000.0)]
+    )
     diff = fit["players"]["strong"]["elo"] - fit["players"]["weak"]["elo"]
     assert abs(diff - 200.0) < 1.5
 
@@ -389,7 +397,7 @@ def test_elo_logistic_scale_components_intransitivity_and_paired_variance():
         # Black ALWAYS wins both games -> pair score is identically 0.5!
         records.append(
             GameRecord(
-                game_id=f"g{2*k}",
+                game_id=f"g{2 * k}",
                 engine_black="A",
                 engine_white="B",
                 outcome="black_win",
@@ -401,7 +409,7 @@ def test_elo_logistic_scale_components_intransitivity_and_paired_variance():
         )
         records.append(
             GameRecord(
-                game_id=f"g{2*k+1}",
+                game_id=f"g{2 * k + 1}",
                 engine_black="B",
                 engine_white="A",
                 outcome="black_win",
@@ -433,10 +441,14 @@ def test_odd_ply_fair_opening_value_sign_and_pre_history_planes():
     cfg = dict(GAME_CONFIGS["gomoku15_free_fair"], _name="gomoku15_free_fair")
     # Simulate 3-stone fair opening: B(112), W(113), B(127) -> White (-1) moves first!
     b0 = [0] * 225
-    b1 = b0[:]; b1[112] = 1
-    b2 = b1[:]; b2[113] = 2
-    b3 = b2[:]; b3[127] = 1  # state at MCTS move 0 (White to move!)
-    b4 = b3[:]; b4[128] = 2  # state at MCTS move 1 (Black to move!)
+    b1 = b0[:]
+    b1[112] = 1
+    b2 = b1[:]
+    b2[113] = 2
+    b3 = b2[:]
+    b3[127] = 1  # state at MCTS move 0 (White to move!)
+    b4 = b3[:]
+    b4[128] = 2  # state at MCTS move 1 (Black to move!)
     payload = {
         "opening": [112, 113, 127],
         "pre_states": [b0, b1, b2],
@@ -487,7 +499,9 @@ def test_replay_isolated_rng_and_d4_symmetry_equivariance():
         assert np.allclose(v1.numpy(), v2.numpy())
 
     # D4 equivariance on 9x9 Go with pass_action=81 fixed
-    rb_go = ReplayBuffer(16, seed=7, symmetry_augment=True, board_size=9, pass_action=81)
+    rb_go = ReplayBuffer(
+        16, seed=7, symmetry_augment=True, board_size=9, pass_action=81
+    )
     s_go = np.zeros((17, 9, 9), dtype=np.float32)
     s_go[0, 1, 2] = 1.0  # single stone at (1, 2)
     p_go = np.zeros(82, dtype=np.float32)
@@ -516,13 +530,44 @@ def test_ablation_study_fair_contract_and_joint_elo(tmp_path):
         {"id": "C3", "condition": "C3", "seed": 42},
     ]
     matches = [
-        {"eval_condition": "E1", "a_id": "C1", "b_id": "C2", "wins_a": 30, "wins_b": 10, "draws": 0, "games": 40, "scored_games": 40},
-        {"eval_condition": "E1", "a_id": "C2", "b_id": "C3", "wins_a": 30, "wins_b": 10, "draws": 0, "games": 40, "scored_games": 40},
-        {"eval_condition": "E1", "a_id": "C1", "b_id": "C3", "wins_a": 36, "wins_b": 4, "draws": 0, "games": 40, "scored_games": 40},
+        {
+            "eval_condition": "E1",
+            "a_id": "C1",
+            "b_id": "C2",
+            "wins_a": 30,
+            "wins_b": 10,
+            "draws": 0,
+            "games": 40,
+            "scored_games": 40,
+        },
+        {
+            "eval_condition": "E1",
+            "a_id": "C2",
+            "b_id": "C3",
+            "wins_a": 30,
+            "wins_b": 10,
+            "draws": 0,
+            "games": 40,
+            "scored_games": 40,
+        },
+        {
+            "eval_condition": "E1",
+            "a_id": "C1",
+            "b_id": "C3",
+            "wins_a": 36,
+            "wins_b": 4,
+            "draws": 0,
+            "games": 40,
+            "scored_games": 40,
+        },
     ]
     agg = ablation.aggregate_matches(runs, matches)
     assert [row["id"] for row in agg["overall"]] == ["C1", "C2", "C3"]
-    assert agg["overall"][0]["self_contained_elo"] > agg["overall"][1]["self_contained_elo"] > agg["overall"][2]["self_contained_elo"]
+    assert (
+        agg["overall"][0]["self_contained_elo"]
+        > agg["overall"][1]["self_contained_elo"]
+        > agg["overall"][2]["self_contained_elo"]
+    )
     assert abs(sum(r["self_contained_elo"] for r in agg["overall"])) < 0.1
     assert agg["elo_diagnostics"]["overall"]["anchor_free"] is True
     assert agg["elo_diagnostics"]["overall"]["order_invariant"] is True
@@ -619,8 +664,22 @@ def test_rapfi_yxshowforbid_dense_board_parity():
         # Place harmless White stones along row 0/14 corners so n_black == n_white
         # (YXBOARD requires strictly alternating B/W move history with Black to move).
         pad_cells = [
-            0 * N + 0, 0 * N + 2, 0 * N + 4, 0 * N + 6, 0 * N + 8, 0 * N + 10, 0 * N + 12, 0 * N + 14,
-            14 * N + 0, 14 * N + 2, 14 * N + 4, 14 * N + 6, 14 * N + 8, 14 * N + 10, 14 * N + 12, 14 * N + 14,
+            0 * N + 0,
+            0 * N + 2,
+            0 * N + 4,
+            0 * N + 6,
+            0 * N + 8,
+            0 * N + 10,
+            0 * N + 12,
+            0 * N + 14,
+            14 * N + 0,
+            14 * N + 2,
+            14 * N + 4,
+            14 * N + 6,
+            14 * N + 8,
+            14 * N + 10,
+            14 * N + 12,
+            14 * N + 14,
         ]
         for p in pad_cells:
             if whites >= blacks:
@@ -747,7 +806,7 @@ def test_rapfi_yxshowforbid_dense_board_parity():
                     raise RuntimeError(f"Rapfi EOF on board {name}")
                 s = out.strip()
                 if s.startswith("FORBID"):
-                    payload = s[len("FORBID"):].strip().rstrip(".")
+                    payload = s[len("FORBID") :].strip().rstrip(".")
                     if payload:
                         for i in range(0, len(payload), 4):
                             chunk = payload[i : i + 4]
@@ -771,7 +830,9 @@ def test_rapfi_yxshowforbid_dense_board_parity():
                     mismatches.append((name, divmod(pos, N), ours, theirs))
         assert mismatches == [], f"Rapfi YXSHOWFORBID mismatches: {mismatches[:5]}"
         assert total_empty >= 40000
-        assert total_forbids >= 200, f"sanity check: expected >=200 forbidden cells, got {total_forbids}"
+        assert total_forbids >= 200, (
+            f"sanity check: expected >=200 forbidden cells, got {total_forbids}"
+        )
     finally:
         try:
             proc.stdin.write("END\n")

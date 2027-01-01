@@ -4,6 +4,7 @@
 Runs 8 test roots at N = 32 with V off and with FAST and records the receipt split: entry
 (initialization) CPU, CPU at stop, and the observer's search/forward CPU where measured.
 """
+
 import gzip
 import json
 
@@ -27,11 +28,21 @@ def main(lane="hex5", width=2):
                 nat.open(lane, root["history"], features=False)
                 r = nat.fixed(model, 32, E.seed("diag-hex-b", lane, root["id"]))
                 m = r["memory"]
-                rows.append(dict(init=r["initialization_cpu_ns"], used=r["cpu_used_at_stop_ns"], post=r["post_stop_cpu_ns"],
-                                 search=m.get("search_cpu_ns"), forward=m.get("physical_forward_cpu_ns"),
-                                 wrapper=m.get("wrapper_overhead_cpu_ns"), calls=r["evaluator_calls"], its=r["iterations"],
-                                 lifecycle=m.get("native_lifecycle_cpu_ns"), tree_drop=r.get("tree_drop_cpu_ns"),
-                                 retire=r.get("retirement_cpu_ns")))
+                rows.append(
+                    dict(
+                        init=r["initialization_cpu_ns"],
+                        used=r["cpu_used_at_stop_ns"],
+                        post=r["post_stop_cpu_ns"],
+                        search=m.get("search_cpu_ns"),
+                        forward=m.get("physical_forward_cpu_ns"),
+                        wrapper=m.get("wrapper_overhead_cpu_ns"),
+                        calls=r["evaluator_calls"],
+                        its=r["iterations"],
+                        lifecycle=m.get("native_lifecycle_cpu_ns"),
+                        tree_drop=r.get("tree_drop_cpu_ns"),
+                        retire=r.get("retirement_cpu_ns"),
+                    )
+                )
                 nat.forget()
         finally:
             nat.close()

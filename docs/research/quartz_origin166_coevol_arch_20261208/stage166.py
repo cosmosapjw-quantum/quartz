@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Move a drafted Origin166 stage artifact into the research directory, register candidate, checkpoint."""
+
 import json
 import shutil
 import sys
@@ -16,7 +17,11 @@ def main(stage, note):
             shutil.move(str(source), str(C.D / name))
     if not (C.D / f"{stage}.md").exists():
         raise FileNotFoundError(stage + ".md")
-    table = json.loads((DRAFTS / ("candidates_R.json" if stage[0] == "R" else "candidates_C.json")).read_text())
+    table = json.loads(
+        (
+            DRAFTS / ("candidates_R.json" if stage[0] == "R" else "candidates_C.json")
+        ).read_text()
+    )
     candidates = C.read(C.D / "CANDIDATES166.json")
     if stage not in candidates:
         candidates[stage] = table[stage]

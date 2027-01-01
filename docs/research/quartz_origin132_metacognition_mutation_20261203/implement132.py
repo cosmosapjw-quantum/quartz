@@ -1,17 +1,28 @@
 from pathlib import Path
-root=Path(__file__).resolve().parents[3]
-p=root/"src/mcts/proof130.rs";s=p.read_text()
-def rep(a,b):
- global s
- assert s.count(a)==1,(a[:80],s.count(a))
- s=s.replace(a,b)
-rep("use super::proof111::{Frontier119, INF120};","use super::proof111::{Frontier119, INF120};\nuse super::proof132 as meta132;")
-rep('''                if let Some(old) = ent.bounds {
+
+root = Path(__file__).resolve().parents[3]
+p = root / "src/mcts/proof130.rs"
+s = p.read_text()
+
+
+def rep(a, b):
+    global s
+    assert s.count(a) == 1, (a[:80], s.count(a))
+    s = s.replace(a, b)
+
+
+rep(
+    "use super::proof111::{Frontier119, INF120};",
+    "use super::proof111::{Frontier119, INF120};\nuse super::proof132 as meta132;",
+)
+rep(
+    """                if let Some(old) = ent.bounds {
                     assert_eq!(old, v);
                 } else {
                     ent.bounds = Some(v);
                     seeds.extend(ent.parents.iter().copied());
-                }''','''                if let Some(old) = ent.bounds {
+                }""",
+    """                if let Some(old) = ent.bounds {
                     assert!(old.0 <= v.0 && v.1 <= old.1);
                     if old != v {
                         ent.bounds = Some(v);
@@ -20,10 +31,13 @@ rep('''                if let Some(old) = ent.bounds {
                 } else {
                     ent.bounds = Some(v);
                     seeds.extend(ent.parents.iter().copied());
-                }''')
-rep('''    certs: HashMap<RuleKey131, Certificate131>,
+                }""",
+)
+rep(
+    """    certs: HashMap<RuleKey131, Certificate131>,
 }
-#[derive(Debug, Serialize)]''','''    certs: HashMap<RuleKey131, Certificate131>,
+#[derive(Debug, Serialize)]""",
+    """    certs: HashMap<RuleKey131, Certificate131>,
     aliases: HashMap<RuleKey131, RuleKey131>,
     symmetric: bool,
 }
@@ -45,14 +59,17 @@ impl Memory131 {
         true
     }
 }
-#[derive(Debug, Serialize)]''')
-rep('''        let old = self.bound(k);
+#[derive(Debug, Serialize)]""",
+)
+rep(
+    """        let old = self.bound(k);
         assert!(old.0 <= v && v <= old.1);
         if old.exact() {
             return false;
         }
         let e = self.nodes.get_mut(&k).expect("materialized child");
-        e.bounds = Some(Bounds(v, v));''','''        self.refine132(k, Bounds(v,v))
+        e.bounds = Some(Bounds(v, v));""",
+    """        self.refine132(k, Bounds(v,v))
     }
     fn refine132(&mut self,k:Key,v:Bounds)->bool{
         let old=self.bound(k);
@@ -60,9 +77,11 @@ rep('''        let old = self.bound(k);
         assert!(new.0<=new.1);
         if new==old{return false;}
         let e = self.nodes.get_mut(&k).expect("materialized child");
-        e.bounds = Some(new);''')
-rep("mem.certs.get(&rule_key(child))","mem.lookup(rule_key(child))")
-rep('''            let r = rule_key(k);
+        e.bounds = Some(new);""",
+)
+rep("mem.certs.get(&rule_key(child))", "mem.lookup(rule_key(child))")
+rep(
+    """            let r = rule_key(k);
             if let Some(c) = memory.certs.get(&r) {
                 assert_eq!(c.value, v.0);
                 continue;
@@ -77,10 +96,14 @@ rep('''            let r = rule_key(k);
                 probe: probes.contains(&k),
             };
             memory.certs.insert(r, c);
-            out.push(c);''','''            let c=Certificate131{key:k,value:v.0,ply,probe:probes.contains(&k)};
-            if memory.insert132(c){out.push(c);}''')
-rep('''impl MctsEngine<Gomoku> {
-    pub(crate) fn run130(''','''// Probe a fresh independent child frontier. Both goal signs are allowed as
+            out.push(c);""",
+    """            let c=Certificate131{key:k,value:v.0,ply,probe:probes.contains(&k)};
+            if memory.insert132(c){out.push(c);}""",
+)
+rep(
+    """impl MctsEngine<Gomoku> {
+    pub(crate) fn run130(""",
+    """// Probe a fresh independent child frontier. Both goal signs are allowed as
 // computation policies; the actual returned interval, not the requested sign,
 // is evidence. This routine never writes MCTS statistics or requests NN rows.
 fn probe132(key:Key,mv:usize,a:usize)->(meta132::Obs,serde_json::Value){
@@ -139,28 +162,45 @@ fn purchase132(ctrl:&mut Controller,key:Key,arms:&[Arm],moves:&[usize],mode:u8,p
         "second_support":second_support,"regret_before":meta132::regret(&bs),"regret_after":meta132::regret(&after)})
 }
 impl MctsEngine<Gomoku> {
-    pub(crate) fn run130(''')
-rep("assert!((3..=9).contains(&mode));","assert!((3..=14).contains(&mode));")
-rep("        let mut slots = 0;","        let mut slots = 0;\n        let mut acquisition132=None;")
-rep("            if mode >= 7 && slots < 2 && steps.len() == [4, 12][slots] {","""            if (mode==10 || mode>=12) && slots==0 && steps.len()==4 {
+    pub(crate) fn run130(""",
+)
+rep("assert!((3..=9).contains(&mode));", "assert!((3..=14).contains(&mode));")
+rep(
+    "        let mut slots = 0;",
+    "        let mut slots = 0;\n        let mut acquisition132=None;",
+)
+rep(
+    "            if mode >= 7 && slots < 2 && steps.len() == [4, 12][slots] {",
+    """            if (mode==10 || mode>=12) && slots==0 && steps.len()==4 {
                 slots=1;
                 acquisition132=Some(purchase132(&mut ctrl,key,&arms,&moves_root,mode,&mut proof_keys));
                 continue;
             }
-            if (7..=9).contains(&mode) && slots < 2 && steps.len() == [4, 12][slots] {""")
-rep('''        result
+            if (7..=9).contains(&mode) && slots < 2 && steps.len() == [4, 12][slots] {""",
+)
+rep(
+    """        result
     }
 }
-#[cfg(test)]''','''        if mode>=10 {
+#[cfg(test)]""",
+    """        if mode>=10 {
             result["proof132"]=serde_json::json!({"acquisition":acquisition132,"symmetry":true,
                 "aliases":memory.as_ref().unwrap().aliases.len()});
         }
         result
     }
 }
-#[cfg(test)]''')
+#[cfg(test)]""",
+)
 p.write_text(s)
-p=root/"src/mcts_server.rs";s=p.read_text()
-rep('filter(|&k|k<=9)else{return fail("contraction129 mode");};','filter(|&k|k<=14)else{return fail("contraction129 mode");};')
-rep("memory:Default::default()});}","memory:crate::mcts::proof130::Memory131::new132(contract.is_some_and(|k|k>=10))});}")
+p = root / "src/mcts_server.rs"
+s = p.read_text()
+rep(
+    'filter(|&k|k<=9)else{return fail("contraction129 mode");};',
+    'filter(|&k|k<=14)else{return fail("contraction129 mode");};',
+)
+rep(
+    "memory:Default::default()});}",
+    "memory:crate::mcts::proof130::Memory131::new132(contract.is_some_and(|k|k>=10))});}",
+)
 p.write_text(s)

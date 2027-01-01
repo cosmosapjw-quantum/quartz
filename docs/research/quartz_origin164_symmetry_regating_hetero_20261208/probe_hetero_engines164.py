@@ -5,6 +5,7 @@ heterogeneous external game engines/oracles across all 6 families in EXT_RUNTIME
 Strictly segregated from native G1-G7 gate criteria (diagnostic_only=True).
 Writes RUN/probe164/HETERO_INVENTORY164.json.
 """
+
 import subprocess
 import time
 from pathlib import Path
@@ -30,7 +31,15 @@ ENGINES = {
     ),
     "gnugo": dict(
         families=["go"],
-        lanes=["go5_cn", "go9_cn", "go9_jp", "go13_cn", "go13_jp", "go19_cn", "go19_jp"],
+        lanes=[
+            "go5_cn",
+            "go9_cn",
+            "go9_jp",
+            "go13_cn",
+            "go13_jp",
+            "go19_cn",
+            "go19_jp",
+        ],
         protocol="GTP",
         path=RT / "gnugo/gnugo",
         role="external_classical_go_engine",
@@ -84,8 +93,17 @@ ENGINES = {
 def smoke_test(name, cfg):
     p = cfg["path"]
     if name == "stockfish":
-        r = subprocess.run([str(p)], input="uci\nisready\nquit\n", text=True, capture_output=True, timeout=10, check=True)
-        return "uciok" in r.stdout and "readyok" in r.stdout, r.stdout.splitlines()[0] if r.stdout else ""
+        r = subprocess.run(
+            [str(p)],
+            input="uci\nisready\nquit\n",
+            text=True,
+            capture_output=True,
+            timeout=10,
+            check=True,
+        )
+        return "uciok" in r.stdout and "readyok" in r.stdout, r.stdout.splitlines()[
+            0
+        ] if r.stdout else ""
     if name == "pons":
         r = subprocess.run(
             [str(p), "-b", str(RT / "pons/7x6_small.book"), "-a"],
@@ -98,22 +116,65 @@ def smoke_test(name, cfg):
         out = r.stdout.strip()
         return bool(out and len(out.split()) >= 7), out[:80]
     if name == "gnugo":
-        r = subprocess.run([str(p), "--mode", "gtp", "--level", "1"], input="name\nversion\nquit\n", text=True, capture_output=True, timeout=10, check=True)
+        r = subprocess.run(
+            [str(p), "--mode", "gtp", "--level", "1"],
+            input="name\nversion\nquit\n",
+            text=True,
+            capture_output=True,
+            timeout=10,
+            check=True,
+        )
         return "GNU Go" in r.stdout, r.stdout.strip().replace("\n", " | ")[:80]
     if name == "mohex":
-        r = subprocess.run([str(p)], input="name\nversion\nquit\n", text=True, capture_output=True, timeout=10, cwd=str(RT / "mohex"), check=True)
-        return "MoHex" in r.stdout or "=" in r.stdout, r.stdout.strip().replace("\n", " | ")[:80]
+        r = subprocess.run(
+            [str(p)],
+            input="name\nversion\nquit\n",
+            text=True,
+            capture_output=True,
+            timeout=10,
+            cwd=str(RT / "mohex"),
+            check=True,
+        )
+        return "MoHex" in r.stdout or "=" in r.stdout, r.stdout.strip().replace(
+            "\n", " | "
+        )[:80]
     if name == "rapfi_search":
-        r = subprocess.run([str(p)], input="START 15\nABOUT\nEND\n", text=True, capture_output=True, timeout=15, cwd=str(RT / "rapfi_search"), check=True)
+        r = subprocess.run(
+            [str(p)],
+            input="START 15\nABOUT\nEND\n",
+            text=True,
+            capture_output=True,
+            timeout=15,
+            cwd=str(RT / "rapfi_search"),
+            check=True,
+        )
         return "OK" in r.stdout, r.stdout.strip().replace("\n", " | ")[:80]
     if name == "rapfi_nnue":
-        r = subprocess.run([str(p)], input="START 15\nABOUT\nEND\n", text=True, capture_output=True, timeout=15, cwd=str(RT / "rapfi_nnue"), check=True)
-        return "OK" in r.stdout or "name=" in r.stdout.lower(), r.stdout.strip().replace("\n", " | ")[:80]
+        r = subprocess.run(
+            [str(p)],
+            input="START 15\nABOUT\nEND\n",
+            text=True,
+            capture_output=True,
+            timeout=15,
+            cwd=str(RT / "rapfi_nnue"),
+            check=True,
+        )
+        return (
+            "OK" in r.stdout or "name=" in r.stdout.lower(),
+            r.stdout.strip().replace("\n", " | ")[:80],
+        )
     if name == "nn7":
         gpy = "/home/cosmosapjw/quantum/research/quartz_origin159_gpu_env_20261207/bin/python"
         r = subprocess.run(
-            [gpy, "-c", f"import torch; ck=torch.load('{p}', map_location='cpu', weights_only=False); print(type(ck).__name__, len(ck) if hasattr(ck,'__len__') else 0)"],
-            text=True, capture_output=True, timeout=15, check=True,
+            [
+                gpy,
+                "-c",
+                f"import torch; ck=torch.load('{p}', map_location='cpu', weights_only=False); print(type(ck).__name__, len(ck) if hasattr(ck,'__len__') else 0)",
+            ],
+            text=True,
+            capture_output=True,
+            timeout=15,
+            check=True,
         )
         return True, r.stdout.strip()[:80]
     if name == "open_spiel":
@@ -121,8 +182,15 @@ def smoke_test(name, cfg):
         assert sp_lib
         cpy = "/home/cosmosapjw/quantum/research/quartz_origin159_compact_search_20261207/venv/bin/python"
         r = subprocess.run(
-            [cpy, "-c", f"import sys; sys.path.insert(0,'{sp_lib[0]}'); import pyspiel; g=pyspiel.load_game('tic_tac_toe'); print(g.get_type().short_name, g.num_distinct_actions())"],
-            text=True, capture_output=True, timeout=15, check=True,
+            [
+                cpy,
+                "-c",
+                f"import sys; sys.path.insert(0,'{sp_lib[0]}'); import pyspiel; g=pyspiel.load_game('tic_tac_toe'); print(g.get_type().short_name, g.num_distinct_actions())",
+            ],
+            text=True,
+            capture_output=True,
+            timeout=15,
+            check=True,
         )
         return "tic_tac_toe" in r.stdout, r.stdout.strip()[:80]
     raise ValueError(name)
@@ -137,7 +205,10 @@ def main():
         assert p.exists(), p
         ok, banner = smoke_test(name, cfg)
         assert ok, (name, banner)
-        extras = {str(ep.name): dict(sha256=E.sha(ep), bytes=ep.stat().st_size) for ep in cfg.get("extra", [])}
+        extras = {
+            str(ep.name): dict(sha256=E.sha(ep), bytes=ep.stat().st_size)
+            for ep in cfg.get("extra", [])
+        }
         entry = dict(
             families=cfg["families"],
             lanes=cfg["lanes"],

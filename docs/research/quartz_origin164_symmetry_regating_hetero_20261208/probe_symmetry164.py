@@ -4,6 +4,7 @@
 
 Writes RUN/probe164/SYMMETRY_CHECK164.json when run as main.
 """
+
 import gzip
 import json
 import sys
@@ -21,9 +22,9 @@ import engine164 as E  # noqa: E402
 
 def bucket160(idx):
     idx = np.asarray(idx, dtype=np.uint64)
-    k = idx + np.uint64(0x9e3779b97f4a7c15)
-    k = (k ^ (k >> np.uint64(30))) * np.uint64(0xbf58476d1ce4e5b9)
-    k = (k ^ (k >> np.uint64(27))) * np.uint64(0x94d049bb133111eb)
+    k = idx + np.uint64(0x9E3779B97F4A7C15)
+    k = (k ^ (k >> np.uint64(30))) * np.uint64(0xBF58476D1CE4E5B9)
+    k = (k ^ (k >> np.uint64(27))) * np.uint64(0x94D049BB133111EB)
     k = k ^ (k >> np.uint64(31))
     b = (k % np.uint64(256)).astype(np.int64)
     neg = (k >> np.uint64(63)) != 0
@@ -47,10 +48,14 @@ def go_k_stones(n, history):
     for pos in range(n2):
         r, c = divmod(pos, n)
         ns = []
-        if r > 0: ns.append(pos - n)
-        if r + 1 < n: ns.append(pos + n)
-        if c > 0: ns.append(pos - 1)
-        if c + 1 < n: ns.append(pos + 1)
+        if r > 0:
+            ns.append(pos - n)
+        if r + 1 < n:
+            ns.append(pos + n)
+        if c > 0:
+            ns.append(pos - 1)
+        if c + 1 < n:
+            ns.append(pos + 1)
         nbrs.append(tuple(ns))
 
     def group_and_libs(start, color):
@@ -98,13 +103,26 @@ def gomoku15_k_stones(history):
     r = min(m, 7)
     return r * (r + 1) // 2 + 8 * max(0, m - 7)
 
+
 BOARD_N = {
-    "go5_cn": 5, "go9_cn": 9, "go9_jp": 9, "go9_kr": 9,
-    "go13_cn": 13, "go13_jp": 13, "go13_kr": 13,
-    "go19_cn": 19, "go19_jp": 19, "go19_kr": 19,
-    "gomoku7": 7, "gomoku9": 9,
-    "gomoku15_caro": 15, "gomoku15_free": 15, "gomoku15_omok": 15,
-    "gomoku15_renju": 15, "gomoku15_std": 15, "rapfi15": 15,
+    "go5_cn": 5,
+    "go9_cn": 9,
+    "go9_jp": 9,
+    "go9_kr": 9,
+    "go13_cn": 13,
+    "go13_jp": 13,
+    "go13_kr": 13,
+    "go19_cn": 19,
+    "go19_jp": 19,
+    "go19_kr": 19,
+    "gomoku7": 7,
+    "gomoku9": 9,
+    "gomoku15_caro": 15,
+    "gomoku15_free": 15,
+    "gomoku15_omok": 15,
+    "gomoku15_renju": 15,
+    "gomoku15_std": 15,
+    "rapfi15": 15,
 }
 DIRS = ((0, 1), (1, 0), (1, 1), (1, -1))
 
@@ -129,7 +147,7 @@ def compute_flipped_x(lane, x, metas):
     max_err = 0.0
     for i in range(N):
         ks = exact_k_stones(lane, metas[i]["history"])
-        is_black = (par[i] == 0)
+        is_black = par[i] == 0
         nz_cur = ks + (n2 if is_black else 0)
         nz_opp = ks + (0 if is_black else n2)
         norm_cur = np.sqrt(max(nz_cur / 256.0, 1.0))
@@ -161,7 +179,11 @@ def _makes_exact5_or_overline(board, pos, val, n=15):
     has5 = False
     has_over = False
     for dr, dc in DIRS:
-        tot = 1 + _count_dir(board, r, c, dr, dc, val, n) + _count_dir(board, r, c, -dr, -dc, val, n)
+        tot = (
+            1
+            + _count_dir(board, r, c, dr, dc, val, n)
+            + _count_dir(board, r, c, -dr, -dc, val, n)
+        )
         if tot == 5:
             has5 = True
         elif tot >= 6:
@@ -284,11 +306,17 @@ def main():
         tr = T.labelled_rows(lane)
         tr_meta = (
             json.load(gzip.open(T.OUT159 / "data" / lane / "train.rows.json.gz", "rt"))
-            + json.load(gzip.open(T.OUT160 / "data" / lane / "train2.rows.json.gz", "rt"))
-        )[:T.ROWS]
+            + json.load(
+                gzip.open(T.OUT160 / "data" / lane / "train2.rows.json.gz", "rt")
+            )
+        )[: T.ROWS]
         cal = T.sparse_rows(T.OUT159 / "data" / lane / "calibration.npz")
-        cal_meta = json.load(gzip.open(T.OUT159 / "data" / lane / "calibration.rows.json.gz", "rt"))
-        ref_cal = json.load(gzip.open(E.OUT160 / "reference_cal" / f"{lane}.json.gz", "rt"))["records"]
+        cal_meta = json.load(
+            gzip.open(T.OUT159 / "data" / lane / "calibration.rows.json.gz", "rt")
+        )
+        ref_cal = json.load(
+            gzip.open(E.OUT160 / "reference_cal" / f"{lane}.json.gz", "rt")
+        )["records"]
         xf_tr, par_tr, err_tr = compute_flipped_x(lane, tr["x"], tr_meta)
         xf_cal, par_cal, err_cal = compute_flipped_x(lane, cal["x"], cal_meta)
         # Round-trip check
@@ -297,7 +325,7 @@ def main():
         rt_err = 0.0
         for i in range(len(tr_meta)):
             ks = exact_k_stones(lane, tr_meta[i]["history"])
-            is_black = (par_tr[i] == 0)
+            is_black = par_tr[i] == 0
             norm_cur = np.sqrt(max((ks + (n2 if is_black else 0)) / 256.0, 1.0))
             norm_opp = np.sqrt(max((ks + (0 if is_black else n2)) / 256.0, 1.0))
             y_opp = np.round(xf_tr[i].astype(np.float64) * norm_opp)
@@ -312,7 +340,9 @@ def main():
         if lane in ("gomoku15_omok", "gomoku15_renju"):
             for i in range(len(tr_meta)):
                 if par_tr[i] == 1:
-                    keep, nf = swapped_forbidden_mask(lane, tr["legal"][i], tr_meta[i]["history"])
+                    keep, nf = swapped_forbidden_mask(
+                        lane, tr["legal"][i], tr_meta[i]["history"]
+                    )
                     if nf > 0:
                         forb_rows += 1
                         forb_moves_total += nf
@@ -325,10 +355,16 @@ def main():
             m = par_cal[:128] == p
             v_cal[m] -= v_cal[m].mean()
             qs_cal[m] -= qs_cal[m].mean()
-        corr = float(np.corrcoef(v_cal, qs_cal)[0, 1]) if v_cal.std() > 1e-12 and qs_cal.std() > 1e-12 else 0.0
+        corr = (
+            float(np.corrcoef(v_cal, qs_cal)[0, 1])
+            if v_cal.std() > 1e-12 and qs_cal.std() > 1e-12
+            else 0.0
+        )
         out_lanes[lane] = dict(
             board_n=BOARD_N[lane],
-            symmetry_group="D4_explicit_Z2_broken" if lane in ("gomoku15_omok", "gomoku15_renju") else "D4_x_Z2_exact",
+            symmetry_group="D4_explicit_Z2_broken"
+            if lane in ("gomoku15_omok", "gomoku15_renju")
+            else "D4_x_Z2_exact",
             train_max_int_err=err_tr,
             cal_max_int_err=err_cal,
             roundtrip_max_err=rt_err,

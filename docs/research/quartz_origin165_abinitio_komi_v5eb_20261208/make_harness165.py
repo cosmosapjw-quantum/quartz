@@ -3,6 +3,7 @@
 164 -> 165, 163 -> 164, 162 -> 163, 161 -> 162 replacements; parent SHAs = final164
 MATHHARNESS164/MUTATIONS164; context accounting 1,231 + 20 = 1,251; Origin165 units and
 direct consumers added explicitly (C10)."""
+
 import hashlib
 from pathlib import Path
 
@@ -34,7 +35,9 @@ for tok, new in zip(tokens, NEW_PARENT):
     assert text.count(tok) == 1
     text = text.replace(tok, new)
 
-old_count = "dict(inherited164=1211, final164_candidates_added=20, retained165_contexts=1231)"
+old_count = (
+    "dict(inherited164=1211, final164_candidates_added=20, retained165_contexts=1231)"
+)
 assert text.count(old_count) == 1, "expected 1 occurrence of context_accounting check"
 text = text.replace(
     old_count,
@@ -44,20 +47,20 @@ text = text.replace(
 # Add Origin165 units
 units_anchor = '    ("learning", "hetero_external_8engine_diag"),               # new165: R06/C06/C09 segregated 8-engine external diagnostic\n}'
 assert text.count(units_anchor) == 1, "units anchor not found"
-new_units = '''    ("learning", "hetero_external_8engine_diag"),               # inherited164: segregated 8-engine external diagnostic
+new_units = """    ("learning", "hetero_external_8engine_diag"),               # inherited164: segregated 8-engine external diagnostic
     ("learning", "chinese_go_d4_komi_diag"),                    # new165: R01/C03 Chinese-Go D4-komi diagnostic
     ("learning", "pass_barrier_d4_gauge_diag"),                 # new165: R02/C06 CN Go D4 + STN pass-barrier diagnostic
     ("decision", "typed_regret_abinitio_gen3_vs_gen0"),         # new165: R03/C07 zero-teacher ab-initio Gen3-Gen0 regret delta
     ("learning", "abinitio_selfplay_convergence_diag"),         # new165: R03/C04/C07 zero-teacher I9 + fan-out diagnostic
     ("cost", "abinitio_roofline_velocity_diag"),                # new165: R04/C05 Amdahl-Roofline width velocity diagnostic
     ("cost", "complete_cpu_saving_v5eb_vs_V2"),                 # new165: R05/C05 unified V5_eb complete CPU diagnostic
-}'''
+}"""
 text = text.replace(units_anchor, new_units)
 
 # Replace DIRECT_CONSUMERS block for Origin165
 dc_start = text.index("DIRECT_CONSUMERS = {")
 dc_end = text.index("}\nNON_EMPIRICAL", dc_start) + 1
-new_dc = '''DIRECT_CONSUMERS = {
+new_dc = """DIRECT_CONSUMERS = {
     "diag:chinese_go_d4_komi": "N165-R01",
     "repair165:regret_vs_frozen": "N165-R02",
     "repair165:cn2_d4_pass_barrier": "N165-R02",
@@ -82,7 +85,7 @@ new_dc = '''DIRECT_CONSUMERS = {
     "selection:holm_20k_stability165": "N165-R07",
     "games:V5eb_rep16_165_vs_V2_frozen32_23": "N165-R08",
     "gate:deploy_level165": "N165-R08",
-}'''
+}"""
 text = text[:dc_start] + new_dc + text[dc_end:]
 
 for digest in NEW_PARENT:

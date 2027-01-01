@@ -3,6 +3,7 @@
 Re-reads raw files, binaries, arena pairs, test counts, and the frozen 51-clause spec directly;
 never accepts summary PASS booleans as proof; exits nonzero on any missing, stale, NaN, or
 contradictory artifact."""
+
 from collections import Counter, defaultdict
 from pathlib import Path
 import argparse
@@ -71,7 +72,9 @@ def eval_clause(obs, op: str, thresh) -> bool:
     raise ValueError(f"Unknown operator: {op}")
 
 
-def verify_bundle(manifest: dict, raw_dir: Path, spec_path: Path) -> tuple[bool, list[str], dict]:
+def verify_bundle(
+    manifest: dict, raw_dir: Path, spec_path: Path
+) -> tuple[bool, list[str], dict]:
     errors: list[str] = []
     details: dict = {}
 
@@ -87,7 +90,9 @@ def verify_bundle(manifest: dict, raw_dir: Path, spec_path: Path) -> tuple[bool,
     else:
         actual_spec_sha = sha256_file(spec_path)
         if actual_spec_sha != SPEC_EXPECTED_SHA:
-            errors.append(f"deleted_or_altered_gate_spec: spec sha {actual_spec_sha} != {SPEC_EXPECTED_SHA}")
+            errors.append(
+                f"deleted_or_altered_gate_spec: spec sha {actual_spec_sha} != {SPEC_EXPECTED_SHA}"
+            )
         spec = json.loads(spec_path.read_text(encoding="utf-8"))
         if manifest.get("spec_sha256") != actual_spec_sha:
             errors.append("deleted_or_altered_gate_spec: manifest spec_sha256 mismatch")
@@ -118,9 +123,16 @@ def verify_bundle(manifest: dict, raw_dir: Path, spec_path: Path) -> tuple[bool,
         else:
             actual_bin = sha256_file(bp)
             if actual_bin != target_bin_sha:
-                errors.append(f"stale_binary_sha: live binary {actual_bin} != manifest {target_bin_sha}")
+                errors.append(
+                    f"stale_binary_sha: live binary {actual_bin} != manifest {target_bin_sha}"
+                )
 
-    for sub_key in ("gate_observations", "arena_receipt", "test_receipt", "audit_receipt"):
+    for sub_key in (
+        "gate_observations",
+        "arena_receipt",
+        "test_receipt",
+        "audit_receipt",
+    ):
         sub = manifest.get(sub_key)
         if not isinstance(sub, dict):
             errors.append(f"missing_or_nan: missing section {sub_key}")
@@ -139,10 +151,14 @@ def verify_bundle(manifest: dict, raw_dir: Path, spec_path: Path) -> tuple[bool,
             for cid, cdef in gdef["clauses"].items()
         }
         if len(expected_clauses) != 51:
-            errors.append(f"deleted_or_altered_gate_spec: spec clause count {len(expected_clauses)} != 51")
+            errors.append(
+                f"deleted_or_altered_gate_spec: spec clause count {len(expected_clauses)} != 51"
+            )
         for full_key, cdef in expected_clauses.items():
             if full_key not in gate_obs:
-                errors.append(f"deleted_or_altered_gate_spec: missing observed clause {full_key}")
+                errors.append(
+                    f"deleted_or_altered_gate_spec: missing observed clause {full_key}"
+                )
                 continue
             val = gate_obs[full_key]
             if val is None or (isinstance(val, float) and not math.isfinite(val)):
@@ -156,10 +172,19 @@ def verify_bundle(manifest: dict, raw_dir: Path, spec_path: Path) -> tuple[bool,
 
     # 6. Test receipt: reject 0-test filter greenwash!
     test_rec = manifest.get("test_receipt", {})
-    for suite_name in ("rust_origin174", "rust_release", "rust_idea_foundry", "pytest_origin174", "pytest_audit", "pytest_full"):
+    for suite_name in (
+        "rust_origin174",
+        "rust_release",
+        "rust_idea_foundry",
+        "pytest_origin174",
+        "pytest_audit",
+        "pytest_full",
+    ):
         entry = test_rec.get("suites", {}).get(suite_name)
         if not isinstance(entry, dict):
-            errors.append(f"zero_tests_executed: missing required test suite {suite_name}")
+            errors.append(
+                f"zero_tests_executed: missing required test suite {suite_name}"
+            )
             continue
         passed = entry.get("passed", 0)
         failed = entry.get("failed", -1)
@@ -190,21 +215,29 @@ def verify_bundle(manifest: dict, raw_dir: Path, spec_path: Path) -> tuple[bool,
             lanes_seen[l] += 1
             oc = r.get("outcome_category")
             if oc not in ("win", "draw", "loss", "cap", "timeout", "error"):
-                errors.append(f"broken_pair_or_censor_mix: record {i} invalid outcome_category={oc}")
+                errors.append(
+                    f"broken_pair_or_censor_mix: record {i} invalid outcome_category={oc}"
+                )
             if oc in ("win", "draw", "loss"):
                 term_by_lane[l] += 1
                 if not r.get("terminal", False):
-                    errors.append(f"broken_pair_or_censor_mix: record {i} non-terminal labeled as {oc}")
+                    errors.append(
+                        f"broken_pair_or_censor_mix: record {i} non-terminal labeled as {oc}"
+                    )
             else:
                 if r.get("terminal", False):
-                    errors.append(f"broken_pair_or_censor_mix: record {i} terminal labeled as {oc}")
+                    errors.append(
+                        f"broken_pair_or_censor_mix: record {i} terminal labeled as {oc}"
+                    )
             pair_legs[(sid, l, r.get("pair"))].add(bool(r.get("swap")))
 
             # Verify independent per-arm evaluator digests match each other & declared file bytes
             ea = r.get("evaluator_sha256_a")
             eb = r.get("evaluator_sha256_b")
             if not ea or not eb or ea != eb:
-                errors.append(f"spoofed_evaluator_digest: record {i} arm A ({ea}) != arm B ({eb})")
+                errors.append(
+                    f"spoofed_evaluator_digest: record {i} arm A ({ea}) != arm B ({eb})"
+                )
 
         for req_l in REQUIRED_LANES:
             if lanes_seen[req_l] == 0:
@@ -214,7 +247,9 @@ def verify_bundle(manifest: dict, raw_dir: Path, spec_path: Path) -> tuple[bool,
 
         incomplete_pairs = [k for k, v in pair_legs.items() if v != {False, True}]
         if incomplete_pairs:
-            errors.append(f"broken_pair_or_censor_mix: {len(incomplete_pairs)} unpaired games (e.g. {incomplete_pairs[0]})")
+            errors.append(
+                f"broken_pair_or_censor_mix: {len(incomplete_pairs)} unpaired games (e.g. {incomplete_pairs[0]})"
+            )
 
         # Cross-check declared evaluator checkpoint files on disk when provided
         for ev_id, ev_info in arena_rec.get("evaluators", {}).items():
@@ -223,11 +258,19 @@ def verify_bundle(manifest: dict, raw_dir: Path, spec_path: Path) -> tuple[bool,
             if ef:
                 ep = raw_dir / ef
                 if not ep.is_file():
-                    errors.append(f"spoofed_evaluator_digest: evaluator file missing {ef}")
+                    errors.append(
+                        f"spoofed_evaluator_digest: evaluator file missing {ef}"
+                    )
                 else:
                     actual_e = sha256_file(ep)
-                    if actual_e != expected_e or actual_e != ev_info.get("arm_a_loaded_sha256") or actual_e != ev_info.get("arm_b_loaded_sha256"):
-                        errors.append(f"spoofed_evaluator_digest: evaluator {ev_id} file/arm digest mismatch")
+                    if (
+                        actual_e != expected_e
+                        or actual_e != ev_info.get("arm_a_loaded_sha256")
+                        or actual_e != ev_info.get("arm_b_loaded_sha256")
+                    ):
+                        errors.append(
+                            f"spoofed_evaluator_digest: evaluator {ev_id} file/arm digest mismatch"
+                        )
 
         details["arena_records"] = len(records)
         details["arena_terminal_by_lane"] = dict(term_by_lane)
@@ -254,7 +297,12 @@ def main():
     args = ap.parse_args()
     manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
     ok, errs, details = verify_bundle(manifest, Path(args.raw_dir), Path(args.spec))
-    print(json.dumps({"ok": ok, "error_count": len(errs), "errors": errs, "details": details}, indent=2))
+    print(
+        json.dumps(
+            {"ok": ok, "error_count": len(errs), "errors": errs, "details": details},
+            indent=2,
+        )
+    )
     sys.exit(0 if ok else 1)
 
 

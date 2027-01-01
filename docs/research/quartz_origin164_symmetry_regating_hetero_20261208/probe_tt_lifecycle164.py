@@ -6,6 +6,7 @@ Verifies NEXT164 §2.3 default-on readiness gaps:
   2) Missing QUARTZ163_TT_REUSE=0 explicit rollback override when QUARTZ163_V4=1 in tie162.rs.
 Writes RUN/probe164/TT_LIFECYCLE_MODEL164.json.
 """
+
 import re
 import time
 from pathlib import Path
@@ -25,7 +26,9 @@ def main():
     assert "pub const NUM_BUCKETS: usize = 256;" in tt_src
     assert "const MAX_RECYCLED_ARENA_BYTES: usize = 512 * 1024;" in tt_src
 
-    m = re.search(r"pub\(crate\)\s+fn\s+tt_reuse163\(\)\s*->\s*bool\s*\{([^}]+)\}", tie_src, re.S)
+    m = re.search(
+        r"pub\(crate\)\s+fn\s+tt_reuse163\(\)\s*->\s*bool\s*\{([^}]+)\}", tie_src, re.S
+    )
     assert m is not None
     body = m.group(1)
     # Check whether QUARTZ163_TT_REUSE="0" is explicitly handled before `|| v4_163()`
@@ -41,7 +44,9 @@ def main():
         scaling[f"T{threads}"] = dict(
             uncapped_worst_mib=round(threads * k_types * single_type_max_mib, 2),
             capped_32mib_max_mib=round(threads * cap_mib, 2),
-            reduction_factor=round((threads * k_types * single_type_max_mib) / (threads * cap_mib), 2),
+            reduction_factor=round(
+                (threads * k_types * single_type_max_mib) / (threads * cap_mib), 2
+            ),
         )
     res = dict(
         schema="origin164_tt_lifecycle_model/v1",

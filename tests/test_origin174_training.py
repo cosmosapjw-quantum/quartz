@@ -1,4 +1,5 @@
 """Origin174 C05/C07 training split, leakage, symmetry legality, and seed alignment tests."""
+
 from __future__ import annotations
 
 import copy
@@ -21,7 +22,20 @@ from tools.quartz174.split import (  # noqa: E402
 )
 
 
-def _make_row(lane: str, rows: int, cols: int, ch: int, n_act: int, *, grid=None, player=1, finished=True, z=1.0, game_id=0, src="arm"):
+def _make_row(
+    lane: str,
+    rows: int,
+    cols: int,
+    ch: int,
+    n_act: int,
+    *,
+    grid=None,
+    player=1,
+    finished=True,
+    z=1.0,
+    game_id=0,
+    src="arm",
+):
     if grid is None:
         g = np.zeros((ch, rows, cols), dtype=np.float32)
         g[0, 0, 1] = 1.0
@@ -51,8 +65,12 @@ def test_c05_game_legal_symmetry_groups_reject_illegal_rotations():
     r_rot = _make_row("chess", 8, 8, 18, 4672, grid=g_chess_rot, game_id=2, src="ev")
     r_flip = _make_row("chess", 8, 8, 18, 4672, grid=g_chess_hflip, game_id=3, src="ev")
     assert GAME_SYMMETRY_GROUP["chess"] == ("identity_only", 1)
-    assert symmetry_orbit_key_v174("chess", r0) != symmetry_orbit_key_v174("chess", r_rot)
-    assert symmetry_orbit_key_v174("chess", r0) != symmetry_orbit_key_v174("chess", r_flip)
+    assert symmetry_orbit_key_v174("chess", r0) != symmetry_orbit_key_v174(
+        "chess", r_rot
+    )
+    assert symmetry_orbit_key_v174("chess", r0) != symmetry_orbit_key_v174(
+        "chess", r_flip
+    )
 
     # Connect4: horizontal mirror collapses, vertical mirror MUST NOT collapse!
     g_c4 = np.zeros((3, 6, 7), dtype=np.float32)
@@ -60,10 +78,18 @@ def test_c05_game_legal_symmetry_groups_reject_illegal_rotations():
     g_c4_hflip = g_c4[:, :, ::-1]
     g_c4_vflip = g_c4[:, ::-1, :]
     c0 = _make_row("gravity_connect4", 6, 7, 3, 7, grid=g_c4, game_id=1, src="tr")
-    c_h = _make_row("gravity_connect4", 6, 7, 3, 7, grid=g_c4_hflip, game_id=2, src="ev")
-    c_v = _make_row("gravity_connect4", 6, 7, 3, 7, grid=g_c4_vflip, game_id=3, src="ev")
-    assert symmetry_orbit_key_v174("gravity_connect4", c0) == symmetry_orbit_key_v174("gravity_connect4", c_h)
-    assert symmetry_orbit_key_v174("gravity_connect4", c0) != symmetry_orbit_key_v174("gravity_connect4", c_v)
+    c_h = _make_row(
+        "gravity_connect4", 6, 7, 3, 7, grid=g_c4_hflip, game_id=2, src="ev"
+    )
+    c_v = _make_row(
+        "gravity_connect4", 6, 7, 3, 7, grid=g_c4_vflip, game_id=3, src="ev"
+    )
+    assert symmetry_orbit_key_v174("gravity_connect4", c0) == symmetry_orbit_key_v174(
+        "gravity_connect4", c_h
+    )
+    assert symmetry_orbit_key_v174("gravity_connect4", c0) != symmetry_orbit_key_v174(
+        "gravity_connect4", c_v
+    )
 
     # Hex5: 180-deg rotation collapses, 90-deg rotation MUST NOT collapse!
     g_hx = np.zeros((3, 5, 5), dtype=np.float32)
@@ -84,7 +110,9 @@ def test_c05_negative_leakage_and_mask_rejections():
     g_ev_clean[0, 1, 1] = 1.0  # center square is distinct D4 orbit from edge square!
 
     tr = [_make_row("tictactoe", 3, 3, 3, 9, grid=g_tr, game_id=1, src="train_p1")]
-    ev_clean = [_make_row("tictactoe", 3, 3, 3, 9, grid=g_ev_clean, game_id=101, src="eval_p1")]
+    ev_clean = [
+        _make_row("tictactoe", 3, 3, 3, 9, grid=g_ev_clean, game_id=101, src="eval_p1")
+    ]
     out = verify_split_no_leakage("tictactoe", tr, ev_clean)
     assert out["zero_leakage_verified"] is True
 
@@ -97,7 +125,9 @@ def test_c05_negative_leakage_and_mask_rejections():
 
     # 2. D4 symmetric twin rejected
     g_rot90 = np.rot90(g_tr, 1, axes=(1, 2))
-    ev_sym = [_make_row("tictactoe", 3, 3, 3, 9, grid=g_rot90, game_id=203, src="eval_p1")]
+    ev_sym = [
+        _make_row("tictactoe", 3, 3, 3, 9, grid=g_rot90, game_id=203, src="eval_p1")
+    ]
     with pytest.raises(ValueError, match="symmetry_orbit_leakage"):
         verify_split_no_leakage("tictactoe", tr, ev_sym)
 
@@ -107,18 +137,39 @@ def test_c05_negative_leakage_and_mask_rejections():
         verify_split_no_leakage("tictactoe", tr, ev_clean, gen0_rows=g0)
 
     # 4. Empty terminal mask rejected
-    ev_no_term = [_make_row("tictactoe", 3, 3, 3, 9, grid=g_ev_clean, finished=False, z=0.0, game_id=204, src="eval_p1")]
+    ev_no_term = [
+        _make_row(
+            "tictactoe",
+            3,
+            3,
+            3,
+            9,
+            grid=g_ev_clean,
+            finished=False,
+            z=0.0,
+            game_id=204,
+            src="eval_p1",
+        )
+    ]
     with pytest.raises(ValueError, match="empty_terminal_mask"):
-        validate_rows_strict_v174("tictactoe", ev_no_term, require_nonempty_terminal=True)
+        validate_rows_strict_v174(
+            "tictactoe", ev_no_term, require_nonempty_terminal=True
+        )
 
     # 5. Non-terminal nonzero label leakage rejected
     ev_leak_z = copy.deepcopy(ev_no_term)
     ev_leak_z[0]["z"] = 1.0
     with pytest.raises(ValueError, match="label_leakage_nonterminal_nonzero_z"):
-        validate_rows_strict_v174("tictactoe", ev_leak_z, require_nonempty_terminal=False)
+        validate_rows_strict_v174(
+            "tictactoe", ev_leak_z, require_nonempty_terminal=False
+        )
 
     # 6. Seed mismatch and train/eval seed collision rejected
     with pytest.raises(ValueError, match="seed_mismatch"):
-        check_seed_alignment_v174({"fixed": 100, "quartz": 200}, {"fixed": 100, "quartz": 201}, {999})
+        check_seed_alignment_v174(
+            {"fixed": 100, "quartz": 200}, {"fixed": 100, "quartz": 201}, {999}
+        )
     with pytest.raises(ValueError, match="seed_collision_train_eval"):
-        check_seed_alignment_v174({"fixed": 100, "quartz": 200}, {"fixed": 100, "quartz": 200}, {200})
+        check_seed_alignment_v174(
+            {"fixed": 100, "quartz": 200}, {"fixed": 100, "quartz": 200}, {200}
+        )

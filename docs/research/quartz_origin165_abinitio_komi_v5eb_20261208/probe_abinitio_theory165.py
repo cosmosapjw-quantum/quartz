@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Origin165 R03 probe: deductive verification of antipodal orthogonal frame initialization
 (zero dead ReLU guarantee + exact uniform Gen-0 prior) and L1 cache footprint of w8/w16 vs w32."""
+
 import json
 import math
 
@@ -13,7 +14,12 @@ def main():
     rng = np.random.default_rng(16503)
     # Test on synthetic + real native x256 vectors from tictactoe, hex5, gomoku7, go9_cn
     E.protocol_log("lifetime")
-    E.bind_binary(E.BINARY164, E.BINARY164_SHA, kernel="transposed", extra_env={"QUARTZ161_V2": "1"})
+    E.bind_binary(
+        E.BINARY164,
+        E.BINARY164_SHA,
+        kernel="transposed",
+        extra_env={"QUARTZ161_V2": "1"},
+    )
     nat = E.Native(E.RUN / "theory165" / "probe_abinitio_r03.jsonl")
     xs = []
     n_actions_map = {}
@@ -43,7 +49,9 @@ def main():
         norm_ratio_anti = []
         for t in range(100):
             # Naive
-            w1_n = rng.uniform(-1.0 / math.sqrt(256), 1.0 / math.sqrt(256), size=(w, 256))
+            w1_n = rng.uniform(
+                -1.0 / math.sqrt(256), 1.0 / math.sqrt(256), size=(w, 256)
+            )
             z_n = np.maximum(0.0, X_nz @ w1_n.T)
             dead_naive.append(float((z_n.max(0) <= 0.0).mean()))
             min_active_naive.append(int((z_n > 0.0).sum(1).min()))
@@ -59,7 +67,9 @@ def main():
             ux_norm = np.linalg.norm(X_nz @ U.T, axis=1)
             za_norm = np.linalg.norm(z_a, axis=1)
             mask = ux_norm > 1e-12
-            norm_ratio_anti.append(float(np.max(np.abs(za_norm[mask] / ux_norm[mask] - math.sqrt(2.0)))))
+            norm_ratio_anti.append(
+                float(np.max(np.abs(za_norm[mask] / ux_norm[mask] - math.sqrt(2.0))))
+            )
         init_stats[f"w{w}"] = dict(
             nonzero_states=int(X_nz.shape[0]),
             naive_dead_unit_rate_mean=float(np.mean(dead_naive)),

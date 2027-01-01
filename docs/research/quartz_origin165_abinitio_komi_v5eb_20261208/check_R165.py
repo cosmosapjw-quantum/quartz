@@ -5,6 +5,7 @@ Recomputes every numerical claim from raw probe files and verifies stage artifac
 candidate lineage (N164-*), historical reserves, and frozen pre-registration before publication.
 Usage: check_R165.py [R01|...|R10|all]
 """
+
 import json
 import sys
 from pathlib import Path
@@ -128,7 +129,9 @@ def check_r04():
         host_cpus=raw["host_logical_cpus"],
         gpu_device=gpu["device"],
         sam_steps_per_s_w16=gpu["M8_H16_A225"]["sam_steps_per_sec"],
-        gomoku15_w8_speedup=raw["cpu_cache_velocity"]["gomoku15_omok"]["speedup_w8_vs_w32"],
+        gomoku15_w8_speedup=raw["cpu_cache_velocity"]["gomoku15_omok"][
+            "speedup_w8_vs_w32"
+        ],
         source_sha256=E.sha(TH_DIR / "HW_SCALING165.json"),
         **base,
     )
@@ -192,7 +195,9 @@ def check_r07():
 def check_r08():
     base = check_common("R08")
     txt = stage_text("R08")
-    gates_present = all(g in txt for g in ("G1", "G2", "G3", "G4", "G5", "G5d", "G6", "G7"))
+    gates_present = all(
+        g in txt for g in ("G1", "G2", "G3", "G4", "G5", "G5d", "G6", "G7")
+    )
     ok = all(base.values()) and gates_present and "V5eb_rep16_165" in txt
     return dict(stage="R08", pass_=ok, gates_present=gates_present, **base)
 
@@ -202,8 +207,19 @@ def check_r09():
     txt = stage_text("R09")
     parent_mut = C.read(P164 / "MUTATIONS164.json")
     n_hist = len(parent_mut["entries"])
-    ok = all(base.values()) and n_hist == 1231 and "1,251" in txt and "abinitio_small_nn" in txt
-    return dict(stage="R09", pass_=ok, inherited_contexts=n_hist, target_contexts=n_hist + 20, **base)
+    ok = (
+        all(base.values())
+        and n_hist == 1231
+        and "1,251" in txt
+        and "abinitio_small_nn" in txt
+    )
+    return dict(
+        stage="R09",
+        pass_=ok,
+        inherited_contexts=n_hist,
+        target_contexts=n_hist + 20,
+        **base,
+    )
 
 
 def check_r10():
@@ -229,8 +245,16 @@ def check_r10():
 
 
 CHECKS = {
-    "R01": check_r01, "R02": check_r02, "R03": check_r03, "R04": check_r04, "R05": check_r05,
-    "R06": check_r06, "R07": check_r07, "R08": check_r08, "R09": check_r09, "R10": check_r10,
+    "R01": check_r01,
+    "R02": check_r02,
+    "R03": check_r03,
+    "R04": check_r04,
+    "R05": check_r05,
+    "R06": check_r06,
+    "R07": check_r07,
+    "R08": check_r08,
+    "R09": check_r09,
+    "R10": check_r10,
 }
 
 

@@ -3,6 +3,7 @@
 This stores responses, not MCTS statistics. Logical calls remain unchanged.
 Each object owns one model and one side/game. Full input bytes are the key.
 """
+
 from __future__ import annotations
 
 import base64
@@ -18,8 +19,12 @@ CAPACITY = 128
 
 
 def mask(v):
-    return int.from_bytes(np.packbits(np.asarray(v, dtype=np.uint8).reshape(-1),
-                                      bitorder="little").tobytes(), "little")
+    return int.from_bytes(
+        np.packbits(
+            np.asarray(v, dtype=np.uint8).reshape(-1), bitorder="little"
+        ).tobytes(),
+        "little",
+    )
 
 
 def absolute_masks(x):
@@ -48,8 +53,10 @@ def state_sha(model):
 
 
 def _versions(model):
-    return tuple((name, t.data_ptr(), t._version, tuple(t.shape), str(t.dtype))
-                 for name, t in list(model.named_parameters()) + list(model.named_buffers()))
+    return tuple(
+        (name, t.data_ptr(), t._version, tuple(t.shape), str(t.dtype))
+        for name, t in list(model.named_parameters()) + list(model.named_buffers())
+    )
 
 
 def _b64(raw):
@@ -58,15 +65,26 @@ def _b64(raw):
 
 class Memo126:
     """0 trace-only; 1 per-search; 2 game LRU; 3 game reachable LRU."""
+
     def __init__(self, model, checkpoint_sha, mode, capacity=CAPACITY):
         import torch
+
         assert mode in (0, 1, 2, 3) and capacity > 0
-        assert not hasattr(model, "predict") and not any(m.training for m in model.modules())
+        assert not hasattr(model, "predict") and not any(
+            m.training for m in model.modules()
+        )
         self.model = weakref.ref(model)
-        self.identity = dict(checkpoint_sha=checkpoint_sha, state_sha=state_sha(model),
-                             model_class=type(model).__qualname__, torch=str(torch.__version__),
-                             device="cpu", dtype="float32", batch_shape=list(SHAPE),
-                             threads=torch.get_num_threads(), mkldnn=bool(torch.backends.mkldnn.enabled))
+        self.identity = dict(
+            checkpoint_sha=checkpoint_sha,
+            state_sha=state_sha(model),
+            model_class=type(model).__qualname__,
+            torch=str(torch.__version__),
+            device="cpu",
+            dtype="float32",
+            batch_shape=list(SHAPE),
+            threads=torch.get_num_threads(),
+            mkldnn=bool(torch.backends.mkldnn.enabled),
+        )
         assert self.identity["threads"] == 1
         self.versions = _versions(model)
         self.mode = mode
@@ -115,6 +133,7 @@ class Memo126:
 
     def lookup(self, model, device, x):
         import torch
+
         assert self.active and model is self.model() and str(device) == "cpu"
         assert torch.get_num_threads() == 1 and not torch.is_autocast_enabled("cpu")
         assert bool(torch.backends.mkldnn.enabled) == self.identity["mkldnn"]
@@ -131,10 +150,17 @@ class Memo126:
         return (k, m), None
 
     def _event(self, k, p, v, masks, origin, hit):
-        self.events.append(dict(input=_b64(zlib.compress(k, 1)),
-                                policy=_b64(p.tobytes()), value=_b64(v.tobytes()),
-                                value_shape=list(v.shape), masks=list(masks),
-                                origin=list(origin), hit=hit))
+        self.events.append(
+            dict(
+                input=_b64(zlib.compress(k, 1)),
+                policy=_b64(p.tobytes()),
+                value=_b64(v.tobytes()),
+                value_shape=list(v.shape),
+                masks=list(masks),
+                origin=list(origin),
+                hit=hit,
+            )
+        )
 
     def finish(self, key, p, v):
         k, m = key
@@ -153,7 +179,16 @@ class Memo126:
     def end(self):
         assert self.active
         self.active = False
-        return dict(mode=self.mode, turn=self.turn, root=list(self.root),
-                    before=self.before, pruned=self.pruned, prune_ns=self.prune_ns,
-                    evicted=self.evicted, size=len(self.store), peak=self.peak,
-                    capacity=self.capacity, events=self.events)
+        return dict(
+            mode=self.mode,
+            turn=self.turn,
+            root=list(self.root),
+            before=self.before,
+            pruned=self.pruned,
+            prune_ns=self.prune_ns,
+            evicted=self.evicted,
+            size=len(self.store),
+            peak=self.peak,
+            capacity=self.capacity,
+            events=self.events,
+        )

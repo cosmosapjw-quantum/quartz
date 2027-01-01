@@ -1,4 +1,5 @@
 """Shadow only. No search over multipliers, windows, lanes or validation scores."""
+
 from __future__ import annotations
 
 import hashlib
@@ -37,8 +38,13 @@ def calibrate(rows):
 
 def allow_optional(remaining_ns, previous_ns, margin_ns):
     """Never call for the mandatory root. No information about the next block."""
-    if (type(remaining_ns) is not int or type(previous_ns) is not int or previous_ns <= 0
-            or type(margin_ns) is not int or margin_ns < 0):
+    if (
+        type(remaining_ns) is not int
+        or type(previous_ns) is not int
+        or previous_ns <= 0
+        or type(margin_ns) is not int
+        or margin_ns < 0
+    ):
         return False
     return remaining_ns >= RESERVE_NS + previous_ns + margin_ns
 
@@ -68,10 +74,15 @@ def evaluate(rows, margin):
         feasible = max((j for j in range(9) if sum(row[:j]) + RESERVE_NS <= BUDGET_NS))
         avoidable.append(max(0, feasible - n))
         over.append(n > feasible)
-    return dict(requests=len(rows), covered=sum(covered), pinball95_ns=mean(losses),
-                optional_blocks_kept=sum(kept), feasible_blocks_forgone=sum(avoidable),
-                over_budget_prefixes=sum(over),
-                mandatory_alone_over=sum(r[0] + RESERVE_NS > BUDGET_NS for r in rows))
+    return dict(
+        requests=len(rows),
+        covered=sum(covered),
+        pinball95_ns=mean(losses),
+        optional_blocks_kept=sum(kept),
+        feasible_blocks_forgone=sum(avoidable),
+        over_budget_prefixes=sum(over),
+        mandatory_alone_over=sum(r[0] + RESERVE_NS > BUDGET_NS for r in rows),
+    )
 
 
 def compare(rows, margin):
@@ -85,13 +96,22 @@ def historical(path):
         raise ValueError("unrecognized M02 archive")
     with np.load(path, allow_pickle=False) as data:
         costs = data["block_us"]
-        if (costs.shape != (72, 8) or data["censored"].shape != costs.shape
-                or data["censored"].any() or not np.isfinite(costs).all()
-                or data["partition"].tolist() != ["train", "train", "val", "test"] * 9
-                + ["val_gen2", "val_gen2", "test_gen2", "test_gen2"] * 9):
+        if (
+            costs.shape != (72, 8)
+            or data["censored"].shape != costs.shape
+            or data["censored"].any()
+            or not np.isfinite(costs).all()
+            or data["partition"].tolist()
+            != ["train", "train", "val", "test"] * 9
+            + ["val_gen2", "val_gen2", "test_gen2", "test_gen2"] * 9
+        ):
             raise ValueError("unexpected split, censored or nonfinite M02 record")
         rows = np.rint(1000 * costs).astype(np.int64).tolist()
     # All historical Combo171 partitions are development data here.
     margin = calibrate(rows[:36])
-    return dict(input_sha256=M02_SHA, calibration="M02_a6 Combo171 all 36 dev rows",
-                margin_ns=margin, historical_gen2=compare(rows[36:], margin))
+    return dict(
+        input_sha256=M02_SHA,
+        calibration="M02_a6 Combo171 all 36 dev rows",
+        margin_ns=margin,
+        historical_gen2=compare(rows[36:], margin),
+    )

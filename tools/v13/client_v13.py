@@ -4,6 +4,7 @@ Measures exact client RTT from immediately before stdin write (after JSON serial
 to complete response line receipt using host CLOCK_MONOTONIC nanoseconds (`time.monotonic_ns()`).
 Also separately records JSON serialization time, JSON parse time, and schedule jitter.
 """
+
 from __future__ import annotations
 
 import ctypes
@@ -36,7 +37,14 @@ def _mlock_binary_best_effort(bin_path: Path) -> None:
         if key in _LOCKED_BINARIES:
             return
         libc = ctypes.CDLL("libc.so.6", use_errno=True)
-        libc.mmap.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_long]
+        libc.mmap.argtypes = [
+            ctypes.c_void_p,
+            ctypes.c_size_t,
+            ctypes.c_int,
+            ctypes.c_int,
+            ctypes.c_int,
+            ctypes.c_long,
+        ]
         libc.mmap.restype = ctypes.c_void_p
         libc.mlock.argtypes = [ctypes.c_void_p, ctypes.c_size_t]
         libc.mlock.restype = ctypes.c_int
@@ -91,7 +99,9 @@ class PersistentServerV13:
         assert self.proc.stderr
         try:
             for raw in iter(self.proc.stderr.readline, b""):
-                self._stderr_lines.append(raw.decode("utf-8", errors="replace").rstrip("\r\n"))
+                self._stderr_lines.append(
+                    raw.decode("utf-8", errors="replace").rstrip("\r\n")
+                )
         except Exception:
             pass
 
@@ -115,7 +125,9 @@ class PersistentServerV13:
                 n = os.write(fd, view[sent:])
             except BrokenPipeError as exc:
                 self.poisoned = True
-                raise ServerProtocolError(f"server stdin broken pipe: {self.recent_stderr()[-400:]}") from exc
+                raise ServerProtocolError(
+                    f"server stdin broken pipe: {self.recent_stderr()[-400:]}"
+                ) from exc
             if n <= 0:
                 self.poisoned = True
                 raise ServerProtocolError("server stdin wrote 0 bytes")
@@ -166,8 +178,13 @@ class PersistentServerV13:
             raw_resp = self._readline_deadline(deadline_ns)
         except Exception:
             if keep_wire:
-                self.last_failed_wire = dict(request=line.decode(), seq=self.seq, t_send_mono_ns=t_send,
-                                             t_error_mono_ns=time.monotonic_ns(), rtt_ns="infinite")
+                self.last_failed_wire = dict(
+                    request=line.decode(),
+                    seq=self.seq,
+                    t_send_mono_ns=t_send,
+                    t_error_mono_ns=time.monotonic_ns(),
+                    rtt_ns="infinite",
+                )
             self.poisoned = True
             self.kill()
             raise
@@ -177,7 +194,11 @@ class PersistentServerV13:
         return {
             "seq": self.seq,
             "response": resp,
-            **({"request_wire": line.decode(), "response_wire": raw_resp.decode()} if keep_wire else {}),
+            **(
+                {"request_wire": line.decode(), "response_wire": raw_resp.decode()}
+                if keep_wire
+                else {}
+            ),
             "rtt_ns": t_recv - t_send,
             "rtt_ms": (t_recv - t_send) / 1e6,
             "ser_ns": t_send - t_ser0,
@@ -185,7 +206,9 @@ class PersistentServerV13:
             "e2e_ns": t_parsed - t_ser0,
             "t_send_mono_ns": t_send,
             "t_recv_mono_ns": t_recv,
-            "schedule_jitter_ns": (t_send - scheduled_ns) if scheduled_ns is not None else 0,
+            "schedule_jitter_ns": (t_send - scheduled_ns)
+            if scheduled_ns is not None
+            else 0,
         }
 
     def kill(self) -> None:
@@ -208,7 +231,9 @@ class PersistentServerV13:
     def close(self, timeout_s: float = 5.0) -> tuple[int | None, str]:
         if not self.poisoned and self.proc.poll() is None:
             try:
-                self._write_all_deadline(b'{"cmd":"quit"}\n', time.monotonic_ns() + int(timeout_s * 1e9))
+                self._write_all_deadline(
+                    b'{"cmd":"quit"}\n', time.monotonic_ns() + int(timeout_s * 1e9)
+                )
             except Exception:
                 pass
         if self.proc.stdin:

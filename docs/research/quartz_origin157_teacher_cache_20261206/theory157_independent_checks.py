@@ -1,4 +1,5 @@
 """Small independent controls for the Origin157 theory review; no Quartz execution."""
+
 from pathlib import Path
 from fractions import Fraction as F
 import hashlib
@@ -24,10 +25,12 @@ def main():
     covariance = np.diag(pi) - np.outer(pi, pi)
     hessian = mass * np.diag(mask) @ covariance @ np.diag(mask)
     eps = 1e-6
-    finite_difference = np.column_stack([
-        (grad(z + eps * np.eye(3)[i]) - grad(z - eps * np.eye(3)[i])) / (2 * eps)
-        for i in range(3)
-    ])
+    finite_difference = np.column_stack(
+        [
+            (grad(z + eps * np.eye(3)[i]) - grad(z - eps * np.eye(3)[i])) / (2 * eps)
+            for i in range(3)
+        ]
+    )
     error = float(np.max(np.abs(hessian - finite_difference)))
     largest = float(np.linalg.eigvalsh(hessian).max())
     assert error < 1e-9 and largest <= mass / 2 + 1e-14

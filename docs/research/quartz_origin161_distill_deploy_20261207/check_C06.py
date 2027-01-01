@@ -8,6 +8,7 @@ query, reach (iterations >= N/2) >= 0.95 per (model, N), at most 0.1% of queries
 3x. Also tabulated: the same counts for V_rm (Origin160 configuration on mcts_demo161, same session) and for the
 Origin160 C08 records.
 """
+
 import json
 
 import common161 as C
@@ -27,7 +28,9 @@ def main():
             bad.append("producer")
         for name, m in d["models"].items():
             o = old["models"][name]
-            if {int(k): int(v) for k, v in o["budgets_ns"].items()} != {int(k): int(v) for k, v in m["budgets_ns"].items()}:
+            if {int(k): int(v) for k, v in o["budgets_ns"].items()} != {
+                int(k): int(v) for k, v in m["budgets_ns"].items()
+            }:
                 bad.append("budgets:" + name)
             old_keys = [(r["root"], r["target"]) for r in o["records"]]
             sets = {}
@@ -35,8 +38,11 @@ def main():
                 keys = [(r["root"], r["target"]) for r in recs]
                 if arm != "O160" and sorted(keys) != sorted(old_keys):
                     bad.append(f"roots:{name}:{arm}")
-                if arm != "O160" and any(r["mode"] not in ("deadline160_theta_half", "robust161_guard_cap_theta_half")
-                                         for r in recs):
+                if arm != "O160" and any(
+                    r["mode"]
+                    not in ("deadline160_theta_half", "robust161_guard_cap_theta_half")
+                    for r in recs
+                ):
                     bad.append(f"mode:{name}:{arm}")
                 for r in recs:
                     c = count.setdefault((arm, name, r["target"]), [0, 0, 0, 0, 0, 0.0])
@@ -55,26 +61,56 @@ def main():
             bad.append("v2_mode")
         if bad:
             problems[lane] = bad
-    table = {f"{a}|{n}|N{t}": dict(queries=c[0], init_only=c[1], reach=c[2] / c[0], over_1_5=c[3], over_3=c[4], max_ratio=c[5])
-             for (a, n, t), c in sorted(count.items())}
+    table = {
+        f"{a}|{n}|N{t}": dict(
+            queries=c[0],
+            init_only=c[1],
+            reach=c[2] / c[0],
+            over_1_5=c[3],
+            over_3=c[4],
+            max_ratio=c[5],
+        )
+        for (a, n, t), c in sorted(count.items())
+    }
     tot = {}
     for arm in ("V_rm", "V2", "O160"):
         cells = [v for k, v in table.items() if k.startswith(arm + "|")]
         q = sum(v["queries"] for v in cells)
-        tot[arm] = dict(queries=q, init_only=sum(v["init_only"] for v in cells), min_reach=min(v["reach"] for v in cells),
-                        over_1_5=sum(v["over_1_5"] for v in cells), over_3=sum(v["over_3"] for v in cells),
-                        share_over_1_5=sum(v["over_1_5"] for v in cells) / q,
-                        max_ratio=max(v["max_ratio"] for v in cells))
+        tot[arm] = dict(
+            queries=q,
+            init_only=sum(v["init_only"] for v in cells),
+            min_reach=min(v["reach"] for v in cells),
+            over_1_5=sum(v["over_1_5"] for v in cells),
+            over_3=sum(v["over_3"] for v in cells),
+            share_over_1_5=sum(v["over_1_5"] for v in cells) / q,
+            max_ratio=max(v["max_ratio"] for v in cells),
+        )
     produced = C.read(C.RUN / "regime161" / "REGIME161.json")
     v2 = tot["V2"]
-    checks = dict(lanes=len(E.lanes()) == 23, no_problems=not problems, queries=v2["queries"] == 23 * 2 * 64 * 3,
-                  init_only=v2["init_only"] == 0, reach=v2["min_reach"] >= 0.95, over_1_5=v2["share_over_1_5"] <= 0.001,
-                  over_3=v2["over_3"] == 0,
-                  analysis_agrees=all(produced["arms"][a][k] == tot[a][k] for a in tot for k in ("queries", "over_1_5", "over_3", "init_only")))
+    checks = dict(
+        lanes=len(E.lanes()) == 23,
+        no_problems=not problems,
+        queries=v2["queries"] == 23 * 2 * 64 * 3,
+        init_only=v2["init_only"] == 0,
+        reach=v2["min_reach"] >= 0.95,
+        over_1_5=v2["share_over_1_5"] <= 0.001,
+        over_3=v2["over_3"] == 0,
+        analysis_agrees=all(
+            produced["arms"][a][k] == tot[a][k]
+            for a in tot
+            for k in ("queries", "over_1_5", "over_3", "init_only")
+        ),
+    )
     value = dict(stage="C06", checks=checks, problems=problems, arms=tot, cells=table)
     value["pass"] = bool(all(checks.values()))
     C.write(C.RUN / "pending_stage_drafts/C06_CHECK.json", value)
-    print("C06_CHECK", json.dumps(dict(passed=value["pass"], checks=checks, problems=problems, arms=tot)), flush=True)
+    print(
+        "C06_CHECK",
+        json.dumps(
+            dict(passed=value["pass"], checks=checks, problems=problems, arms=tot)
+        ),
+        flush=True,
+    )
 
 
 if __name__ == "__main__":

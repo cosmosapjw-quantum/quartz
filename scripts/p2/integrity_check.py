@@ -5,6 +5,7 @@ Per file: games, searched moves, illegal moves, censored searches (server
 restarts), moves whose physical NN rows differ from the engine's logical
 evaluator calls, and the arm manifest hashes.  Output JSON on stdout.
 """
+
 from __future__ import annotations
 
 import collections

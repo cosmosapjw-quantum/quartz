@@ -2,6 +2,7 @@
 """Origin163 C10 closeout check: verifies R01-C09 stage checks, 15 frozen predictions verbatim,
 mechanical R09 convergence labels, 23-lane table, MathHarness163 dry run (1,211 contexts, P2 unpromoted,
 judgments excluded from scores), and NEXT164.md coverage of all exploring lines."""
+
 import json
 import sys
 
@@ -15,12 +16,16 @@ def main():
         p = C.D / f"{s}_CHECK.json"
         if not p.exists() or not C.read(p).get("pass"):
             problems.append(("stage_check", s))
-    out["prior_checks_passed"] = 19 - sum(1 for x in problems if isinstance(x, tuple) and x[0] == "stage_check")
+    out["prior_checks_passed"] = 19 - sum(
+        1 for x in problems if isinstance(x, tuple) and x[0] == "stage_check"
+    )
 
     frozen_list = C.read(C.D / "PREDICTIONS163_FROZEN.json")["predictions"]
     frozen = {x["id"]: x["statement"] for x in frozen_list}
     audit = C.read(C.D / "PREDICTIONS163.json")
-    if set(audit["predictions"]) != set(frozen) or any(audit["predictions"][k]["statement"] != v for k, v in frozen.items()):
+    if set(audit["predictions"]) != set(frozen) or any(
+        audit["predictions"][k]["statement"] != v for k, v in frozen.items()
+    ):
         problems.append("prediction_statements_mismatch")
     out["predictions"] = audit["counts"]
 
@@ -30,8 +35,14 @@ def main():
             continue
         above = line.get("refuted_above_r", bool(line["refuted"]))
         want, _ = V.label(
-            line["previous"], line["effect_bound"], line["r"] or 1.0, above,
-            line["new_mechanism"], line["open_start"], line["open_end"], line["engineering_only"],
+            line["previous"],
+            line["effect_bound"],
+            line["r"] or 1.0,
+            above,
+            line["new_mechanism"],
+            line["open_start"],
+            line["open_end"],
+            line["engineering_only"],
         )
         if want != line["verdict"]:
             problems.append(("convergence_label_mismatch", name, want, line["verdict"]))
@@ -45,13 +56,22 @@ def main():
 
     dry = json.loads((C.RUN / "pending_stage_drafts/HARNESS_DRY163.json").read_text())
     out["harness_dry"] = {
-        k: dry[k] for k in ("admitted_events", "diagnostic_events", "historical_contexts",
-                            "max_kl", "original_P2_promoted", "judgments_enter_scores")
+        k: dry[k]
+        for k in (
+            "admitted_events",
+            "diagnostic_events",
+            "historical_contexts",
+            "max_kl",
+            "original_P2_promoted",
+            "judgments_enter_scores",
+        )
     }
-    if (dry["historical_contexts"]["retained163_contexts"] != 1211
-            or dry["original_P2_promoted"]
-            or dry["judgments_enter_scores"]
-            or dry["max_kl"] > 0.025 + 1e-12):
+    if (
+        dry["historical_contexts"]["retained163_contexts"] != 1211
+        or dry["original_P2_promoted"]
+        or dry["judgments_enter_scores"]
+        or dry["max_kl"] > 0.025 + 1e-12
+    ):
         problems.append("harness_dry_invariants")
 
     nxt = (C.D / "NEXT164.md").read_text().lower()
@@ -61,7 +81,11 @@ def main():
 
     final = dict(stage="C10", checks=out, problems=problems, **{"pass": not problems})
     C.write(C.RUN / "pending_stage_drafts/C10_CHECK.json", final)
-    print("C10_CHECK", json.dumps(dict(passed=not problems, problems=problems, **out)), flush=True)
+    print(
+        "C10_CHECK",
+        json.dumps(dict(passed=not problems, problems=problems, **out)),
+        flush=True,
+    )
     if problems:
         sys.exit(2)
 

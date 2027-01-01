@@ -1,4 +1,5 @@
 """Real temporary-file controls; receipts below are synthetic accounting fixtures."""
+
 import copy
 import tempfile
 import unittest
@@ -17,14 +18,22 @@ class SnapshotControls(unittest.TestCase):
             h.write(api.D / "ENGINE_PLAN158.json", {"synthetic_control": True})
             engine = h.file_record(api.D / "ENGINE_PLAN158.json")
             folder = api.RUN / "complete_command_costs158"
+
             def create(name, phase, nonce, exit_code=0):
-                record = {"schema": "origin158_complete_command_cost/v1", "phase": phase,
-                          "engine_plan_sha256": engine["sha256"], "command_pid": nonce,
-                          "exit_code": exit_code, "command_wait4_cpu_ns": 100,
-                          "launcher_self_cpu_ns": 10, "complete_cpu_ns": 110}
+                record = {
+                    "schema": "origin158_complete_command_cost/v1",
+                    "phase": phase,
+                    "engine_plan_sha256": engine["sha256"],
+                    "command_pid": nonce,
+                    "exit_code": exit_code,
+                    "command_wait4_cpu_ns": 100,
+                    "launcher_self_cpu_ns": 10,
+                    "complete_cpu_ns": 110,
+                }
                 path = folder / name
                 h.write(path, record)
                 return path
+
             original = create("1-fit_failed.json", "fits", 1, exit_code=1)
             create("2-fit_ok.json", "fits", 2)
             create("3-fit_repeated.json", "fits", 3)
@@ -56,10 +65,14 @@ class SnapshotControls(unittest.TestCase):
             changed["records"].append(copied)
             changed["records_sha256"] = h.digest(changed["records"])
             h.write(snapshot_path, changed)
-            with self.assertRaisesRegex(h.ContractError, "duplicate scientific-command receipt SHA"):
+            with self.assertRaisesRegex(
+                h.ContractError, "duplicate scientific-command receipt SHA"
+            ):
                 s.load_science_command_snapshot(api, expected_engine_plan=engine)
             snapshot_path.unlink()
-            with self.assertRaisesRegex(h.ContractError, "duplicate scientific-command receipt SHA"):
+            with self.assertRaisesRegex(
+                h.ContractError, "duplicate scientific-command receipt SHA"
+            ):
                 s.freeze_science_command_snapshot(api, scientific_phases=phases)
 
 

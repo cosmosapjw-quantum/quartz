@@ -1,6 +1,7 @@
 """Origin170 persistent CUDA GPU worker supporting JSON bridge/unix, QZ170B01 binary input,
 QZ170R01 packed binary output, vectorized Chess LUT / zero-copy packing, and bounded-window
 concurrent multi-root CUDA graph coalescing."""
+
 import json
 import selectors
 import socket
@@ -17,8 +18,8 @@ from common170 import CKPT_SMALL, CKPT_WIDE, LANE_ID, digest
 from model168 import Q, batch, decode_chess_action, make
 from training169 import Reader, relative
 
-BIN_REQ_MAGIC = b'QZ170B01'
-BIN_RESP_MAGIC = b'QZ170R01'
+BIN_REQ_MAGIC = b"QZ170B01"
+BIN_RESP_MAGIC = b"QZ170R01"
 
 
 def build_chess_lut():
@@ -42,8 +43,10 @@ CHESS_LUT = build_chess_lut()
 class DeployWide170(Reader):
     def forward(self, b):
         r = self.core(b)
-        c = r['capsules']
-        r['value'] = self.core.val_head(torch.cat([c.mean(1) + self.delta(relative(c)), b['G']], 1)).squeeze(-1)
+        c = r["capsules"]
+        r["value"] = self.core.val_head(
+            torch.cat([c.mean(1) + self.delta(relative(c)), b["G"]], 1)
+        ).squeeze(-1)
         return r
 
 
@@ -52,18 +55,18 @@ def load_checkpoint(kind: str):
     torch.set_num_threads(1)
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
-    if kind == 'small':
+    if kind == "small":
         path = CKPT_SMALL
         net = make(True)
-        net.load_state_dict(torch.load(path, weights_only=True, map_location='cuda'))
-    elif kind == 'wide':
+        net.load_state_dict(torch.load(path, weights_only=True, map_location="cuda"))
+    elif kind == "wide":
         path = CKPT_WIDE
-        x = torch.load(path, weights_only=True, map_location='cuda')
-        assert x['cfg']['moment'] and x['cfg']['source'] == 'fixed'
+        x = torch.load(path, weights_only=True, map_location="cuda")
+        assert x["cfg"]["moment"] and x["cfg"]["source"] == "fixed"
         net = DeployWide170(True).cuda()
-        net.load_state_dict(x['model_state_dict'])
+        net.load_state_dict(x["model_state_dict"])
     else:
-        raise ValueError(f'unknown ckpt kind: {kind}')
+        raise ValueError(f"unknown ckpt kind: {kind}")
     net.eval()
     sha = digest(path)
     key = int(sha[:16], 16)
@@ -72,7 +75,7 @@ def load_checkpoint(kind: str):
 
 def _predict(net, t):
     out = net(t)
-    return torch.cat((out['value'][:, None], out['logits'].softmax(1)), dim=1)
+    return torch.cat((out["value"][:, None], out["logits"].softmax(1)), dim=1)
 
 
 class GraphTier:
@@ -83,22 +86,22 @@ class GraphTier:
         self.L = L
         self.lane = lane
         self.meta = Q.LANE_META[lane]
-        self.dev = {'E': sample['E']}
+        self.dev = {"E": sample["E"]}
         self.cpu = {}
         self.view = {}
-        action_keys = {'A_src', 'A_dst', 'A_type', 'M'}
-        for k in ('X', 'G', 'tok_mask', 'A_src', 'A_dst', 'A_type', 'M'):
+        action_keys = {"A_src", "A_dst", "A_type", "M"}
+        for k in ("X", "G", "tok_mask", "A_src", "A_dst", "A_type", "M"):
             size = (B, L) if k in action_keys else (B, *sample[k].shape[1:])
             h = torch.zeros(size, dtype=sample[k].dtype, pin_memory=True)
             if k not in action_keys:
                 h.copy_(sample[k].cpu().expand(size))
             self.cpu[k] = h
             self.view[k] = h.numpy()
-            self.dev[k] = torch.empty_like(h, device='cuda')
+            self.dev[k] = torch.empty_like(h, device="cuda")
 
         # Warmup and capture static CUDA graph for batch size B
-        self.view['M'].fill(False)
-        self.view['M'][:, 0] = True
+        self.view["M"].fill(False)
+        self.view["M"][:, 0] = True
         for k, host in self.cpu.items():
             self.dev[k].copy_(host, non_blocking=True)
         torch.cuda.synchronize()
@@ -115,45 +118,57 @@ class GraphTier:
     def pack_and_copy(self, rows, vectorized: bool):
         a = self.view
         lane, n, ch = self.lane, self.n, self.ch
-        max_ply = self.meta['max_ply']
-        a['M'].fill(False)
-        a['M'][:, 0] = True
+        max_ply = self.meta["max_ply"]
+        a["M"].fill(False)
+        a["M"][:, 0] = True
         for i, row in enumerate(rows):
-            legal = row['legal']
+            legal = row["legal"]
             l = len(legal)
             assert l > 0 and l <= self.L
-            x = a['X'][i]
-            pl = row['planes']
+            x = a["X"][i]
+            pl = row["planes"]
             if isinstance(pl, np.ndarray):
                 x[:, :ch] = pl.reshape(ch, n).T
             else:
                 x[:, :ch] = np.asarray(pl, np.float32).reshape(ch, n).T
-            g = a['G'][i]
-            g[0] = row['player']
-            g[1] = row['ply'] / max_ply
-            g[5] = l / max(1, row['n_actions'])
-            a['M'][i, :l] = True
-            src = a['A_src'][i, :l]
-            dst = a['A_dst'][i, :l]
-            kind = a['A_type'][i, :l]
+            g = a["G"][i]
+            g[0] = row["player"]
+            g[1] = row["ply"] / max_ply
+            g[5] = l / max(1, row["n_actions"])
+            a["M"][i, :l] = True
+            src = a["A_src"][i, :l]
+            dst = a["A_dst"][i, :l]
+            kind = a["A_type"][i, :l]
             src.fill(-1)
-            if lane == 'chess':
+            if lane == "chess":
                 if vectorized:
-                    leg_arr = legal if isinstance(legal, np.ndarray) else np.asarray(legal, dtype=np.int64)
-                    p_idx = 0 if row['player'] == 1 else 1
+                    leg_arr = (
+                        legal
+                        if isinstance(legal, np.ndarray)
+                        else np.asarray(legal, dtype=np.int64)
+                    )
+                    p_idx = 0 if row["player"] == 1 else 1
                     decoded = CHESS_LUT[p_idx, leg_arr]
-                    assert (decoded[:, 0] >= 0).all(), 'invalid chess action in binary frame'
+                    assert (decoded[:, 0] >= 0).all(), (
+                        "invalid chess action in binary frame"
+                    )
                     src[:] = decoded[:, 0]
                     dst[:] = decoded[:, 1]
                     kind[:] = decoded[:, 2]
                 else:
                     for j, mv in enumerate(legal):
-                        src[j], dst[j], kind[j] = decode_chess_action(int(mv), row['player'])[:3]
-            elif lane == 'gravity_connect4':
-                r, c = self.dev['E']
+                        src[j], dst[j], kind[j] = decode_chess_action(
+                            int(mv), row["player"]
+                        )[:3]
+            elif lane == "gravity_connect4":
+                r, c = self.dev["E"]
                 empty = (np.abs(x[:, 0]) + np.abs(x[:, 1]) <= 0.5).reshape(r, c)
                 if vectorized:
-                    leg_arr = legal if isinstance(legal, np.ndarray) else np.asarray(legal, dtype=np.int64)
+                    leg_arr = (
+                        legal
+                        if isinstance(legal, np.ndarray)
+                        else np.asarray(legal, dtype=np.int64)
+                    )
                     cols = leg_arr % c
                     dst[:] = empty[:, cols].argmax(axis=0) * c + cols
                     kind.fill(1)
@@ -189,10 +204,13 @@ class Worker170:
         self.lane_id = LANE_ID[lane]
         self.meta = Q.LANE_META[lane]
         sample = batch([probe])
-        self.n = sample['X'].size(1)
-        self.ch = len(probe['planes']) // self.n
-        self.L = 256 if lane == 'chess' else self.n + 1
-        self.tiers = [GraphTier(net, sample, lane, self.n, self.ch, self.L, b) for b in sorted(batch_tiers)]
+        self.n = sample["X"].size(1)
+        self.ch = len(probe["planes"]) // self.n
+        self.L = 256 if lane == "chess" else self.n + 1
+        self.tiers = [
+            GraphTier(net, sample, lane, self.n, self.ch, self.L, b)
+            for b in sorted(batch_tiers)
+        ]
         self.fallback = 0
         self.warmup_ms = (time.perf_counter() - t_init) * 1e3
 
@@ -223,78 +241,101 @@ class Worker170:
 def parse_bin_request(frame: bytes, expected_lane_id: int, expected_planes_len: int):
     """Strictly validate and zero-copy parse QZ170B01 frame."""
     if len(frame) < 24:
-        raise ValueError('frame shorter than 24B header')
-    magic, total_bytes, cmd, lane_id, n_items, wdig = struct.unpack_from('<8sIBBHQ', frame, 0)
+        raise ValueError("frame shorter than 24B header")
+    magic, total_bytes, cmd, lane_id, n_items, wdig = struct.unpack_from(
+        "<8sIBBHQ", frame, 0
+    )
     if magic != BIN_REQ_MAGIC:
-        raise ValueError(f'bad magic {magic!r}')
+        raise ValueError(f"bad magic {magic!r}")
     if total_bytes != len(frame):
-        raise ValueError(f'length mismatch {total_bytes} != {len(frame)}')
+        raise ValueError(f"length mismatch {total_bytes} != {len(frame)}")
     if cmd == 2:
-        return 'quit', []
+        return "quit", []
     if cmd != 1:
-        raise ValueError(f'unknown cmd {cmd}')
+        raise ValueError(f"unknown cmd {cmd}")
     if lane_id != expected_lane_id:
-        raise ValueError(f'lane mismatch {lane_id} != {expected_lane_id}')
+        raise ValueError(f"lane mismatch {lane_id} != {expected_lane_id}")
     off = 24
     items = []
     for _ in range(n_items):
         if off + 16 > total_bytes:
-            raise ValueError('truncated item header')
-        player, _pad, ply, n_actions, n_planes, n_legal = struct.unpack_from('<bbHIII', frame, off)
+            raise ValueError("truncated item header")
+        player, _pad, ply, n_actions, n_planes, n_legal = struct.unpack_from(
+            "<bbHIII", frame, off
+        )
         off += 16
         if n_planes != expected_planes_len:
-            raise ValueError(f'planes len {n_planes} != {expected_planes_len}')
+            raise ValueError(f"planes len {n_planes} != {expected_planes_len}")
         leg_end = off + 4 * n_legal
         pl_end = leg_end + 4 * n_planes
         if pl_end > total_bytes:
-            raise ValueError('truncated item body')
-        legal = np.frombuffer(frame, dtype='<u4', count=n_legal, offset=off).astype(np.int64, copy=False)
-        planes = np.frombuffer(frame, dtype='<f4', count=n_planes, offset=leg_end)
+            raise ValueError("truncated item body")
+        legal = np.frombuffer(frame, dtype="<u4", count=n_legal, offset=off).astype(
+            np.int64, copy=False
+        )
+        planes = np.frombuffer(frame, dtype="<f4", count=n_planes, offset=leg_end)
         if not np.isfinite(planes).all():
-            raise ValueError('non-finite plane float in binary request')
+            raise ValueError("non-finite plane float in binary request")
         if n_legal > 0 and (legal.min() < 0 or legal.max() >= n_actions):
-            raise ValueError('out-of-bounds legal action in binary request')
-        items.append(dict(player=int(player), ply=int(ply), n_actions=int(n_actions), legal=legal, planes=planes))
+            raise ValueError("out-of-bounds legal action in binary request")
+        items.append(
+            dict(
+                player=int(player),
+                ply=int(ply),
+                n_actions=int(n_actions),
+                legal=legal,
+                planes=planes,
+            )
+        )
         off = pl_end
     if off != total_bytes:
-        raise ValueError(f'trailing bytes {total_bytes - off}')
-    return 'eval_batch', items
+        raise ValueError(f"trailing bytes {total_bytes - off}")
+    return "eval_batch", items
 
 
 def encode_bin_response(weights_digest: int, items, vals_iter, timings_ns) -> bytes:
     parts = []
     body_len = 0
     for item in items:
-        l = len(item['legal'])
+        l = len(item["legal"])
         if l == 0:
-            parts.append(struct.pack('<If', 0, 0.0))
+            parts.append(struct.pack("<If", 0, 0.0))
             body_len += 8
         else:
             vec = next(vals_iter)
             val = float(vec[0])
-            probs = np.ascontiguousarray(vec[1 : 1 + l], dtype='<f4')
-            parts.append(struct.pack('<If', l, val))
+            probs = np.ascontiguousarray(vec[1 : 1 + l], dtype="<f4")
+            parts.append(struct.pack("<If", l, val))
             parts.append(probs.tobytes())
             body_len += 8 + 4 * l
-    trailer = struct.pack('<5I', *(min(int(t), 0xFFFF_FFFF) for t in timings_ns))
+    trailer = struct.pack("<5I", *(min(int(t), 0xFFFF_FFFF) for t in timings_ns))
     body_len += 20
     total = 24 + body_len
-    hdr = struct.pack('<8sIHHQ', BIN_RESP_MAGIC, total, 1, len(items), weights_digest)
-    return hdr + b''.join(parts) + trailer
+    hdr = struct.pack("<8sIHHQ", BIN_RESP_MAGIC, total, 1, len(items), weights_digest)
+    return hdr + b"".join(parts) + trailer
 
 
 def encode_json_response(weights_digest: int, items, vals_iter, timings_ns) -> bytes:
     results = []
     for item in items:
-        legal = item['legal']
+        legal = item["legal"]
         if len(legal) == 0:
             results.append(dict(value=0.0, policy=[]))
         else:
             vec = next(vals_iter)
             leg_list = legal.tolist() if isinstance(legal, np.ndarray) else legal
-            results.append(dict(value=float(vec[0]), policy=list(zip(leg_list, vec[1 : 1 + len(leg_list)].tolist()))))
-    obj = dict(weights_digest=weights_digest, results=results, worker_timings_ns=[int(t) for t in timings_ns])
-    return (json.dumps(obj, separators=(',', ':'), allow_nan=False) + '\n').encode()
+            results.append(
+                dict(
+                    value=float(vec[0]),
+                    policy=list(zip(leg_list, vec[1 : 1 + len(leg_list)].tolist())),
+                )
+            )
+    obj = dict(
+        weights_digest=weights_digest,
+        results=results,
+        worker_timings_ns=[int(t) for t in timings_ns],
+    )
+    return (json.dumps(obj, separators=(",", ":"), allow_nan=False) + "\n").encode()
 
 
 class SocketGpuServer170:
@@ -330,17 +371,17 @@ class SocketGpuServer170:
         self.thread.start()
 
     def _try_extract_frame(self, state):
-        buf = state['buf']
+        buf = state["buf"]
         if self.bin_in:
             if len(buf) < 12:
                 return None
-            total = struct.unpack_from('<I', buf, 8)[0]
+            total = struct.unpack_from("<I", buf, 8)[0]
             if len(buf) < total:
                 return None
             frame = bytes(buf[:total])
             del buf[:total]
             return frame
-        nl = buf.find(b'\n')
+        nl = buf.find(b"\n")
         if nl < 0:
             return None
         frame = bytes(buf[: nl + 1])
@@ -348,7 +389,10 @@ class SocketGpuServer170:
         return frame
 
     def _loop(self):
-        hello = (json.dumps(dict(weights_digest=self.weights_key), separators=(',', ':')) + '\n').encode()
+        hello = (
+            json.dumps(dict(weights_digest=self.weights_key), separators=(",", ":"))
+            + "\n"
+        ).encode()
         pending = []  # list of (peer, frame, t_first_byte_ns, t_recv_done_ns)
         while not self._stop.is_set():
             timeout = 0.002 if not pending else 0.0
@@ -359,7 +403,9 @@ class SocketGpuServer170:
                         conn, _ = self.server.accept()
                         conn.setblocking(False)
                         conn.sendall(hello)
-                        self.mux.register(conn, selectors.EVENT_READ, dict(buf=bytearray(), t0=None))
+                        self.mux.register(
+                            conn, selectors.EVENT_READ, dict(buf=bytearray(), t0=None)
+                        )
                     except OSError:
                         pass
                     continue
@@ -369,22 +415,22 @@ class SocketGpuServer170:
                 except BlockingIOError:
                     continue
                 except OSError:
-                    chunk = b''
+                    chunk = b""
                 if not chunk:
                     self.mux.unregister(peer)
                     peer.close()
                     continue
                 now_ns = time.perf_counter_ns()
-                if st['t0'] is None:
-                    st['t0'] = now_ns
-                st['buf'].extend(chunk)
+                if st["t0"] is None:
+                    st["t0"] = now_ns
+                st["buf"].extend(chunk)
                 while True:
                     frame = self._try_extract_frame(st)
                     if frame is None:
                         break
                     t_done = time.perf_counter_ns()
-                    pending.append((peer, frame, st['t0'], t_done))
-                    st['t0'] = None if not st['buf'] else t_done
+                    pending.append((peer, frame, st["t0"], t_done))
+                    st["t0"] = None if not st["buf"] else t_done
 
             if not pending:
                 continue
@@ -406,7 +452,11 @@ class SocketGpuServer170:
                                 conn, _ = self.server.accept()
                                 conn.setblocking(False)
                                 conn.sendall(hello)
-                                self.mux.register(conn, selectors.EVENT_READ, dict(buf=bytearray(), t0=None))
+                                self.mux.register(
+                                    conn,
+                                    selectors.EVENT_READ,
+                                    dict(buf=bytearray(), t0=None),
+                                )
                             except OSError:
                                 pass
                             continue
@@ -420,16 +470,16 @@ class SocketGpuServer170:
                             peer.close()
                             continue
                         now_ns = time.perf_counter_ns()
-                        if st['t0'] is None:
-                            st['t0'] = now_ns
-                        st['buf'].extend(chunk)
+                        if st["t0"] is None:
+                            st["t0"] = now_ns
+                        st["buf"].extend(chunk)
                         while True:
                             frame = self._try_extract_frame(st)
                             if frame is None:
                                 break
                             t_done = time.perf_counter_ns()
-                            pending.append((peer, frame, st['t0'], t_done))
-                            st['t0'] = None if not st['buf'] else t_done
+                            pending.append((peer, frame, st["t0"], t_done))
+                            st["t0"] = None if not st["buf"] else t_done
 
             # Parse and execute coalesced batch
             batch_reqs = []
@@ -438,28 +488,41 @@ class SocketGpuServer170:
             for peer, frame, t0_ns, t_recv_ns in pending:
                 t_p0 = time.perf_counter_ns()
                 if self.bin_in:
-                    cmd, items = parse_bin_request(frame, self.worker.lane_id, self.worker.n * self.worker.ch)
+                    cmd, items = parse_bin_request(
+                        frame, self.worker.lane_id, self.worker.n * self.worker.ch
+                    )
                 else:
                     req = json.loads(frame)
-                    cmd = req.get('cmd')
-                    items = req.get('items', [])
+                    cmd = req.get("cmd")
+                    items = req.get("items", [])
                 t_p1 = time.perf_counter_ns()
-                if cmd == 'quit':
+                if cmd == "quit":
                     try:
                         self.mux.unregister(peer)
                     except Exception:
                         pass
                     peer.close()
                     continue
-                rows = [it for it in items if len(it['legal']) > 0]
-                batch_reqs.append((peer, items, len(rows), t_recv_ns - t0_ns, t_dispatch - t_recv_ns, t_p1 - t_p0))
+                rows = [it for it in items if len(it["legal"]) > 0]
+                batch_reqs.append(
+                    (
+                        peer,
+                        items,
+                        len(rows),
+                        t_recv_ns - t0_ns,
+                        t_dispatch - t_recv_ns,
+                        t_p1 - t_p0,
+                    )
+                )
                 all_rows.extend(rows)
             pending.clear()
             if not batch_reqs:
                 continue
 
             self.batch_sizes.append(len(all_rows))
-            vals, pack_ns, gpu_ns = self.worker.run_rows(all_rows, vectorized=self.vectorized)
+            vals, pack_ns, gpu_ns = self.worker.run_rows(
+                all_rows, vectorized=self.vectorized
+            )
             offset = 0
             for peer, items, n_rows, recv_ns, queue_ns, parse_ns in batch_reqs:
                 t_enc0 = time.perf_counter_ns()
@@ -471,12 +534,18 @@ class SocketGpuServer170:
                     # Estimate enc_ns after encode or put pre-send ns
                     t_enc_mid = time.perf_counter_ns() - t_enc0
                     payload = encode_bin_response(
-                        self.weights_key, items, sub, [recv_ns, t_pack_total, gpu_ns, t_enc_mid, queue_ns]
+                        self.weights_key,
+                        items,
+                        sub,
+                        [recv_ns, t_pack_total, gpu_ns, t_enc_mid, queue_ns],
                     )
                 else:
                     t_enc_mid = time.perf_counter_ns() - t_enc0
                     payload = encode_json_response(
-                        self.weights_key, items, sub, [recv_ns, t_pack_total, gpu_ns, t_enc_mid, queue_ns]
+                        self.weights_key,
+                        items,
+                        sub,
+                        [recv_ns, t_pack_total, gpu_ns, t_enc_mid, queue_ns],
                     )
                 try:
                     peer.setblocking(True)
@@ -485,7 +554,9 @@ class SocketGpuServer170:
                 except OSError:
                     pass
                 t_end = time.perf_counter_ns()
-                self.service_lat_ms.append((t_end - t_dispatch + queue_ns + recv_ns) / 1e6)
+                self.service_lat_ms.append(
+                    (t_end - t_dispatch + queue_ns + recv_ns) / 1e6
+                )
 
     def close(self):
         self._stop.set()

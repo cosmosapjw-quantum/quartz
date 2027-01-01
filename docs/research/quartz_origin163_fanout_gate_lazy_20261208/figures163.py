@@ -1,32 +1,40 @@
 #!/usr/bin/env python3
 """Render the five Origin163 publication figures from FIGDATA163.json on local workstation cosmosapjw."""
+
 import json
 import sys
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
 D = Path(__file__).resolve().parent
 DATA = json.loads((D / "FIGDATA163.json").read_text())
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else (
-    D.parents[3] / "quartz_origin163_fanout_gate_lazy_run_20261208" / "figures163"
+OUT = (
+    Path(sys.argv[1])
+    if len(sys.argv) > 1
+    else (
+        D.parents[3] / "quartz_origin163_fanout_gate_lazy_run_20261208" / "figures163"
+    )
 )
 OUT.mkdir(parents=True, exist_ok=True)
 
-plt.rcParams.update({
-    "font.size": 9.5,
-    "axes.titlesize": 10.5,
-    "axes.labelsize": 9.5,
-    "xtick.labelsize": 8.5,
-    "ytick.labelsize": 8.5,
-    "legend.fontsize": 8.5,
-    "axes.spines.top": False,
-    "axes.spines.right": False,
-    "figure.facecolor": "white",
-})
+plt.rcParams.update(
+    {
+        "font.size": 9.5,
+        "axes.titlesize": 10.5,
+        "axes.labelsize": 9.5,
+        "xtick.labelsize": 8.5,
+        "ytick.labelsize": 8.5,
+        "legend.fontsize": 8.5,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "figure.facecolor": "white",
+    }
+)
 
 
 def fig1_repair():
@@ -38,8 +46,22 @@ def fig1_repair():
     # Panel A: Fan-out before vs after
     ax = axes[0]
     w = 0.36
-    ax.bar(x - w / 2, [r["frozen_fanout_N32"] for r in rows], w, label="Frozen (Origin159)", color="#c44e52", alpha=0.88)
-    ax.bar(x + w / 2, [r["repaired_fanout_N32"] for r in rows], w, label="Repaired (Origin163)", color="#2b8cbe", alpha=0.92)
+    ax.bar(
+        x - w / 2,
+        [r["frozen_fanout_N32"] for r in rows],
+        w,
+        label="Frozen (Origin159)",
+        color="#c44e52",
+        alpha=0.88,
+    )
+    ax.bar(
+        x + w / 2,
+        [r["repaired_fanout_N32"] for r in rows],
+        w,
+        label="Repaired (Origin163)",
+        color="#2b8cbe",
+        alpha=0.92,
+    )
     ax.axhline(0.25, color="#333333", ls="--", lw=1.1, label="P1a limit (0.25)")
     ax.set_xticks(x, lanes, rotation=38, ha="right")
     ax.set_ylabel("One-visit fan-out share (N=32)")
@@ -64,13 +86,32 @@ def fig1_repair():
     # Panel C: Equal-CPU Low-Load Terminal Games (V4_rep vs V2_frozen vs V4_frozen vs V2_frozen)
     ax = axes[2]
     g_rep = [r["v4_rep_game_score"] for r in rows]
-    g_fz = [r["v4_frozen_game_score"] if r["v4_frozen_game_score"] is not None else np.nan for r in rows]
+    g_fz = [
+        r["v4_frozen_game_score"] if r["v4_frozen_game_score"] is not None else np.nan
+        for r in rows
+    ]
     ax.bar(x + w / 2, g_rep, w, label="V4_rep vs V2_frozen (0.733)", color="#55a868")
     valid_fz = [v if not np.isnan(v) else 0.0 for v in g_fz]
-    bars_fz = ax.bar(x - w / 2, valid_fz, w, label="V4_frozen vs V2_frozen", color="#8c8c8c", alpha=0.8)
+    bars_fz = ax.bar(
+        x - w / 2,
+        valid_fz,
+        w,
+        label="V4_frozen vs V2_frozen",
+        color="#8c8c8c",
+        alpha=0.8,
+    )
     for idx, v in enumerate(g_fz):
         if np.isnan(v):
-            ax.text(x[idx] - w / 2, 0.03, "0 comp", rotation=90, ha="center", va="bottom", fontsize=7.5, color="#555555")
+            ax.text(
+                x[idx] - w / 2,
+                0.03,
+                "0 comp",
+                rotation=90,
+                ha="center",
+                va="bottom",
+                fontsize=7.5,
+                color="#555555",
+            )
     ax.axhline(0.50, color="#333333", ls="--", lw=1.0, label="Parity (0.50)")
     ax.set_xticks(x, lanes, rotation=38, ha="right")
     ax.set_ylabel("Completed-game score rate")
@@ -79,7 +120,11 @@ def fig1_repair():
     ax.legend(frameon=False, loc="upper left")
     ax.grid(axis="y", alpha=0.25)
 
-    fig.suptitle("Origin163 Item 1: Side-Balanced GPU Repair Across REPAIR8 (251.34 GPU-s)", fontsize=12, fontweight="bold")
+    fig.suptitle(
+        "Origin163 Item 1: Side-Balanced GPU Repair Across REPAIR8 (251.34 GPU-s)",
+        fontsize=12,
+        fontweight="bold",
+    )
     fig.savefig(OUT / "fig163_1_repair.png", dpi=180)
     plt.close(fig)
 
@@ -89,14 +134,38 @@ def fig2_timing():
     rows = t["large12_N128"]
     lanes = [r["lane"] for r in rows]
     x = np.arange(len(lanes))
-    fig, axes = plt.subplots(1, 2, figsize=(15.0, 5.0), gridspec_kw={"width_ratios": [1.55, 1.0]}, constrained_layout=True)
+    fig, axes = plt.subplots(
+        1,
+        2,
+        figsize=(15.0, 5.0),
+        gridspec_kw={"width_ratios": [1.55, 1.0]},
+        constrained_layout=True,
+    )
 
     # Panel A: LARGE12 N=128 per-lane progression
     ax = axes[0]
     w = 0.26
-    ax.bar(x - w, [r["lazy162"] for r in rows], w, label="lazy162 (geomean 0.930)", color="#c44e52")
-    ax.bar(x, [r["lazypref"] for r in rows], w, label="lazypref (+prefetch, 0.999)", color="#dd8452")
-    ax.bar(x + w, [r["reuse"] for r in rows], w, label="reuse (+O(occ) pool, 1.089)", color="#2b8cbe")
+    ax.bar(
+        x - w,
+        [r["lazy162"] for r in rows],
+        w,
+        label="lazy162 (geomean 0.930)",
+        color="#c44e52",
+    )
+    ax.bar(
+        x,
+        [r["lazypref"] for r in rows],
+        w,
+        label="lazypref (+prefetch, 0.999)",
+        color="#dd8452",
+    )
+    ax.bar(
+        x + w,
+        [r["reuse"] for r in rows],
+        w,
+        label="reuse (+O(occ) pool, 1.089)",
+        color="#2b8cbe",
+    )
     ax.axhline(1.00, color="#222222", ls="--", lw=1.1, label="LARGE12 gate (1.00)")
     ax.axhline(0.95, color="#990000", ls=":", lw=1.0, label="Per-lane floor (0.95)")
     ax.set_xticks(x, lanes, rotation=35, ha="right")
@@ -108,22 +177,54 @@ def fig2_timing():
 
     # Panel B: 6-family macro speedups + G4 callout
     ax = axes[1]
-    arms = [("lazy162_process", "lazy162"), ("lazypref_process", "lazypref"),
-            ("reuse_process", "reuse (D3)"), ("v4_process", "V4 vs b161")]
+    arms = [
+        ("lazy162_process", "lazy162"),
+        ("lazypref_process", "lazypref"),
+        ("reuse_process", "reuse (D3)"),
+        ("v4_process", "V4 vs b161"),
+    ]
     xm = np.arange(len(arms))
     wm = 0.34
     r32 = [t["macro"][k]["N32"] for k, _ in arms]
     r128 = [t["macro"][k]["N128"] for k, _ in arms]
-    e32 = [[r32[i] - t["macro"][k]["N32_ci"][0] for i, (k, _) in enumerate(arms)],
-           [t["macro"][k]["N32_ci"][1] - r32[i] for i, (k, _) in enumerate(arms)]]
-    e128 = [[r128[i] - t["macro"][k]["N128_ci"][0] for i, (k, _) in enumerate(arms)],
-            [t["macro"][k]["N128_ci"][1] - r128[i] for i, (k, _) in enumerate(arms)]]
-    ax.bar(xm - wm / 2, r32, wm, yerr=e32, capsize=3, label="Macro N=32", color="#4c72b0")
-    ax.bar(xm + wm / 2, r128, wm, yerr=e128, capsize=3, label="Macro N=128", color="#55a868")
+    e32 = [
+        [r32[i] - t["macro"][k]["N32_ci"][0] for i, (k, _) in enumerate(arms)],
+        [t["macro"][k]["N32_ci"][1] - r32[i] for i, (k, _) in enumerate(arms)],
+    ]
+    e128 = [
+        [r128[i] - t["macro"][k]["N128_ci"][0] for i, (k, _) in enumerate(arms)],
+        [t["macro"][k]["N128_ci"][1] - r128[i] for i, (k, _) in enumerate(arms)],
+    ]
+    ax.bar(
+        xm - wm / 2, r32, wm, yerr=e32, capsize=3, label="Macro N=32", color="#4c72b0"
+    )
+    ax.bar(
+        xm + wm / 2,
+        r128,
+        wm,
+        yerr=e128,
+        capsize=3,
+        label="Macro N=128",
+        color="#55a868",
+    )
     ax.axhline(1.00, color="#222222", ls="--", lw=1.0)
     for i in range(len(arms)):
-        ax.text(xm[i] - wm / 2, r32[i] + e32[1][i] + 0.06, f"{r32[i]:.2f}x", ha="center", va="bottom", fontsize=8)
-        ax.text(xm[i] + wm / 2, r128[i] + e128[1][i] + 0.06, f"{r128[i]:.2f}x", ha="center", va="bottom", fontsize=8)
+        ax.text(
+            xm[i] - wm / 2,
+            r32[i] + e32[1][i] + 0.06,
+            f"{r32[i]:.2f}x",
+            ha="center",
+            va="bottom",
+            fontsize=8,
+        )
+        ax.text(
+            xm[i] + wm / 2,
+            r128[i] + e128[1][i] + 0.06,
+            f"{r128[i]:.2f}x",
+            ha="center",
+            va="bottom",
+            fontsize=8,
+        )
     ax.set_xticks(xm, [lbl for _, lbl in arms])
     ax.set_ylabel("Six-family macro CPU speedup")
     ax.set_ylim(0, 3.65)
@@ -131,11 +232,22 @@ def fig2_timing():
     ax.legend(frameon=False, loc="upper left")
     ax.grid(axis="y", alpha=0.25)
     v2o, v4o = t["g4"]["V2"]["over_1_5"], t["g4"]["V4"]["over_1_5"]
-    ax.text(0.98, 0.97, f"G4 (>1.5x of 8,832):  V2 = {v2o}  |  V4 = {v4o}",
-            transform=ax.transAxes, ha="right", va="top", fontsize=8.5,
-            bbox=dict(boxstyle="round,pad=0.32", fc="#f4f7fb", ec="#b0c4de"))
+    ax.text(
+        0.98,
+        0.97,
+        f"G4 (>1.5x of 8,832):  V2 = {v2o}  |  V4 = {v4o}",
+        transform=ax.transAxes,
+        ha="right",
+        va="top",
+        fontsize=8.5,
+        bbox=dict(boxstyle="round,pad=0.32", fc="#f4f7fb", ec="#b0c4de"),
+    )
 
-    fig.suptitle("Origin163 Item 3: DWARF-Attributed Prefetch & Thread-Local O(occupied) Bucket Reuse", fontsize=12, fontweight="bold")
+    fig.suptitle(
+        "Origin163 Item 3: DWARF-Attributed Prefetch & Thread-Local O(occupied) Bucket Reuse",
+        fontsize=12,
+        fontweight="bold",
+    )
     fig.savefig(OUT / "fig163_2_timing.png", dpi=180)
     plt.close(fig)
 
@@ -149,8 +261,20 @@ def fig3_rules_selection():
     # Panel A: Post-repair hybrid vs last by family
     ax = axes[0]
     w = 0.35
-    ax.bar(x - w / 2, [d["hybrid_vs_last_N32_families"][f] for f in fams], w, label="N=32 (macro -0.0079)", color="#2b8cbe")
-    ax.bar(x + w / 2, [d["hybrid_vs_last_N128_families"][f] for f in fams], w, label="N=128 (macro -0.0016)", color="#7bccc4")
+    ax.bar(
+        x - w / 2,
+        [d["hybrid_vs_last_N32_families"][f] for f in fams],
+        w,
+        label="N=32 (macro -0.0079)",
+        color="#2b8cbe",
+    )
+    ax.bar(
+        x + w / 2,
+        [d["hybrid_vs_last_N128_families"][f] for f in fams],
+        w,
+        label="N=128 (macro -0.0016)",
+        color="#7bccc4",
+    )
     ax.axhline(0.0, color="#222222", lw=0.9)
     ax.axhline(0.002, color="#990000", ls=":", lw=1.0, label="G3 family limit (+0.002)")
     ax.set_xticks(x, fams, rotation=28, ha="right")
@@ -164,11 +288,26 @@ def fig3_rules_selection():
     ax = axes[1]
     cond_fams = ["chess", "go", "gomoku"]
     xc = np.arange(len(cond_fams))
-    cond_v = [d["item4_by_family_N32"][f]["q_minus_prior_conditional_N32"] for f in cond_fams]
+    cond_v = [
+        d["item4_by_family_N32"][f]["q_minus_prior_conditional_N32"] for f in cond_fams
+    ]
     unc_v = [d["item4_uncond_N32"][f] for f in cond_fams]
     counts = [d["item4_by_family_N32"][f]["top1_roots_N32"] for f in cond_fams]
-    ax.bar(xc - w / 2, cond_v, w, label="Conditional on n*<=1 (P4b ref.)", color=["#8c8c8c", "#55a868", "#c44e52"])
-    ax.bar(xc + w / 2, unc_v, w, label="Unconditional contribution", color="#4c72b0", alpha=0.85)
+    ax.bar(
+        xc - w / 2,
+        cond_v,
+        w,
+        label="Conditional on n*<=1 (P4b ref.)",
+        color=["#8c8c8c", "#55a868", "#c44e52"],
+    )
+    ax.bar(
+        xc + w / 2,
+        unc_v,
+        w,
+        label="Unconditional contribution",
+        color="#4c72b0",
+        alpha=0.85,
+    )
     ax.axhline(0.0, color="#222222", lw=0.9)
     ax.set_xticks(xc, [f"{f}\n(n={c})" for f, c in zip(cond_fams, counts)])
     ax.set_ylabel("Typed regret diff (q - prior, N=32)")
@@ -180,32 +319,53 @@ def fig3_rules_selection():
     ax = axes[2]
     s = d["selection_summary"]
     cats = ["last\nB=2k", "last\nB=20k", "hybrid\nB=2k", "hybrid\nB=20k"]
-    flips = [s["last"]["2000"]["mean_width_flip_rate"] * 100,
-             s["last"]["20000"]["mean_width_flip_rate"] * 100,
-             s["hybrid"]["2000"]["mean_width_flip_rate"] * 100,
-             s["hybrid"]["20000"]["mean_width_flip_rate"] * 100]
-    exact = [s["last"]["2000"]["lanes_100pct_width_stable"],
-             s["last"]["20000"]["lanes_100pct_width_stable"],
-             s["hybrid"]["2000"]["lanes_100pct_width_stable"],
-             s["hybrid"]["20000"]["lanes_100pct_width_stable"]]
+    flips = [
+        s["last"]["2000"]["mean_width_flip_rate"] * 100,
+        s["last"]["20000"]["mean_width_flip_rate"] * 100,
+        s["hybrid"]["2000"]["mean_width_flip_rate"] * 100,
+        s["hybrid"]["20000"]["mean_width_flip_rate"] * 100,
+    ]
+    exact = [
+        s["last"]["2000"]["lanes_100pct_width_stable"],
+        s["last"]["20000"]["lanes_100pct_width_stable"],
+        s["hybrid"]["2000"]["lanes_100pct_width_stable"],
+        s["hybrid"]["20000"]["lanes_100pct_width_stable"],
+    ]
     xs = np.arange(4)
     bars = ax.bar(xs, flips, 0.52, color=["#dd8452", "#4c72b0", "#dd8452", "#55a868"])
     for i, (fl, ex) in enumerate(zip(flips, exact)):
-        ax.text(xs[i], fl + 0.08, f"{fl:.2f}%\n({ex}/23 100%)", ha="center", va="bottom", fontsize=8)
+        ax.text(
+            xs[i],
+            fl + 0.08,
+            f"{fl:.2f}%\n({ex}/23 100%)",
+            ha="center",
+            va="bottom",
+            fontsize=8,
+        )
     ax.set_xticks(xs, cats)
     ax.set_ylabel("Mean 32-seed width flip rate (%)")
     ax.set_ylim(0, 3.15)
     ax.set_title("C. Item 5: B=20,000 Holm Stability (P5a/P5b Held)")
     ax.grid(axis="y", alpha=0.25)
 
-    fig.suptitle("Origin163 Items 4 & 5: Post-Repair Decision Rules and 20,000-Replicate Selection Stability", fontsize=12, fontweight="bold")
+    fig.suptitle(
+        "Origin163 Items 4 & 5: Post-Repair Decision Rules and 20,000-Replicate Selection Stability",
+        fontsize=12,
+        fontweight="bold",
+    )
     fig.savefig(OUT / "fig163_3_rules_selection.png", dpi=180)
     plt.close(fig)
 
 
 def fig4_games_gate():
     d = DATA["fig4_games_gate"]
-    fig, axes = plt.subplots(1, 2, figsize=(15.5, 5.6), gridspec_kw={"width_ratios": [1.0, 1.45]}, constrained_layout=True)
+    fig, axes = plt.subplots(
+        1,
+        2,
+        figsize=(15.5, 5.6),
+        gridspec_kw={"width_ratios": [1.0, 1.45]},
+        constrained_layout=True,
+    )
 
     # Panel A: Low-load panel macro scores
     ax = axes[0]
@@ -242,27 +402,46 @@ def fig4_games_gate():
     lanes = [k for k, _ in pl]
     ys = np.arange(len(lanes))
     sc = [v["score"] for _, v in pl]
-    c_l = ["#c44e52" if v["fail"] else ("#2b8cbe" if v["repaired"] else "#7f7f7f") for _, v in pl]
+    c_l = [
+        "#c44e52" if v["fail"] else ("#2b8cbe" if v["repaired"] else "#7f7f7f")
+        for _, v in pl
+    ]
     ax.barh(ys, sc, color=c_l, alpha=0.9)
     ax.axvline(0.50, color="#222222", ls="--", lw=1.0)
     ax.axvline(0.40, color="#990000", ls=":", lw=1.0, label="Per-lane floor (0.40)")
     for i, (l, v) in enumerate(pl):
         extra = " [G6 FAIL]" if v["fail"] else (" [REPAIR8]" if v["repaired"] else "")
-        ax.text(min(sc[i] + 0.015, 1.02), ys[i], f"{sc[i]:.3f}{extra}", va="center", fontsize=7.6)
+        ax.text(
+            min(sc[i] + 0.015, 1.02),
+            ys[i],
+            f"{sc[i]:.3f}{extra}",
+            va="center",
+            fontsize=7.6,
+        )
     ax.set_yticks(ys, lanes)
     ax.set_xlim(0.0, 1.24)
     ax.set_xlabel("Completed-game score rate (V4_rep vs V2_frozen)")
     ax.set_title("B. Per-Lane G6 Catches Unrepaired gomoku15_omok (0.354)")
     ax.grid(axis="x", alpha=0.25)
 
-    fig.suptitle("Origin163 Item 2: Low-Load Equal-CPU Games & Revised Per-Lane G6 Gate (reuse = D3; V4_rep = D1)", fontsize=12, fontweight="bold")
+    fig.suptitle(
+        "Origin163 Item 2: Low-Load Equal-CPU Games & Revised Per-Lane G6 Gate (reuse = D3; V4_rep = D1)",
+        fontsize=12,
+        fontweight="bold",
+    )
     fig.savefig(OUT / "fig163_4_games_gate.png", dpi=180)
     plt.close(fig)
 
 
 def fig5_judgments():
     d = DATA["fig5_judgments"]
-    fig, axes = plt.subplots(1, 2, figsize=(15.0, 5.2), gridspec_kw={"width_ratios": [1.35, 1.0]}, constrained_layout=True)
+    fig, axes = plt.subplots(
+        1,
+        2,
+        figsize=(15.0, 5.2),
+        gridspec_kw={"width_ratios": [1.35, 1.0]},
+        constrained_layout=True,
+    )
 
     # Panel A: 20-stage judgment heatmap
     ax = axes[0]
@@ -272,34 +451,69 @@ def fig5_judgments():
     s_map = {"S0": 0, "S1": 1, "S2": 2, "S3": 3}
     d_map = {"D0": 0, "D1": 1, "D2": 2, "D3": 3}
     c_map = {"exploring": 0, "narrowing": 1, "converging": 2, "converged": 3}
-    mat = np.array([[n_map[j["novelty"]], s_map[j["significance"]], d_map[j["deploy"]], c_map[j["convergence"]]]
-                    for j in judgs]).T
+    mat = np.array(
+        [
+            [
+                n_map[j["novelty"]],
+                s_map[j["significance"]],
+                d_map[j["deploy"]],
+                c_map[j["convergence"]],
+            ]
+            for j in judgs
+        ]
+    ).T
     im = ax.imshow(mat, aspect="auto", cmap="YlGnBu", vmin=0, vmax=3)
-    labels_grid = [[j["novelty"] for j in judgs],
-                   [j["significance"] for j in judgs],
-                   [j["deploy"] for j in judgs],
-                   [j["convergence"][:4] for j in judgs]]
+    labels_grid = [
+        [j["novelty"] for j in judgs],
+        [j["significance"] for j in judgs],
+        [j["deploy"] for j in judgs],
+        [j["convergence"][:4] for j in judgs],
+    ]
     for r in range(4):
         for c in range(len(stages)):
             txt = labels_grid[r][c]
             col = "white" if mat[r, c] >= 2 else "#111111"
-            ax.text(c, r, txt, ha="center", va="center", fontsize=7.5, color=col, fontweight="bold")
+            ax.text(
+                c,
+                r,
+                txt,
+                ha="center",
+                va="center",
+                fontsize=7.5,
+                color=col,
+                fontweight="bold",
+            )
     ax.set_xticks(np.arange(len(stages)), stages, rotation=45, ha="right")
     ax.set_yticks(np.arange(4), ["Novelty", "Significance", "Deploy", "Convergence"])
     ax.set_title("A. Per-Stage Judgments (Metadata Only; Never in Scores)")
 
     # Panel B: 9-line R09 convergence Origin162 -> Origin163
     ax = axes[1]
-    line_names = ["cost", "budget", "students", "entry", "selection", "flat_prior", "decision_rule", "deployment"]
+    line_names = [
+        "cost",
+        "budget",
+        "students",
+        "entry",
+        "selection",
+        "flat_prior",
+        "decision_rule",
+        "deployment",
+    ]
     y = np.arange(len(line_names))
     prev_v = [c_map[d["convergence_lines"][k]["previous"]] for k in line_names]
     curr_v = [c_map[d["convergence_lines"][k]["verdict"]] for k in line_names]
     ax.scatter(prev_v, y - 0.14, s=70, color="#8c8c8c", label="Origin162", zorder=3)
-    ax.scatter(curr_v, y + 0.14, s=85, color="#2b8cbe", marker="D", label="Origin163", zorder=4)
+    ax.scatter(
+        curr_v, y + 0.14, s=85, color="#2b8cbe", marker="D", label="Origin163", zorder=4
+    )
     for i in range(len(line_names)):
         if curr_v[i] != prev_v[i]:
-            ax.annotate("", xy=(curr_v[i], y[i] + 0.12), xytext=(prev_v[i], y[i] - 0.12),
-                        arrowprops=dict(arrowstyle="->", color="#55a868", lw=1.6))
+            ax.annotate(
+                "",
+                xy=(curr_v[i], y[i] + 0.12),
+                xytext=(prev_v[i], y[i] - 0.12),
+                arrowprops=dict(arrowstyle="->", color="#55a868", lw=1.6),
+            )
     ax.set_yticks(y, line_names)
     ax.set_xticks([0, 1, 2, 3], ["exploring", "narrowing", "converging", "converged"])
     ax.set_xlim(-0.35, 3.35)
@@ -307,7 +521,11 @@ def fig5_judgments():
     ax.legend(frameon=False, loc="upper right")
     ax.grid(axis="x", alpha=0.3)
 
-    fig.suptitle("Origin163 Governance: Stage Judgments, 15-Prediction Audit & Mechanical R09 Convergence", fontsize=12, fontweight="bold")
+    fig.suptitle(
+        "Origin163 Governance: Stage Judgments, 15-Prediction Audit & Mechanical R09 Convergence",
+        fontsize=12,
+        fontweight="bold",
+    )
     fig.savefig(OUT / "fig163_5_judgments.png", dpi=180)
     plt.close(fig)
 

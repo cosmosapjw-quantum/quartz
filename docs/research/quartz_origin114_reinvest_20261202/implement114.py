@@ -1,38 +1,103 @@
 from pathlib import Path
-def edit(p,a,b):
- p=Path(p);s=p.read_text();assert s.count(a)==1,(p,a[:100],s.count(a));p.write_text(s.replace(a,b))
-p="src/mcts/meta.rs"
-edit(p,"pub const META_T5:u32=16384;","pub const META_T5:u32=16384;\npub const META_V114:u32=32768;\npub const META_Q114:u32=65536;\npub const META_J114:u32=131072;\npub const META_K114:u32=262144;\npub const META_H114:u32=524288;")
-edit(p,"    /// Whether the search loop evaluates the lock predicate at all.","""    pub fn reinvest114_mode(&self)->u32{
+
+
+def edit(p, a, b):
+    p = Path(p)
+    s = p.read_text()
+    assert s.count(a) == 1, (p, a[:100], s.count(a))
+    p.write_text(s.replace(a, b))
+
+
+p = "src/mcts/meta.rs"
+edit(
+    p,
+    "pub const META_T5:u32=16384;",
+    "pub const META_T5:u32=16384;\npub const META_V114:u32=32768;\npub const META_Q114:u32=65536;\npub const META_J114:u32=131072;\npub const META_K114:u32=262144;\npub const META_H114:u32=524288;",
+)
+edit(
+    p,
+    "    /// Whether the search loop evaluates the lock predicate at all.",
+    """    pub fn reinvest114_mode(&self)->u32{
         match self.flags&(META_V114|META_Q114|META_J114|META_K114|META_H114){
             META_V114=>1,META_Q114=>2,META_J114=>3,META_K114=>4,META_H114=>5,_=>0
         }
     }
-    /// Whether the search loop evaluates the lock predicate at all.""")
-edit(p,"    pub lock_stopped: AtomicU32,","    pub lock_stopped: AtomicU32,\n    pub reinvest114: parking_lot::Mutex<Option<crate::mcts::reinvest114::Receipt>>,")
-edit(p,"            lock_stopped: AtomicU32::new(0),","            lock_stopped: AtomicU32::new(0),\n            reinvest114:parking_lot::Mutex::new(None),")
-edit(p,"        self.first_exact_lock.store(u32::MAX, Ordering::Relaxed);","        *self.reinvest114.lock()=None;\n        self.first_exact_lock.store(u32::MAX, Ordering::Relaxed);")
-p="src/mcts/select.rs"
-edit(p,"    mut apply_selected_move: F,","    forced_root: Option<usize>,\n    mut apply_selected_move: F,")
-edit(p,"        for (idx, edge) in edges.iter().enumerate() {","""        for (idx, edge) in edges.iter().enumerate() {
-            if depth==0 && forced_root.is_some_and(|i|i<n_edges&&i!=idx){continue;}""")
-edit(p,"            if idx == 0 || should_replace_best(best_score, best_idx, score, idx) {\n                best_idx = idx;\n                best_score = score;\n                best_has_pending", "            if (depth==0&&forced_root==Some(idx))||idx == 0 || should_replace_best(best_score, best_idx, score, idx) {\n                best_idx = idx;\n                best_score = score;\n                best_has_pending")
-edit(p,"        |state, mv| state.apply_move_in_place_no_undo(mv),","        None,\n        |state, mv| state.apply_move_in_place_no_undo(mv),")
+    /// Whether the search loop evaluates the lock predicate at all.""",
+)
+edit(
+    p,
+    "    pub lock_stopped: AtomicU32,",
+    "    pub lock_stopped: AtomicU32,\n    pub reinvest114: parking_lot::Mutex<Option<crate::mcts::reinvest114::Receipt>>,",
+)
+edit(
+    p,
+    "            lock_stopped: AtomicU32::new(0),",
+    "            lock_stopped: AtomicU32::new(0),\n            reinvest114:parking_lot::Mutex::new(None),",
+)
+edit(
+    p,
+    "        self.first_exact_lock.store(u32::MAX, Ordering::Relaxed);",
+    "        *self.reinvest114.lock()=None;\n        self.first_exact_lock.store(u32::MAX, Ordering::Relaxed);",
+)
+p = "src/mcts/select.rs"
+edit(
+    p,
+    "    mut apply_selected_move: F,",
+    "    forced_root: Option<usize>,\n    mut apply_selected_move: F,",
+)
+edit(
+    p,
+    "        for (idx, edge) in edges.iter().enumerate() {",
+    """        for (idx, edge) in edges.iter().enumerate() {
+            if depth==0 && forced_root.is_some_and(|i|i<n_edges&&i!=idx){continue;}""",
+)
+edit(
+    p,
+    "            if idx == 0 || should_replace_best(best_score, best_idx, score, idx) {\n                best_idx = idx;\n                best_score = score;\n                best_has_pending",
+    "            if (depth==0&&forced_root==Some(idx))||idx == 0 || should_replace_best(best_score, best_idx, score, idx) {\n                best_idx = idx;\n                best_score = score;\n                best_has_pending",
+)
+edit(
+    p,
+    "        |state, mv| state.apply_move_in_place_no_undo(mv),",
+    "        None,\n        |state, mv| state.apply_move_in_place_no_undo(mv),",
+)
 # Add wrapper preserving original external signature; new opt-in forced variant.
-s=Path(p).read_text();start=s.index("#[inline(always)]\npub fn select_in_place<G: GameState>(");end=s.index("\n#[cfg(test)]",start)
-old=s[start:end]
-sig=old[:old.index("    scratch.reset_to_root();")]
-wrapper=sig+"""    select_in_place_forced(root,scratch,c_puct,root_prior_noise,pw,max_depth,tt,quartz,exact_terminal_value,fpu_reduction,reserve_virtual_loss,par_ctrl,None)
+s = Path(p).read_text()
+start = s.index("#[inline(always)]\npub fn select_in_place<G: GameState>(")
+end = s.index("\n#[cfg(test)]", start)
+old = s[start:end]
+sig = old[: old.index("    scratch.reset_to_root();")]
+wrapper = (
+    sig
+    + """    select_in_place_forced(root,scratch,c_puct,root_prior_noise,pw,max_depth,tt,quartz,exact_terminal_value,fpu_reduction,reserve_virtual_loss,par_ctrl,None)
 }
 """
-new=old.replace("pub fn select_in_place<G: GameState>(","pub fn select_in_place_forced<G: GameState>(").replace(") -> SelectInPlaceResult<G> {","    forced_root: Option<usize>,\n) -> SelectInPlaceResult<G> {").replace("        |state, mv| {","        forced_root,\n        |state, mv| {")
-assert old.count("        |state, mv| {")==1
-Path(p).write_text(s[:start]+wrapper+"\n"+new+s[end:])
-p="src/mcts/mod.rs"
-edit(p,"pub mod proof111;","pub mod proof111;\npub mod reinvest114;")
-edit(p,"    pub fn run_quartz(&self, ctrl: &mut QuartzController) -> SearchStats {","""    pub fn run_quartz(&self, ctrl: &mut QuartzController) -> SearchStats {""") # same anchor
+)
+new = (
+    old.replace(
+        "pub fn select_in_place<G: GameState>(",
+        "pub fn select_in_place_forced<G: GameState>(",
+    )
+    .replace(
+        ") -> SelectInPlaceResult<G> {",
+        "    forced_root: Option<usize>,\n) -> SelectInPlaceResult<G> {",
+    )
+    .replace("        |state, mv| {", "        forced_root,\n        |state, mv| {")
+)
+assert old.count("        |state, mv| {") == 1
+Path(p).write_text(s[:start] + wrapper + "\n" + new + s[end:])
+p = "src/mcts/mod.rs"
+edit(p, "pub mod proof111;", "pub mod proof111;\npub mod reinvest114;")
+edit(
+    p,
+    "    pub fn run_quartz(&self, ctrl: &mut QuartzController) -> SearchStats {",
+    """    pub fn run_quartz(&self, ctrl: &mut QuartzController) -> SearchStats {""",
+)  # same anchor
 # new separate loop, no normal search mutation beyond best_move receipt.
-edit(p,"    pub fn run_quartz_auto(","""    /// Origin114 opt-in: hard evaluator count, independent visit safety cap.
+edit(
+    p,
+    "    pub fn run_quartz_auto(",
+    """    /// Origin114 opt-in: hard evaluator count, independent visit safety cap.
     /// Only invoked on fresh synchronous engines by execute_search.
     pub fn run_reinvest114(&self, ctrl:&mut QuartzController, cap:u32, mode:u32)-> &'static str {
         use reinvest114::{Arm,Cost,Receipt,Step};
@@ -117,22 +182,43 @@ edit(p,"    pub fn run_quartz_auto(","""    /// Origin114 opt-in: hard evaluator
         }
         reason
     }
-    pub fn run_quartz_auto(""")
-edit(p,"    pub fn best_move(&self) -> Option<G::Move> {","""    pub fn best_move(&self) -> Option<G::Move> {
+    pub fn run_quartz_auto(""",
+)
+edit(
+    p,
+    "    pub fn best_move(&self) -> Option<G::Move> {",
+    """    pub fn best_move(&self) -> Option<G::Move> {
         if let Some(r)=self.meta_tel.reinvest114.lock().as_ref(){
             return self.root.read_edges().get(r.recommended_idx).map(|e|e.mv);
-        }""")
-p="src/mcts_server.rs"
-edit(p,'                "acted": false,\n            })\n        }\n    }\n}\n\nstruct SearchExecutionOutcome', '                "reinvest114": &*engine.meta_tel.reinvest114.lock(),\n                "acted": false,\n            })\n        }\n    }\n}\n\nstruct SearchExecutionOutcome')
-edit(p,"""            let (effective_threads, auto_thread_reason) =
-                if let Some(policy) = thread_spec.auto_policy {""","""            let reinvest_mode=engine.config.meta.map_or(0,|m|m.reinvest114_mode());
+        }""",
+)
+p = "src/mcts_server.rs"
+edit(
+    p,
+    '                "acted": false,\n            })\n        }\n    }\n}\n\nstruct SearchExecutionOutcome',
+    '                "reinvest114": &*engine.meta_tel.reinvest114.lock(),\n                "acted": false,\n            })\n        }\n    }\n}\n\nstruct SearchExecutionOutcome',
+)
+edit(
+    p,
+    """            let (effective_threads, auto_thread_reason) =
+                if let Some(policy) = thread_spec.auto_policy {""",
+    """            let reinvest_mode=engine.config.meta.map_or(0,|m|m.reinvest114_mode());
             let mut reinvest_stop=None;
             let (effective_threads, auto_thread_reason) =
                 if reinvest_mode!=0 {
                     reinvest_stop=Some(engine.run_reinvest114(&mut ctrl,iters,reinvest_mode));
                     (1,Some("Origin114SerialResourceContract".to_string()))
-                } else if let Some(policy) = thread_spec.auto_policy {""")
-edit(p,"""                stop_reason: policy_stop_reason
-                    .unwrap_or_else(|| format!("{:?}", ctrl.last_stop_reason())),""","""                stop_reason: reinvest_stop.map(|s|format!("Reinvest114({s})")).or(policy_stop_reason)
-                    .unwrap_or_else(|| format!("{:?}", ctrl.last_stop_reason())),""")
-edit("scripts/p2/p2bench.py",'    "T5": {"meta_cert": 16407},','    "T5": {"meta_cert": 16407},\n    "A1V": {"meta_cert": 32768},\n    "B5V": {"meta_cert": 40983},\n    "B5Q": {"meta_cert": 73751},\n    "B5J": {"meta_cert": 139287},\n    "B5K": {"meta_cert": 270359},\n    "B5H": {"meta_cert": 532503},')
+                } else if let Some(policy) = thread_spec.auto_policy {""",
+)
+edit(
+    p,
+    """                stop_reason: policy_stop_reason
+                    .unwrap_or_else(|| format!("{:?}", ctrl.last_stop_reason())),""",
+    """                stop_reason: reinvest_stop.map(|s|format!("Reinvest114({s})")).or(policy_stop_reason)
+                    .unwrap_or_else(|| format!("{:?}", ctrl.last_stop_reason())),""",
+)
+edit(
+    "scripts/p2/p2bench.py",
+    '    "T5": {"meta_cert": 16407},',
+    '    "T5": {"meta_cert": 16407},\n    "A1V": {"meta_cert": 32768},\n    "B5V": {"meta_cert": 40983},\n    "B5Q": {"meta_cert": 73751},\n    "B5J": {"meta_cert": 139287},\n    "B5K": {"meta_cert": 270359},\n    "B5H": {"meta_cert": 532503},',
+)

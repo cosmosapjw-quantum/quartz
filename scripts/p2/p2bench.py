@@ -21,6 +21,7 @@ otherwise.  The split is a pure function of the position.
 
 Arm grammar: ``BASE[_k<kappa>][_m<min>][_t1]@<iters>`` with BASE in ARM_BASES.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -46,12 +47,18 @@ WIN = 4
 RECORD_POLICY = os.environ.get("P2_RECORD_POLICY") == "1"
 
 MODELS = {
-    "41": ("/home/cosmosapjw/Dropbox/personal_projects/quartz_kinetic46_confirm_backups/models/seed_41_gen2.pt",
-           "d058771b43e948a9dec121be72bc0aa4228b2bdd9d1b52e55ccdc36626ca471b"),
-    "101": ("/home/cosmosapjw/Dropbox/personal_projects/quartz/results/phase15_stage7/gomoku7/training/seed_101/best.pt",
-            "887b8b9d1861857824e1aec6ca46eb8c89551c7ea3af2774becdd905d661d211"),
-    "211": ("/home/cosmosapjw/Dropbox/personal_projects/quartz/results/phase8c_v4_kl_lucb_stop/gomoku7/models/T1_noS_noVL/seed_11/latest.pt",
-            "6363a1205555df223970771e63fd87846b41172e8403e1a38e3983a989839dbb"),
+    "41": (
+        "/home/cosmosapjw/Dropbox/personal_projects/quartz_kinetic46_confirm_backups/models/seed_41_gen2.pt",
+        "d058771b43e948a9dec121be72bc0aa4228b2bdd9d1b52e55ccdc36626ca471b",
+    ),
+    "101": (
+        "/home/cosmosapjw/Dropbox/personal_projects/quartz/results/phase15_stage7/gomoku7/training/seed_101/best.pt",
+        "887b8b9d1861857824e1aec6ca46eb8c89551c7ea3af2774becdd905d661d211",
+    ),
+    "211": (
+        "/home/cosmosapjw/Dropbox/personal_projects/quartz/results/phase8c_v4_kl_lucb_stop/gomoku7/models/T1_noS_noVL/seed_11/latest.pt",
+        "6363a1205555df223970771e63fd87846b41172e8403e1a38e3983a989839dbb",
+    ),
 }
 
 # Additional evaluators (not the locked NN7 bank), registered as name=path on
@@ -61,18 +68,18 @@ for _name, (_path, _sha) in json.loads(os.environ.get("P2_EXTRA_MODELS", "{}")).
 
 # Overrides applied on top of the A1_legacy_base cfg.
 ARM_BASES = {
-    "A1": {},                                   # historical anchor (VOC halt, 4 threads, batch 8)
-    "FIX": {"halt_mode": "fixed"},               # same shaping, no adaptive halt
-    "PUCT": {"search_profile": "baseline"},      # plain PUCT, VL off, fixed iterations
-    "SH": {"meta_cert": 8},                      # A1 behaviour + shadow certificate/lock telemetry
-    "C": {"meta_cert": 1},                       # exact 2-ply certificate (win/block/lost)
-    "C3": {"meta_cert": 3},                      # + exact 3-ply win certificate
-    "L": {"meta_cert": 4},                       # exact budget lock only
-    "CL": {"meta_cert": 5},                      # certificate + lock
-    "C3L": {"meta_cert": 7},                     # certificate + win3 + lock
-    "I": {"meta_cert": 16},                      # decided-leaf certificates inside the tree
-    "C3I": {"meta_cert": 19},                    # root certificates + internal certificates
-    "C3LI": {"meta_cert": 23},                   # root certificates + lock + internal certificates
+    "A1": {},  # historical anchor (VOC halt, 4 threads, batch 8)
+    "FIX": {"halt_mode": "fixed"},  # same shaping, no adaptive halt
+    "PUCT": {"search_profile": "baseline"},  # plain PUCT, VL off, fixed iterations
+    "SH": {"meta_cert": 8},  # A1 behaviour + shadow certificate/lock telemetry
+    "C": {"meta_cert": 1},  # exact 2-ply certificate (win/block/lost)
+    "C3": {"meta_cert": 3},  # + exact 3-ply win certificate
+    "L": {"meta_cert": 4},  # exact budget lock only
+    "CL": {"meta_cert": 5},  # certificate + lock
+    "C3L": {"meta_cert": 7},  # certificate + win3 + lock
+    "I": {"meta_cert": 16},  # decided-leaf certificates inside the tree
+    "C3I": {"meta_cert": 19},  # root certificates + internal certificates
+    "C3LI": {"meta_cert": 23},  # root certificates + lock + internal certificates
     "F2": {"meta_cert": 55},
     "F3": {"meta_cert": 87},
     "F5": {"meta_cert": 151},
@@ -158,6 +165,7 @@ def _transforms():
     out = []
     for k in range(4):
         for flip in (False, True):
+
             def t(i, k=k, flip=flip):
                 r, c = divmod(i, N)
                 if flip:
@@ -165,6 +173,7 @@ def _transforms():
                 for _ in range(k):
                     r, c = c, N - 1 - r
                 return r * N + c
+
             out.append(t)
     return out
 
@@ -175,7 +184,9 @@ TRANSFORMS = _transforms()
 def canonical(black, white):
     forms = []
     for t in TRANSFORMS:
-        forms.append((tuple(sorted(t(i) for i in black)), tuple(sorted(t(i) for i in white))))
+        forms.append(
+            (tuple(sorted(t(i) for i in black)), tuple(sorted(t(i) for i in white)))
+        )
     return min(forms)
 
 
@@ -192,12 +203,14 @@ def opening_bank():
     for key in sorted(seen):
         moves = seen[key]
         h = hashlib.sha256(json.dumps(key).encode()).hexdigest()
-        rows.append({
-            "opening_id": f"O2_{moves[0]:02d}_{moves[1]:02d}",
-            "moves": moves,
-            "sha": h[:16],
-            "split": "dev" if int(h, 16) % 3 == 0 else "confirm",
-        })
+        rows.append(
+            {
+                "opening_id": f"O2_{moves[0]:02d}_{moves[1]:02d}",
+                "moves": moves,
+                "sha": h[:16],
+                "split": "dev" if int(h, 16) % 3 == 0 else "confirm",
+            }
+        )
     return rows
 
 
@@ -225,7 +238,9 @@ def arm_cfg(spec: str, model_path: str):
 
     _base, iters, over = parse_arm(spec)
     base_cfg, device = cs.build_base_cfg("gomoku7", "cpu", iters_override=iters)
-    cand = [c for c in cs.build_anchor_candidates(base_cfg) if c["id"] == "A1_legacy_base"][0]
+    cand = [
+        c for c in cs.build_anchor_candidates(base_cfg) if c["id"] == "A1_legacy_base"
+    ][0]
     cfg = cs.apply_runtime_overrides(base_cfg, cand["overrides"])
     cfg.update(load_eval_runtime_overrides_from_model(model_path, str(device)))
     cfg["iters"] = int(iters)
@@ -293,7 +308,12 @@ class Side:
         s0 = self.server_cpu()
         p0 = time.process_time()
         t0 = time.perf_counter()
-        res = self.client.search_move(board, player, self.cfg.get("penalty_mode", "GatedRefresh"), state_meta=state_meta)
+        res = self.client.search_move(
+            board,
+            player,
+            self.cfg.get("penalty_mode", "GatedRefresh"),
+            state_meta=state_meta,
+        )
         wall = time.perf_counter() - t0
         rb = res.get("realized_budget") or {}
         rec = {
@@ -316,7 +336,9 @@ class Side:
         if meta:
             rec["meta"] = meta
         if RECORD_POLICY:
-            rec["pi"] = [[int(e[0]), round(float(e[1]), 5)] for e in (res.get("policy") or [])]
+            rec["pi"] = [
+                [int(e[0]), round(float(e[1]), 5)] for e in (res.get("policy") or [])
+            ]
         return rec
 
     def close(self):
@@ -384,21 +406,23 @@ def run_block(block):
                     "srv_cpu_ms": round(sum(m["srv_cpu_ms"] for m in ms), 3),
                     "py_cpu_ms": round(sum(m["py_cpu_ms"] for m in ms), 3),
                 }
-            out.append({
-                "model": model_id,
-                "x": x_spec,
-                "y": y_spec,
-                "x_manifest": sides["X"].manifest_hash,
-                "y_manifest": sides["Y"].manifest_hash,
-                "opening_id": opening["opening_id"],
-                "split": opening["split"],
-                "x_black": bool(x_black),
-                "x_score": x_score,
-                "plies": len(moves),
-                "agg": agg,
-                "moves": moves,
-                "t": round(time.time() - t0, 3),
-            })
+            out.append(
+                {
+                    "model": model_id,
+                    "x": x_spec,
+                    "y": y_spec,
+                    "x_manifest": sides["X"].manifest_hash,
+                    "y_manifest": sides["Y"].manifest_hash,
+                    "opening_id": opening["opening_id"],
+                    "split": opening["split"],
+                    "x_black": bool(x_black),
+                    "x_score": x_score,
+                    "plies": len(moves),
+                    "agg": agg,
+                    "moves": moves,
+                    "t": round(time.time() - t0, 3),
+                }
+            )
     finally:
         for s in sides.values():
             s.close()
@@ -411,17 +435,25 @@ def main():
     ap.add_argument("--y", help="Y arm spec, e.g. A1@64")
     ap.add_argument("--models", default="101")
     ap.add_argument("--split", default="dev", choices=["dev", "confirm", "all"])
-    ap.add_argument("--limit", type=int, default=0, help="max openings (0 = all in split)")
+    ap.add_argument(
+        "--limit", type=int, default=0, help="max openings (0 = all in split)"
+    )
     ap.add_argument("--offset", type=int, default=0)
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--block", type=int, default=8, help="openings per worker task")
     ap.add_argument("--out")
     ap.add_argument("--dump-openings", action="store_true")
-    ap.add_argument("--record-policy", action="store_true",
-                    help="store the root visit policy per move (training data)")
-    ap.add_argument("--openings-file", default=None,
-                    help="JSON with an 'openings' list (e.g. heldout_openings.py output); "
-                         "replaces the 2-ply bank and the --split filter")
+    ap.add_argument(
+        "--record-policy",
+        action="store_true",
+        help="store the root visit policy per move (training data)",
+    )
+    ap.add_argument(
+        "--openings-file",
+        default=None,
+        help="JSON with an 'openings' list (e.g. heldout_openings.py output); "
+        "replaces the 2-ply bank and the --split filter",
+    )
     args = ap.parse_args()
     if args.record_policy:
         os.environ["P2_RECORD_POLICY"] = "1"
@@ -430,13 +462,21 @@ def main():
     if args.openings_file:
         bank = json.loads(Path(args.openings_file).read_text())["openings"]
     if args.dump_openings:
-        print(json.dumps({"n": len(bank), "dev": sum(o["split"] == "dev" for o in bank), "openings": bank}))
+        print(
+            json.dumps(
+                {
+                    "n": len(bank),
+                    "dev": sum(o["split"] == "dev" for o in bank),
+                    "openings": bank,
+                }
+            )
+        )
         return
     if args.openings_file:
         sel = list(bank)
     else:
         sel = [o for o in bank if args.split == "all" or o["split"] == args.split]
-    sel = sel[args.offset:]
+    sel = sel[args.offset :]
     if args.limit:
         sel = sel[: args.limit]
     models = []
@@ -455,20 +495,28 @@ def main():
     blocks = []
     for m in models:
         for i in range(0, len(sel), args.block):
-            chunk = sel[i: i + args.block]
+            chunk = sel[i : i + args.block]
             games = [(o, xb) for o in chunk for xb in (True, False)]
             blocks.append((m, args.x, args.y, games))
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     manifest = {
-        "x": args.x, "y": args.y, "models": models,
+        "x": args.x,
+        "y": args.y,
+        "models": models,
         "split": "file" if args.openings_file else args.split,
         "openings_file": args.openings_file,
-        "openings_file_sha256": sha256_file(args.openings_file) if args.openings_file else None,
-        "n_openings": len(sel), "first": sel[0]["opening_id"] if sel else None,
-        "argv": sys.argv, "started": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "openings_file_sha256": sha256_file(args.openings_file)
+        if args.openings_file
+        else None,
+        "n_openings": len(sel),
+        "first": sel[0]["opening_id"] if sel else None,
+        "argv": sys.argv,
+        "started": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "nn_cache_disabled": os.environ.get("QUARTZ_DISABLE_NN_CACHE"),
-        "models_resolved": {m: {"path": MODELS[m][0], "sha256": MODELS[m][1]} for m in models},
+        "models_resolved": {
+            m: {"path": MODELS[m][0], "sha256": MODELS[m][1]} for m in models
+        },
         "binary": RUST_BINARY,
         "binary_sha256": sha256_file(RUST_BINARY),
     }

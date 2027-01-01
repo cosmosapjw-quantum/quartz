@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
 """Close the bounded153 research artifacts; publication/readback remain separate."""
+
 from pathlib import Path
-import datetime,json,math,re
-from common153 import D,ROOT,RUN,PD,BASE,BR,read,write,sha,git
+import datetime, json, math, re
+from common153 import D, ROOT, RUN, PD, BASE, BR, read, write, sha, git
 import harness153 as H
 
-results=read(D/'RESULTS153.json')
-repeated=read(D/'REPRO_RESULTS153.json')
-external=read(D/'EXTERNAL_RESULTS153.json')
-audit=read(D/'AUDIT153_FINAL_02.json')
-assert audit['status']=='PASS_SCOPED'and not audit['missing']and not audit['failures']
-assert repeated['raw_cells']==3312 and results['training']['fits']==184
-assert read(D/'C10_HAZARD153.json')['checks']['grid_cases']==1024
+results = read(D / "RESULTS153.json")
+repeated = read(D / "REPRO_RESULTS153.json")
+external = read(D / "EXTERNAL_RESULTS153.json")
+audit = read(D / "AUDIT153_FINAL_02.json")
+assert (
+    audit["status"] == "PASS_SCOPED" and not audit["missing"] and not audit["failures"]
+)
+assert repeated["raw_cells"] == 3312 and results["training"]["fits"] == 184
+assert read(D / "C10_HAZARD153.json")["checks"]["grid_cases"] == 1024
 
-c10=r'''# C10 — bounded decision, new retention law, and standalone closure contract
+c10 = r"""# C10 — bounded decision, new retention law, and standalone closure contract
 
 The153 research calculations are closed: ten theory stages and the coding implementation, actual training, heterogeneous games, repeated cost measurements and independent reconciliation have concrete artifacts. The selected implementation is an exact demand journal with guarded physical-forward reinvestment. Fixed-logical behavior is preserved; observed CPU and finite-panel learning effects have separate evidence. Production defaults remain unchanged because equal-CPU learning/strength and fresh-panel generalization have not been established.
 
@@ -24,45 +27,105 @@ E[netCPU]=(lambda*g-h)*(1-exp(-mu*H))/mu-w.
 At mu=0 the factor is H. All rates use wall seconds; g and w use CPU seconds. If lambda*g<=h, a positive write cost cannot be recovered in this model. Already acquired records use incremental w=0; old acquisition cost is not charged again. hazard153.py uses expm1 for stable small-mu evaluation and checked1024parameter combinations, the zero-horizon/zero-hazard limits and hazard monotonicity. The example profit is a conditional mathematical calculation, not a fitted153CPU result. Poisson arrival, independent epoch lifetime and cost stationarity have not been established by the fixed pilot; byte-cap competition needs an additional model. This prototype receives no empirical credit.
 
 The final report, all20candidate statuses and the selected154scope are published with this stage. The final archive is then verified from its own bootstrap helper, standalone BASE plus cumulative delta, all current/historical CAS objects, file modes and a relocated asset mirror. The actual readback receipt is generated after the commit so it identifies that immutable target. The copied native binary must perform both terminal/no-model handling and a nonterminal physical153 B=4 search using the copied trained R model. This validates executable recovery of the declared core; it does not claim a full OS/venv image, external-engine rerun or Dropbox cloud synchronization.
-'''
-(D/'C10.md').write_text(c10)
-before=read(H.PATH)
-if 'C10'not in[x['stage']for x in before['stage_history']]:
- H.update('C10',{'id':'N153-C10','name':'epoch-hazard-aware finite-horizon memory retention','route':'reserve','novelty_scope':'new concrete lifetime model for exact-epoch payload retention','status':'derived_numerical_prototype_not_fitted'},'numerically_checked',D/'C10_HAZARD153.json')
-h=read(H.PATH)
-assert len(h['candidates'])==20 and len(h['stage_history'])==20
-assert len(h['components'])==3848
-assert all(h['candidates'][k]['log_priority']==v['log_priority']for k,v in before['candidates'].items())
-assert h['components']==before['components']
-assert len([v for v in h['evidence'].values()if v['kind']=='empirical'])==6
-assert abs(sum(v['proposal_weight']for v in h['candidates'].values())-1)<1e-12
-assert all(v['proposal_weight']>=.2/20 for v in h['candidates'].values())
+"""
+(D / "C10.md").write_text(c10)
+before = read(H.PATH)
+if "C10" not in [x["stage"] for x in before["stage_history"]]:
+    H.update(
+        "C10",
+        {
+            "id": "N153-C10",
+            "name": "epoch-hazard-aware finite-horizon memory retention",
+            "route": "reserve",
+            "novelty_scope": "new concrete lifetime model for exact-epoch payload retention",
+            "status": "derived_numerical_prototype_not_fitted",
+        },
+        "numerically_checked",
+        D / "C10_HAZARD153.json",
+    )
+h = read(H.PATH)
+assert len(h["candidates"]) == 20 and len(h["stage_history"]) == 20
+assert len(h["components"]) == 3848
+assert all(
+    h["candidates"][k]["log_priority"] == v["log_priority"]
+    for k, v in before["candidates"].items()
+)
+assert h["components"] == before["components"]
+assert len([v for v in h["evidence"].values() if v["kind"] == "empirical"]) == 6
+assert abs(sum(v["proposal_weight"] for v in h["candidates"].values()) - 1) < 1e-12
+assert all(v["proposal_weight"] >= 0.2 / 20 for v in h["candidates"].values())
 
-registry=read(D/'RESURRECTION153.json')
-assert len(registry['candidates'])==1011
-implemented={'N153-R03','N153-R04','N153-R08','N153-C01','N153-C02','N153-C04','N153-C05'}
-prototypes={'N153-C09','N153-C10'}
-mutation=[]
-for ident,c in h['candidates'].items():
- status='implemented_concept_in_declared_bundle'if ident in implemented else'mathematical_executable_prototype_not_deployed'if ident in prototypes else'derived_or_numerically_checked_reserve_not_deployed'
- mutation.append({'id':ident,'name':c['name'],'execution_status':status,'log_priority':c['log_priority'],'proposal_weight':c['proposal_weight'],'individual_component_causal_effect_isolated':False})
-write(D/'MUTATION_EXECUTION153.json',{'schema':'origin153_final_mutation_execution/v1','historical_registry_sha256':sha(D/'RESURRECTION153.json'),'historical_contextual_records':1011,'new153candidates':mutation,'historical_whole_candidates_all_rerun':False,'historical_component_routes':16,'all_historical_failures_preserved':True,'scope':'Every prior record has a provenance-preserving reuse route; actual execution is only the explicitly identified153bundle and mathematical prototypes.'})
+registry = read(D / "RESURRECTION153.json")
+assert len(registry["candidates"]) == 1011
+implemented = {
+    "N153-R03",
+    "N153-R04",
+    "N153-R08",
+    "N153-C01",
+    "N153-C02",
+    "N153-C04",
+    "N153-C05",
+}
+prototypes = {"N153-C09", "N153-C10"}
+mutation = []
+for ident, c in h["candidates"].items():
+    status = (
+        "implemented_concept_in_declared_bundle"
+        if ident in implemented
+        else "mathematical_executable_prototype_not_deployed"
+        if ident in prototypes
+        else "derived_or_numerically_checked_reserve_not_deployed"
+    )
+    mutation.append(
+        {
+            "id": ident,
+            "name": c["name"],
+            "execution_status": status,
+            "log_priority": c["log_priority"],
+            "proposal_weight": c["proposal_weight"],
+            "individual_component_causal_effect_isolated": False,
+        }
+    )
+write(
+    D / "MUTATION_EXECUTION153.json",
+    {
+        "schema": "origin153_final_mutation_execution/v1",
+        "historical_registry_sha256": sha(D / "RESURRECTION153.json"),
+        "historical_contextual_records": 1011,
+        "new153candidates": mutation,
+        "historical_whole_candidates_all_rerun": False,
+        "historical_component_routes": 16,
+        "all_historical_failures_preserved": True,
+        "scope": "Every prior record has a provenance-preserving reuse route; actual execution is only the explicitly identified153bundle and mathematical prototypes.",
+    },
+)
 
-families=['chess','go','gomoku','connect4','hex','tictactoe']
-names={'chess':'체스·Chess960','go':'바둑','gomoku':'오목 계열','connect4':'Connect Four','hex':'Hex','tictactoe':'Tic-tac-toe'}
-lf=repeated['pooled']['L/F'];rp=repeated['pooled']['R/P']
-weight=results['native_games']['weight'];search=results['native_games']['search']
-report=[]
-report.append(r'''# Quartz Origin153 — 요청 시 복원되는 탐색 메모리와 호출 예산 재투자
+families = ["chess", "go", "gomoku", "connect4", "hex", "tictactoe"]
+names = {
+    "chess": "체스·Chess960",
+    "go": "바둑",
+    "gomoku": "오목 계열",
+    "connect4": "Connect Four",
+    "hex": "Hex",
+    "tictactoe": "Tic-tac-toe",
+}
+lf = repeated["pooled"]["L/F"]
+rp = repeated["pooled"]["R/P"]
+weight = results["native_games"]["weight"]
+search = results["native_games"]["search"]
+report = []
+report.append(r"""# Quartz Origin153 — 요청 시 복원되는 탐색 메모리와 호출 예산 재투자
 
 ## 연구 결정
 
 실제 관측한 탐색 가지를 원래 트리의 수명과 분리해 보관하고, 보통의 PUCT가 그 상태를 다시 요구할 때 전개를 재구성하는 메모리를 구현했다. 고정된 논리적 탐색량에서 기존 결과를 보존하는 계약, 절약한 신경망 호출을 재투자하는 계약, 그 교사 데이터로 실제 신경망을 학습하는 계약을 구분했다. 현재 근거는 선언된 패널에서의 비용 절감과 일부 학습 효과를 지지한다. 같은 전체 CPU 예산에서의 기력 향상과 새 패널 일반화는 다음 연구의 검증 대상이다.
 
 기본 production 검색 설정은 유지한다. 코드·실험·수학적 예제의 완료와 성능 가설의 확정은 서로 다른 판정이다.
-''')
-report.append(f"세 측정 창을 합친 게임군 동일 가중 CPU 비율은 **L/F={lf['geometric_cpu_ratio']:.10f}**, **R/P={rp['geometric_cpu_ratio']:.10f}**다. 전자는 같은 논리적 탐색량의 비교, 후자는 같은 physical forward 상한의 비교다. 실제 모델 학습은 **184 fits × 48 SGD updates = 8,832 updates**이며 모든 모델에서 파라미터 변경을 확인했다.\n")
-report.append(r'''## 원래 연구 동기와 drift watchdog
+""")
+report.append(
+    f"세 측정 창을 합친 게임군 동일 가중 CPU 비율은 **L/F={lf['geometric_cpu_ratio']:.10f}**, **R/P={rp['geometric_cpu_ratio']:.10f}**다. 전자는 같은 논리적 탐색량의 비교, 후자는 같은 physical forward 상한의 비교다. 실제 모델 학습은 **184 fits × 48 SGD updates = 8,832 updates**이며 모든 모델에서 파라미터 변경을 확인했다.\n"
+)
+report.append(r"""## 원래 연구 동기와 drift watchdog
 
 각 완료 단계의 `DRIFT153.jsonl`은 아래 세 역사적 원문 바이트, parent completion commit, 보호 파일과 변경 범위를 확인한다. 원래152작업트리의 미커밋 변경을 보존한 채 별도 completion branch로152의 C08–C10을 마무리했고,153은 그 확정 commit에서 분기했다.
 
@@ -116,8 +179,8 @@ T_F-T_L=\sum_{e\in H}(f_e-r_e)-A-M-\sum_{e\in E}(q_e+j_e).
 F와 L의 teacher, 초기 파라미터·optimizer state·batch 순서·난수가 같고 update가 결정론적이면 모든 학습 iterate가 같다. 따라서 같은 logical budget에서 L이 더 좋은 teacher를 만든다는 가설은 이 구현 계약과 양립하지 않는다. 실제46개 F/L 모델 쌍이 바이트까지 일치했다. 긍정적 학습 효과는 P/R처럼 별도로 정의한 재투자 경로에서 측정했다.
 
 추가 유도는 `THEORY153.md`, `THEORY_REVIEW153.md`, `theory_checks153.py`에 있다. Rent-or-buy bound는 고정 비용·무퇴거·불변 epoch에서만 적용하고, KL 기반 proposal bound는 gain 오차 상한을 전제로 한다. Residual importance audit는 고정 predictor와 양의 inclusion probability를 조건으로 unbiasedness와 분산식을 유도한다. 이들 조건부 결과를 일반적인 neural PUCT confidence bound로 바꾸지 않는다.
-''')
-report.append(r'''## 실제 연구 규모와 데이터 계약
+""")
+report.append(r"""## 실제 연구 규모와 데이터 계약
 
 | 항목 | 실제 수행 |
 |---|---:|
@@ -145,12 +208,17 @@ SmallNet은256입력,32hidden,게임별 policy와 value 출력이다. CPU Torch�
 
 | 게임군 | L/F CPU | R/P CPU | Reference loss P−R | Weight W/D/L/U | 유한 completion 구간 |
 |---|---:|---:|---:|---:|---:|
-''')
+""")
 for f in families:
- g=weight['families'][f];lo,hi=g['bounds']
- report.append(f"| {names[f]} | {2**lf['families'][f]:.4f} | {2**rp['families'][f]:.4f} | {results['training']['family_mean_test_loss_P_minus_R'][f]:+.6f} | {g['W']}/{g['D']}/{g['L']}/{g['unknown']} | [{lo:+.4f}, {hi:+.4f}] |\n")
-report.append(f"\n공통 reference loss의 여섯 게임군 평균 차이는 **{results['training']['macro_family_test_loss_P_minus_R']:+.10f}**다. Weight 대국 전체는72W·3D·74L·35U이며, 게임군 동일 가중 completion 구간은 **[{weight['macro_completion_bounds'][0]:+.10f}, {weight['macro_completion_bounds'][1]:+.10f}]**다. 게임 수로 가중하면 **[{weight['raw']['bounds'][0]:+.10f}, {weight['raw']['bounds'][1]:+.10f}]**로 달라진다. 전자는 미채점 대국을 모두 불리하게 완성해도 이 고정된 여섯 게임군 평균이 양수임을 뜻하지만, 모집단 성능의 신뢰구간은 아니다.\n")
-report.append(r'''
+    g = weight["families"][f]
+    lo, hi = g["bounds"]
+    report.append(
+        f"| {names[f]} | {2 ** lf['families'][f]:.4f} | {2 ** rp['families'][f]:.4f} | {results['training']['family_mean_test_loss_P_minus_R'][f]:+.6f} | {g['W']}/{g['D']}/{g['L']}/{g['unknown']} | [{lo:+.4f}, {hi:+.4f}] |\n"
+    )
+report.append(
+    f"\n공통 reference loss의 여섯 게임군 평균 차이는 **{results['training']['macro_family_test_loss_P_minus_R']:+.10f}**다. Weight 대국 전체는72W·3D·74L·35U이며, 게임군 동일 가중 completion 구간은 **[{weight['macro_completion_bounds'][0]:+.10f}, {weight['macro_completion_bounds'][1]:+.10f}]**다. 게임 수로 가중하면 **[{weight['raw']['bounds'][0]:+.10f}, {weight['raw']['bounds'][1]:+.10f}]**로 달라진다. 전자는 미채점 대국을 모두 불리하게 완성해도 이 고정된 여섯 게임군 평균이 양수임을 뜻하지만, 모집단 성능의 신뢰구간은 아니다.\n"
+)
+report.append(r"""
 Search-only 대국은38W·0D·35L·19U, 게임군 completion 구간은[−0.1000,+0.1250]으로 우위를 확정하지 못한다. 반복 root8회 문맥의 canonical median forward ratio는L/F0.151515이고 CPU ratio는0.977798이었다. 약84.8%의 forward 감소와 약2.2%의 해당 CPU 감소는 다른 크기의 효과다. Canonical 비용 실험에서4,065개의 LTM promotion event가 발생했으며, 이는 서로 다른 기억 개수나 전체 비용의 인과적 절감량이 아니다.
 
 오목은 reference loss가 낮아졌으나 이 대국 묶음에서는26W·38L이었다. Connect Four는 reference loss가 높아졌으나7W·1L이었다. 이 관측 때문에 reference imitation을 기력의 단조 proxy로 취급하지 않았다.
@@ -161,10 +229,12 @@ Search-only 대국은38W·0D·35L·19U, 게임군 completion 구간은[−0.1000
 
 | 경로 | 실제 대국 | W/D/L/U |
 |---|---:|---:|
-''')
-for name,row in external['by_engine'].items():
- report.append(f"| {name} | {row['N']} | {row['W']}/{row['D']}/{row['L']}/{row['unscored']} |\n")
-report.append(r'''
+""")
+for name, row in external["by_engine"].items():
+    report.append(
+        f"| {name} | {row['N']} | {row['W']}/{row['D']}/{row['L']}/{row['unscored']} |\n"
+    )
+report.append(r"""
 총2W·0D·58L·16U였다. Physical와 reinvest는 각각38대국에서1W·29L·8U로 같았다. GNU Go12건의 ply censor와 MoHex4건의 실행 실패를 미채점으로 남겼다. NN7/Rapfi NNUE policy-only 경로의42외부 착수는 engine search와 구분했다. 실제 engine search는1,648회였고, 두 승리는 실제 opponent search 이후의 OpenSpiel 대국이었다.
 
 Korean Go와 GNU Go의 규칙 동등성, Omok/Caro와 Rapfi의 규칙 계약이 확정되지 않은 경로는 명시적으로 blocked다. Gomoku7은 native win4와 Rapfi win5가 달라 별도 NN7 경로를 사용했다. 23개 native 설정 모두에는 실제 학습된 SmallNet 모델이 있다. 발견된14개 registry named entries와 별도로 선정한 RapfiAVX2를 포함한15필수 입력을 보존했다. 추가 NN7 checkpoint와 미선정 Rapfi ISA/OS 변형은 backup-only이며 실행한 경로에 합산하지 않는다.
@@ -201,9 +271,11 @@ Sakana CMM은 실제2026논문이며 그 정체를 추정해서 붙이지 않았
 새 구성의 novelty는 이전 canonical records와 이번 적용 문맥을 기준으로 한 것이다. 고전 정리의 발명을 주장하지 않는다. C09/C10은 실행 가능한 수학적 prototype이며 production controller에 들어가지 않았다. 미구현 reserve에는 성능 credit을 주지 않았다.
 
 실제153원자료에서6개 empirical entry,3,848context-trial component를 적립했다. CostL/F와 CostR/P, training proxy, weight games, search games, external diagnostics를 다른 context로 잠근다. Semantic trial ID, rawSHA, plan/binary/panel/scoring identity와 before/after priority를 보존한다. 같은 기록을 다시 포맷하거나 읽어도 새 sample이나 새 credit이 생기지 않는다.
-''')
-report.append(f"\nDemand bundle `N153-C01`의 log-priority 증가량은 **{h['candidates']['N153-C01']['log_priority']:+.12f}**, reinvestment `N153-R08`은 **{h['candidates']['N153-R08']['log_priority']:+.12f}**다. 최종20후보의 proposal weight는 각각 **{h['candidates']['N153-C01']['proposal_weight']:.12f}**, **{h['candidates']['N153-R08']['proposal_weight']:.12f}**이며 나머지도 양의 탐색 확률을 유지한다. 이것은 posterior 성공확률이 아니다. 기준 loss 개선은0점, cost 계수0.25는 명시적 탐색 우선순위 휴리스틱이며 자동 deployment 결정으로 쓰지 않았다.\n")
-report.append(r'''
+""")
+report.append(
+    f"\nDemand bundle `N153-C01`의 log-priority 증가량은 **{h['candidates']['N153-C01']['log_priority']:+.12f}**, reinvestment `N153-R08`은 **{h['candidates']['N153-R08']['log_priority']:+.12f}**다. 최종20후보의 proposal weight는 각각 **{h['candidates']['N153-C01']['proposal_weight']:.12f}**, **{h['candidates']['N153-R08']['proposal_weight']:.12f}**이며 나머지도 양의 탐색 확률을 유지한다. 이것은 posterior 성공확률이 아니다. 기준 loss 개선은0점, cost 계수0.25는 명시적 탐색 우선순위 휴리스틱이며 자동 deployment 결정으로 쓰지 않았다.\n"
+)
+report.append(r"""
 ## 검증과 실패 보존
 
 Native 관련21tests와 release build, C06의127Python tests, 변경된 harness의6focused tests,23lane lifecycle과6family smoke를 실제 실행했다. 독립 검토는 raw response40,401개, 실제 float32 parameter 차이, 모든 계획 셀, 예산, 종료 상태, 외부 실패 제외, 반복 cost 산술과 empirical ledger를 대조했다. `AUDIT153_FINAL_02.json`은8개 검증된 선행 section과 수정된 provenance resolver의 집중 재검사를 exact source/input identity로 결합한 PASS_SCOPED다. 선행 FAIL 보고서도 남아 있다.
@@ -246,10 +318,10 @@ Native 관련21tests와 release build, C06의127Python tests, 변경된 harness�
 - Learning/allocation: `research153.py`, `harness153.py`, `allocate153.py`, `ALLOCATION153.json`, `MATHHARNESS153.json`, `RESURRECTION153.json`.
 - Independent audit: `AUDIT153_FINAL_01.json`, `AUDIT153_FINAL_02.json`, `audit153.py`.
 - Recovery: `common153.py`, `restore153.py`, `ASSET_BACKUP153.json`, `RESTORE_REVIEW153.md`.
-''')
-(D/'REPORT153.md').write_text('\n'.join(report))
+""")
+(D / "REPORT153.md").write_text("\n".join(report))
 
-next_text=r'''# Origin154로 이어갈 범위
+next_text = r"""# Origin154로 이어갈 범위
 
 ## 선택한 질문
 
@@ -274,8 +346,70 @@ CTM의 directed-lag feature나 plastic fast state는 위의 저비용 controller
 기본 설정 승격은 새 패널에서의 비용–효용 비교와 게임군별 허용 손실 기준을 미리 정한 뒤 판단한다. 기존153의 유한 completion bounds를 confidence interval로 바꾸거나 반복 timing을 새로운 대국 표본으로 셈하지 않는다. 학습 proxy와 actual utility가 계속 갈리면 proxy에 성능 credit을 주지 않고 decision-aware target 연구로 수렴한다. MoHex의 종료 실패는 별도 engine/runtime 문제로 먼저 고친 뒤 해당 경로의 승점을 사용한다.
 
 이번153에서 추가 cycle을 임의로 시작하지 않는다. 다음154가 해결해야 할 우선 질문과 보존할 code/data boundary를 여기서 확정한다.
-'''
-(D/'NEXT153.md').write_text(next_text)
+"""
+(D / "NEXT153.md").write_text(next_text)
 
-write(D/'FINAL_STATUS153.json',{'schema':'origin153_bounded_research_status/v1','research_calculations':'complete','parent_completion':BASE,'branch':BR,'binary_sha256':results['binary_sha256'],'plan_sha256':results['plan_sha256'],'theory_stages':10,'coding_candidate_artifacts':10,'new_candidates':20,'historical_contextual_records':1011,'native_tests_at_release':21,'python_tests_C06':127,'later_harness_focused_tests':6,'actual_fits':184,'actual_updates':8832,'native_games':276,'external_games_started':76,'external_routes':8,'timing_cells':3312,'independently_validated_native_search_responses':audit['validated_native_search_responses_in_predecessor'],'independent_review_status':audit['status'],'independent_review_sha256':sha(D/'AUDIT153_FINAL_02.json'),'empirical_entries':6,'context_trial_components':3848,'candidate_weights':{k:v['proposal_weight']for k,v in h['candidates'].items()},'candidate_priorities':{k:v['log_priority']for k,v in h['candidates'].items()},'production_default':'unchanged','unresolved':['equal-full-CPU playing or learning advantage','fresh-panel generalization','causal benefit of full CTM/plasticCTM/SNN controller','external MoHex process stability'],'closure':'C10 checkpoint and backup-only restore write their receipts after this immutable content is committed; see MANIFEST-C10 and READBACK-C10','created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()})
-print('FINAL_ARTIFACTS153',json.dumps({'candidates':len(h['candidates']),'components':len(h['components']),'report_bytes':(D/'REPORT153.md').stat().st_size,'priority':{k:h['candidates'][k]['log_priority']for k in ('N153-C01','N153-R08')},'weights':{k:h['candidates'][k]['proposal_weight']for k in ('N153-C01','N153-R08')}}),flush=True)
+write(
+    D / "FINAL_STATUS153.json",
+    {
+        "schema": "origin153_bounded_research_status/v1",
+        "research_calculations": "complete",
+        "parent_completion": BASE,
+        "branch": BR,
+        "binary_sha256": results["binary_sha256"],
+        "plan_sha256": results["plan_sha256"],
+        "theory_stages": 10,
+        "coding_candidate_artifacts": 10,
+        "new_candidates": 20,
+        "historical_contextual_records": 1011,
+        "native_tests_at_release": 21,
+        "python_tests_C06": 127,
+        "later_harness_focused_tests": 6,
+        "actual_fits": 184,
+        "actual_updates": 8832,
+        "native_games": 276,
+        "external_games_started": 76,
+        "external_routes": 8,
+        "timing_cells": 3312,
+        "independently_validated_native_search_responses": audit[
+            "validated_native_search_responses_in_predecessor"
+        ],
+        "independent_review_status": audit["status"],
+        "independent_review_sha256": sha(D / "AUDIT153_FINAL_02.json"),
+        "empirical_entries": 6,
+        "context_trial_components": 3848,
+        "candidate_weights": {
+            k: v["proposal_weight"] for k, v in h["candidates"].items()
+        },
+        "candidate_priorities": {
+            k: v["log_priority"] for k, v in h["candidates"].items()
+        },
+        "production_default": "unchanged",
+        "unresolved": [
+            "equal-full-CPU playing or learning advantage",
+            "fresh-panel generalization",
+            "causal benefit of full CTM/plasticCTM/SNN controller",
+            "external MoHex process stability",
+        ],
+        "closure": "C10 checkpoint and backup-only restore write their receipts after this immutable content is committed; see MANIFEST-C10 and READBACK-C10",
+        "created_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+    },
+)
+print(
+    "FINAL_ARTIFACTS153",
+    json.dumps(
+        {
+            "candidates": len(h["candidates"]),
+            "components": len(h["components"]),
+            "report_bytes": (D / "REPORT153.md").stat().st_size,
+            "priority": {
+                k: h["candidates"][k]["log_priority"] for k in ("N153-C01", "N153-R08")
+            },
+            "weights": {
+                k: h["candidates"][k]["proposal_weight"]
+                for k in ("N153-C01", "N153-R08")
+            },
+        }
+    ),
+    flush=True,
+)

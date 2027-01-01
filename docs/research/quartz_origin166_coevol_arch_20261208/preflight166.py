@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Origin166 C01: Preflight, Hardware/SIMD Audit, RTX 3070 Concurrent Inference+Training Contention, and Origin165 Baseline Reproduction."""
+
 import hashlib
 import json
 import math
@@ -37,12 +38,15 @@ def sha(p):
 
 class ContentionProbeNet(nn.Module):
     """~0.75M-param QCN-RT-scale module for real RTX 3070 standalone vs concurrent contention measurement."""
+
     def __init__(self, N=64, d_x=16, d=128, K=16):
         super().__init__()
         self.stem = nn.Sequential(nn.Linear(d_x, d), nn.GELU(), nn.Linear(d, d))
         self.q = nn.Parameter(torch.randn(1, K, d) * 0.05)
         self.kv = nn.Linear(d, 2 * d)
-        enc = nn.TransformerEncoderLayer(d_model=d, nhead=4, dim_feedforward=2 * d, batch_first=True, norm_first=True)
+        enc = nn.TransformerEncoderLayer(
+            d_model=d, nhead=4, dim_feedforward=2 * d, batch_first=True, norm_first=True
+        )
         self.tr = nn.TransformerEncoder(enc, num_layers=3)
         self.pol = nn.Linear(d, 1)
         self.val = nn.Sequential(nn.Linear(d, d), nn.GELU(), nn.Linear(d, 1), nn.Tanh())
@@ -52,7 +56,9 @@ class ContentionProbeNet(nn.Module):
         h = self.stem(x)
         B = h.size(0)
         k, v = self.kv(h).chunk(2, dim=-1)
-        att = torch.softmax((self.q.expand(B, -1, -1) @ k.transpose(-1, -2)) / math.sqrt(self.d), dim=-1)
+        att = torch.softmax(
+            (self.q.expand(B, -1, -1) @ k.transpose(-1, -2)) / math.sqrt(self.d), dim=-1
+        )
         u = att @ v
         sq = (u * u).sum(dim=-1, keepdim=True)
         c = (sq / (1.0 + sq)) * u / (sq.sqrt() + 1e-8)
@@ -128,7 +134,11 @@ def run_gpu_contention_bench():
         lats = []
         for _ in range(40):
             s = time.perf_counter()
-            with torch.cuda.stream(s_inf), torch.no_grad(), torch.amp.autocast("cuda", dtype=torch.bfloat16):
+            with (
+                torch.cuda.stream(s_inf),
+                torch.no_grad(),
+                torch.amp.autocast("cuda", dtype=torch.bfloat16),
+            ):
                 _ = model_inf(x)
             s_inf.synchronize()
             lats.append((time.perf_counter() - s) * 1e3)
@@ -136,8 +146,12 @@ def run_gpu_contention_bench():
             median_ms=float(np.median(lats)),
             p95_ms=float(np.quantile(lats, 0.95)),
             p99_ms=float(np.quantile(lats, 0.99)),
-            contention_ratio_p50=float(np.median(lats) / standalone[f"bs{bs}"]["median_ms"]),
-            contention_ratio_p99=float(np.quantile(lats, 0.99) / standalone[f"bs{bs}"]["p99_ms"]),
+            contention_ratio_p50=float(
+                np.median(lats) / standalone[f"bs{bs}"]["median_ms"]
+            ),
+            contention_ratio_p99=float(
+                np.quantile(lats, 0.99) / standalone[f"bs{bs}"]["p99_ms"]
+            ),
         )
     stop_flag.set()
     th.join(timeout=5.0)
@@ -169,8 +183,8 @@ def main():
     has_avx2 = " avx2 " in f" {flags_line} "
     has_fma = " fma " in f" {flags_line} "
     has_avx512f = " avx512f " in f" {flags_line} "
-    disk_root_gb = shutil.disk_usage("/home/cosmosapjw").free / (1024 ** 3)
-    disk_ext_gb = shutil.disk_usage("/mnt/extdrive").free / (1024 ** 3)
+    disk_root_gb = shutil.disk_usage("/home/cosmosapjw").free / (1024**3)
+    disk_ext_gb = shutil.disk_usage("/mnt/extdrive").free / (1024**3)
 
     # 2. Check all 8 external runtimes + OpenSpiel othello
     rt_checks = {
@@ -186,24 +200,31 @@ def main():
     os_site = next((EXT_RT / "open_spiel/venv/lib").glob("python*/site-packages"))
     sys.path.insert(0, str(os_site))
     import pyspiel
+
     othello_avail = "othello" in pyspiel.registered_names()
 
     # 3. Check Origin165 binary & baseline reproduction
     bin165 = RUN165 / "native165" / "mcts_demo165"
     bin165_sha = sha(bin165)
-    assert bin165_sha == "67fcc2e11b41a2c4a92986a46d68d992c8aa7791a351b2846a368ddeade17ae9"
+    assert (
+        bin165_sha == "67fcc2e11b41a2c4a92986a46d68d992c8aa7791a351b2846a368ddeade17ae9"
+    )
 
     # Quick Origin165 baseline sanity check via mcts_demo165 --hetero139 tictactoe test
     proc = subprocess.run(
         [str(bin165), "--hetero139", "tictactoe", "test"],
-        capture_output=True, text=True, timeout=30,
+        capture_output=True,
+        text=True,
+        timeout=30,
         env={**os.environ, "QUARTZ165_V5_EB": "1", "OMP_NUM_THREADS": "1"},
     )
     baseline_ok = proc.returncode == 0 and len(proc.stdout.splitlines()) >= 1
 
     # 4. Run live RTX 3070 contention benchmark
     gpu_bench = run_gpu_contention_bench()
-    (OUT / "GPU_CONTENTION166.json").write_text(json.dumps(gpu_bench, indent=2, sort_keys=True) + "\n")
+    (OUT / "GPU_CONTENTION166.json").write_text(
+        json.dumps(gpu_bench, indent=2, sort_keys=True) + "\n"
+    )
 
     frozen_sha = sha(D / "PREDICTIONS166_FROZEN.json")
     r10_check = json.loads((D / "R10_CHECK.json").read_text())
@@ -225,17 +246,29 @@ def main():
             probe_params=gpu_bench["probe_model_params"],
             bs1_standalone_ms=gpu_bench["standalone"]["bs1"]["median_ms"],
             bs32_standalone_ms=gpu_bench["standalone"]["bs32"]["median_ms"],
-            bs32_concurrent_p50_ratio=gpu_bench["concurrent_with_bg_training"]["bs32"]["contention_ratio_p50"],
-            bs32_concurrent_p99_ms=gpu_bench["concurrent_with_bg_training"]["bs32"]["p99_ms"],
+            bs32_concurrent_p50_ratio=gpu_bench["concurrent_with_bg_training"]["bs32"][
+                "contention_ratio_p50"
+            ],
+            bs32_concurrent_p99_ms=gpu_bench["concurrent_with_bg_training"]["bs32"][
+                "p99_ms"
+            ],
             peak_vram_reserved_mib=gpu_bench["peak_vram_reserved_mib"],
             gpu_seconds=gpu_bench["gpu_seconds"],
         ),
         host_cpu_seconds=time.process_time() - c0,
         wall_seconds=time.perf_counter() - w0,
-        pass_=bool(has_avx2 and has_fma and all(rt_checks.values()) and othello_avail
-                   and baseline_ok and gpu_bench["peak_vram_reserved_mib"] < 4096.0),
+        pass_=bool(
+            has_avx2
+            and has_fma
+            and all(rt_checks.values())
+            and othello_avail
+            and baseline_ok
+            and gpu_bench["peak_vram_reserved_mib"] < 4096.0
+        ),
     )
-    (OUT / "PREFLIGHT166.json").write_text(json.dumps(preflight, indent=2, sort_keys=True) + "\n")
+    (OUT / "PREFLIGHT166.json").write_text(
+        json.dumps(preflight, indent=2, sort_keys=True) + "\n"
+    )
     print("PREFLIGHT166", json.dumps(preflight, indent=2, sort_keys=True), flush=True)
     assert preflight["pass_"]
 

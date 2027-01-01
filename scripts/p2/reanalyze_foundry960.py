@@ -13,6 +13,7 @@ A game fingerprint is (block, opening, game index, score, both agents'
 nn_evals_per_move, root_visits_per_move); identical fingerprints across the
 three training seeds are counted as one observation.
 """
+
 from __future__ import annotations
 
 import collections
@@ -32,10 +33,18 @@ def cell_of(agent):
 
 def fingerprint(r):
     b, w = r["black_telemetry"], r["white_telemetry"]
-    return (r["block_id"].split("__", 2)[-1], r["opening_id"], r["game_id"].rsplit("__", 1)[-1],
-            r["black_agent_id"].split("_")[0], r["white_agent_id"].split("_")[0], r["score_black"],
-            round(b["nn_evals_per_move"], 9), round(w["nn_evals_per_move"], 9),
-            round(b["root_visits_per_move"], 9), round(w["root_visits_per_move"], 9))
+    return (
+        r["block_id"].split("__", 2)[-1],
+        r["opening_id"],
+        r["game_id"].rsplit("__", 1)[-1],
+        r["black_agent_id"].split("_")[0],
+        r["white_agent_id"].split("_")[0],
+        r["score_black"],
+        round(b["nn_evals_per_move"], 9),
+        round(w["nn_evals_per_move"], 9),
+        round(b["root_visits_per_move"], 9),
+        round(w["root_visits_per_move"], 9),
+    )
 
 
 def family(opening_group):
@@ -46,7 +55,9 @@ def family(opening_group):
 def boot(units, stat, n=4000, seed=2026):
     rng = random.Random(seed)
     keys = list(units)
-    vals = sorted(stat([units[keys[rng.randrange(len(keys))]] for _ in keys]) for _ in range(n))
+    vals = sorted(
+        stat([units[keys[rng.randrange(len(keys))]] for _ in keys]) for _ in range(n)
+    )
     q = lambda a: vals[min(len(vals) - 1, max(0, int(a * len(vals))))]  # noqa: E731
     return q(0.025), q(0.975), q(0.05)
 
@@ -77,13 +88,18 @@ def main(path):
         anc = r["white_telemetry"] if cell_is_black else r["black_telemetry"]
         score = r["score_black"] if cell_is_black else 1.0 - r["score_black"]
         prim[cell][(r["training_seed"], r["opening_id"], g)] = {
-            "score": score, "ec": tel["nn_evals_per_move"], "anchor_ec": anc["nn_evals_per_move"],
-            "opening": r["opening_id"], "family": family(r["opening_group_id"]),
+            "score": score,
+            "ec": tel["nn_evals_per_move"],
+            "anchor_ec": anc["nn_evals_per_move"],
+            "opening": r["opening_id"],
+            "family": family(r["opening_group_id"]),
         }
     same = {}
     for a, b in (("M00", "M10"), ("M01", "M11")):
         keys = set(prim[a]) & set(prim[b])
-        same[f"{a}=={b}"] = sum(prim[a][k] == prim[b][k] for k in keys) / max(1, len(keys))
+        same[f"{a}=={b}"] = sum(prim[a][k] == prim[b][k] for k in keys) / max(
+            1, len(keys)
+        )
     out["primary_cell_identity_fraction"] = same
     # 2. runtime contrast, one seed suffices if replicates are identical; we use all
     # seeds but cluster at opening / family level so replicates cannot add precision.
@@ -114,11 +130,14 @@ def main(path):
         out[f"by_{level}"] = {
             "clusters": len(units),
             "runtime_score_diff_M01_minus_M00": diff(all_u),
-            "diff_ci95": (lo, hi), "diff_lb95_one_sided": lb,
-            "score_M01_vs_anchor": score_m01(all_u), "score_ci95": (slo, shi),
+            "diff_ci95": (lo, hi),
+            "diff_lb95_one_sided": lb,
+            "score_M01_vs_anchor": score_m01(all_u),
+            "score_ci95": (slo, shi),
             "score_lb95_one_sided": slb,
             "noninferior_at_0.05": slb > 0.45,
-            "ec_ratio_M01_over_M00": ec_ratio(all_u), "ec_ratio_ci95": (rlo, rhi),
+            "ec_ratio_M01_over_M00": ec_ratio(all_u),
+            "ec_ratio_ci95": (rlo, rhi),
         }
     json.dump(out, sys.stdout, indent=1, default=str)
     print()

@@ -11,6 +11,7 @@ usage: cost_probe159.py LABEL [MODEL_TEMPLATE]
   LABEL in binary157 | reference159 | transposed159 | reference159_profile | transposed159_profile
   MODEL_TEMPLATE optional path with {lane}; default is the frozen hidden-32 model.
 """
+
 import json
 import statistics
 import sys
@@ -60,16 +61,30 @@ def probe(label, template=None, tag=None):
         records = []
         try:
             for root in panel["lanes"][lane]["splits"]["calibration"]:
-                state = native.open(lane, root["history"], root["initial_options"], features=True)
+                state = native.open(
+                    lane, root["history"], root["initial_options"], features=True
+                )
                 nnz = sum(1 for v in state["x256"] if v != 0.0)
                 for n in BUDGETS:
                     for rep in range(REPEATS):
-                        r = native.fixed(model, n, E.seed("cost", lane, root["id"], n, rep))
-                        records.append(dict(root=root["id"], n=n, rep=rep, iterations=r["iterations"],
-                                            evaluator_calls=r["evaluator_calls"], cpu_ns=r["cpu_used_at_stop_ns"],
-                                            init_ns=r.get("initialization_cpu_ns"),
-                                            op_ns=r["operation_process_cpu_ns"], legal=len(state["legal"]),
-                                            nnz=nnz, stop=r["stop_reason"]))
+                        r = native.fixed(
+                            model, n, E.seed("cost", lane, root["id"], n, rep)
+                        )
+                        records.append(
+                            dict(
+                                root=root["id"],
+                                n=n,
+                                rep=rep,
+                                iterations=r["iterations"],
+                                evaluator_calls=r["evaluator_calls"],
+                                cpu_ns=r["cpu_used_at_stop_ns"],
+                                init_ns=r.get("initialization_cpu_ns"),
+                                op_ns=r["operation_process_cpu_ns"],
+                                legal=len(state["legal"]),
+                                nnz=nnz,
+                                stop=r["stop_reason"],
+                            )
+                        )
         finally:
             life = native.close()
         best = {}
@@ -80,35 +95,66 @@ def probe(label, template=None, tag=None):
         evals = {(row["root"], row["n"]): row["evaluator_calls"] for row in records}
         c0, c1 = fit_affine([(iters[k], v) for k, v in best.items()])
         big = [(evals[k], iters[k]) for k in best if k[1] == 512]
-        entry = dict(c_init_ns=c0, c_iter_ns=c1, family=E.family(lane), model=E.model_identity(model),
-                     nnz_mean=statistics.fmean(r["nnz"] for r in records),
-                     legal_mean=statistics.fmean(r["legal"] for r in records),
-                     evals_per_iter_512=statistics.fmean(e / max(i, 1) for e, i in big),
-                     search_cpu_ns_total=sum(r["cpu_ns"] for r in records),
-                     evaluator_calls_total=sum(r["evaluator_calls"] for r in records),
-                     native_process=life, records=records)
+        entry = dict(
+            c_init_ns=c0,
+            c_iter_ns=c1,
+            family=E.family(lane),
+            model=E.model_identity(model),
+            nnz_mean=statistics.fmean(r["nnz"] for r in records),
+            legal_mean=statistics.fmean(r["legal"] for r in records),
+            evals_per_iter_512=statistics.fmean(e / max(i, 1) for e, i in big),
+            search_cpu_ns_total=sum(r["cpu_ns"] for r in records),
+            evaluator_calls_total=sum(r["evaluator_calls"] for r in records),
+            native_process=life,
+            records=records,
+        )
         if profile:
             lines = profile_lines(native.stderr_path)
             entry["profile"] = lines
             calls = sum(x["calls"] for x in lines)
             feature = sum(x["feature_ns"] for x in lines)
             forward = sum(x["forward_ns"] for x in lines)
-            entry.update(profile_calls=calls, feature_ns_per_call=feature / max(calls, 1),
-                         forward_ns_per_call=forward / max(calls, 1),
-                         evaluator_share_of_search_cpu=(feature + forward) / entry["search_cpu_ns_total"])
+            entry.update(
+                profile_calls=calls,
+                feature_ns_per_call=feature / max(calls, 1),
+                forward_ns_per_call=forward / max(calls, 1),
+                evaluator_share_of_search_cpu=(feature + forward)
+                / entry["search_cpu_ns_total"],
+            )
         lanes[lane] = entry
-        extra = (f" share={entry['evaluator_share_of_search_cpu']:.3f} feat={entry['feature_ns_per_call']:.0f}ns "
-                 f"fwd={entry['forward_ns_per_call']:.0f}ns") if profile else ""
-        print(f"COST159 {name} {lane:16s} c_iter={c1/1e3:8.2f}us nnz={entry['nnz_mean']:6.1f} "
-              f"legal={entry['legal_mean']:6.1f}{extra}", flush=True)
-    value = dict(schema="origin159_cost_probe/v2", label=name, bound=dict(E._BOUND),
-                 budgets=list(BUDGETS), repeats=REPEATS, estimator="min over repeats, OLS affine in iterations",
-                 profile_clock="std::time::Instant wall time inside Evaluator::evaluate (single thread)" if profile else None,
-                 lanes=lanes)
+        extra = (
+            (
+                f" share={entry['evaluator_share_of_search_cpu']:.3f} feat={entry['feature_ns_per_call']:.0f}ns "
+                f"fwd={entry['forward_ns_per_call']:.0f}ns"
+            )
+            if profile
+            else ""
+        )
+        print(
+            f"COST159 {name} {lane:16s} c_iter={c1 / 1e3:8.2f}us nnz={entry['nnz_mean']:6.1f} "
+            f"legal={entry['legal_mean']:6.1f}{extra}",
+            flush=True,
+        )
+    value = dict(
+        schema="origin159_cost_probe/v2",
+        label=name,
+        bound=dict(E._BOUND),
+        budgets=list(BUDGETS),
+        repeats=REPEATS,
+        estimator="min over repeats, OLS affine in iterations",
+        profile_clock="std::time::Instant wall time inside Evaluator::evaluate (single thread)"
+        if profile
+        else None,
+        lanes=lanes,
+    )
     E.write(out / "COST_PROBE159.json", value)
     out.rename(final)
     return value
 
 
 if __name__ == "__main__":
-    probe(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None, sys.argv[3] if len(sys.argv) > 3 else None)
+    probe(
+        sys.argv[1],
+        sys.argv[2] if len(sys.argv) > 2 else None,
+        sys.argv[3] if len(sys.argv) > 3 else None,
+    )

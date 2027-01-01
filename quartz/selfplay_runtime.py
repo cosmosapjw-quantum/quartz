@@ -369,7 +369,9 @@ def decode_streamed_selfplay_game(cfg, game_payload):
     ):
         player = 1 if int(raw_player) > 0 else -1
         states.append(
-            encode_board_with_history(cfg, full_board_hist, pre_offset + move_idx, player)
+            encode_board_with_history(
+                cfg, full_board_hist, pre_offset + move_idx, player
+            )
         )
         policies.append(sparse_policy_from_entries(sparse_pol, n_actions))
         trace_row = (
@@ -1790,9 +1792,8 @@ def selfplay_rust_nn_batched(
             base_sp_seed = cfg.get("seed")
             if base_sp_seed is not None:
                 run_seed = (
-                    (int(base_sp_seed) * 1_000_003 + call_seq * 97_787 + 17)
-                    & 0x7FFFFFFF
-                )
+                    int(base_sp_seed) * 1_000_003 + call_seq * 97_787 + 17
+                ) & 0x7FFFFFFF
             else:
                 run_seed = random.randint(0, 2**31)
 

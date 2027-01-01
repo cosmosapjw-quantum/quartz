@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Independent machine check for Origin164 C04: Stage-2 GPU repair (REPAIR16) + 144-model CLS small-NN training."""
+
 import json
 import sys
 
@@ -27,20 +28,33 @@ def main():
     for lane in E.REPAIR8_164:
         for w in (8, 16):
             for reg in ("frozen_teacher", "repaired_teacher", "repaired_evb"):
-                p = E.RUN / "models164" / "impact_students" / f"{reg}_w{w}" / f"{lane}.bin"
-                assert p.is_file() and E.sha(p) == imp["lanes"][lane][f"{reg}_w{w}"]["deployed_sha256"]
+                p = (
+                    E.RUN
+                    / "models164"
+                    / "impact_students"
+                    / f"{reg}_w{w}"
+                    / f"{lane}.bin"
+                )
+                assert (
+                    p.is_file()
+                    and E.sha(p) == imp["lanes"][lane][f"{reg}_w{w}"]["deployed_sha256"]
+                )
                 deployed_impact += 1
-    total_gpu = s1["gpu_seconds_total"] + s2["gpu_seconds_total"] + imp["gpu_seconds_total"]
+    total_gpu = (
+        s1["gpu_seconds_total"] + s2["gpu_seconds_total"] + imp["gpu_seconds_total"]
+    )
     max_cal_v = max(
-        max(abs(sel["lanes"][l]["candidates"][sel["lanes"][l]["winner"]]["cal_raw_v_p0"]),
-            abs(sel["lanes"][l]["candidates"][sel["lanes"][l]["winner"]]["cal_raw_v_p1"]))
+        max(
+            abs(
+                sel["lanes"][l]["candidates"][sel["lanes"][l]["winner"]]["cal_raw_v_p0"]
+            ),
+            abs(
+                sel["lanes"][l]["candidates"][sel["lanes"][l]["winner"]]["cal_raw_v_p1"]
+            ),
+        )
         for l in E.REPAIR8_164
     )
-    ok = (
-        deployed_impact == 48
-        and total_gpu <= 600.0
-        and max_cal_v < 0.25
-    )
+    ok = deployed_impact == 48 and total_gpu <= 600.0 and max_cal_v < 0.25
     res = dict(
         stage="C04",
         pass_=ok,
@@ -56,7 +70,9 @@ def main():
     )
     res["pass"] = bool(res.pop("pass_"))
     E.write(DR / "C04_CHECK.json", res)
-    print("CHECK164 C04", "PASS" if res["pass"] else "FAIL", json.dumps(res), flush=True)
+    print(
+        "CHECK164 C04", "PASS" if res["pass"] else "FAIL", json.dumps(res), flush=True
+    )
     if not res["pass"]:
         sys.exit(2)
 

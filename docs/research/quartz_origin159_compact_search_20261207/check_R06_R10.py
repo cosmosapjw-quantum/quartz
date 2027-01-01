@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Origin159 finite and symbolic checks for theory stages R06-R10."""
+
 import hashlib
 import json
 import math
@@ -15,7 +16,9 @@ RUN158 = D.parents[3] / "quartz_origin158_variance_reuse_run_20261206"
 
 
 def save(name, value):
-    (D / f"{name}_CHECK.json").write_text(json.dumps(value, indent=1, sort_keys=True) + "\n")
+    (D / f"{name}_CHECK.json").write_text(
+        json.dumps(value, indent=1, sort_keys=True) + "\n"
+    )
     print(name, "PASS" if value["pass"] else "FAIL", flush=True)
 
 
@@ -78,21 +81,48 @@ def r06():
         args = (rows, W0, A, d, 25, 0.05, rnd.randint(1, 3), t)
         full, tf = train(*args)
         comp, tc = train(*args, union=union)
-        same = all(struct_bits(a) == struct_bits(b) for ra, rb in zip(full, comp) for a, b in zip(ra, rb))
+        same = all(
+            struct_bits(a) == struct_bits(b)
+            for ra, rb in zip(full, comp)
+            for a, b in zip(ra, rb)
+        )
         exact += same
         trace_equal += tf == tc
         if decay_mismatch is None and len(union) < A:
             fd, _ = train(*args, decay=0.01)
             cd, _ = train(*args, union=union, decay=0.01)
             inactive = [a for a in range(A) if a not in union]
-            decay_mismatch = dict(inactive_rows=len(inactive),
-                                  max_abs_difference=max(abs(fd[a][j] - cd[a][j]) for a in inactive for j in range(d)))
-    chess = dict(actions=4672, union_seed1585101=199, chess960_union=180,
-                 dense_update_reduction_chess=4672 / 199, dense_update_reduction_chess960=4672 / 180)
-    ok = exact == trials and trace_equal == trials and decay_mismatch["max_abs_difference"] > 0
-    save("R06", {"stage": "R06", "pass": ok, "random_instances": trials, "bitwise_equal_final_weights": exact,
-                 "gradient_norm_traces_equal": trace_equal, "mean_union_fraction": float(np.mean(sizes)),
-                 "weight_decay_counterexample": decay_mismatch, "origin158_observed_union": chess})
+            decay_mismatch = dict(
+                inactive_rows=len(inactive),
+                max_abs_difference=max(
+                    abs(fd[a][j] - cd[a][j]) for a in inactive for j in range(d)
+                ),
+            )
+    chess = dict(
+        actions=4672,
+        union_seed1585101=199,
+        chess960_union=180,
+        dense_update_reduction_chess=4672 / 199,
+        dense_update_reduction_chess960=4672 / 180,
+    )
+    ok = (
+        exact == trials
+        and trace_equal == trials
+        and decay_mismatch["max_abs_difference"] > 0
+    )
+    save(
+        "R06",
+        {
+            "stage": "R06",
+            "pass": ok,
+            "random_instances": trials,
+            "bitwise_equal_final_weights": exact,
+            "gradient_norm_traces_equal": trace_equal,
+            "mean_union_fraction": float(np.mean(sizes)),
+            "weight_decay_counterexample": decay_mismatch,
+            "origin158_observed_union": chess,
+        },
+    )
 
 
 def struct_bits(x):
@@ -104,9 +134,11 @@ def r07():
     rnd = np.random.default_rng(1595207)
     found = None
     for _ in range(200000):
+
         def spd():
             q = rnd.integers(-3, 4, size=(2, 2))
             return q @ q.T + np.eye(2, dtype=int)
+
         Am, Bm = spd(), spd()
         a, b, r, th0 = (rnd.integers(-3, 4, size=2) for _ in range(4))
         gF, gM, gR = Am @ (th0 - a), Bm @ (th0 - b), th0 - r
@@ -115,7 +147,9 @@ def r07():
         if br < -1 and jp > 1:
             found = (Am, Bm, a, b, r, th0)
             break
-    Am, Bm, a, b, r, th0 = (sp.Matrix(x.tolist()) if x.ndim == 2 else sp.Matrix(x.tolist()) for x in found)
+    Am, Bm, a, b, r, th0 = (
+        sp.Matrix(x.tolist()) if x.ndim == 2 else sp.Matrix(x.tolist()) for x in found
+    )
     al = sp.symbols("alpha")
     gF, gM, gR = Am * (th0 - a), Bm * (th0 - b), th0 - r
     E = ((1 - al) * gF + al * gM - gR).T * ((1 - al) * gF + al * gM - gR)
@@ -142,18 +176,47 @@ def r07():
     JT = sp.Rational(1, 2) * ((th - r).T * (th - r))[0]
     JT0, JTa = JT.subs(al, 0), JT.subs(al, alpha158)
     x = sp.symbols("x")
-    hermite_weight = sp.maximum(x ** 2 * (1 - x) ** 2 / 24, x, sp.Interval(0, 1))
-    ok = (dE0 < 0 and dJ0 > 0 and recursion_residual == sp.zeros(2, 1) and J_at > J.subs(al, 0)
-          and hermite_weight == sp.Rational(1, 384))
-    save("R07", {"stage": "R07", "pass": bool(ok),
-                 "instance": dict(A=str(Am.tolist()), B=str(Bm.tolist()), a=str(list(a)), b=str(list(b)),
-                                  r=str(list(r)), theta0=str(list(th0))),
-                 "initial_gradient_rule": dict(dE_dalpha_at_0=str(dE0), A_r=str(A_r), b_r=str(b_r), alpha158=str(alpha158)),
-                 "long_run_calibration": dict(dJ_dalpha_at_0=str(dJ0), J0=str(J.subs(al, 0)), J_at_alpha158=str(J_at)),
-                 "finite_horizon": dict(eta=str(eta), steps=T, tangent_recursion_residual=str(list(recursion_residual)),
-                                        J_T_at_0=str(sp.nsimplify(JT0)), J_T_at_alpha158=str(sp.nsimplify(JTa)),
-                                        J_T_increases=bool(JTa > JT0)),
-                 "hermite_error_weight_max_on_unit_interval": str(hermite_weight)})
+    hermite_weight = sp.maximum(x**2 * (1 - x) ** 2 / 24, x, sp.Interval(0, 1))
+    ok = (
+        dE0 < 0
+        and dJ0 > 0
+        and recursion_residual == sp.zeros(2, 1)
+        and J_at > J.subs(al, 0)
+        and hermite_weight == sp.Rational(1, 384)
+    )
+    save(
+        "R07",
+        {
+            "stage": "R07",
+            "pass": bool(ok),
+            "instance": dict(
+                A=str(Am.tolist()),
+                B=str(Bm.tolist()),
+                a=str(list(a)),
+                b=str(list(b)),
+                r=str(list(r)),
+                theta0=str(list(th0)),
+            ),
+            "initial_gradient_rule": dict(
+                dE_dalpha_at_0=str(dE0),
+                A_r=str(A_r),
+                b_r=str(b_r),
+                alpha158=str(alpha158),
+            ),
+            "long_run_calibration": dict(
+                dJ_dalpha_at_0=str(dJ0), J0=str(J.subs(al, 0)), J_at_alpha158=str(J_at)
+            ),
+            "finite_horizon": dict(
+                eta=str(eta),
+                steps=T,
+                tangent_recursion_residual=str(list(recursion_residual)),
+                J_T_at_0=str(sp.nsimplify(JT0)),
+                J_T_at_alpha158=str(sp.nsimplify(JTa)),
+                J_T_increases=bool(JTa > JT0),
+            ),
+            "hermite_error_weight_max_on_unit_interval": str(hermite_weight),
+        },
+    )
 
 
 # ---------------- R08: regret transfer bound ----------------
@@ -170,12 +233,20 @@ def r08():
         dq, dis = qstar - qmin, (a_s != a_b)
         worst_pointwise = max(worst_pointwise, float(np.max(r_s - r_b - dq * dis)))
         lhs = float(np.mean(r_s - r_b))
-        rhs = math.sqrt(float(np.mean(dq ** 2)) * float(np.mean(dis)))
+        rhs = math.sqrt(float(np.mean(dq**2)) * float(np.mean(dis)))
         worst_cs = max(worst_cs, lhs - rhs)
     ok = worst_pointwise <= 1e-12 and worst_cs <= 1e-12
-    save("R08", {"stage": "R08", "pass": bool(ok), "trials": 2000, "max_pointwise_excess": worst_pointwise,
-                 "max_cauchy_schwarz_excess": worst_cs,
-                 "bound": "mean(r_s-r_b) <= mean(dq*1[a_s!=a_b]) <= sqrt(mean(dq^2) P(disagree))"})
+    save(
+        "R08",
+        {
+            "stage": "R08",
+            "pass": bool(ok),
+            "trials": 2000,
+            "max_pointwise_excess": worst_pointwise,
+            "max_cauchy_schwarz_excess": worst_cs,
+            "bound": "mean(r_s-r_b) <= mean(dq*1[a_s!=a_b]) <= sqrt(mean(dq^2) P(disagree))",
+        },
+    )
 
 
 # ---------------- R09: drift bound and event identity ----------------
@@ -187,7 +258,9 @@ def r09():
         K = rng.integers(2, 30)
         ell = rng.normal(0, 1, K)
         s = rng.uniform(-b, b, K)
-        mix = lambda v: rho / K + (1 - rho) * np.exp(v - v.max()) / np.exp(v - v.max()).sum()
+        mix = lambda v: (
+            rho / K + (1 - rho) * np.exp(v - v.max()) / np.exp(v - v.max()).sum()
+        )
         q, qp = mix(ell), mix(ell + s)
         worst = max(worst, float(np.sum(qp * np.log(qp / q))) - (1 - rho) * b * b / 2)
     two = np.array([0.0, 0.0])
@@ -198,18 +271,41 @@ def r09():
     def event_id(event):
         canonical = dict(event)
         canonical["components"] = sorted(set(canonical["components"]))
-        return hashlib.sha256(json.dumps(canonical, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-    e1 = dict(origin=159, namespace="decision", unit="typed_regret_difference", consumer="N159-R01",
-              comparison="w8_vs_w32_student", resource="equal_logical_iterations_N128",
-              workload="test256x23", components=["sha:b", "sha:a", "sha:a"])
+        return hashlib.sha256(
+            json.dumps(canonical, sort_keys=True, separators=(",", ":")).encode()
+        ).hexdigest()
+
+    e1 = dict(
+        origin=159,
+        namespace="decision",
+        unit="typed_regret_difference",
+        consumer="N159-R01",
+        comparison="w8_vs_w32_student",
+        resource="equal_logical_iterations_N128",
+        workload="test256x23",
+        components=["sha:b", "sha:a", "sha:a"],
+    )
     e2 = dict(reversed(list(e1.items())))
     e2["components"] = ["sha:a", "sha:b"]
     e3 = dict(e1, resource="equal_search_cpu")
-    ok = worst <= 1e-12 and replacement_kl > (1 - rho) * b * b / 2 and event_id(e1) == event_id(e2) != event_id(e3)
-    save("R09", {"stage": "R09", "pass": bool(ok), "trials": 50000, "max_kl_excess": worst,
-                 "bound": (1 - rho) * b * b / 2, "replacement_increment_example_kl": replacement_kl,
-                 "event_id_order_invariant": event_id(e1) == event_id(e2),
-                 "event_id_resource_sensitive": event_id(e1) != event_id(e3)})
+    ok = (
+        worst <= 1e-12
+        and replacement_kl > (1 - rho) * b * b / 2
+        and event_id(e1) == event_id(e2) != event_id(e3)
+    )
+    save(
+        "R09",
+        {
+            "stage": "R09",
+            "pass": bool(ok),
+            "trials": 50000,
+            "max_kl_excess": worst,
+            "bound": (1 - rho) * b * b / 2,
+            "replacement_increment_example_kl": replacement_kl,
+            "event_id_order_invariant": event_id(e1) == event_id(e2),
+            "event_id_resource_sensitive": event_id(e1) != event_id(e3),
+        },
+    )
 
 
 # ---------------- R10: regime prediction from cost terms (Origin158 data) ----------------
@@ -219,25 +315,48 @@ def r10():
     rows = []
     for e in v["by_lane_consumer_horizon"]:
         metrics = e["native_search_metrics"]
-        init, budget = metrics["initialization_cpu_ns"]["median"], metrics["cpu_budget_ns"]["median"]
+        init, budget = (
+            metrics["initialization_cpu_ns"]["median"],
+            metrics["cpu_budget_ns"]["median"],
+        )
         if budget is None or init is None:
             continue
         predicted = init >= budget
         actual = e["zero_iteration_fraction"] >= 0.5
         table[("t" if predicted == actual else "f") + ("p" if predicted else "n")] += 1
-        rows.append(dict(lane=e["lane"], consumer=e["consumer"], horizon=e["horizon"], init_median_ns=init,
-                         budget_ns=budget, ratio=init / budget, zero_fraction=e["zero_iteration_fraction"]))
+        rows.append(
+            dict(
+                lane=e["lane"],
+                consumer=e["consumer"],
+                horizon=e["horizon"],
+                init_median_ns=init,
+                budget_ns=budget,
+                ratio=init / budget,
+                zero_fraction=e["zero_iteration_fraction"],
+            )
+        )
     ratio = np.array([r["ratio"] for r in rows])
     zero = np.array([r["zero_fraction"] for r in rows])
     order = np.argsort(ratio)
-    rank_corr = float(np.corrcoef(np.argsort(order), np.argsort(np.argsort(zero)))[0, 1])
+    rank_corr = float(
+        np.corrcoef(np.argsort(order), np.argsort(np.argsort(zero)))[0, 1]
+    )
     accuracy = (table["tp"] + table["tn"]) / max(1, sum(table.values()))
     ok = accuracy >= 0.8
-    save("R10", {"stage": "R10", "pass": bool(ok), "cells": len(rows), "confusion": table, "accuracy": accuracy,
-                 "spearman_init_over_budget_vs_zero_fraction": rank_corr,
-                 "rule": "predict zero-iteration regime iff median initialization CPU >= CPU budget",
-                 "source": "Origin158 ROOT_ITERATIONS158.json (post-run descriptive accounting)",
-                 "largest_ratio_cells": sorted(rows, key=lambda r: -r["ratio"])[:5]})
+    save(
+        "R10",
+        {
+            "stage": "R10",
+            "pass": bool(ok),
+            "cells": len(rows),
+            "confusion": table,
+            "accuracy": accuracy,
+            "spearman_init_over_budget_vs_zero_fraction": rank_corr,
+            "rule": "predict zero-iteration regime iff median initialization CPU >= CPU budget",
+            "source": "Origin158 ROOT_ITERATIONS158.json (post-run descriptive accounting)",
+            "largest_ratio_cells": sorted(rows, key=lambda r: -r["ratio"])[:5],
+        },
+    )
 
 
 if __name__ == "__main__":

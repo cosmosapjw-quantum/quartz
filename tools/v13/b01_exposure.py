@@ -13,6 +13,7 @@ Reconstructs the complete historical exposure timeline across:
 Exposes pure `compute_next_k(...)` so negative unit tests can inject duplicate prefixes or
 uncounted aborted starts and verify `next_k` increments strictly monotonically.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -98,7 +99,11 @@ def compute_next_k(
 def scan_exposure(run_dir: Path = RUN, raw_dir: Path = RAW13) -> dict:
     # 1. Read immutable historical journal (never modified)
     j_path = run_dir / "journal.jsonl"
-    events = [json.loads(l) for l in j_path.read_text(encoding="utf-8").splitlines() if l.strip()]
+    events = [
+        json.loads(l)
+        for l in j_path.read_text(encoding="utf-8").splitlines()
+        if l.strip()
+    ]
     g01_events = []
     l03_attempts = []
     l04_attempts = []
@@ -107,7 +112,9 @@ def scan_exposure(run_dir: Path = RUN, raw_dir: Path = RAW13) -> dict:
         node = ev.get("node")
         att = ev.get("attempt")
         if node == "G01" and isinstance(att, int):
-            g01_events.append({"attempt": att, "state": ev.get("state"), "source": ev.get("source")})
+            g01_events.append(
+                {"attempt": att, "state": ev.get("state"), "source": ev.get("source")}
+            )
         elif node == "L03" and isinstance(att, int):
             l03_attempts.append(att)
         elif node == "L04" and isinstance(att, int):
@@ -120,7 +127,9 @@ def scan_exposure(run_dir: Path = RUN, raw_dir: Path = RAW13) -> dict:
     for p in sorted(run_dir.glob("attempt-*/C08/pilot.json")):
         d = json.loads(p.read_text(encoding="utf-8"))
         c08_ks[p.parts[-3]] = d.get("confirmation_k")
-    prior_c08_max_k = max((int(v) for v in c08_ks.values() if isinstance(v, int)), default=0)
+    prior_c08_max_k = max(
+        (int(v) for v in c08_ks.values() if isinstance(v, int)), default=0
+    )
 
     # 3. Scan every G01_* schedule.jsonl + moves.jsonl.gz integrity
     schedule_files = {}
@@ -156,7 +165,9 @@ def scan_exposure(run_dir: Path = RUN, raw_dir: Path = RAW13) -> dict:
             if ln_name and oh:
                 exposed_openings_by_lane[str(ln_name)].add(str(oh))
 
-    duplicate_groups = {p: paths for p, paths in prefix_groups.items() if len(paths) > 1}
+    duplicate_groups = {
+        p: paths for p, paths in prefix_groups.items() if len(paths) > 1
+    }
 
     # 4. Detect unverified/aborted post-k9 starts (attempt-12/C08 exists on disk without journal DONE)
     # Historical evidence confirms attempt-12/C08 ran Combo171_shared twice without sealed resume proof:
@@ -164,23 +175,32 @@ def scan_exposure(run_dir: Path = RUN, raw_dir: Path = RAW13) -> dict:
     unverified_extra_starts = []
     a12_dir = run_dir / "attempt-12/C08/raw"
     if a12_dir.is_dir():
-        unverified_extra_starts.append({
-            "id": "attempt-12/C08:run1_20261227_1507_unverified",
-            "basis": "Preserved session transcript aborted Combo171_shared (unix read deadline exceeded) before sealing; no resume proof.",
-            "burned_slot": 10,
-        })
+        unverified_extra_starts.append(
+            {
+                "id": "attempt-12/C08:run1_20261227_1507_unverified",
+                "basis": "Preserved session transcript aborted Combo171_shared (unix read deadline exceeded) before sealing; no resume proof.",
+                "burned_slot": 10,
+            }
+        )
         if (a12_dir / "load_Combo171_shared.json").is_file():
-            unverified_extra_starts.append({
-                "id": "attempt-12/C08:run2_20261228_0506_load_Combo171_shared",
-                "basis": "On-disk load_Combo171_shared.json (contract_ok=false, duty=0.700/0.693) without journal DONE or resume proof.",
-                "burned_slot": 11,
-            })
+            unverified_extra_starts.append(
+                {
+                    "id": "attempt-12/C08:run2_20261228_0506_load_Combo171_shared",
+                    "basis": "On-disk load_Combo171_shared.json (contract_ok=false, duty=0.700/0.693) without journal DONE or resume proof.",
+                    "burned_slot": 11,
+                }
+            )
 
     # Also detect any opening_bank_v13_k*.json on disk with k > max(journal_k)
     opening_banks = sorted(p.name for p in raw_dir.glob("opening_bank_v13*.json"))
     journal_p8_ks = sorted({int(e["attempt"]) for e in g01_events})
     # Note: in historical journal, G01 attempt-8 ran k=9 (after C08 attempt-10=k8 and attempt-11=k9).
-    p8_alloc = compute_next_k(journal_p8_ks, dict(prefix_groups), unverified_extra_starts, prior_c08_max_k=prior_c08_max_k)
+    p8_alloc = compute_next_k(
+        journal_p8_ks,
+        dict(prefix_groups),
+        unverified_extra_starts,
+        prior_c08_max_k=prior_c08_max_k,
+    )
     if p8_alloc["next_k"] < 12:
         raise RuntimeError(f"Expected conservative next_k >= 12, computed {p8_alloc}")
 
@@ -237,20 +257,29 @@ def main() -> int:
     out_dir.mkdir(parents=True, exist_ok=False)
 
     import subprocess as sp
-    head = sp.check_output(["git", "-C", str(SRC), "rev-parse", "HEAD"], text=True).strip()
+
+    head = sp.check_output(
+        ["git", "-C", str(SRC), "rev-parse", "HEAD"], text=True
+    ).strip()
     rep = scan_exposure(RUN, RAW13)
     rep["attempt"] = args.attempt
     rep["source"] = head
     rep["upstream_n01"] = _clean(str(active["N01"]))
 
     # Enforce B01 negative checks on real historical data
-    assert rep["schedule_file_count"] == 14, f"expected 14 schedule files, got {rep['schedule_file_count']}"
-    assert len(rep["duplicate_prefix_groups"]) >= 1, "must detect duplicate k=9 shared prefix group"
+    assert rep["schedule_file_count"] == 14, (
+        f"expected 14 schedule files, got {rep['schedule_file_count']}"
+    )
+    assert len(rep["duplicate_prefix_groups"]) >= 1, (
+        "must detect duplicate k=9 shared prefix group"
+    )
     k9_shared_group = next(
         (paths for paths in rep["duplicate_prefix_groups"].values() if len(paths) == 3),
         None,
     )
-    assert k9_shared_group is not None, f"expected 3-way k=9 shared duplicate prefix, got {rep['duplicate_prefix_groups']}"
+    assert k9_shared_group is not None, (
+        f"expected 3-way k=9 shared duplicate prefix, got {rep['duplicate_prefix_groups']}"
+    )
     assert any("paused_20261227" in p for p in rep["corrupt_or_incomplete_gzips"]), (
         f"expected incomplete gzip on paused_20261227, got {rep['corrupt_or_incomplete_gzips']}"
     )
@@ -260,13 +289,22 @@ def main() -> int:
     text = json.dumps(rep, indent=2, sort_keys=True, allow_nan=False) + "\n"
     out_p.write_text(text.replace(HOME, "~"), encoding="utf-8")
     (out_dir / "commands.jsonl").write_text(
-        json.dumps({
-            "label": "b01_exposure_scan",
-            "argv": ["./venv/bin/python", "-B", "tools/v13/b01_exposure.py", "--attempt", str(args.attempt)],
-            "rc": 0,
-            "exposure_sha256": _sha256_file(out_p),
-            "ts_utc": rep["ts_utc"],
-        }) + "\n",
+        json.dumps(
+            {
+                "label": "b01_exposure_scan",
+                "argv": [
+                    "./venv/bin/python",
+                    "-B",
+                    "tools/v13/b01_exposure.py",
+                    "--attempt",
+                    str(args.attempt),
+                ],
+                "rc": 0,
+                "exposure_sha256": _sha256_file(out_p),
+                "ts_utc": rep["ts_utc"],
+            }
+        )
+        + "\n",
         encoding="utf-8",
     )
     (out_dir / "drift.md").write_text(
@@ -281,26 +319,35 @@ def main() -> int:
         encoding="utf-8",
     )
     (out_dir / "node_review.json").write_text(
-        json.dumps({
-            "node": "B01",
-            "source": head,
-            "P0": [],
-            "P1": [],
-            "independent_check": True,
-            "result": "VERIFIED",
-            "command_evidence": "commands.jsonl",
-            "scope": "Cumulative exposure ledger and conservative k allocation only; historical logs untouched.",
-        }, indent=2) + "\n",
+        json.dumps(
+            {
+                "node": "B01",
+                "source": head,
+                "P0": [],
+                "P1": [],
+                "independent_check": True,
+                "result": "VERIFIED",
+                "command_evidence": "commands.jsonl",
+                "scope": "Cumulative exposure ledger and conservative k allocation only; historical logs untouched.",
+            },
+            indent=2,
+        )
+        + "\n",
         encoding="utf-8",
     )
-    print(json.dumps({
-        "ok": True,
-        "schedule_files": rep["schedule_file_count"],
-        "dup_3way": len(k9_shared_group),
-        "corrupt_gz": rep["corrupt_or_incomplete_gzips"],
-        "next_k": rep["next_k"],
-        "learning_k": rep["learning_k"],
-    }, indent=2))
+    print(
+        json.dumps(
+            {
+                "ok": True,
+                "schedule_files": rep["schedule_file_count"],
+                "dup_3way": len(k9_shared_group),
+                "corrupt_gz": rep["corrupt_or_incomplete_gzips"],
+                "next_k": rep["next_k"],
+                "learning_k": rep["learning_k"],
+            },
+            indent=2,
+        )
+    )
     return 0
 
 

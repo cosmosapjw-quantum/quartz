@@ -3,6 +3,7 @@ deployment path, HardBudget 8000 us, full-history Chess/Go9/Gomoku15 termination
 win/draw/loss/cap/timeout/error separation, cryptographic dual-arm evaluator verification,
 Manski [L,U] bounds, 10,000-resample paired cluster bootstrap, weighted Hoeffding sequential bound
 alpha_1=0.025, per-evaluator BT-MLE Elo) + G_PROD_07 independent rules & 8-engine oracles."""
+
 from __future__ import annotations
 
 from collections import defaultdict
@@ -25,13 +26,20 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[2]
 # v1.1.0: run and raw-evidence roots can be redirected (the defaults are the Origin174 paths).
-RUN = Path(os.environ.get("QUARTZ174_RUN", "/home/cosmosapjw/quantum/research/quartz_origin174_production_run"))
+RUN = Path(
+    os.environ.get(
+        "QUARTZ174_RUN",
+        "/home/cosmosapjw/quantum/research/quartz_origin174_production_run",
+    )
+)
 ATTEMPT = int(os.environ.get("QUARTZ174_ATTEMPT", "1"))
 HOEFFDING_K = ATTEMPT
 ALPHA_K = 0.05 / (HOEFFDING_K * (HOEFFDING_K + 1))
-EXT_RAW = Path(os.environ.get("QUARTZ174_EXT_RUN", "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_run")) / (
-    "c08_arena" if ATTEMPT == 1 else f"c08_arena_a{ATTEMPT}"
-)
+EXT_RAW = Path(
+    os.environ.get(
+        "QUARTZ174_EXT_RUN", "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_run"
+    )
+) / ("c08_arena" if ATTEMPT == 1 else f"c08_arena_a{ATTEMPT}")
 BIN = Path(os.environ.get("QUARTZ174_BIN", str(RUN / "target/release/mcts_demo")))
 DOC173 = ROOT / "docs/research/quartz_origin173_prod_release_20261214"
 
@@ -41,7 +49,17 @@ if str(ROOT) not in sys.path:
 if str(DOC173) not in sys.path:
     sys.path.insert(0, str(DOC173))
 
-from common173 import ALL_LANES, CKPT_COMBO171, CKPT_WIDE, DOC171, DOC172, EXT_RT, FAMILY, OLD166, digest  # noqa: E402
+from common173 import (
+    ALL_LANES,
+    CKPT_COMBO171,
+    CKPT_WIDE,
+    DOC171,
+    DOC172,
+    EXT_RT,
+    FAMILY,
+    OLD166,
+    digest,
+)  # noqa: E402
 from engines_and_server173 import run_oracles_g_prod_07  # noqa: E402
 from infer169 import held  # noqa: E402
 from latency170 import pcts_ms  # noqa: E402
@@ -79,7 +97,9 @@ CONTINUATION_EXTRA_PLIES = {
 }
 
 
-def derive_attempt_seed(protocol_sha: str, seeds: dict[str, Any], key: str, attempt: int) -> int:
+def derive_attempt_seed(
+    protocol_sha: str, seeds: dict[str, Any], key: str, attempt: int
+) -> int:
     if attempt == 1:
         return int(seeds[key])
     mac = hmac.new(
@@ -96,7 +116,10 @@ def stable_lane_offset(lane: str) -> int:
     Origin174 used ``abs(hash(lane)) % 100000``; Python salts ``str`` hashes per process, so the
     per-lane bootstrap intervals could not be reproduced from the recorded seed.
     """
-    return int.from_bytes(hashlib.sha256(lane.encode("utf-8")).digest()[:8], "big") % 100000
+    return (
+        int.from_bytes(hashlib.sha256(lane.encode("utf-8")).digest()[:8], "big")
+        % 100000
+    )
 
 
 def opening_clusters(pair_records: list[dict[str, Any]]) -> list[str]:
@@ -108,7 +131,9 @@ def opening_clusters(pair_records: list[dict[str, Any]]) -> list[str]:
     keys: list[str] = []
     for i, pr in enumerate(pair_records):
         oh = pr.get("opening_hash")
-        keys.append(f"opening:{oh}" if oh is not None else f"pair:{pr.get('pair_id', i)}:{i}")
+        keys.append(
+            f"opening:{oh}" if oh is not None else f"pair:{pr.get('pair_id', i)}:{i}"
+        )
     return keys
 
 
@@ -137,10 +162,14 @@ def compute_manski_and_hoeffding(
                 f"evaluator_mismatch: lane={rec.get('lane')} a={rec.get('arm_a_eval_sha256')} b={rec.get('arm_b_eval_sha256')}"
             )
         if len(rec.get("games", [])) != 2:
-            raise ValueError(f"broken_pair: lane={rec.get('lane')} pair_id={rec.get('pair_id')}")
+            raise ValueError(
+                f"broken_pair: lane={rec.get('lane')} pair_id={rec.get('pair_id')}"
+            )
         g0, g1 = rec["games"]
         if {g0["a_player"], g1["a_player"]} != {-1, 1}:
-            raise ValueError(f"broken_color_swap: lane={rec.get('lane')} pair_id={rec.get('pair_id')}")
+            raise ValueError(
+                f"broken_color_swap: lane={rec.get('lane')} pair_id={rec.get('pair_id')}"
+            )
         by_lane[rec["lane"]].append(rec)
 
     lanes_present = sorted(by_lane.keys())
@@ -235,13 +264,18 @@ def compute_manski_and_hoeffding(
         den_l = n_c[idx_l].sum(axis=1)
         b_mid_l = s_mid[idx_l].sum(axis=1) / den_l
         b_lo_l = s_lo[idx_l].sum(axis=1) / den_l
-        ci95_mid = [float(np.quantile(b_mid_l, 0.025)), float(np.quantile(b_mid_l, 0.975))]
+        ci95_mid = [
+            float(np.quantile(b_mid_l, 0.025)),
+            float(np.quantile(b_mid_l, 0.975)),
+        ]
         ci95_lo = [float(np.quantile(b_lo_l, 0.025)), float(np.quantile(b_lo_l, 0.975))]
 
         # Origin165 R08 G6 per-lane failure check: score < 0.40 or upper95 < 0.50
         lane_failed = (mid < 0.40) or (ci95_mid[1] < 0.50)
 
-        elo_st = paired_or_trinomial_score_stats(W_c, D_c + cens, L_c, pair_scores=xs_mid)
+        elo_st = paired_or_trinomial_score_stats(
+            W_c, D_c + cens, L_c, pair_scores=xs_mid
+        )
         lane_metrics[lane] = {
             "family": fam,
             "pairs": len(precs),
@@ -275,11 +309,15 @@ def compute_manski_and_hoeffding(
             "lanes": ls,
             "bound_L": float(np.mean([lane_metrics[l]["bound_L"] for l in ls])),
             "bound_U": float(np.mean([lane_metrics[l]["bound_U"] for l in ls])),
-            "capped_midpoint": float(np.mean([lane_metrics[l]["capped_midpoint"] for l in ls])),
+            "capped_midpoint": float(
+                np.mean([lane_metrics[l]["capped_midpoint"] for l in ls])
+            ),
         }
     macro_L = float(np.mean([fam_summary[f]["bound_L"] for f in fams_present]))
     macro_U = float(np.mean([fam_summary[f]["bound_U"] for f in fams_present]))
-    macro_mid = float(np.mean([fam_summary[f]["capped_midpoint"] for f in fams_present]))
+    macro_mid = float(
+        np.mean([fam_summary[f]["capped_midpoint"] for f in fams_present])
+    )
 
     # 10,000-resample paired opening-cluster bootstrap across families
     rng = np.random.default_rng(boot_seed)
@@ -329,8 +367,14 @@ def compute_manski_and_hoeffding(
         "cluster_unit": "opening_hash",
         "cluster_bootstrap_10k": {
             "resamples": n_boot,
-            "bound_L_ci95": [float(np.quantile(boot_macro_L, 0.025)), float(np.quantile(boot_macro_L, 0.975))],
-            "capped_midpoint_ci95": [float(np.quantile(boot_macro_mid, 0.025)), float(np.quantile(boot_macro_mid, 0.975))],
+            "bound_L_ci95": [
+                float(np.quantile(boot_macro_L, 0.025)),
+                float(np.quantile(boot_macro_L, 0.975)),
+            ],
+            "capped_midpoint_ci95": [
+                float(np.quantile(boot_macro_mid, 0.025)),
+                float(np.quantile(boot_macro_mid, 0.975)),
+            ],
         },
         "weighted_hoeffding_sequential": {
             "units": int(len(w_arr)),
@@ -346,7 +390,11 @@ def compute_manski_and_hoeffding(
             "superiority_certified_mid_gt_half": bool(hoeff_lower_mid > 0.5),
         },
         "per_lane_failures": [
-            {"lane": l, "score": lane_metrics[l]["capped_midpoint"], "upper95": lane_metrics[l]["pair_bootstrap95_mid"][1]}
+            {
+                "lane": l,
+                "score": lane_metrics[l]["capped_midpoint"],
+                "upper95": lane_metrics[l]["pair_bootstrap95_mid"][1],
+            }
             for l in lanes_present
             if lane_metrics[l]["g6_lane_failed"]
         ],
@@ -411,7 +459,9 @@ def play_confirmatory_pair_on_server(
                 "budget_us": budget_us,
                 "hard_budget": True,
                 "require_evaluator": True,
-                "seed": int((seed ^ (pair_id * 1009) ^ (int(swap) * 7919) ^ ply) & 0x7FFFFFFF),
+                "seed": int(
+                    (seed ^ (pair_id * 1009) ^ (int(swap) * 7919) ^ ply) & 0x7FFFFFFF
+                ),
             }
             if evaluator_arg:
                 req["evaluator"] = evaluator_arg
@@ -420,7 +470,10 @@ def play_confirmatory_pair_on_server(
                 status = "error"
                 break
             # Cryptographic evaluator & observer identity check on live serving path!
-            if resp.get("evaluator_loaded") is not True or resp.get("evaluator_sha256") != expected_eval_sha:
+            if (
+                resp.get("evaluator_loaded") is not True
+                or resp.get("evaluator_sha256") != expected_eval_sha
+            ):
                 raise RuntimeError(
                     f"Live evaluator SHA mismatch on lane={lane} pair={pair_id}: "
                     f"got={resp.get('evaluator_sha256')} expected={expected_eval_sha}"
@@ -429,7 +482,9 @@ def play_confirmatory_pair_on_server(
                 eval_sha_seen_a = resp.get("evaluator_sha256")
                 obs_sha_seen_a = resp.get("observer_sha256")
                 if expected_obs_sha_a and obs_sha_seen_a != expected_obs_sha_a:
-                    raise RuntimeError(f"Observer A SHA mismatch: {obs_sha_seen_a} != {expected_obs_sha_a}")
+                    raise RuntimeError(
+                        f"Observer A SHA mismatch: {obs_sha_seen_a} != {expected_obs_sha_a}"
+                    )
                 a_wall_ns.append(int(round(float(resp["wall_ms"]) * 1e6)))
                 if resp.get("block0_overrun"):
                     b0_a += 1
@@ -441,7 +496,9 @@ def play_confirmatory_pair_on_server(
                 eval_sha_seen_b = resp.get("evaluator_sha256")
                 obs_sha_seen_b = resp.get("observer_sha256")
                 if expected_obs_sha_b and obs_sha_seen_b != expected_obs_sha_b:
-                    raise RuntimeError(f"Observer B SHA mismatch: {obs_sha_seen_b} != {expected_obs_sha_b}")
+                    raise RuntimeError(
+                        f"Observer B SHA mismatch: {obs_sha_seen_b} != {expected_obs_sha_b}"
+                    )
                 b_wall_ns.append(int(round(float(resp["wall_ms"]) * 1e6)))
                 if resp.get("block0_overrun"):
                     b0_b += 1
@@ -506,10 +563,14 @@ def run_weight_swap_negative_test(ckpt_a: Path, ckpt_b: Path) -> dict[str, Any]:
     sha_b = digest(ckpt_b)
     assert sha_a != sha_b, "Negative weight-swap test requires two distinct checkpoints"
     items = held("tictactoe")
-    worker = make_worker173(net_a, "tictactoe", items[0], batch_tiers=DEFAULT_BATCH_TIERS_173)
+    worker = make_worker173(
+        net_a, "tictactoe", items[0], batch_tiers=DEFAULT_BATCH_TIERS_173
+    )
     with tempfile.TemporaryDirectory(dir="/tmp") as td:
         sock = str(Path(td) / "swap_neg.sock")
-        gpu_srv = SocketGpuServer174(worker, sock, key_a, sha_a, bin_in=True, bin_out=True, vectorized=True)
+        gpu_srv = SocketGpuServer174(
+            worker, sock, key_a, sha_a, bin_in=True, bin_out=True, vectorized=True
+        )
         srv = PersistentServer174(BIN, env={"QUARTZ174_REQUIRE_EVALUATOR": "1"})
         try:
             resp, _ = srv.send(
@@ -562,7 +623,10 @@ def run_gpu_suite_on_server(
             and cached.get("a_ctrl") == a_ctrl
             and cached.get("b_ctrl") == b_ctrl
         ):
-            print(f"[C08 cache-hit] {suite_id} verified SHA match ({bin_sha[:12]})", flush=True)
+            print(
+                f"[C08 cache-hit] {suite_id} verified SHA match ({bin_sha[:12]})",
+                flush=True,
+            )
             return cached
 
     t0_suite = time.perf_counter()
@@ -573,10 +637,16 @@ def run_gpu_suite_on_server(
 
     with torch.inference_mode():
         for idx, lane in enumerate(ALL_LANES):
-            obs = OLD166 / "exp_b_observers166" / f"obs_lofgo_no_{FAMILY[lane]}_plastic_ctm.bin"
+            obs = (
+                OLD166
+                / "exp_b_observers166"
+                / f"obs_lofgo_no_{FAMILY[lane]}_plastic_ctm.bin"
+            )
             obs_sha = digest(obs)
             items = held(lane)
-            worker = make_worker173(net, lane, items[0], batch_tiers=DEFAULT_BATCH_TIERS_173)
+            worker = make_worker173(
+                net, lane, items[0], batch_tiers=DEFAULT_BATCH_TIERS_173
+            )
             lane_pairs = []
             a_ns_lane: list[int] = []
             b_ns_lane: list[int] = []
@@ -588,10 +658,20 @@ def run_gpu_suite_on_server(
                 gc.collect()
                 gc.disable()
                 gpu_srv = SocketGpuServer174(
-                    worker, sock, key, ckpt_sha, bin_in=True, bin_out=True, vectorized=True
+                    worker,
+                    sock,
+                    key,
+                    ckpt_sha,
+                    bin_in=True,
+                    bin_out=True,
+                    vectorized=True,
                 )
                 gpu_spec = f"bin_io_fast_unix:{sock}"
-                env = {"Q170_CACHE_FAST": "1", "QUARTZ174_REQUIRE_EVALUATOR": "1", "QUARTZ173_PROD": "1"}
+                env = {
+                    "Q170_CACHE_FAST": "1",
+                    "QUARTZ174_REQUIRE_EVALUATOR": "1",
+                    "QUARTZ173_PROD": "1",
+                }
                 srv_a = PersistentServer174(BIN, env=env)
                 srv_b = PersistentServer174(BIN, env=env)
                 try:
@@ -601,7 +681,9 @@ def run_gpu_suite_on_server(
                             "lane": lane,
                             "gpu_spec": gpu_spec,
                             "evaluator_path": str(ckpt_path),
-                            "observer_path": str(obs) if a_obs_kind != "stat" else "stat",
+                            "observer_path": str(obs)
+                            if a_obs_kind != "stat"
+                            else "stat",
                             "require_evaluator": True,
                             "clear_cache": True,
                         }
@@ -612,17 +694,30 @@ def run_gpu_suite_on_server(
                             "lane": lane,
                             "gpu_spec": gpu_spec,
                             "evaluator_path": str(ckpt_path),
-                            "observer_path": str(obs) if b_obs_kind != "stat" else "stat",
+                            "observer_path": str(obs)
+                            if b_obs_kind != "stat"
+                            else "stat",
                             "require_evaluator": True,
                             "clear_cache": True,
                         }
                     )
-                    assert ca_r.get("configured") and ca_r.get("evaluator_sha256") == ckpt_sha, ca_r
-                    assert cb_r.get("configured") and cb_r.get("evaluator_sha256") == ckpt_sha, cb_r
+                    assert (
+                        ca_r.get("configured")
+                        and ca_r.get("evaluator_sha256") == ckpt_sha
+                    ), ca_r
+                    assert (
+                        cb_r.get("configured")
+                        and cb_r.get("evaluator_sha256") == ckpt_sha
+                    ), cb_r
 
                     seed_l = int(base_seed + idx * 131)
                     op_r, _ = srv_a.send(
-                        {"cmd": "sample_openings", "lane": lane, "n_pairs": n_pairs_per_lane, "seed": seed_l}
+                        {
+                            "cmd": "sample_openings",
+                            "lane": lane,
+                            "n_pairs": n_pairs_per_lane,
+                            "seed": seed_l,
+                        }
                     )
                     openings = op_r["openings"]
                     assert len(openings) == n_pairs_per_lane
@@ -638,8 +733,12 @@ def run_gpu_suite_on_server(
                             ctrl_a=a_ctrl,
                             ctrl_b=b_ctrl,
                             expected_eval_sha=ckpt_sha,
-                            expected_obs_sha_a=obs_sha if a_obs_kind != "stat" else None,
-                            expected_obs_sha_b=obs_sha if b_obs_kind != "stat" else None,
+                            expected_obs_sha_a=obs_sha
+                            if a_obs_kind != "stat"
+                            else None,
+                            expected_obs_sha_b=obs_sha
+                            if b_obs_kind != "stat"
+                            else None,
                             seed=seed_l,
                             budget_us=BUDGET_US,
                             evaluator_arg="gpu",
@@ -662,8 +761,16 @@ def run_gpu_suite_on_server(
                     gc.collect()
             del worker
             dt_l = time.perf_counter() - t0_l
-            am = pcts_ms(a_ns_lane) if a_ns_lane else {"n": 0, "p50_ms": 0.0, "p95_ms": 0.0, "max_ms": 0.0, "over8": 0}
-            bm = pcts_ms(b_ns_lane) if b_ns_lane else {"n": 0, "p50_ms": 0.0, "p95_ms": 0.0, "max_ms": 0.0, "over8": 0}
+            am = (
+                pcts_ms(a_ns_lane)
+                if a_ns_lane
+                else {"n": 0, "p50_ms": 0.0, "p95_ms": 0.0, "max_ms": 0.0, "over8": 0}
+            )
+            bm = (
+                pcts_ms(b_ns_lane)
+                if b_ns_lane
+                else {"n": 0, "p50_ms": 0.0, "p95_ms": 0.0, "max_ms": 0.0, "over8": 0}
+            )
             gt12_l = sum(1 for x in (a_ns_lane + b_ns_lane) if x > 12_000_000)
             lane_timing[lane] = {
                 "seconds": dt_l,
@@ -680,9 +787,18 @@ def run_gpu_suite_on_server(
             all_pairs.extend(lane_pairs)
 
             W_l = sum(1 for p in lane_pairs for g in p["games"] if g["status"] == "win")
-            D_l = sum(1 for p in lane_pairs for g in p["games"] if g["status"] == "draw")
-            L_l = sum(1 for p in lane_pairs for g in p["games"] if g["status"] == "loss")
-            C_l = sum(1 for p in lane_pairs for g in p["games"] if g["status"] not in ("win", "draw", "loss"))
+            D_l = sum(
+                1 for p in lane_pairs for g in p["games"] if g["status"] == "draw"
+            )
+            L_l = sum(
+                1 for p in lane_pairs for g in p["games"] if g["status"] == "loss"
+            )
+            C_l = sum(
+                1
+                for p in lane_pairs
+                for g in p["games"]
+                if g["status"] not in ("win", "draw", "loss")
+            )
             print(
                 f"[C08 {suite_id}] {lane:16s} W/D/L/C={W_l:2d}/{D_l:2d}/{L_l:2d}/{C_l:2d} "
                 f"p95={am['p95_ms']:.2f}/{bm['p95_ms']:.2f}ms gt12={gt12_l} b0={b0_a}/{b0_b} ({dt_l:.1f}s)",
@@ -703,7 +819,11 @@ def run_gpu_suite_on_server(
         compact_pairs.append(cp)
 
     stats = compute_manski_and_hoeffding(
-        compact_pairs, k=HOEFFDING_K, alpha_k=ALPHA_K, n_boot=10_000, boot_seed=base_seed % 100000
+        compact_pairs,
+        k=HOEFFDING_K,
+        alpha_k=ALPHA_K,
+        n_boot=10_000,
+        boot_seed=base_seed % 100000,
     )
     suite_obj = {
         "suite_id": suite_id,
@@ -785,7 +905,12 @@ def run_rapfi_suite_on_server(
         assert cb_r.get("configured") and cb_r.get("evaluator_sha256") == wt_sha, cb_r
 
         op_r, _ = srv_a.send(
-            {"cmd": "sample_openings", "lane": opening_lane, "n_pairs": n_pairs, "seed": base_seed}
+            {
+                "cmd": "sample_openings",
+                "lane": opening_lane,
+                "n_pairs": n_pairs,
+                "seed": base_seed,
+            }
         )
         openings = op_r["openings"]
         assert len(openings) == n_pairs
@@ -830,7 +955,11 @@ def run_rapfi_suite_on_server(
         compact_pairs.append(cp)
 
     stats = compute_manski_and_hoeffding(
-        compact_pairs, k=HOEFFDING_K, alpha_k=ALPHA_K, n_boot=10_000, boot_seed=base_seed % 100000
+        compact_pairs,
+        k=HOEFFDING_K,
+        alpha_k=ALPHA_K,
+        n_boot=10_000,
+        boot_seed=base_seed % 100000,
     )
     am = pcts_ms(a_ns)
     bm = pcts_ms(b_ns)
@@ -877,11 +1006,17 @@ def main():
     protocol_path = ROOT / "docs/research/quartz_origin174/protocol.json"
     protocol_sha = digest(protocol_path)
     protocol = json.loads(protocol_path.read_text())
-    cand = json.loads((ROOT / "docs/research/quartz_origin174/candidate.json").read_text())
+    cand = json.loads(
+        (ROOT / "docs/research/quartz_origin174/candidate.json").read_text()
+    )
     tr = json.loads((ROOT / "docs/research/quartz_origin174/training.json").read_text())
 
     frozen_ctrl = cand["frozen_deployment_candidate"]["controller_mode"]
-    gen2_ckpt = Path(tr["multigen_all7_g_prod_06b"]["selected_gen2_checkpoint_for_c08_suite4"]["path"])
+    gen2_ckpt = Path(
+        tr["multigen_all7_g_prod_06b"]["selected_gen2_checkpoint_for_c08_suite4"][
+            "path"
+        ]
+    )
     assert gen2_ckpt.exists(), gen2_ckpt
     seeds = protocol["seed_commitments"]
     used_seeds = {
@@ -905,18 +1040,59 @@ def main():
 
     # 1. Negative weight-swap test (must reject mismatched worker SHA vs declared file SHA)
     neg_swap = run_weight_swap_negative_test(CKPT_COMBO171, CKPT_WIDE)
-    print(f"[C08 weight-swap negative test] rejected={neg_swap['rejected']} ({neg_swap['error_code']})", flush=True)
+    print(
+        f"[C08 weight-swap negative test] rejected={neg_swap['rejected']} ({neg_swap['error_code']})",
+        flush=True,
+    )
 
     # 2. All 4 GPU suites (288 + 576 + 576 + 576 = 2,016 games) through unified --server
     gpu_suites_cfg = [
-        ("suite1_wide169_prod_vs_fixed", CKPT_WIDE, 16, used_seeds["confirmatory_c08_suite1_wide169"], frozen_ctrl, "plastic_ctm", "fixed", "stat"),
-        ("suite2_combo171_prod_vs_fixed", CKPT_COMBO171, 32, used_seeds["confirmatory_c08_suite2_combo171_fixed"], frozen_ctrl, "plastic_ctm", "fixed", "stat"),
-        ("suite3_combo171_prod_vs_alloc", CKPT_COMBO171, 32, used_seeds["confirmatory_c08_suite3_combo171_alloc"], frozen_ctrl, "plastic_ctm", "budget_alloc", "plastic_ctm"),
-        ("suite4_gen2_174_prod_vs_fixed", gen2_ckpt, 32, used_seeds["confirmatory_c08_suite4_gen2_fixed"], frozen_ctrl, "plastic_ctm", "fixed", "stat"),
+        (
+            "suite1_wide169_prod_vs_fixed",
+            CKPT_WIDE,
+            16,
+            used_seeds["confirmatory_c08_suite1_wide169"],
+            frozen_ctrl,
+            "plastic_ctm",
+            "fixed",
+            "stat",
+        ),
+        (
+            "suite2_combo171_prod_vs_fixed",
+            CKPT_COMBO171,
+            32,
+            used_seeds["confirmatory_c08_suite2_combo171_fixed"],
+            frozen_ctrl,
+            "plastic_ctm",
+            "fixed",
+            "stat",
+        ),
+        (
+            "suite3_combo171_prod_vs_alloc",
+            CKPT_COMBO171,
+            32,
+            used_seeds["confirmatory_c08_suite3_combo171_alloc"],
+            frozen_ctrl,
+            "plastic_ctm",
+            "budget_alloc",
+            "plastic_ctm",
+        ),
+        (
+            "suite4_gen2_174_prod_vs_fixed",
+            gen2_ckpt,
+            32,
+            used_seeds["confirmatory_c08_suite4_gen2_fixed"],
+            frozen_ctrl,
+            "plastic_ctm",
+            "fixed",
+            "stat",
+        ),
     ]
     suites_out: dict[str, Any] = {}
     for sid, ck, npairs, sseed, ca, oa, cb, ob in gpu_suites_cfg:
-        suites_out[sid] = run_gpu_suite_on_server(sid, ck, npairs, sseed, ca, oa, cb, ob)
+        suites_out[sid] = run_gpu_suite_on_server(
+            sid, ck, npairs, sseed, ca, oa, cb, ob
+        )
 
     # 3. Both Rapfi NNUE suites (272 + 272 = 544 games) through unified --server
     suites_out["suite5_rapfi_nnue_free_prod_vs_fixed"] = run_rapfi_suite_on_server(
@@ -942,9 +1118,11 @@ def main():
     raw_flat_jsonl_path = EXT_RAW / "arena_pairs174.jsonl"
     raw_jsonl_path = EXT_RAW / "arena_pairs174_full.jsonl.gz"
     total_games = 0
-    with raw_flat_jsonl_path.open("w", encoding="utf-8") as ff, gzip.GzipFile(
-        filename=str(raw_jsonl_path), mode="wb", mtime=0
-    ) as gz_raw, io.TextIOWrapper(gz_raw, encoding="utf-8") as fz:
+    with (
+        raw_flat_jsonl_path.open("w", encoding="utf-8") as ff,
+        gzip.GzipFile(filename=str(raw_jsonl_path), mode="wb", mtime=0) as gz_raw,
+        io.TextIOWrapper(gz_raw, encoding="utf-8") as fz,
+    ):
         for sid, sobj in suites_out.items():
             for pr in sobj["pairs"]:
                 row_full = {"suite_id": sid, **pr}
@@ -968,8 +1146,10 @@ def main():
                         "opening_hash": pr["opening_hash"],
                         "a_ctrl": pr["a_ctrl"],
                         "b_ctrl": pr["b_ctrl"],
-                        "evaluator_sha256_a": g.get("eval_sha_a") or pr["arm_a_eval_sha256"],
-                        "evaluator_sha256_b": g.get("eval_sha_b") or pr["arm_b_eval_sha256"],
+                        "evaluator_sha256_a": g.get("eval_sha_a")
+                        or pr["arm_a_eval_sha256"],
+                        "evaluator_sha256_b": g.get("eval_sha_b")
+                        or pr["arm_b_eval_sha256"],
                     }
                     ff.write(json.dumps(flat_row, separators=(",", ":")) + "\n")
                     total_games += 1
@@ -993,8 +1173,13 @@ def main():
     ]
     bt_direct = fit_bradley_terry_elo(direct_players, direct_edges, reference_id=None)
     se_dir_fn = bt_direct.get("_pairwise_se_fn")
-    bt_dir_elo = float(bt_direct["players"][frozen_ctrl]["elo"] - bt_direct["players"]["fixed_v5eb"]["elo"])
-    bt_dir_se = float(se_dir_fn(frozen_ctrl, "fixed_v5eb")) if callable(se_dir_fn) else 15.0
+    bt_dir_elo = float(
+        bt_direct["players"][frozen_ctrl]["elo"]
+        - bt_direct["players"]["fixed_v5eb"]["elo"]
+    )
+    bt_dir_se = (
+        float(se_dir_fn(frozen_ctrl, "fixed_v5eb")) if callable(se_dir_fn) else 15.0
+    )
 
     ar171 = json.loads((DOC171 / "arena_summary.json").read_text())
     ar172 = json.loads((DOC172 / "arena_summary.json").read_text())
@@ -1009,13 +1194,30 @@ def main():
     league_edges = [
         (frozen_ctrl, "fixed_v5eb", pts2, int(st2["total_games"])),
         (frozen_ctrl, "budget_alloc", pts3, int(st3["total_games"])),
-        ("budget_alloc", "fixed_v5eb", float(s171_c3["total_wins_a"]) + 0.5 * float(s171_c3["total_draws"]), int(s171_c3["total_games"])),
-        ("budget_alloc_gpu", "fixed_v5eb", float(s172_c2["total_wins_a"]) + 0.5 * float(s172_c2["total_draws"]), int(s172_c2["total_games"])),
-        ("budget_alloc_gpu", "budget_alloc", float(s172_c3["total_wins_a"]) + 0.5 * float(s172_c3["total_draws"]), int(s172_c3["total_games"])),
+        (
+            "budget_alloc",
+            "fixed_v5eb",
+            float(s171_c3["total_wins_a"]) + 0.5 * float(s171_c3["total_draws"]),
+            int(s171_c3["total_games"]),
+        ),
+        (
+            "budget_alloc_gpu",
+            "fixed_v5eb",
+            float(s172_c2["total_wins_a"]) + 0.5 * float(s172_c2["total_draws"]),
+            int(s172_c2["total_games"]),
+        ),
+        (
+            "budget_alloc_gpu",
+            "budget_alloc",
+            float(s172_c3["total_wins_a"]) + 0.5 * float(s172_c3["total_draws"]),
+            int(s172_c3["total_games"]),
+        ),
     ]
     bt_res = fit_bradley_terry_elo(league_players, league_edges, reference_id=None)
     se_fn = bt_res.get("_pairwise_se_fn")
-    bt_elo_delta = float(bt_res["players"][frozen_ctrl]["elo"] - bt_res["players"]["fixed_v5eb"]["elo"])
+    bt_elo_delta = float(
+        bt_res["players"][frozen_ctrl]["elo"] - bt_res["players"]["fixed_v5eb"]["elo"]
+    )
     bt_se = float(se_fn(frozen_ctrl, "fixed_v5eb")) if callable(se_fn) else 15.0
     bt_ci_lo = bt_elo_delta - 1.96 * bt_se
     bt_ci_hi = bt_elo_delta + 1.96 * bt_se
@@ -1030,12 +1232,23 @@ def main():
         "suite3_combo171_prod_vs_alloc",
         "suite4_gen2_174_prod_vs_fixed",
     )
-    primary_scores = [suites_out[s]["stats"]["macro_capped_midpoint"] for s in primary_gpu_sids]
-    primary_lo95 = [suites_out[s]["stats"]["cluster_bootstrap_10k"]["capped_midpoint_ci95"][0] for s in primary_gpu_sids]
-    primary_lane_fails = sum(len(suites_out[s]["stats"]["per_lane_failures"]) for s in primary_gpu_sids)
+    primary_scores = [
+        suites_out[s]["stats"]["macro_capped_midpoint"] for s in primary_gpu_sids
+    ]
+    primary_lo95 = [
+        suites_out[s]["stats"]["cluster_bootstrap_10k"]["capped_midpoint_ci95"][0]
+        for s in primary_gpu_sids
+    ]
+    primary_lane_fails = sum(
+        len(suites_out[s]["stats"]["per_lane_failures"]) for s in primary_gpu_sids
+    )
     rapfi_scores = [
-        suites_out["suite5_rapfi_nnue_free_prod_vs_fixed"]["stats"]["macro_capped_midpoint"],
-        suites_out["suite6_rapfi_nnue_fair_prod_vs_fixed"]["stats"]["macro_capped_midpoint"],
+        suites_out["suite5_rapfi_nnue_free_prod_vs_fixed"]["stats"][
+            "macro_capped_midpoint"
+        ],
+        suites_out["suite6_rapfi_nnue_fair_prod_vs_fixed"]["stats"][
+            "macro_capped_midpoint"
+        ],
     ]
     zero_term_all = [
         f"{sid}:{l}"
@@ -1059,7 +1272,10 @@ def main():
         "bt_mle_quartz_prod_vs_fixed_elo_ci95_lo": bt_ci_lo,
         "bt_mle_quartz_prod_vs_fixed_elo_ci95_hi": bt_ci_hi,
         "bt_mle_direct_attempt_only_elo": bt_dir_elo,
-        "bt_mle_direct_attempt_only_ci95": [bt_dir_elo - 1.96 * bt_dir_se, bt_dir_elo + 1.96 * bt_dir_se],
+        "bt_mle_direct_attempt_only_ci95": [
+            bt_dir_elo - 1.96 * bt_dir_se,
+            bt_dir_elo + 1.96 * bt_dir_se,
+        ],
         "rapfi_freestyle_and_fair_score_min": float(min(rapfi_scores)),
         "zero_terminal_lanes_all_suites": zero_term_all,
         "all_lanes_real_termination_verified": len(zero_term_all) == 0,
@@ -1090,13 +1306,19 @@ def main():
         "bt_mle_combo171_cohort": {
             "checkpoint_sha256": ckpt_sha,
             "total_league_games": int(sum(e[3] for e in league_edges)),
-            "players": {k: {kk: vv for kk, vv in v.items() if not callable(vv)} for k, v in bt_res["players"].items()},
+            "players": {
+                k: {kk: vv for kk, vv in v.items() if not callable(vv)}
+                for k, v in bt_res["players"].items()
+            },
             "delta_elo": bt_elo_delta,
             "se": bt_se,
             "ci95": [bt_ci_lo, bt_ci_hi],
             "direct_attempt_only_delta_elo": bt_dir_elo,
             "direct_attempt_only_se": bt_dir_se,
-            "direct_attempt_only_ci95": [bt_dir_elo - 1.96 * bt_dir_se, bt_dir_elo + 1.96 * bt_dir_se],
+            "direct_attempt_only_ci95": [
+                bt_dir_elo - 1.96 * bt_dir_se,
+                bt_dir_elo + 1.96 * bt_dir_se,
+            ],
         },
         "suites": suites_summary,
         "G_PROD_07": g07,
@@ -1113,7 +1335,9 @@ def main():
     assert g6a["all_lanes_real_termination_verified"], zero_term_all
     assert g07["passed"], g07
     if os.environ.get("QUARTZ174_ALLOW_RECORD_FAIL") != "1":
-        assert primary_lane_fails == 0, f"G_PROD_06 per_lane_failures={primary_lane_fails} > 0"
+        assert primary_lane_fails == 0, (
+            f"G_PROD_06 per_lane_failures={primary_lane_fails} > 0"
+        )
     print(
         f"C08 ARENA (attempt={ATTEMPT}, status={epistemic_status}): total_games={total_games} | "
         f"zero_term_lanes={len(zero_term_all)} | lane_fails={primary_lane_fails} | "

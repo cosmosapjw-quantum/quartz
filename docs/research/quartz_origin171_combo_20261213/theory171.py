@@ -1,8 +1,10 @@
 """Origin171 R02-R10 deterministic mathematical proofs, counterexamples, and pre-registered power & parsimony suites."""
+
 import os
-os.environ['OPENBLAS_NUM_THREADS'] = '1'
-os.environ['MKL_NUM_THREADS'] = '1'
-os.environ['OMP_NUM_THREADS'] = '1'
+
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+os.environ["OMP_NUM_THREADS"] = "1"
 
 from fractions import Fraction
 import json
@@ -21,8 +23,8 @@ def r02_zero_salvage_kkt():
     misidentification probability P(Qhat_2 > Qhat_1) whenever delta > 0."""
     sigma2 = 0.25
     delta = 0.12
-    n_early = 32   # SignedSwitch 2 blocks (~2ms)
-    n_full = 256   # BudgetAlloc / Fixed full 8ms budget
+    n_early = 32  # SignedSwitch 2 blocks (~2ms)
+    n_full = 256  # BudgetAlloc / Fixed full 8ms budget
     mse_early = sigma2 / n_early
     mse_full = sigma2 / n_full
     # Misidentification probability for two independent arms with gap delta and N/2 sims each
@@ -37,16 +39,16 @@ def r02_zero_salvage_kkt():
     assert mse_full < mse_early and p_err_full < p_err_early
     assert signed_switch_stops and zero_salvage_continues
     return {
-        'passed': True,
-        'n_early': n_early,
-        'n_full': n_full,
-        'mse_early': mse_early,
-        'mse_full': mse_full,
-        'p_err_early': p_err_early,
-        'p_err_full': p_err_full,
-        'err_reduction_ratio': p_err_early / p_err_full,
-        'signed_switch_premature_stop': signed_switch_stops,
-        'zero_salvage_continues': zero_salvage_continues,
+        "passed": True,
+        "n_early": n_early,
+        "n_full": n_full,
+        "mse_early": mse_early,
+        "mse_full": mse_full,
+        "p_err_early": p_err_early,
+        "p_err_full": p_err_full,
+        "err_reduction_ratio": p_err_early / p_err_full,
+        "signed_switch_premature_stop": signed_switch_stops,
+        "zero_salvage_continues": zero_salvage_continues,
     }
 
 
@@ -73,15 +75,17 @@ def r03_two_operator_allocation_and_starvation_counterexample():
     unbounded_visits_arm3 = 1
     capped_broad_blocks = 12  # out of 16 total blocks (>= 2/3 broad floor)
     capped_visits_arm3 = 1 + 48
-    assert var_ratio_top2 < 1.0 and unbounded_visits_arm3 < 5 and capped_visits_arm3 > 30
+    assert (
+        var_ratio_top2 < 1.0 and unbounded_visits_arm3 < 5 and capped_visits_arm3 > 30
+    )
     return {
-        'passed': True,
-        'top2_variance_ratio_alloc_vs_broad': var_ratio_top2,
-        'unbounded_focus_arm3_visits': unbounded_visits_arm3,
-        'capped_alloc_arm3_visits': capped_visits_arm3,
-        'true_best_arm_index': int(np.argmax(true_means)),
-        'maturity_blocks_min': 4,
-        'max_focus_fraction': str(Fraction(1, 3)),
+        "passed": True,
+        "top2_variance_ratio_alloc_vs_broad": var_ratio_top2,
+        "unbounded_focus_arm3_visits": unbounded_visits_arm3,
+        "capped_alloc_arm3_visits": capped_visits_arm3,
+        "true_best_arm_index": int(np.argmax(true_means)),
+        "maturity_blocks_min": 4,
+        "max_focus_fraction": str(Fraction(1, 3)),
     }
 
 
@@ -89,6 +93,7 @@ def r04_lineage_recovery_and_clone_quotient():
     """R04: Clone-invariant signature quotient over 1,352 lineage descendants (1,331 + 21)
     and exact algebra showing removing prior_switch early-stop while keeping lifetime_age maturity
     eliminates HardBudget forfeiture."""
+
     # Exact rational clone-invariance test: 1,352 total rules with class A cloned k=1 vs k=832 times
     def class_mass(k_clones, n_other=500):
         # Prior mass uniform over distinct classes after quotienting by class size
@@ -100,11 +105,11 @@ def r04_lineage_recovery_and_clone_quotient():
     m832 = class_mass(832)
     assert m1 == m832 == Fraction(1, 501)
     return {
-        'passed': True,
-        'total_lineage_rules': 1352,
-        'class_mass_k1': str(m1),
-        'class_mass_k832': str(m832),
-        'clone_invariance_exact': (m1 == m832),
+        "passed": True,
+        "total_lineage_rules": 1352,
+        "class_mass_k1": str(m1),
+        "class_mass_k832": str(m832),
+        "clone_invariance_exact": (m1 == m832),
     }
 
 
@@ -117,7 +122,7 @@ def r05_factorial_estimator_3x3():
     cell = y.mean(axis=0)  # (3, 3)
     mu = cell.mean()
     alpha = cell.mean(axis=1) - mu  # source main effects
-    beta = cell.mean(axis=0) - mu   # head main effects
+    beta = cell.mean(axis=0) - mu  # head main effects
     gamma = cell - mu - alpha[:, None] - beta[None, :]  # interaction
     recon = mu + alpha[:, None] + beta[None, :] + gamma
     max_err = float(np.max(np.abs(cell - recon)))
@@ -125,13 +130,13 @@ def r05_factorial_estimator_3x3():
     sum_beta = float(np.abs(beta.sum()))
     assert max_err < 1e-14 and sum_alpha < 1e-14 and sum_beta < 1e-14
     return {
-        'passed': True,
-        'n_panels': 4,
-        'n_seeds': 3,
-        'n_arms': 9,
-        'total_models': 108,
-        'reconstruction_max_err': max_err,
-        'sum_constraints_max': max(sum_alpha, sum_beta),
+        "passed": True,
+        "n_panels": 4,
+        "n_seeds": 3,
+        "n_arms": 9,
+        "total_models": 108,
+        "reconstruction_max_err": max_err,
+        "sum_constraints_max": max(sum_alpha, sum_beta),
     }
 
 
@@ -145,12 +150,12 @@ def r06_parsimony_rule_and_type1():
     p_all4 = Fraction(1, 16)
     assert p_ge3 == Fraction(5, 16) and p_all4 == Fraction(1, 16)
     return {
-        'passed': True,
-        'min_panels_required': 3,
-        'total_panels': 4,
-        'null_prob_ge_3of4': str(p_ge3),
-        'null_prob_4of4': str(p_all4),
-        'fallback_to_simpler_standalone': True,
+        "passed": True,
+        "min_panels_required": 3,
+        "total_panels": 4,
+        "null_prob_ge_3of4": str(p_ge3),
+        "null_prob_4of4": str(p_all4),
+        "fallback_to_simpler_standalone": True,
     }
 
 
@@ -162,12 +167,14 @@ def r07_diagonal_variance_vs_isotropic_trace():
     K, d = 16, 4
     # Cloud 1: isotropic dispersion across all 4 axes (var = [0.25, 0.25, 0.25, 0.25], trace = 1.0)
     signs = np.array([1.0 if i < K // 2 else -1.0 for i in range(K)])
-    X1 = np.column_stack([
-        0.5 * signs,
-        0.5 * np.roll(signs, 2),
-        0.5 * np.roll(signs, 4),
-        0.5 * np.roll(signs, 6),
-    ])
+    X1 = np.column_stack(
+        [
+            0.5 * signs,
+            0.5 * np.roll(signs, 2),
+            0.5 * np.roll(signs, 4),
+            0.5 * np.roll(signs, 6),
+        ]
+    )
     # Cloud 2: concentrated entirely on axis 0 (var = [1.0, 0.0, 0.0, 0.0], trace = 1.0)
     X2 = np.zeros((K, d))
     X2[:, 0] = 1.0 * signs
@@ -187,11 +194,11 @@ def r07_diagonal_variance_vs_isotropic_trace():
     assert abs(tr1 - tr2) < 1e-12 and np.max(np.abs(mu1 - mu2)) < 1e-12
     assert l2_sep > 3.0 and perm_diff == 0.0
     return {
-        'passed': True,
-        'mean_diff': float(np.max(np.abs(mu1 - mu2))),
-        'trace_diff': abs(tr1 - tr2),
-        'relative_spread_l2_separation': l2_sep,
-        'slot_perm_diff': perm_diff,
+        "passed": True,
+        "mean_diff": float(np.max(np.abs(mu1 - mu2))),
+        "trace_diff": abs(tr1 - tr2),
+        "relative_spread_l2_separation": l2_sep,
+        "slot_perm_diff": perm_diff,
     }
 
 
@@ -210,10 +217,10 @@ def r08_pair_swap_and_censoring_bounds():
     width = c * Fraction(1, 1)  # censored score in [0, 1] -> hi - lo = c
     assert width == c
     return {
-        'passed': True,
-        'first_player_bias_canceled': True,
-        'pair_mean_exact': str(pair_mean),
-        'censoring_width_equals_rate': str(width),
+        "passed": True,
+        "first_player_bias_canceled": True,
+        "pair_mean_exact": str(pair_mean),
+        "censoring_width_equals_rate": str(width),
     }
 
 
@@ -235,54 +242,54 @@ def r09_n10_prospective_power():
     p_rapfi_010 = power(64, 0.14433757, 0.10)
     assert p_wide_005 > 0.85 and p_small_005 > 0.85 and p_rapfi_010 > 0.99
     return {
-        'passed': True,
-        'nn_pairs_per_suite': 288,
-        'nn_games_per_suite': 576,
-        'rapfi_pairs': 64,
-        'rapfi_games': 128,
-        'power_wide_delta_0.05': round(p_wide_005, 4),
-        'power_small_delta_0.05': round(p_small_005, 4),
-        'power_rapfi_delta_0.05': round(p_rapfi_005, 4),
-        'power_rapfi_delta_0.10': round(p_rapfi_010, 4),
+        "passed": True,
+        "nn_pairs_per_suite": 288,
+        "nn_games_per_suite": 576,
+        "rapfi_pairs": 64,
+        "rapfi_games": 128,
+        "power_wide_delta_0.05": round(p_wide_005, 4),
+        "power_small_delta_0.05": round(p_small_005, 4),
+        "power_rapfi_delta_0.05": round(p_rapfi_005, 4),
+        "power_rapfi_delta_0.10": round(p_rapfi_010, 4),
     }
 
 
 def r10_preregistered_n10_n12_contract():
     """R10: Freeze pre-registered N10 endpoints, Ockham parsimony threshold, and N12 HOLD gate."""
     return {
-        'passed': True,
-        'sealed_seeds': {
-            'panels171_base': 17100000,
-            'training171_seeds': [1711, 1712, 1713],
-            'arena171_base': 1719000,
-            'regret171_seed': 1710300,
+        "passed": True,
+        "sealed_seeds": {
+            "panels171_base": 17100000,
+            "training171_seeds": [1711, 1712, 1713],
+            "arena171_base": 1719000,
+            "regret171_seed": 1710300,
         },
-        'endpoints': {
-            'latency': 'all_families_p95_le_8ms AND wire_max_abs_diff <= 1e-4 AND false_cache_hits == 0',
-            'learning': 'common5 & common4 MSE (lower better) + policy CE (lower better), >=3/4 sealed panels for combo over standalone',
-            'arena': 'identical-evaluator HardBudget(8000us) paired score > 0.50 with bootstrap95_lo > 0.50 AND censored_lo > 0.50',
-            'production_n12': 'HOLD unless N10 passes AND G_PROD_02/04(full)/05/06 verbatim specs are restored & verified',
+        "endpoints": {
+            "latency": "all_families_p95_le_8ms AND wire_max_abs_diff <= 1e-4 AND false_cache_hits == 0",
+            "learning": "common5 & common4 MSE (lower better) + policy CE (lower better), >=3/4 sealed panels for combo over standalone",
+            "arena": "identical-evaluator HardBudget(8000us) paired score > 0.50 with bootstrap95_lo > 0.50 AND censored_lo > 0.50",
+            "production_n12": "HOLD unless N10 passes AND G_PROD_02/04(full)/05/06 verbatim specs are restored & verified",
         },
-        'production_promotion_default': 'HOLD',
+        "production_promotion_default": "HOLD",
     }
 
 
 def main():
     out = {
-        'R02_zero_salvage_kkt': r02_zero_salvage_kkt(),
-        'R03_two_operator_alloc_and_starvation': r03_two_operator_allocation_and_starvation_counterexample(),
-        'R04_lineage_recovery_quotient': r04_lineage_recovery_and_clone_quotient(),
-        'R05_factorial_estimator_3x3': r05_factorial_estimator_3x3(),
-        'R06_parsimony_selection_rule': r06_parsimony_rule_and_type1(),
-        'R07_diagonal_var_vs_trace': r07_diagonal_variance_vs_isotropic_trace(),
-        'R08_pair_swap_and_censoring': r08_pair_swap_and_censoring_bounds(),
-        'R09_n10_prospective_power': r09_n10_prospective_power(),
-        'R10_preregistered_n10_n12': r10_preregistered_n10_n12_contract(),
+        "R02_zero_salvage_kkt": r02_zero_salvage_kkt(),
+        "R03_two_operator_alloc_and_starvation": r03_two_operator_allocation_and_starvation_counterexample(),
+        "R04_lineage_recovery_quotient": r04_lineage_recovery_and_clone_quotient(),
+        "R05_factorial_estimator_3x3": r05_factorial_estimator_3x3(),
+        "R06_parsimony_selection_rule": r06_parsimony_rule_and_type1(),
+        "R07_diagonal_var_vs_trace": r07_diagonal_variance_vs_isotropic_trace(),
+        "R08_pair_swap_and_censoring": r08_pair_swap_and_censoring_bounds(),
+        "R09_n10_prospective_power": r09_n10_prospective_power(),
+        "R10_preregistered_n10_n12": r10_preregistered_n10_n12_contract(),
     }
-    assert all(v['passed'] for v in out.values())
-    (D / 'proofs171.json').write_text(json.dumps(out, indent=2, sort_keys=False) + '\n')
+    assert all(v["passed"] for v in out.values())
+    (D / "proofs171.json").write_text(json.dumps(out, indent=2, sort_keys=False) + "\n")
     print(json.dumps(out, indent=2))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

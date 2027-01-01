@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Origin165 R04 probe: measure live Ryzen 9 5900X L1/L3 cache-velocity for w8/w16/w32
 and RTX 3070 GPU stacked M=8 SAM einsum roofline."""
+
 import json
 import os
 import subprocess
@@ -16,16 +17,24 @@ GPY = "/home/cosmosapjw/quantum/research/quartz_origin159_gpu_env_20261207/bin/p
 
 def main():
     E.protocol_log("lifetime")
-    E.bind_binary(E.BINARY164, E.BINARY164_SHA, kernel="transposed",
-                  extra_env={"QUARTZ164_V5": "1", "QUARTZ162_TIE": "eb"})
+    E.bind_binary(
+        E.BINARY164,
+        E.BINARY164_SHA,
+        kernel="transposed",
+        extra_env={"QUARTZ164_V5": "1", "QUARTZ162_TIE": "eb"},
+    )
     nat = E.Native(E.RUN / "theory165" / "probe_hw_r04.jsonl")
     # Compare w8, w16, w32 eval speed on go9_cn and gomoku7 using existing read-only Origin164 compact checkpoints
     cpu_speed = {}
     try:
         for lane in ("gomoku7", "go9_cn", "gomoku15_omok"):
             m_paths = {
-                "w8": E.RUN164 / "models164/impact_students/repaired_evb_w8" / f"{lane}.bin",
-                "w16": E.RUN164 / "models164/impact_students/repaired_evb_w16" / f"{lane}.bin",
+                "w8": E.RUN164
+                / "models164/impact_students/repaired_evb_w8"
+                / f"{lane}.bin",
+                "w16": E.RUN164
+                / "models164/impact_students/repaired_evb_w16"
+                / f"{lane}.bin",
                 "w32": E.repaired164_model(lane),
             }
             openings = E.read(E.OUT159 / "data" / lane / "play.json")[:8]
@@ -44,10 +53,18 @@ def main():
                     ns_list.append(int(r["cpu_used_at_stop_ns"]))
                     nat.forget()
                 med_ms = float(np.median(ns_list)) / 1e6
-                lane_rec[tag] = dict(median_cpu_ms_N128=med_ms, sims_per_cpu_s=128.0 / (med_ms / 1e3))
+                lane_rec[tag] = dict(
+                    median_cpu_ms_N128=med_ms, sims_per_cpu_s=128.0 / (med_ms / 1e3)
+                )
             if "w32" in lane_rec and "w8" in lane_rec and "w16" in lane_rec:
-                lane_rec["speedup_w8_vs_w32"] = lane_rec["w32"]["median_cpu_ms_N128"] / lane_rec["w8"]["median_cpu_ms_N128"]
-                lane_rec["speedup_w16_vs_w32"] = lane_rec["w32"]["median_cpu_ms_N128"] / lane_rec["w16"]["median_cpu_ms_N128"]
+                lane_rec["speedup_w8_vs_w32"] = (
+                    lane_rec["w32"]["median_cpu_ms_N128"]
+                    / lane_rec["w8"]["median_cpu_ms_N128"]
+                )
+                lane_rec["speedup_w16_vs_w32"] = (
+                    lane_rec["w32"]["median_cpu_ms_N128"]
+                    / lane_rec["w16"]["median_cpu_ms_N128"]
+                )
             cpu_speed[lane] = lane_rec
     finally:
         nat.close()

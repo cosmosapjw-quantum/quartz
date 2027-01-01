@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Independent verifier for Origin166 C06 (Experiment D)."""
+
 import json
 from pathlib import Path
 

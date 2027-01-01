@@ -1,4 +1,5 @@
 """C01: Fault-injection negative tests for tools/quartz174/verify.py plus preserved Origin173 red test."""
+
 from pathlib import Path
 import copy
 import hashlib
@@ -12,7 +13,9 @@ W = Path(__file__).resolve().parents[1]
 SPEC = W / "docs/production/PRODUCTION_GATES_SPEC.json"
 VERIFY_PY = W / "tools/quartz174/verify.py"
 PROBE_PY = W / "docs/production/origin174/probe_server.py"
-Q173_BIN = Path("/home/cosmosapjw/quantum/research/quartz_origin173_prod_release_20261214_run/target/release/mcts_demo")
+Q173_BIN = Path(
+    "/home/cosmosapjw/quantum/research/quartz_origin173_prod_release_20261214_run/target/release/mcts_demo"
+)
 
 REQUIRED_LANES = (
     "tictactoe",
@@ -45,17 +48,19 @@ def make_valid_fixture(tmp_path: Path):
     rows = []
     for lane in REQUIRED_LANES:
         for swap in (False, True):
-            rows.append({
-                "suite": "suite_primary",
-                "lane": lane,
-                "pair": 0,
-                "swap": swap,
-                "terminal": True,
-                "outcome_category": "win" if not swap else "draw",
-                "result_a": 1.0 if not swap else 0.0,
-                "evaluator_sha256_a": ev_sha,
-                "evaluator_sha256_b": ev_sha,
-            })
+            rows.append(
+                {
+                    "suite": "suite_primary",
+                    "lane": lane,
+                    "pair": 0,
+                    "swap": swap,
+                    "terminal": True,
+                    "outcome_category": "win" if not swap else "draw",
+                    "result_a": 1.0 if not swap else 0.0,
+                    "evaluator_sha256_a": ev_sha,
+                    "evaluator_sha256_b": ev_sha,
+                }
+            )
     pairs_f.write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
 
     # Populate all 51 clauses with passing values matching spec operators
@@ -89,7 +94,14 @@ def make_valid_fixture(tmp_path: Path):
             "binary_sha256": bin_sha,
             "suites": {
                 k: {"passed": 10, "failed": 0}
-                for k in ("rust_origin174", "rust_release", "rust_idea_foundry", "pytest_origin174", "pytest_audit", "pytest_full")
+                for k in (
+                    "rust_origin174",
+                    "rust_release",
+                    "rust_idea_foundry",
+                    "pytest_origin174",
+                    "pytest_audit",
+                    "pytest_full",
+                )
             },
         },
         "arena_receipt": {
@@ -120,8 +132,18 @@ def run_cli(manifest: dict, raw_dir: Path, tmp_path: Path, name: str = "manifest
     mp = tmp_path / name
     mp.write_text(json.dumps(manifest), encoding="utf-8")
     return subprocess.run(
-        [sys.executable, "-B", str(VERIFY_PY), str(mp), str(raw_dir), "--spec", str(SPEC)],
-        capture_output=True, text=True, check=False,
+        [
+            sys.executable,
+            "-B",
+            str(VERIFY_PY),
+            str(mp),
+            str(raw_dir),
+            "--spec",
+            str(SPEC),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
     )
 
 
@@ -153,32 +175,52 @@ def test_c01_rejects_deliberate_faults(tmp_path, fault_id, expected_tag):
     if fault_id == "corrupted_sha":
         (raw / "model.pt").write_bytes(b"tampered-weights")
     elif fault_id == "nan_value":
-        m["gate_observations"]["clauses"]["G_PROD_02.plastic_ctm_us_per_tick_max"] = float("nan")
+        m["gate_observations"]["clauses"]["G_PROD_02.plastic_ctm_us_per_tick_max"] = (
+            float("nan")
+        )
     elif fault_id == "empty_lane":
-        lines = [json.loads(l) for l in (raw / "arena_pairs.jsonl").read_text().splitlines() if l.strip()]
+        lines = [
+            json.loads(l)
+            for l in (raw / "arena_pairs.jsonl").read_text().splitlines()
+            if l.strip()
+        ]
         kept = [r for r in lines if r["lane"] != "go9_cn"]
-        (raw / "arena_pairs.jsonl").write_text("\n".join(json.dumps(r) for r in kept) + "\n")
+        (raw / "arena_pairs.jsonl").write_text(
+            "\n".join(json.dumps(r) for r in kept) + "\n"
+        )
         m["file_hashes"]["arena_pairs.jsonl"] = sha(raw / "arena_pairs.jsonl")
     elif fault_id == "deleted_gate":
-        del m["gate_observations"]["clauses"]["G_PROD_06.rapfi_freestyle_and_fair_score_min"]
+        del m["gate_observations"]["clauses"][
+            "G_PROD_06.rapfi_freestyle_and_fair_score_min"
+        ]
     elif fault_id == "stale_binary":
         m["arena_receipt"]["binary_sha256"] = "0" * 64
     elif fault_id == "zero_tests":
         m["test_receipt"]["suites"]["rust_origin174"]["passed"] = 0
     elif fault_id == "broken_pair":
-        lines = [json.loads(l) for l in (raw / "arena_pairs.jsonl").read_text().splitlines() if l.strip()]
+        lines = [
+            json.loads(l)
+            for l in (raw / "arena_pairs.jsonl").read_text().splitlines()
+            if l.strip()
+        ]
         lines.pop()  # drop one color-swapped leg
-        (raw / "arena_pairs.jsonl").write_text("\n".join(json.dumps(r) for r in lines) + "\n")
+        (raw / "arena_pairs.jsonl").write_text(
+            "\n".join(json.dumps(r) for r in lines) + "\n"
+        )
         m["file_hashes"]["arena_pairs.jsonl"] = sha(raw / "arena_pairs.jsonl")
     elif fault_id == "spoofed_eval":
-        m["arena_receipt"]["evaluators"]["suite_primary"]["arm_b_loaded_sha256"] = "f" * 64
+        m["arena_receipt"]["evaluators"]["suite_primary"]["arm_b_loaded_sha256"] = (
+            "f" * 64
+        )
     elif fault_id == "unconverged_audit":
         m["audit_receipt"]["p1_unresolved"] = 1
 
     r = run_cli(m, raw, tmp_path, f"manifest_{fault_id}.json")
     assert r.returncode != 0, f"Fault {fault_id} unexpectedly passed!"
     data = json.loads(r.stdout)
-    assert any(expected_tag in e for e in data["errors"]), f"Expected {expected_tag} in {data['errors']}"
+    assert any(expected_tag in e for e in data["errors"]), (
+        f"Expected {expected_tag} in {data['errors']}"
+    )
 
 
 def test_c01_preserves_origin173_p0_01_red_reproduction():
@@ -187,7 +229,11 @@ def test_c01_preserves_origin173_p0_01_red_reproduction():
         pytest.skip("Origin173 historical binary absent on this host")
     r = subprocess.run(
         [sys.executable, "-B", str(PROBE_PY), str(Q173_BIN), "--repeat", "5"],
-        capture_output=True, text=True, check=False,
+        capture_output=True,
+        text=True,
+        check=False,
     )
-    assert r.returncode == 1, f"Expected Origin173 red failure, got rc={r.returncode}: {r.stdout}"
+    assert r.returncode == 1, (
+        f"Expected Origin173 red failure, got rc={r.returncode}: {r.stdout}"
+    )
     assert "space-before-colon" in r.stdout and "'0': 5" in r.stdout

@@ -9,6 +9,7 @@
    (game clusters drawn by index lists), to bound Monte-Carlo error of the reported interval.
 Writes REVIEW159.json with every comparison and the largest absolute discrepancy.
 """
+
 import gzip
 import json
 from pathlib import Path
@@ -27,7 +28,9 @@ def family(lane):
         return "gomoku"
     if lane.startswith("go"):
         return "go"
-    return {"tictactoe": "tictactoe", "gravity_connect4": "connect4", "hex5": "hex"}[lane]
+    return {"tictactoe": "tictactoe", "gravity_connect4": "connect4", "hex5": "hex"}[
+        lane
+    ]
 
 
 def lane_arrays(lane):
@@ -51,7 +54,9 @@ def main():
             for lane in lanes:
                 meta, regret, idx = lane_arrays(lane)
                 j = meta["budgets"].index(n)
-                d = regret[idx[(w, "F")], j, :].mean(0) - regret[idx[(32, "F")], j, :].mean(0)
+                d = regret[idx[(w, "F")], j, :].mean(0) - regret[
+                    idx[(32, "F")], j, :
+                ].mean(0)
                 fam.setdefault(family(lane), []).append(float(d.mean()))
                 games = np.asarray(meta["games"])
                 ids = np.unique(games)
@@ -65,9 +70,26 @@ def main():
             point = float(np.mean([np.mean(v) for v in fam.values()]))
             boot = np.mean([np.mean(v, axis=0) for v in fam_boot.values()], axis=0)
             reported = analysis["M1_equal_iterations_vs_w32_student"][f"w{w}"][str(n)]
-            rows.append(dict(width=w, n=n, recomputed=point, reported=reported["value"], abs_diff=abs(point - reported["value"])))
-            boot_rows.append(dict(width=w, n=n, recomputed_ci95=[float(np.percentile(boot, 2.5)), float(np.percentile(boot, 97.5))],
-                                  reported_ci95=reported["ci95"]))
+            rows.append(
+                dict(
+                    width=w,
+                    n=n,
+                    recomputed=point,
+                    reported=reported["value"],
+                    abs_diff=abs(point - reported["value"]),
+                )
+            )
+            boot_rows.append(
+                dict(
+                    width=w,
+                    n=n,
+                    recomputed_ci95=[
+                        float(np.percentile(boot, 2.5)),
+                        float(np.percentile(boot, 97.5)),
+                    ],
+                    reported_ci95=reported["ci95"],
+                )
+            )
     games = []
     if analysis.get("games"):
         records = {}
@@ -76,23 +98,54 @@ def main():
                 v = json.load(s)
             for r in v["records"]:
                 if r["status"] == "completed":
-                    records.setdefault((r["candidate"], r["baseline"]), {}).setdefault(v["lane"], []).append((1 + r["candidate_outcome"]) / 2)
+                    records.setdefault((r["candidate"], r["baseline"]), {}).setdefault(
+                        v["lane"], []
+                    ).append((1 + r["candidate_outcome"]) / 2)
         for (cand, base), by_lane in sorted(records.items()):
             fam = {}
             for lane, xs in by_lane.items():
                 fam.setdefault(family(lane), []).append(float(np.mean(xs)))
             point = float(np.mean([np.mean(v) for v in fam.values()]))
             reported = analysis["games"][f"{cand}_vs_{base}"]["score"]
-            games.append(dict(pairing=f"{cand}_vs_{base}", recomputed=point, reported=reported, abs_diff=abs(point - reported)))
+            games.append(
+                dict(
+                    pairing=f"{cand}_vs_{base}",
+                    recomputed=point,
+                    reported=reported,
+                    abs_diff=abs(point - reported),
+                )
+            )
     worst = max([r["abs_diff"] for r in rows] + [g["abs_diff"] for g in games])
-    ci_gap = max(max(abs(a - b) for a, b in zip(r["recomputed_ci95"], r["reported_ci95"])) for r in boot_rows)
-    value = dict(schema="origin159_independent_recomputation/v1", m1=rows, m1_bootstrap=boot_rows, games=games,
-                 max_point_discrepancy=worst, max_interval_endpoint_gap=ci_gap,
-                 verdict=("points agree" if worst < 1e-9 else "POINT DISCREPANCY")
-                         + ("; intervals agree within Monte-Carlo error" if ci_gap < 0.002 else "; interval gap exceeds 0.002"))
+    ci_gap = max(
+        max(abs(a - b) for a, b in zip(r["recomputed_ci95"], r["reported_ci95"]))
+        for r in boot_rows
+    )
+    value = dict(
+        schema="origin159_independent_recomputation/v1",
+        m1=rows,
+        m1_bootstrap=boot_rows,
+        games=games,
+        max_point_discrepancy=worst,
+        max_interval_endpoint_gap=ci_gap,
+        verdict=("points agree" if worst < 1e-9 else "POINT DISCREPANCY")
+        + (
+            "; intervals agree within Monte-Carlo error"
+            if ci_gap < 0.002
+            else "; interval gap exceeds 0.002"
+        ),
+    )
     (RUN / "pending_stage_drafts").mkdir(exist_ok=True)
     (OUT / "REVIEW159.json").write_text(json.dumps(value, indent=1) + "\n")
-    print("REVIEW159", json.dumps(dict(max_point_discrepancy=worst, max_interval_endpoint_gap=ci_gap, verdict=value["verdict"])))
+    print(
+        "REVIEW159",
+        json.dumps(
+            dict(
+                max_point_discrepancy=worst,
+                max_interval_endpoint_gap=ci_gap,
+                verdict=value["verdict"],
+            )
+        ),
+    )
 
 
 if __name__ == "__main__":

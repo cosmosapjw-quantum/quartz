@@ -11,6 +11,7 @@ For every must-block / immediate-win position that occurred in recorded
 games, compare the NN prior mass on the certified move under the three
 encodings.  Pure diagnostic; no engine involved.
 """
+
 import json
 import sys
 from pathlib import Path
@@ -85,7 +86,11 @@ def main():
         feats = []
         for kind, b, p, seq, good in items:
             if name == "history":
-                feats.append(encode_board_with_history(cfg, seq, len(seq) - 1, 1 if p == 1 else 2))
+                feats.append(
+                    encode_board_with_history(
+                        cfg, seq, len(seq) - 1, 1 if p == 1 else 2
+                    )
+                )
             elif name == "rust_all_planes":
                 feats.append(rust_style(b, p))
             else:
@@ -102,8 +107,15 @@ def main():
             a[1] += float(sum(pr[lg.index(x)] for x in good))
             a[2] += len(good) / len(lg)
             a[3] += 1
-        res[name] = {k: {"n": v[3], "top1": round(v[0] / v[3], 3), "mass": round(v[1] / v[3], 3),
-                         "uniform": round(v[2] / v[3], 3)} for k, v in agg.items()}
+        res[name] = {
+            k: {
+                "n": v[3],
+                "top1": round(v[0] / v[3], 3),
+                "mass": round(v[1] / v[3], 3),
+                "uniform": round(v[2] / v[3], 3),
+            }
+            for k, v in agg.items()
+        }
     print(json.dumps({"model": model_id, "positions": len(items), "result": res}))
     side.close()
 

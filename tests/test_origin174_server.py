@@ -1,4 +1,5 @@
 """C02: External-process RFC 8259 JSON boundary & 9-lane canonical state validation tests."""
+
 from pathlib import Path
 import json
 import os
@@ -8,14 +9,18 @@ import sys
 import pytest
 
 W = Path(__file__).resolve().parents[1]
-RUN_BIN = Path(os.environ.get(
-    "QUARTZ174_BIN",
-    "/home/cosmosapjw/quantum/research/quartz_origin174_production_run/target/release/mcts_demo",
-))
+RUN_BIN = Path(
+    os.environ.get(
+        "QUARTZ174_BIN",
+        "/home/cosmosapjw/quantum/research/quartz_origin174_production_run/target/release/mcts_demo",
+    )
+)
 PROBE_PY = W / "docs/production/origin174/probe_server.py"
 
 
-def send_server(lines: list[str], extra_env: dict | None = None) -> tuple[int, list[dict]]:
+def send_server(
+    lines: list[str], extra_env: dict | None = None
+) -> tuple[int, list[dict]]:
     env = dict(os.environ, QUARTZ173_PROD="1")
     if extra_env:
         env.update(extra_env)
@@ -51,17 +56,69 @@ def test_c02_all_9_lanes_rfc8259_whitespace_and_key_reordering():
         # Othello8 via moves history
         '{"cmd" : "move", "game" : "othello8", "moves" : [19], "iters" : 4, "controller_mode" : "quartz_prod"}',
         # Gravity Connect4 with valid non-floating board
-        json.dumps({"cmd": "move", "game": "gravity_connect4", "board": [1] + [0] * 41, "player": -1, "iters": 4, "controller_mode": "quartz_prod"}).replace(":", " : "),
+        json.dumps(
+            {
+                "cmd": "move",
+                "game": "gravity_connect4",
+                "board": [1] + [0] * 41,
+                "player": -1,
+                "iters": 4,
+                "controller_mode": "quartz_prod",
+            }
+        ).replace(":", " : "),
         # Hex5 with non-empty board
-        json.dumps({"cmd": "move", "game": "hex5", "board": [1] + [0] * 24, "player": -1, "iters": 4, "controller_mode": "quartz_prod"}).replace(":", " : "),
+        json.dumps(
+            {
+                "cmd": "move",
+                "game": "hex5",
+                "board": [1] + [0] * 24,
+                "player": -1,
+                "iters": 4,
+                "controller_mode": "quartz_prod",
+            }
+        ).replace(":", " : "),
         # Chess with explicit FEN + move history
         '{"cmd" : "move", "game" : "chess", "fen" : "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1", "moves" : ["e7e5"], "iters" : 4, "controller_mode" : "quartz_prod"}',
         # Gomoku7 with non-empty board
-        json.dumps({"cmd": "move", "game": "gomoku7", "board": [0] * 24 + [1] + [0] * 24, "player": -1, "iters": 4, "controller_mode": "quartz_prod"}).replace(":", " : "),
+        json.dumps(
+            {
+                "cmd": "move",
+                "game": "gomoku7",
+                "board": [0] * 24 + [1] + [0] * 24,
+                "player": -1,
+                "iters": 4,
+                "controller_mode": "quartz_prod",
+            }
+        ).replace(":", " : "),
         # Gomoku15 Omok forced block at 114
-        json.dumps({"cmd": "move", "game": "gomoku15_omok", "board": [1 if i in (0, 2, 4, 109) else (-1 if i in (110, 111, 112, 113) else 0) for i in range(225)], "player": 1, "iters": 8, "controller_mode": "quartz_prod"}).replace(":", " : "),
+        json.dumps(
+            {
+                "cmd": "move",
+                "game": "gomoku15_omok",
+                "board": [
+                    1
+                    if i in (0, 2, 4, 109)
+                    else (-1 if i in (110, 111, 112, 113) else 0)
+                    for i in range(225)
+                ],
+                "player": 1,
+                "iters": 8,
+                "controller_mode": "quartz_prod",
+            }
+        ).replace(":", " : "),
         # Go9 CN with explicit komi & passes=0
-        json.dumps({"cmd": "move", "game": "go9_cn", "board": [0] * 81, "player": 1, "komi": 7.5, "passes": 0, "iters": 4, "controller_mode": "quartz_prod"}).replace(":", " : "),
+        json.dumps(
+            {
+                "cmd": "move",
+                "game": "go9_cn",
+                "board": [0] * 81,
+                "player": 1,
+                "komi": 7.5,
+                "passes": 0,
+                "iters": 4,
+                "controller_mode": "quartz_prod",
+            }
+        ).replace(":", " : "),
     ]
     rc, resps = send_server(reqs)
     assert rc == 0 and len(resps) == 9, (rc, resps)
@@ -88,15 +145,40 @@ def test_c02_malformed_inputs_rejected_and_server_recovers():
         # 6. Already terminal TicTacToe board (X won top row)
         '{"cmd":"move","game":"tictactoe","board":[1,1,1,-1,-1,0,0,0,0],"player":-1,"iters":4}',
         # 7. Floating Connect4 piece (row 1 occupied above empty row 0)
-        json.dumps({"cmd": "move", "game": "gravity_connect4", "board": [0] * 7 + [1] + [0] * 34, "player": -1, "iters": 4}),
+        json.dumps(
+            {
+                "cmd": "move",
+                "game": "gravity_connect4",
+                "board": [0] * 7 + [1] + [0] * 34,
+                "player": -1,
+                "iters": 4,
+            }
+        ),
         # 8. Invalid Chess FEN (must NOT silently fall back to starting position!)
         '{"cmd":"move","game":"chess","fen":"not-a-valid-fen","iters":4}',
         # 9. Renju + fair_opening conflict
         '{"cmd":"move","game":"gomoku15_renju","fair_opening":true,"iters":4}',
         # 10. Othello raw board without moves rejected explicitly
-        json.dumps({"cmd": "move", "game": "othello6", "board": [0] * 36, "player": 1, "iters": 4}),
+        json.dumps(
+            {
+                "cmd": "move",
+                "game": "othello6",
+                "board": [0] * 36,
+                "player": 1,
+                "iters": 4,
+            }
+        ),
         # 11. Go terminal double pass rejected
-        json.dumps({"cmd": "move", "game": "go9_cn", "board": [0] * 81, "player": 1, "passes": 2, "iters": 4}),
+        json.dumps(
+            {
+                "cmd": "move",
+                "game": "go9_cn",
+                "board": [0] * 81,
+                "player": 1,
+                "passes": 2,
+                "iters": 4,
+            }
+        ),
         # 12. Recovery check: valid move on the SAME server process succeeds immediately!
         '{"cmd" : "move", "game" : "tictactoe", "board" : [1, 1, 0, -1, -1, 0, 0, 0, 0], "player" : 1, "controller_mode" : "quartz_prod", "iters" : 4}',
     ]

@@ -282,7 +282,9 @@ class TreeMCTS:
                     .to(self.device)
                 )
                 logits, val = self.model(x)
-                logits_np = logits.squeeze(0).cpu().numpy().astype(np.float64, copy=False)
+                logits_np = (
+                    logits.squeeze(0).cpu().numpy().astype(np.float64, copy=False)
+                )
                 n2 = min(self.board_size**2, self.n_actions)
                 legal_idx = [i for i in range(n2) if board[i] == 0]
                 if legal_idx:
@@ -292,7 +294,9 @@ class TreeMCTS:
                     probs = np.zeros(self.n_actions, dtype=np.float32)
                     probs[legal_idx] = (exp_l / np.sum(exp_l)).astype(np.float32)
                 else:
-                    probs = torch_module.softmax(logits, dim=-1).squeeze(0).cpu().numpy()
+                    probs = (
+                        torch_module.softmax(logits, dim=-1).squeeze(0).cpu().numpy()
+                    )
                 return probs, val.item()
         probs = np.ones(self.n_actions, dtype=np.float32)
         n2 = self.board_size**2
@@ -771,7 +775,11 @@ def arena_3agent(
     curr_r = glicko.ratings.get("current", Glicko2Rating(mu=0.0))
     best_r = glicko.ratings.get("best", Glicko2Rating(mu=0.0))
     h2h_stats = paired_or_trinomial_score_stats(
-        head_to_head[0], head_to_head[1], head_to_head[2], confidence=0.95, threshold=0.5
+        head_to_head[0],
+        head_to_head[1],
+        head_to_head[2],
+        confidence=0.95,
+        threshold=0.5,
     )
     promoted = bool(
         curr_r.mu > best_r.mu

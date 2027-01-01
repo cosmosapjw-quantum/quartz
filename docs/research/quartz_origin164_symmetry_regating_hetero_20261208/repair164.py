@@ -11,6 +11,7 @@ Subcommands:
   stage2     (GPU, C04) Train 8x3=24 width-32 R2 models on colour-flipped + twin-masked regen targets.
   select_cal (CPU, C04) Select R2 winner strictly on cal 0..127 (zero test access) -> RUN/models164/repaired/.
 """
+
 import argparse
 import concurrent.futures
 import gzip
@@ -41,10 +42,9 @@ NAMES = ("w1", "b1", "wp", "bp", "wv", "bv")
 
 
 def load_train_rows(lane):
-    return (
-        json.load(gzip.open(E.OUT159 / "data" / lane / "train.rows.json.gz", "rt"))
-        + json.load(gzip.open(E.OUT160 / "data" / lane / "train2.rows.json.gz", "rt"))
-    )
+    return json.load(
+        gzip.open(E.OUT159 / "data" / lane / "train.rows.json.gz", "rt")
+    ) + json.load(gzip.open(E.OUT160 / "data" / lane / "train2.rows.json.gz", "rt"))
 
 
 def actions_of(lane):
@@ -56,7 +56,9 @@ def actions_of(lane):
 def pad_cols(a, width, fill):
     if a.shape[1] >= width:
         return a
-    return np.concatenate([a, np.full((a.shape[0], width - a.shape[1]), fill, dtype=a.dtype)], axis=1)
+    return np.concatenate(
+        [a, np.full((a.shape[0], width - a.shape[1]), fill, dtype=a.dtype)], axis=1
+    )
 
 
 def load_sparse_npz(path, lo=0, hi=None):
@@ -90,7 +92,9 @@ def concat_sparse(parts):
     return out
 
 
-def make_flipped_dataset(lane, data, meta_rows, stage1_weights=False, mean_p_override=None):
+def make_flipped_dataset(
+    lane, data, meta_rows, stage1_weights=False, mean_p_override=None
+):
     n = data["x"].shape[0]
     assert len(meta_rows) == n
     x_flip, _, _ = compute_flipped_x(lane, data["x"], meta_rows)
@@ -119,7 +123,9 @@ def make_flipped_dataset(lane, data, meta_rows, stage1_weights=False, mean_p_ove
     if lane in ("gomoku15_omok", "gomoku15_renju"):
         for i in range(n):
             if parity[i] == 1:
-                keep, nf = swapped_forbidden_mask(lane, legal[i], meta_rows[i]["history"])
+                keep, nf = swapped_forbidden_mask(
+                    lane, legal[i], meta_rows[i]["history"]
+                )
                 if nf > 0:
                     drop = ok[i] & (~keep)
                     if drop.any():
@@ -166,16 +172,28 @@ def train_lane_gpu(lane, tr_ds, es_ds, out_dir, prefix, device):
     torch.backends.cudnn.allow_tf32 = False
     actions = actions_of(lane)
     m = len(SEEDS)
-    shapes = dict(w1=(WIDTH, 256), b1=(WIDTH,), wp=(actions, WIDTH), bp=(actions,), wv=(WIDTH,), bv=())
+    shapes = dict(
+        w1=(WIDTH, 256),
+        b1=(WIDTH,),
+        wp=(actions, WIDTH),
+        bp=(actions,),
+        wv=(WIDTH,),
+        bv=(),
+    )
     fans = dict(w1=256, b1=256, wp=WIDTH, bp=WIDTH, wv=WIDTH, bv=WIDTH)
     stacked = {k: [] for k in NAMES}
     for sd in SEEDS:
         g = torch.Generator().manual_seed(int(sd) * 1009 + WIDTH)
         for k in NAMES:
             bound = 1.0 / math.sqrt(fans[k])
-            val = (torch.rand(shapes[k], generator=g, dtype=torch.float64) * 2.0 - 1.0) * bound
+            val = (
+                torch.rand(shapes[k], generator=g, dtype=torch.float64) * 2.0 - 1.0
+            ) * bound
             stacked[k].append(val)
-    params = {k: torch.stack(v).to(device=device, dtype=torch.float32).requires_grad_(True) for k, v in stacked.items()}
+    params = {
+        k: torch.stack(v).to(device=device, dtype=torch.float32).requires_grad_(True)
+        for k, v in stacked.items()
+    }
 
     def to_split(ds):
         legal = torch.tensor(ds["legal"], device=device, dtype=torch.long)
@@ -203,7 +221,9 @@ def train_lane_gpu(lane, tr_ds, es_ds, out_dir, prefix, device):
     def eval_split(p, sp):
         with torch.no_grad():
             logits, val = fwd(p, sp["x"].expand(m, -1, -1))
-            g = logits.gather(-1, sp["legal_s"].expand(m, -1, -1)).masked_fill(~sp["ok"][None], NEG)
+            g = logits.gather(-1, sp["legal_s"].expand(m, -1, -1)).masked_fill(
+                ~sp["ok"][None], NEG
+            )
             lp = torch.log_softmax(g, -1)
             ce = -(sp["P"][None] * lp).sum(-1).mean(1)
             mse = ((val - sp["V"][None]) ** 2).mean(1)
@@ -211,10 +231,19 @@ def train_lane_gpu(lane, tr_ds, es_ds, out_dir, prefix, device):
             m1_mask = (sp["parity"] == 1).float()
             v0 = (val * m0_mask[None]).sum(1) / m0_mask.sum().clamp_min(1.0)
             v1 = (val * m1_mask[None]).sum(1) / m1_mask.sum().clamp_min(1.0)
-            side = LAMBDA_SIDE * (v0 ** 2 + v1 ** 2)
+            side = LAMBDA_SIDE * (v0**2 + v1**2)
             top_slot = g.argmax(-1)
-            top_act = sp["legal_s"].expand(m, -1, -1).gather(-1, top_slot.unsqueeze(-1)).squeeze(-1)
-            pass_share = (top_act == (actions - 1)).float().mean(1) if E.family(lane) == "go" else torch.zeros(m, device=device)
+            top_act = (
+                sp["legal_s"]
+                .expand(m, -1, -1)
+                .gather(-1, top_slot.unsqueeze(-1))
+                .squeeze(-1)
+            )
+            pass_share = (
+                (top_act == (actions - 1)).float().mean(1)
+                if E.family(lane) == "go"
+                else torch.zeros(m, device=device)
+            )
             return dict(
                 loss=(ce + mse + side).double(),
                 ce=ce.double(),
@@ -228,7 +257,9 @@ def train_lane_gpu(lane, tr_ds, es_ds, out_dir, prefix, device):
     n_tr = tr["n"]
     steps_per_ep = math.ceil(n_tr / BATCH)
     total_steps = EPOCHS * steps_per_ep
-    gens = [torch.Generator().manual_seed(int(sd) * 7919 + WIDTH * 31 + 5) for sd in SEEDS]
+    gens = [
+        torch.Generator().manual_seed(int(sd) * 7919 + WIDTH * 31 + 5) for sd in SEEDS
+    ]
 
     ev_start = torch.cuda.Event(enable_timing=True)
     ev_end = torch.cuda.Event(enable_timing=True)
@@ -239,9 +270,11 @@ def train_lane_gpu(lane, tr_ds, es_ds, out_dir, prefix, device):
     best = None
     step = 0
     for ep in range(1, EPOCHS + 1):
-        perms = torch.stack([torch.randperm(n_tr, generator=g) for g in gens]).to(device)
+        perms = torch.stack([torch.randperm(n_tr, generator=g) for g in gens]).to(
+            device
+        )
         for k in range(steps_per_ep):
-            idx = perms[:, k * BATCH:(k + 1) * BATCH]
+            idx = perms[:, k * BATCH : (k + 1) * BATCH]
             logits, val = fwd(params, tr["x"][idx])
             ok = tr["ok"][idx]
             g = logits.gather(-1, tr["legal_s"][idx]).masked_fill(~ok, NEG)
@@ -253,7 +286,7 @@ def train_lane_gpu(lane, tr_ds, es_ds, out_dir, prefix, device):
             m1 = (par == 1).float()
             v0 = (val * m0).sum(1) / m0.sum(1).clamp_min(1.0)
             v1 = (val * m1).sum(1) / m1.sum(1).clamp_min(1.0)
-            loss = ce + mse + LAMBDA_SIDE * (v0 ** 2 + v1 ** 2)
+            loss = ce + mse + LAMBDA_SIDE * (v0**2 + v1**2)
             lr_now = LR * 0.5 * (1.0 + math.cos(math.pi * step / total_steps))
             for pg in opt.param_groups:
                 pg["lr"] = lr_now
@@ -273,10 +306,14 @@ def train_lane_gpu(lane, tr_ds, es_ds, out_dir, prefix, device):
             else:
                 better = em["loss"] < best["loss"]
                 best["loss"] = torch.where(better, em["loss"], best["loss"])
-                best["epoch"] = torch.where(better, torch.full_like(best["epoch"], ep), best["epoch"])
+                best["epoch"] = torch.where(
+                    better, torch.full_like(best["epoch"], ep), best["epoch"]
+                )
                 for k, v in cur.items():
                     sh = (m,) + (1,) * (v.dim() - 1)
-                    best["params"][k] = torch.where(better.view(sh), v, best["params"][k])
+                    best["params"][k] = torch.where(
+                        better.view(sh), v, best["params"][k]
+                    )
 
     ev_end.record()
     torch.cuda.synchronize()
@@ -298,8 +335,15 @@ def train_lane_gpu(lane, tr_ds, es_ds, out_dir, prefix, device):
         )
         for k, t in take.items():
             assert torch.isfinite(t).all(), (lane, name, k)
-        raw = b"QZ139MLP" + struct.pack("<III", 256, WIDTH, actions) + b"".join(
-            np.ascontiguousarray(take[k].detach().cpu().numpy().astype("<f4")).tobytes() for k in NAMES
+        raw = (
+            b"QZ139MLP"
+            + struct.pack("<III", 256, WIDTH, actions)
+            + b"".join(
+                np.ascontiguousarray(
+                    take[k].detach().cpu().numpy().astype("<f4")
+                ).tobytes()
+                for k in NAMES
+            )
         )
         p = out_dir / f"{name}.bin"
         p.write_bytes(raw)
@@ -334,35 +378,61 @@ def cmd_stage1():
     assert torch.cuda.is_available(), "CUDA required for stage1"
     device = torch.device("cuda:0")
     out_root = E.RUN / "models164" / "stage1"
-    summary = dict(schema="origin164_stage1_gpu/v1", device=torch.cuda.get_device_name(0), lanes={},
-                   gpu_seconds_total=0.0, cpu_seconds_total=0.0, producer_sha256=E.sha(__file__))
+    summary = dict(
+        schema="origin164_stage1_gpu/v1",
+        device=torch.cuda.get_device_name(0),
+        lanes={},
+        gpu_seconds_total=0.0,
+        cpu_seconds_total=0.0,
+        producer_sha256=E.sha(__file__),
+    )
     t0 = time.perf_counter()
     for lane in E.REPAIR8_164:
-        tr_raw = concat_sparse([
-            load_sparse_npz(E.OUT159 / "data" / lane / "train.npz"),
-            load_sparse_npz(E.OUT160 / "data" / lane / "train2.npz"),
-        ])
+        tr_raw = concat_sparse(
+            [
+                load_sparse_npz(E.OUT159 / "data" / lane / "train.npz"),
+                load_sparse_npz(E.OUT160 / "data" / lane / "train2.npz"),
+            ]
+        )
         tr_raw = {k: v[:4096] for k, v in tr_raw.items()}
         tr_meta = load_train_rows(lane)[:4096]
         es_raw = load_sparse_npz(E.OUT159 / "data" / lane / "calibration.npz", 128, 256)
-        es_meta = json.load(gzip.open(E.OUT159 / "data" / lane / "calibration.rows.json.gz", "rt"))[128:256]
-        tr_ds, mean_p, masked_tr = make_flipped_dataset(lane, tr_raw, tr_meta, stage1_weights=True)
-        es_ds, _, masked_es = make_flipped_dataset(lane, es_raw, es_meta, stage1_weights=False, mean_p_override=mean_p)
+        es_meta = json.load(
+            gzip.open(E.OUT159 / "data" / lane / "calibration.rows.json.gz", "rt")
+        )[128:256]
+        tr_ds, mean_p, masked_tr = make_flipped_dataset(
+            lane, tr_raw, tr_meta, stage1_weights=True
+        )
+        es_ds, _, masked_es = make_flipped_dataset(
+            lane, es_raw, es_meta, stage1_weights=False, mean_p_override=mean_p
+        )
         res = train_lane_gpu(lane, tr_ds, es_ds, out_root / lane, "R1", device)
         res["train_v_parity_means"] = list(mean_p)
         res["twin_masked_rows"] = dict(train=masked_tr, cal_es=masked_es)
-        shutil.copyfile(out_root / lane / f"{res['best_model']}.bin", out_root / lane / "R1_teacher.bin")
+        shutil.copyfile(
+            out_root / lane / f"{res['best_model']}.bin",
+            out_root / lane / "R1_teacher.bin",
+        )
         res["teacher_sha256"] = E.sha(out_root / lane / "R1_teacher.bin")
         summary["lanes"][lane] = res
         summary["gpu_seconds_total"] += res["gpu_seconds"]
         summary["cpu_seconds_total"] += res["cpu_seconds"]
         bm = res["models"][res["best_model"]]
-        print(f"STAGE1_164 {lane}: best={res['best_model']} ep={bm['best_epoch']} loss={bm['es_loss']:.4f} "
-              f"v=({bm['es_v_mean_p0']:+.3f},{bm['es_v_mean_p1']:+.3f}) masked={masked_tr} "
-              f"gpu={res['gpu_seconds']:.2f}s", flush=True)
+        print(
+            f"STAGE1_164 {lane}: best={res['best_model']} ep={bm['best_epoch']} loss={bm['es_loss']:.4f} "
+            f"v=({bm['es_v_mean_p0']:+.3f},{bm['es_v_mean_p1']:+.3f}) masked={masked_tr} "
+            f"gpu={res['gpu_seconds']:.2f}s",
+            flush=True,
+        )
     summary["wall_seconds"] = time.perf_counter() - t0
     E.write(out_root / "STAGE1_SUMMARY164.json", summary)
-    print("STAGE1_164_DONE", round(summary["gpu_seconds_total"], 2), "GPU-s", round(summary["wall_seconds"], 1), "wall-s")
+    print(
+        "STAGE1_164_DONE",
+        round(summary["gpu_seconds_total"], 2),
+        "GPU-s",
+        round(summary["wall_seconds"], 1),
+        "wall-s",
+    )
 
 
 def regen_lane(lane):
@@ -373,18 +443,26 @@ def regen_lane(lane):
     out_dir.mkdir(parents=True, exist_ok=True)
     E.protocol_log("lifetime")
     b164_sha = E.read(E.RUN / "native164" / "BUILD164.json")["sha256"]
-    E.bind_binary(E.BINARY164, b164_sha, kernel="transposed",
-                  extra_env={"QUARTZ161_V2": "1", "QUARTZ163_TT_REUSE": "1"})
+    E.bind_binary(
+        E.BINARY164,
+        b164_sha,
+        kernel="transposed",
+        extra_env={"QUARTZ161_V2": "1", "QUARTZ163_TT_REUSE": "1"},
+    )
     teacher = str(E.RUN / "models164" / "stage1" / lane / "R1_teacher.bin")
-    tr_raw = concat_sparse([
-        load_sparse_npz(E.OUT159 / "data" / lane / "train.npz"),
-        load_sparse_npz(E.OUT160 / "data" / lane / "train2.npz"),
-    ])
+    tr_raw = concat_sparse(
+        [
+            load_sparse_npz(E.OUT159 / "data" / lane / "train.npz"),
+            load_sparse_npz(E.OUT160 / "data" / lane / "train2.npz"),
+        ]
+    )
     tr_x = tr_raw["x"][:4096]
     tr_meta = load_train_rows(lane)[:4096]
     es_raw = load_sparse_npz(E.OUT159 / "data" / lane / "calibration.npz", 128, 256)
     es_x = es_raw["x"]
-    es_meta = json.load(gzip.open(E.OUT159 / "data" / lane / "calibration.rows.json.gz", "rt"))[128:256]
+    es_meta = json.load(
+        gzip.open(E.OUT159 / "data" / lane / "calibration.rows.json.gz", "rt")
+    )[128:256]
 
     def run_split(tag, x_arr, rows):
         native = E.Native(out_dir / f"{tag}.jsonl")
@@ -396,7 +474,9 @@ def regen_lane(lane):
         try:
             for i, row in enumerate(rows):
                 native.open(lane, row["history"], features=False)
-                r = native.fixed(teacher, 512, E.seed("regen164", lane, tag, row["id"]), scores=True)
+                r = native.fixed(
+                    teacher, 512, E.seed("regen164", lane, tag, row["id"]), scores=True
+                )
                 sc = r["root_action_scores"]
                 mids = [s["move_id"] for s in sc]
                 vs = [s["visits"] for s in sc]
@@ -423,8 +503,15 @@ def regen_lane(lane):
             visits[i, :k] = vs
         npz_path = out_dir / f"{tag}.npz"
         tmp = out_dir / f"pending_{tag}.npz"
-        np.savez_compressed(tmp, x=x_arr.astype(np.float32), legal=legal, policy=policy,
-                            visits=visits, value=vals, raw_value=raw_vals)
+        np.savez_compressed(
+            tmp,
+            x=x_arr.astype(np.float32),
+            legal=legal,
+            policy=policy,
+            visits=visits,
+            value=vals,
+            raw_value=raw_vals,
+        )
         tmp.rename(npz_path)
         plys = np.array([len(r["history"]) for r in rows])
         return dict(
@@ -449,21 +536,30 @@ def regen_lane(lane):
         teacher_sha256=E.sha(teacher),
         train=tr_s,
         cal_es=es_s,
-        allin_cpu_ns=(time.process_time_ns() - cpu0) + tr_s["life"]["cpu_ns"] + es_s["life"]["cpu_ns"],
+        allin_cpu_ns=(time.process_time_ns() - cpu0)
+        + tr_s["life"]["cpu_ns"]
+        + es_s["life"]["cpu_ns"],
         producer_sha256=E.sha(__file__),
     )
     E.write(meta_out, rec)
-    print(f"REGEN164 {lane}: fanout={tr_s['fanout_share']:.3f} med_top={tr_s['median_top_visits']:.0f} "
-          f"conc={tr_s['mean_conc_x_uniform']:.1f}x val=({tr_s['val_mean_p0']:+.3f},{tr_s['val_mean_p1']:+.3f})", flush=True)
+    print(
+        f"REGEN164 {lane}: fanout={tr_s['fanout_share']:.3f} med_top={tr_s['median_top_visits']:.0f} "
+        f"conc={tr_s['mean_conc_x_uniform']:.1f}x val=({tr_s['val_mean_p0']:+.3f},{tr_s['val_mean_p1']:+.3f})",
+        flush=True,
+    )
     return rec
 
 
 def cmd_regen(workers):
-    order = sorted(E.REPAIR8_164, key=lambda l: -(3 if "15" in l else (2 if "13" in l else 1)))
+    order = sorted(
+        E.REPAIR8_164, key=lambda l: -(3 if "15" in l else (2 if "13" in l else 1))
+    )
 
     def run():
         ctx = multiprocessing.get_context("spawn")
-        with concurrent.futures.ProcessPoolExecutor(max_workers=workers, mp_context=ctx) as pool:
+        with concurrent.futures.ProcessPoolExecutor(
+            max_workers=workers, mp_context=ctx
+        ) as pool:
             return list(pool.map(regen_lane, order))
 
     recs, cost = E.invocation_cost(run)
@@ -474,8 +570,15 @@ def cmd_regen(workers):
         producer_sha256=E.sha(__file__),
     )
     E.write(E.RUN / "regen164" / "REGEN164_SUMMARY.json", summary)
-    E.write(E.RUN / "cost164" / f"regen-{time.strftime('%Y%m%dT%H%M%S')}.json",
-            dict(schema="origin164_command_cost/v1", command="regen", workers=workers, cost=cost))
+    E.write(
+        E.RUN / "cost164" / f"regen-{time.strftime('%Y%m%dT%H%M%S')}.json",
+        dict(
+            schema="origin164_command_cost/v1",
+            command="regen",
+            workers=workers,
+            cost=cost,
+        ),
+    )
     print("REGEN164_DONE", json.dumps(cost), flush=True)
 
 
@@ -485,16 +588,28 @@ def cmd_stage2():
     assert torch.cuda.is_available(), "CUDA required for stage2"
     device = torch.device("cuda:0")
     out_root = E.RUN / "models164" / "stage2"
-    summary = dict(schema="origin164_stage2_gpu/v1", device=torch.cuda.get_device_name(0), lanes={},
-                   gpu_seconds_total=0.0, cpu_seconds_total=0.0, producer_sha256=E.sha(__file__))
+    summary = dict(
+        schema="origin164_stage2_gpu/v1",
+        device=torch.cuda.get_device_name(0),
+        lanes={},
+        gpu_seconds_total=0.0,
+        cpu_seconds_total=0.0,
+        producer_sha256=E.sha(__file__),
+    )
     t0 = time.perf_counter()
     for lane in E.REPAIR8_164:
         tr_raw = load_sparse_npz(E.RUN / "regen164" / lane / "train.npz")
         tr_meta = load_train_rows(lane)[:4096]
         es_raw = load_sparse_npz(E.RUN / "regen164" / lane / "cal_es.npz")
-        es_meta = json.load(gzip.open(E.OUT159 / "data" / lane / "calibration.rows.json.gz", "rt"))[128:256]
-        tr_ds, mean_p, masked_tr = make_flipped_dataset(lane, tr_raw, tr_meta, stage1_weights=False)
-        es_ds, _, masked_es = make_flipped_dataset(lane, es_raw, es_meta, stage1_weights=False, mean_p_override=mean_p)
+        es_meta = json.load(
+            gzip.open(E.OUT159 / "data" / lane / "calibration.rows.json.gz", "rt")
+        )[128:256]
+        tr_ds, mean_p, masked_tr = make_flipped_dataset(
+            lane, tr_raw, tr_meta, stage1_weights=False
+        )
+        es_ds, _, masked_es = make_flipped_dataset(
+            lane, es_raw, es_meta, stage1_weights=False, mean_p_override=mean_p
+        )
         res = train_lane_gpu(lane, tr_ds, es_ds, out_root / lane, "R2", device)
         res["regen_v_parity_means"] = list(mean_p)
         res["twin_masked_rows"] = dict(train=masked_tr, cal_es=masked_es)
@@ -502,27 +617,53 @@ def cmd_stage2():
         summary["gpu_seconds_total"] += res["gpu_seconds"]
         summary["cpu_seconds_total"] += res["cpu_seconds"]
         bm = res["models"][res["best_model"]]
-        print(f"STAGE2_164 {lane}: best_es={res['best_model']} ep={bm['best_epoch']} loss={bm['es_loss']:.4f} "
-              f"v=({bm['es_v_mean_p0']:+.3f},{bm['es_v_mean_p1']:+.3f}) pass={bm['es_pass_top1']:.3f} "
-              f"gpu={res['gpu_seconds']:.2f}s", flush=True)
+        print(
+            f"STAGE2_164 {lane}: best_es={res['best_model']} ep={bm['best_epoch']} loss={bm['es_loss']:.4f} "
+            f"v=({bm['es_v_mean_p0']:+.3f},{bm['es_v_mean_p1']:+.3f}) pass={bm['es_pass_top1']:.3f} "
+            f"gpu={res['gpu_seconds']:.2f}s",
+            flush=True,
+        )
     summary["wall_seconds"] = time.perf_counter() - t0
     E.write(out_root / "STAGE2_SUMMARY164.json", summary)
-    print("STAGE2_164_DONE", round(summary["gpu_seconds_total"], 2), "GPU-s", round(summary["wall_seconds"], 1), "wall-s")
+    print(
+        "STAGE2_164_DONE",
+        round(summary["gpu_seconds_total"], 2),
+        "GPU-s",
+        round(summary["wall_seconds"], 1),
+        "wall-s",
+    )
 
 
 def select_cal_lane(lane):
     E.protocol_log("lifetime")
     b164_sha = E.read(E.RUN / "native164" / "BUILD164.json")["sha256"]
-    E.bind_binary(E.BINARY164, b164_sha, kernel="transposed",
-                  extra_env={"QUARTZ161_V2": "1", "QUARTZ163_TT_REUSE": "1", "QUARTZ162_TIE": "last"})
-    rows = json.load(gzip.open(E.OUT159 / "data" / lane / "calibration.rows.json.gz", "rt"))[:128]
-    ref = json.load(gzip.open(E.OUT160 / "reference_cal" / f"{lane}.json.gz", "rt"))["records"]
+    E.bind_binary(
+        E.BINARY164,
+        b164_sha,
+        kernel="transposed",
+        extra_env={
+            "QUARTZ161_V2": "1",
+            "QUARTZ163_TT_REUSE": "1",
+            "QUARTZ162_TIE": "last",
+        },
+    )
+    rows = json.load(
+        gzip.open(E.OUT159 / "data" / lane / "calibration.rows.json.gz", "rt")
+    )[:128]
+    ref = json.load(gzip.open(E.OUT160 / "reference_cal" / f"{lane}.json.gz", "rt"))[
+        "records"
+    ]
     assert [r["id"] for r in ref] == [r["id"] for r in rows]
     models = [("frozen", str(E.frozen_model(lane)))]
     for sd in SEEDS:
         name = f"R2_w{WIDTH}_s{sd}"
-        models.append((name, str(E.RUN / "models164" / "stage2" / lane / f"{name}.bin")))
-    stats = {name: dict(reg_hyb=[], reg_last=[], fanout=[], raw_v0=[], raw_v1=[]) for name, _ in models}
+        models.append(
+            (name, str(E.RUN / "models164" / "stage2" / lane / f"{name}.bin"))
+        )
+    stats = {
+        name: dict(reg_hyb=[], reg_last=[], fanout=[], raw_v0=[], raw_v1=[])
+        for name, _ in models
+    }
     native = E.Native(E.RUN / "models164" / "repaired" / "logs" / f"{lane}_sel.jsonl")
     cpu0 = time.process_time_ns()
     try:
@@ -532,7 +673,13 @@ def select_cal_lane(lane):
             par = len(row["history"]) % 2
             native.open(lane, row["history"], features=False)
             for name, mpath in models:
-                r = native.fixed(mpath, 32, E.L.stable_seed("origin161", "frontier161-cal", lane, row["id"], 32))
+                r = native.fixed(
+                    mpath,
+                    32,
+                    E.L.stable_seed(
+                        "origin161", "frontier161-cal", lane, row["id"], 32
+                    ),
+                )
                 rep = r["memory"]["origin162"]["decision"]
                 ov = rep["overridden"]
                 m_last = rep["native"] if ov else rep["last"]
@@ -541,7 +688,9 @@ def select_cal_lane(lane):
                 stats[name]["reg_hyb"].append(proxy["qstar"] - qhat[m_hyb])
                 stats[name]["fanout"].append(1 if rep["top"] <= 1 else 0)
                 rv = float(r["root_evaluation"]["value"])
-                (stats[name]["raw_v0"] if par == 0 else stats[name]["raw_v1"]).append(rv)
+                (stats[name]["raw_v0"] if par == 0 else stats[name]["raw_v1"]).append(
+                    rv
+                )
             native.forget()
     finally:
         life = native.close()
@@ -555,20 +704,34 @@ def select_cal_lane(lane):
             cal_raw_v_p1=float(np.mean(s["raw_v1"])),
         )
     cands = [f"R2_w{WIDTH}_s{sd}" for sd in SEEDS]
-    winner = min(cands, key=lambda k: (round(summary[k]["cal_regret_hybrid_N32"], 6), summary[k]["cal_fanout_N32"]))
+    winner = min(
+        cands,
+        key=lambda k: (
+            round(summary[k]["cal_regret_hybrid_N32"], 6),
+            summary[k]["cal_fanout_N32"],
+        ),
+    )
     src = E.RUN / "models164" / "stage2" / lane / f"{winner}.bin"
     dst = E.RUN / "models164" / "repaired" / f"{lane}.bin"
     dst.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(src, dst)
     ident = E.model_identity(dst)
-    print(f"SELECT_CAL164 {lane}: winner={winner} reg_hyb={summary[winner]['cal_regret_hybrid_N32']:.4f} "
-          f"(frozen={summary['frozen']['cal_regret_hybrid_N32']:.4f}) "
-          f"fanout={summary[winner]['cal_fanout_N32']:.3f} (frozen={summary['frozen']['cal_fanout_N32']:.3f}) "
-          f"v=({summary[winner]['cal_raw_v_p0']:+.3f},{summary[winner]['cal_raw_v_p1']:+.3f})", flush=True)
+    print(
+        f"SELECT_CAL164 {lane}: winner={winner} reg_hyb={summary[winner]['cal_regret_hybrid_N32']:.4f} "
+        f"(frozen={summary['frozen']['cal_regret_hybrid_N32']:.4f}) "
+        f"fanout={summary[winner]['cal_fanout_N32']:.3f} (frozen={summary['frozen']['cal_fanout_N32']:.3f}) "
+        f"v=({summary[winner]['cal_raw_v_p0']:+.3f},{summary[winner]['cal_raw_v_p1']:+.3f})",
+        flush=True,
+    )
     return dict(
-        lane=lane, winner=winner, deployed_path=str(dst), deployed_sha256=ident["sha256"],
-        deployed_bytes=ident["bytes"], candidates=summary,
-        allin_cpu_ns=(time.process_time_ns() - cpu0) + life["cpu_ns"], life=life,
+        lane=lane,
+        winner=winner,
+        deployed_path=str(dst),
+        deployed_sha256=ident["sha256"],
+        deployed_bytes=ident["bytes"],
+        candidates=summary,
+        allin_cpu_ns=(time.process_time_ns() - cpu0) + life["cpu_ns"],
+        life=life,
     )
 
 
@@ -577,12 +740,16 @@ def cmd_select_cal(workers):
 
     def run():
         ctx = multiprocessing.get_context("spawn")
-        with concurrent.futures.ProcessPoolExecutor(max_workers=workers, mp_context=ctx) as pool:
+        with concurrent.futures.ProcessPoolExecutor(
+            max_workers=workers, mp_context=ctx
+        ) as pool:
             return list(pool.map(select_cal_lane, list(E.REPAIR8_164)))
 
     recs, cost = E.invocation_cost(run)
     # Verify all 16 repaired models exist in RUN/models164/repaired/
-    rep16_shas = {l: E.sha(E.RUN / "models164" / "repaired" / f"{l}.bin") for l in E.REPAIR16}
+    rep16_shas = {
+        l: E.sha(E.RUN / "models164" / "repaired" / f"{l}.bin") for l in E.REPAIR16
+    }
     out = dict(
         schema="origin164_repair_selection/v1",
         selection_scope="cal 0-127 only at N=32 under V4_hybrid; zero test-root access",
@@ -592,8 +759,15 @@ def cmd_select_cal(workers):
         producer_sha256=E.sha(__file__),
     )
     E.write(E.RUN / "models164" / "repaired" / "REPAIR164_SELECT.json", out)
-    E.write(E.RUN / "cost164" / f"select_cal-{time.strftime('%Y%m%dT%H%M%S')}.json",
-            dict(schema="origin164_command_cost/v1", command="select_cal", workers=workers, cost=cost))
+    E.write(
+        E.RUN / "cost164" / f"select_cal-{time.strftime('%Y%m%dT%H%M%S')}.json",
+        dict(
+            schema="origin164_command_cost/v1",
+            command="select_cal",
+            workers=workers,
+            cost=cost,
+        ),
+    )
     print("SELECT_CAL164_DONE", len(rep16_shas), json.dumps(cost), flush=True)
 
 

@@ -1,4 +1,5 @@
 """QUARTZ v1.3 Unit Tests for C02 (runtime_env), C03 (evidence_validator), C05 (train_adapter), and L02 (models_v13)."""
+
 from __future__ import annotations
 
 import json
@@ -68,6 +69,7 @@ def test_c02_checkpoint_corruption_rejected_and_seed_disjoint():
 
 def test_c02_external_ack_check():
     import hashlib
+
     with tempfile.TemporaryDirectory() as td:
         jp = Path(td) / "journal.jsonl"
         ap = Path(td) / "ack.json"
@@ -94,29 +96,42 @@ def test_c03_strict_json_and_bool_int_rejection():
 
 def test_c03_move_record_rejects_bad_sha_nan_time_inversion_and_missing_vp():
     good = {
-        "key": "k1", "side": "rc", "lane": "tictactoe", "rtt_ns": 1000,
-        "t_send_mono_ns": 100, "t_recv_mono_ns": 1100,
-        "binary_sha256": "b" * 64, "evaluator_sha256": "e" * 64, "observer_sha256": "o" * 64,
+        "key": "k1",
+        "side": "rc",
+        "lane": "tictactoe",
+        "rtt_ns": 1000,
+        "t_send_mono_ns": 100,
+        "t_recv_mono_ns": 1100,
+        "binary_sha256": "b" * 64,
+        "evaluator_sha256": "e" * 64,
+        "observer_sha256": "o" * 64,
         "response": {
-            "evaluator_loaded": True, "evaluator_sha256": "e" * 64,
-            "sims_total": 16, "blocks": 1, "gpu_blocks": 1,
-            "request_wall_ms": 1.0, "visit_probs": [[0, 0.6], [1, 0.4]],
+            "evaluator_loaded": True,
+            "evaluator_sha256": "e" * 64,
+            "sims_total": 16,
+            "blocks": 1,
+            "gpu_blocks": 1,
+            "request_wall_ms": 1.0,
+            "visit_probs": [[0, 0.6], [1, 0.4]],
         },
     }
     validate_move_record(good, expected_eval_sha="e" * 64, expected_obs_sha="o" * 64)
     # Missing visit_probs
-    bad_vp = json.loads(json.dumps(good)); bad_vp["response"].pop("visit_probs")
+    bad_vp = json.loads(json.dumps(good))
+    bad_vp["response"].pop("visit_probs")
     with pytest.raises(EvidenceError, match="visit_probs"):
         validate_move_record(bad_vp)
     # Time inversion
-    bad_t = json.loads(json.dumps(good)); bad_t["t_recv_mono_ns"] = 50
+    bad_t = json.loads(json.dumps(good))
+    bad_t["t_recv_mono_ns"] = 50
     with pytest.raises(EvidenceError, match="time inversion"):
         validate_move_record(bad_t)
     # Stale evaluator SHA
     with pytest.raises(EvidenceError, match="evaluator SHA"):
         validate_move_record(good, expected_eval_sha="f" * 64)
     # Bool as int cost
-    bad_b = json.loads(json.dumps(good)); bad_b["response"]["sims_total"] = True
+    bad_b = json.loads(json.dumps(good))
+    bad_b["response"]["sims_total"] = True
     with pytest.raises(EvidenceError, match="strict int"):
         validate_move_record(bad_b)
     # Missing schedule / duplicate / non-terminal / split leak
@@ -125,13 +140,25 @@ def test_c03_move_record_rejects_bad_sha_nan_time_inversion_and_missing_vp():
     with pytest.raises(EvidenceError, match="duplicate"):
         validate_schedule_join(["g1"], [{"game_id": "g1"}, {"game_id": "g1"}])
     with pytest.raises(EvidenceError, match="non-terminal"):
-        validate_terminal_games([{"game_id": "g1", "terminal": False, "status": "draw"}])
+        validate_terminal_games(
+            [{"game_id": "g1", "terminal": False, "status": "draw"}]
+        )
     with pytest.raises(EvidenceError, match="leakage"):
         validate_split_disjoint({"a", "b"}, {"b", "c"})
 
 
 def test_c03_p8_stratum_exact_boundaries():
-    lanes = ["tictactoe", "othello6", "othello8", "gravity_connect4", "hex5", "chess", "gomoku7", "gomoku15_omok", "go9_cn"]
+    lanes = [
+        "tictactoe",
+        "othello6",
+        "othello8",
+        "gravity_connect4",
+        "hex5",
+        "chess",
+        "gomoku7",
+        "gomoku15_omok",
+        "go9_cn",
+    ]
     # 192 blocks with 0 exceedances must FAIL U <= 0.05
     scores = [F(1, 2)] * 192
     counts = {l: [(50, 0)] * 192 for l in lanes}
@@ -143,19 +170,30 @@ def test_c03_p8_stratum_exact_boundaries():
 
 def test_c05_composite_cache_key_and_whole_game_split():
     kw = dict(
-        binary_sha256="b" * 64, model_sha256="m" * 64, observer_sha256="o" * 64,
-        games_tree_sha="g" * 64, profile={"budget_scope": "request", "budget_us": 8000, "reserve_us": 1250},
-        lane="tictactoe", seed=1, n_games=16, ctrl_mode="quartz_prod", obs_kind="plastic_ctm",
+        binary_sha256="b" * 64,
+        model_sha256="m" * 64,
+        observer_sha256="o" * 64,
+        games_tree_sha="g" * 64,
+        profile={"budget_scope": "request", "budget_us": 8000, "reserve_us": 1250},
+        lane="tictactoe",
+        seed=1,
+        n_games=16,
+        ctrl_mode="quartz_prod",
+        obs_kind="plastic_ctm",
     )
     k0 = compute_panel_cache_key(**kw)
-    assert k0 != compute_panel_cache_key(**{**kw, "profile": {"budget_scope": "search", "budget_us": 3000}})
+    assert k0 != compute_panel_cache_key(
+        **{**kw, "profile": {"budget_scope": "search", "budget_us": 3000}}
+    )
     assert k0 != compute_panel_cache_key(**{**kw, "model_sha256": "x" * 64})
     assert k0 != compute_panel_cache_key(**{**kw, "binary_sha256": "y" * 64})
     with tempfile.TemporaryDirectory() as td:
         mp = Path(td) / "p.meta.json"
         dp = Path(td) / "p.jsonl.gz"
         dp.write_bytes(b"fake")
-        mp.write_text(json.dumps({"cache_key": k0, "n_games": 16, "data_sha256": "wrong"}))
+        mp.write_text(
+            json.dumps({"cache_key": k0, "n_games": 16, "data_sha256": "wrong"})
+        )
         assert verify_cache_reusable(mp, k0, 16) is False
     # CE normalization checks
     check_ce_normalization([0.2, 0.8], 2)
@@ -166,7 +204,9 @@ def test_c05_composite_cache_key_and_whole_game_split():
     r2 = {"player": -1, "planes": [0.0] * 9, "legal": [1]}
     r3 = {"player": 1, "planes": [0.5] * 9, "legal": [0, 1]}
     forb_ex = {exact_rules_state_key("tictactoe", r1)}
-    kept, aud = split_whole_games_disjoint("tictactoe", [[r1, r2], [r3]], forb_ex, set())
+    kept, aud = split_whole_games_disjoint(
+        "tictactoe", [[r1, r2], [r3]], forb_ex, set()
+    )
     assert len(kept) == 1 and aud["dropped_exact_games"] == 1
 
 
@@ -179,7 +219,10 @@ def test_l02_cov_direction_invariants_and_gradients():
 
     # Spectral norm bound ||h|| <= ||mu||
     mu = c.detach().mean(dim=1)
-    assert torch.all(torch.linalg.norm(h_fast.detach(), dim=-1) <= torch.linalg.norm(mu, dim=-1) + 1e-5)
+    assert torch.all(
+        torch.linalg.norm(h_fast.detach(), dim=-1)
+        <= torch.linalg.norm(mu, dim=-1) + 1e-5
+    )
 
     # Slot permutation invariance
     perm = torch.randperm(16)

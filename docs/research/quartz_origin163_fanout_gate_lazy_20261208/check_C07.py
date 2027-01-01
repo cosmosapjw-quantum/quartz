@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Independent verification of Origin163 C07 (B=20,000 Holm step-down & 32-seed stability)."""
+
 import json
 import sys
 
@@ -19,8 +20,10 @@ def main():
     s_last_20k = sel["summary"]["last"]["20000"]
     s_hyb_2k = sel["summary"]["hybrid"]["2000"]
     s_hyb_20k = sel["summary"]["hybrid"]["20000"]
-    p5a = bool(s_last_20k["mean_width_flip_rate"] < s_last_2k["mean_width_flip_rate"]
-               and s_hyb_20k["mean_width_flip_rate"] < s_hyb_2k["mean_width_flip_rate"])
+    p5a = bool(
+        s_last_20k["mean_width_flip_rate"] < s_last_2k["mean_width_flip_rate"]
+        and s_hyb_20k["mean_width_flip_rate"] < s_hyb_2k["mean_width_flip_rate"]
+    )
     p5b = bool(s_hyb_20k["lanes_ge90pct_width_stable"] >= 21 and e4["mismatches"] == 0)
     out = dict(
         stage="C07",
@@ -31,8 +34,17 @@ def main():
         **{"pass": not problems},
     )
     C.write(C.RUN / "pending_stage_drafts" / "C07_CHECK.json", out)
-    print("C07_CHECK", json.dumps(dict(passed=out["pass"], preds=out["predictions"],
-                                       summary=sel["summary"], problems=problems)))
+    print(
+        "C07_CHECK",
+        json.dumps(
+            dict(
+                passed=out["pass"],
+                preds=out["predictions"],
+                summary=sel["summary"],
+                problems=problems,
+            )
+        ),
+    )
     if not out["pass"]:
         sys.exit(2)
 

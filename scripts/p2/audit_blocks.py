@@ -5,6 +5,7 @@ For every searched move that carried a shadow certificate, rebuild the board
 from the opening and move list, recompute the certificate kind with an
 independent brute-force 2-ply/3-ply check, and report what happened next.
 """
+
 import collections
 import json
 import sys
@@ -74,7 +75,9 @@ def main(path):
                 b2[best] = p
                 nxt = moves[i + 1]["best"] if i + 1 < len(moves) else None
                 opp_won_next = nxt is not None and wins(b2, nxt, -p)
-                stats[(kind, "opp_won_next" if opp_won_next else "opp_not_won_next")] += 1
+                stats[
+                    (kind, "opp_won_next" if opp_won_next else "opp_not_won_next")
+                ] += 1
             b[rec["best"]] = p
             p = -p
     for k, v in sorted(stats.items()):

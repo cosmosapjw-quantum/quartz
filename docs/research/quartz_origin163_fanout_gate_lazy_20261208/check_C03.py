@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Independent verification of Origin163 C03 (Stage-1 GPU repair + 512-visit target regeneration)."""
+
 import json
 import sys
 
@@ -31,7 +32,10 @@ def main():
         # Independent recomputation from raw regenerated .npz files
         tr_p = E.RUN / "regen163" / lane / "train.npz"
         es_p = E.RUN / "regen163" / lane / "cal_es.npz"
-        if E.sha(tr_p) != lr["train"]["npz_sha256"] or E.sha(es_p) != lr["cal_es"]["npz_sha256"]:
+        if (
+            E.sha(tr_p) != lr["train"]["npz_sha256"]
+            or E.sha(es_p) != lr["cal_es"]["npz_sha256"]
+        ):
             problems.append(f"{lane}:regen_npz_sha")
         tr = np.load(tr_p)
         es = np.load(es_p)
@@ -50,12 +54,18 @@ def main():
         if v_max > 0.12:
             problems.append(f"{lane}:v_imbalance({v_max:.3f})")
         per_lane[lane] = dict(
-            best_model=l1["best_model"], best_epoch=bm["best_epoch"],
-            es_loss=bm["es_loss"], es_v_mean_p0=bm["es_v_mean_p0"], es_v_mean_p1=bm["es_v_mean_p1"],
-            es_v_gap=v_gap, es_pass_top1=bm["es_pass_top1"],
-            regen_train_fanout=fanout, regen_train_median_top_visits=med_top,
+            best_model=l1["best_model"],
+            best_epoch=bm["best_epoch"],
+            es_loss=bm["es_loss"],
+            es_v_mean_p0=bm["es_v_mean_p0"],
+            es_v_mean_p1=bm["es_v_mean_p1"],
+            es_v_gap=v_gap,
+            es_pass_top1=bm["es_pass_top1"],
+            regen_train_fanout=fanout,
+            regen_train_median_top_visits=med_top,
             regen_train_conc=lr["train"]["mean_conc_x_uniform"],
-            regen_val_p0=lr["train"]["val_mean_p0"], regen_val_p1=lr["train"]["val_mean_p1"],
+            regen_val_p0=lr["train"]["val_mean_p0"],
+            regen_val_p1=lr["train"]["val_mean_p1"],
             gpu_seconds=l1["gpu_seconds"],
         )
     if not (0.0 < s1["gpu_seconds_total"] <= 600.0):
@@ -67,16 +77,28 @@ def main():
         regen_cpu_seconds=rg["cost"]["whole_command_cpu_s"],
         regen_wall_seconds=rg["cost"]["wall_s"],
         max_regen_fanout=max(v["regen_train_fanout"] for v in per_lane.values()),
-        max_teacher_abs_v_mean=max(max(abs(v["es_v_mean_p0"]), abs(v["es_v_mean_p1"])) for v in per_lane.values()),
+        max_teacher_abs_v_mean=max(
+            max(abs(v["es_v_mean_p0"]), abs(v["es_v_mean_p1"]))
+            for v in per_lane.values()
+        ),
         per_lane=per_lane,
         problems=problems,
         **{"pass": not problems},
     )
     C.write(C.RUN / "pending_stage_drafts" / "C03_CHECK.json", out)
-    print("C03_CHECK", json.dumps(dict(passed=out["pass"], gpu_s=round(out["gpu_seconds_total"], 2),
-                                       regen_cpu_s=round(out["regen_cpu_seconds"], 1),
-                                       max_fanout=out["max_regen_fanout"],
-                                       max_v=round(out["max_teacher_abs_v_mean"], 4), problems=problems)))
+    print(
+        "C03_CHECK",
+        json.dumps(
+            dict(
+                passed=out["pass"],
+                gpu_s=round(out["gpu_seconds_total"], 2),
+                regen_cpu_s=round(out["regen_cpu_seconds"], 1),
+                max_fanout=out["max_regen_fanout"],
+                max_v=round(out["max_teacher_abs_v_mean"], 4),
+                problems=problems,
+            )
+        ),
+    )
     if not out["pass"]:
         sys.exit(2)
 

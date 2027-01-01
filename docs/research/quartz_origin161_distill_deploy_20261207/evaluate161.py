@@ -9,6 +9,7 @@ Origin160 2,048-iteration references (width selection) and the 256 test roots wi
 references (validation). Seeds: calibration "frontier161-cal" (Origin161 namespace); test roots use the
 Origin159 evaluation seeds, as Origin160 did. Model order rotates per root.
 """
+
 import argparse
 import gzip
 import json
@@ -51,7 +52,10 @@ def test_set(lane):
 def models_of(lane, tag="c04"):
     d = E.read(OUT / tag / lane / "TRAIN161.json")
     out = []
-    for name, rec in sorted(d["models"].items(), key=lambda kv: (kv[1]["arm"], kv[1]["width"], kv[1]["seed"])):
+    for name, rec in sorted(
+        d["models"].items(),
+        key=lambda kv: (kv[1]["arm"], kv[1]["width"], kv[1]["seed"]),
+    ):
         path = OUT / tag / lane / (name + ".bin")
         if E.sha(path) != rec["sha256"]:
             raise ValueError("student bytes changed: " + name)
@@ -60,11 +64,20 @@ def models_of(lane, tag="c04"):
 
 
 def run_panel(lane, tag, models, rows, ref, seeder):
-    E.bind_binary(E.BINARY161, E.read(E.RUN / "native161" / "BUILD161.json")["sha256"], kernel="transposed", extra_env=ENV)
+    E.bind_binary(
+        E.BINARY161,
+        E.read(E.RUN / "native161" / "BUILD161.json")["sha256"],
+        kernel="transposed",
+        extra_env=ENV,
+    )
     shape = (len(models), len(BUDGETS), len(rows))
-    out = dict(regret_typed=np.full(shape, np.nan), cpu_ns=np.full(shape, -1, dtype=np.int64),
-               iterations=np.full(shape, -1, dtype=np.int32), chosen=np.full(shape, -1, dtype=np.int64),
-               agrees_reference=np.zeros(shape, dtype=bool))
+    out = dict(
+        regret_typed=np.full(shape, np.nan),
+        cpu_ns=np.full(shape, -1, dtype=np.int64),
+        iterations=np.full(shape, -1, dtype=np.int32),
+        chosen=np.full(shape, -1, dtype=np.int64),
+        agrees_reference=np.zeros(shape, dtype=bool),
+    )
     native = E.Native(OUT / "logs" / "eval" / f"{lane}-{tag}.jsonl")
     try:
         for index, row in enumerate(rows):
@@ -75,7 +88,9 @@ def run_panel(lane, tag, models, rows, ref, seeder):
             for offset in range(len(models)):
                 k = (index + offset) % len(models)
                 for j, budget in enumerate(BUDGETS):
-                    result = native.fixed(models[k][1], budget, seeder(lane, row["id"], budget))
+                    result = native.fixed(
+                        models[k][1], budget, seeder(lane, row["id"], budget)
+                    )
                     chosen = result["chosen"]["move_id"]
                     out["regret_typed"][k, j, index] = proxy["qstar"] - qhat[chosen]
                     out["cpu_ns"][k, j, index] = result["cpu_used_at_stop_ns"]
@@ -97,8 +112,22 @@ def frontier_lane(lane):
     cal_rows, cal_ref = calibration_set(lane)
     test_rows, test_ref = test_set(lane)
     cpu0 = time.process_time_ns()
-    cal, life_cal = run_panel(lane, "fcal", models, cal_rows, cal_ref, lambda l, i, n: E.seed("frontier161-cal", l, i, n))
-    test, life_test = run_panel(lane, "ftest", models, test_rows, test_ref, lambda l, i, n: seed159("eval", l, i, n))
+    cal, life_cal = run_panel(
+        lane,
+        "fcal",
+        models,
+        cal_rows,
+        cal_ref,
+        lambda l, i, n: E.seed("frontier161-cal", l, i, n),
+    )
+    test, life_test = run_panel(
+        lane,
+        "ftest",
+        models,
+        test_rows,
+        test_ref,
+        lambda l, i, n: seed159("eval", l, i, n),
+    )
     arrays = {f"cal__{k}": v for k, v in cal.items()}
     arrays.update({f"test__{k}": v for k, v in test.items()})
     final.parent.mkdir(parents=True, exist_ok=True)
@@ -106,13 +135,28 @@ def frontier_lane(lane):
     np.savez_compressed(temporary, **arrays)
     temporary.rename(final)
     lives = dict(calibration=life_cal, test=life_test)
-    E.write(final.with_suffix(".json"), dict(
-        schema="origin161_frontier_evaluation/v1", lane=lane, family=E.family(lane), models=[m[0] for m in models],
-        budgets=list(BUDGETS), switches=ENV, calibration_roots=[r["id"] for r in cal_rows],
-        calibration_games=[r["game"] for r in cal_rows], test_roots=len(test_rows), test_games=[r["game"] for r in test_rows],
-        lives=lives, seeds="calibration: origin161 frontier161-cal; test: Origin159 eval seeds",
-        npz_sha256=E.sha(final), producer_sha256=E.sha(__file__),
-        allin_cpu_ns=time.process_time_ns() - cpu0 + sum(v["cpu_ns"] for v in lives.values())))
+    E.write(
+        final.with_suffix(".json"),
+        dict(
+            schema="origin161_frontier_evaluation/v1",
+            lane=lane,
+            family=E.family(lane),
+            models=[m[0] for m in models],
+            budgets=list(BUDGETS),
+            switches=ENV,
+            calibration_roots=[r["id"] for r in cal_rows],
+            calibration_games=[r["game"] for r in cal_rows],
+            test_roots=len(test_rows),
+            test_games=[r["game"] for r in test_rows],
+            lives=lives,
+            seeds="calibration: origin161 frontier161-cal; test: Origin159 eval seeds",
+            npz_sha256=E.sha(final),
+            producer_sha256=E.sha(__file__),
+            allin_cpu_ns=time.process_time_ns()
+            - cpu0
+            + sum(v["cpu_ns"] for v in lives.values()),
+        ),
+    )
     print("FRONTIER161", lane, len(models), flush=True)
     return dict(lane=lane, models=len(models))
 
@@ -120,24 +164,42 @@ def frontier_lane(lane):
 def main():
     import concurrent.futures
     import multiprocessing
+
     parser = argparse.ArgumentParser()
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--lane", action="append")
     args = parser.parse_args()
     selected = args.lane or E.lanes()
-    order = sorted(selected, key=lambda lane: -{"go": 3, "gomoku": 2, "chess": 2}.get(E.family(lane), 1) * (2 if "19" in lane else 1))
+    order = sorted(
+        selected,
+        key=lambda lane: (
+            -{"go": 3, "gomoku": 2, "chess": 2}.get(E.family(lane), 1)
+            * (2 if "19" in lane else 1)
+        ),
+    )
 
     def run():
         if args.workers == 1:
             return [frontier_lane(l) for l in order]
         context = multiprocessing.get_context("spawn")
-        with concurrent.futures.ProcessPoolExecutor(max_workers=args.workers, mp_context=context) as pool:
+        with concurrent.futures.ProcessPoolExecutor(
+            max_workers=args.workers, mp_context=context
+        ) as pool:
             return list(pool.map(frontier_lane, order))
 
     value, cost = E.invocation_cost(run)
-    E.write(E.RUN / "cost161" / f"frontier-{time.strftime('%Y%m%dT%H%M%S')}.json",
-            dict(schema="origin161_command_cost/v1", command="frontier", argv=sys.argv[1:], workers=args.workers,
-                 lanes=order, cost=cost, result=value))
+    E.write(
+        E.RUN / "cost161" / f"frontier-{time.strftime('%Y%m%dT%H%M%S')}.json",
+        dict(
+            schema="origin161_command_cost/v1",
+            command="frontier",
+            argv=sys.argv[1:],
+            workers=args.workers,
+            lanes=order,
+            cost=cost,
+            result=value,
+        ),
+    )
     print("COMMAND161 frontier", json.dumps(cost), flush=True)
 
 

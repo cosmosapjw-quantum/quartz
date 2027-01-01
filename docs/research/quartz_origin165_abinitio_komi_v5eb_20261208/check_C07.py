@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Independent verification of Origin165 C07 (Ab-Initio Gen 0..3 held-out test eval + B=20,000 Holm stability)."""
+
 import json
 import sys
 
@@ -26,9 +27,12 @@ def main():
     f8 = ab["fanout_N32_reduction"]["w8"]
     f16 = ab["fanout_N32_reduction"]["w16"]
     p7 = bool(
-        d8["value"] < 0.0 and d8["upper95_one_sided"] < 0.0
-        and d16["value"] < 0.0 and d16["upper95_one_sided"] < 0.0
-        and f8["reduction_factor"] >= 2.0 and f16["reduction_factor"] >= 2.0
+        d8["value"] < 0.0
+        and d8["upper95_one_sided"] < 0.0
+        and d16["value"] < 0.0
+        and d16["upper95_one_sided"] < 0.0
+        and f8["reduction_factor"] >= 2.0
+        and f16["reduction_factor"] >= 2.0
     )
 
     # Audit frozen P11 (23/23 lanes exact under B=20,000 Holm with E4 = 0/1,165,824)
@@ -42,12 +46,18 @@ def main():
     # Audit go9_cn CLS follow-up static metrics
     cls = ab["go9_cn_cls_followup"]["arms"]
     cls_checks = dict(
-        w8_ce_improved=cls["repaired_evb_w8"]["ce_vs_repaired_prior"] < cls["frozen_teacher_w8"]["ce_vs_repaired_prior"],
-        w16_ce_improved=cls["repaired_evb_w16"]["ce_vs_repaired_prior"] < cls["frozen_teacher_w16"]["ce_vs_repaired_prior"],
-        w8_midpass_improved=cls["repaired_evb_w8"]["midgame_pass_top1"] <= cls["frozen_teacher_w8"]["midgame_pass_top1"],
-        w16_midpass_improved=cls["repaired_evb_w16"]["midgame_pass_top1"] <= cls["frozen_teacher_w16"]["midgame_pass_top1"],
-        w8_parity_improved=cls["repaired_evb_w8"]["parity_err_vs_regen"] < cls["frozen_teacher_w8"]["parity_err_vs_regen"],
-        w16_parity_improved=cls["repaired_evb_w16"]["parity_err_vs_regen"] < cls["frozen_teacher_w16"]["parity_err_vs_regen"],
+        w8_ce_improved=cls["repaired_evb_w8"]["ce_vs_repaired_prior"]
+        < cls["frozen_teacher_w8"]["ce_vs_repaired_prior"],
+        w16_ce_improved=cls["repaired_evb_w16"]["ce_vs_repaired_prior"]
+        < cls["frozen_teacher_w16"]["ce_vs_repaired_prior"],
+        w8_midpass_improved=cls["repaired_evb_w8"]["midgame_pass_top1"]
+        <= cls["frozen_teacher_w8"]["midgame_pass_top1"],
+        w16_midpass_improved=cls["repaired_evb_w16"]["midgame_pass_top1"]
+        <= cls["frozen_teacher_w16"]["midgame_pass_top1"],
+        w8_parity_improved=cls["repaired_evb_w8"]["parity_err_vs_regen"]
+        < cls["frozen_teacher_w8"]["parity_err_vs_regen"],
+        w16_parity_improved=cls["repaired_evb_w16"]["parity_err_vs_regen"]
+        < cls["frozen_teacher_w16"]["parity_err_vs_regen"],
     )
 
     out = dict(
@@ -65,13 +75,22 @@ def main():
         **{"pass": not problems},
     )
     C.write(C.RUN / "pending_stage_drafts" / "C07_CHECK.json", out)
-    print("C07_CHECK", json.dumps(dict(
-        passed=out["pass"], preds=out["predictions"],
-        w8_d32=round(d8["value"], 5), w16_d32=round(d16["value"], 5),
-        fo_w8=round(f8["reduction_factor"], 2), fo_w16=round(f16["reduction_factor"], 2),
-        hyb20k_100pct=s_hyb_20k["lanes_100pct_width_stable"],
-        cls_checks=cls_checks, problems=problems,
-    )))
+    print(
+        "C07_CHECK",
+        json.dumps(
+            dict(
+                passed=out["pass"],
+                preds=out["predictions"],
+                w8_d32=round(d8["value"], 5),
+                w16_d32=round(d16["value"], 5),
+                fo_w8=round(f8["reduction_factor"], 2),
+                fo_w16=round(f16["reduction_factor"], 2),
+                hyb20k_100pct=s_hyb_20k["lanes_100pct_width_stable"],
+                cls_checks=cls_checks,
+                problems=problems,
+            )
+        ),
+    )
     if not out["pass"]:
         sys.exit(2)
 

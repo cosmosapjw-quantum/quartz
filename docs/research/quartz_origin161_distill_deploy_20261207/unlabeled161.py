@@ -10,6 +10,7 @@ non-aliased positions are opened natively (mcts_demo160, package V; features do 
 search switches). Stored per lane: x (m, 256) float32, legal policy indices (m, Lmax) padded with -1,
 and the histories. Labelled, calibration and test files are read, never written.
 """
+
 import argparse
 import concurrent.futures
 import gzip
@@ -35,10 +36,15 @@ def sidecar(path):
 
 
 def candidates(lane):
-    train = (sidecar(E.OUT159 / "data" / lane / "train.rows.json.gz")
-             + sidecar(E.OUT160 / "data" / lane / "train2.rows.json.gz"))[:ROWS]
-    held = [tuple(r["history"]) for name in ("calibration", "test")
-            for r in sidecar(E.OUT159 / "data" / lane / f"{name}.rows.json.gz")]
+    train = (
+        sidecar(E.OUT159 / "data" / lane / "train.rows.json.gz")
+        + sidecar(E.OUT160 / "data" / lane / "train2.rows.json.gz")
+    )[:ROWS]
+    held = [
+        tuple(r["history"])
+        for name in ("calibration", "test")
+        for r in sidecar(E.OUT159 / "data" / lane / f"{name}.rows.json.gz")
+    ]
     labelled = {tuple(r["history"]) for r in train}
     prefixes = set()
     for r in train:
@@ -50,15 +56,23 @@ def candidates(lane):
     prefixes -= set(held)
     ordered = sorted(prefixes, key=lambda h: (len(h), h))
     random.Random(E.seed("unlabelled", lane)).shuffle(ordered)
-    return ordered, dict(train_rows=len(train), prefixes=before, after_history_exclusion=len(ordered))
+    return ordered, dict(
+        train_rows=len(train), prefixes=before, after_history_exclusion=len(ordered)
+    )
 
 
 def excluded_keys(lane):
     keys = set()
-    arrays = [np.load(E.OUT159 / "data" / lane / "train.npz")["x"], np.load(E.OUT160 / "data" / lane / "train2.npz")["x"]]
+    arrays = [
+        np.load(E.OUT159 / "data" / lane / "train.npz")["x"],
+        np.load(E.OUT160 / "data" / lane / "train2.npz")["x"],
+    ]
     labelled = np.concatenate(arrays)[:ROWS]
-    for x in (labelled, np.load(E.OUT159 / "data" / lane / "calibration.npz")["x"],
-              np.load(E.OUT159 / "data" / lane / "test.npz")["x"]):
+    for x in (
+        labelled,
+        np.load(E.OUT159 / "data" / lane / "calibration.npz")["x"],
+        np.load(E.OUT159 / "data" / lane / "test.npz")["x"],
+    ):
         keys.update(row.tobytes() for row in x.astype("<f4"))
     return keys
 
@@ -72,7 +86,12 @@ def lane_u(lane):
         raise FileExistsError("unfinished U prefix retained: " + str(work))
     work.mkdir(parents=True)
     E.protocol_log("lifetime")
-    E.bind_binary(E.BINARY160, E.BINARY160_SHA, kernel="transposed", extra_env={"QUARTZ160_V": "1"})
+    E.bind_binary(
+        E.BINARY160,
+        E.BINARY160_SHA,
+        kernel="transposed",
+        extra_env={"QUARTZ160_V": "1"},
+    )
     cpu0, wall0 = time.process_time_ns(), time.perf_counter_ns()
     order, stats = candidates(lane)
     seen = excluded_keys(lane)
@@ -99,22 +118,35 @@ def lane_u(lane):
             if stats["opened"] % 512 == 0:
                 native.forget()
     except BaseException as error:
-        E.write(work / "U161_FAILED.json", dict(lane=lane, error=repr(error), traceback=traceback.format_exc()))
+        E.write(
+            work / "U161_FAILED.json",
+            dict(lane=lane, error=repr(error), traceback=traceback.format_exc()),
+        )
         raise
     finally:
         life = native.close()
     width = max(len(v) for v in legals)
     legal = np.full((len(legals), width), -1, dtype="<i4")
     for i, v in enumerate(legals):
-        legal[i, :len(v)] = v
+        legal[i, : len(v)] = v
     np.savez_compressed(work / "U161.npz", x=np.stack(xs).astype("<f4"), legal=legal)
     with gzip.open(work / "U161.rows.json.gz", "wt") as stream:
         json.dump(histories, stream)
-    receipt = dict(schema="origin161_unlabelled_set/v1", lane=lane, cap=CAP, rows=len(xs), legal_width=width,
-                   stats=stats, binary=dict(path=str(E.BINARY160), sha256=E.BINARY160_SHA),
-                   npz_sha256=E.sha(work / "U161.npz"), rows_sha256=E.sha(work / "U161.rows.json.gz"),
-                   producer_sha256=E.sha(__file__), native_process=life,
-                   allin_cpu_ns=time.process_time_ns() - cpu0 + life["cpu_ns"], wall_ns=time.perf_counter_ns() - wall0)
+    receipt = dict(
+        schema="origin161_unlabelled_set/v1",
+        lane=lane,
+        cap=CAP,
+        rows=len(xs),
+        legal_width=width,
+        stats=stats,
+        binary=dict(path=str(E.BINARY160), sha256=E.BINARY160_SHA),
+        npz_sha256=E.sha(work / "U161.npz"),
+        rows_sha256=E.sha(work / "U161.rows.json.gz"),
+        producer_sha256=E.sha(__file__),
+        native_process=life,
+        allin_cpu_ns=time.process_time_ns() - cpu0 + life["cpu_ns"],
+        wall_ns=time.perf_counter_ns() - wall0,
+    )
     E.write(work / "U161.json", receipt)
     work.rename(final)
     print("U161", lane, len(xs), json.dumps(stats), flush=True)
@@ -127,19 +159,32 @@ def main():
     parser.add_argument("--lane", action="append")
     args = parser.parse_args()
     selected = args.lane or E.lanes()
-    order = sorted(selected, key=lambda lane: -{"go": 3, "gomoku": 2, "chess": 2}.get(E.family(lane), 1))
+    order = sorted(
+        selected,
+        key=lambda lane: -{"go": 3, "gomoku": 2, "chess": 2}.get(E.family(lane), 1),
+    )
 
     def run():
         if args.workers == 1:
             return [lane_u(lane) for lane in order]
         context = multiprocessing.get_context("spawn")
-        with concurrent.futures.ProcessPoolExecutor(max_workers=args.workers, mp_context=context) as pool:
+        with concurrent.futures.ProcessPoolExecutor(
+            max_workers=args.workers, mp_context=context
+        ) as pool:
             return list(pool.map(lane_u, order))
 
     value, cost = E.invocation_cost(run)
-    E.write(E.RUN / "cost161" / f"unlabelled-{time.strftime('%Y%m%dT%H%M%S')}.json",
-            dict(schema="origin161_command_cost/v1", command="unlabelled", workers=args.workers, lanes=order,
-                 cost=cost, result=value))
+    E.write(
+        E.RUN / "cost161" / f"unlabelled-{time.strftime('%Y%m%dT%H%M%S')}.json",
+        dict(
+            schema="origin161_command_cost/v1",
+            command="unlabelled",
+            workers=args.workers,
+            lanes=order,
+            cost=cost,
+            result=value,
+        ),
+    )
     print("COMMAND161 unlabelled", json.dumps(cost), flush=True)
 
 

@@ -1,4 +1,5 @@
 """QUARTZ v1.3 C02 Runtime Environment, Resource Lease, HMAC Seed Splitter & Resume Control."""
+
 from __future__ import annotations
 
 import fcntl
@@ -30,7 +31,9 @@ def derive_seed(namespace_key: str, domain: str, index: int = 0) -> int:
     return int.from_bytes(mac[:4], "big") & 0x3FFFFFFF
 
 
-def check_disk_budget(path: Path, projected_peak_bytes: int, min_free_bytes: int) -> dict[str, Any]:
+def check_disk_budget(
+    path: Path, projected_peak_bytes: int, min_free_bytes: int
+) -> dict[str, Any]:
     usage = shutil.disk_usage(path)
     projected = usage.free - projected_peak_bytes
     ok = projected >= min_free_bytes
@@ -94,8 +97,12 @@ def run_lease(lock_dir: Path, run_id: str, node: str) -> Iterator[Path]:
                 cur = json.loads(meta_file.read_text())
                 if cur.get("pid") == os.getpid():
                     cur["active"] = False
-                    cur["released_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-                    meta_file.write_text(json.dumps(cur, indent=2) + "\n", encoding="utf-8")
+                    cur["released_utc"] = time.strftime(
+                        "%Y-%m-%dT%H:%M:%SZ", time.gmtime()
+                    )
+                    meta_file.write_text(
+                        json.dumps(cur, indent=2) + "\n", encoding="utf-8"
+                    )
         except Exception:
             pass
         try:
@@ -125,10 +132,14 @@ def load_checkpoint_verified(path: Path) -> dict[str, Any]:
     obj = json.loads(raw)
     if not isinstance(obj, dict) or "sha256" not in obj or "payload" not in obj:
         raise ValueError(f"malformed checkpoint: {path}")
-    body = json.dumps(obj["payload"], sort_keys=True, separators=(",", ":")).encode("utf-8")
+    body = json.dumps(obj["payload"], sort_keys=True, separators=(",", ":")).encode(
+        "utf-8"
+    )
     actual = hashlib.sha256(body).hexdigest()
     if actual != obj["sha256"]:
-        raise ValueError(f"checkpoint hash mismatch: expected {obj['sha256']} got {actual}")
+        raise ValueError(
+            f"checkpoint hash mismatch: expected {obj['sha256']} got {actual}"
+        )
     return obj["payload"]
 
 

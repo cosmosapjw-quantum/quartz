@@ -205,7 +205,11 @@ def run_model_batch(
     memo126 = getattr(model, "_quartz_memo126", None)
     key126 = None
     if memo126 is not None:
-        if not _compile_disabled() or not _is_cpu_device(device) or hasattr(model, "predict"):
+        if (
+            not _compile_disabled()
+            or not _is_cpu_device(device)
+            or hasattr(model, "predict")
+        ):
             raise ValueError("memo126 requires frozen eager CPU torch inference")
         key126, cached126 = memo126.lookup(model, device, batch_np)
         if cached126 is not None:

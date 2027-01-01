@@ -13,6 +13,7 @@ first visit count at which the exact lock held.  Counterfactual cost on the
 This removes the position-composition difference between arms in head-to-head
 games (a stronger arm reaches different, often shorter, games).
 """
+
 from __future__ import annotations
 
 import collections
@@ -56,7 +57,11 @@ def main(paths):
     for cs in by_open.values():
         for c in cs:
             tot.update(c)
-    out = {"openings": len(keys), "moves": tot["moves"], "a1_ec_per_move": tot["a1"] / tot["moves"]}
+    out = {
+        "openings": len(keys),
+        "moves": tot["moves"],
+        "a1_ec_per_move": tot["a1"] / tot["moves"],
+    }
     rng = random.Random(7)
     for arm in ("L", "C3", "C3L"):
         point = tot[arm] / tot["a1"]
@@ -70,10 +75,19 @@ def main(paths):
             vals.append(num / den)
         vals.sort()
         out[f"{arm}_same_position_ratio"] = point
-        out[f"{arm}_ci95"] = (vals[int(0.025 * len(vals))], vals[int(0.975 * len(vals))])
+        out[f"{arm}_ci95"] = (
+            vals[int(0.025 * len(vals))],
+            vals[int(0.975 * len(vals))],
+        )
         out[f"{arm}_ub95_one_sided"] = vals[int(0.95 * len(vals))]
-    out["certified_moves_by_kind"] = {k[5:]: v for k, v in tot.items() if k.startswith("cert_") and not k.startswith("cert_ec_")}
-    out["a1_ec_in_certified_by_kind"] = {k[8:]: v for k, v in tot.items() if k.startswith("cert_ec_")}
+    out["certified_moves_by_kind"] = {
+        k[5:]: v
+        for k, v in tot.items()
+        if k.startswith("cert_") and not k.startswith("cert_ec_")
+    }
+    out["a1_ec_in_certified_by_kind"] = {
+        k[8:]: v for k, v in tot.items() if k.startswith("cert_ec_")
+    }
     json.dump(out, sys.stdout, indent=1)
     print()
 

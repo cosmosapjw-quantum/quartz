@@ -9,6 +9,7 @@ level; C09 raw score, completed games and median entry per move over the budget 
 Per-lane numbers carry no interval; the inferential statements are the six-family macros of the stage files.
 Derived from lanes161.py.
 """
+
 import gzip
 import json
 
@@ -30,8 +31,14 @@ def main():
     rows = {}
     for lane in E.lanes():
         reg = C.read(C.RUN / "regime162" / f"{lane}.json")
-        over = {arm: sum(r["cpu_ns"] > 1.5 * r["budget_ns"] for m in reg["models"].values() for r in m["records"][arm])
-                for arm in ("V2", "V3")}
+        over = {
+            arm: sum(
+                r["cpu_ns"] > 1.5 * r["budget_ns"]
+                for m in reg["models"].values()
+                for r in m["records"][arm]
+            )
+            for arm in ("V2", "V3")
+        }
         meta, a = A.load_frontier(lane)
         names = meta["models"]
         regret = {}
@@ -39,39 +46,74 @@ def main():
             for arm, h in CELLS:
                 idx = [names.index(f"{arm}_w{h}_s{s}") for s in SEEDS]
                 for j, n in enumerate((32, 128)):
-                    regret[f"{rule}_{arm}{h}_N{n}"] = float(a[f"test__regret_{rule}"][idx, j, :].mean())
+                    regret[f"{rule}_{arm}{h}_N{n}"] = float(
+                        a[f"test__regret_{rule}"][idx, j, :].mean()
+                    )
         games = {}
         path = C.RUN / "games162" / f"{lane}.json.gz"
         if path.exists():
             with gzip.open(path, "rt") as f:
                 g = json.load(f)
             for r in g["records"]:
-                cell = games.setdefault(r["matchup"], dict(completed=0, points=0.0, censored=0, entry_over_budget=[]))
+                cell = games.setdefault(
+                    r["matchup"],
+                    dict(completed=0, points=0.0, censored=0, entry_over_budget=[]),
+                )
                 if r["status"] == "completed":
                     cell["completed"] += 1
                     cell["points"] += (1 + r["candidate_outcome"]) / 2
                 elif r["status"] == "censored":
                     cell["censored"] += 1
-                cell["entry_over_budget"].append((r["entry_median_ns"]["candidate"] / g["cpu_budget_ns"],
-                                                  r["entry_median_ns"]["baseline"] / g["cpu_budget_ns"]))
+                cell["entry_over_budget"].append(
+                    (
+                        r["entry_median_ns"]["candidate"] / g["cpu_budget_ns"],
+                        r["entry_median_ns"]["baseline"] / g["cpu_budget_ns"],
+                    )
+                )
             for cell in games.values():
-                cell["score"] = cell["points"] / cell["completed"] if cell["completed"] else None
+                cell["score"] = (
+                    cell["points"] / cell["completed"] if cell["completed"] else None
+                )
                 e = np.asarray(cell.pop("entry_over_budget"))
-                cell["entry_median_over_budget"] = dict(candidate=float(np.median(e[:, 0])), baseline=float(np.median(e[:, 1])))
+                cell["entry_median_over_budget"] = dict(
+                    candidate=float(np.median(e[:, 0])),
+                    baseline=float(np.median(e[:, 1])),
+                )
         rows[lane] = dict(
             family=E.family(lane),
-            timing_V2_over_lazy=dict(N32=timing[lane]["ratio_lazy_process_N32"], N128=timing[lane]["ratio_lazy_process_N128"],
-                                     buckets_median=timing[lane]["buckets_median"]["b162_lazy"]),
+            timing_V2_over_lazy=dict(
+                N32=timing[lane]["ratio_lazy_process_N32"],
+                N128=timing[lane]["ratio_lazy_process_N128"],
+                buckets_median=timing[lane]["buckets_median"]["b162_lazy"],
+            ),
             over_1_5=over,
             frozen_rule_effects={k: v for k, v in frozen["per_lane"][lane].items()},
             ties={n: frozen["ties"][n][lane] for n in ("32", "128")},
-            certification={rule: {arm: dict(selected=c["selected"], validated=c["validated"])
-                                  for arm, c in st[rule]["per_lane"][lane]["certification"].items()} for rule in ("last", "hybrid")},
+            certification={
+                rule: {
+                    arm: dict(selected=c["selected"], validated=c["validated"])
+                    for arm, c in st[rule]["per_lane"][lane]["certification"].items()
+                }
+                for rule in ("last", "hybrid")
+            },
             deploy={rule: st[rule]["deploy"][lane] for rule in ("last", "hybrid")},
-            regret_test=regret, games=games,
-            student_gate=dict(level=deploy["students"][lane]["level"],
-                              kappa_N128=(deploy["students"][lane].get("kappa_student_over_L32") or {}).get("N128")))
-    C.write(C.D / "LANES162.json", dict(schema="origin162_lane_table/v1", lanes=rows, producer_sha256=C.sha(__file__)))
+            regret_test=regret,
+            games=games,
+            student_gate=dict(
+                level=deploy["students"][lane]["level"],
+                kappa_N128=(
+                    deploy["students"][lane].get("kappa_student_over_L32") or {}
+                ).get("N128"),
+            ),
+        )
+    C.write(
+        C.D / "LANES162.json",
+        dict(
+            schema="origin162_lane_table/v1",
+            lanes=rows,
+            producer_sha256=C.sha(__file__),
+        ),
+    )
     print("LANES162", len(rows))
 
 

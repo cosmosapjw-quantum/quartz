@@ -12,6 +12,7 @@ Performs:
    commit & push journal commit to evidence branch, confirm remote SHA, update journal_ack/latest_ack.json,
    and run `check_plan.py --spec ... --run ... --tip ...`.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -46,7 +47,9 @@ def sha256_file(path: Path) -> str:
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def run_cmd(cmd: list[str], cwd: Path | None = None, check: bool = True, capture: bool = True) -> sp.CompletedProcess:
+def run_cmd(
+    cmd: list[str], cwd: Path | None = None, check: bool = True, capture: bool = True
+) -> sp.CompletedProcess:
     return sp.run(cmd, cwd=cwd, check=check, text=True, capture_output=capture)
 
 
@@ -71,7 +74,9 @@ def load_dag() -> tuple[dict, dict, str]:
     return graph, ancestors, dag_sha
 
 
-def replay_active_done(journal_path: Path, graph: dict, ancestors: dict, dag_sha: str) -> tuple[dict[str, str], str]:
+def replay_active_done(
+    journal_path: Path, graph: dict, ancestors: dict, dag_sha: str
+) -> tuple[dict[str, str], str]:
     if not journal_path.exists():
         return {}, "0" * 64
     raw = journal_path.read_bytes()
@@ -100,13 +105,18 @@ def probe_debian_backup() -> str:
         hosts = re.findall(r"^\s*Host\s+([^\s*]+)", cfg.read_text(), re.M)
         for h in hosts:
             if h.lower() in ("debian", "debian-backup", "backup"):
-                r = sp.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=3", h, "true"], capture_output=True)
+                r = sp.run(
+                    ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=3", h, "true"],
+                    capture_output=True,
+                )
                 if r.returncode == 0:
                     return f"DEBIAN_REACHABLE:{h}"
     return "LOCAL_EXTDRIVE_VERIFIED_DEBIAN_UNREACHABLE"
 
 
-def refresh_external_backup(node_dir: Path, node: str, attempt: int, ev_sha: str, rs_sha: str) -> tuple[str, dict]:
+def refresh_external_backup(
+    node_dir: Path, node: str, attempt: int, ev_sha: str, rs_sha: str
+) -> tuple[str, dict]:
     BACKUP.mkdir(parents=True, exist_ok=True)
     for sub in ("manifests", "arrays", "models", "sqlite", "journal_ack"):
         (BACKUP / sub).mkdir(exist_ok=True)
@@ -139,7 +149,18 @@ def refresh_external_backup(node_dir: Path, node: str, attempt: int, ev_sha: str
     for p in (rb_new, eb_new):
         if p.exists():
             p.unlink()
-    run_cmd(["git", "-C", str(SRC), "bundle", "create", "-q", str(rb_new), f"{BASE_COMMIT}..{RB}"])
+    run_cmd(
+        [
+            "git",
+            "-C",
+            str(SRC),
+            "bundle",
+            "create",
+            "-q",
+            str(rb_new),
+            f"{BASE_COMMIT}..{RB}",
+        ]
+    )
     run_cmd(["git", "-C", str(EV), "bundle", "create", "-q", str(eb_new), EB])
     # Verify research bundle prerequisites against BASE repo
     run_cmd(["git", "-C", str(SRC), "bundle", "verify", "-q", str(rb_new)])
@@ -153,7 +174,17 @@ def refresh_external_backup(node_dir: Path, node: str, attempt: int, ev_sha: str
         rel = p.relative_to(RUN)
         if rel.parts[0] == "tmp" or p.name.endswith(".tmp"):
             continue
-        if p.suffix.lower() in (".zip", ".npz", ".pt", ".sqlite", ".sqlite3", ".db", ".gguf", ".pem", ".key"):
+        if p.suffix.lower() in (
+            ".zip",
+            ".npz",
+            ".pt",
+            ".sqlite",
+            ".sqlite3",
+            ".db",
+            ".gguf",
+            ".pem",
+            ".key",
+        ):
             continue
         if p.name == "journal.jsonl":
             continue
@@ -166,16 +197,25 @@ def refresh_external_backup(node_dir: Path, node: str, attempt: int, ev_sha: str
     zip_new = staging / "latest.zip"
     env = os.environ.copy()
     verified_hdd_root = Path(
-        sp.check_output([str(Path(HOME) / ".local/bin/research-backup-root")], text=True, timeout=10).strip()
+        sp.check_output(
+            [str(Path(HOME) / ".local/bin/research-backup-root")], text=True, timeout=10
+        ).strip()
     )
     run_ident = hashlib.sha256(os.fsencode(RUN.resolve())).hexdigest()[:16]
-    managed_hdd_zip = verified_hdd_root / "repositories" / run_ident / "quartz-v13-run" / "latest.zip"
+    managed_hdd_zip = (
+        verified_hdd_root / "repositories" / run_ident / "quartz-v13-run" / "latest.zip"
+    )
     prev_zip = managed_hdd_zip if managed_hdd_zip.exists() else (BACKUP / "latest.zip")
     if prev_zip.exists():
         env["REVIEWED_PREVIOUS_SHA256"] = sha256_file(prev_zip)
     if zip_candidates:
         zres = sp.run(
-            [str(Path(HOME) / ".local/bin/research-storage"), "backup", "quartz-v13-run", *zip_candidates],
+            [
+                str(Path(HOME) / ".local/bin/research-storage"),
+                "backup",
+                "quartz-v13-run",
+                *zip_candidates,
+            ],
             cwd=RUN,
             env=env,
             check=True,
@@ -184,7 +224,9 @@ def refresh_external_backup(node_dir: Path, node: str, attempt: int, ev_sha: str
         )
         z_sha, z_path_s = zres.stdout.strip().splitlines()[-1].split(None, 1)
         z_path = Path(z_path_s)
-        assert z_path.is_file() and sha256_file(z_path) == z_sha, f"managed backup zip mismatch: {z_path}"
+        assert z_path.is_file() and sha256_file(z_path) == z_sha, (
+            f"managed backup zip mismatch: {z_path}"
+        )
         shutil.copy2(z_path, zip_new)
         assert sha256_file(zip_new) == z_sha, "copied staging latest.zip sha mismatch"
     else:
@@ -203,7 +245,9 @@ def refresh_external_backup(node_dir: Path, node: str, attempt: int, ev_sha: str
         # Verify evidence bundle clone matches ev_sha
         ev_clone = tdir / "ev.git"
         run_cmd(["git", "clone", "-q", "--bare", str(eb_new), str(ev_clone)])
-        assert git_out(ev_clone, "rev-parse", EB) == ev_sha, "evidence bundle tip mismatch"
+        assert git_out(ev_clone, "rev-parse", EB) == ev_sha, (
+            "evidence bundle tip mismatch"
+        )
 
     # Also store raw manifest of this node directory
     raw_lines = []
@@ -214,7 +258,9 @@ def refresh_external_backup(node_dir: Path, node: str, attempt: int, ev_sha: str
     raw_manifest_path.write_text("\n".join(raw_lines) + "\n", encoding="utf-8")
 
     # Save ext_index
-    (BACKUP / "ext_assets.json").write_text(json.dumps(ext_index, indent=2, sort_keys=True) + "\n")
+    (BACKUP / "ext_assets.json").write_text(
+        json.dumps(ext_index, indent=2, sort_keys=True) + "\n"
+    )
 
     os.replace(rb_new, BACKUP / "research.bundle")
     os.replace(eb_new, BACKUP / "evidence.bundle")
@@ -273,19 +319,50 @@ def main() -> int:
         }
         line = json.dumps(event, sort_keys=True, separators=(",", ":")).encode("utf-8")
         new_tip = hashlib.sha256(line).hexdigest()
-        journal_run.write_bytes((journal_run.read_bytes() if journal_run.exists() else b"") + line + b"\n")
+        journal_run.write_bytes(
+            (journal_run.read_bytes() if journal_run.exists() else b"") + line + b"\n"
+        )
         journal_ev.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(journal_run, journal_ev)
         run_cmd(["git", "-C", str(EV), "add", "runs/v13/journal.jsonl"])
-        run_cmd(["git", "-C", str(EV), "commit", "-q", "-m", f"journal(v13 INVALIDATE {args.node}): {args.message}"])
+        run_cmd(
+            [
+                "git",
+                "-C",
+                str(EV),
+                "commit",
+                "-q",
+                "-m",
+                f"journal(v13 INVALIDATE {args.node}): {args.message}",
+            ]
+        )
         run_cmd(["git", "-C", str(EV), "push", "-q", "origin", EB])
         ev_tip = git_out(EV, "rev-parse", "HEAD")
         assert ev_tip == git_remote_sha(EV, f"refs/heads/{EB}")
         shutil.copyfile(journal_run, BACKUP / "journal_ack/journal.jsonl")
         (BACKUP / "journal_ack/latest_ack.json").write_text(
-            json.dumps({"tip": new_tip, "evidence_commit": ev_tip, "node": args.node, "state": "INVALIDATE", "ts_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, indent=2) + "\n"
+            json.dumps(
+                {
+                    "tip": new_tip,
+                    "evidence_commit": ev_tip,
+                    "node": args.node,
+                    "state": "INVALIDATE",
+                    "ts_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                },
+                indent=2,
+            )
+            + "\n"
         )
-        print(json.dumps({"node": args.node, "state": "INVALIDATE", "tip": new_tip, "evidence_commit": ev_tip}))
+        print(
+            json.dumps(
+                {
+                    "node": args.node,
+                    "state": "INVALIDATE",
+                    "tip": new_tip,
+                    "evidence_commit": ev_tip,
+                }
+            )
+        )
         return 0
 
     node_dir = RUN / f"attempt-{args.attempt}" / args.node
@@ -298,7 +375,9 @@ def main() -> int:
     files_map: dict[str, str] = {}
     for name in sorted(set(required)):
         p = node_dir / name
-        assert p.is_file() and not p.is_symlink() and p.stat().st_size > 0, f"missing/empty required file: {p}"
+        assert p.is_file() and not p.is_symlink() and p.stat().st_size > 0, (
+            f"missing/empty required file: {p}"
+        )
         files_map[name] = sha256_file(p)
 
     # Check parents are active DONE
@@ -312,52 +391,121 @@ def main() -> int:
         dirty = git_out(SRC, "status", "--porcelain", "--untracked-files=all")
         if dirty:
             # Verify src/games untouched
-            run_cmd(["git", "-C", str(SRC), "diff", "--exit-code", "aa2e1332ad672907ab765244f3516be2a561b5a1", "HEAD", "--", "src/games"])
-            assert not git_out(SRC, "status", "--porcelain", "--untracked-files=all", "--", "src/games"), "src/games dirty!"
+            run_cmd(
+                [
+                    "git",
+                    "-C",
+                    str(SRC),
+                    "diff",
+                    "--exit-code",
+                    "aa2e1332ad672907ab765244f3516be2a561b5a1",
+                    "HEAD",
+                    "--",
+                    "src/games",
+                ]
+            )
+            assert not git_out(
+                SRC, "status", "--porcelain", "--untracked-files=all", "--", "src/games"
+            ), "src/games dirty!"
             if "F01" in done and args.node != "F01":
-                raise RuntimeError("RC is frozen at F01; refusing to commit to research branch!")
+                raise RuntimeError(
+                    "RC is frozen at F01; refusing to commit to research branch!"
+                )
             run_cmd(["git", "-C", str(SRC), "add", "-A"])
             # Double check staged diff excludes venv and caches
             staged = git_out(SRC, "diff", "--cached", "--name-only").splitlines()
             for s in staged:
-                assert not s.startswith("venv") and not s.startswith("target"), f"refusing to stage {s}"
-            run_cmd(["git", "-C", str(SRC), "commit", "-q", "-m", f"v13({args.node} attempt-{args.attempt}): {args.message}"])
+                assert not s.startswith("venv") and not s.startswith("target"), (
+                    f"refusing to stage {s}"
+                )
+            run_cmd(
+                [
+                    "git",
+                    "-C",
+                    str(SRC),
+                    "commit",
+                    "-q",
+                    "-m",
+                    f"v13({args.node} attempt-{args.attempt}): {args.message}",
+                ]
+            )
 
     # Verify src/games invariant always
-    run_cmd(["git", "-C", str(SRC), "diff", "--exit-code", "aa2e1332ad672907ab765244f3516be2a561b5a1", "HEAD", "--", "src/games"])
+    run_cmd(
+        [
+            "git",
+            "-C",
+            str(SRC),
+            "diff",
+            "--exit-code",
+            "aa2e1332ad672907ab765244f3516be2a561b5a1",
+            "HEAD",
+            "--",
+            "src/games",
+        ]
+    )
     run_cmd(["git", "-C", str(SRC), "push", "-q", "origin", RB])
     rs_sha = git_out(SRC, "rev-parse", "HEAD")
-    assert rs_sha == git_remote_sha(SRC, f"refs/heads/{RB}"), "research push verification failed"
+    assert rs_sha == git_remote_sha(SRC, f"refs/heads/{RB}"), (
+        "research push verification failed"
+    )
 
     # Copy small public-safe artifacts into evidence branch
     dst_ev = EV / "runs/v13" / f"attempt-{args.attempt}" / args.node
     dst_ev.mkdir(parents=True, exist_ok=True)
     for name in files_map:
         p = node_dir / name
-        if p.stat().st_size <= MAX_EV_FILE_BYTES and p.suffix.lower() not in (".pt", ".bin", ".npz", ".sqlite", ".db", ".zip"):
+        if p.stat().st_size <= MAX_EV_FILE_BYTES and p.suffix.lower() not in (
+            ".pt",
+            ".bin",
+            ".npz",
+            ".sqlite",
+            ".db",
+            ".zip",
+        ):
             txt = p.read_bytes()
             if HOME.encode("utf-8") in txt:
                 # Write sanitized copy for public evidence branch? No — keep exact bytes so hashes match raw manifest,
                 # so fail loudly and require scripts to write "~/"!
-                raise RuntimeError(f"HOME path leaked into {p}; sanitize before closing node!")
+                raise RuntimeError(
+                    f"HOME path leaked into {p}; sanitize before closing node!"
+                )
             shutil.copy2(p, dst_ev / name)
 
     raw_manifest_lines = []
     for p in sorted(node_dir.rglob("*")):
         if p.is_file() and not p.is_symlink():
             raw_manifest_lines.append(f"{sha256_file(p)}  {p.relative_to(node_dir)}")
-    (dst_ev / "raw_manifest.sha256").write_text("\n".join(raw_manifest_lines) + "\n", encoding="utf-8")
+    (dst_ev / "raw_manifest.sha256").write_text(
+        "\n".join(raw_manifest_lines) + "\n", encoding="utf-8"
+    )
 
-    run_cmd(["git", "-C", str(EV), "add", f"runs/v13/attempt-{args.attempt}/{args.node}"])
+    run_cmd(
+        ["git", "-C", str(EV), "add", f"runs/v13/attempt-{args.attempt}/{args.node}"]
+    )
     diff_cached = sp.run(["git", "-C", str(EV), "diff", "--cached", "--quiet"])
     if diff_cached.returncode != 0:
-        run_cmd(["git", "-C", str(EV), "commit", "-q", "-m", f"evidence(v13 attempt-{args.attempt}/{args.node}): {args.message}"])
+        run_cmd(
+            [
+                "git",
+                "-C",
+                str(EV),
+                "commit",
+                "-q",
+                "-m",
+                f"evidence(v13 attempt-{args.attempt}/{args.node}): {args.message}",
+            ]
+        )
     run_cmd(["git", "-C", str(EV), "push", "-q", "origin", EB])
     ev_sha = git_out(EV, "rev-parse", "HEAD")
-    assert ev_sha == git_remote_sha(EV, f"refs/heads/{EB}"), "evidence body push verification failed"
+    assert ev_sha == git_remote_sha(EV, f"refs/heads/{EB}"), (
+        "evidence body push verification failed"
+    )
 
     # Backup + restore check
-    backup_manifest_sha, backup_meta = refresh_external_backup(node_dir, args.node, args.attempt, ev_sha, rs_sha)
+    backup_manifest_sha, backup_meta = refresh_external_backup(
+        node_dir, args.node, args.attempt, ev_sha, rs_sha
+    )
 
     # Compose canonical check_plan.py journal event
     event: dict = {
@@ -376,7 +524,9 @@ def main() -> int:
         rc_val = args.rc_sha256
         if args.node == "F01":
             rc_val = files_map["freeze.json"]
-        assert rc_val and re.fullmatch(r"[a-f0-9]{64}", rc_val), "--rc-sha256 required post-F01"
+        assert rc_val and re.fullmatch(r"[a-f0-9]{64}", rc_val), (
+            "--rc-sha256 required post-F01"
+        )
         event["rc_sha256"] = rc_val
 
     line = json.dumps(event, sort_keys=True, separators=(",", ":")).encode("utf-8")
@@ -387,10 +537,22 @@ def main() -> int:
     shutil.copyfile(journal_run, journal_ev)
 
     run_cmd(["git", "-C", str(EV), "add", "runs/v13/journal.jsonl"])
-    run_cmd(["git", "-C", str(EV), "commit", "-q", "-m", f"journal(v13 attempt-{args.attempt}/{args.node}): {args.state} ev={ev_sha[:12]} rs={rs_sha[:12]}"])
+    run_cmd(
+        [
+            "git",
+            "-C",
+            str(EV),
+            "commit",
+            "-q",
+            "-m",
+            f"journal(v13 attempt-{args.attempt}/{args.node}): {args.state} ev={ev_sha[:12]} rs={rs_sha[:12]}",
+        ]
+    )
     run_cmd(["git", "-C", str(EV), "push", "-q", "origin", EB])
     ev_journal_sha = git_out(EV, "rev-parse", "HEAD")
-    assert ev_journal_sha == git_remote_sha(EV, f"refs/heads/{EB}"), "journal push verification failed"
+    assert ev_journal_sha == git_remote_sha(EV, f"refs/heads/{EB}"), (
+        "journal push verification failed"
+    )
 
     # Persist journal ACK outside journal
     shutil.copyfile(journal_run, BACKUP / "journal_ack/journal.jsonl")
@@ -405,12 +567,26 @@ def main() -> int:
         "backup": backup_meta,
         "ts_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
-    (BACKUP / "journal_ack/latest_ack.json").write_text(json.dumps(ack, indent=2, sort_keys=True) + "\n")
+    (BACKUP / "journal_ack/latest_ack.json").write_text(
+        json.dumps(ack, indent=2, sort_keys=True) + "\n"
+    )
     with (BACKUP / "journal_ack/acks.jsonl").open("a", encoding="utf-8") as af:
         af.write(json.dumps(ack, sort_keys=True, separators=(",", ":")) + "\n")
 
     # Verify with fixed check_plan.py!
-    chk = run_cmd([str(SRC / "venv/bin/python"), "-B", str(PLAN_DIR / "check_plan.py"), "--spec", str(SPEC), "--run", str(RUN), "--tip", new_tip])
+    chk = run_cmd(
+        [
+            str(SRC / "venv/bin/python"),
+            "-B",
+            str(PLAN_DIR / "check_plan.py"),
+            "--spec",
+            str(SPEC),
+            "--run",
+            str(RUN),
+            "--tip",
+            new_tip,
+        ]
+    )
     print(chk.stdout)
     print(json.dumps({"ack": ack}, indent=2))
     return 0

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Independent verifier for Origin166 C07 (Experiment E)."""
+
 import json
 from pathlib import Path
 
@@ -28,5 +29,7 @@ out = dict(
 )
 out["pass"] = out.pop("pass_")
 (DRAFTS / "C07_CHECK.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
-print("CHECK_C07:", out["pass"], "P10/P11:", out["p10_held"], out["p11_held"], flush=True)
+print(
+    "CHECK_C07:", out["pass"], "P10/P11:", out["p10_held"], out["p11_held"], flush=True
+)
 assert out["pass"]

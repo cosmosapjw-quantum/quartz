@@ -6,13 +6,16 @@ hashes per process unless PYTHONHASHSEED is fixed, so the seed changes from run 
 upper 95% bound sits near 0.50, re-run the same 10,000-resample pair bootstrap with 300 seeds and count failures
 (capped midpoint < 0.40 or upper95 < 0.50, as in the frozen gate). Reads only; writes one JSON next to this script.
 """
+
 import collections
 import json
 from pathlib import Path
 
 import numpy as np
 
-RAW = Path("/mnt/extdrive/QuartzResearch/quartz_origin174_prod_run/c08_arena_a3/arena_pairs174.jsonl")
+RAW = Path(
+    "/mnt/extdrive/QuartzResearch/quartz_origin174_prod_run/c08_arena_a3/arena_pairs174.jsonl"
+)
 rows = [json.loads(line) for line in RAW.read_text().splitlines() if line.strip()]
 MID = {"win": 1.0, "draw": 0.5, "loss": 0.0, "cap": 0.5}
 pairs = collections.defaultdict(list)
@@ -33,8 +36,15 @@ for (s, l), xs in sorted(lanes.items()):
     ups = np.array(ups)
     fails = float(np.mean((mid < 0.40) | (ups < 0.50)))
     if fails > 0 or abs(np.median(ups) - 0.5) < 0.03:
-        out[f"{s}/{l}"] = {"pairs": len(x), "mid": mid, "upper95_median": float(np.median(ups)),
-                           "upper95_range": [float(ups.min()), float(ups.max())], "fail_fraction_over_seeds": fails}
-Path(__file__).with_name("lane_gate_seed174.json").write_text(json.dumps(out, indent=1) + "\n")
+        out[f"{s}/{l}"] = {
+            "pairs": len(x),
+            "mid": mid,
+            "upper95_median": float(np.median(ups)),
+            "upper95_range": [float(ups.min()), float(ups.max())],
+            "fail_fraction_over_seeds": fails,
+        }
+Path(__file__).with_name("lane_gate_seed174.json").write_text(
+    json.dumps(out, indent=1) + "\n"
+)
 for k, v in out.items():
     print(k, json.dumps(v))

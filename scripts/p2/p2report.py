@@ -10,6 +10,7 @@ moves.  ``--by-model`` adds one row per checkpoint.
 
 Usage: p2report.py [--by-model] [--json OUT.json] FILE.jsonl ...
 """
+
 from __future__ import annotations
 
 import collections
@@ -58,17 +59,21 @@ def extras(rows):
 def row_md(name, r):
     lo, hi = r["score_x_ci95"]
     rlo, rhi = r["ratio_ec_ci95"]
-    return (f"| {name} | {r['games']} | {r['score_x']:.3f} [{lo:.3f}, {hi:.3f}] | "
-            f"{r['score_x_lb95_one_sided']:.3f} | {elo(r['score_x']):+.0f} [{elo(lo):+.0f}, {elo(hi):+.0f}] | "
-            f"{r['X_ec_per_move']:.1f} / {r['Y_ec_per_move']:.1f} | {r['ratio_ec']:.3f} [{rlo:.3f}, {rhi:.3f}] | "
-            f"{r['ratio_ec_ub95_one_sided']:.3f} | {r['X_cpu_ms_per_move']:.0f} / {r['Y_cpu_ms_per_move']:.0f} | "
-            f"{r['X_ec_per_game']:.0f} / {r['Y_ec_per_game']:.0f} | "
-            f"{r['X_server_restarts'] + r['Y_server_restarts']} |")
+    return (
+        f"| {name} | {r['games']} | {r['score_x']:.3f} [{lo:.3f}, {hi:.3f}] | "
+        f"{r['score_x_lb95_one_sided']:.3f} | {elo(r['score_x']):+.0f} [{elo(lo):+.0f}, {elo(hi):+.0f}] | "
+        f"{r['X_ec_per_move']:.1f} / {r['Y_ec_per_move']:.1f} | {r['ratio_ec']:.3f} [{rlo:.3f}, {rhi:.3f}] | "
+        f"{r['ratio_ec_ub95_one_sided']:.3f} | {r['X_cpu_ms_per_move']:.0f} / {r['Y_cpu_ms_per_move']:.0f} | "
+        f"{r['X_ec_per_game']:.0f} / {r['Y_ec_per_game']:.0f} | "
+        f"{r['X_server_restarts'] + r['Y_server_restarts']} |"
+    )
 
 
-HEADER = ("| X vs Y | games | score X [95% CI] | lb95 (1-sided) | Elo X-Y [95% CI] | NN evals/move X / Y | "
-          "ratio X/Y [95% CI] | ub95 (1-sided) | CPU ms/move X / Y | NN evals/game X / Y | restarts |\n"
-          "|---|---|---|---|---|---|---|---|---|---|---|")
+HEADER = (
+    "| X vs Y | games | score X [95% CI] | lb95 (1-sided) | Elo X-Y [95% CI] | NN evals/move X / Y | "
+    "ratio X/Y [95% CI] | ub95 (1-sided) | CPU ms/move X / Y | NN evals/game X / Y | restarts |\n"
+    "|---|---|---|---|---|---|---|---|---|---|---|"
+)
 
 
 def main(argv):

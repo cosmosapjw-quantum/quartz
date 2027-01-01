@@ -11,6 +11,7 @@ Replay panel, per lane: the first 16 roots; one CPU-budgeted search at the lane'
 and under b162_lazy, then a fixed-N search with N = the reported iterations under b161_V2 with the same seed (I1 under
 a CPU budget; the b161_V2 pair is the control that replay identity holds at all).
 """
+
 import argparse
 import gzip
 import json
@@ -54,13 +55,23 @@ def budget_of(lane):
 
 def record(r, row, budget):
     m = r["memory"]
-    return dict(root=row["id"], budget=budget, chosen=r["chosen"]["move_id"],
-                moves=[s["move_id"] for s in r["root_action_scores"]],
-                visits=[s["visits"] for s in r["root_action_scores"]], q=[s["q"] for s in r["root_action_scores"]],
-                prior=[[e["move_id"], e["prob"]] for e in r["root_evaluation"]["policy"]],
-                root_value=r["root_value"], iterations=r["iterations"], evaluator_calls=r["evaluator_calls"],
-                tt_slots=m.get("tt_slots_before_drop"), offpath=m.get("retired_offpath_nodes"),
-                retired=m.get("retired_nodes"), cpu_ns=r["cpu_used_at_stop_ns"], origin162=m.get("origin162"))
+    return dict(
+        root=row["id"],
+        budget=budget,
+        chosen=r["chosen"]["move_id"],
+        moves=[s["move_id"] for s in r["root_action_scores"]],
+        visits=[s["visits"] for s in r["root_action_scores"]],
+        q=[s["q"] for s in r["root_action_scores"]],
+        prior=[[e["move_id"], e["prob"]] for e in r["root_evaluation"]["policy"]],
+        root_value=r["root_value"],
+        iterations=r["iterations"],
+        evaluator_calls=r["evaluator_calls"],
+        tt_slots=m.get("tt_slots_before_drop"),
+        offpath=m.get("retired_offpath_nodes"),
+        retired=m.get("retired_nodes"),
+        cpu_ns=r["cpu_used_at_stop_ns"],
+        origin162=m.get("origin162"),
+    )
 
 
 def lane_panel(lane):
@@ -70,8 +81,14 @@ def lane_panel(lane):
     E.protocol_log("lifetime")
     rows = roots(lane, ROOTS)
     frozen = str(E.frozen_model(lane))
-    result = dict(schema="origin162_identity_panel/v1", lane=lane, arms={}, replay={},
-                  binary161_sha256=E.BINARY161_SHA, binary162_sha256=binary("162")[1])
+    result = dict(
+        schema="origin162_identity_panel/v1",
+        lane=lane,
+        arms={},
+        replay={},
+        binary161_sha256=E.BINARY161_SHA,
+        binary162_sha256=binary("162")[1],
+    )
     cpu0, lives = time.process_time_ns(), {}
     for arm, (tag, env) in ARMS.items():
         E.bind_binary(*binary(tag), kernel="transposed", extra_env=env)
@@ -81,7 +98,12 @@ def lane_panel(lane):
             for row in rows:
                 for budget in BUDGETS:
                     native.open(lane, row["history"], features=False)
-                    r = native.fixed(frozen, budget, E.seed("identity162", lane, row["id"], budget), scores=True)
+                    r = native.fixed(
+                        frozen,
+                        budget,
+                        E.seed("identity162", lane, row["id"], budget),
+                        scores=True,
+                    )
                     records.append(record(r, row, budget))
                     native.forget()
         finally:
@@ -96,7 +118,12 @@ def lane_panel(lane):
         try:
             for row in rows[:REPLAY_ROOTS]:
                 native.open(lane, row["history"], features=False)
-                r = native.cpu(frozen, budget_ns, E.seed("identity162-replay", lane, row["id"]), scores=True)
+                r = native.cpu(
+                    frozen,
+                    budget_ns,
+                    E.seed("identity162-replay", lane, row["id"]),
+                    scores=True,
+                )
                 cpu_runs.append(record(r, row, budget_ns))
                 native.forget()
         finally:
@@ -107,14 +134,23 @@ def lane_panel(lane):
         try:
             for row, c in zip(rows[:REPLAY_ROOTS], cpu_runs):
                 native.open(lane, row["history"], features=False)
-                r = native.fixed(frozen, c["iterations"], E.seed("identity162-replay", lane, row["id"]), scores=True)
+                r = native.fixed(
+                    frozen,
+                    c["iterations"],
+                    E.seed("identity162-replay", lane, row["id"]),
+                    scores=True,
+                )
                 fixed_runs.append(record(r, row, c["iterations"]))
                 native.forget()
         finally:
             lives["replayfixed_" + arm] = native.close()
-        result["replay"][arm] = dict(cpu=cpu_runs, fixed=fixed_runs, budget_ns=budget_ns)
+        result["replay"][arm] = dict(
+            cpu=cpu_runs, fixed=fixed_runs, budget_ns=budget_ns
+        )
     result["native_processes"] = lives
-    result["allin_cpu_ns"] = time.process_time_ns() - cpu0 + sum(v["cpu_ns"] for v in lives.values())
+    result["allin_cpu_ns"] = (
+        time.process_time_ns() - cpu0 + sum(v["cpu_ns"] for v in lives.values())
+    )
     E.write(final, result)
     print("IDENTITY162", lane, flush=True)
     return dict(lane=lane)
@@ -123,21 +159,35 @@ def lane_panel(lane):
 def main():
     import concurrent.futures
     import multiprocessing
+
     parser = argparse.ArgumentParser()
     parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
-    order = sorted(E.lanes(), key=lambda lane: -{"go": 3, "gomoku": 2}.get(E.family(lane), 1))
+    order = sorted(
+        E.lanes(), key=lambda lane: -{"go": 3, "gomoku": 2}.get(E.family(lane), 1)
+    )
 
     def run():
         context = multiprocessing.get_context("spawn")
-        with concurrent.futures.ProcessPoolExecutor(max_workers=args.workers, mp_context=context) as pool:
+        with concurrent.futures.ProcessPoolExecutor(
+            max_workers=args.workers, mp_context=context
+        ) as pool:
             return list(pool.map(lane_panel, order))
 
     value, cost = E.invocation_cost(run)
-    E.write(E.RUN / "cost162" / f"identity-{time.strftime('%Y%m%dT%H%M%S')}.json",
-            dict(schema="origin162_command_cost/v1", command="identity", argv=sys.argv[1:], workers=args.workers,
-                 lanes=order, cost=cost, result=value))
+    E.write(
+        E.RUN / "cost162" / f"identity-{time.strftime('%Y%m%dT%H%M%S')}.json",
+        dict(
+            schema="origin162_command_cost/v1",
+            command="identity",
+            argv=sys.argv[1:],
+            workers=args.workers,
+            lanes=order,
+            cost=cost,
+            result=value,
+        ),
+    )
     print("COMMAND162 identity", json.dumps(cost), flush=True)
 
 

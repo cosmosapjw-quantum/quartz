@@ -5,6 +5,7 @@ usage: stage165.py STAGE "note"
 Drafts live in RUN/pending_stage_drafts (excluded from raw snapshots until moved):
   STAGE.md (or already in place), STAGE_CHECK.json (optional), candidates_R.json / candidates_C.json.
 """
+
 import json
 import shutil
 import sys
@@ -21,7 +22,11 @@ def main(stage, note):
             shutil.move(str(source), str(C.D / name))
     if not (C.D / f"{stage}.md").exists():
         raise FileNotFoundError(stage + ".md")
-    table = json.loads((DRAFTS / ("candidates_R.json" if stage[0] == "R" else "candidates_C.json")).read_text())
+    table = json.loads(
+        (
+            DRAFTS / ("candidates_R.json" if stage[0] == "R" else "candidates_C.json")
+        ).read_text()
+    )
     candidates = C.read(C.D / "CANDIDATES165.json")
     if stage not in candidates:
         candidates[stage] = table[stage]

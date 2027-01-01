@@ -9,6 +9,7 @@ At n* <= 1, (n* - 1) == 0, so S_i^EB is strictly monotone in P_i (identical to p
 At n* >= 2, S_i^EB smoothly arbitrates between sample-precision Q_i and cortical habit log-prior.
 Writes RUN/probe164/PRECISION_EB_CAL164.json.
 """
+
 import concurrent.futures
 import gzip
 import json
@@ -49,11 +50,19 @@ def prior_probs_for_row(w, x_row, scores):
 
 def eval_lane_cal(lane):
     E.protocol_log("lifetime")
-    E.bind_binary(E.BINARY163, E.BINARY163_SHA, extra_env={"QUARTZ163_V4": "1", "QUARTZ162_TIE": "last"})
-    rows = json.load(gzip.open(E.OUT159 / "data" / lane / "calibration.rows.json.gz", "rt"))[:128]
+    E.bind_binary(
+        E.BINARY163,
+        E.BINARY163_SHA,
+        extra_env={"QUARTZ163_V4": "1", "QUARTZ162_TIE": "last"},
+    )
+    rows = json.load(
+        gzip.open(E.OUT159 / "data" / lane / "calibration.rows.json.gz", "rt")
+    )[:128]
     cal_npz = np.load(E.OUT159 / "data" / lane / "calibration.npz")
     cal_x = cal_npz["x"][:128]
-    ref = json.load(gzip.open(E.OUT160 / "reference_cal" / f"{lane}.json.gz", "rt"))["records"]
+    ref = json.load(gzip.open(E.OUT160 / "reference_cal" / f"{lane}.json.gz", "rt"))[
+        "records"
+    ]
     model = E.repaired163_model(lane)
     w, _, _ = T.read_model(model)
     log = E.RUN / "probe164" / "cal_eb_logs" / f"{lane}.jsonl"
@@ -75,21 +84,29 @@ def eval_lane_cal(lane):
             pmap = prior_probs_for_row(w, cal_x[i], scores)
             top_n = max(int(s["visits"]) for s in scores)
             tied = [
-                (int(s["move_id"]), float(pmap[int(s["move_id"])]), int(s["visits"]),
-                 float(s["q"]) if int(s["visits"]) > 0 else None)
+                (
+                    int(s["move_id"]),
+                    float(pmap[int(s["move_id"])]),
+                    int(s["visits"]),
+                    float(s["q"]) if int(s["visits"]) > 0 else None,
+                )
                 for s in scores
                 if int(s["visits"]) == top_n
             ]
-            rmap = {int(t["move_id"]): float(t["qhat"]) for t in ref[i]["proxy"]["typed"]}
+            rmap = {
+                int(t["move_id"]): float(t["qhat"]) for t in ref[i]["proxy"]["typed"]
+            }
             qstar = float(ref[i]["proxy"]["qstar"])
-            roots.append(dict(
-                overridden=overridden,
-                native_mv=native_mv,
-                top_n=int(top_n),
-                tied=tied,
-                rmap=rmap,
-                qstar=qstar,
-            ))
+            roots.append(
+                dict(
+                    overridden=overridden,
+                    native_mv=native_mv,
+                    top_n=int(top_n),
+                    tied=tied,
+                    rmap=rmap,
+                    qstar=qstar,
+                )
+            )
     finally:
         n.close()
     return lane, roots
@@ -123,7 +140,9 @@ def pick_rule(root, mode, kappa0=1.0, c_prior=0.05):
     if mode == "prior":
         return max(tied, key=lambda t: (t[1], -t[0]))[0]
     if mode == "q":
-        return max(tied, key=lambda t: (t[3] if t[3] is not None else -1e9, t[1], -t[0]))[0]
+        return max(
+            tied, key=lambda t: (t[3] if t[3] is not None else -1e9, t[1], -t[0])
+        )[0]
     if mode == "hybrid":
         return pick_rule(root, "q" if top_n >= 2 else "prior")
     if mode == "eb":
@@ -152,11 +171,24 @@ def main():
             all_roots[lane] = roots
     base_reg = {}
     for mode in ("last", "prior", "q", "hybrid"):
-        lv = {l: float(np.mean([regret_of(r, pick_rule(r, mode)) for r in rs])) for l, rs in all_roots.items()}
+        lv = {
+            l: float(np.mean([regret_of(r, pick_rule(r, mode)) for r in rs]))
+            for l, rs in all_roots.items()
+        }
         m6, fm = macro6(lv)
         base_reg[mode] = dict(macro6=m6, families=fm)
-    tie2_total = sum(1 for rs in all_roots.values() for r in rs if not r["overridden"] and len(r["tied"]) >= 2 and r["top_n"] >= 2)
-    tie2_4_total = sum(1 for rs in all_roots.values() for r in rs if not r["overridden"] and len(r["tied"]) >= 2 and 2 <= r["top_n"] <= 4)
+    tie2_total = sum(
+        1
+        for rs in all_roots.values()
+        for r in rs
+        if not r["overridden"] and len(r["tied"]) >= 2 and r["top_n"] >= 2
+    )
+    tie2_4_total = sum(
+        1
+        for rs in all_roots.values()
+        for r in rs
+        if not r["overridden"] and len(r["tied"]) >= 2 and 2 <= r["top_n"] <= 4
+    )
     grid = []
     for k0 in KAPPA_GRID:
         for cp in CPRIOR_GRID:
@@ -172,17 +204,22 @@ def main():
                     regs.append(regret_of(r, m_eb))
                 lv[l] = float(np.mean(regs))
             m6, fm = macro6(lv)
-            grid.append(dict(
-                kappa0=k0,
-                c_prior=cp,
-                macro6=m6,
-                delta_vs_last=m6 - base_reg["last"]["macro6"],
-                delta_vs_hybrid=m6 - base_reg["hybrid"]["macro6"],
-                flips_vs_hybrid=diff_hyb,
-                families=fm,
-            ))
+            grid.append(
+                dict(
+                    kappa0=k0,
+                    c_prior=cp,
+                    macro6=m6,
+                    delta_vs_last=m6 - base_reg["last"]["macro6"],
+                    delta_vs_hybrid=m6 - base_reg["hybrid"]["macro6"],
+                    flips_vs_hybrid=diff_hyb,
+                    families=fm,
+                )
+            )
     active = [g for g in grid if g["flips_vs_hybrid"] >= 5]
-    best = min(active if active else grid, key=lambda g: (g["macro6"], g["kappa0"], g["c_prior"]))
+    best = min(
+        active if active else grid,
+        key=lambda g: (g["macro6"], g["kappa0"], g["c_prior"]),
+    )
     res = dict(
         schema="origin164_precision_eb_cal/v1",
         split="cal0_127_only_zero_test_access",

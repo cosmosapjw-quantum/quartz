@@ -1,9 +1,23 @@
 from pathlib import Path
-def edit(p,a,b):
- p=Path(p);s=p.read_text();assert s.count(a)==1,(p,a[:100],s.count(a));p.write_text(s.replace(a,b))
-p="src/mcts/adaptive117.rs"
-edit(p,"                16 + ((f >> 25) & 7)","                16 + 8*u32::from(f & (1<<28)!=0) + ((f >> 25) & 7)")
-edit(p,'include!("intervention122_table.rs");','''include!("intervention122_table.rs");
+
+
+def edit(p, a, b):
+    p = Path(p)
+    s = p.read_text()
+    assert s.count(a) == 1, (p, a[:100], s.count(a))
+    p.write_text(s.replace(a, b))
+
+
+p = "src/mcts/adaptive117.rs"
+edit(
+    p,
+    "                16 + ((f >> 25) & 7)",
+    "                16 + 8*u32::from(f & (1<<28)!=0) + ((f >> 25) & 7)",
+)
+edit(
+    p,
+    'include!("intervention122_table.rs");',
+    """include!("intervention122_table.rs");
 include!("dynamic123_table.rs");
 const FIRST_KIND123:[u32;4]=[11,16,26,27];
 #[derive(Debug,Serialize)]
@@ -22,10 +36,22 @@ fn second_bin123(bounds:[i8;2],need:u32)->usize{
 fn second_action123(k:u32,b:usize,available:[bool;3])->usize{
     let proposed=match k{24=>1,25=>2,26=>SECOND123[0][b],27=>SECOND123[1][b],_=>0};
     if available[proposed]{proposed}else{0}
-}''')
-edit(p,"    pub bin122: Option<usize>,","    pub bin122: Option<usize>,\n    pub choice123:Option<u32>,\n    pub bin123:Option<usize>,\n    pub second123:Option<Second123>,")
-edit(p,"    let bin122 = if policy.kind >= 16 {","    let bin122 = if (16..=23).contains(&policy.kind) {")
-edit(p,"    let policy = Policy {\n        kind: choice122.map_or(policy.kind, |a| KINDS122[a]),\n    };",'''    let bin123=if policy.kind>=24{Some(2*usize::from(base.features[4]>0.)+usize::from(base.features[3]>0.125))}else{None};
+}""",
+)
+edit(
+    p,
+    "    pub bin122: Option<usize>,",
+    "    pub bin122: Option<usize>,\n    pub choice123:Option<u32>,\n    pub bin123:Option<usize>,\n    pub second123:Option<Second123>,",
+)
+edit(
+    p,
+    "    let bin122 = if policy.kind >= 16 {",
+    "    let bin122 = if (16..=23).contains(&policy.kind) {",
+)
+edit(
+    p,
+    "    let policy = Policy {\n        kind: choice122.map_or(policy.kind, |a| KINDS122[a]),\n    };",
+    """    let bin123=if policy.kind>=24{Some(2*usize::from(base.features[4]>0.)+usize::from(base.features[3]>0.125))}else{None};
     let choice123=bin123.map(|b| match policy.kind {
         28=>FIRST_KIND123[FIRST123[0][b]],
         29=>FIRST_KIND123[FIRST123[1][b]],
@@ -34,9 +60,17 @@ edit(p,"    let policy = Policy {\n        kind: choice122.map_or(policy.kind, |
     });
     let policy = Policy {
         kind: choice123.unwrap_or_else(||choice122.map_or(policy.kind, |a| KINDS122[a])),
-    };''')
-edit(p,"    if matches!(policy.kind, 9 | 12 | 14 | 15 | 18..=21) {","    if matches!(policy.kind, 9 | 12 | 14 | 15 | 18..=21 | 26) {")
-edit(p,"    candidates.truncate(2);","""    if matches!(policy.kind,24|25|27){
+    };""",
+)
+edit(
+    p,
+    "    if matches!(policy.kind, 9 | 12 | 14 | 15 | 18..=21) {",
+    "    if matches!(policy.kind, 9 | 12 | 14 | 15 | 18..=21 | 26) {",
+)
+edit(
+    p,
+    "    candidates.truncate(2);",
+    """    if matches!(policy.kind,24|25|27){
         // V's first rival exactly matches legacy V. Preserve the original
         // incumbent as the optional second target even if outside top two.
         let r=candidates.iter().copied().find(|i|Some(*i)!=incumbent119);
@@ -45,13 +79,25 @@ edit(p,"    candidates.truncate(2);","""    if matches!(policy.kind,24|25|27){
         if let Some(i)=r{candidates.push(i);}
         if let Some(i)=inc{candidates.push(i);}
     }
-    candidates.truncate(2);""")
-edit(p,"        18 | 20 | 21 => {","        18 | 20 | 21 | 26 => {")
-edit(p,"        19 => {","        19 | 24 | 25 | 27 => {")
-edit(p,"        bin122,\n        polarity118:","        bin122,choice123,bin123,second123:None,\n        polarity118:")
-edit(p,"        if let Some(k) = self.polarity118.filter(|k| (18..=21).contains(k)) {","""        if let Some(k)=self.polarity118.filter(|k|(24..=27).contains(k)){self.prove123(a,b,moves,k);return;}
-        if let Some(k) = self.polarity118.filter(|k| (18..=21).contains(k)) {""")
-edit(p,"    // Fixed intervention recipes. No learned model observes alternative outcomes.",'''    // Actual resident two-stage controller. The second action is selected
+    candidates.truncate(2);""",
+)
+edit(p, "        18 | 20 | 21 => {", "        18 | 20 | 21 | 26 => {")
+edit(p, "        19 => {", "        19 | 24 | 25 | 27 => {")
+edit(
+    p,
+    "        bin122,\n        polarity118:",
+    "        bin122,choice123,bin123,second123:None,\n        polarity118:",
+)
+edit(
+    p,
+    "        if let Some(k) = self.polarity118.filter(|k| (18..=21).contains(k)) {",
+    """        if let Some(k)=self.polarity118.filter(|k|(24..=27).contains(k)){self.prove123(a,b,moves,k);return;}
+        if let Some(k) = self.polarity118.filter(|k| (18..=21).contains(k)) {""",
+)
+edit(
+    p,
+    "    // Fixed intervention recipes. No learned model observes alternative outcomes.",
+    """    // Actual resident two-stage controller. The second action is selected
     // only from the materialized first frontier, never from alternative labels.
     fn slice123(t:&mut proof111::Frontier119,g:i8,ordinal:usize)->Option<Slice119>{
         let wb=t.pair120();let need=wb[usize::from(g==-1)];
@@ -78,8 +124,12 @@ edit(p,"    // Fixed intervention recipes. No learned model observes alternative
         self.proofs.push(Branch{index:i,move_idx:m,value:if bounds[0]==bounds[1]{Some(bounds[0])}else{None},goal118:None,interval119:Some(bounds),slices119:slices,trace120:t.trace120(),work:t.work,elapsed_ns:start.elapsed().as_nanos().min(u64::MAX as u128) as u64});
         if action==2{self.buy122(a,b,moves,other.expect("switch available"),-g,false,1);}
     }
-    // Fixed intervention recipes. No learned model observes alternative outcomes.''')
-edit(p,"    #[test]\n    fn intervention122_masks_and_draw()",'''    #[test]
+    // Fixed intervention recipes. No learned model observes alternative outcomes.""",
+)
+edit(
+    p,
+    "    #[test]\n    fn intervention122_masks_and_draw()",
+    """    #[test]
     fn dynamic123_state_and_mask(){
         assert_eq!(second_bin123([-1,1],9),0);
         assert_eq!(second_bin123([-1,1],8),1);
@@ -98,8 +148,19 @@ edit(p,"    #[test]\n    fn intervention122_masks_and_draw()",'''    #[test]
         }
     }
     #[test]
-    fn intervention122_masks_and_draw()''')
-p="scripts/p2/p2bench.py"
-flags={a+"123":540057623+(1<<31)+(1<<28)+(i<<25) for i,a in enumerate("UJPQBH")}
-edit(p,'    "H121": {"meta_cert": 2083561495},','    "H121": {"meta_cert": 2083561495},\n'+'\n'.join(f'    "{k}": {{"meta_cert": {v}}},' for k,v in flags.items()))
-Path("src/mcts/dynamic123_table.rs").write_text("// Fixed-panel placeholder. Learned modes not tested until actual fit.\nconst SECOND123:[[usize;5];2]=[[0;5];2];\nconst FIRST123:[[usize;4];2]=[[0;4];2];\n")
+    fn intervention122_masks_and_draw()""",
+)
+p = "scripts/p2/p2bench.py"
+flags = {
+    a + "123": 540057623 + (1 << 31) + (1 << 28) + (i << 25)
+    for i, a in enumerate("UJPQBH")
+}
+edit(
+    p,
+    '    "H121": {"meta_cert": 2083561495},',
+    '    "H121": {"meta_cert": 2083561495},\n'
+    + "\n".join(f'    "{k}": {{"meta_cert": {v}}},' for k, v in flags.items()),
+)
+Path("src/mcts/dynamic123_table.rs").write_text(
+    "// Fixed-panel placeholder. Learned modes not tested until actual fit.\nconst SECOND123:[[usize;5];2]=[[0;5];2];\nconst FIRST123:[[usize;4];2]=[[0;4];2];\n"
+)

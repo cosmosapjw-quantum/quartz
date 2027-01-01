@@ -7,6 +7,7 @@ Four strictly non-overlapping compute buckets:
   3. engineering_cpu_seconds (C02 targeted tests/build + C08 clean git-archive build/full test suite)
   4. backup_and_verification_cpu_seconds (PUBLICATION164.jsonl checkpoints + RESTORE164.json restore checks)
 """
+
 import glob
 import gzip
 import json
@@ -27,13 +28,17 @@ def main():
     for s in C.ORDER:
         v = read(D / f"{s}_CHECK.json")
         if v is not None:
-            checks[f"{s}_CHECK"] = dict(pass_=v.get("pass"), sha256=C.sha(D / f"{s}_CHECK.json"))
+            checks[f"{s}_CHECK"] = dict(
+                pass_=v.get("pass"), sha256=C.sha(D / f"{s}_CHECK.json")
+            )
 
     commands = {}
     for f in sorted(glob.glob(str(RUN / "cost164/*.json"))):
         v = read(f)
         if v and "cost" in v and "whole_command_cpu_s" in v["cost"]:
-            c = commands.setdefault(v["command"], dict(cpu_s=0.0, wall_s=0.0, invocations=0))
+            c = commands.setdefault(
+                v["command"], dict(cpu_s=0.0, wall_s=0.0, invocations=0)
+            )
             c["cpu_s"] += float(v["cost"]["whole_command_cpu_s"])
             c["wall_s"] += float(v["cost"].get("wall_s", 0.0))
             c["invocations"] += 1
@@ -47,10 +52,16 @@ def main():
         with gzip.open(RUN / "games164" / f"{lane}.json.gz", "rt") as f:
             d2 = json.load(f)
         replays[lane] = dict(
-            attempt1_loadspike=dict(cpu_s=d1["allin_cpu_ns"] / 1e9, max_base_entry=d1["max_baseline_entry_ratio"],
-                                    load=(d1["load_at_start"], d1["load_at_end"])),
-            replay_valid=dict(cpu_s=d2["allin_cpu_ns"] / 1e9, max_base_entry=d2["max_baseline_entry_ratio"],
-                              note=d2.get("replay_note")),
+            attempt1_loadspike=dict(
+                cpu_s=d1["allin_cpu_ns"] / 1e9,
+                max_base_entry=d1["max_baseline_entry_ratio"],
+                load=(d1["load_at_start"], d1["load_at_end"]),
+            ),
+            replay_valid=dict(
+                cpu_s=d2["allin_cpu_ns"] / 1e9,
+                max_base_entry=d2["max_baseline_entry_ratio"],
+                note=d2.get("replay_note"),
+            ),
         )
 
     games_per_lane = {}
@@ -73,17 +84,30 @@ def main():
     gpu_s1 = float(s1.get("gpu_seconds_total", 0.0))
     gpu_s2 = float(s2.get("gpu_seconds_total", 0.0))
     gpu_imp = float(imp_tr.get("gpu_seconds_total", 0.0))
-    gpu_host_cpu = (float(s1.get("cpu_seconds_total", 0.0))
-                    + float(s2.get("cpu_seconds_total", 0.0))
-                    + float(imp_tr.get("cpu_seconds_total", 0.0)))
+    gpu_host_cpu = (
+        float(s1.get("cpu_seconds_total", 0.0))
+        + float(s2.get("cpu_seconds_total", 0.0))
+        + float(imp_tr.get("cpu_seconds_total", 0.0))
+    )
 
     regen_cpu = float((rg_sum.get("cost") or {}).get("whole_command_cpu_s", 0.0))
     sel_cal_cpu = float((sel_cal.get("cost") or {}).get("whole_command_cpu_s", 0.0))
-    sa_cpu = ((sa.get("v5_stress") or {}).get("cpu_ns", 0) + (sa.get("rollback0_control") or {}).get("cpu_ns", 0)) / 1e9
-    ext_cpu = (float(ext_p.get("allin_cpu_ns", 0)) + float(ext_g.get("allin_cpu_ns", 0))) / 1e9
+    sa_cpu = (
+        (sa.get("v5_stress") or {}).get("cpu_ns", 0)
+        + (sa.get("rollback0_control") or {}).get("cpu_ns", 0)
+    ) / 1e9
+    ext_cpu = (
+        float(ext_p.get("allin_cpu_ns", 0)) + float(ext_g.get("allin_cpu_ns", 0))
+    ) / 1e9
     extra_regen = 0.0 if "regen" in commands else regen_cpu
     extra_sel_cal = 0.0 if "select_cal" in commands else sel_cal_cpu
-    cmd_cpu_s = sum(c["cpu_s"] for c in commands.values()) + extra_regen + extra_sel_cal + sa_cpu + ext_cpu
+    cmd_cpu_s = (
+        sum(c["cpu_s"] for c in commands.values())
+        + extra_regen
+        + extra_sel_cal
+        + sa_cpu
+        + ext_cpu
+    )
 
     science = dict(
         native_commands=commands,
@@ -112,11 +136,15 @@ def main():
     b_c02 = read(RUN / "native164/BUILD164.json") or {}
     c02_chk = read(D / "C02_CHECK.json") or {}
     b_c08 = read(RUN / "native164/BUILD164_C08.json") or {}
-    c02_eng_cpu = float(c02_chk.get("engineering_cpu_s", b_c02.get("build_cpu_seconds", 0.0)))
+    c02_eng_cpu = float(
+        c02_chk.get("engineering_cpu_s", b_c02.get("build_cpu_seconds", 0.0))
+    )
     c08_build_cpu = float(b_c08.get("build_cpu_seconds", 0.0))
     c08_test_cpu = float(b_c08.get("test_cpu_seconds", 0.0))
     engineering = dict(
-        c02_build_and_targeted_tests=dict(build=b_c02, total_c02_engineering_cpu_seconds=c02_eng_cpu),
+        c02_build_and_targeted_tests=dict(
+            build=b_c02, total_c02_engineering_cpu_seconds=c02_eng_cpu
+        ),
         c08_clean_build_and_full_tests=b_c08,
         total_engineering_cpu_seconds=c02_eng_cpu + c08_build_cpu + c08_test_cpu,
         note="Release builds and native Rust test suites only; never mixed with science or backup compute.",
@@ -177,7 +205,9 @@ def main():
             harness=read(D / "HARNESS_SUMMARY164.json"),
             judgments=C.rows(D / "JUDGMENTS164.jsonl"),
         ),
-        drift=C.rows(D / "DRIFT164.jsonl")[-1] if C.rows(D / "DRIFT164.jsonl") else None,
+        drift=C.rows(D / "DRIFT164.jsonl")[-1]
+        if C.rows(D / "DRIFT164.jsonl")
+        else None,
         p2=dict(
             status="unresolved; not promoted",
             gate="Gomoku7 >= 30% full-NN evaluation reduction plus the original preregistered noninferiority",
@@ -187,15 +217,21 @@ def main():
     C.write(D / "EVIDENCE164.json", value)
     print(
         "EVIDENCE164",
-        json.dumps(dict(
-            checks=len(checks),
-            science_cpu_s=round(science["total_science_cpu_seconds"], 1),
-            science_gpu_s=round(science["total_science_gpu_seconds"], 2),
-            engineering_cpu_s=round(engineering["total_engineering_cpu_seconds"], 1),
-            backup_cpu_s=round(backup["total_backup_and_verification_cpu_seconds"], 2),
-            has_restore=restore is not None,
-            has_harness=value["results"]["harness"] is not None,
-        )),
+        json.dumps(
+            dict(
+                checks=len(checks),
+                science_cpu_s=round(science["total_science_cpu_seconds"], 1),
+                science_gpu_s=round(science["total_science_gpu_seconds"], 2),
+                engineering_cpu_s=round(
+                    engineering["total_engineering_cpu_seconds"], 1
+                ),
+                backup_cpu_s=round(
+                    backup["total_backup_and_verification_cpu_seconds"], 2
+                ),
+                has_restore=restore is not None,
+                has_harness=value["results"]["harness"] is not None,
+            )
+        ),
         flush=True,
     )
 

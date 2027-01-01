@@ -36,7 +36,11 @@ def rent_or_buy_grid() -> dict:
                 optimum = min(requests * fresh_extra_cost, acquisition_cost)
                 # All quantities are positive integers; this comparison is exact.
                 assert online < 2 * optimum, (
-                    acquisition_cost, fresh_extra_cost, requests, online, optimum
+                    acquisition_cost,
+                    fresh_extra_cost,
+                    requests,
+                    online,
+                    optimum,
                 )
                 ratio = Fraction(online, optimum)
                 if ratio > max_ratio:
@@ -89,8 +93,7 @@ def kl_robust_bound(rng: random.Random) -> dict:
         normalizer = sum(unnormalized)
         posterior = [value / normalizer for value in unnormalized]
         divergence = sum(
-            after * math.log(after / before)
-            for after, before in zip(posterior, prior)
+            after * math.log(after / before) for after, before in zip(posterior, prior)
         )
         actual_gain_change = sum(
             (after - before) * value
@@ -101,10 +104,14 @@ def kl_robust_bound(rng: random.Random) -> dict:
         slack = actual_gain_change - lower_bound
         assert math.isfinite(slack)
         assert slack >= -tolerance, (case, slack, actual_gain_change, lower_bound)
-        assert all(abs(actual - estimated) <= delta + tolerance
-                   for actual, estimated in zip(true_gain, estimated_gain))
+        assert all(
+            abs(actual - estimated) <= delta + tolerance
+            for actual, estimated in zip(true_gain, estimated_gain)
+        )
         min_slack = min(min_slack, slack)
-        max_normalization_error = max(max_normalization_error, abs(sum(posterior) - 1.0))
+        max_normalization_error = max(
+            max_normalization_error, abs(sum(posterior) - 1.0)
+        )
     return {
         "cases": cases,
         "candidates_per_case": 7,
@@ -138,11 +145,11 @@ def exact_index_with_collisions(rng: random.Random) -> dict:
     negative_queries = 0
     for case in range(10_000):
         key = (
-            rng.choice(records)
-            if rng.random() < 0.7
-            else ((99, 99), rng.randrange(3))
+            rng.choice(records) if rng.random() < 0.7 else ((99, 99), rng.randrange(3))
         )
-        scanned = [record_id for record_id, record in enumerate(records) if record == key]
+        scanned = [
+            record_id for record_id, record in enumerate(records) if record == key
+        ]
         located = [
             record_id
             for record_id in index.get((coarse_bucket(key[0]), key[1]), [])
@@ -174,8 +181,11 @@ def exact_index_with_collisions(rng: random.Random) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=153)
-    parser.add_argument("--output", type=Path,
-                        default=Path(__file__).resolve().with_name("THEORY_CHECKS153.json"))
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=Path(__file__).resolve().with_name("THEORY_CHECKS153.json"),
+    )
     args = parser.parse_args()
     rng = random.Random(args.seed)
     source = Path(__file__).resolve()
@@ -194,7 +204,9 @@ def main() -> None:
         "status": "PASS_ALL_FINITE_CHECKS",
     }
     # The previous lowercase artifact is intentionally untouched.
-    args.output.write_text(json.dumps(results, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    args.output.write_text(
+        json.dumps(results, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
     print(json.dumps(results, indent=2, sort_keys=True))
 
 

@@ -1,12 +1,25 @@
 from checkpoint139 import *
-def rep(s,a,b,n=1):
- assert s.count(a)==n,(a[:120],s.count(a),n);return s.replace(a,b)
-old=ROOT/"src/mcts/hetero138.rs";s=old.read_text()
-s=rep(s,'#[path = "hetero138_gravity.rs"]','#[path = "hetero139_gravity.rs"]')
-s=rep(s,'#[path = "hetero138_rapfi.rs"]','#[path = "hetero139_rapfi.rs"]')
-s=rep(s,'use gravity::Gravity;','use gravity::Gravity;\n#[path="hetero139_hex.rs"] mod hex;\n#[path="hetero139_nn.rs"] mod nn;\nuse hex::Hex;')
-needle='fn gate138(replies: usize, remaining: u32, known: bool) -> bool {'
-s=rep(s,needle,'''fn linear_witness(bs:&[Interval])->Option<usize>{
+
+
+def rep(s, a, b, n=1):
+    assert s.count(a) == n, (a[:120], s.count(a), n)
+    return s.replace(a, b)
+
+
+old = ROOT / "src/mcts/hetero138.rs"
+s = old.read_text()
+s = rep(s, '#[path = "hetero138_gravity.rs"]', '#[path = "hetero139_gravity.rs"]')
+s = rep(s, '#[path = "hetero138_rapfi.rs"]', '#[path = "hetero139_rapfi.rs"]')
+s = rep(
+    s,
+    "use gravity::Gravity;",
+    'use gravity::Gravity;\n#[path="hetero139_hex.rs"] mod hex;\n#[path="hetero139_nn.rs"] mod nn;\nuse hex::Hex;',
+)
+needle = "fn gate138(replies: usize, remaining: u32, known: bool) -> bool {"
+s = rep(
+    s,
+    needle,
+    """fn linear_witness(bs:&[Interval])->Option<usize>{
  let top=bs.iter().map(|b|b.1).max()?;
  let count=bs.iter().filter(|b|b.1==top).count();
  let second=bs.iter().filter(|b|b.1<top).map(|b|b.1).max().unwrap_or(-1);
@@ -21,11 +34,14 @@ fn corrected(p:&[f32],bs:&[Interval])->Vec<f32>{
  for (i,x) in bs.iter().enumerate(){if x.1<lb{removed+=q[i];q[i]=0.;}}
  q[b]+=removed;q
 }
-fn gate138(replies: usize, remaining: u32, known: bool) -> bool {''')
+fn gate138(replies: usize, remaining: u32, known: bool) -> bool {""",
+)
 # One map per node, eligible subsequence sorted with the original rank and stable legal tie order.
-needle='// A typed history, not a TT key.'
-i=s.index(needle)
-s=s[:i]+'''fn indexed<'a,G:GameState>(s:&G,node:Option<&'a MctsNode<G::Move>>,legal:&[G::Move],
+needle = "// A typed history, not a TT key."
+i = s.index(needle)
+s = (
+    s[:i]
+    + """fn indexed<'a,G:GameState>(s:&G,node:Option<&'a MctsNode<G::Move>>,legal:&[G::Move],
     h:&mut Vec<G::Move>,mem:&Memory<G::Move>,w:&mut Work,probe:bool,guard:bool,root:bool)
     ->Vec<(G::Move,Option<&'a MctsNode<G::Move>>)>{
  let mut map=HashMap::new();
@@ -42,67 +58,118 @@ s=s[:i]+'''fn indexed<'a,G:GameState>(s:&G,node:Option<&'a MctsNode<G::Move>>,le
  out.sort_by_key(|x|(std::cmp::Reverse(x.2),s.move_to_idx(x.0)));
  out.into_iter().map(|(m,c,_)|(m,c)).collect()
 }
-'''+s[i:]
-s=rep(s,'''    probe: bool,
-) -> Option<i8> {''','''    probe: bool,
+"""
+    + s[i:]
+)
+s = rep(
+    s,
+    """    probe: bool,
+) -> Option<i8> {""",
+    """    probe: bool,
     fast:bool,
-) -> Option<i8> {''')
-s=rep(s,'''    order(s, &mut legal, node, w);
-    let mut n = 0usize;''','''    let count=legal.len();
+) -> Option<i8> {""",
+)
+s = rep(
+    s,
+    """    order(s, &mut legal, node, w);
+    let mut n = 0usize;""",
+    """    let count=legal.len();
     let ordered=if fast {indexed(s,node,&legal,h,mem,w,probe,false,false)}
         else {order(s,&mut legal,node,w);legal.iter().copied().map(|m|(m,hint::<G>(node,m))).collect()};
-    let mut n = 0usize;''')
-s=rep(s,'''    for m in legal.iter().copied() {
-        let child = hint::<G>(node, m);''','''    for (m,child) in ordered {''')
-s=rep(s,'''            solve(&x, child, h, mem, events, w, cap, depth - 1, probe)''','''            solve(&x, child, h, mem, events, w, cap, depth - 1, probe,fast)''')
-s=rep(s,'''    if n == legal.len() {''','''    if n == count {''')
-s=rep(s,'''    guard: bool,
+    let mut n = 0usize;""",
+)
+s = rep(
+    s,
+    """    for m in legal.iter().copied() {
+        let child = hint::<G>(node, m);""",
+    """    for (m,child) in ordered {""",
+)
+s = rep(
+    s,
+    """            solve(&x, child, h, mem, events, w, cap, depth - 1, probe)""",
+    """            solve(&x, child, h, mem, events, w, cap, depth - 1, probe,fast)""",
+)
+s = rep(s, """    if n == legal.len() {""", """    if n == count {""")
+s = rep(
+    s,
+    """    guard: bool,
 ) -> Vec<Interval> {
     let mut sorted = legal.to_vec();
     order(s, &mut sorted, Some(node), w);
     let mut h = history.to_vec();
     for m in sorted {
-        let c = hint::<G>(Some(node), m);''','''    guard: bool,
+        let c = hint::<G>(Some(node), m);""",
+    """    guard: bool,
     fast:bool,
 ) -> Vec<Interval> {
     let mut h=history.to_vec();
     let ordered=if fast{indexed(s,Some(node),legal,&mut h,mem,w,false,guard,true)}
         else {let mut sorted=legal.to_vec();order(s,&mut sorted,Some(node),w);sorted.into_iter().map(|m|(m,hint::<G>(Some(node),m))).collect()};
-    for (m,c) in ordered {''')
-s=rep(s,'''                if guard { 0 } else { 2 },
+    for (m,c) in ordered {""",
+)
+s = rep(
+    s,
+    """                if guard { 0 } else { 2 },
                 false,
-            );''','''                if guard { 0 } else { 2 },
+            );""",
+    """                if guard { 0 } else { 2 },
                 false,fast,
-            );''')
-s=rep(s,'''    assert!(["B", "S", "P", "T", "R", "M"].contains(&arm));
-    let retain = matches!(arm, "R" | "M");''','''    assert!(["B", "S", "P", "T", "R", "M","F","J"].contains(&arm));
+            );""",
+)
+s = rep(
+    s,
+    """    assert!(["B", "S", "P", "T", "R", "M"].contains(&arm));
+    let retain = matches!(arm, "R" | "M");""",
+    """    assert!(["B", "S", "P", "T", "R", "M","F","J"].contains(&arm));
     let fast=matches!(arm,"F"|"J");
     let retain = matches!(arm, "R" | "M" | "J");
-    let witness_fn=if fast{linear_witness}else{root_witness};''')
-s=rep(s,'''        legal.len() as u32,
+    let witness_fn=if fast{linear_witness}else{root_witness};""",
+)
+s = rep(
+    s,
+    """        legal.len() as u32,
         true,
     );
-    let mut witness = root_witness(&bs);''','''        legal.len() as u32,
+    let mut witness = root_witness(&bs);""",
+    """        legal.len() as u32,
         true,fast,
     );
-    let mut witness = witness_fn(&bs);''')
-s=rep(s,'''                    192,
+    let mut witness = witness_fn(&bs);""",
+)
+s = rep(
+    s,
+    """                    192,
                     false,
                 );
-                witness = root_witness(&bs);''','''                    192,
+                witness = root_witness(&bs);""",
+    """                    192,
                     false,fast,
                 );
-                witness = witness_fn(&bs);''')
-s=rep(s,'''matches!(arm, "P" | "T" | "M")''','''matches!(arm, "P" | "T" | "M" | "J")''')
-s=rep(s,'''                            3,
+                witness = witness_fn(&bs);""",
+)
+s = rep(
+    s, """matches!(arm, "P" | "T" | "M")""", """matches!(arm, "P" | "T" | "M" | "J")"""
+)
+s = rep(
+    s,
+    """                            3,
                             true,
-                        );''','''                            3,
+                        );""",
+    """                            3,
                             true,fast,
-                        );''')
-s=rep(s,'''                        witness = root_witness(&bs);''','''                        witness = witness_fn(&bs);''')
+                        );""",
+)
+s = rep(
+    s,
+    """                        witness = root_witness(&bs);""",
+    """                        witness = witness_fn(&bs);""",
+)
 # Actual empirical training targets, timing excludes export, not added to empirical stats.
-s=rep(s,'''    let cert = witness.is_some();
-    let receipt = json!''','''    let cert = witness.is_some();
+s = rep(
+    s,
+    """    let cert = witness.is_some();
+    let receipt = json!""",
+    """    let cert = witness.is_some();
     let mut ns=vec![0u32;legal.len()];let mut sum=0f64;
     for e in engine.root.read_edges(){
        let i=legal.iter().position(|&m|m==e.mv).unwrap();
@@ -113,9 +180,16 @@ s=rep(s,'''    let cert = witness.is_some();
         else{ns.iter().map(|n|*n as f32/total_n as f32).collect()};
     let value=if total_n==0{let lo=bs.iter().map(|b|b.0).max().unwrap();let hi=bs.iter().map(|b|b.1).max().unwrap();if lo==hi{f32::from(lo)}else{0.}}
         else{(sum/f64::from(total_n)) as f32};
-    let receipt = json!''')
-s=rep(s,'''        "wall_ns":wall,"thread_cpu_ns":cpu});''','''        "wall_ns":wall,"thread_cpu_ns":cpu,"counts":ns,"empirical":empirical,"empirical_value":value});''')
-s=s[:s.index('const ARMS:')] + '''const ARMS:[&str;5]=["B","S","F","M","J"];
+    let receipt = json!""",
+)
+s = rep(
+    s,
+    """        "wall_ns":wall,"thread_cpu_ns":cpu});""",
+    """        "wall_ns":wall,"thread_cpu_ns":cpu,"counts":ns,"empirical":empirical,"empirical_value":value});""",
+)
+s = (
+    s[: s.index("const ARMS:")]
+    + """const ARMS:[&str;5]=["B","S","F","M","J"];
 fn sem(q:&Value)->Value{json!([q["best_debug"],q["evals"],q["visits"],q["bounds"],q["certificate"],q["stop"],q["prefix"],q["facts"],q["counts"],q["empirical_value"],q["guard"],q["observed"],q["paid"],q["purchase"],q["memory_before"],q["memory_after"]])}
 fn timed<G:GameState>(s:&G,h:&[G::Move],eval:&Arc<dyn Evaluator<G>>,prepare:&dyn Fn(),child:&dyn Fn()->u64,arm:&str,cap:u32,seed:u64,mem:&mut Memory<G::Move>)->(G::Move,Value){
  let c=child();let (m,mut r)=search(s,h,eval,prepare,arm,cap,seed,mem);r["child_cpu_ns"]=json!(child().saturating_sub(c));(m,r)
@@ -253,27 +327,50 @@ mod tests{
    }
  }
 }
-'''
-(ROOT/"src/mcts/hetero139.rs").write_text(s)
-g=(ROOT/"src/mcts/hetero138_gravity.rs").read_text()
-g=rep(g,"    fn num_actions(&self) -> usize {","    fn encode_planes_into(&self,out:&mut Vec<f32>){out.clear();out.extend(self.board.iter().map(|&v|f32::from(v==self.side)));out.extend(self.board.iter().map(|&v|f32::from(v==-self.side)));}\n    fn num_actions(&self) -> usize {")
-(ROOT/"src/mcts/hetero139_gravity.rs").write_text(g.replace("hetero138_gravity_rules","hetero139_gravity_rules"))
-r=(ROOT/"src/mcts/hetero138_rapfi.rs").read_text()
+"""
+)
+(ROOT / "src/mcts/hetero139.rs").write_text(s)
+g = (ROOT / "src/mcts/hetero138_gravity.rs").read_text()
+g = rep(
+    g,
+    "    fn num_actions(&self) -> usize {",
+    "    fn encode_planes_into(&self,out:&mut Vec<f32>){out.clear();out.extend(self.board.iter().map(|&v|f32::from(v==self.side)));out.extend(self.board.iter().map(|&v|f32::from(v==-self.side)));}\n    fn num_actions(&self) -> usize {",
+)
+(ROOT / "src/mcts/hetero139_gravity.rs").write_text(
+    g.replace("hetero138_gravity_rules", "hetero139_gravity_rules")
+)
+r = (ROOT / "src/mcts/hetero138_rapfi.rs").read_text()
 # Insert a process CPU clock query via immutable locked Bridge.
-pos=r.index("impl SharedEval")
-pos=r.index("{",pos)+1
-r=r[:pos]+'''
+pos = r.index("impl SharedEval")
+pos = r.index("{", pos) + 1
+r = (
+    r[:pos]
+    + """
     pub(super) fn cpu_ns(&self)->u64{
        let b=self.0.lock().unwrap();let mut clk:libc::clockid_t=0;
        assert_eq!(unsafe{libc::clock_getcpuclockid(b.child.id() as libc::pid_t,&mut clk)},0);
        let mut t=libc::timespec{tv_sec:0,tv_nsec:0};assert_eq!(unsafe{libc::clock_gettime(clk,&mut t)},0);
        t.tv_sec as u64*1_000_000_000+t.tv_nsec as u64
     }
-'''+r[pos:]
-(ROOT/"src/mcts/hetero139_rapfi.rs").write_text(r)
-p=ROOT/"src/main.rs";s=p.read_text();a='''    if args.get(1).is_some_and(|a|a=="--hetero138"){mcts::hetero138::cli(&args[2..]);return;}'''
+"""
+    + r[pos:]
+)
+(ROOT / "src/mcts/hetero139_rapfi.rs").write_text(r)
+p = ROOT / "src/main.rs"
+s = p.read_text()
+a = """    if args.get(1).is_some_and(|a|a=="--hetero138"){mcts::hetero138::cli(&args[2..]);return;}"""
 if a not in s:
- i=s.index('    if args.get(1).is_some_and(|a| a == "--hetero138")')
- s=s[:i]+'''    if args.get(1).is_some_and(|a|a=="--hetero139"){mcts::hetero139::cli(&args[2..]);return;}\n'''+s[i:]
-else:s=rep(s,a,'''    if args.get(1).is_some_and(|a|a=="--hetero139"){mcts::hetero139::cli(&args[2..]);return;}\n'''+a)
+    i = s.index('    if args.get(1).is_some_and(|a| a == "--hetero138")')
+    s = (
+        s[:i]
+        + """    if args.get(1).is_some_and(|a|a=="--hetero139"){mcts::hetero139::cli(&args[2..]);return;}\n"""
+        + s[i:]
+    )
+else:
+    s = rep(
+        s,
+        a,
+        """    if args.get(1).is_some_and(|a|a=="--hetero139"){mcts::hetero139::cli(&args[2..]);return;}\n"""
+        + a,
+    )
 p.write_text(s)

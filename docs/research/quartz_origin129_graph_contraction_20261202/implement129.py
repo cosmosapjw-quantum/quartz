@@ -1,18 +1,36 @@
 from pathlib import Path
-def edit(p,a,b):
- p=Path(p);s=p.read_text();assert s.count(a)==1,(p,a[:100],s.count(a));p.write_text(s.replace(a,b))
-p="src/mcts/mod.rs"
-edit(p,"pub(crate) mod resident128;","pub(crate) mod resident128;\npub(crate) mod contract129;")
-p="src/mcts/identity127.rs"
-edit(p,"    pub fn snapshot(&self) -> Stats {",'''    // Only a previously certified strict path can use this shortcut.
+
+
+def edit(p, a, b):
+    p = Path(p)
+    s = p.read_text()
+    assert s.count(a) == 1, (p, a[:100], s.count(a))
+    p.write_text(s.replace(a, b))
+
+
+p = "src/mcts/mod.rs"
+edit(
+    p,
+    "pub(crate) mod resident128;",
+    "pub(crate) mod resident128;\npub(crate) mod contract129;",
+)
+p = "src/mcts/identity127.rs"
+edit(
+    p,
+    "    pub fn snapshot(&self) -> Stats {",
+    """    // Only a previously certified strict path can use this shortcut.
     pub fn visit_repeat129(&mut self,ptr:usize,k:Key,tv:Option<f32>,expanded:bool,n:u32){
         assert!(self.mode==2&&n>0);
         self.visit(ptr,k,tv,expanded);
         self.stats.visits+=u64::from(n-1);
     }
-    pub fn snapshot(&self) -> Stats {''')
-p="src/mcts/tt.rs"
-edit(p,"    // Serial quiescent operation only: include the entire live TT graph,",'''    pub(crate) fn visit129_repeat(&self,node:&ArenaRef<MctsNode<M>>,k:[u64;3],n:u32){
+    pub fn snapshot(&self) -> Stats {""",
+)
+p = "src/mcts/tt.rs"
+edit(
+    p,
+    "    // Serial quiescent operation only: include the entire live TT graph,",
+    """    pub(crate) fn visit129_repeat(&self,node:&ArenaRef<MctsNode<M>>,k:[u64;3],n:u32){
         self.identity127.get().unwrap().lock().visit_repeat129(ArenaRef::as_ptr(node) as usize,k,node.terminal_value,node.is_expanded(),n);
     }
     // Canonical slot + graph traversal, pointer IDs assigned by first encounter.
@@ -50,9 +68,13 @@ edit(p,"    // Serial quiescent operation only: include the entire live TT graph
         for a in &self.proof111_stats{a.load(Ordering::Relaxed).hash(&mut h);}
         serde_json::json!({"hash":format!("{:016x}",h.finish()),"nodes":nodes.len(),"edges":edges,"tt_visits":s.visits})
     }
-    // Serial quiescent operation only: include the entire live TT graph,''')
-p="src/mcts/select.rs"
-edit(p,"struct SelectCoreResult<M: Copy + Send + Sync + 'static> {",'''// Full materialization, strict Gomoku7 identity, serial plain PUCT only.
+    // Serial quiescent operation only: include the entire live TT graph,""",
+)
+p = "src/mcts/select.rs"
+edit(
+    p,
+    "struct SelectCoreResult<M: Copy + Send + Sync + 'static> {",
+    """// Full materialization, strict Gomoku7 identity, serial plain PUCT only.
 pub(crate) fn graph129(root:&ArenaRef<MctsNode<usize>>,mut k:[u64;3],c:f32,tt:&TranspositionTable<usize>,exact:bool,fpu:f32)
     ->(SmallVec<[PathEdge<usize>;32]>,ArenaRef<MctsNode<usize>>,[u64;3]){
     let mut path=SmallVec::new();let mut node=*root;
@@ -77,12 +99,20 @@ pub(crate) fn graph129(root:&ArenaRef<MctsNode<usize>>,mut k:[u64;3],c:f32,tt:&T
     }
     (path,node,k)
 }
-struct SelectCoreResult<M: Copy + Send + Sync + 'static> {''')
-p="src/mcts/resident128.rs"
-edit(p,"pub(crate) fn run128(&self, b: u32, mode: u8) -> serde_json::Value {","pub(crate) fn run128(&self, b: u32, mode: u8, contract:Option<u8>, audit:bool) -> serde_json::Value {")
-s=Path(p).read_text()
-a=s.index("        for _ in 0..planned {");z=s.index("        let end = self.snapshot128();",a)
-s=s[:a]+'''        let c=contract.unwrap_or(0);
+struct SelectCoreResult<M: Copy + Send + Sync + 'static> {""",
+)
+p = "src/mcts/resident128.rs"
+edit(
+    p,
+    "pub(crate) fn run128(&self, b: u32, mode: u8) -> serde_json::Value {",
+    "pub(crate) fn run128(&self, b: u32, mode: u8, contract:Option<u8>, audit:bool) -> serde_json::Value {",
+)
+s = Path(p).read_text()
+a = s.index("        for _ in 0..planned {")
+z = s.index("        let end = self.snapshot128();", a)
+s = (
+    s[:a]
+    + """        let c=contract.unwrap_or(0);
         let tick=std::time::Instant::now();
         let root_key=self.root_state.identity127().unwrap().1;
         let mut walks=0u32;let mut avoided=0usize;let mut replayed=0usize;
@@ -144,22 +174,37 @@ s=s[:a]+'''        let c=contract.unwrap_or(0);
             }
         }
         let loop_ns=tick.elapsed().as_nanos().min(u64::MAX as u128) as u64;
-'''+s[z:]
+"""
+    + s[z:]
+)
 # preserve reference code's arithmetic and root proof readout. Add optional metadata.
-a='        serde_json::json!({"inherited":inherited,'
-assert s.count(a)==1;s=s.replace(a,'        let mut receipt=serde_json::json!({"inherited":inherited,')
-a='            "best":end[i].mv,"recommended_idx":i,"value":arms[i].q(),"proof":decision})'
-assert s.count(a)==1;s=s.replace(a,'''            "best":end[i].mv,"recommended_idx":i,"value":arms[i].q(),"proof":decision});
+a = '        serde_json::json!({"inherited":inherited,'
+assert s.count(a) == 1
+s = s.replace(a, '        let mut receipt=serde_json::json!({"inherited":inherited,')
+a = '            "best":end[i].mv,"recommended_idx":i,"value":arms[i].q(),"proof":decision})'
+assert s.count(a) == 1
+s = s.replace(
+    a,
+    """            "best":end[i].mv,"recommended_idx":i,"value":arms[i].q(),"proof":decision});
         if contract.is_some(){
             receipt["contraction129"]=serde_json::json!({"mode":c,"walks":walks,"avoided_board_actions":avoided,"replayed_board_actions":replayed,"checks":checks,"contracted":contracted,"blocks":blocks,"loop_ns":loop_ns,"digest":if audit{self.tt.digest129(self.root)}else{serde_json::Value::Null}});
         }
-        receipt''')
+        receipt""",
+)
 Path(p).write_text(s)
-p="src/mcts_server.rs"
-edit(p,'    let b=b as u32;let mode=mode as u8;\n    RESIDENT128.with','''    let contract=if let Some(v)=req.get("contraction129"){
+p = "src/mcts_server.rs"
+edit(
+    p,
+    "    let b=b as u32;let mode=mode as u8;\n    RESIDENT128.with",
+    """    let contract=if let Some(v)=req.get("contraction129"){
         let Some(k)=v.as_u64().filter(|&k|k<=2)else{return fail("contraction129 mode");};Some(k as u8)
     }else{None};
     let audit=req.get("audit129").and_then(|v|v.as_bool()).unwrap_or(false);
     let b=b as u32;let mode=mode as u8;
-    RESIDENT128.with''')
-edit(p,"let mut r=engine.run128(b,mode);","let mut r=engine.run128(b,mode,contract,audit);")
+    RESIDENT128.with""",
+)
+edit(
+    p,
+    "let mut r=engine.run128(b,mode);",
+    "let mut r=engine.run128(b,mode,contract,audit);",
+)

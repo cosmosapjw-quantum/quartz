@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Independent verification of Origin164 C08 (clean git archive HEAD build, full test suite, pre-game gate)."""
+
 import json
 import sys
 
@@ -12,8 +13,13 @@ def main():
     dep = C.read(E.RUN / "deploy164" / "DEPLOY164_C08.json")
     c02 = C.read(C.D / "C02_CHECK.json")
     problems = []
-    if not (build["head_published"] and build["build_exit"] == 0 and build["test_exit"] == 0
-            and build["tests"]["failed"] == 0 and build["bit_identical_to_c02"]):
+    if not (
+        build["head_published"]
+        and build["build_exit"] == 0
+        and build["test_exit"] == 0
+        and build["tests"]["failed"] == 0
+        and build["bit_identical_to_c02"]
+    ):
         problems.append("G1_clean_build_or_tests")
     if (E.RUN / "games164" / "GAMES164.json").exists():
         problems.append("C09_games_existed_before_C08")
@@ -31,17 +37,32 @@ def main():
     )
     out = dict(
         stage="C08",
-        build=dict(sha256=build["sha256"], bit_identical_to_c02=build["bit_identical_to_c02"],
-                   tests=build["tests"], build_cpu_seconds=build["build_cpu_seconds"],
-                   test_cpu_seconds=build["test_cpu_seconds"]),
+        build=dict(
+            sha256=build["sha256"],
+            bit_identical_to_c02=build["bit_identical_to_c02"],
+            tests=build["tests"],
+            build_cpu_seconds=build["build_cpu_seconds"],
+            test_cpu_seconds=build["test_cpu_seconds"],
+        ),
         levels=levels,
         predictions=dict(P6b=p6b),
         problems=problems,
         **{"pass": not problems},
     )
     C.write(C.RUN / "pending_stage_drafts" / "C08_CHECK.json", out)
-    print("C08_CHECK", json.dumps(dict(passed=out["pass"], bit_id=build["bit_identical_to_c02"],
-                                       tests=build["tests"], levels=levels, P6b=p6b, problems=problems)))
+    print(
+        "C08_CHECK",
+        json.dumps(
+            dict(
+                passed=out["pass"],
+                bit_id=build["bit_identical_to_c02"],
+                tests=build["tests"],
+                levels=levels,
+                P6b=p6b,
+                problems=problems,
+            )
+        ),
+    )
     if not out["pass"]:
         sys.exit(2)
 

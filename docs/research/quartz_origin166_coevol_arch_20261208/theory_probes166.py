@@ -5,6 +5,7 @@ Independently verifies every mathematical derivation, limit, counterexample,
 stability invariant, permutation/action equivariance identity, compression tail bound,
 and hardware complexity budget before writing R01-R10 and freezing R10 predictions.
 """
+
 import json
 import math
 import time
@@ -65,10 +66,18 @@ def probe_r01():
         z_ant = np.concatenate([z_raw, -z_raw])
         d_samp = m + sig_d * z_ant
         mc = float(np.mean(np.maximum(d_samp - g, 0.0)))
-        cases.append(dict(
-            case=name, m=m, sigma_d=sig_d, rho=rho, g=g,
-            analytic=analytic, mc=mc, abs_err=abs(analytic - mc),
-        ))
+        cases.append(
+            dict(
+                case=name,
+                m=m,
+                sigma_d=sig_d,
+                rho=rho,
+                g=g,
+                analytic=analytic,
+                mc=mc,
+                abs_err=abs(analytic - mc),
+            )
+        )
 
     # Common-shift invariance check
     d0 = rng.normal(0.0, 0.2, size=(50_000, 4))
@@ -81,11 +90,15 @@ def probe_r01():
 
     # Heavy-tail tactical bimodal spike (90% N(0, 0.03^2), 10% N(+0.45, 0.08^2) centered to zero mean)
     u = rng.random(n_mc)
-    raw_spike = np.where(u < 0.10, rng.normal(0.45, 0.08, n_mc), rng.normal(0.0, 0.03, n_mc))
+    raw_spike = np.where(
+        u < 0.10, rng.normal(0.45, 0.08, n_mc), rng.normal(0.0, 0.03, n_mc)
+    )
     raw_spike = raw_spike - np.mean(raw_spike)  # martingale zero mean
     g_tac = 0.20
     true_voi_tac = float(np.mean(np.maximum(raw_spike - g_tac, 0.0)))
-    gauss_voi_tac = voc_gaussian(float(np.mean(raw_spike)), float(np.std(raw_spike)), g_tac)
+    gauss_voi_tac = voc_gaussian(
+        float(np.mean(raw_spike)), float(np.std(raw_spike)), g_tac
+    )
     # 3-quantile piecewise linear exceedance estimator (q10, q50, q90, q95)
     qs = np.quantile(raw_spike, [0.10, 0.50, 0.90, 0.95])
     q_weights = np.array([0.25, 0.45, 0.20, 0.10])
@@ -101,18 +114,24 @@ def probe_r01():
         cases=cases,
         max_mc_abs_err=max(c["abs_err"] for c in cases),
         common_shift_invariance_err=shift_err,
-        zero_gap_analytic_over_sigma_ratio=voc_gaussian(0.0, 0.25 * math.sqrt(2.0), 0.0) / (0.25 * math.sqrt(2.0)),
+        zero_gap_analytic_over_sigma_ratio=voc_gaussian(0.0, 0.25 * math.sqrt(2.0), 0.0)
+        / (0.25 * math.sqrt(2.0)),
         expected_inv_sqrt_2pi=1.0 / math.sqrt(2.0 * math.pi),
         perfect_corr_voi=cases[3]["analytic"],
         mills_exact=v_mills_exact,
         mills_asymptotic=v_mills_asymp,
         tactical_spike=dict(
-            gap=g_tac, true_voi=true_voi_tac, gaussian_voi=gauss_voi_tac,
-            quantile_voi=q_voi_tac, gaussian_underest_ratio=gauss_voi_tac / max(true_voi_tac, 1e-12),
+            gap=g_tac,
+            true_voi=true_voi_tac,
+            gaussian_voi=gauss_voi_tac,
+            quantile_voi=q_voi_tac,
+            gaussian_underest_ratio=gauss_voi_tac / max(true_voi_tac, 1e-12),
             quantile_abs_err=abs(q_voi_tac - true_voi_tac),
             gaussian_abs_err=abs(gauss_voi_tac - true_voi_tac),
         ),
-        pass_=max(c["abs_err"] for c in cases) < 1.5e-3 and shift_err < 1e-12 and cases[3]["analytic"] < 1e-4,
+        pass_=max(c["abs_err"] for c in cases) < 1.5e-3
+        and shift_err < 1e-12
+        and cases[3]["analytic"] < 1e-4,
     )
     write_json("R01_voc_limits.json", res)
     return res
@@ -147,26 +166,47 @@ def probe_r02():
     res = dict(
         schema="origin166_r02_gap_counterexamples/v1",
         counterexample_1_false_positive=dict(
-            U_a0=u0, U_a1=u1, Q_a0=q0, Q_a1=q1, gap=g, bias_m=m_bias, std=s_noise,
-            surrogate_voi=v_surr, p_flip=p_flip, realized_terminal_gain_G=realized_g,
-            surrogate_positive_while_G_negative=bool(v_surr > 0.08 and realized_g < -0.45),
+            U_a0=u0,
+            U_a1=u1,
+            Q_a0=q0,
+            Q_a1=q1,
+            gap=g,
+            bias_m=m_bias,
+            std=s_noise,
+            surrogate_voi=v_surr,
+            p_flip=p_flip,
+            realized_terminal_gain_G=realized_g,
+            surrogate_positive_while_G_negative=bool(
+                v_surr > 0.08 and realized_g < -0.45
+            ),
         ),
         counterexample_2_myopic_failure=dict(
-            gap=g_myop, step_cost=step_cost,
-            v1_myopic=v1_myopic, net_1step=v1_myopic - step_cost,
-            v2_two_step=v2_two_step, net_2step=v2_two_step - 2.0 * step_cost,
-            myopic_stops_suboptimally=bool(v1_myopic < step_cost and v2_two_step > 2.0 * step_cost + 0.30),
+            gap=g_myop,
+            step_cost=step_cost,
+            v1_myopic=v1_myopic,
+            net_1step=v1_myopic - step_cost,
+            v2_two_step=v2_two_step,
+            net_2step=v2_two_step - 2.0 * step_cost,
+            myopic_stops_suboptimally=bool(
+                v1_myopic < step_cost and v2_two_step > 2.0 * step_cost + 0.30
+            ),
         ),
         origin165_log_audit=dict(
             games165_present=games165_exists,
-            eval165_present=(RUN165 / "eval165" / "EVAL165_SUMMARY.json").exists() or (RUN165 / "eval165").exists(),
+            eval165_present=(RUN165 / "eval165" / "EVAL165_SUMMARY.json").exists()
+            or (RUN165 / "eval165").exists(),
             timing165_present=timing165_exists,
             abinitio165_present=(RUN165 / "models165" / "abinitio").exists(),
             has_block_level_root_trajectory=False,
             has_randomized_branch_ab_counterfactuals=False,
             conclusion="Origin165 logs supply validated baseline endpoints and frozen/repaired/abinitio models, but lack mid-search block trajectories (H_t) and randomized Branch A vs B counterfactual forks -> motivates C03 Experiment A.",
         ),
-        pass_=bool(v_surr > 0.08 and realized_g < -0.45 and v1_myopic < step_cost and v2_two_step > 2.0 * step_cost + 0.30),
+        pass_=bool(
+            v_surr > 0.08
+            and realized_g < -0.45
+            and v1_myopic < step_cost
+            and v2_two_step > 2.0 * step_cost + 0.30
+        ),
     )
     write_json("R02_counterexamples_and_audit.json", res)
     return res
@@ -179,11 +219,13 @@ def probe_r03():
     A_full = np.array([[0.20, 0.75, 0.0], [0.0, 0.25, 0.75], [-0.45, 0.0, 0.55]])
     T = 4000
     s = np.zeros((T, 3))
-    eps = np.column_stack([
-        rng.normal(0.0, 0.015, size=T),
-        rng.normal(0.0, 0.015, size=T),
-        rng.normal(0.0, 0.15, size=T),
-    ])
+    eps = np.column_stack(
+        [
+            rng.normal(0.0, 0.015, size=T),
+            rng.normal(0.0, 0.015, size=T),
+            rng.normal(0.0, 0.15, size=T),
+        ]
+    )
     for t in range(1, T):
         s[t] = A_full @ s[t - 1] + eps[t]
     x = s[:, 0]
@@ -239,12 +281,14 @@ def probe_r03():
     res = dict(
         schema="origin166_r03_mz_ridge/v1",
         mori_zwanzig_projection=dict(
-            markov1_mse=mse1, mz_kernel3_mse=mse3,
+            markov1_mse=mse1,
+            mz_kernel3_mse=mse3,
             mz_mse_reduction_pct=100.0 * (mse1 - mse3) / mse1,
             kernel_weights=[float(v) for v in w3],
         ),
         sherman_morrison_vs_cholesky=dict(
-            d_phi=d, lambda_reg=lam,
+            d_phi=d,
+            lambda_reg=lam,
             initial_r_hat_zero=True,
             max_abs_err_well_conditioned=max_diff_well,
             max_abs_err_ill_conditioned=max_diff_ill,
@@ -294,7 +338,11 @@ def probe_r04():
             frob = beta_max
         max_frob = max(max_frob, frob)
         max_z = max(max_z, float(np.max(np.abs(z_t))))
-        assert np.isfinite(z_t).all() and np.isfinite(s).all() and np.isfinite(W_fast).all()
+        assert (
+            np.isfinite(z_t).all()
+            and np.isfinite(s).all()
+            and np.isfinite(W_fast).all()
+        )
 
     # CMM-Koopman dual store stability (STM 4x16 + LTM 4x16)
     stm = np.zeros((4, 16))
@@ -316,15 +364,25 @@ def probe_r04():
         schema="origin166_r04_ctm_cmm_stability/v1",
         ctm_sync_flop_reduction_vs_full_D2=(D_n * D_n) / float(J_sync),
         plastic_ctm_adversarial_shock=dict(
-            steps=100, beta_max=beta_max, max_frobenius_norm=max_frob,
-            max_abs_activation=max_z, all_finite=True,
+            steps=100,
+            beta_max=beta_max,
+            max_frobenius_norm=max_frob,
+            max_abs_activation=max_z,
+            all_finite=True,
         ),
         cmm_koopman_regime_detection=dict(
             transient_mean_innovation=float(np.mean(koopman_norms[5:28])),
             metastable_mean_innovation=float(np.mean(koopman_norms[38:58])),
-            regime_separation_ratio=float(np.mean(koopman_norms[5:28]) / max(np.mean(koopman_norms[38:58]), 1e-9)),
+            regime_separation_ratio=float(
+                np.mean(koopman_norms[5:28]) / max(np.mean(koopman_norms[38:58]), 1e-9)
+            ),
         ),
-        pass_=bool(max_frob <= beta_max + 1e-9 and max_z <= 1.0 + 1e-9 and float(np.mean(koopman_norms[5:28])) > 3.0 * float(np.mean(koopman_norms[38:58]))),
+        pass_=bool(
+            max_frob <= beta_max + 1e-9
+            and max_z <= 1.0 + 1e-9
+            and float(np.mean(koopman_norms[5:28]))
+            > 3.0 * float(np.mean(koopman_norms[38:58]))
+        ),
     )
     write_json("R04_ctm_cmm_stability.json", res)
     return res
@@ -341,7 +399,13 @@ def probe_r05():
             self.caps_q = nn.Linear(d_g, K * d)
             self.k_proj = nn.Linear(d, d, bias=False)
             self.v_proj = nn.Linear(d, d, bias=False)
-            self.tr = nn.TransformerEncoderLayer(d_model=d, nhead=4, dim_feedforward=2 * d, batch_first=True, norm_first=True)
+            self.tr = nn.TransformerEncoderLayer(
+                d_model=d,
+                nhead=4,
+                dim_feedforward=2 * d,
+                batch_first=True,
+                norm_first=True,
+            )
             self.se1 = nn.Linear(d, d // 4)
             self.se2 = nn.Linear(d // 4, d)
             self.gamma_se = nn.Parameter(torch.zeros(1))
@@ -352,9 +416,13 @@ def probe_r05():
             self.g_q = nn.Linear(d, d, bias=False)
             self.g_k = nn.Linear(d, d, bias=False)
             self.g_v = nn.Linear(d, d, bias=False)
-            self.loc_mlp = nn.Sequential(nn.Linear(2 * d, d), nn.GELU(), nn.Linear(d, d))
+            self.loc_mlp = nn.Sequential(
+                nn.Linear(2 * d, d), nn.GELU(), nn.Linear(d, d)
+            )
             self.logit_head = nn.Linear(3 * d + d_g, 1)
-            self.val_head = nn.Sequential(nn.Linear(d + d_g, d), nn.GELU(), nn.Linear(d, 1), nn.Tanh())
+            self.val_head = nn.Sequential(
+                nn.Linear(d + d_g, d), nn.GELU(), nn.Linear(d, 1), nn.Tanh()
+            )
             self.K, self.d = K, d
 
         def forward(self, X, E, G, A_src, A_dst, A_type, M):
@@ -378,22 +446,35 @@ def probe_r05():
             cp = self.tr(c.unsqueeze(0)).squeeze(0)
             # Identity-initialized Capsule SE
             s_pool = cp.mean(dim=0)
-            e_gate = 1.0 + self.gamma_se * torch.tanh(self.se2(F.gelu(self.se1(s_pool))))
+            e_gate = 1.0 + self.gamma_se * torch.tanh(
+                self.se2(F.gelu(self.se1(s_pool)))
+            )
             cpp = cp * e_gate.unsqueeze(0)
             val = self.val_head(torch.cat([cpp.mean(dim=0), G], dim=-1)).squeeze(-1)
             # Dual global + local direct action readout
             L = A_type.size(0)
             if L == 0:
                 return val, torch.empty(0)
-            h_pad = torch.cat([h, torch.zeros(1, self.d, dtype=h.dtype)], dim=0)  # index N = null
+            h_pad = torch.cat(
+                [h, torch.zeros(1, self.d, dtype=h.dtype)], dim=0
+            )  # index N = null
             src_idx = torch.where(A_src >= 0, A_src, torch.full_like(A_src, N))
             dst_idx = torch.where(A_dst >= 0, A_dst, torch.full_like(A_dst, N))
             hs, hd = h_pad[src_idx], h_pad[dst_idx]
-            qa = self.a_src(hs) + self.a_dst(hd) + self.a_type(A_type) + self.a_g(G).unsqueeze(0)
-            ga_w = torch.softmax((self.g_q(qa) @ self.g_k(cpp).T) / math.sqrt(self.d), dim=-1)
+            qa = (
+                self.a_src(hs)
+                + self.a_dst(hd)
+                + self.a_type(A_type)
+                + self.a_g(G).unsqueeze(0)
+            )
+            ga_w = torch.softmax(
+                (self.g_q(qa) @ self.g_k(cpp).T) / math.sqrt(self.d), dim=-1
+            )
             global_a = ga_w @ self.g_v(cpp)
             local_a = self.loc_mlp(torch.cat([qa, hd - hs], dim=-1))
-            logits = self.logit_head(torch.cat([qa, global_a, local_a, G.unsqueeze(0).expand(L, -1)], dim=-1)).squeeze(-1)
+            logits = self.logit_head(
+                torch.cat([qa, global_a, local_a, G.unsqueeze(0).expand(L, -1)], dim=-1)
+            ).squeeze(-1)
             logits = logits.masked_fill(~M.bool(), -1e9)
             return val, logits
 
@@ -417,8 +498,12 @@ def probe_r05():
                 p_act = torch.tensor(rng.permutation(L), dtype=torch.long)
                 Xp = X[p_tok]
                 Ep = E[p_tok][:, p_tok]
-                As_p = torch.where(A_src[p_act] >= 0, inv_p[A_src[p_act].clamp_min(0)], A_src[p_act])
-                Ad_p = torch.where(A_dst[p_act] >= 0, inv_p[A_dst[p_act].clamp_min(0)], A_dst[p_act])
+                As_p = torch.where(
+                    A_src[p_act] >= 0, inv_p[A_src[p_act].clamp_min(0)], A_src[p_act]
+                )
+                Ad_p = torch.where(
+                    A_dst[p_act] >= 0, inv_p[A_dst[p_act].clamp_min(0)], A_dst[p_act]
+                )
                 At_p = A_type[p_act]
                 Mp = M[p_act]
                 vp, lp = model(Xp, Ep, G, As_p, Ad_p, At_p, Mp)
@@ -428,18 +513,35 @@ def probe_r05():
     # Complexity table: dense N^2 vs QCN-RT (N*K + K^2 + L*K)
     complexity = {}
     K = 16
-    for name, N, L in [("tictactoe", 9, 9), ("othello6", 36, 37), ("othello8", 64, 65),
-                       ("go9", 81, 82), ("gomoku15", 225, 225), ("go19", 361, 362)]:
+    for name, N, L in [
+        ("tictactoe", 9, 9),
+        ("othello6", 36, 37),
+        ("othello8", 64, 65),
+        ("go9", 81, 82),
+        ("gomoku15", 225, 225),
+        ("go19", 361, 362),
+    ]:
         dense = N * N
         qcn = N * K + K * K + L * K
-        complexity[name] = dict(N=N, L=L, K=K, dense_N2=dense, qcn_NK_K2_LK=qcn, ratio_dense_over_qcn=dense / float(qcn))
+        complexity[name] = dict(
+            N=N,
+            L=L,
+            K=K,
+            dense_N2=dense,
+            qcn_NK_K2_LK=qcn,
+            ratio_dense_over_qcn=dense / float(qcn),
+        )
 
     res = dict(
         schema="origin166_r05_qcn_equivariance/v1",
         max_value_invariance_err=max_v_err,
         max_logit_equivariance_err=max_l_err,
         complexity_comparison=complexity,
-        pass_=(max_v_err < 1e-5 and max_l_err < 1e-5 and complexity["go19"]["ratio_dense_over_qcn"] > 10.0),
+        pass_=(
+            max_v_err < 1e-5
+            and max_l_err < 1e-5
+            and complexity["go19"]["ratio_dense_over_qcn"] > 10.0
+        ),
     )
     write_json("R05_qcn_equivariance_complexity.json", res)
     return res
@@ -477,7 +579,11 @@ def probe_r06():
             forced_blunder_rate=float(np.mean(regrets[has_spike] > 0.10)),
         )
     # Direct readout recovers local spike with small local noise ~ 0.02
-    mu_dual = (u_svd[:, :8] * s_svd[:8]) @ vt_svd[:8, :] + spike + rng.normal(0.0, 0.02, size=(N_pos, L))
+    mu_dual = (
+        (u_svd[:, :8] * s_svd[:8]) @ vt_svd[:8, :]
+        + spike
+        + rng.normal(0.0, 0.02, size=(N_pos, L))
+    )
     err_dual = np.abs(mu - mu_dual)
     reg_dual = np.max(mu, axis=1) - mu[np.arange(N_pos), np.argmax(mu_dual, axis=1)]
     res = dict(
@@ -490,7 +596,10 @@ def probe_r06():
             mean_regret=float(np.mean(reg_dual)),
             forced_blunder_rate=float(np.mean(reg_dual[has_spike] > 0.10)),
         ),
-        pass_=(global_by_k["K8"]["forced_blunder_rate"] > 0.50 and float(np.mean(reg_dual[has_spike] > 0.10)) < 0.05),
+        pass_=(
+            global_by_k["K8"]["forced_blunder_rate"] > 0.50
+            and float(np.mean(reg_dual[has_spike] > 0.10)) < 0.05
+        ),
     )
     write_json("R06_compression_tail_regret.json", res)
     return res
@@ -510,7 +619,9 @@ def probe_r07():
         cost = 0.025
         # Step 1 reveals whether tactical line exists (small direct move, big step-2 variance)
         v1 = voc_gaussian(0.0, 0.02, gap)
-        v2_eff = 0.5 * (0.40 * max(0.55 - gap, 0.0))  # 2-step horizon expectation per step
+        v2_eff = 0.5 * (
+            0.40 * max(0.55 - gap, 0.0)
+        )  # 2-step horizon expectation per step
         # Myopic stops at step 0 because v1 < cost
         a_myop = 0 if v1 < cost else (1 if u1 > u0 else 0)
         a_2step = (1 if u1 > u0 else 0) if max(v1, v2_eff) >= cost else 0
@@ -532,7 +643,10 @@ def probe_r07():
         two_step_pd_mean_regret=float(np.mean(reg_2step)),
         corrupted_observer_raw_regret=float(np.mean(reg_corrupt_raw)),
         corrupted_observer_lcb_fallback_regret=float(np.mean(reg_corrupt_lcb)),
-        pass_=(float(np.mean(reg_2step)) < float(np.mean(reg_myopic)) - 0.10 and float(np.mean(reg_corrupt_lcb)) < 1e-9),
+        pass_=(
+            float(np.mean(reg_2step)) < float(np.mean(reg_myopic)) - 0.10
+            and float(np.mean(reg_corrupt_lcb)) < 1e-9
+        ),
     )
     write_json("R07_controller_horizon_dual.json", res)
     return res
@@ -561,7 +675,8 @@ def probe_r08():
 
     res = dict(
         schema="origin166_r08_joint_covariance/v1",
-        rho=rho, gap=gap,
+        rho=rho,
+        gap=gap,
         true_flip_rate=true_flip,
         independent_sampling_flip_rate=ind_flip,
         independent_inflation_factor=ind_flip / max(true_flip, 1e-9),
@@ -575,8 +690,18 @@ def probe_r08():
 
 def probe_r09():
     # Hardware roofline & MathHarness166 context check
-    mh165 = json.loads((ROOT / "docs/research/quartz_origin165_abinitio_komi_v5eb_20261208/MATHHARNESS165.json").read_text())
-    mut165 = json.loads((ROOT / "docs/research/quartz_origin165_abinitio_komi_v5eb_20261208/MUTATIONS165.json").read_text())
+    mh165 = json.loads(
+        (
+            ROOT
+            / "docs/research/quartz_origin165_abinitio_komi_v5eb_20261208/MATHHARNESS165.json"
+        ).read_text()
+    )
+    mut165 = json.loads(
+        (
+            ROOT
+            / "docs/research/quartz_origin165_abinitio_komi_v5eb_20261208/MUTATIONS165.json"
+        ).read_text()
+    )
     # Parameter counts for our locked CPU observer & GPU QCN-RT envelopes
     cpu_params = dict(
         StatObserver=0,
@@ -595,7 +720,10 @@ def probe_r09():
         gpu_vram_ceiling_gib=3.5,
         rtx3070_vram_gib=8.0,
         ryzen5900x_avx2_fma_lanes_f32=8,
-        pass_=(len(mut165["entries"]) == 1251 and all(p < 20_000 for p in cpu_params.values())),
+        pass_=(
+            len(mut165["entries"]) == 1251
+            and all(p < 20_000 for p in cpu_params.values())
+        ),
     )
     write_json("R09_hardware_roofline_harness.json", res)
     return res
@@ -606,9 +734,15 @@ def main():
     c0 = time.process_time()
     out = {}
     for name, fn in [
-        ("R01", probe_r01), ("R02", probe_r02), ("R03", probe_r03),
-        ("R04", probe_r04), ("R05", probe_r05), ("R06", probe_r06),
-        ("R07", probe_r07), ("R08", probe_r08), ("R09", probe_r09),
+        ("R01", probe_r01),
+        ("R02", probe_r02),
+        ("R03", probe_r03),
+        ("R04", probe_r04),
+        ("R05", probe_r05),
+        ("R06", probe_r06),
+        ("R07", probe_r07),
+        ("R08", probe_r08),
+        ("R09", probe_r09),
     ]:
         r = fn()
         out[name] = r["pass_"]

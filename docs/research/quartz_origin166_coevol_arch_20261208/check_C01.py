@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Independent verifier for Origin166 C01."""
+
 import hashlib
 import json
 from pathlib import Path
@@ -14,7 +15,8 @@ fsha = hashlib.sha256((D / "PREDICTIONS166_FROZEN.json").read_bytes()).hexdigest
 
 ok = bool(
     pf.get("pass_") is True
-    and pf["simd_flags"]["avx2"] and pf["simd_flags"]["fma"]
+    and pf["simd_flags"]["avx2"]
+    and pf["simd_flags"]["fma"]
     and pf["openspiel_othello_available"] is True
     and pf["parent_baseline_repro_ok"] is True
     and fsha == r10["frozen_sha256"]

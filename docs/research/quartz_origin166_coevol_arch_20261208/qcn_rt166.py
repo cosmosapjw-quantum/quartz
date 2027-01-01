@@ -19,6 +19,7 @@ All 7 matched-scale (~0.55M-0.90M params) variants:
   6. qcn_rt_direct_se  : QCN-RT-Direct + identity-initialized Generalized Capsule SE (channel/group/local_mod)
   7. qcn_rt_adaptive_k : Spectral-entropy adaptive capsule truncation (K_active in {8,16}) + Direct Readout
 """
+
 import math
 from functools import lru_cache
 
@@ -33,15 +34,33 @@ N_REL = 6
 N_ATYPES = 8
 
 LANE_META = {
-    "tictactoe":        dict(fam=0, rows=3,  cols=3,  komi=0.0, has_pass=0.0, max_ply=9.0,  grid_type="sq"),
-    "othello6":         dict(fam=1, rows=6,  cols=6,  komi=0.0, has_pass=1.0, max_ply=40.0, grid_type="sq"),
-    "othello8":         dict(fam=1, rows=8,  cols=8,  komi=0.0, has_pass=1.0, max_ply=64.0, grid_type="sq"),
-    "gravity_connect4": dict(fam=2, rows=6,  cols=7,  komi=0.0, has_pass=0.0, max_ply=42.0, grid_type="grav"),
-    "hex5":             dict(fam=3, rows=5,  cols=5,  komi=0.0, has_pass=0.0, max_ply=25.0, grid_type="hex"),
-    "chess":            dict(fam=4, rows=8,  cols=8,  komi=0.0, has_pass=0.0, max_ply=80.0, grid_type="chess"),
-    "gomoku7":          dict(fam=5, rows=7,  cols=7,  komi=0.0, has_pass=0.0, max_ply=49.0, grid_type="sq"),
-    "gomoku15_omok":    dict(fam=5, rows=15, cols=15, komi=0.0, has_pass=0.0, max_ply=90.0, grid_type="sq"),
-    "go9_cn":           dict(fam=6, rows=9,  cols=9,  komi=1.0, has_pass=1.0, max_ply=90.0, grid_type="sq"),
+    "tictactoe": dict(
+        fam=0, rows=3, cols=3, komi=0.0, has_pass=0.0, max_ply=9.0, grid_type="sq"
+    ),
+    "othello6": dict(
+        fam=1, rows=6, cols=6, komi=0.0, has_pass=1.0, max_ply=40.0, grid_type="sq"
+    ),
+    "othello8": dict(
+        fam=1, rows=8, cols=8, komi=0.0, has_pass=1.0, max_ply=64.0, grid_type="sq"
+    ),
+    "gravity_connect4": dict(
+        fam=2, rows=6, cols=7, komi=0.0, has_pass=0.0, max_ply=42.0, grid_type="grav"
+    ),
+    "hex5": dict(
+        fam=3, rows=5, cols=5, komi=0.0, has_pass=0.0, max_ply=25.0, grid_type="hex"
+    ),
+    "chess": dict(
+        fam=4, rows=8, cols=8, komi=0.0, has_pass=0.0, max_ply=80.0, grid_type="chess"
+    ),
+    "gomoku7": dict(
+        fam=5, rows=7, cols=7, komi=0.0, has_pass=0.0, max_ply=49.0, grid_type="sq"
+    ),
+    "gomoku15_omok": dict(
+        fam=5, rows=15, cols=15, komi=0.0, has_pass=0.0, max_ply=90.0, grid_type="sq"
+    ),
+    "go9_cn": dict(
+        fam=6, rows=9, cols=9, komi=1.0, has_pass=1.0, max_ply=90.0, grid_type="sq"
+    ),
 }
 
 
@@ -107,7 +126,7 @@ def parse_item_to_graph(item):
     # Extract up to 12 spatial channels from encode_planes (channel-first flat)
     n_ch = len(planes) // N if N > 0 else 0
     if n_ch > 0:
-        grid = planes[:n_ch * N].reshape(n_ch, N).T  # (N, n_ch)
+        grid = planes[: n_ch * N].reshape(n_ch, N).T  # (N, n_ch)
         use_ch = min(n_ch, 12)
         X[:, :use_ch] = grid[:, :use_ch]
     # Add relative normalized board coordinates & center/corner geometry in channels 12..15
@@ -118,7 +137,9 @@ def parse_item_to_graph(item):
     X[:, 12] = rn
     X[:, 13] = cn
     X[:, 14] = np.sqrt(rn * rn + cn * cn)
-    X[:, 15] = ((rs == 0) | (rs == R - 1) | (cs == 0) | (cs == C - 1)).astype(np.float32)
+    X[:, 15] = ((rs == 0) | (rs == R - 1) | (cs == 0) | (cs == C - 1)).astype(
+        np.float32
+    )
 
     # Global vector G (16 dims): exact rule semantics (komi, parity, pass, ply, family one-hot)
     G = np.zeros(D_G, dtype=np.float32)
@@ -130,7 +151,7 @@ def parse_item_to_graph(item):
     G[5] = float(len(item["legal"])) / float(max(item.get("n_actions", N), 1))
     if len(planes) > n_ch * N:
         # Tail global planes (e.g. castling/en-passant/ko scalars if appended)
-        tail = planes[n_ch * N:]
+        tail = planes[n_ch * N :]
         G[6] = float(np.mean(tail))
         G[7] = float(np.std(tail))
     G[8 + meta["fam"]] = 1.0  # 7 family indicators in slots 8..14
@@ -150,7 +171,7 @@ def parse_item_to_graph(item):
                 A_dst[k] = a % 64
                 A_type[k] = 2
             else:
-                base = (a - 4096)
+                base = a - 4096
                 A_src[k] = (base // 256) % N
                 A_dst[k] = (base // 4) % 64
                 A_type[k] = 3 + (base % 4)
@@ -174,7 +195,18 @@ def parse_item_to_graph(item):
             A_dst[k] = a
             A_type[k] = 0
     E = build_topology_matrix(lane)
-    return dict(X=X, E=E, G=G, A_src=A_src, A_dst=A_dst, A_type=A_type, legal=legal, R=R, C=C, N=N)
+    return dict(
+        X=X,
+        E=E,
+        G=G,
+        A_src=A_src,
+        A_dst=A_dst,
+        A_type=A_type,
+        legal=legal,
+        R=R,
+        C=C,
+        N=N,
+    )
 
 
 def collate_graphs(graphs, device):
@@ -201,9 +233,16 @@ def collate_graphs(graphs, device):
             A_type[b, :l] = torch.from_numpy(g["A_type"])
             M[b, :l] = True
     return dict(
-        X=X.to(device), E=E.to(device), tok_mask=tok_mask.to(device), G=G.to(device),
-        A_src=A_src.to(device), A_dst=A_dst.to(device), A_type=A_type.to(device), M=M.to(device),
-        R=graphs[0]["R"], C=graphs[0]["C"],
+        X=X.to(device),
+        E=E.to(device),
+        tok_mask=tok_mask.to(device),
+        G=G.to(device),
+        A_src=A_src.to(device),
+        A_dst=A_dst.to(device),
+        A_type=A_type.to(device),
+        M=M.to(device),
+        R=graphs[0]["R"],
+        C=graphs[0]["C"],
     )
 
 
@@ -214,6 +253,7 @@ def squash(u, eps=1e-8):
 
 class RelationalStem(nn.Module):
     """Strictly S_N-equivariant token + 1-hop typed-relation encoder."""
+
     def __init__(self, d):
         super().__init__()
         self.d = d
@@ -238,16 +278,23 @@ class RelationalStem(nn.Module):
 
 class GeneralizedSE(nn.Module):
     """Identity-initialized Generalized Capsule Squeeze-and-Excitation (§8.4)."""
+
     def __init__(self, d, K, mode="channel"):
         super().__init__()
         self.mode = mode
-        self.gamma = nn.Parameter(torch.zeros(1))  # identity init preserves rank at step 0!
+        self.gamma = nn.Parameter(
+            torch.zeros(1)
+        )  # identity init preserves rank at step 0!
         if mode == "channel":
-            self.fc = nn.Sequential(nn.Linear(d, d // 4), nn.GELU(), nn.Linear(d // 4, d))
+            self.fc = nn.Sequential(
+                nn.Linear(d, d // 4), nn.GELU(), nn.Linear(d // 4, d)
+            )
         elif mode == "group":
             self.fc = nn.Sequential(nn.Linear(d, K), nn.GELU(), nn.Linear(K, K))
         elif mode == "local_mod":
-            self.fc = nn.Sequential(nn.Linear(d, d // 2), nn.GELU(), nn.Linear(d // 2, d))
+            self.fc = nn.Sequential(
+                nn.Linear(d, d // 2), nn.GELU(), nn.Linear(d // 2, d)
+            )
         else:
             self.fc = None
 
@@ -269,15 +316,22 @@ class GeneralizedSE(nn.Module):
 
 class QcnRtNet(nn.Module):
     """Unified QCN-RT family supporting all 5 capsule/transformer ablations:
-      qcn_only, qcn_rt_global, qcn_rt_direct, qcn_rt_direct_se, qcn_rt_adaptive_k.
+    qcn_only, qcn_rt_global, qcn_rt_direct, qcn_rt_direct_se, qcn_rt_adaptive_k.
     """
-    def __init__(self, variant="qcn_rt_direct_se", d=128, K=16, n_layers=3, se_mode="channel"):
+
+    def __init__(
+        self, variant="qcn_rt_direct_se", d=128, K=16, n_layers=3, se_mode="channel"
+    ):
         super().__init__()
         self.variant = variant
         self.d = d
         self.K = K
         self.use_transformer = variant != "qcn_only"
-        self.use_direct = variant in ("qcn_rt_direct", "qcn_rt_direct_se", "qcn_rt_adaptive_k")
+        self.use_direct = variant in (
+            "qcn_rt_direct",
+            "qcn_rt_direct_se",
+            "qcn_rt_adaptive_k",
+        )
         self.use_se = variant == "qcn_rt_direct_se"
         self.adaptive_k = variant == "qcn_rt_adaptive_k"
 
@@ -287,9 +341,17 @@ class QcnRtNet(nn.Module):
         self.v_proj = nn.Linear(d, d, bias=False)
         if self.use_transformer:
             enc = nn.TransformerEncoderLayer(
-                d_model=d, nhead=4, dim_feedforward=2 * d, dropout=0.0, batch_first=True, norm_first=True, activation="gelu"
+                d_model=d,
+                nhead=4,
+                dim_feedforward=2 * d,
+                dropout=0.0,
+                batch_first=True,
+                norm_first=True,
+                activation="gelu",
             )
-            self.tr = nn.TransformerEncoder(enc, num_layers=n_layers, enable_nested_tensor=False)
+            self.tr = nn.TransformerEncoder(
+                enc, num_layers=n_layers, enable_nested_tensor=False
+            )
         else:
             # QCN-Only: 2-iteration dynamic routing-by-agreement over K capsules (no Transformer)
             self.route_w = nn.Linear(d, d, bias=False)
@@ -306,17 +368,40 @@ class QcnRtNet(nn.Module):
         self.g_k = nn.Linear(d, d, bias=False)
         self.g_v = nn.Linear(d, d, bias=False)
         if self.use_direct:
-            self.loc_mlp = nn.Sequential(nn.Linear(2 * d, d), nn.GELU(), nn.Linear(d, d))
-            self.logit_head = nn.Sequential(nn.Linear(3 * d + D_G, d), nn.GELU(), nn.Linear(d, 1))
-            self.q_head = nn.Sequential(nn.Linear(3 * d + D_G, d // 2), nn.GELU(), nn.Linear(d // 2, 1), nn.Tanh())
+            self.loc_mlp = nn.Sequential(
+                nn.Linear(2 * d, d), nn.GELU(), nn.Linear(d, d)
+            )
+            self.logit_head = nn.Sequential(
+                nn.Linear(3 * d + D_G, d), nn.GELU(), nn.Linear(d, 1)
+            )
+            self.q_head = nn.Sequential(
+                nn.Linear(3 * d + D_G, d // 2),
+                nn.GELU(),
+                nn.Linear(d // 2, 1),
+                nn.Tanh(),
+            )
         else:
-            self.logit_head = nn.Sequential(nn.Linear(2 * d + D_G, d), nn.GELU(), nn.Linear(d, 1))
-            self.q_head = nn.Sequential(nn.Linear(2 * d + D_G, d // 2), nn.GELU(), nn.Linear(d // 2, 1), nn.Tanh())
-        self.val_head = nn.Sequential(nn.Linear(d + D_G, d), nn.GELU(), nn.Linear(d, 1), nn.Tanh())
+            self.logit_head = nn.Sequential(
+                nn.Linear(2 * d + D_G, d), nn.GELU(), nn.Linear(d, 1)
+            )
+            self.q_head = nn.Sequential(
+                nn.Linear(2 * d + D_G, d // 2),
+                nn.GELU(),
+                nn.Linear(d // 2, 1),
+                nn.Tanh(),
+            )
+        self.val_head = nn.Sequential(
+            nn.Linear(d + D_G, d), nn.GELU(), nn.Linear(d, 1), nn.Tanh()
+        )
 
     def forward(self, batch):
         X, E, tok_mask, G = batch["X"], batch["E"], batch["tok_mask"], batch["G"]
-        A_src, A_dst, A_type, M = batch["A_src"], batch["A_dst"], batch["A_type"], batch["M"]
+        A_src, A_dst, A_type, M = (
+            batch["A_src"],
+            batch["A_dst"],
+            batch["A_type"],
+            batch["M"],
+        )
         B, N, _ = X.shape
         h = self.stem(X, E, G, tok_mask)  # (B, N, d)
 
@@ -366,15 +451,32 @@ class QcnRtNet(nn.Module):
             h_pad = torch.cat([h, pad_zero], dim=1)  # index N = null
             hs = torch.gather(h_pad, 1, src_i.unsqueeze(-1).expand(-1, -1, self.d))
             hd = torch.gather(h_pad, 1, dst_i.unsqueeze(-1).expand(-1, -1, self.d))
-            qa = self.a_src(hs) + self.a_dst(hd) + self.a_type(A_type) + self.a_g(G).unsqueeze(1)
+            qa = (
+                self.a_src(hs)
+                + self.a_dst(hd)
+                + self.a_type(A_type)
+                + self.a_g(G).unsqueeze(1)
+            )
         else:
-            coords = X[:, :, 12:16]  # per-token geometry only (zero piece/tactical leak past K capsules)
-            c_pad = torch.cat([coords, torch.zeros(B, 1, 4, device=X.device, dtype=X.dtype)], dim=1)
+            coords = X[
+                :, :, 12:16
+            ]  # per-token geometry only (zero piece/tactical leak past K capsules)
+            c_pad = torch.cat(
+                [coords, torch.zeros(B, 1, 4, device=X.device, dtype=X.dtype)], dim=1
+            )
             cs = torch.gather(c_pad, 1, src_i.unsqueeze(-1).expand(-1, -1, 4))
             cd = torch.gather(c_pad, 1, dst_i.unsqueeze(-1).expand(-1, -1, 4))
-            qa = self.a_coord_src(cs) + self.a_coord_dst(cd) + self.a_type(A_type) + self.a_g(G).unsqueeze(1)
+            qa = (
+                self.a_coord_src(cs)
+                + self.a_coord_dst(cd)
+                + self.a_type(A_type)
+                + self.a_g(G).unsqueeze(1)
+            )
 
-        ga_att = torch.softmax(torch.bmm(self.g_q(qa), self.g_k(cpp).transpose(1, 2)) / math.sqrt(self.d), dim=-1)
+        ga_att = torch.softmax(
+            torch.bmm(self.g_q(qa), self.g_k(cpp).transpose(1, 2)) / math.sqrt(self.d),
+            dim=-1,
+        )
         global_a = torch.bmm(ga_att, self.g_v(cpp))
         g_l = G.unsqueeze(1).expand(B, L, D_G)
 
@@ -389,32 +491,54 @@ class QcnRtNet(nn.Module):
         logits = self.logit_head(feat).squeeze(-1)
         q_pred = self.q_head(feat).squeeze(-1)
         logits = logits.masked_fill(~M, -1e9)
-        return dict(logits=logits, value=val, q_pred=q_pred, capsules=cpp, caps_used=caps_used)
+        return dict(
+            logits=logits, value=val, q_pred=q_pred, capsules=cpp, caps_used=caps_used
+        )
 
 
 class TokenTransformerNet(nn.Module):
     """Dense O(N^2) Token Transformer baseline without capsule compression."""
+
     def __init__(self, d=128, n_layers=3):
         super().__init__()
         self.d = d
         self.stem = RelationalStem(d)
         enc = nn.TransformerEncoderLayer(
-            d_model=d, nhead=4, dim_feedforward=2 * d, dropout=0.0, batch_first=True, norm_first=True, activation="gelu"
+            d_model=d,
+            nhead=4,
+            dim_feedforward=2 * d,
+            dropout=0.0,
+            batch_first=True,
+            norm_first=True,
+            activation="gelu",
         )
-        self.tr = nn.TransformerEncoder(enc, num_layers=n_layers, enable_nested_tensor=False)
+        self.tr = nn.TransformerEncoder(
+            enc, num_layers=n_layers, enable_nested_tensor=False
+        )
         self.a_src = nn.Linear(d, d, bias=False)
         self.a_dst = nn.Linear(d, d, bias=False)
         self.a_coord_src = nn.Linear(4, d, bias=False)
         self.a_coord_dst = nn.Linear(4, d, bias=False)
         self.a_type = nn.Embedding(N_ATYPES, d)
         self.a_g = nn.Linear(D_G, d, bias=False)
-        self.logit_head = nn.Sequential(nn.Linear(2 * d + D_G, d), nn.GELU(), nn.Linear(d, 1))
-        self.q_head = nn.Sequential(nn.Linear(2 * d + D_G, d // 2), nn.GELU(), nn.Linear(d // 2, 1), nn.Tanh())
-        self.val_head = nn.Sequential(nn.Linear(d + D_G, d), nn.GELU(), nn.Linear(d, 1), nn.Tanh())
+        self.logit_head = nn.Sequential(
+            nn.Linear(2 * d + D_G, d), nn.GELU(), nn.Linear(d, 1)
+        )
+        self.q_head = nn.Sequential(
+            nn.Linear(2 * d + D_G, d // 2), nn.GELU(), nn.Linear(d // 2, 1), nn.Tanh()
+        )
+        self.val_head = nn.Sequential(
+            nn.Linear(d + D_G, d), nn.GELU(), nn.Linear(d, 1), nn.Tanh()
+        )
 
     def forward(self, batch):
         X, E, tok_mask, G = batch["X"], batch["E"], batch["tok_mask"], batch["G"]
-        A_src, A_dst, A_type, M = batch["A_src"], batch["A_dst"], batch["A_type"], batch["M"]
+        A_src, A_dst, A_type, M = (
+            batch["A_src"],
+            batch["A_dst"],
+            batch["A_type"],
+            batch["M"],
+        )
         B, N, _ = X.shape
         h0 = self.stem(X, E, G, tok_mask)
         h = self.tr(h0, src_key_padding_mask=~tok_mask)
@@ -423,43 +547,91 @@ class TokenTransformerNet(nn.Module):
         val = self.val_head(torch.cat([pool, G], dim=-1)).squeeze(-1)
 
         L = A_type.size(1)
-        h_pad = torch.cat([h, torch.zeros(B, 1, self.d, device=h.device, dtype=h.dtype)], dim=1)
+        h_pad = torch.cat(
+            [h, torch.zeros(B, 1, self.d, device=h.device, dtype=h.dtype)], dim=1
+        )
         src_i = torch.where(A_src >= 0, A_src, torch.full_like(A_src, N))
         dst_i = torch.where(A_dst >= 0, A_dst, torch.full_like(A_dst, N))
         hs = torch.gather(h_pad, 1, src_i.unsqueeze(-1).expand(-1, -1, self.d))
         hd = torch.gather(h_pad, 1, dst_i.unsqueeze(-1).expand(-1, -1, self.d))
-        qa = self.a_src(hs) + self.a_dst(hd) + self.a_type(A_type) + self.a_g(G).unsqueeze(1)
-        feat = torch.cat([qa, pool.unsqueeze(1).expand(B, L, self.d), G.unsqueeze(1).expand(B, L, D_G)], dim=-1)
+        qa = (
+            self.a_src(hs)
+            + self.a_dst(hd)
+            + self.a_type(A_type)
+            + self.a_g(G).unsqueeze(1)
+        )
+        feat = torch.cat(
+            [
+                qa,
+                pool.unsqueeze(1).expand(B, L, self.d),
+                G.unsqueeze(1).expand(B, L, D_G),
+            ],
+            dim=-1,
+        )
         logits = self.logit_head(feat).squeeze(-1).masked_fill(~M, -1e9)
         q_pred = self.q_head(feat).squeeze(-1)
-        return dict(logits=logits, value=val, q_pred=q_pred, capsules=h[:, :min(N, 16)], caps_used=N)
+        return dict(
+            logits=logits,
+            value=val,
+            q_pred=q_pred,
+            capsules=h[:, : min(N, 16)],
+            caps_used=N,
+        )
 
 
 class ResNetSENet(nn.Module):
     """AlphaZero-style 2D ResNet-SE baseline matched to ~0.7M params over dynamic board grids."""
+
     def __init__(self, ch=96, blocks=4):
         super().__init__()
         self.ch = ch
-        self.inp = nn.Sequential(nn.Conv2d(D_X + D_G, ch, 3, padding=1, bias=False), nn.GroupNorm(8, ch), nn.GELU())
+        self.inp = nn.Sequential(
+            nn.Conv2d(D_X + D_G, ch, 3, padding=1, bias=False),
+            nn.GroupNorm(8, ch),
+            nn.GELU(),
+        )
         self.blocks = nn.ModuleList()
         for _ in range(blocks):
-            self.blocks.append(nn.ModuleDict({
-                "c1": nn.Conv2d(ch, ch, 3, padding=1, bias=False),
-                "n1": nn.GroupNorm(8, ch),
-                "c2": nn.Conv2d(ch, ch, 3, padding=1, bias=False),
-                "n2": nn.GroupNorm(8, ch),
-                "se": nn.Sequential(nn.Linear(ch, ch // 4), nn.GELU(), nn.Linear(ch // 4, ch), nn.Sigmoid()),
-            }))
+            self.blocks.append(
+                nn.ModuleDict(
+                    {
+                        "c1": nn.Conv2d(ch, ch, 3, padding=1, bias=False),
+                        "n1": nn.GroupNorm(8, ch),
+                        "c2": nn.Conv2d(ch, ch, 3, padding=1, bias=False),
+                        "n2": nn.GroupNorm(8, ch),
+                        "se": nn.Sequential(
+                            nn.Linear(ch, ch // 4),
+                            nn.GELU(),
+                            nn.Linear(ch // 4, ch),
+                            nn.Sigmoid(),
+                        ),
+                    }
+                )
+            )
         self.a_src = nn.Linear(ch, ch, bias=False)
         self.a_dst = nn.Linear(ch, ch, bias=False)
         self.a_type = nn.Embedding(N_ATYPES, ch)
-        self.logit_head = nn.Sequential(nn.Linear(2 * ch + D_G, ch), nn.GELU(), nn.Linear(ch, 1))
-        self.q_head = nn.Sequential(nn.Linear(2 * ch + D_G, ch // 2), nn.GELU(), nn.Linear(ch // 2, 1), nn.Tanh())
-        self.val_head = nn.Sequential(nn.Linear(ch + D_G, ch), nn.GELU(), nn.Linear(ch, 1), nn.Tanh())
+        self.logit_head = nn.Sequential(
+            nn.Linear(2 * ch + D_G, ch), nn.GELU(), nn.Linear(ch, 1)
+        )
+        self.q_head = nn.Sequential(
+            nn.Linear(2 * ch + D_G, ch // 2),
+            nn.GELU(),
+            nn.Linear(ch // 2, 1),
+            nn.Tanh(),
+        )
+        self.val_head = nn.Sequential(
+            nn.Linear(ch + D_G, ch), nn.GELU(), nn.Linear(ch, 1), nn.Tanh()
+        )
 
     def forward(self, batch):
         X, tok_mask, G = batch["X"], batch["tok_mask"], batch["G"]
-        A_src, A_dst, A_type, M = batch["A_src"], batch["A_dst"], batch["A_type"], batch["M"]
+        A_src, A_dst, A_type, M = (
+            batch["A_src"],
+            batch["A_dst"],
+            batch["A_type"],
+            batch["M"],
+        )
         B, N, _ = X.shape
         R, C = batch["R"], batch["C"]
         if R * C != N:
@@ -471,7 +643,9 @@ class ResNetSENet(nn.Module):
         else:
             Xp = X
         g_sp = G.unsqueeze(1).expand(B, R * C, D_G)
-        feat2d = torch.cat([Xp, g_sp], dim=-1).transpose(1, 2).reshape(B, D_X + D_G, R, C)
+        feat2d = (
+            torch.cat([Xp, g_sp], dim=-1).transpose(1, 2).reshape(B, D_X + D_G, R, C)
+        )
         h2 = self.inp(feat2d)
         for blk in self.blocks:
             r = F.gelu(blk["n1"](blk["c1"](h2)))
@@ -484,16 +658,31 @@ class ResNetSENet(nn.Module):
         val = self.val_head(torch.cat([pool, G], dim=-1)).squeeze(-1)
 
         L = A_type.size(1)
-        h_pad = torch.cat([h, torch.zeros(B, 1, self.ch, device=h.device, dtype=h.dtype)], dim=1)
+        h_pad = torch.cat(
+            [h, torch.zeros(B, 1, self.ch, device=h.device, dtype=h.dtype)], dim=1
+        )
         src_i = torch.where(A_src >= 0, A_src, torch.full_like(A_src, N))
         dst_i = torch.where(A_dst >= 0, A_dst, torch.full_like(A_dst, N))
         hs = torch.gather(h_pad, 1, src_i.unsqueeze(-1).expand(-1, -1, self.ch))
         hd = torch.gather(h_pad, 1, dst_i.unsqueeze(-1).expand(-1, -1, self.ch))
         qa = self.a_src(hs) + self.a_dst(hd) + self.a_type(A_type)
-        feat = torch.cat([qa, pool.unsqueeze(1).expand(B, L, self.ch), G.unsqueeze(1).expand(B, L, D_G)], dim=-1)
+        feat = torch.cat(
+            [
+                qa,
+                pool.unsqueeze(1).expand(B, L, self.ch),
+                G.unsqueeze(1).expand(B, L, D_G),
+            ],
+            dim=-1,
+        )
         logits = self.logit_head(feat).squeeze(-1).masked_fill(~M, -1e9)
         q_pred = self.q_head(feat).squeeze(-1)
-        return dict(logits=logits, value=val, q_pred=q_pred, capsules=h[:, :min(N, 16)], caps_used=N)
+        return dict(
+            logits=logits,
+            value=val,
+            q_pred=q_pred,
+            capsules=h[:, : min(N, 16)],
+            caps_used=N,
+        )
 
 
 def build_gpu_model(arch, se_mode="channel", K=16, d=128):
@@ -501,7 +690,13 @@ def build_gpu_model(arch, se_mode="channel", K=16, d=128):
         return ResNetSENet(ch=96, blocks=4)
     if arch == "token_transformer":
         return TokenTransformerNet(d=d, n_layers=3)
-    if arch in ("qcn_only", "qcn_rt_global", "qcn_rt_direct", "qcn_rt_direct_se", "qcn_rt_adaptive_k"):
+    if arch in (
+        "qcn_only",
+        "qcn_rt_global",
+        "qcn_rt_direct",
+        "qcn_rt_direct_se",
+        "qcn_rt_adaptive_k",
+    ):
         return QcnRtNet(variant=arch, d=d, K=K, n_layers=3, se_mode=se_mode)
     raise ValueError(f"unknown gpu arch: {arch}")
 
@@ -529,7 +724,10 @@ def verify_equivariance_all7(model, device):
             # Test normal multi-move AND single-legal-move (L=1) edge case
             for L in (min(12, N), 1):
                 item = dict(
-                    lane=lane, player=1, ply=5, n_actions=N + 1,
+                    lane=lane,
+                    player=1,
+                    ply=5,
+                    n_actions=N + 1,
                     legal=list(range(L)),
                     planes=rng.choice([-1, 0, 1], size=4 * N).tolist(),
                 )
@@ -553,14 +751,29 @@ def verify_equivariance_all7(model, device):
                 gp = dict(g0)
                 gp["X"] = g0["X"][p_tok]
                 gp["E"] = g0["E"][p_tok][:, p_tok]
-                gp["A_src"] = np.where(g0["A_src"][p_act] >= 0, inv_p[np.maximum(g0["A_src"][p_act], 0)], -1)
-                gp["A_dst"] = np.where(g0["A_dst"][p_act] >= 0, inv_p[np.maximum(g0["A_dst"][p_act], 0)], -1)
+                gp["A_src"] = np.where(
+                    g0["A_src"][p_act] >= 0,
+                    inv_p[np.maximum(g0["A_src"][p_act], 0)],
+                    -1,
+                )
+                gp["A_dst"] = np.where(
+                    g0["A_dst"][p_act] >= 0,
+                    inv_p[np.maximum(g0["A_dst"][p_act], 0)],
+                    -1,
+                )
                 gp["A_type"] = g0["A_type"][p_act]
                 gp["legal"] = [g0["legal"][i] for i in p_act]
                 bp = collate_graphs([gp], device)
                 outp = model(bp)
                 v_err = float((out0["value"] - outp["value"]).abs().max())
-                l_err = float((out0["logits"][0, :L][torch.tensor(p_act, device=device)] - outp["logits"][0, :L]).abs().max())
+                l_err = float(
+                    (
+                        out0["logits"][0, :L][torch.tensor(p_act, device=device)]
+                        - outp["logits"][0, :L]
+                    )
+                    .abs()
+                    .max()
+                )
                 max_v_err = max(max_v_err, v_err)
                 max_l_err = max(max_l_err, l_err)
             tested_lanes.append(lane)

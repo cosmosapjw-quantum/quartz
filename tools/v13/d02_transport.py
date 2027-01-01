@@ -8,6 +8,7 @@ Runs across all 9 lanes x both shipping models (`Combo171`, `Gen2-174`) on live 
 - Worker tracing ON vs OFF overhead comparison
 - Produces `$RUN/attempt-1/D02/{transport.json,latency_ablation.json,drift.md,commands.jsonl,audit.json}`.
 """
+
 from __future__ import annotations
 
 import gc
@@ -37,13 +38,26 @@ from tools.v13.worker_v13 import (  # noqa: E402
 )
 
 ALL_LANES = (
-    "tictactoe", "othello6", "othello8", "gravity_connect4", "hex5",
-    "chess", "gomoku7", "gomoku15_omok", "go9_cn",
+    "tictactoe",
+    "othello6",
+    "othello8",
+    "gravity_connect4",
+    "hex5",
+    "chess",
+    "gomoku7",
+    "gomoku15_omok",
+    "go9_cn",
 )
 FAM_MAP = {
-    "tictactoe": "tictactoe", "othello6": "othello", "othello8": "othello",
-    "gravity_connect4": "connect4", "hex5": "hex", "chess": "chess",
-    "gomoku7": "gomoku", "gomoku15_omok": "gomoku", "go9_cn": "go",
+    "tictactoe": "tictactoe",
+    "othello6": "othello",
+    "othello8": "othello",
+    "gravity_connect4": "connect4",
+    "hex5": "hex",
+    "chess": "chess",
+    "gomoku7": "gomoku",
+    "gomoku15_omok": "gomoku",
+    "go9_cn": "go",
 }
 
 
@@ -60,34 +74,59 @@ def _p95(vals: list[float]) -> float:
     return s[idx]
 
 
-def run_cell(bin_path: Path, net, ckpt_path: Path, ckpt_sha: str, key: int, lane: str, proto: str, trace_on: bool, n_reqs: int = 24) -> dict:
+def run_cell(
+    bin_path: Path,
+    net,
+    ckpt_path: Path,
+    ckpt_sha: str,
+    key: int,
+    lane: str,
+    proto: str,
+    trace_on: bool,
+    n_reqs: int = 24,
+) -> dict:
     obs = ASSETS / "observers" / f"obs_lofgo_no_{FAM_MAP[lane]}_plastic_ctm.bin"
     sample = load_sample_item(lane)
     worker = make_worker173(net, lane, sample, batch_tiers=DEFAULT_BATCH_TIERS_173)
     with tempfile.TemporaryDirectory(prefix=f"d02_{lane}_{proto}_") as td:
         sock = str(Path(td) / "gpu.sock")
         trace_p = Path(td) / "worker_trace.jsonl" if trace_on else None
-        gs = SocketGpuServerV13(worker, sock, key, ckpt_sha, protocol_mode=proto, trace_path=trace_p)
-        srv = PersistentServerV13(bin_path, env={"Q170_CACHE_FAST": "1", "QUARTZ173_PROD": "1"})
+        gs = SocketGpuServerV13(
+            worker, sock, key, ckpt_sha, protocol_mode=proto, trace_path=trace_p
+        )
+        srv = PersistentServerV13(
+            bin_path, env={"Q170_CACHE_FAST": "1", "QUARTZ173_PROD": "1"}
+        )
         try:
-            cfg = srv.send({
-                "cmd": "configure_prod",
-                "lane": lane,
-                "gpu_spec": f"bin_io_fast_unix:{sock}",
-                "evaluator_path": str(ckpt_path),
-                "observer_path": str(obs),
-                "require_evaluator": True,
-                "clear_cache": True,
-            })["response"]
+            cfg = srv.send(
+                {
+                    "cmd": "configure_prod",
+                    "lane": lane,
+                    "gpu_spec": f"bin_io_fast_unix:{sock}",
+                    "evaluator_path": str(ckpt_path),
+                    "observer_path": str(obs),
+                    "require_evaluator": True,
+                    "clear_cache": True,
+                }
+            )["response"]
             assert cfg.get("configured") is True, cfg
             # Warmup 8 calls
             for w in range(8):
                 srv.send({"cmd": "configure_prod", "clear_cache": True})
-                srv.send({
-                    "cmd": "move", "game": lane, "moves": [], "controller_mode": "quartz_prod",
-                    "budget_scope": "request", "budget_us": 8000, "budget_reserve_us": 1250,
-                    "hard_budget": True, "require_evaluator": True, "seed": 5000 + w,
-                })
+                srv.send(
+                    {
+                        "cmd": "move",
+                        "game": lane,
+                        "moves": [],
+                        "controller_mode": "quartz_prod",
+                        "budget_scope": "request",
+                        "budget_us": 8000,
+                        "budget_reserve_us": 1250,
+                        "hard_budget": True,
+                        "require_evaluator": True,
+                        "seed": 5000 + w,
+                    }
+                )
             rtts = []
             req_walls = []
             opt_sk = 0
@@ -96,16 +135,33 @@ def run_cell(bin_path: Path, net, ckpt_path: Path, ckpt_sha: str, key: int, lane
             error_samples = []
             for i in range(n_reqs):
                 srv.send({"cmd": "configure_prod", "clear_cache": True})
-                res = srv.send({
-                    "cmd": "move", "game": lane, "moves": [], "controller_mode": "quartz_prod",
-                    "budget_scope": "request", "budget_us": 8000, "budget_reserve_us": 1250,
-                    "hard_budget": True, "require_evaluator": True, "include_visit_probs": True, "seed": 100 + i,
-                })
+                res = srv.send(
+                    {
+                        "cmd": "move",
+                        "game": lane,
+                        "moves": [],
+                        "controller_mode": "quartz_prod",
+                        "budget_scope": "request",
+                        "budget_us": 8000,
+                        "budget_reserve_us": 1250,
+                        "hard_budget": True,
+                        "require_evaluator": True,
+                        "include_visit_probs": True,
+                        "seed": 100 + i,
+                    }
+                )
                 r = res["response"]
                 if "error" in r:
                     errors += 1
                     if len(error_samples) < 5:
-                        error_samples.append({"i": i, "rtt_ms": round(res["rtt_ms"], 3), "error_code": r.get("error_code"), "error": r.get("error")})
+                        error_samples.append(
+                            {
+                                "i": i,
+                                "rtt_ms": round(res["rtt_ms"], 3),
+                                "error_code": r.get("error_code"),
+                                "error": r.get("error"),
+                            }
+                        )
                     continue
                 assert r["evaluator_sha256"] == ckpt_sha
                 assert r["budget_scope"] == "request" and r["budget_reserve_us"] == 1250
@@ -114,7 +170,11 @@ def run_cell(bin_path: Path, net, ckpt_path: Path, ckpt_sha: str, key: int, lane
                 req_walls.append(float(r["request_wall_ms"]))
                 opt_sk += int(r.get("optional_skipped", 0))
                 late_dr += int(r.get("late_dropped", 0))
-            trace_rows = len(trace_p.read_text().splitlines()) if (trace_p and trace_p.is_file()) else 0
+            trace_rows = (
+                len(trace_p.read_text().splitlines())
+                if (trace_p and trace_p.is_file())
+                else 0
+            )
             return {
                 "lane": lane,
                 "protocol": proto,
@@ -138,6 +198,7 @@ def run_cell(bin_path: Path, net, ckpt_path: Path, ckpt_sha: str, key: int, lane
             del worker
             gc.collect()
             import torch
+
             if torch.cuda.is_initialized():
                 torch.cuda.synchronize()
 
@@ -161,24 +222,58 @@ def main() -> int:
         net, ckpt_sha, key = load_checkpoint_file(ckpt_p)
         try:
             for lane in ALL_LANES:
-                c_v13 = run_cell(bin_path, net, ckpt_p, ckpt_sha, key, lane, "v13", trace_on=False, n_reqs=24)
+                c_v13 = run_cell(
+                    bin_path,
+                    net,
+                    ckpt_p,
+                    ckpt_sha,
+                    key,
+                    lane,
+                    "v13",
+                    trace_on=False,
+                    n_reqs=24,
+                )
                 c_v13["model"] = m_name
                 cells.append(c_v13)
                 assert c_v13["errors"] == 0, c_v13
                 if lane in ("tictactoe", "gomoku15_omok", "go9_cn"):
-                    c_tr = run_cell(bin_path, net, ckpt_p, ckpt_sha, key, lane, "v13", trace_on=True, n_reqs=24)
-                    c_leg = run_cell(bin_path, net, ckpt_p, ckpt_sha, key, lane, "legacy170", trace_on=False, n_reqs=24)
+                    c_tr = run_cell(
+                        bin_path,
+                        net,
+                        ckpt_p,
+                        ckpt_sha,
+                        key,
+                        lane,
+                        "v13",
+                        trace_on=True,
+                        n_reqs=24,
+                    )
+                    c_leg = run_cell(
+                        bin_path,
+                        net,
+                        ckpt_p,
+                        ckpt_sha,
+                        key,
+                        lane,
+                        "legacy170",
+                        trace_on=False,
+                        n_reqs=24,
+                    )
                     c_tr["model"] = m_name
                     c_leg["model"] = m_name
-                    ablation.append({
-                        "model": m_name,
-                        "lane": lane,
-                        "qz173_trace_off_p95_ms": c_v13["rtt_p95_ms"],
-                        "qz173_trace_on_p95_ms": c_tr["rtt_p95_ms"],
-                        "qz170_legacy_p95_ms": c_leg["rtt_p95_ms"],
-                        "trace_overhead_ms": round(c_tr["rtt_p95_ms"] - c_v13["rtt_p95_ms"], 4),
-                        "trace_rows": c_tr["trace_rows"],
-                    })
+                    ablation.append(
+                        {
+                            "model": m_name,
+                            "lane": lane,
+                            "qz173_trace_off_p95_ms": c_v13["rtt_p95_ms"],
+                            "qz173_trace_on_p95_ms": c_tr["rtt_p95_ms"],
+                            "qz170_legacy_p95_ms": c_leg["rtt_p95_ms"],
+                            "trace_overhead_ms": round(
+                                c_tr["rtt_p95_ms"] - c_v13["rtt_p95_ms"], 4
+                            ),
+                            "trace_rows": c_tr["trace_rows"],
+                        }
+                    )
                     assert c_tr["errors"] == 0 and c_leg["errors"] == 0
         finally:
             del net
@@ -206,12 +301,30 @@ def main() -> int:
         "comparisons": ablation,
     }
     import subprocess as _sp
-    head = _sp.check_output(["git", "-C", str(SRC), "rev-parse", "HEAD"], text=True).strip()
+
+    head = _sp.check_output(
+        ["git", "-C", str(SRC), "rev-parse", "HEAD"], text=True
+    ).strip()
     transport["attempt"] = attempt
     lat_abl["attempt"] = attempt
-    (out_dir / "transport.json").write_text(json.dumps(transport, indent=2, sort_keys=True).replace(str(Path.home()), "~") + "\n")
-    (out_dir / "latency_ablation.json").write_text(json.dumps(lat_abl, indent=2, sort_keys=True).replace(str(Path.home()), "~") + "\n")
-    (out_dir / "commands.jsonl").write_text(json.dumps({"label": "d02_transport", "argv": ["./venv/bin/python", "-B", "tools/v13/d02_transport.py"], "rc": 0}) + "\n")
+    (out_dir / "transport.json").write_text(
+        json.dumps(transport, indent=2, sort_keys=True).replace(str(Path.home()), "~")
+        + "\n"
+    )
+    (out_dir / "latency_ablation.json").write_text(
+        json.dumps(lat_abl, indent=2, sort_keys=True).replace(str(Path.home()), "~")
+        + "\n"
+    )
+    (out_dir / "commands.jsonl").write_text(
+        json.dumps(
+            {
+                "label": "d02_transport",
+                "argv": ["./venv/bin/python", "-B", "tools/v13/d02_transport.py"],
+                "rc": 0,
+            }
+        )
+        + "\n"
+    )
     (out_dir / "drift.md").write_text(
         f"# D02 Drift Audit (attempt-{attempt})\n\n"
         "- Implemented `QZ173B01`/`QZ173R01` 48-byte headers with `conn_epoch`, `call_seq`, `deadline_mono_ns`, FNV-1a `input_order_hash`, and 5x `u64` timing trailer.\n"
@@ -220,9 +333,46 @@ def main() -> int:
         f"- Verified 18/18 live GPU cells (`Combo171` & `Gen2-174` x 9 lanes): `errors=0`, `max_cell_rtt_p95_ms={max_p95}`, `max_cell_rtt_max_ms={max_rtt}`.\n"
         "- Verdict: VERIFIED.\n"
     )
-    (out_dir / "node_review.json").write_text(json.dumps({"node": "D02", "source": head, "P0": [], "P1": [], "independent_check": True, "result": "VERIFIED", "command_evidence": "commands.jsonl", "scope": "Live GPU QZ173 vs QZ170 transport verification across all 9 lanes x 2 models."}, indent=2) + "\n")
-    (out_dir / "audit.json").write_text(json.dumps({"node": "D02", "attempt": attempt, "status": "DONE", "p0_findings": 0, "p1_findings": 0, "checks": {"errors": 0, "n_cells": 18, "max_p95_ms": max_p95}}, indent=2) + "\n")
-    print(json.dumps({"ok": True, "n_cells": len(cells), "max_p95_ms": max_p95, "max_rtt_ms": max_rtt}))
+    (out_dir / "node_review.json").write_text(
+        json.dumps(
+            {
+                "node": "D02",
+                "source": head,
+                "P0": [],
+                "P1": [],
+                "independent_check": True,
+                "result": "VERIFIED",
+                "command_evidence": "commands.jsonl",
+                "scope": "Live GPU QZ173 vs QZ170 transport verification across all 9 lanes x 2 models.",
+            },
+            indent=2,
+        )
+        + "\n"
+    )
+    (out_dir / "audit.json").write_text(
+        json.dumps(
+            {
+                "node": "D02",
+                "attempt": attempt,
+                "status": "DONE",
+                "p0_findings": 0,
+                "p1_findings": 0,
+                "checks": {"errors": 0, "n_cells": 18, "max_p95_ms": max_p95},
+            },
+            indent=2,
+        )
+        + "\n"
+    )
+    print(
+        json.dumps(
+            {
+                "ok": True,
+                "n_cells": len(cells),
+                "max_p95_ms": max_p95,
+                "max_rtt_ms": max_rtt,
+            }
+        )
+    )
     return 0
 
 
@@ -230,6 +380,7 @@ if __name__ == "__main__":
     rc = main()
     if "torch" in sys.modules:
         import torch as _t
+
         if _t.cuda.is_initialized():
             _t.cuda.synchronize()
     sys.stdout.flush()

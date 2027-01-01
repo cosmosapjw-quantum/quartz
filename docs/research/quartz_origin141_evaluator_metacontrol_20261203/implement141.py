@@ -1,9 +1,16 @@
 from checkpoint141 import *
-def rep(s,a,b,n=1):
- assert s.count(a)==n,(a[:100],s.count(a),n);return s.replace(a,b)
-s=(ROOT/"src/mcts/hetero140.rs").read_text()
-i=s.index("fn gate138(")
-s=s[:i]+'''// Conditional one-sample value in a frozen Beta(1,1) pseudo model.
+
+
+def rep(s, a, b, n=1):
+    assert s.count(a) == n, (a[:100], s.count(a), n)
+    return s.replace(a, b)
+
+
+s = (ROOT / "src/mcts/hetero140.rs").read_text()
+i = s.index("fn gate138(")
+s = (
+    s[:i]
+    + """// Conditional one-sample value in a frozen Beta(1,1) pseudo model.
 fn kg(n:u32,q:f64,other:f64)->f64{
  let w=f64::from(n)*q;let m=w/(f64::from(n)+2.);
  let p=(1.+m)/2.;let up=(w+1.)/(f64::from(n)+3.);let dn=(w-1.)/(f64::from(n)+3.);
@@ -69,17 +76,38 @@ fn iterate141<G:GameState>(e:&MctsEngine<G>,scratch:&mut Scratch<G>,forced:Optio
  assert_eq!(e.root.read_edges()[idx].n.load(Ordering::Relaxed),old+1);
  idx
 }
-'''+s[i:]
-s=rep(s,'    let x = std::env::var("QUARTZ140_STOP").unwrap_or_default();','    let x = std::env::var("QUARTZ141_STOP").unwrap_or_default();')
-s=rep(s,'["B", "S", "P", "T", "R", "M", "F", "J", "V", "E"].contains(&arm)','["B", "S", "P", "T", "R", "M", "F", "J", "V", "E","N","A"].contains(&arm)')
-s=rep(s,'    let fast = matches!(arm, "F" | "J" | "E");','    let fast = matches!(arm, "F" | "J" | "E" | "N");')
-s=rep(s,'    let mut skipped_scans = 0u32;','''    let mut skipped_scans = 0u32;
+"""
+    + s[i:]
+)
+s = rep(
+    s,
+    '    let x = std::env::var("QUARTZ140_STOP").unwrap_or_default();',
+    '    let x = std::env::var("QUARTZ141_STOP").unwrap_or_default();',
+)
+s = rep(
+    s,
+    '["B", "S", "P", "T", "R", "M", "F", "J", "V", "E"].contains(&arm)',
+    '["B", "S", "P", "T", "R", "M", "F", "J", "V", "E","N","A"].contains(&arm)',
+)
+s = rep(
+    s,
+    '    let fast = matches!(arm, "F" | "J" | "E");',
+    '    let fast = matches!(arm, "F" | "J" | "E" | "N");',
+)
+s = rep(
+    s,
+    "    let mut skipped_scans = 0u32;",
+    """    let mut skipped_scans = 0u32;
     let mut frontier=if arm=="N"{let mut f=Frontier::new();f.register(&engine.root,0);Some(f)}else{None};
     let mut scratch=if matches!(arm,"N"|"A"){Some(Scratch::new(s))}else{None};
     let mut allocations=vec![];
     if scratch.is_some(){engine.par_ctrl.set_n_threads(1);engine.par_ctrl.reset_for_search();}
-''')
-s=rep(s,'            engine.run(&mut FixedIterations::new(at));','''            if arm=="N"{
+""",
+)
+s = rep(
+    s,
+    "            engine.run(&mut FixedIterations::new(at));",
+    """            if arm=="N"{
               while engine.root.n_total.load(Ordering::Relaxed)<at{iterate141(&engine,scratch.as_mut().unwrap(),None,frontier.as_mut());}
             }else if arm=="A" && at>=32{
               while (12..16).contains(&engine.root.n_total.load(Ordering::Relaxed)){
@@ -91,21 +119,41 @@ s=rep(s,'            engine.run(&mut FixedIterations::new(at));','''            
                 allocations.push(receipt);
               }
               engine.run(&mut FixedIterations::new(at));
-            }else{engine.run(&mut FixedIterations::new(at));}''')
-s=rep(s,'            let mut scan = !matches!(arm, "B" | "V");','            let mut scan = !matches!(arm, "B" | "V" | "A");')
-s=rep(s,'''            if scan {
-                bs = root_scan(''','''            if arm=="N" && mem.facts.is_empty(){
+            }else{engine.run(&mut FixedIterations::new(at));}""",
+)
+s = rep(
+    s,
+    '            let mut scan = !matches!(arm, "B" | "V");',
+    '            let mut scan = !matches!(arm, "B" | "V" | "A");',
+)
+s = rep(
+    s,
+    """            if scan {
+                bs = root_scan(""",
+    """            if arm=="N" && mem.facts.is_empty(){
                 hint_checks+=1;let f=frontier.as_mut().unwrap();f.checks+=1;scan=f.sticky;
                 if !scan{skipped_scans+=1;}
             }
             if scan {
-                bs = root_scan(''')
-s=rep(s,'            if matches!(arm, "B" | "V") {','            if matches!(arm, "B" | "V" | "A") {')
-s=rep(s,'"skips":skipped_scans}});','"skips":skipped_scans},"frontier141":frontier.as_ref().map(|f|f.receipt()),"allocation141":allocations});')
+                bs = root_scan(""",
+)
+s = rep(
+    s,
+    '            if matches!(arm, "B" | "V") {',
+    '            if matches!(arm, "B" | "V" | "A") {',
+)
+s = rep(
+    s,
+    '"skips":skipped_scans}});',
+    '"skips":skipped_scans},"frontier141":frontier.as_ref().map(|f|f.receipt()),"allocation141":allocations});',
+)
 # independent successor probes of predetermined set of recommendations;
 # reference labels use two fixed independent rollout streams where applicable.
-a=s.index('fn lane<G: GameState>(');b=s.index('fn native<G: GameState>',a)
-s=s[:a]+'''fn decision_ref<G:GameState>(s:&G,h:&[G::Move],evs:&[Arc<dyn Evaluator<G>>;2],prepare:&dyn Fn(),child:&dyn Fn()->u64,
+a = s.index("fn lane<G: GameState>(")
+b = s.index("fn native<G: GameState>", a)
+s = (
+    s[:a]
+    + """fn decision_ref<G:GameState>(s:&G,h:&[G::Move],evs:&[Arc<dyn Evaluator<G>>;2],prepare:&dyn Fn(),child:&dyn Fn()->u64,
  legal:&[G::Move],idx:usize,seed:u64)->Value{
  let m=legal[idx];let next=s.apply_move(m);assert_eq!(next.current_player(),-s.current_player());
  if next.is_terminal(){let v=-wdl(next.outcome());return json!({"index":idx,"terminal":true,"values":[v,v],"receipts":[]})}
@@ -209,12 +257,22 @@ fn lane<G: GameState>(name:&str,initial:G,eval:Arc<dyn Evaluator<G>>,prepare:&dy
   }
  }
 }
-'''+s[b:]
-s=rep(s,'"--hetero140 LANE SPLIT [MODEL_DIR]"','"--hetero141 LANE SPLIT [MODEL_DIR]"')
-s=rep(s,'if matches!(split, "neural" | "arena" | "arena_v") {','if matches!(split, "neural" | "arena" | "cal_small" | "test_small" | "arena_small") {')
-s=s.replace('fn hetero140_', 'fn hetero141_')
-i=s.index('    #[test]\n    fn hetero141_calibrated_gate')
-s=s[:i]+'''    #[test]
+"""
+    + s[b:]
+)
+s = rep(
+    s, '"--hetero140 LANE SPLIT [MODEL_DIR]"', '"--hetero141 LANE SPLIT [MODEL_DIR]"'
+)
+s = rep(
+    s,
+    'if matches!(split, "neural" | "arena" | "arena_v") {',
+    'if matches!(split, "neural" | "arena" | "cal_small" | "test_small" | "arena_small") {',
+)
+s = s.replace("fn hetero140_", "fn hetero141_")
+i = s.index("    #[test]\n    fn hetero141_calibrated_gate")
+s = (
+    s[:i]
+    + """    #[test]
     fn hetero141_beta_kg(){
       assert!((kg(0,0.,0.)-1./6.).abs()<1e-12);
       assert_eq!(kg(0,0.,1.),0.);
@@ -229,8 +287,17 @@ s=s[:i]+'''    #[test]
       let mut f=Frontier::new();f.register(&e.root,0);let mut sc=Scratch::new(&s);
       for _ in 0..64{iterate141(&e,&mut sc,None,Some(&mut f));let mut n=0;assert_eq!(f.sticky,terminal_hint(&e.root,3,&mut n));}
     }
-'''+s[i:]
-(ROOT/"src/mcts/hetero141.rs").write_text(s)
-p=ROOT/"src/main.rs";s=p.read_text();a='    if args.get(1).is_some_and(|a|a=="--hetero140"){mcts::hetero140::cli(&args[2..]);return;}'
-s=rep(s,a,a+'\n    if args.get(1).is_some_and(|a|a=="--hetero141"){mcts::hetero141::cli(&args[2..]);return;}')
+"""
+    + s[i:]
+)
+(ROOT / "src/mcts/hetero141.rs").write_text(s)
+p = ROOT / "src/main.rs"
+s = p.read_text()
+a = '    if args.get(1).is_some_and(|a|a=="--hetero140"){mcts::hetero140::cli(&args[2..]);return;}'
+s = rep(
+    s,
+    a,
+    a
+    + '\n    if args.get(1).is_some_and(|a|a=="--hetero141"){mcts::hetero141::cli(&args[2..]);return;}',
+)
 p.write_text(s)

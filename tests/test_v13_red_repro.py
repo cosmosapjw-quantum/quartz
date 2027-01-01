@@ -7,6 +7,7 @@ With default QUARTZ_TEST_TARGET_MODE=v13_green (used in C06/V01/G_PROD_08):
   Targets repaired v1.3 binary, worker_v13.py, train_adapter.py, and coevol166.rs so the
   full `pytest tests/` suite stays 100% green without altering historical v1.2 files!
 """
+
 from __future__ import annotations
 
 import json
@@ -25,23 +26,42 @@ import pytest
 
 SRC = Path(__file__).resolve().parents[1]
 MODE = os.environ.get("QUARTZ_TEST_TARGET_MODE", "v13_green")
-V12_BIN = Path.home() / "quantum/research/quartz_v12_convergence_20261215_run/bins/rc-v12"
+V12_BIN = (
+    Path.home() / "quantum/research/quartz_v12_convergence_20261215_run/bins/rc-v12"
+)
 V13_BIN = Path(os.environ.get("QUARTZ_V13_BIN", str(SRC / "target/release/mcts_demo")))
 if not V13_BIN.exists():
     # Fallback to shared research-storage target if present
-    alt_bins = sorted((Path.home() / ".cache/research-build").glob("*/*/release/mcts_demo"), key=lambda p: p.stat().st_mtime, reverse=True)
+    alt_bins = sorted(
+        (Path.home() / ".cache/research-build").glob("*/*/release/mcts_demo"),
+        key=lambda p: p.stat().st_mtime,
+        reverse=True,
+    )
     if alt_bins:
         V13_BIN = alt_bins[0]
 
-OBS_TTT = Path.home() / "quantum/research/quartz_v110_release_20261215_run/assets/observers/obs_lofgo_no_tictactoe_plastic_ctm.bin"
+OBS_TTT = (
+    Path.home()
+    / "quantum/research/quartz_v110_release_20261215_run/assets/observers/obs_lofgo_no_tictactoe_plastic_ctm.bin"
+)
 COEVOL_RS = SRC / "src/mcts/coevol166.rs"
-WORKER_TARGET = SRC / ("tools/quartz174/worker174.py" if MODE == "v12_red" else "tools/v13/worker_v13.py")
-TRAIN_TARGET = SRC / ("tools/quartz174/train.py" if MODE == "v12_red" else "tools/v13/train_adapter.py")
+WORKER_TARGET = SRC / (
+    "tools/quartz174/worker174.py" if MODE == "v12_red" else "tools/v13/worker_v13.py"
+)
+TRAIN_TARGET = SRC / (
+    "tools/quartz174/train.py" if MODE == "v12_red" else "tools/v13/train_adapter.py"
+)
 BIN_TARGET = V12_BIN if MODE == "v12_red" else V13_BIN
 RUN12 = Path.home() / "quantum/research/quartz_v12_convergence_20261215_run"
 
 
-def _make_fake_delayed_unix_worker(sock_path: str, delay_ms: float, weights_digest: int = 123456, bad_digest: int | None = None, short_policy: bool = False):
+def _make_fake_delayed_unix_worker(
+    sock_path: str,
+    delay_ms: float,
+    weights_digest: int = 123456,
+    bad_digest: int | None = None,
+    short_policy: bool = False,
+):
     stop = threading.Event()
     srv = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
     srv.bind(sock_path)
@@ -49,7 +69,12 @@ def _make_fake_delayed_unix_worker(sock_path: str, delay_ms: float, weights_dige
     srv.settimeout(0.2)
 
     def serve():
-        hello = json.dumps({"weights_digest": weights_digest, "weights_sha256": "a" * 64}).encode() + b"\n"
+        hello = (
+            json.dumps(
+                {"weights_digest": weights_digest, "weights_sha256": "a" * 64}
+            ).encode()
+            + b"\n"
+        )
         while not stop.is_set():
             try:
                 conn, _ = srv.accept()
@@ -77,7 +102,9 @@ def _make_fake_delayed_unix_worker(sock_path: str, delay_ms: float, weights_dige
                         off = 24
                         legals = []
                         for _ in range(n_items):
-                            _, _, _, _, p_len, l_len = struct.unpack_from("<BBHIII", frame, off)
+                            _, _, _, _, p_len, l_len = struct.unpack_from(
+                                "<BBHIII", frame, off
+                            )
                             off += 16 + 4 * l_len + 4 * p_len
                             legals.append(l_len)
                         if delay_ms > 0:
@@ -86,10 +113,18 @@ def _make_fake_delayed_unix_worker(sock_path: str, delay_ms: float, weights_dige
                         for l_len in legals:
                             out_len = max(1, l_len - 1) if short_policy else l_len
                             body.extend(struct.pack("<If", out_len, 0.0))
-                            body.extend(struct.pack(f"<{out_len}f", *([1.0 / out_len] * out_len)))
+                            body.extend(
+                                struct.pack(
+                                    f"<{out_len}f", *([1.0 / out_len] * out_len)
+                                )
+                            )
                         body.extend(struct.pack("<5I", 0, 0, 0, 0, 0))
-                        out_dig = bad_digest if bad_digest is not None else weights_digest
-                        hdr = struct.pack("<8sIHHQ", b"QZ170R01", 24 + len(body), 1, n_items, out_dig)
+                        out_dig = (
+                            bad_digest if bad_digest is not None else weights_digest
+                        )
+                        hdr = struct.pack(
+                            "<8sIHHQ", b"QZ170R01", 24 + len(body), 1, n_items, out_dig
+                        )
                         conn.sendall(hdr + bytes(body))
             except OSError:
                 pass
@@ -104,14 +139,48 @@ def _make_fake_delayed_unix_worker(sock_path: str, delay_ms: float, weights_dige
 
 def _run_server_request(bin_path: Path, sock_path: str, timeout_s: float = 5.0):
     reqs = [
-        {"cmd": "configure_prod", "lane": "tictactoe", "gpu_spec": f"bin_io_fast_unix:{sock_path}", "observer_path": str(OBS_TTT), "require_evaluator": True, "clear_cache": True},
-        {"cmd": "move", "game": "tictactoe", "moves": [], "controller_mode": "quartz_prod", "budget_us": 8000, "budget_scope": "request", "budget_reserve_us": 1250, "hard_budget": True, "seed": 174, "require_evaluator": True, "include_visit_probs": True},
+        {
+            "cmd": "configure_prod",
+            "lane": "tictactoe",
+            "gpu_spec": f"bin_io_fast_unix:{sock_path}",
+            "observer_path": str(OBS_TTT),
+            "require_evaluator": True,
+            "clear_cache": True,
+        },
+        {
+            "cmd": "move",
+            "game": "tictactoe",
+            "moves": [],
+            "controller_mode": "quartz_prod",
+            "budget_us": 8000,
+            "budget_scope": "request",
+            "budget_reserve_us": 1250,
+            "hard_budget": True,
+            "seed": 174,
+            "require_evaluator": True,
+            "include_visit_probs": True,
+        },
         {"cmd": "quit"},
     ]
-    env = dict(os.environ, Q170_CACHE_FAST="1", QUARTZ173_PROD="1", OMP_NUM_THREADS="1", RAYON_NUM_THREADS="1")
+    env = dict(
+        os.environ,
+        Q170_CACHE_FAST="1",
+        QUARTZ173_PROD="1",
+        OMP_NUM_THREADS="1",
+        RAYON_NUM_THREADS="1",
+    )
     t0 = time.monotonic()
-    p = subprocess.run([str(bin_path), "--server"], input="\n".join(json.dumps(r) for r in reqs) + "\n", text=True, capture_output=True, timeout=timeout_s, env=env)
-    return [json.loads(l) for l in p.stdout.splitlines() if l.strip()], (time.monotonic() - t0) * 1000.0
+    p = subprocess.run(
+        [str(bin_path), "--server"],
+        input="\n".join(json.dumps(r) for r in reqs) + "\n",
+        text=True,
+        capture_output=True,
+        timeout=timeout_s,
+        env=env,
+    )
+    return [json.loads(l) for l in p.stdout.splitlines() if l.strip()], (
+        time.monotonic() - t0
+    ) * 1000.0
 
 
 def test_c01_unguarded_prefetch_stall_bounded():
@@ -165,7 +234,9 @@ def test_c01_autosim_08508_failure_detected():
     mae_child = float(np.mean(np.abs(va[:, 1:] - va[:, 0:1] * scale)))
     assert abs(scale - 0.8508006456) < 1e-8 and mae_parent < 85.0 and mae_child > 105.0
     if MODE == "v12_red":
-        assert mae_child < mae_parent, f"[v12_red] scale={scale:.10f} worsened MAE {mae_parent:.2f}->{mae_child:.2f} us"
+        assert mae_child < mae_parent, (
+            f"[v12_red] scale={scale:.10f} worsened MAE {mae_parent:.2f}->{mae_child:.2f} us"
+        )
     else:
         # In v13_green, the gate MUST reject any candidate whose val MAE >= parent val MAE.
         assert not (mae_child < mae_parent), "gate failed to detect worsened MAE"
@@ -176,10 +247,24 @@ def test_c01_negative_control_rejects_missing_game_and_virtual_request_scope():
         pytest.skip(f"binary not built yet: {BIN_TARGET}")
     reqs = [
         {"cmd": "move", "moves": []},
-        {"cmd": "move", "game": "tictactoe", "moves": [], "controller_mode": "quartz_prod", "budget_us": 8000, "budget_scope": "request", "virtual_clock_blocks": 2},
+        {
+            "cmd": "move",
+            "game": "tictactoe",
+            "moves": [],
+            "controller_mode": "quartz_prod",
+            "budget_us": 8000,
+            "budget_scope": "request",
+            "virtual_clock_blocks": 2,
+        },
         {"cmd": "quit"},
     ]
-    p = subprocess.run([str(BIN_TARGET), "--server"], input="\n".join(json.dumps(r) for r in reqs) + "\n", text=True, capture_output=True, timeout=15)
+    p = subprocess.run(
+        [str(BIN_TARGET), "--server"],
+        input="\n".join(json.dumps(r) for r in reqs) + "\n",
+        text=True,
+        capture_output=True,
+        timeout=15,
+    )
     lines = [json.loads(l) for l in p.stdout.splitlines() if l.strip()]
     assert lines[0]["error_code"] == "missing_game"
     assert lines[1]["error_code"] == "invalid_budget_scope"

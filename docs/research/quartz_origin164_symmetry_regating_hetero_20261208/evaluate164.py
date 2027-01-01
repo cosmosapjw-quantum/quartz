@@ -7,6 +7,7 @@ Also computes a clearly segregated own-evaluator diagnostic (64 test roots x 2,0
 repaired evaluator on REPAIR8_164), stored separately in own_ref_diag164/ and NEVER substituted
 for native gate criteria.
 """
+
 import argparse
 import concurrent.futures
 import gzip
@@ -26,7 +27,12 @@ BUDGETS = (32, 128)
 CAL_ROOTS = 128
 RULES = ("last", "prior", "q", "hybrid", "eb")
 SEEDS = (1595101, 1595103, 1595107)
-ENV = {"QUARTZ161_V2": "1", "QUARTZ163_TT_REUSE": "1", "QUARTZ162_TIE": "last", "QUARTZ164_EB_REPORT": "1"}
+ENV = {
+    "QUARTZ161_V2": "1",
+    "QUARTZ163_TT_REUSE": "1",
+    "QUARTZ162_TIE": "last",
+    "QUARTZ164_EB_REPORT": "1",
+}
 
 
 def seed159(*items):
@@ -97,12 +103,19 @@ def run_panel(lane, tag, models, rows, ref, seeder):
             for offset in range(len(models)):
                 k = (index + offset) % len(models)
                 for j, budget in enumerate(BUDGETS):
-                    result = native.fixed(models[k][1], budget, seeder(lane, row["id"], budget))
+                    result = native.fixed(
+                        models[k][1], budget, seeder(lane, row["id"], budget)
+                    )
                     rep = result["memory"]["origin162"]["decision"]
-                    assert rep["native"] == result["chosen"]["move_id"] and rep["rule"] == "last"
+                    assert (
+                        rep["native"] == result["chosen"]["move_id"]
+                        and rep["rule"] == "last"
+                    )
                     ov = bool(rep["overridden"])
                     out["chosen_visitlast"][k, j, index] = rep["last"]
-                    out["regret_visitlast"][k, j, index] = proxy["qstar"] - qhat[rep["last"]]
+                    out["regret_visitlast"][k, j, index] = (
+                        proxy["qstar"] - qhat[rep["last"]]
+                    )
                     for r in RULES:
                         move = rep["native"] if (r == "last" and ov) else rep[r]
                         out[f"chosen_{r}"][k, j, index] = move
@@ -112,11 +125,15 @@ def run_panel(lane, tag, models, rows, ref, seeder):
                     out["overridden"][k, j, index] = ov
                     out["cpu_ns"][k, j, index] = result["cpu_used_at_stop_ns"]
                     out["iterations"][k, j, index] = result["iterations"]
-                    out["raw_value"][k, j, index] = float(result["root_evaluation"]["value"])
+                    out["raw_value"][k, j, index] = float(
+                        result["root_evaluation"]["value"]
+                    )
                     if is_go:
                         pol = result["root_evaluation"]["policy"]
-                        top_m = max(pol, key=lambda e: (e["prob"], -e["move_id"]))["move_id"]
-                        out["pass_top1"][k, j, index] = (top_m == pass_id)
+                        top_m = max(pol, key=lambda e: (e["prob"], -e["move_id"]))[
+                            "move_id"
+                        ]
+                        out["pass_top1"][k, j, index] = top_m == pass_id
             native.forget()
     finally:
         life = native.close()
@@ -132,10 +149,22 @@ def eval_lane(lane):
     cal_rows, cal_ref = calibration_set(lane)
     test_rows, test_ref = test_set(lane)
     cpu0 = time.process_time_ns()
-    cal, life_cal = run_panel(lane, "ecal", models, cal_rows, cal_ref,
-                              lambda l, i, n: seed161("frontier161-cal", l, i, n))
-    test, life_test = run_panel(lane, "etest", models, test_rows, test_ref,
-                                lambda l, i, n: seed159("eval", l, i, n))
+    cal, life_cal = run_panel(
+        lane,
+        "ecal",
+        models,
+        cal_rows,
+        cal_ref,
+        lambda l, i, n: seed161("frontier161-cal", l, i, n),
+    )
+    test, life_test = run_panel(
+        lane,
+        "etest",
+        models,
+        test_rows,
+        test_ref,
+        lambda l, i, n: seed159("eval", l, i, n),
+    )
     arrays = {f"cal__{k}": v for k, v in cal.items()}
     arrays.update({f"test__{k}": v for k, v in test.items()})
     final.parent.mkdir(parents=True, exist_ok=True)
@@ -146,17 +175,27 @@ def eval_lane(lane):
     E.write(
         final.with_suffix(".json"),
         dict(
-            schema="origin164_evaluation/v1", lane=lane, family=E.family(lane),
-            models=[m[0] for m in models], model_shas={m[0]: E.sha(m[1]) for m in models},
-            budgets=list(BUDGETS), rules=list(RULES), switches=ENV,
+            schema="origin164_evaluation/v1",
+            lane=lane,
+            family=E.family(lane),
+            models=[m[0] for m in models],
+            model_shas={m[0]: E.sha(m[1]) for m in models},
+            budgets=list(BUDGETS),
+            rules=list(RULES),
+            switches=ENV,
             override_correction_applied_natively=True,
             calibration_roots=[r["id"] for r in cal_rows],
             calibration_games=[r["game"] for r in cal_rows],
             calibration_plys=[len(r["history"]) for r in cal_rows],
-            test_roots=len(test_rows), test_games=[r["game"] for r in test_rows],
+            test_roots=len(test_rows),
+            test_games=[r["game"] for r in test_rows],
             test_plys=[len(r["history"]) for r in test_rows],
-            lives=lives, npz_sha256=E.sha(final), producer_sha256=E.sha(__file__),
-            allin_cpu_ns=time.process_time_ns() - cpu0 + sum(v["cpu_ns"] for v in lives.values()),
+            lives=lives,
+            npz_sha256=E.sha(final),
+            producer_sha256=E.sha(__file__),
+            allin_cpu_ns=time.process_time_ns()
+            - cpu0
+            + sum(v["cpu_ns"] for v in lives.values()),
         ),
     )
     print("EVAL164", lane, len(models), flush=True)
@@ -170,9 +209,15 @@ def own_ref_diag_lane(lane):
         return E.read(final)
     E.protocol_log("lifetime")
     b164 = E.read(E.RUN / "native164" / "BUILD164.json")["sha256"]
-    E.bind_binary(E.BINARY164, b164, kernel="transposed",
-                  extra_env={"QUARTZ161_V2": "1", "QUARTZ163_TT_REUSE": "1"})
-    rows = json.load(gzip.open(E.OUT159 / "data" / lane / "test.rows.json.gz", "rt"))[:64]
+    E.bind_binary(
+        E.BINARY164,
+        b164,
+        kernel="transposed",
+        extra_env={"QUARTZ161_V2": "1", "QUARTZ163_TT_REUSE": "1"},
+    )
+    rows = json.load(gzip.open(E.OUT159 / "data" / lane / "test.rows.json.gz", "rt"))[
+        :64
+    ]
     rep_bin = str(E.RUN / "models164" / "repaired" / f"{lane}.bin")
     a = np.load(OUT / f"{lane}.npz")
     meta = E.read(OUT / f"{lane}.json")
@@ -185,10 +230,16 @@ def own_ref_diag_lane(lane):
     try:
         for i, row in enumerate(rows):
             native.open(lane, row["history"], features=False)
-            r = native.fixed(rep_bin, 2048, E.seed("ownref164", lane, row["id"]), scores=True)
+            r = native.fixed(
+                rep_bin, 2048, E.seed("ownref164", lane, row["id"]), scores=True
+            )
             rv = float(r["root_value"])
-            qhat = {s["move_id"]: (float(s["q"]) if (s["visits"] > 0 and s["q"] is not None) else rv)
-                    for s in r["root_action_scores"]}
+            qhat = {
+                s["move_id"]: (
+                    float(s["q"]) if (s["visits"] > 0 and s["q"] is not None) else rv
+                )
+                for s in r["root_action_scores"]
+            }
             qstar = max(qhat.values())
             for j, n in enumerate(BUDGETS):
                 mf = int(a["test__chosen_hybrid"][k_fz, j, i])
@@ -202,16 +253,23 @@ def own_ref_diag_lane(lane):
         schema="origin164_own_evaluator_diagnostic/v1",
         diagnostic_only=True,
         warning="Uses repaired evaluator as 2048-visit reference; NEVER substituted for native gates",
-        lane=lane, roots=64,
-        frozen_V4h_N32=float(np.mean(reg_fz[32])), repaired_V4h_N32=float(np.mean(reg_rp[32])),
+        lane=lane,
+        roots=64,
+        frozen_V4h_N32=float(np.mean(reg_fz[32])),
+        repaired_V4h_N32=float(np.mean(reg_rp[32])),
         diff_N32=float(np.mean(reg_rp[32]) - np.mean(reg_fz[32])),
-        frozen_V4h_N128=float(np.mean(reg_fz[128])), repaired_V4h_N128=float(np.mean(reg_rp[128])),
+        frozen_V4h_N128=float(np.mean(reg_fz[128])),
+        repaired_V4h_N128=float(np.mean(reg_rp[128])),
         diff_N128=float(np.mean(reg_rp[128]) - np.mean(reg_fz[128])),
-        allin_cpu_ns=(time.process_time_ns() - cpu0) + life["cpu_ns"], life=life,
+        allin_cpu_ns=(time.process_time_ns() - cpu0) + life["cpu_ns"],
+        life=life,
     )
     E.write(final, rec)
-    print(f"OWNREF_DIAG164 {lane}: fz32={rec['frozen_V4h_N32']:.4f} rp32={rec['repaired_V4h_N32']:.4f} "
-          f"diff32={rec['diff_N32']:+.4f}", flush=True)
+    print(
+        f"OWNREF_DIAG164 {lane}: fz32={rec['frozen_V4h_N32']:.4f} rp32={rec['repaired_V4h_N32']:.4f} "
+        f"diff32={rec['diff_N32']:+.4f}",
+        flush=True,
+    )
     return rec
 
 
@@ -222,27 +280,49 @@ def main():
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT.parent / "logs").mkdir(parents=True, exist_ok=True)
-    order = sorted(E.lanes(), key=lambda l: -({"go": 3, "gomoku": 2, "chess": 2}.get(E.family(l), 1)
-                                              * (3 if l in E.REPAIR8_164 else 1)))
+    order = sorted(
+        E.lanes(),
+        key=lambda l: (
+            -(
+                {"go": 3, "gomoku": 2, "chess": 2}.get(E.family(l), 1)
+                * (3 if l in E.REPAIR8_164 else 1)
+            )
+        ),
+    )
 
     def run():
         ctx = multiprocessing.get_context("spawn")
-        with concurrent.futures.ProcessPoolExecutor(max_workers=args.workers, mp_context=ctx) as pool:
+        with concurrent.futures.ProcessPoolExecutor(
+            max_workers=args.workers, mp_context=ctx
+        ) as pool:
             res = list(pool.map(eval_lane, order))
-            diag = list(pool.map(own_ref_diag_lane, list(E.REPAIR8_164))) if args.own_ref else []
+            diag = (
+                list(pool.map(own_ref_diag_lane, list(E.REPAIR8_164)))
+                if args.own_ref
+                else []
+            )
             return dict(eval=res, own_ref_diag=diag)
 
     value, cost = E.invocation_cost(run)
     if args.own_ref:
-        E.write(DIAG_OUT / "OWN_REF_DIAG164.json", dict(
-            schema="origin164_own_evaluator_diagnostic_summary/v1",
-            diagnostic_only=True,
-            lanes={r["lane"]: r for r in value["own_ref_diag"]},
-        ))
+        E.write(
+            DIAG_OUT / "OWN_REF_DIAG164.json",
+            dict(
+                schema="origin164_own_evaluator_diagnostic_summary/v1",
+                diagnostic_only=True,
+                lanes={r["lane"]: r for r in value["own_ref_diag"]},
+            ),
+        )
     E.write(
         E.RUN / "cost164" / f"evaluate-{time.strftime('%Y%m%dT%H%M%S')}.json",
-        dict(schema="origin164_command_cost/v1", command="evaluate", argv=sys.argv[1:],
-             workers=args.workers, cost=cost, result=value["eval"]),
+        dict(
+            schema="origin164_command_cost/v1",
+            command="evaluate",
+            argv=sys.argv[1:],
+            workers=args.workers,
+            cost=cost,
+            result=value["eval"],
+        ),
     )
     print("COMMAND164 evaluate", json.dumps(cost), flush=True)
 

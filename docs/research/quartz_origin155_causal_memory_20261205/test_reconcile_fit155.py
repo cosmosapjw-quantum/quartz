@@ -4,6 +4,7 @@ Actual metadata cases check the three producer schemas/counts. Their cached
 input identities are not an independent data-provenance validation. Independent
 input reconstruction is exercised separately with explicit NumPy data.
 """
+
 from __future__ import annotations
 
 import copy
@@ -28,20 +29,54 @@ ACTUAL = json.loads((HERE / "fixtures/actual_metadata155.json").read_text())
 def case(index=1):
     row = copy.deepcopy(ACTUAL["rows"][index])
     x, gm, acceptance = row["fit"], row["manifest"], row["acceptance"]
-    context = {key: x[key] for key in ("lane", "seed", "arm", "plan_sha256", "teacher_sha256",
-                                      "initial_sha256", "final_sha256", "model_path")}
-    context.update(gradient_archive_path=row["observed_paths"]["archive"],
-                   gradient_archive_sha256=x["gradient_archive"]["sha256"],
-                   acceptance_ledger_path=row["observed_paths"]["acceptance"],
-                   acceptance_ledger_sha256=x["acceptance_ledger"]["sha256"])
-    sources = {key: {"path": gm["source_identities"][key]["path"], "sha256": ACTUAL["plan"][plan_key]}
-               for key, plan_key in (("fit_module", "fit_driver_sha256"), ("research_api", "driver_sha256"),
-                                     ("model_helper", "helper_sha256"))}
+    context = {
+        key: x[key]
+        for key in (
+            "lane",
+            "seed",
+            "arm",
+            "plan_sha256",
+            "teacher_sha256",
+            "initial_sha256",
+            "final_sha256",
+            "model_path",
+        )
+    }
+    context.update(
+        gradient_archive_path=row["observed_paths"]["archive"],
+        gradient_archive_sha256=x["gradient_archive"]["sha256"],
+        acceptance_ledger_path=row["observed_paths"]["acceptance"],
+        acceptance_ledger_sha256=x["acceptance_ledger"]["sha256"],
+    )
+    sources = {
+        key: {
+            "path": gm["source_identities"][key]["path"],
+            "sha256": ACTUAL["plan"][plan_key],
+        }
+        for key, plan_key in (
+            ("fit_module", "fit_driver_sha256"),
+            ("research_api", "driver_sha256"),
+            ("model_helper", "helper_sha256"),
+        )
+    }
     n, actions = gm["input_tensors"]["policy"]["shape"]
-    expected = {"n_rows": n, "n_actions": actions, "input_tensors": copy.deepcopy(gm["input_tensors"]),
-                "target_normalization": copy.deepcopy(gm["target_normalization"])}
-    return x, gm, acceptance, row["mode"], {"expected_sources": sources, "expected_inputs": expected,
-                                          "expected_context": context}
+    expected = {
+        "n_rows": n,
+        "n_actions": actions,
+        "input_tensors": copy.deepcopy(gm["input_tensors"]),
+        "target_normalization": copy.deepcopy(gm["target_normalization"]),
+    }
+    return (
+        x,
+        gm,
+        acceptance,
+        row["mode"],
+        {
+            "expected_sources": sources,
+            "expected_inputs": expected,
+            "expected_context": context,
+        },
+    )
 
 
 def run_case(pack):
@@ -70,24 +105,42 @@ def verified_synthetic_truncation(pack, directory):
             shape = [len(gm["stream_steps"][stream]), *spec["shape"][1:]]
             array = np.zeros(shape, dtype=spec["dtype"])
         arrays[name] = array
-        gm["arrays"][name] = {"shape": list(array.shape), "dtype": array.dtype.str,
-                             "bytes": array.nbytes, "sha256": hashlib.sha256(array.tobytes()).hexdigest()}
-    payload = json.dumps(gm, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+        gm["arrays"][name] = {
+            "shape": list(array.shape),
+            "dtype": array.dtype.str,
+            "bytes": array.nbytes,
+            "sha256": hashlib.sha256(array.tobytes()).hexdigest(),
+        }
+    payload = json.dumps(
+        gm, sort_keys=True, separators=(",", ":"), allow_nan=False
+    ).encode()
     path = Path(directory) / "synthetic_truncated.npz"
-    np.savez_compressed(path, **arrays, manifest_utf8=np.frombuffer(payload, dtype=np.uint8))
+    np.savez_compressed(
+        path, **arrays, manifest_utf8=np.frombuffer(payload, dtype=np.uint8)
+    )
     verifier_path = HERE / "fit155.py"
     if not verifier_path.exists():
         verifier_path = HERE.parent / "learning_agent/fit155.py"
-    spec = importlib.util.spec_from_file_location("synthetic_archive_verifier155", verifier_path)
+    spec = importlib.util.spec_from_file_location(
+        "synthetic_archive_verifier155", verifier_path
+    )
     verifier = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(verifier)  # Import only: no actual_fit/model call.
     verified = verifier.verify_archive(path)
     if verified != gm:
-        raise AssertionError("synthetic manifest did not satisfy the real archive verifier")
-    x["gradient_archive"].update(path=str(path.resolve()), sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
-                                 bytes=path.stat().st_size, raw_array_bytes=sum(a.nbytes for a in arrays.values()))
-    kwargs["expected_context"].update(gradient_archive_path=str(path.resolve()),
-                                      gradient_archive_sha256=x["gradient_archive"]["sha256"])
+        raise AssertionError(
+            "synthetic manifest did not satisfy the real archive verifier"
+        )
+    x["gradient_archive"].update(
+        path=str(path.resolve()),
+        sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+        bytes=path.stat().st_size,
+        raw_array_bytes=sum(a.nbytes for a in arrays.values()),
+    )
+    kwargs["expected_context"].update(
+        gradient_archive_path=str(path.resolve()),
+        gradient_archive_sha256=x["gradient_archive"]["sha256"],
+    )
 
 
 def synthetic_stage(kind):
@@ -95,38 +148,73 @@ def synthetic_stage(kind):
     pack = case()
     x, gm, acceptance, _, _ = pack
     row = acceptance["attempts"][0]
-    row.update(accepted=False, reason=kind, after=None, candidate_sha256=None,
-               serialization_bytes_equal=False, candidate_bytes_equal_baseline=None,
-               candidate_mask_sentinel_inactive=None, baseline_mask_sentinel_inactive=None,
-               affine_base_logit_rounding_max_abs=None, effective_changed_parameters=0,
-               fallback_bytes_equal=True)
-    for key in ("a", "b", "Ldir", "tau", "tau_unbounded", "step_size", "analytic_accepted"):
+    row.update(
+        accepted=False,
+        reason=kind,
+        after=None,
+        candidate_sha256=None,
+        serialization_bytes_equal=False,
+        candidate_bytes_equal_baseline=None,
+        candidate_mask_sentinel_inactive=None,
+        baseline_mask_sentinel_inactive=None,
+        affine_base_logit_rounding_max_abs=None,
+        effective_changed_parameters=0,
+        fallback_bytes_equal=True,
+    )
+    for key in (
+        "a",
+        "b",
+        "Ldir",
+        "tau",
+        "tau_unbounded",
+        "step_size",
+        "analytic_accepted",
+    ):
         row.pop(key, None)
     if kind in ("zero_base_head_gradient", "nonfinite_observed_baseline_loss"):
-        row.update(beta=None, base_gradient_l2=0.0, hinge_gradient_l2=0.5, gradient_inner_product=0.0)
+        row.update(
+            beta=None,
+            base_gradient_l2=0.0,
+            hinge_gradient_l2=0.5,
+            gradient_inner_product=0.0,
+        )
         gm["stream_steps"]["direction"].remove(1)
     if kind == "nonfinite_observed_baseline_loss":
         row["before"]["base"] = None
         for stream in ("base", "hinge"):
             gm["stream_steps"][stream].remove(1)
-    x["step_receipts"][0].update(manual_correction_accepted=False,
-                                extra_head_gradient_calls=0 if kind == "nonfinite_observed_baseline_loss" else 2)
+    x["step_receipts"][0].update(
+        manual_correction_accepted=False,
+        extra_head_gradient_calls=0
+        if kind == "nonfinite_observed_baseline_loss"
+        else 2,
+    )
     for stream in ("base", "hinge", "direction"):
         count = len(gm["stream_steps"][stream])
         for name, spec in gm["arrays"].items():
             if name == "steps." + stream or name.startswith(stream + "."):
                 spec["shape"][0] = count
-                spec["bytes"] = math.prod(spec["shape"]) * np.dtype(spec["dtype"]).itemsize
-                spec["sha256"] = hashlib.sha256(f"synthetic-only:{kind}:{name}:{count}".encode()).hexdigest()
+                spec["bytes"] = (
+                    math.prod(spec["shape"]) * np.dtype(spec["dtype"]).itemsize
+                )
+                spec["sha256"] = hashlib.sha256(
+                    f"synthetic-only:{kind}:{name}:{count}".encode()
+                ).hexdigest()
     x["gradient_archive"]["stream_steps"] = copy.deepcopy(gm["stream_steps"])
-    x["gradient_archive"]["raw_array_bytes"] = sum(a["bytes"] for a in gm["arrays"].values())
+    x["gradient_archive"]["raw_array_bytes"] = sum(
+        a["bytes"] for a in gm["arrays"].values()
+    )
     counts = x["execution_counts"]
     counts["candidate_roundtrips"] -= 1
     counts["model_deserializations"] -= 1
     counts["model_serializations"] -= 2
     counts["guard_loss_forward_rows"] -= 32
     counts["hidden_feature_rows"] -= 32
-    for key in ("manual_corrections_accepted", "manual_corrections_effective", "manual_corrections_byte_changed"):
+    for key in (
+        "manual_corrections_accepted",
+        "manual_corrections_effective",
+        "manual_corrections_byte_changed",
+    ):
         counts[key] -= 1
         x[key] -= 1
     if kind == "nonfinite_observed_baseline_loss":
@@ -134,8 +222,12 @@ def synthetic_stage(kind):
         x["extra_head_gradient_calls"] -= 2
         x["total_autograd_backward_calls"] -= 2
     gm["counts"] = copy.deepcopy(counts)
-    x["acceptance_summary"] = {"attempts": 48, "accepted": 47, "rejected": 1,
-                               "reasons": dict(Counter(a["reason"] for a in acceptance["attempts"]))}
+    x["acceptance_summary"] = {
+        "attempts": 48,
+        "accepted": 47,
+        "rejected": 1,
+        "reasons": dict(Counter(a["reason"] for a in acceptance["attempts"])),
+    }
     return pack
 
 
@@ -155,7 +247,11 @@ class ReconcileTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="reconcile155_synthetic_") as directory:
             verified_synthetic_truncation(pack, directory)
             legacy_primary_only(pack)  # Even after the real archive verifier.
-            checker = legacy_primary_only if os.environ.get("RECONCILE155_RED") == "1" else run_case
+            checker = (
+                legacy_primary_only
+                if os.environ.get("RECONCILE155_RED") == "1"
+                else run_case
+            )
             with self.assertRaises(Q.ReconciliationError):
                 checker(pack)
 
@@ -173,9 +269,11 @@ class ReconcileTests(unittest.TestCase):
                         run_case(pack)
 
     def test_variable_valid_P_stages_are_not_forced_to_48_directions(self):
-        expected = {"zero_base_head_gradient": (48, 47, 96),
-                    "nonfinite_observed_baseline_loss": (47, 47, 94),
-                    "nonfinite_head_direction": (48, 48, 96)}
+        expected = {
+            "zero_base_head_gradient": (48, 47, 96),
+            "nonfinite_observed_baseline_loss": (47, 47, 94),
+            "nonfinite_head_direction": (48, 48, 96),
+        }
         for reason, (base, direction, calls) in expected.items():
             with self.subTest(reason=reason):
                 result = run_case(synthetic_stage(reason))
@@ -193,7 +291,9 @@ class ReconcileTests(unittest.TestCase):
         changes = (
             lambda p: p[0].__setitem__("extra_head_gradient_calls", 95),
             lambda p: p[0].__setitem__("total_autograd_backward_calls", 48),
-            lambda p: p[0]["step_receipts"][4].__setitem__("extra_head_gradient_calls", 1),
+            lambda p: p[0]["step_receipts"][4].__setitem__(
+                "extra_head_gradient_calls", 1
+            ),
             lambda p: p[1]["counts"].__setitem__("hidden_feature_rows", 0),
         )
         for change in changes:
@@ -212,7 +312,16 @@ class ReconcileTests(unittest.TestCase):
                     run_case(pack)
 
     def test_source_input_optimizer_and_model_binding(self):
-        for kind in ("source", "input", "proxy", "optimizer", "initial", "final", "mode", "context"):
+        for kind in (
+            "source",
+            "input",
+            "proxy",
+            "optimizer",
+            "initial",
+            "final",
+            "mode",
+            "context",
+        ):
             with self.subTest(kind=kind):
                 pack = case()
                 x, gm, _, _, _ = pack
@@ -238,7 +347,9 @@ class ReconcileTests(unittest.TestCase):
         for kind in ("dtype", "shape", "bytes", "name", "order"):
             pack = case()
             if kind == "name":
-                pack[1]["arrays"]["unexpected"] = copy.deepcopy(next(iter(pack[1]["arrays"].values())))
+                pack[1]["arrays"]["unexpected"] = copy.deepcopy(
+                    next(iter(pack[1]["arrays"].values()))
+                )
             elif kind == "order":
                 pack[1]["parameter_order"].reverse()
             else:
@@ -276,7 +387,9 @@ class ReconcileTests(unittest.TestCase):
             elif kind == "fallback":
                 row["fallback_bytes_equal"] = False
             else:
-                pack[0]["step_receipts"][row["step"] - 1]["manual_correction_accepted"] = True
+                pack[0]["step_receipts"][row["step"] - 1][
+                    "manual_correction_accepted"
+                ] = True
             with self.assertRaises(Q.ReconciliationError):
                 run_case(pack)
 
@@ -302,21 +415,35 @@ class ReconcileTests(unittest.TestCase):
         p = np.array([[0.9, 0.1, 0.0]] * n, dtype=np.float32)
         data = x, mask, p, np.zeros(n, dtype=np.float32)
         proxies = [{"vstar": 1.0, "class_min": {"0": 1.0, "1": 0.0}}] * n
-        gaps = {"mask": mask.copy(), "best": np.array([[True, False, False]] * n),
-                "gap": np.array([[0.0, 1.0, 0.0]] * n, dtype=np.float32),
-                "floor": np.zeros(n, dtype=np.float32), "proxies": proxies}
+        gaps = {
+            "mask": mask.copy(),
+            "best": np.array([[True, False, False]] * n),
+            "gap": np.array([[0.0, 1.0, 0.0]] * n, dtype=np.float32),
+            "floor": np.zeros(n, dtype=np.float32),
+            "proxies": proxies,
+        }
         result = Q.input_context(data, gaps)
-        self.assertEqual(result["input_tensors"]["policy"]["sha256"], hashlib.sha256(p.tobytes()).hexdigest())
-        self.assertEqual(result["target_normalization"]["maximum_mass"], 0.9999999776482582)
+        self.assertEqual(
+            result["input_tensors"]["policy"]["sha256"],
+            hashlib.sha256(p.tobytes()).hexdigest(),
+        )
+        self.assertEqual(
+            result["target_normalization"]["maximum_mass"], 0.9999999776482582
+        )
         before = p.tobytes()
         Q.input_context(data, gaps)
         self.assertEqual(p.tobytes(), before)
         old = result["input_tensors"]["best"]["sha256"]
         gaps["best"][0] = [False, True, False]
-        self.assertNotEqual(Q.input_context(data, gaps)["input_tensors"]["best"]["sha256"], old)
+        self.assertNotEqual(
+            Q.input_context(data, gaps)["input_tensors"]["best"]["sha256"], old
+        )
         old = result["input_tensors"]["reference_proxies_sha256"]
         gaps["proxies"] = [{"vstar": 0.9, "class_min": {"0": 0.9, "1": 0.0}}] * n
-        self.assertNotEqual(Q.input_context(data, gaps)["input_tensors"]["reference_proxies_sha256"], old)
+        self.assertNotEqual(
+            Q.input_context(data, gaps)["input_tensors"]["reference_proxies_sha256"],
+            old,
+        )
 
     def test_independent_mass_diagnostic_detects_shared_metadata_tampering(self):
         pack = case()

@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Independent verifier for Origin166 C03 (Experiment A)."""
+
 import json
 from pathlib import Path
 
 D = Path(__file__).resolve().parent
 RUN = D.parents[2].parent / "quartz_origin166_coevol_arch_run_20261208"
 DRAFTS = RUN / "pending_stage_drafts"
-cf = json.loads((RUN / "exp_a_counterfactual166" / "COUNTERFACTUAL166.json").read_text())
+cf = json.loads(
+    (RUN / "exp_a_counterfactual166" / "COUNTERFACTUAL166.json").read_text()
+)
 
 ok = bool(
     cf["lanes"] == 9

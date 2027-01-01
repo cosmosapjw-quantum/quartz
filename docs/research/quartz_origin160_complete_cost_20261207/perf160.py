@@ -10,6 +10,7 @@ it; the grouping is by the surviving symbol name.
 
 usage: perf160.py [lane ...]     (default: all 23 lanes)
 """
+
 import gzip
 import json
 import os
@@ -29,14 +30,26 @@ GROUPS = [
     ("forward", r"forward159|predict_from|SmallNet|sgemv|dot"),
     ("features", r"features|encode_planes|hetero139_nn"),
     ("history_identity", r"HistoryRegistry|History152|registry|memory152"),
-    ("transposition_table", r"TranspositionTable|get_or_create|tt::|key127|prefetch|bind127"),
-    ("edge_materialization", r"materialize|prepare_edge|expand|publish_candidates|allocate_edge_slab|edge_slab"),
+    (
+        "transposition_table",
+        r"TranspositionTable|get_or_create|tt::|key127|prefetch|bind127",
+    ),
+    (
+        "edge_materialization",
+        r"materialize|prepare_edge|expand|publish_candidates|allocate_edge_slab|edge_slab",
+    ),
     ("selection", r"select|puct|ucb|best_child|virtual_loss"),
     ("backup", r"backup|backprop|update_stats"),
     ("decided_tactics", r"decided|proof1|meta::|tactical|threat|sentinel"),
-    ("game_rules", r"games::|apply_move|undo_move|legal_moves|is_terminal|outcome|liberties|capture|superko|board|zobrist|chess|go::|gomoku|hex|connect4|tictactoe"),
+    (
+        "game_rules",
+        r"games::|apply_move|undo_move|legal_moves|is_terminal|outcome|liberties|capture|superko|board|zobrist|chess|go::|gomoku|hex|connect4|tictactoe",
+    ),
     ("hashing_containers", r"hashbrown|HashMap|HashSet|fnv|siphash|ahash|BTree"),
-    ("allocation", r"malloc|free|realloc|calloc|alloc::|__rust_alloc|__rust_dealloc|memcpy|memmove|memset|_int_|arena"),
+    (
+        "allocation",
+        r"malloc|free|realloc|calloc|alloc::|__rust_alloc|__rust_dealloc|memcpy|memmove|memset|_int_|arena",
+    ),
     ("synchronisation", r"mutex|Mutex|lock|futex|atomic|parking_lot|RwLock|pthread"),
     ("serialisation_protocol", r"serde|json|Value|fmt::|write_str|parse|ryu|itoa|io::"),
     ("kernel", r"^\[k\]|\[kernel"),
@@ -51,17 +64,43 @@ def classify(symbol):
 
 
 def report(data):
-    text = subprocess.run(["perf", "report", "-i", str(data), "--no-children", "--sort", "symbol",
-                           "--stdio", "--percent-limit", "0.05", "--quiet"],
-                          capture_output=True, text=True, check=True).stdout
+    text = subprocess.run(
+        [
+            "perf",
+            "report",
+            "-i",
+            str(data),
+            "--no-children",
+            "--sort",
+            "symbol",
+            "--stdio",
+            "--percent-limit",
+            "0.05",
+            "--quiet",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
     rows = []
     for line in text.splitlines():
         m = re.match(r"\s*([0-9.]+)%\s+(\[[.k]\])\s+(.*)$", line)
         if m:
-            rows.append(dict(percent=float(m.group(1)), space=m.group(2), symbol=m.group(3).strip()))
-    samples = subprocess.run(["perf", "report", "-i", str(data), "--stdio", "--header-only"],
-                             capture_output=True, text=True).stdout
-    n = re.search(r"# Samples: ([0-9.]+[KM]?)", samples) or re.search(r"sample[s]?\s*:\s*([0-9]+)", samples)
+            rows.append(
+                dict(
+                    percent=float(m.group(1)),
+                    space=m.group(2),
+                    symbol=m.group(3).strip(),
+                )
+            )
+    samples = subprocess.run(
+        ["perf", "report", "-i", str(data), "--stdio", "--header-only"],
+        capture_output=True,
+        text=True,
+    ).stdout
+    n = re.search(r"# Samples: ([0-9.]+[KM]?)", samples) or re.search(
+        r"sample[s]?\s*:\s*([0-9]+)", samples
+    )
     return rows, (n.group(1) if n else None)
 
 
@@ -76,8 +115,21 @@ def lane_profile(lane):
     try:
         native.open(lane, roots[0]["history"], features=False)
         native.fixed(model, 8, E.seed("perf-warm", lane))
-        perf = subprocess.Popen(["perf", "record", "-F", str(FREQ), "-p", str(native.p.pid), "-o", str(data), "--quiet"],
-                                stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+        perf = subprocess.Popen(
+            [
+                "perf",
+                "record",
+                "-F",
+                str(FREQ),
+                "-p",
+                str(native.p.pid),
+                "-o",
+                str(data),
+                "--quiet",
+            ],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.PIPE,
+        )
         time.sleep(0.5)
         t0 = time.perf_counter()
         cpu, iterations = 0, 0
@@ -96,10 +148,23 @@ def lane_profile(lane):
     for r in rows:
         g = classify(r["symbol"]) if r["space"] == "[.]" else "kernel"
         groups[g] = groups.get(g, 0.0) + r["percent"]
-    return dict(lane=lane, family=E.family(lane), roots=len(roots), budget=BUDGET, iterations=iterations,
-                search_cpu_ns=cpu, c_iter_ns=cpu / max(iterations, 1), wall_seconds=wall, samples=samples,
-                groups={k: round(v, 3) for k, v in sorted(groups.items(), key=lambda kv: -kv[1])},
-                top=rows[:40], native_life=life, perf_data_bytes=data.stat().st_size)
+    return dict(
+        lane=lane,
+        family=E.family(lane),
+        roots=len(roots),
+        budget=BUDGET,
+        iterations=iterations,
+        search_cpu_ns=cpu,
+        c_iter_ns=cpu / max(iterations, 1),
+        wall_seconds=wall,
+        samples=samples,
+        groups={
+            k: round(v, 3) for k, v in sorted(groups.items(), key=lambda kv: -kv[1])
+        },
+        top=rows[:40],
+        native_life=life,
+        perf_data_bytes=data.stat().st_size,
+    )
 
 
 def main():
@@ -109,14 +174,34 @@ def main():
     for lane in lanes:
         results[lane] = lane_profile(lane)
         g = results[lane]["groups"]
-        print("PERF160", lane, round(results[lane]["c_iter_ns"] / 1e3, 1), "us/it",
-              json.dumps(dict(list(g.items())[:6])), flush=True)
-    value = dict(schema="origin160_sampled_cost_profile/v1", roots=ROOTS, budget=BUDGET, frequency_hz=FREQ,
-                 binary=str(E.BINARY159), binary_sha256=E.BINARY159_SHA, kernel="transposed", model="inherited h = 32",
-                 groups_rule=GROUPS, lanes=results, wall_seconds=time.perf_counter() - t0,
-                 driver_cpu_seconds=time.process_time() - c0, producer_sha256=E.sha(__file__),
-                 native_cpu_seconds=sum(r["native_life"].get("cpu_ns", 0) for r in results.values()) / 1e9,
-                 load_at_end=os.getloadavg())
+        print(
+            "PERF160",
+            lane,
+            round(results[lane]["c_iter_ns"] / 1e3, 1),
+            "us/it",
+            json.dumps(dict(list(g.items())[:6])),
+            flush=True,
+        )
+    value = dict(
+        schema="origin160_sampled_cost_profile/v1",
+        roots=ROOTS,
+        budget=BUDGET,
+        frequency_hz=FREQ,
+        binary=str(E.BINARY159),
+        binary_sha256=E.BINARY159_SHA,
+        kernel="transposed",
+        model="inherited h = 32",
+        groups_rule=GROUPS,
+        lanes=results,
+        wall_seconds=time.perf_counter() - t0,
+        driver_cpu_seconds=time.process_time() - c0,
+        producer_sha256=E.sha(__file__),
+        native_cpu_seconds=sum(
+            r["native_life"].get("cpu_ns", 0) for r in results.values()
+        )
+        / 1e9,
+        load_at_end=os.getloadavg(),
+    )
     name = "PERF160.json" if not sys.argv[1:] else "PERF160_partial.json"
     E.write(OUT / name, value)
 

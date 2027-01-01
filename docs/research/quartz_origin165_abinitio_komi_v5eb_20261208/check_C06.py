@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Independent verification of Origin165 C06 (post-repair 23-lane 5-rule evaluation + segregated 8-engine probe)."""
+
 import json
 import sys
 
@@ -23,12 +24,20 @@ def main():
     for lane in E.lanes():
         meta = C.read(E.RUN / "learning165" / "eval165" / f"{lane}.json")
         npz = E.RUN / "learning165" / "eval165" / f"{lane}.npz"
-        if E.sha(npz) != meta["npz_sha256"] or not meta["override_correction_applied_natively"]:
+        if (
+            E.sha(npz) != meta["npz_sha256"]
+            or not meta["override_correction_applied_natively"]
+        ):
             problems.append(f"{lane}:meta_or_sha")
         a = np.load(npz)
         for sp in ("cal", "test"):
             ov = a[f"{sp}__overridden"]
-            if ov.any() and not (a[f"{sp}__chosen_last"][ov] == a[f"{sp}__chosen_prior"][ov]).all():
+            if (
+                ov.any()
+                and not (
+                    a[f"{sp}__chosen_last"][ov] == a[f"{sp}__chosen_prior"][ov]
+                ).all()
+            ):
                 problems.append(f"{lane}:{sp}:override_not_applied")
         if lane in E.REPAIR16:
             kr = meta["models"].index("repaired")
@@ -56,13 +65,19 @@ def main():
         problems.append("frozen_identity_vs_origin162")
     if ev["inherited_repair14_identity_vs_origin164"]["mismatches"] != 0:
         problems.append("inherited_repair14_identity_vs_origin164")
-    if not ext.get("diagnostic_only") or len(ext.get("engines_used", [])) != 8 or len(ext.get("families_covered", [])) != 6:
+    if (
+        not ext.get("diagnostic_only")
+        or len(ext.get("engines_used", [])) != 8
+        or len(ext.get("families_covered", [])) != 6
+    ):
         problems.append("external_probe_coverage_or_segregation")
     if ev["segregated_own_evaluator_diagnostic"] is None:
         problems.append("missing_own_ref_diag")
 
     # Audit frozen predictions P3 and P6
-    p3 = bool(max_fan_cn2 < 0.20 and max_mid_pass_cn2 < 0.05 and max_parity_err_cn2 <= 0.15)
+    p3 = bool(
+        max_fan_cn2 < 0.20 and max_mid_pass_cn2 < 0.05 and max_parity_err_cn2 <= 0.15
+    )
     e32 = ev["rules_repaired16_23"]["eb_vs_last_N32"]
     e128 = ev["rules_repaired16_23"]["eb_vs_last_N128"]
     h32 = ev["rules_repaired16_23"]["hybrid_vs_last_N32"]
@@ -78,7 +93,9 @@ def main():
     out = dict(
         stage="C06",
         frozen_identity_vs_origin162=ev["frozen_identity_vs_origin162"],
-        inherited_repair14_identity_vs_origin164=ev["inherited_repair14_identity_vs_origin164"],
+        inherited_repair14_identity_vs_origin164=ev[
+            "inherited_repair14_identity_vs_origin164"
+        ],
         p3_max_fanout_cn2_N32=max_fan_cn2,
         p3_max_midgame_pass_cn2=max_mid_pass_cn2,
         p3_max_parity_err_cn2=max_parity_err_cn2,
@@ -88,8 +105,12 @@ def main():
         eb_vs_last_N128=e128,
         hybrid_vs_last_N32=h32,
         hybrid_vs_last_N128=h128,
-        repaired_eb_vs_frozen_last_N32=ev["rules_repaired16_23"]["repaired_eb_vs_frozen_last_N32"],
-        repaired_eb_vs_frozen_last_N128=ev["rules_repaired16_23"]["repaired_eb_vs_frozen_last_N128"],
+        repaired_eb_vs_frozen_last_N32=ev["rules_repaired16_23"][
+            "repaired_eb_vs_frozen_last_N32"
+        ],
+        repaired_eb_vs_frozen_last_N128=ev["rules_repaired16_23"][
+            "repaired_eb_vs_frozen_last_N128"
+        ],
         external_probe_segregated=dict(
             diagnostic_only=True,
             engines_used=ext["engines_used"],
@@ -102,13 +123,22 @@ def main():
         **{"pass": not problems},
     )
     C.write(C.RUN / "pending_stage_drafts" / "C06_CHECK.json", out)
-    print("C06_CHECK", json.dumps(dict(
-        passed=out["pass"], preds=out["predictions"],
-        cn2_fo=round(max_fan_cn2, 4), cn2_midp=round(max_mid_pass_cn2, 4), cn2_perr=round(max_parity_err_cn2, 4),
-        eb32=round(e32["value"], 5), eb128_u95=round(e128["ci95"][1], 5),
-        ext_delta=round(ext["aggregate"]["repaired_gain_V5eb_minus_V2"], 4),
-        problems=problems,
-    )))
+    print(
+        "C06_CHECK",
+        json.dumps(
+            dict(
+                passed=out["pass"],
+                preds=out["predictions"],
+                cn2_fo=round(max_fan_cn2, 4),
+                cn2_midp=round(max_mid_pass_cn2, 4),
+                cn2_perr=round(max_parity_err_cn2, 4),
+                eb32=round(e32["value"], 5),
+                eb128_u95=round(e128["ci95"][1], 5),
+                ext_delta=round(ext["aggregate"]["repaired_gain_V5eb_minus_V2"], 4),
+                problems=problems,
+            )
+        ),
+    )
     if not out["pass"]:
         sys.exit(2)
 

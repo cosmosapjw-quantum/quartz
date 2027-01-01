@@ -216,7 +216,9 @@ def normalize_sparse_policy(policy, n_actions=None):
     return sparse_policy_from_entries(policy, n_actions)
 
 
-def _apply_d4_to_example(example: ReplayExample, sym: int, board_size: int, pass_action: int | None) -> ReplayExample:
+def _apply_d4_to_example(
+    example: ReplayExample, sym: int, board_size: int, pass_action: int | None
+) -> ReplayExample:
     """Apply dihedral D4 symmetry `sym in 0..7` equivariantly to (state, policy)."""
     sym = int(sym) & 7
     if sym == 0:
@@ -280,9 +282,7 @@ class ReplayBuffer:
         self.recent_window = int(max(0, recent_window))
         self.seed = seed
         self._rng = random.Random(int(seed)) if seed is not None else random
-        self._np_rng = (
-            np.random.default_rng(int(seed)) if seed is not None else None
-        )
+        self._np_rng = np.random.default_rng(int(seed)) if seed is not None else None
         self.symmetry_augment = bool(symmetry_augment)
         self.board_size = int(board_size) if board_size is not None else None
         self.pass_action = int(pass_action) if pass_action is not None else None
@@ -353,13 +353,12 @@ class ReplayBuffer:
         """
         with self._lock:
             for i, (state, policy) in enumerate(zip(states, policies)):
-                trace_row = traces[i] if traces is not None and i < len(traces) else None
+                trace_row = (
+                    traces[i] if traces is not None and i < len(traces) else None
+                )
                 if players is not None and i < len(players):
                     player_to_move = 1 if int(players[i]) > 0 else -1
-                elif (
-                    isinstance(trace_row, dict)
-                    and trace_row.get("player") in (1, -1)
-                ):
+                elif isinstance(trace_row, dict) and trace_row.get("player") in (1, -1):
                     player_to_move = int(trace_row["player"])
                 else:
                     player_to_move = start_player if (i % 2 == 0) else -start_player
@@ -385,13 +384,12 @@ class ReplayBuffer:
     ):
         with self._lock:
             for i, (state, policy) in enumerate(zip(states, policies)):
-                trace_row = traces[i] if traces is not None and i < len(traces) else None
+                trace_row = (
+                    traces[i] if traces is not None and i < len(traces) else None
+                )
                 if players is not None and i < len(players):
                     player_to_move = 1 if int(players[i]) > 0 else -1
-                elif (
-                    isinstance(trace_row, dict)
-                    and trace_row.get("player") in (1, -1)
-                ):
+                elif isinstance(trace_row, dict) and trace_row.get("player") in (1, -1):
                     player_to_move = int(trace_row["player"])
                 else:
                     player_to_move = start_player if (i % 2 == 0) else -start_player
