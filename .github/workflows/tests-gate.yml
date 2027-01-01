@@ -80,6 +80,16 @@ jobs:
           # but not a GPU build — CPU wheel is sufficient for CI.
           python -m pip install -e .[dev] --extra-index-url https://download.pytorch.org/whl/cpu
 
+      - name: Verify QUARTZ online research independently of archived formatting
+        env:
+          CUDA_VISIBLE_DEVICES: ""
+          OMP_NUM_THREADS: "1"
+          OPENBLAS_NUM_THREADS: "1"
+        run: |
+          python -m ruff check tools/v13/online_*.py tests/test_v13_online_*.py
+          python -m ruff format --check tools/v13/online_*.py tests/test_v13_online_*.py
+          python -B -m pytest -p no:cacheprovider -q tests/test_v13_online_*.py
+
       - name: Check Ruff formatting
         run: python -m ruff format --check .
 
