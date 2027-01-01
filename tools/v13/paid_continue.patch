@@ -1,0 +1,12 @@
+--- a/src/mcts/coevol166.rs
++++ b/src/mcts/coevol166.rs
+@@ -2669 +2669 @@
+-            if ctrl.blocks_done == 2 && vc.max_blocks == 10 && is_prod {
++            if ctrl.blocks_done == 3 && vc.max_blocks == 10 && is_prod {
+@@ -3116,3 +3116,3 @@
+-            || prefix_n != 32
+-            || ctrl.blocks_done != if resume { 10 } else { 2 }
+-            || engine.root.n_total.load(Ordering::Relaxed) != if resume { 160 } else { 32 }
++            || prefix_n != 48
++            || ctrl.blocks_done != if resume { 10 } else { 3 }
++            || engine.root.n_total.load(Ordering::Relaxed) != if resume { 160 } else { 48 }

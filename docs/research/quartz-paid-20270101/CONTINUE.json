@@ -1,0 +1,77 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "meta": {
+    "scope": "development_only",
+    "eligible_for_confirmation": false,
+    "eligible_for_release": false,
+    "device": "NVIDIA GeForce RTX 3070 Ti",
+    "source": "597f4c79b97915c0f4a96cce903b6b8110b29a1ca447378d4f04dacb2b6f9729",
+    "binary": "c67fed139c52084bf3e1940b0ebef677bbceee581e9f7df62384e3f5afc8e03c",
+    "baseline": "d46b52639f6ecc89b15cd12a8c7c4fe599c6c06ca5ede8a8d7bab4522a73b2b1",
+    "panel": "8a182399c2aa607a0df1eb138322b8f317035dd575e81f07dedf74a6438f6620",
+    "models": {
+      "Gen2-174": {
+        "raw": "810a3750c31c9fca691fd4cfee130376250d91fb7c74f0de2fcf4d4eedb2e7a3",
+        "checkpoint": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca"
+      },
+      "Combo171": {
+        "raw": "209360489422e7360f29f147b4e8763add4696b7afc9f738839b5e654c81cc25",
+        "checkpoint": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8"
+      }
+    },
+    "peak_mib": 2282.0
+  },
+  "product": "12b806a7072f17f689783865bcfb3e791bc55196f2387dba9067b6b463270ac5",
+  "results": {
+    "Gen2-174": {
+      "uncertainty": {
+        "tickets": 1103,
+        "buys": 551,
+        "decision_ns": 10350131,
+        "calls": 1280,
+        "rows": 8874,
+        "slots": 15360,
+        "sims": 117488,
+        "rtt": 1461281235,
+        "regret": 45
+      },
+      "reentry_product": {
+        "tickets": 1103,
+        "buys": 551,
+        "decision_ns": 48819864,
+        "calls": 1280,
+        "rows": 8874,
+        "slots": 15360,
+        "sims": 117488,
+        "rtt": 1503527574,
+        "regret": 41
+      }
+    },
+    "Combo171": {
+      "uncertainty": {
+        "tickets": 1103,
+        "buys": 551,
+        "decision_ns": 10197579,
+        "calls": 1280,
+        "rows": 8874,
+        "slots": 15360,
+        "sims": 117488,
+        "rtt": 1507821434,
+        "regret": 33
+      },
+      "reentry_product": {
+        "tickets": 1103,
+        "buys": 551,
+        "decision_ns": 48192154,
+        "calls": 1280,
+        "rows": 8874,
+        "slots": 15360,
+        "sims": 117488,
+        "rtt": 1560369022,
+        "regret": 31
+      }
+    }
+  }
+}
