@@ -1,0 +1,128 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "source": "0e1177337a7f33647e9d6d5462cab173c67b0d60020a2ce0b4ea6ad2b16b9524",
+  "protocol": "91a43fd070d93aba06c5f8f7a75e2d553de2baa58a8d7dc78500ed88d06d20fe",
+  "input": "fdf96243c1dea214f8aff1ada53ee6757434ddd563d2b3701a74265e8e77dfc8",
+  "device": "NVIDIA GeForce RTX 3070 Ti",
+  "folds": {
+    "gomoku7": {
+      "seed": 4107001,
+      "steps": 28,
+      "train": [
+        "othello6",
+        "othello8",
+        "gravity_connect4",
+        "hex5"
+      ],
+      "test": [
+        "gomoku7"
+      ],
+      "n": 857,
+      "changes": 240,
+      "delta": -0.016022887491504947,
+      "avg": 0.047841306884480746,
+      "params": 3193,
+      "checkpoint": "fc3cc55dfe1ff4df3fedbdc2b81b4149bf9ad60390223979ca9af863b2666c05",
+      "parameters": 336,
+      "positive": 28,
+      "negative": 5,
+      "cuts": {
+        "kt": 0.046670942236687135,
+        "mlp": 0.05417678279400117,
+        "mixture": 0.01902670869841781
+      },
+      "weights": "e4b6c367db6541e770ffa1d2b65b0b93db7c9a47e95c63919d1bb6dc055b55fa",
+      "error": 1.1102230246251565e-16
+    },
+    "gravity_connect4": {
+      "seed": 4107001,
+      "steps": 28,
+      "train": [
+        "othello6",
+        "othello8",
+        "hex5",
+        "gomoku7"
+      ],
+      "test": [
+        "gravity_connect4"
+      ],
+      "n": 936,
+      "changes": 241,
+      "delta": -0.02105609935241198,
+      "avg": 0.042735042735042736,
+      "params": 3193,
+      "checkpoint": "c8bde8bc6cfb1d76a3fdc8bf1fc47910865d1046fe6c95d650cf01dffb5142ae",
+      "parameters": 336,
+      "positive": 27,
+      "negative": 5,
+      "cuts": {
+        "kt": 0.04163619326657454,
+        "mlp": 0.04184544692067304,
+        "mixture": 0.01574162526703863
+      },
+      "weights": "c7c1c7c1a301a14a24445a5027574cac565f369fe168f42fd74290ff081f2233",
+      "error": 1.1102230246251565e-16
+    },
+    "hex5": {
+      "seed": 4107001,
+      "steps": 28,
+      "train": [
+        "othello6",
+        "othello8",
+        "gravity_connect4",
+        "gomoku7"
+      ],
+      "test": [
+        "hex5"
+      ],
+      "n": 925,
+      "changes": 218,
+      "delta": -0.01882127947439675,
+      "avg": 0.03783783783783784,
+      "params": 3193,
+      "checkpoint": "c14815d2d1d048ccec276057fca27b28ef23321fe53bb41e1b104fe3e29792ab",
+      "parameters": 336,
+      "positive": 25,
+      "negative": 5,
+      "cuts": {
+        "kt": 0.03688238953777642,
+        "mlp": 0.039955782815008584,
+        "mixture": 0.013220850816037409
+      },
+      "weights": "6fdc5ee1e915866ddc96de87e5da80f1b3680278df50a396ddd67d73c7835802",
+      "error": 1.1102230246251565e-16
+    },
+    "othello": {
+      "seed": 4107001,
+      "steps": 28,
+      "train": [
+        "gravity_connect4",
+        "hex5",
+        "gomoku7"
+      ],
+      "test": [
+        "othello6",
+        "othello8"
+      ],
+      "n": 591,
+      "changes": 156,
+      "delta": 0.01587629032316688,
+      "avg": 0.011844331641285956,
+      "params": 3193,
+      "checkpoint": "a350f3c932a9a0dd9c78375e08718fb2df1c39fba1d558320466b916ecc551a6",
+      "parameters": 336,
+      "positive": 4,
+      "negative": 0,
+      "cuts": {
+        "kt": 0.010908991563958415,
+        "mlp": 0.016028003308838013,
+        "mixture": 0.008346113201046333
+      },
+      "weights": "7b38e5eed749233421588e34ebb0f04860afaea9985a4edcd5294a57d2302cff",
+      "error": 1.3877787807814457e-16
+    }
+  },
+  "peak_mib": 24.0
+}
