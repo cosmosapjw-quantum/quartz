@@ -1,0 +1,130 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "prospective": "alpha.3",
+  "fitted": false,
+  "source": "9a1e8903c2f0a3ddbc40da4436e334ed048234ca0cab132f2afe4e94029e7433",
+  "training": "1c8a0a6e9dbe0d7bf889aef504f219dde2149e70eeb194103f1f922c4244e2c1",
+  "labels": "cd550644e5a597eaad2c11f92724858ea54d2ea1ca9ddcc41db34d265b62010e",
+  "lanes": {
+    "othello6": 211,
+    "othello8": 425,
+    "gravity_connect4": 116,
+    "hex5": 56,
+    "gomoku7": 48
+  },
+  "n": 856,
+  "order": [
+    "transport-CC",
+    "PR-CC",
+    "transport-PR"
+  ],
+  "changed": [
+    {
+      "lane": "othello6",
+      "i": 51,
+      "gains": [
+        "13421773/536870925",
+        "13421773/536870925",
+        "0"
+      ],
+      "same_as_conditioning": true,
+      "transport": [
+        [
+          17,
+          "1"
+        ]
+      ]
+    },
+    {
+      "lane": "othello6",
+      "i": 208,
+      "gains": [
+        "13421773/268435453",
+        "13421773/268435453",
+        "0"
+      ],
+      "same_as_conditioning": true,
+      "transport": [
+        [
+          29,
+          "1"
+        ]
+      ]
+    },
+    {
+      "lane": "gravity_connect4",
+      "i": 59,
+      "gains": [
+        "26843546/2147483649",
+        "4503599694479360/381905248722022127",
+        "0"
+      ],
+      "same_as_conditioning": false,
+      "transport": [
+        [
+          0,
+          "13421773/2147483649"
+        ],
+        [
+          1,
+          "67108864/2147483649"
+        ],
+        [
+          2,
+          "13421773/2147483649"
+        ],
+        [
+          3,
+          "2026687693/2147483649"
+        ],
+        [
+          4,
+          "13421773/2147483649"
+        ],
+        [
+          6,
+          "13421773/2147483649"
+        ]
+      ]
+    }
+  ],
+  "mean_lower": [
+    0.0001022196276302158,
+    0.00010139305381661093,
+    0.0
+  ],
+  "example": {
+    "policy": [
+      0.5,
+      0.5,
+      0
+    ],
+    "bounds": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        -1,
+        1
+      ],
+      [
+        2,
+        1,
+        1
+      ]
+    ],
+    "values": [
+      0,
+      -1,
+      1
+    ],
+    "conditional_gain": -0.5,
+    "transport_gain": 0.5,
+    "guarantee": 0.5
+  }
+}
