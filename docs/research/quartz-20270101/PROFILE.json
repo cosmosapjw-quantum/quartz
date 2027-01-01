@@ -1,0 +1,255 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "profile": {
+    "scope": "development_only",
+    "eligible_for_confirmation": false,
+    "eligible_for_release": false,
+    "stage": "Jan01-diagnostic",
+    "source": "41682b38f6fbc70e5d27197763747f5c502571de7c293a5370bb4c1134877162",
+    "binaries": [
+      "d46b52639f6ecc89b15cd12a8c7c4fe599c6c06ca5ede8a8d7bab4522a73b2b1",
+      "85d7ed776570e3a5cd3bf555920313cd181822216230fd0ee8bc2c6fa09d2aed"
+    ],
+    "gpu": "NVIDIA GeForce RTX 3070 Ti",
+    "reference": "2efddbba9f0357d4c60b53a3c6da96de534922e4bd8bcaa943226d97626bd275",
+    "distinct": 66,
+    "joined": "81b56112767bb2b15ea7f7a1c64a6676586d10a0d7ed96f2bf1e564e757495d6",
+    "requests": 2304,
+    "historical_late_requests": 35,
+    "historical_late_keys": 33,
+    "paired_after_minus_before_ns": {
+      "n": 576,
+      "median": 6447.75,
+      "p95": 656744.0,
+      "maximum": 1838389.0
+    },
+    "cells": {
+      "before_on": {
+        "n": 576,
+        "median": 6736772.0,
+        "p95": 7394674,
+        "maximum": 8051553,
+        "late": 1,
+        "earlier_late_keys_overruns": 1
+      },
+      "after_off": {
+        "n": 576,
+        "median": 6730124.5,
+        "p95": 7318150,
+        "maximum": 7915908,
+        "late": 0,
+        "earlier_late_keys_overruns": 0
+      },
+      "before_off": {
+        "n": 576,
+        "median": 6702873.5,
+        "p95": 7352705,
+        "maximum": 8340238,
+        "late": 1,
+        "earlier_late_keys_overruns": 1
+      },
+      "after_on": {
+        "n": 576,
+        "median": 6730239.5,
+        "p95": 7367512,
+        "maximum": 8611340,
+        "late": 2,
+        "earlier_late_keys_overruns": 0
+      }
+    },
+    "events": [
+      {
+        "model": "Combo171",
+        "lane": "gomoku7",
+        "arm": "fixed",
+        "j": 2,
+        "version": "before",
+        "server": 0,
+        "clock_ns": 8051553,
+        "earlier_late": true,
+        "traced": true,
+        "parts": {
+          "input": 11752,
+          "to_formatter": 7898504,
+          "base_json": 13776,
+          "api_and_policy": 13566,
+          "stringify": 16321,
+          "return_path": 5610,
+          "write": 16101,
+          "flush": 861,
+          "client_tail": 75062
+        },
+        "server_ms": 7.91211,
+        "search_ms": 6.463056
+      },
+      {
+        "model": "Combo171",
+        "lane": "gomoku7",
+        "arm": "fixed",
+        "j": 1,
+        "version": "after",
+        "server": 1,
+        "clock_ns": 8037256,
+        "earlier_late": false,
+        "traced": true,
+        "parts": {
+          "input": 8165,
+          "to_formatter": 7884769,
+          "base_json": 19346,
+          "api_and_policy": 11262,
+          "stringify": 18455,
+          "return_path": 9277,
+          "write": 18515,
+          "flush": 240,
+          "client_tail": 67227
+        },
+        "server_ms": 7.90131,
+        "search_ms": 6.539771
+      },
+      {
+        "model": "Combo171",
+        "lane": "gomoku7",
+        "arm": "fixed",
+        "j": 3,
+        "version": "after",
+        "server": 1,
+        "clock_ns": 8611340,
+        "earlier_late": false,
+        "traced": true,
+        "parts": {
+          "input": 12464,
+          "to_formatter": 8431049,
+          "base_json": 18575,
+          "api_and_policy": 13335,
+          "stringify": 18856,
+          "return_path": 9848,
+          "write": 20800,
+          "flush": 280,
+          "client_tail": 86133
+        },
+        "server_ms": 8.44724,
+        "search_ms": 6.488444
+      },
+      {
+        "model": "Combo171",
+        "lane": "gomoku7",
+        "arm": "fixed",
+        "j": 2,
+        "version": "before",
+        "server": 1,
+        "clock_ns": 8340238,
+        "earlier_late": true,
+        "traced": false,
+        "parts": null,
+        "server_ms": 8.227105,
+        "search_ms": 6.496869
+      }
+    ],
+    "breakdown": {
+      "before_quartz_prod": {
+        "rtt": {
+          "n": 576,
+          "median": 6694753.0,
+          "p95": 7241946,
+          "maximum": 7960031
+        },
+        "over": 0,
+        "server_over": 0,
+        "search_over": 0,
+        "sims": 627213,
+        "blocks": 39317,
+        "gpu_blocks": 661
+      },
+      "before_fixed": {
+        "rtt": {
+          "n": 576,
+          "median": 6769459.5,
+          "p95": 7454236,
+          "maximum": 8340238
+        },
+        "over": 2,
+        "server_over": 1,
+        "search_over": 0,
+        "sims": 363338,
+        "blocks": 22783,
+        "gpu_blocks": 576
+      },
+      "after_quartz_prod": {
+        "rtt": {
+          "n": 576,
+          "median": 6717340.5,
+          "p95": 7305015,
+          "maximum": 7834133
+        },
+        "over": 0,
+        "server_over": 0,
+        "search_over": 0,
+        "sims": 625594,
+        "blocks": 39211,
+        "gpu_blocks": 664
+      },
+      "after_fixed": {
+        "rtt": {
+          "n": 576,
+          "median": 6746741.0,
+          "p95": 7350862,
+          "maximum": 8611340
+        },
+        "over": 2,
+        "server_over": 1,
+        "search_over": 0,
+        "sims": 364456,
+        "blocks": 22858,
+        "gpu_blocks": 576
+      }
+    }
+  },
+  "source": "ed6856287d5c0531be94b234e2b302b34417956fb86b7daf33fdd57d54cc8b8c",
+  "events": [
+    {
+      "lane": "gomoku7",
+      "arm": "fixed",
+      "engine_ns": 1325110,
+      "rtt_ns": 8037256,
+      "server_ms": 7.90131,
+      "search_ms": 6.539771
+    },
+    {
+      "lane": "gomoku7",
+      "arm": "fixed",
+      "engine_ns": 1918700,
+      "rtt_ns": 8611340,
+      "server_ms": 8.44724,
+      "search_ms": 6.488444
+    }
+  ],
+  "measured": {
+    "quartz_prod": {
+      "n": 576,
+      "median": 341174.5,
+      "p95": 788247,
+      "maximum": 1263504
+    },
+    "fixed": {
+      "n": 576,
+      "median": 269513.5,
+      "p95": 715300,
+      "maximum": 1918700
+    }
+  },
+  "n": 1152,
+  "beta": [
+    290221.6792255489,
+    0.0,
+    4.87381394015215
+  ],
+  "coefficient_ns": [
+    290222,
+    0,
+    5
+  ],
+  "rmse": 212103.32863857216,
+  "max_underestimate": 1481873.9974546744
+}
