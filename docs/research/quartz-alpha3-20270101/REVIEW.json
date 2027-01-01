@@ -1,0 +1,168 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "candidate": {
+    "version": "1.3.0-alpha.3",
+    "model": "TR",
+    "seed": 4109201,
+    "gate": "veto where supported",
+    "observer": "plastic_ctm",
+    "checkpoint": "dc24ddbec659cfd4ad7d48f64cf6d572481955b1a55ff7475cffcc1a29905027",
+    "engine": "f8efca056bea76f8680b093f3305b964a6a916e7779a3228e01a7dd0a3cabe44"
+  },
+  "source": "0bcccaadd2d51b8aa3f583bdb332e903ab4f41fdc4db93d33f605e7189d0fbd2",
+  "panel": "5f210ac4e81fa9517b7dda92adbfead5cefce832980f8f23071b8e5d9ef876aa",
+  "screen": {
+    "replicates": 10000,
+    "score": 0.6071428571428571,
+    "score_p05": 0.5595238095238095,
+    "timely": 0.4166666666666667,
+    "timely_p05": 0.34523809523809523,
+    "ratio": 1.0293921092017704,
+    "ratio_p95": 1.0650505195632565
+  },
+  "abort": {
+    "sha": "9f6e65af7e9c02a18ef274eca1d4cdbc5fd5b015e2454db62d287def3b1ceb5c",
+    "complete": 21,
+    "arms": {
+      "OO": {
+        "registered": 6,
+        "completed": 5,
+        "missing": 1,
+        "wdlc": [
+          1,
+          0,
+          2,
+          2
+        ],
+        "range_go": [
+          0.16666666666666666,
+          0.6666666666666666
+        ]
+      },
+      "CC": {
+        "registered": 6,
+        "completed": 4,
+        "missing": 2,
+        "wdlc": [
+          1,
+          0,
+          2,
+          1
+        ],
+        "range_go": [
+          0.16666666666666666,
+          0.6666666666666666
+        ]
+      },
+      "PR": {
+        "registered": 6,
+        "completed": 4,
+        "missing": 2,
+        "wdlc": [
+          2,
+          0,
+          2,
+          0
+        ],
+        "range_go": [
+          0.3333333333333333,
+          0.6666666666666666
+        ]
+      },
+      "TR": {
+        "registered": 6,
+        "completed": 4,
+        "missing": 2,
+        "wdlc": [
+          2,
+          0,
+          1,
+          1
+        ],
+        "range_go": [
+          0.3333333333333333,
+          0.8333333333333334
+        ]
+      },
+      "STAT": {
+        "registered": 6,
+        "completed": 4,
+        "missing": 2,
+        "wdlc": [
+          3,
+          0,
+          1,
+          0
+        ],
+        "range_go": [
+          0.5,
+          0.8333333333333334
+        ]
+      }
+    },
+    "requests": 4227,
+    "late": 187,
+    "first_attempt_TR": [
+      0.5357142857142857,
+      0.6071428571428571
+    ]
+  },
+  "extra": {
+    "raw": "4f7d490d59a990480627d56b4a70f03794e18a72e7088c8ad234dc31ee585a9f",
+    "queries": 634,
+    "first_ns": {
+      "n": 634,
+      "sum": 29677901,
+      "median": 42771.0,
+      "p99": 137008,
+      "late8": 0
+    },
+    "recorded_ns": {
+      "n": 634,
+      "sum": 1623228339,
+      "median": 257580.0,
+      "p99": 7082355,
+      "late8": 0
+    },
+    "different": 147,
+    "avoided": {
+      "work": 895934,
+      "gpu": 266,
+      "neural": 1259
+    },
+    "unique_inputs": 553,
+    "improved": 0,
+    "gain": 0,
+    "unique_improved": 0,
+    "per_lane": {
+      "gravity_connect4": {
+        "0": 64
+      },
+      "hex5": {
+        "0": 71
+      },
+      "gomoku7": {},
+      "othello6": {
+        "0": 251
+      },
+      "othello8": {
+        "0": 248
+      }
+    },
+    "extra_ns": {
+      "n": 634,
+      "sum": 24534233,
+      "median": 35888.0,
+      "p99": 105449,
+      "late8": 0
+    }
+  },
+  "thresholds": {
+    "logical_upper": 0.7,
+    "score_lower": 0.45
+  },
+  "independent": false,
+  "propose": false
+}
