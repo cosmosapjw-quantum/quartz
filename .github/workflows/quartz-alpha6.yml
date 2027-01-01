@@ -1,0 +1,50 @@
+name: quartz-alpha6
+on:
+  workflow_dispatch:
+  push:
+    paths: &scope
+      - ".github/workflows/quartz-alpha6.yml"
+      - "docs/superpowers/plans/quartz-v1.3-production-alpha6-*/DAG.json"
+      - "tools/v13/a6_*.py"
+      - "tests/test_v13_a6_*.py"
+      - "quartz/panel_elo.py"
+      - "quartz/target_pool.py"
+      - "quartz/evaluation.py"
+      - "src/games/chess.rs"
+      - "src/mcts_server.rs"
+      - "docs/research/quartz-alpha6-*/**"
+  pull_request:
+    paths: *scope
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CUDA_VISIBLE_DEVICES: ""
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install public verification dependencies
+        run: |
+          python -m venv venv
+          venv/bin/python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.11.0
+          venv/bin/python -m pip install 'numpy>=2,<3' 'pytest>=9,<10' ruff==0.15.22 scipy psutil tqdm matplotlib chess==1.11.2
+      - name: Build release engine and check chess behavior
+        run: |
+          cargo build --release --locked
+          cargo test --release --locked games::chess:: -- --test-threads=1
+          echo "A6_CHESS_BIN=$PWD/target/release/mcts_demo" >> "$GITHUB_ENV"
+      - name: Validate the Elo, chess and proof paths and production plan
+        run: |
+          venv/bin/ruff check quartz/panel_elo.py quartz/target_pool.py quartz/evaluation.py quartz/__init__.py tools/v13/a6_*.py tests/test_v13_a6_*.py
+          venv/bin/ruff format --check quartz/panel_elo.py quartz/target_pool.py quartz/evaluation.py quartz/__init__.py tools/v13/a6_*.py tests/test_v13_a6_*.py
+          venv/bin/python -B -m tools.v13.a6_plan --require integrated
+          venv/bin/python -B -m pytest -q -p no:cacheprovider tests/test_v13_a6_*.py
