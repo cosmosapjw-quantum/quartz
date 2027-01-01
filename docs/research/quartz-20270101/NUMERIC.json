@@ -1,0 +1,34 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "method": "compare_vectors",
+  "baseline": "reopen",
+  "candidate": "rank",
+  "results": {
+    "Gen2-174": {
+      "size": 640,
+      "baseline_mse": 0.1346289952334755,
+      "candidate_mse": 0.13623610877800466,
+      "mse_ratio": 1.0119373508042757,
+      "cross_term": 0.0011794362410919477,
+      "update_energy": 0.0004276773034372069,
+      "delta_rms": 0.02068036033141606,
+      "identity_error": 1.0516761073109393e-17,
+      "extra_cost_fraction_at_break_even": -0.011796531469846494,
+      "sign_reversed_mse": 0.13387723629582077
+    },
+    "Combo171": {
+      "size": 640,
+      "baseline_mse": 0.14255660871963224,
+      "candidate_mse": 0.14295964370179862,
+      "mse_ratio": 1.0028271925502874,
+      "cross_term": 1.7206480837787106e-05,
+      "update_energy": 0.0003858285013285744,
+      "delta_rms": 0.019642517693222894,
+      "identity_error": 1.1058862159352145e-17,
+      "extra_cost_fraction_at_break_even": -0.002819222066662963,
+      "sign_reversed_mse": 0.14292523074012303
+    }
+  }
+}
