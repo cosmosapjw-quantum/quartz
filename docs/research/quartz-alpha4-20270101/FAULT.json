@@ -1,0 +1,1191 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "source": "e0e5b65b89883a18f4c64bed9d5bec1601de23d62f591e6939c784a6564ae563",
+  "trace": "3a4020617568756aa7524208374c93ea05f0e1a284dc7b27ae1915946eeba9fe",
+  "injector": "e8860bca91456bd466f26964e585637296cfc599e94e00685292219f90add4f9",
+  "engine": "f8efca056bea76f8680b093f3305b964a6a916e7779a3228e01a7dd0a3cabe44",
+  "reader": "b01bfe49bb3d77127dca7d67fa023a16660a9dc7ccc8225c38209074439c4e4d",
+  "device": "cpu",
+  "faults": {
+    "n": 12,
+    "accepted": 0,
+    "reasons": {
+      "timeout": 4,
+      "engine": 2,
+      "correlation": 4,
+      "transport": 2
+    },
+    "physical_rows": 10,
+    "observed_ns": [
+      8018879,
+      9342802,
+      6830703,
+      6618292,
+      7629493,
+      229844,
+      14404781,
+      14485424,
+      8997339,
+      7394939,
+      9041833,
+      250634
+    ],
+    "late": 6,
+    "uncredited_physical_rows": 10,
+    "accepted_logical_blocks": 0,
+    "median_ms": 7.824186,
+    "max_ms": 14.485424
+  },
+  "recovery": {
+    "n": 12,
+    "accepted": 4,
+    "reasons": {
+      "ok": 4,
+      "late": 5,
+      "timeout": 3
+    },
+    "physical_rows": 12,
+    "observed_ns": [
+      6839790,
+      6804944,
+      8139708,
+      8329877,
+      8553661,
+      7990435,
+      8899834,
+      6832326,
+      9212546,
+      7995215,
+      9155377,
+      7507292
+    ],
+    "late": 6,
+    "uncredited_physical_rows": 8,
+    "accepted_logical_blocks": 4,
+    "median_ms": 8.0674615,
+    "max_ms": 9.212546
+  },
+  "probe_lanes": [
+    "tictactoe",
+    "othello6",
+    "othello8",
+    "gravity_connect4",
+    "hex5",
+    "chess",
+    "gomoku7",
+    "gomoku15_omok",
+    "go9_cn"
+  ],
+  "budget_us": 8000,
+  "physical_frames": 22,
+  "test_source": "03140f4ef10ded59057a0ebeee68c029692ca4e03662ca8e0a756bb33c86c97c",
+  "worker_restart_source": "ff5b538fd148e1a71f3752bb58401f1580e6d9e4ae9d4073bef5a77d6578bf30",
+  "worker_restart_trace": "3fc5400e57699b2f238bff3c535f0461e27bf3823acf5a88335a9f294ec628ee",
+  "worker_restart": [
+    {
+      "generation": 1,
+      "worker": 3784583,
+      "engine": 3785284,
+      "warmup": true,
+      "wall_ns": 5155335,
+      "result": {
+        "action": 0,
+        "move_str": "(0,0)",
+        "client_ns": 5145577,
+        "fallback": true,
+        "reason": "engine",
+        "restart": true,
+        "submitted": true,
+        "seq": 4,
+        "overdue": false
+      },
+      "logical": null,
+      "trace": null
+    },
+    {
+      "generation": 2,
+      "worker": 3785315,
+      "engine": 3786000,
+      "warmup": true,
+      "wall_ns": 26934442,
+      "result": {
+        "action": 0,
+        "move_str": "(0,0)",
+        "client_ns": 26916979,
+        "fallback": true,
+        "reason": "timeout",
+        "restart": true,
+        "submitted": true,
+        "seq": 4,
+        "overdue": true
+      },
+      "logical": null,
+      "trace": [
+        {
+          "epoch": 1,
+          "seq": 1,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b",
+          "expired": false,
+          "evaluated": 1,
+          "done_ns": 161577432773350
+        },
+        {
+          "epoch": 1,
+          "seq": 2,
+          "hash": 12937926197729550279,
+          "deadline": 0,
+          "rows": 12,
+          "payload": "3269411f36c5b689815a23f76567b625ccc6d90c2d602660109c66ab86cb77d2",
+          "expired": false,
+          "evaluated": 12,
+          "done_ns": 161577752170253
+        }
+      ]
+    }
+  ],
+  "raw": [
+    {
+      "generation": 1,
+      "mode": "before",
+      "injections": [
+        "before"
+      ],
+      "probe_ns": 181122,
+      "observed_ns": 8018879,
+      "result": {
+        "action": 0,
+        "move_str": "(0,0)",
+        "client_ns": 8011355,
+        "fallback": true,
+        "reason": "timeout",
+        "restart": true,
+        "submitted": true,
+        "seq": 4,
+        "overdue": true,
+        "accepted": false
+      },
+      "logical": null,
+      "rx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b"
+        }
+      ],
+      "tx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b",
+          "expired": false,
+          "evaluated": 1,
+          "done_ns": 161472602951707
+        }
+      ],
+      "pid": 3780299
+    },
+    {
+      "generation": 2,
+      "mode": "fresh",
+      "injections": [],
+      "probe_ns": 147900,
+      "observed_ns": 6839790,
+      "result": {
+        "action": 3,
+        "move_str": "(0,3)",
+        "client_ns": 6834681,
+        "fallback": false,
+        "reason": null,
+        "restart": false,
+        "submitted": true,
+        "seq": 4,
+        "overdue": false,
+        "accepted": true
+      },
+      "logical": 1,
+      "rx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b"
+        }
+      ],
+      "tx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b",
+          "expired": false,
+          "evaluated": 1,
+          "done_ns": 161472799907652
+        }
+      ],
+      "pid": 3780328
+    },
+    {
+      "generation": 3,
+      "mode": "late",
+      "injections": [
+        "late"
+      ],
+      "probe_ns": 165222,
+      "observed_ns": 9342802,
+      "result": {
+        "action": 0,
+        "move_str": "(0,0)",
+        "client_ns": 9336059,
+        "fallback": true,
+        "reason": "timeout",
+        "restart": true,
+        "submitted": true,
+        "seq": 4,
+        "overdue": true,
+        "accepted": false
+      },
+      "logical": null,
+      "rx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b"
+        }
+      ],
+      "tx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b",
+          "expired": false,
+          "evaluated": 1,
+          "done_ns": 161473015990055
+        }
+      ],
+      "pid": 3780332
+    },
+    {
+      "generation": 4,
+      "mode": "fresh",
+      "injections": [],
+      "probe_ns": 162837,
+      "observed_ns": 6804944,
+      "result": {
+        "action": 3,
+        "move_str": "(0,3)",
+        "client_ns": 6802219,
+        "fallback": false,
+        "reason": null,
+        "restart": false,
+        "submitted": true,
+        "seq": 4,
+        "overdue": false,
+        "accepted": true
+      },
+      "logical": 1,
+      "rx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b"
+        }
+      ],
+      "tx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b",
+          "expired": false,
+          "evaluated": 1,
+          "done_ns": 161473215335967
+        }
+      ],
+      "pid": 3780336
+    },
+    {
+      "generation": 5,
+      "mode": "drop",
+      "injections": [
+        "drop"
+      ],
+      "probe_ns": 159802,
+      "observed_ns": 6830703,
+      "result": {
+        "action": 0,
+        "move_str": "(0,0)",
+        "client_ns": 6826154,
+        "fallback": true,
+        "reason": "engine",
+        "restart": true,
+        "submitted": true,
+        "seq": 4,
+        "overdue": false,
+        "accepted": false
+      },
+      "logical": null,
+      "rx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b"
+        }
+      ],
+      "tx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b",
+          "expired": false,
+          "evaluated": 1,
+          "done_ns": 161473785921418
+        }
+      ],
+      "pid": 3780381
+    },
+    {
+      "generation": 6,
+      "mode": "fresh",
+      "injections": [],
+      "probe_ns": 212933,
+      "observed_ns": 8139708,
+      "result": {
+        "action": 0,
+        "move_str": "(0,0)",
+        "client_ns": 8133556,
+        "fallback": true,
+        "reason": "late",
+        "restart": true,
+        "submitted": true,
+        "seq": 4,
+        "overdue": true,
+        "accepted": false
+      },
+      "logical": null,
+      "rx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b"
+        }
+      ],
+      "tx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b",
+          "expired": false,
+          "evaluated": 1,
+          "done_ns": 161473979920042
+        }
+      ],
+      "pid": 3780385
+    },
+    {
+      "generation": 7,
+      "mode": "seq",
+      "injections": [
+        "seq"
+      ],
+      "probe_ns": 160644,
+      "observed_ns": 6618292,
+      "result": {
+        "action": 0,
+        "move_str": "(0,0)",
+        "client_ns": 6613673,
+        "fallback": true,
+        "reason": "correlation",
+        "restart": true,
+        "submitted": true,
+        "seq": 4,
+        "overdue": false,
+        "accepted": false
+      },
+      "logical": null,
+      "rx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b"
+        }
+      ],
+      "tx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b",
+          "expired": false,
+          "evaluated": 1,
+          "done_ns": 161474190820417
+        }
+      ],
+      "pid": 3780388
+    },
+    {
+      "generation": 8,
+      "mode": "fresh",
+      "injections": [],
+      "probe_ns": 183166,
+      "observed_ns": 8329877,
+      "result": {
+        "action": 0,
+        "move_str": "(0,0)",
+        "client_ns": 8324416,
+        "fallback": true,
+        "reason": "timeout",
+        "restart": true,
+        "submitted": true,
+        "seq": 4,
+        "overdue": true,
+        "accepted": false
+      },
+      "logical": null,
+      "rx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b"
+        }
+      ],
+      "tx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b",
+          "expired": false,
+          "evaluated": 1,
+          "done_ns": 161474937527354
+        }
+      ],
+      "pid": 3780483
+    },
+    {
+      "generation": 9,
+      "mode": "epoch",
+      "injections": [
+        "epoch"
+      ],
+      "probe_ns": 153370,
+      "observed_ns": 7629493,
+      "result": {
+        "action": 0,
+        "move_str": "(0,0)",
+        "client_ns": 7624233,
+        "fallback": true,
+        "reason": "correlation",
+        "restart": true,
+        "submitted": true,
+        "seq": 4,
+        "overdue": false,
+        "accepted": false
+      },
+      "logical": null,
+      "rx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b"
+        }
+      ],
+      "tx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b",
+          "expired": false,
+          "evaluated": 1,
+          "done_ns": 161475168555900
+        }
+      ],
+      "pid": 3780517
+    },
+    {
+      "generation": 10,
+      "mode": "fresh",
+      "injections": [],
+      "probe_ns": 146237,
+      "observed_ns": 8553661,
+      "result": {
+        "action": 0,
+        "move_str": "(0,0)",
+        "client_ns": 8548952,
+        "fallback": true,
+        "reason": "late",
+        "restart": true,
+        "submitted": true,
+        "seq": 4,
+        "overdue": true,
+        "accepted": false
+      },
+      "logical": null,
+      "rx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b"
+        }
+      ],
+      "tx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b",
+          "expired": false,
+          "evaluated": 1,
+          "done_ns": 161475434997652
+        }
+      ],
+      "pid": 3780543
+    },
+    {
+      "generation": 11,
+      "mode": "exit",
+      "injections": [
+        "exit"
+      ],
+      "probe_ns": 170201,
+      "observed_ns": 229844,
+      "result": {
+        "action": 0,
+        "move_str": "(0,0)",
+        "client_ns": 225616,
+        "fallback": true,
+        "reason": "transport",
+        "restart": true,
+        "submitted": true,
+        "seq": 4,
+        "overdue": false,
+        "accepted": false
+      },
+      "logical": null,
+      "rx": [],
+      "tx": [],
+      "pid": 3780605
+    },
+    {
+      "generation": 12,
+      "mode": "fresh",
+      "injections": [],
+      "probe_ns": 171484,
+      "observed_ns": 7990435,
+      "result": {
+        "action": 0,
+        "move_str": "(0,0)",
+        "client_ns": 7985075,
+        "fallback": true,
+        "reason": "timeout",
+        "restart": true,
+        "submitted": true,
+        "seq": 4,
+        "overdue": false,
+        "accepted": false
+      },
+      "logical": null,
+      "rx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b"
+        }
+      ],
+      "tx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b",
+          "expired": false,
+          "evaluated": 1,
+          "done_ns": 161476632150056
+        }
+      ],
+      "pid": 3780611
+    },
+    {
+      "generation": 13,
+      "mode": "before",
+      "injections": [
+        "before"
+      ],
+      "probe_ns": 197032,
+      "observed_ns": 14404781,
+      "result": {
+        "action": 0,
+        "move_str": "(0,0)",
+        "client_ns": 14391786,
+        "fallback": true,
+        "reason": "timeout",
+        "restart": true,
+        "submitted": true,
+        "seq": 4,
+        "overdue": true,
+        "accepted": false
+      },
+      "logical": null,
+      "rx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b"
+        }
+      ],
+      "tx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b",
+          "expired": false,
+          "evaluated": 1,
+          "done_ns": 161477255728030
+        }
+      ],
+      "pid": 3780625
+    },
+    {
+      "generation": 14,
+      "mode": "fresh",
+      "injections": [],
+      "probe_ns": 174239,
+      "observed_ns": 8899834,
+      "result": {
+        "action": 0,
+        "move_str": "(0,0)",
+        "client_ns": 8894424,
+        "fallback": true,
+        "reason": "late",
+        "restart": true,
+        "submitted": true,
+        "seq": 4,
+        "overdue": true,
+        "accepted": false
+      },
+      "logical": null,
+      "rx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b"
+        }
+      ],
+      "tx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b",
+          "expired": false,
+          "evaluated": 1,
+          "done_ns": 161477470879570
+        }
+      ],
+      "pid": 3780640
+    },
+    {
+      "generation": 15,
+      "mode": "late",
+      "injections": [
+        "late"
+      ],
+      "probe_ns": 214306,
+      "observed_ns": 14485424,
+      "result": {
+        "action": 0,
+        "move_str": "(0,0)",
+        "client_ns": 14478100,
+        "fallback": true,
+        "reason": "timeout",
+        "restart": true,
+        "submitted": true,
+        "seq": 4,
+        "overdue": true,
+        "accepted": false
+      },
+      "logical": null,
+      "rx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b"
+        }
+      ],
+      "tx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b",
+          "expired": false,
+          "evaluated": 1,
+          "done_ns": 161477693820756
+        }
+      ],
+      "pid": 3780666
+    },
+    {
+      "generation": 16,
+      "mode": "fresh",
+      "injections": [],
+      "probe_ns": 181975,
+      "observed_ns": 6832326,
+      "result": {
+        "action": 3,
+        "move_str": "(0,3)",
+        "client_ns": 6829000,
+        "fallback": false,
+        "reason": null,
+        "restart": false,
+        "submitted": true,
+        "seq": 4,
+        "overdue": false,
+        "accepted": true
+      },
+      "logical": 1,
+      "rx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b"
+        }
+      ],
+      "tx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b",
+          "expired": false,
+          "evaluated": 1,
+          "done_ns": 161477915719581
+        }
+      ],
+      "pid": 3780676
+    },
+    {
+      "generation": 17,
+      "mode": "drop",
+      "injections": [
+        "drop"
+      ],
+      "probe_ns": 187364,
+      "observed_ns": 8997339,
+      "result": {
+        "action": 0,
+        "move_str": "(0,0)",
+        "client_ns": 8991288,
+        "fallback": true,
+        "reason": "engine",
+        "restart": true,
+        "submitted": true,
+        "seq": 4,
+        "overdue": true,
+        "accepted": false
+      },
+      "logical": null,
+      "rx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b"
+        }
+      ],
+      "tx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b",
+          "expired": false,
+          "evaluated": 1,
+          "done_ns": 161478161159830
+        }
+      ],
+      "pid": 3780680
+    },
+    {
+      "generation": 18,
+      "mode": "fresh",
+      "injections": [],
+      "probe_ns": 184669,
+      "observed_ns": 9212546,
+      "result": {
+        "action": 0,
+        "move_str": "(0,0)",
+        "client_ns": 9206495,
+        "fallback": true,
+        "reason": "late",
+        "restart": true,
+        "submitted": true,
+        "seq": 4,
+        "overdue": true,
+        "accepted": false
+      },
+      "logical": null,
+      "rx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b"
+        }
+      ],
+      "tx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b",
+          "expired": false,
+          "evaluated": 1,
+          "done_ns": 161478795267187
+        }
+      ],
+      "pid": 3780691
+    },
+    {
+      "generation": 19,
+      "mode": "seq",
+      "injections": [
+        "seq"
+      ],
+      "probe_ns": 149352,
+      "observed_ns": 7394939,
+      "result": {
+        "action": 0,
+        "move_str": "(0,0)",
+        "client_ns": 7389178,
+        "fallback": true,
+        "reason": "correlation",
+        "restart": true,
+        "submitted": true,
+        "seq": 4,
+        "overdue": false,
+        "accepted": false
+      },
+      "logical": null,
+      "rx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b"
+        }
+      ],
+      "tx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b",
+          "expired": false,
+          "evaluated": 1,
+          "done_ns": 161478990397738
+        }
+      ],
+      "pid": 3780694
+    },
+    {
+      "generation": 20,
+      "mode": "fresh",
+      "injections": [],
+      "probe_ns": 156286,
+      "observed_ns": 7995215,
+      "result": {
+        "action": 0,
+        "move_str": "(0,0)",
+        "client_ns": 7990015,
+        "fallback": true,
+        "reason": "timeout",
+        "restart": true,
+        "submitted": true,
+        "seq": 4,
+        "overdue": false,
+        "accepted": false
+      },
+      "logical": null,
+      "rx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b"
+        }
+      ],
+      "tx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b",
+          "expired": false,
+          "evaluated": 1,
+          "done_ns": 161479214294099
+        }
+      ],
+      "pid": 3780697
+    },
+    {
+      "generation": 21,
+      "mode": "epoch",
+      "injections": [
+        "epoch"
+      ],
+      "probe_ns": 206169,
+      "observed_ns": 9041833,
+      "result": {
+        "action": 0,
+        "move_str": "(0,0)",
+        "client_ns": 9037645,
+        "fallback": true,
+        "reason": "correlation",
+        "restart": true,
+        "submitted": true,
+        "seq": 4,
+        "overdue": true,
+        "accepted": false
+      },
+      "logical": null,
+      "rx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b"
+        }
+      ],
+      "tx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b",
+          "expired": false,
+          "evaluated": 1,
+          "done_ns": 161479554741060
+        }
+      ],
+      "pid": 3780712
+    },
+    {
+      "generation": 22,
+      "mode": "fresh",
+      "injections": [],
+      "probe_ns": 156836,
+      "observed_ns": 9155377,
+      "result": {
+        "action": 0,
+        "move_str": "(0,0)",
+        "client_ns": 9150788,
+        "fallback": true,
+        "reason": "late",
+        "restart": true,
+        "submitted": true,
+        "seq": 4,
+        "overdue": true,
+        "accepted": false
+      },
+      "logical": null,
+      "rx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b"
+        }
+      ],
+      "tx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b",
+          "expired": false,
+          "evaluated": 1,
+          "done_ns": 161479877228871
+        }
+      ],
+      "pid": 3780746
+    },
+    {
+      "generation": 23,
+      "mode": "exit",
+      "injections": [
+        "exit"
+      ],
+      "probe_ns": 185922,
+      "observed_ns": 250634,
+      "result": {
+        "action": 0,
+        "move_str": "(0,0)",
+        "client_ns": 246536,
+        "fallback": true,
+        "reason": "transport",
+        "restart": true,
+        "submitted": true,
+        "seq": 4,
+        "overdue": false,
+        "accepted": false
+      },
+      "logical": null,
+      "rx": [],
+      "tx": [],
+      "pid": 3780752
+    },
+    {
+      "generation": 24,
+      "mode": "fresh",
+      "injections": [],
+      "probe_ns": 636914,
+      "observed_ns": 7507292,
+      "result": {
+        "action": 1,
+        "move_str": "(0,1)",
+        "client_ns": 7502372,
+        "fallback": false,
+        "reason": null,
+        "restart": false,
+        "submitted": true,
+        "seq": 4,
+        "overdue": false,
+        "accepted": true
+      },
+      "logical": 1,
+      "rx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b"
+        }
+      ],
+      "tx": [
+        {
+          "epoch": 1,
+          "seq": 3,
+          "hash": 1271455160264567797,
+          "deadline": 0,
+          "rows": 1,
+          "payload": "6475d5dc91d08f6ff49caa5d24e913ac81e44d5dc4f2bf558ca15c7191e07e8b",
+          "expired": false,
+          "evaluated": 1,
+          "done_ns": 161480537496188
+        }
+      ],
+      "pid": 3780759
+    }
+  ]
+}
