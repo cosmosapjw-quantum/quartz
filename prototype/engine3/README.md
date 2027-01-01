@@ -36,3 +36,11 @@ rustc --edition=2021 -O "$out/solver.rs" -o "$out/endings"
 ~~~
 
 이 디렉터리를 사용하지 않고 기존 alpha.2 경로에서 실행하면 되돌릴 수 있다. 현재 번들에서 --model OO --reference를 쓰면 같은 가중치와 전송 방식을 사용한다. 이전 CC, PR 이력 재현에는 원본 ZIP을 사용한다.
+
+## 종반에서 신경망 호출 생략
+
+--exact-first를 선택하면 지원 환경에서 빈칸이 8개 이하일 때 Rust 완전탐색을 먼저 실행한다. 새 프로세스에서 첫 요청이 이 경우라면 GPU 모델도 로드하지 않는다. action은 최적 수 중 가장 작은 번호이고 exact.value는 현재 선수 기준 WDL이다. 모델과 탐색 응답은 null이다. 동률에서 원래 탐색과 다른 수를 둘 수 있다. 그 외에는 기존 탐색을 쓴다. --exact-endgame과 동시에 선택할 수 없다. client_ns는 준비된 솔버 요청과 응답 해석·행동 선택을 포함하며 프로세스 시작은 제외한다. 마감 시간을 보장하지 않는다.
+
+~~~bash
+python3 -B -m tools.v13.a3_runtime --model TR --game gravity_connect4 --exact-first --moves '[2,1,3,4,4,4,4,1,2,3,2,2,1,3,3,5,2,2,0,1,6,6,6,6,6,4,1,4,3,3,1,5,6,5,5]'
+~~~

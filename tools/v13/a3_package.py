@@ -57,7 +57,8 @@ def metadata(files):
     require(files["bin/mcts_demo"] == NATIVE, "engine")
     return dict(
         version=VERSION,
-        runtime_commit=SRC,
+        runtime_base_commit=SRC,
+        runtime_sha256=files["tools/v13/a3_runtime.py"],
         files=files,
         models=models,
         observers=obs,

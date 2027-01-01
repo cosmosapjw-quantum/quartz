@@ -66,6 +66,28 @@ def solver(stack, root):
     return proc
 
 
+def before(proc, game, moves):
+    """Return a proved decision with no synthetic visits."""
+    start = monotonic_ns()
+    history(game, moves)
+    if not eligible(game, moves):
+        return None
+    print(game, *moves, file=proc.stdin, flush=True)
+    count, table = json.loads(proc.stdout.readline())
+    if not table or type(count) is not int or count <= 0:
+        raise ValueError("missing proof")
+    # Using the smallest legal index as a proposal breaks every optimal tie by index.
+    action, _ = resolve(min(v[0] for v in table), [], table)
+    value = next(lo for i, lo, _ in table if i == action)
+    return dict(
+        action=action,
+        model=None,
+        response=None,
+        exact=dict(nodes=count, values=table, value=value, skipped_search=True),
+        client_ns=monotonic_ns() - start,
+    )
+
+
 def finish(proc, game, moves, q):
     first = q["chosen_idx"]
     if proc is None or not eligible(game, moves):
@@ -140,7 +162,13 @@ def main():
         "--reference", action="store_true", help="use alpha.2 input transfers"
     )
     p.add_argument("--stat", action="store_true", help="disable neural observation")
-    p.add_argument(
+    options = p.add_mutually_exclusive_group()
+    options.add_argument(
+        "--exact-first",
+        action="store_true",
+        help="solve small endings before loading the reader",
+    )
+    options.add_argument(
         "--exact-endgame",
         action="store_true",
         help="additional untimed Rust solve after reply on supported small endings",
@@ -155,12 +183,24 @@ def main():
         p.error("no solver for this game")
     mode = a.gate or ("veto" if a.game in SUPPORTED else "off")
     with ExitStack() as st:
-        srv = connect(st, ROOT, a.game, a.model, not a.reference, a.stat)
+        srv = None
         oracle = solver(st, ROOT) if a.exact_endgame else None
         for line in sys.stdin if a.stream else [a.moves]:
             try:
                 moves = history(a.game, json.loads(line))
                 q = request(a.game, moves, a.model != "cpu", mode, a.seed, a.trace)
+                if a.exact_first and eligible(a.game, moves):
+                    if oracle is None or oracle.poll() is not None:
+                        oracle = solver(st, ROOT)
+                    try:
+                        decision = before(oracle, a.game, moves)
+                    except (BrokenPipeError, ValueError) as error:
+                        oracle = None
+                        raise ValueError("invalid proof request") from error
+                    print(json.dumps(decision, allow_nan=False), flush=True)
+                    continue
+                if srv is None:
+                    srv = connect(st, ROOT, a.game, a.model, not a.reference, a.stat)
                 if not srv.send(dict(cmd="configure_prod", clear_cache=True))[
                     "response"
                 ].get("configured"):
@@ -179,7 +219,9 @@ def main():
                             model=a.model,
                             response=r,
                             client_ns=got["e2e_ns"],
-                            **finish(oracle, a.game, moves, r),
+                            **finish(
+                                oracle if a.exact_endgame else None, a.game, moves, r
+                            ),
                         ),
                         allow_nan=False,
                     ),

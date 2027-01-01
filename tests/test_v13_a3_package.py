@@ -58,3 +58,45 @@ def test_cpu(tmp_path):
                 y["exact"]["delta"]
                 == values[y["action"]] - values[y["response"]["chosen_idx"]]
             )
+
+
+def test_exact_first_skips_reader(tmp_path):
+    if sys.platform != "linux" or shutil.which("unzip") is None:
+        pytest.skip("Linux ZIP")
+    subprocess.run(["unzip", "-q", pkg.ZIP, "-d", tmp_path], check=True)
+    root = tmp_path / pkg.NAME
+    for k in ("othello6", "othello8", "gravity_connect4", "hex5"):
+        items = [
+            r
+            for r in json.loads((pkg.REPORT / "rows.json").read_text())
+            if "exact_nodes" in r and r["lane"] == k
+        ]
+        assert items
+        cmd = [
+            sys.executable,
+            "-B",
+            "-S",
+            "-m",
+            "tools.v13.a3_runtime",
+            "--game",
+            k,
+            "--stream",
+            "--model",
+            "TR",
+            "--exact-first",
+        ]
+        o = subprocess.run(
+            cmd,
+            input="".join(json.dumps(r["moves"]) + "\n" for r in items),
+            cwd=root,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        for r, line in zip(items, o.stdout.splitlines(), strict=True):
+            z = json.loads(line)
+            assert z["exact"]["values"] == r["bounds"]
+            assert z["response"] is None and z["model"] is None
+            assert z["action"] == min(
+                i for i, v, w in r["bounds"] if v == max(b[1] for b in r["bounds"])
+            )
