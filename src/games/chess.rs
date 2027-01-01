@@ -776,8 +776,8 @@ impl Chess {
 
     pub fn from_fen(fen: &str) -> Result<Self, &'static str> {
         let parts: Vec<&str> = fen.split_whitespace().collect();
-        if parts.len() < 4 {
-            return Err("FEN: need at least 4 fields");
+        if !(4..=6).contains(&parts.len()) || !matches!(parts[1], "w" | "b") {
+            return Err("FEN: expected 4-6 fields and a valid side");
         }
 
         let mut chess = Chess {
@@ -797,12 +797,21 @@ impl Chess {
         };
 
         // Piece placement
+        // Check shape before any shifts, arithmetic or bitboard access.
+        let ranks: Vec<_> = parts[0].split('/').collect();
+        if ranks.len() != 8 || ranks.iter().any(|row| {
+            row.len() > 8
+                || row.as_bytes().windows(2).any(|w| w[0].is_ascii_digit() && w[1].is_ascii_digit())
+                || row.chars().map(|c| c.to_digit(10).unwrap_or(1)).sum::<u32>() != 8
+        }) {
+            return Err("FEN: invalid board shape");
+        }
         let mut rank = 7u8;
         let mut file = 0u8;
         for ch in parts[0].chars() {
             match ch {
                 '/' => {
-                    rank = rank.wrapping_sub(1);
+                    rank -= 1;
                     file = 0;
                 }
                 '1'..='8' => {
@@ -832,9 +841,19 @@ impl Chess {
             }
         }
 
+        if chess.bb[WK].count_ones() != 1 || chess.bb[BK].count_ones() != 1
+            || (chess.bb[WP] | chess.bb[BP]) & (RANK_1 | RANK_8) != 0
+            || chess.bb[WP].count_ones() > 8 || chess.bb[BP].count_ones() > 8
+            || chess.occ.iter().any(|v| v.count_ones() > 16)
+        {
+            return Err("FEN: invalid kings, pawns or piece counts");
+        }
         // Side to move
         chess.side = if parts[1] == "b" { BLACK } else { WHITE };
 
+        if chess.is_attacked(chess.king_sq(1 - chess.side), chess.side) {
+            return Err("FEN: player who just moved is in check");
+        }
         let white_king_file = if chess.bb[WK] != 0 {
             file_of(chess.bb[WK].trailing_zeros() as u8)
         } else {
@@ -847,7 +866,14 @@ impl Chess {
         };
 
         // Castling
+        if parts[2].len() > 4 || (parts[2].contains('-') && parts[2] != "-")
+            || (parts[2].contains(['K', 'Q']) && white_king_file != 4)
+            || (parts[2].contains(['k', 'q']) && black_king_file != 4)
+        {
+            return Err("FEN: invalid castling field");
+        }
         for ch in parts[2].chars() {
+            let prior = chess.castling;
             match ch {
                 'K' => chess.castling |= WKS,
                 'Q' => chess.castling |= WQS,
@@ -876,7 +902,10 @@ impl Chess {
                         chess.rook_files[3] = rook_file;
                     }
                 }
-                _ => {}
+                _ => return Err("FEN: invalid castling symbol"),
+            }
+            if prior == chess.castling && ch != '-' {
+                return Err("FEN: repeated castling right");
             }
         }
 
@@ -914,19 +943,31 @@ impl Chess {
         // En passant
         if parts[3] != "-" {
             let bytes = parts[3].as_bytes();
-            if bytes.len() >= 2 {
-                let f = bytes[0] - b'a';
-                let r = bytes[1] - b'1';
-                chess.ep_sq = make_sq(r, f);
+            let white = chess.side == WHITE;
+            if bytes.len() != 2 || !(b'a'..=b'h').contains(&bytes[0])
+                || bytes[1] != if white { b'6' } else { b'3' }
+            {
+                return Err("FEN: invalid en passant square");
             }
+            let ep = make_sq(bytes[1] - b'1', bytes[0] - b'a');
+            let (dest, start, pawn) = if white { (ep - 8, ep + 8, BP) } else { (ep + 8, ep - 8, WP) };
+            if chess.bb[pawn] & bit(dest) == 0 || chess.all_occ() & (bit(ep) | bit(start)) != 0 {
+                return Err("FEN: inconsistent en passant state");
+            }
+            chess.ep_sq = ep;
         }
 
-        // Halfmove and fullmove
-        if parts.len() > 4 {
-            chess.half = parts[4].parse().unwrap_or(0);
+        if let Some(h) = parts.get(4) {
+            chess.half = h.parse().map_err(|_| "FEN: bad halfmove")?;
+            if chess.ep_sq < 64 && chess.half != 0 {
+                return Err("FEN: en passant requires a pawn move");
+            }
         }
-        if parts.len() > 5 {
-            chess.full = parts[5].parse().unwrap_or(1);
+        if let Some(f) = parts.get(5) {
+            chess.full = f.parse().map_err(|_| "FEN: bad fullmove")?;
+            if chess.full == 0 {
+                return Err("FEN: zero fullmove");
+            }
         }
 
         // Compute hash
@@ -1579,12 +1620,12 @@ impl Chess {
         }
         // pawn move or capture
         else {
-            next.half = self.half + 1;
+            next.half = self.half.saturating_add(1);
         }
 
         // Fullmove
         if side == BLACK {
-            next.full += 1;
+            next.full = self.full.saturating_add(1);
         }
 
         // Side
@@ -1776,6 +1817,15 @@ impl GameState for Chess {
         let mut tt = tt_combine(CHESS_TT_HASH_SEED, self.hash);
         tt = tt_combine(tt, self.history_digest);
         tt = tt_combine(tt, self.half as u64);
+        // The neural input also sees EP even if pinned, fullmove, and ordered
+        // occupancy before the last pawn move. Keep the repetition key separate.
+        tt = tt_combine(tt, (u64::from(self.full) << 8) | u64::from(self.ep_sq));
+        tt = tt_combine(tt, self.board_history.len() as u64);
+        for k in 0..self.board_history.len() {
+            if let Some((occ, _)) = self.board_history.recent(k) {
+                tt = tt_combine(tt_combine(tt, occ[0]), occ[1]);
+            }
+        }
         if self.castling != 0 {
             tt = tt_combine(tt, chess_pack_rook_files(self.rook_files));
             tt = tt_combine(tt, self.is_960 as u64);
@@ -1789,7 +1839,14 @@ impl GameState for Chess {
 
     fn move_to_idx(&self, mv: ChessMove) -> usize {
         let from = mv.from_sq();
-        let to = mv.to_sq();
+        // A Chess960 king may already occupy its target, or may also
+        // have a legal one-step move there. Use the UCI960 rook origin.
+        let to = if self.is_960 && mv.is_castle() {
+            let idx = 2 * self.side as usize + usize::from(mv.flags() == 3);
+            (from & 56) + self.rook_files[idx]
+        } else {
+            mv.to_sq()
+        };
         let from_file = (from & 7) as i8;
         let from_rank = (from >> 3) as i8;
         let to_file = (to & 7) as i8;
@@ -1836,6 +1893,11 @@ impl GameState for Chess {
         self.generate_legal_moves()
             .into_iter()
             .find(|mv| self.move_to_idx(*mv) == idx)
+    }
+
+    fn eval_encoder_revision(&self) -> u32 {
+        // v2 uses current-player ownership for all seven snapshots.
+        2
     }
 
     fn encode_planes_into(&self, out: &mut Vec<f32>) {
@@ -1895,11 +1957,11 @@ impl GameState for Chess {
 
         // Planes 14-27: history t=1..7 occupancy
         for k in 0..self.board_history.len() {
-            let Some((hist_occ, hist_side)) = self.board_history.recent(k) else {
+            let Some((hist_occ, _)) = self.board_history.recent(k) else {
                 break;
             };
             let base = (14 + k * 2) * 64;
-            let (hist_my, hist_opp) = if hist_side == self.side {
+            let (hist_my, hist_opp) = if self.side == WHITE {
                 (hist_occ[0], hist_occ[1])
             } else {
                 (hist_occ[1], hist_occ[0])
@@ -2450,11 +2512,11 @@ mod tests {
         }
 
         for k in 0..state.board_history.len() {
-            let Some((hist_occ, hist_side)) = state.board_history.recent(k) else {
+            let Some((hist_occ, _)) = state.board_history.recent(k) else {
                 break;
             };
             let base = (14 + k * 2) * 64;
-            let (hist_my, hist_opp) = if hist_side == state.side {
+            let (hist_my, hist_opp) = if state.side == WHITE {
                 (hist_occ[0], hist_occ[1])
             } else {
                 (hist_occ[1], hist_occ[0])
@@ -2971,14 +3033,97 @@ mod tests {
 
     #[test]
     fn test_discovered_check_legal() {
-        // White bishop on c1 covers h6, knight on d2 blocks
-        // Actually let's use a simpler case:
-        // White rook a1, white bishop b2, black king h8
-        // Moving bishop discovers rook attack on rank 1... no.
-        // Better: White Ke1, Re1... no.
-        // Use FEN: White king g1, rook on a2, bishop on d5
-        // Black king on h8. Moving bishop away reveals rook check? No, a2 doesn't align.
-        // Skip this complex case — perft validates all legal move scenarios.
+        let c = Chess::from_fen("4k3/8/8/8/4B3/8/8/K3R3 w - - 0 1").unwrap();
+        let d = play(&c, "e4g2");
+        assert!(d.in_check());
+        assert!(d.legal_moves().iter().all(|m| m.from_sq() == 60));
+    }
+
+    #[test]
+    fn a6_fen_rejects_malformed_snapshots() {
+        for fen in [
+            "4k3/8/8/8/8/8/8/4K2 w - - 0 1",
+            "4k3/8/8/8/8/8/8/4K31 w - - 0 1",
+            "4k3/8/8/8/8/8/8/4K3/8 w - - 0 1",
+            "4k3/8/8/8/8/8/8/8 w - - 0 1",
+            "4k3/8/8/8/8/8/8/4KK2 w - - 0 1",
+            "4k3/8/8/8/8/8/8/P3K3 w - - 0 1",
+            "4k3/8/8/8/8/8/8/4K3 x - - 0 1",
+            "4k3/8/8/8/8/8/8/4K3 w - z9 0 1",
+            "4k3/8/8/4P3/8/8/8/4K3 w - d6 0 1",
+            "4k3/8/8/8/8/8/8/4K3 w - - 0 -1",
+            "4k3/8/8/8/8/8/8/4K3 w - - -1 1",
+            "4k3/8/8/8/8/8/8/4K3 w ? - 0 1",
+            "4k3/8/8/8/8/8/8/4K2R w KK - 0 1",
+            "4k3/8/8/8/8/8/8/K3R3 w - - 0 1",
+        ] {
+            assert!(Chess::from_fen(fen).is_err(), "{fen}");
+        }
+    }
+
+    #[test]
+    fn a6_history_ownership_and_transposition() {
+        let start = Chess::standard();
+        let a = play(&start, "e2e4");
+        let b = play(&a, "e7e5");
+        let c = play(&b, "g1f3");
+        for (state, snapshots) in [
+            (&a, vec![&start]),
+            (&b, vec![&a, &start]),
+            (&c, vec![&b, &a, &start]),
+        ] {
+            let planes = state.encode_planes();
+            assert_eq!(state.eval_encoder_revision(), 2);
+            for (i, old) in snapshots.into_iter().enumerate() {
+                for sq in 0..64 {
+                    for side in 0..2 {
+                        let plane = 14 + 2 * i + side;
+                        assert_eq!(planes[plane * 64 + sq] == 1.0,
+                            old.occ[state.side as usize ^ side] & (1 << sq) != 0);
+                    }
+                }
+            }
+            let fresh = Chess::from_fen(&state.to_fen()).unwrap();
+            assert_eq!(fresh.hash(), state.hash());
+            assert_ne!(fresh.tt_hash(), state.tt_hash());
+        }
+        let e = Chess::from_fen(&a.to_fen()).unwrap();
+        for fen in [a.to_fen().replace(" e3 ", " - "), a.to_fen().replace(" 0 1", " 0 2")] {
+            let d = Chess::from_fen(&fen).unwrap();
+            assert_eq!(e.hash(), d.hash());
+            assert_ne!(e.tt_hash(), d.tt_hash());
+        }
+    }
+
+    #[test]
+    fn a6_960_distinct_castling_and_ordinary_king_move() {
+        for fen in ["4k3/8/8/8/8/8/8/5K1R w H - 0 1", "4k3/8/8/8/8/8/8/6KR w H - 0 1"] {
+            let c = Chess::from_fen(fen).unwrap();
+            let legal = c.legal_moves();
+            assert!(legal.iter().any(|m| m.is_castle()));
+            for m in legal {
+                assert_eq!(c.idx_to_move(c.move_to_idx(m)), Some(m));
+            }
+        }
+    }
+
+    #[test]
+    fn a6_checkmate_before_75_and_underpromotions() {
+        let c = Chess::from_fen("7k/8/5KQ1/8/8/8/8/8 w - - 149 75").unwrap();
+        let m = play(&c, "g6g7");
+        assert_eq!(m.half, 150);
+        assert_eq!(m.terminal_status(), TerminalStatus::Checkmate);
+        for fen in ["r1r1k3/1P6/8/8/8/8/8/4K3 w - - 0 1",
+            "4k3/8/8/8/8/8/1p6/R1R1K3 b - - 0 1"] {
+            let c = Chess::from_fen(fen).unwrap();
+            let m: Vec<_> = c.legal_moves().into_iter().filter(|m| m.is_promotion()).collect();
+            assert_eq!(m.len(), 12);
+            for mv in m {
+                assert_eq!(c.idx_to_move(c.move_to_idx(mv)), Some(mv));
+                let next = c.apply_move(mv);
+                assert_eq!(next.hash(), next.compute_hash());
+            }
+        }
     }
 
     // ── Double check ──
@@ -2986,10 +3131,11 @@ mod tests {
     #[test]
     fn test_double_check_only_king_moves() {
         // In double check, only king can move
-        let _c = Chess::from_fen("4k3/8/8/8/1b6/8/2N5/R3K3 b - - 0 1").unwrap();
-        // Actually let me construct a proper double check position.
-        // Black to move, in double check: only king moves allowed.
-        // This is hard to set up without deep analysis. Let's use perft.
+        let c = Chess::from_fen("4r2k/8/8/8/1b6/8/6N1/R3K3 w - - 0 1").unwrap();
+        assert!(c.in_check());
+        let moves = c.legal_moves();
+        assert!(!moves.is_empty());
+        assert!(moves.iter().all(|m| m.from_sq() == E1));
     }
 
     // ── Kiwipete position (famous perft test) ──

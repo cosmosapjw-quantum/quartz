@@ -374,7 +374,7 @@ mod tests {
         let legal=r["legal"].as_array().unwrap();
         let aliases:Vec<_>=legal.iter().filter(|m|m["display"]=="f1g1").collect();
         assert_eq!(aliases.len(),2);assert_ne!(aliases[0]["move_id"],aliases[1]["move_id"]);
-        assert_eq!(aliases[0]["policy_idx"],aliases[1]["policy_idx"]);assert_ne!(aliases[0]["wire"],aliases[1]["wire"]);
+        assert_ne!(aliases[0]["policy_idx"],aliases[1]["policy_idx"]);assert_ne!(aliases[0]["wire"],aliases[1]["wire"]);
         assert!(s.request(&json!({"cmd":"step","session_id":r["session_id"],"state_version":0,"action":{"display":"f1g1"}})).is_err());
         assert_eq!(s.request(&json!({"cmd":"inspect","session_id":r["session_id"]})).unwrap()["history_digest"],r["history_digest"]);
     }
