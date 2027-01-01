@@ -1,0 +1,71 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "origin": {
+    "base": "00237de0c3e155c554a5d9cdf7e913f4d1563ae3",
+    "rules": {
+      "game": "0324cabf8bdbb924274fd9940d7f30b8bb80f040af0f7d8a8d013227f512589c",
+      "games/othello": "0f02b36bbb35f9d68775b1ee5250032c8e5e470cfa2d2d848439f63f24c85dc2",
+      "games/gomoku": "cd60b8dc5980fe25d3607c4e0719f3221a86193f68a0684fa27a9046f3ebb1b3",
+      "mcts/hetero139_hex": "d3c2216584afe36e6def9ea75fb08e866b63949f331457fa6c7e21191c7bd9c2",
+      "mcts/hetero139_gravity": "c704d5c9d2a3cf3bf0b1dbf4986b71c81d45afc7529b3a299ec86b0d27c87e29"
+    },
+    "rand": "6dbf526aa26a31569af594c9d95aae951b5327dfcf23ec23761dc2e3ae2c9a83",
+    "oracle": "e426faa84ea39e6f08ebec50b1cf981db7c4d0a60a1f1d72836d5c1ba2d9325e",
+    "builder": "73e94c140ef3f1752a93fa05330933c2230723d3ae7d6a7e5725968571a3d0e9",
+    "panel": "f44010745d26f0632169d63716393baa32ffa590f8e704bf4232ac44363eabcf",
+    "binary": "d0d55d5fc40c9bf16da82c92d5baadaf8eeab37437bfd1b80cabcf388c8d87d3"
+  },
+  "cases": 1280,
+  "independent": [
+    [
+      "othello6",
+      256,
+      1198
+    ],
+    [
+      "othello8",
+      256,
+      1398
+    ],
+    [
+      "gravity_connect4",
+      256,
+      871
+    ],
+    [
+      "hex5",
+      256,
+      2048
+    ],
+    [
+      "gomoku7",
+      256,
+      2048
+    ]
+  ],
+  "empty": 8,
+  "varying_wdl": {
+    "othello6": 106,
+    "othello8": 92,
+    "gravity_connect4": 57,
+    "hex5": 98,
+    "gomoku7": 4
+  },
+  "player_plus": {
+    "othello6": 254,
+    "othello8": 252,
+    "gravity_connect4": 256,
+    "hex5": 0,
+    "gomoku7": 0
+  },
+  "seeds": {
+    "othello6": 410010,
+    "othello8": 410011,
+    "gravity_connect4": 410012,
+    "hex5": 410013,
+    "gomoku7": 410014
+  },
+  "verifier": "a5d97f86a5bf809ab8d5b537089359b2a30fbfb3d770613564446a0d425e7b4f"
+}
