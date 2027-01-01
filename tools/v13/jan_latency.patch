@@ -1,0 +1,180 @@
+--- a/src/mcts/coevol166.rs
++++ b/src/mcts/coevol166.rs
+@@ -2460,6 +2460,14 @@
+     .expect("non-required evaluator search cannot fail with evaluator_call_failed")
+ }
+
++// The monotonic sample follows t_start. Rounding the absolute deadline
++// into the elapsed-time domain this way can only reduce available work.
++// Retain the requested search budget for reporting and controller scaling.
++#[inline]
++fn jan_simulation_budget_ns(budget_ns: u64, sample_ns: u64, deadline_ns: u64) -> u64 {
++    budget_ns.min(deadline_ns.saturating_sub(sample_ns))
++}
++
+ #[allow(clippy::too_many_arguments)]
+ fn run_coevol_search_ex_vclock_deadline<G: GameState>(
+     root_state: &G,
+@@ -2479,6 +2487,10 @@
+     allow_proof_response: bool,
+ ) -> Result<SearchRunStats166, (&'static str, String)> {
+     let t_start = Instant::now();
++    let deadline_sample = match work_deadline_mono_ns {
++        Some(deadline) if hard_budget && vclock.is_none() => Some((mono_now_ns173(), deadline)),
++        _ => None,
++    };
+     let is_prod = is_prod_ctrl174(ctrl_mode);
+     let root_leg_len = root_state.legal_move_count();
+     if root_leg_len <= 1 {
+@@ -2495,6 +2507,9 @@
+         });
+     }
+     let budget_ns = budget_us.saturating_mul(1000).max(50_000);
++    let simulation_budget_ns = deadline_sample.map_or(budget_ns, |(now, deadline)| {
++        jan_simulation_budget_ns(budget_ns, now, deadline)
++    });
+     let mut proved_choice = None;
+     // Origin173 R04: Game-agnostic O(L) 1-ply immediate-win root shield (zero false positives).
+     if is_prod {
+@@ -2623,6 +2638,7 @@
+         64
+     };
+     let mut prev_snap: Option<RootSnapshot166> = None;
++    let mut carried_snapshot: Option<RootSnapshot166> = None;
+     let mut flips = 0u32;
+     let mut emp_cov = 0.0f32;
+     let mut observer_ns = 0u64;
+@@ -2672,7 +2688,11 @@
+         }
+         let b_t0 = Instant::now();
+         // Run initial block or controller-selected action
+-        let snap_now = snapshot_root(&engine, root_state);
++        // Root mutations are synchronous. A singleton follow-up always
++        // breaks before carrying a snapshot. Recompute on final exit.
++        let snap_now = carried_snapshot
++            .take()
++            .unwrap_or_else(|| snapshot_root(&engine, root_state));
+         let mut observed = false;
+         let is_guarded = vclock.is_none() && hard_budget && ctrl.blocks_done >= 1;
+         let sim_pad = if is_prod && gpu_avail {
+@@ -2786,21 +2806,21 @@
+                 if let Some(ref safe_idxs) = safe_subset {
+                     let (d, n) = run_block_safe173(
+                         &engine, root_state, eval_arc.as_ref(), block_sims, safe_idxs, 1.4,
+-                        t_start, budget_ns, sim_guard, is_guarded,
++                        t_start, simulation_budget_ns, sim_guard, is_guarded,
+                     );
+                     mean_depth = d;
+                     sims_done_this_blk = n;
+                 } else if is_guarded {
+                     let (d, n) = run_block_guarded(
+                         &engine, root_state, eval_arc.as_ref(), block_sims, None,
+-                        t_start, budget_ns, sim_guard,
++                        t_start, simulation_budget_ns, sim_guard,
+                     );
+                     mean_depth = d;
+                     sims_done_this_blk = n;
+                 } else if hard_budget && vclock.is_none() {
+                     let (d, n) = run_block_guarded_min(
+                         &engine, root_state, eval_arc.as_ref(), block_sims, None,
+-                        t_start, budget_ns,
++                        t_start, simulation_budget_ns,
+                         // Keep the existing tactical cap available when admitting
+                         // discretionary simulations in the mandatory first block.
+                         if is_prod { sim_guard.max(TACTICAL_CAP_NS + SIEVE_GUARD_NS) } else { sim_guard },
+@@ -2817,7 +2837,7 @@
+                 if let Some(ref safe_idxs) = safe_subset {
+                     let (d, n) = run_block_safe173(
+                         &engine, root_state, eval_arc.as_ref(), block_sims, safe_idxs, 1.4,
+-                        t_start, budget_ns, sim_guard, is_guarded,
++                        t_start, simulation_budget_ns, sim_guard, is_guarded,
+                     );
+                     mean_depth = d;
+                     sims_done_this_blk = n;
+@@ -2825,7 +2845,7 @@
+                     let targets = (engine.root.read_edges().len() >= 2).then_some([snap_now.best_idx, snap_now.second_idx]);
+                     let (d, n) = run_block_guarded(
+                         &engine, root_state, eval_arc.as_ref(), block_sims, targets,
+-                        t_start, budget_ns, sim_guard,
++                        t_start, simulation_budget_ns, sim_guard,
+                     );
+                     mean_depth = d;
+                     sims_done_this_blk = n;
+@@ -2917,7 +2937,7 @@
+                             && is_guarded
+                             && (t_start.elapsed().as_nanos() as u64)
+                                 .saturating_add(sim_guard)
+-                                >= budget_ns
++                                >= simulation_budget_ns
+                         {
+                             break;
+                         }
+@@ -2934,7 +2954,7 @@
+                 } else if is_guarded {
+                     let (d, n) = run_block_guarded(
+                         &engine, root_state, eval_arc.as_ref(), block_sims / 2, None,
+-                        t_start, budget_ns, sim_guard,
++                        t_start, simulation_budget_ns, sim_guard,
+                     );
+                     mean_depth = d;
+                     sims_done_this_blk = n;
+@@ -3024,7 +3044,7 @@
+                             || !hard_budget
+                             || (t_start.elapsed().as_nanos() as u64)
+                                 .saturating_add(per_sim_ns_est.saturating_add(sim_guard))
+-                                < budget_ns)
++                                < simulation_budget_ns)
+                     {
+                         let mut scratch = super::select::SelectScratch::new(root_state);
+                         let (_, stats) = engine.quartz_snapshot();
+@@ -3036,6 +3056,7 @@
+                 }
+             }
+         }
++        carried_snapshot = Some(snap_after);
+         if ctrl.blocks_done >= max_wall_blocks {
+             break;
+         }
+@@ -5909,6 +5930,42 @@
+     }
+
+     #[test]
++    fn jan_work_deadline_conversion() {
++        assert_eq!(jan_simulation_budget_ns(60, 100, 100), 0);
++        assert_eq!(jan_simulation_budget_ns(60, 100, 90), 0);
++        assert_eq!(jan_simulation_budget_ns(60, 100, 130), 30);
++        assert_eq!(jan_simulation_budget_ns(60, 100, 180), 60);
++        assert_eq!(jan_simulation_budget_ns(60, u64::MAX - 9, u64::MAX), 9);
++    }
++
++    #[test]
++    fn jan_work_deadline_expired_keeps_two_and_virtual_stays_independent() {
++        let g = Gravity::initial();
++        let model = ObserverModel166::stat();
++        let gpu = BatchedGpuEval::new_cpu_only("gravity_connect4", 173);
++        for mode in [ControllerMode166::FixedV5Eb, ControllerMode166::QuartzProd] {
++            let run = |vc, deadline| {
++                let mut state = ObserverState166::new(0, 0, 0, &model);
++                run_coevol_search_ex_vclock_deadline(
++                    &g, 0, 80_000, mode, &model, &mut state, &gpu, 1, 173, false,
++                    true, vc, deadline, false, false,
++                )
++                .unwrap()
++            };
++            let expired = run(None, Some(0));
++            assert_eq!((expired.blocks, expired.sims_total), (1, 2));
++            let vc = VirtualClock174 { step_ns: 500_000, max_blocks: 4 };
++            let prior = run(Some(vc), None);
++            let delayed = run(Some(vc), Some(0));
++            assert_eq!((prior.blocks, prior.sims_total), (4, 64));
++            assert_eq!(delayed.sims_total, prior.sims_total);
++            assert_eq!(delayed.chosen_idx, prior.chosen_idx);
++            assert_eq!(delayed.visit_probs, prior.visit_probs);
++            assert_eq!(delayed.root_value, prior.root_value);
++        }
++    }
++
++    #[test]
+     fn proof_scope_and_absolute_work_deadline() {
+         let g = Gomoku15::from_opening_moves(GomokuVariant::Freestyle, &[109, 110, 0, 111, 2, 112, 4, 113]).unwrap();
+         let expired = TacticalClock {
