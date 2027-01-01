@@ -1,0 +1,77 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "source": "43f033eb6d9c0ad3589158bd29ed2f5bb337fcae408fa6e56d8193947f9c8672",
+  "global_release": false,
+  "workflow_unchanged": true,
+  "workflow": "a70342356b304c794d38fa11d4522592bc454c1554743638f649179f0d7bca24",
+  "tree": "551c3ac29df5e62f200fcb904291a69cbbc8299b",
+  "commit": "da2c5216e8851b978be465f23ce7a6a402ecea50",
+  "bundle": "b0eb7e44203394dd16b6da19e887a56c9d5726c9de55890a070b61940c413734",
+  "original_log": "7c79156966f6482e64ae845f0506e3024a618c440bfc3d55fef676b8026e5997",
+  "previous_failures": 12,
+  "assets": {
+    "executable": "718214d0ec5c37f7ef096e78c397ea3b7a67caaffd39948ffd6887d530ecf6ed",
+    "observer": "e54e21de81ee5abac502d0161ba29accf8c0780dbc83315a7431168f2d025dff",
+    "autosim": "660034ecadfb944d8a1180995edd0fb45aa8963984d928d881151ec3bdefbc60",
+    "rejection": {
+      "scale": 0.8508006456009383,
+      "baseline_mae_us": 84.36,
+      "trial_mae_us": 105.0269056217339,
+      "train": 18,
+      "val": 9,
+      "test_used": 0
+    }
+  },
+  "shallow": {
+    "depth_one": true,
+    "anchor": "7f332d60f7152548717a671cbda690697e06a040",
+    "reachable": false,
+    "archive_counts": {
+      "unavailable": 21
+    },
+    "receipt_commits": [
+      "08ad9dec17976eead7b1b80260d29738bca55e93"
+    ],
+    "resolved": 0
+  },
+  "complete": {
+    "depth_one": false,
+    "anchor": "7f332d60f7152548717a671cbda690697e06a040",
+    "reachable": true,
+    "archive_counts": {
+      "equal": 21
+    },
+    "receipt_commits": [
+      "08ad9dec17976eead7b1b80260d29738bca55e93"
+    ],
+    "resolved": 1
+  },
+  "negative": {
+    "cases": [
+      "tests/test_evidence_receipt.py::test_committed_evidence_receipts_are_valid",
+      "tests/test_idea_foundry_preflight_matrix.py::test_release_preflight_inventory_and_import_receipt_are_complete"
+    ],
+    "log": "d82e88e8bb6512667ce1d65ceb75d931d044d091a8ee17f6c952aa3169bc751c",
+    "exit_code": 1
+  },
+  "verified": {
+    "cases": [
+      "tests/test_evidence_receipt.py::test_committed_evidence_receipts_are_valid",
+      "tests/test_idea_foundry_contracts_v2.py::test_axis_gate_cli_writes_validated_artifact_trio",
+      "tests/test_idea_foundry_preflight_matrix.py::test_release_preflight_inventory_and_import_receipt_are_complete",
+      "tests/test_origin174_dispatch.py::test_c03_all_9_lanes_dispatch_to_shared_coevol_and_cardinality_fpu",
+      "tests/test_origin174_dispatch.py::test_c03_require_evaluator_rejects_unattached_prod_no_silent_fallback",
+      "tests/test_origin174_dispatch.py::test_c03_configure_prod_loads_real_observer_and_rapfi_digests",
+      "tests/test_origin174_parity.py::test_c04_cpu_virtual_clock_parity_across_all_9_lanes_and_warm_tt",
+      "tests/test_origin174_parity.py::test_c04_tt_rollback_and_4mib_cap_eviction_and_baseline_isolation",
+      "tests/test_origin174_server.py::test_c02_probe_server_40_green",
+      "tests/test_origin174_server.py::test_c02_all_9_lanes_rfc8259_whitespace_and_key_reordering",
+      "tests/test_origin174_server.py::test_c02_malformed_inputs_rejected_and_server_recovers",
+      "tests/test_v13_red_repro.py::test_c01_autosim_08508_failure_detected"
+    ],
+    "log": "dedaa4f5b9e93b4d40fcbe361718bcb483ba9e3a12ec222a3300b21a0e341c1d",
+    "exit_code": 0
+  }
+}
