@@ -1,0 +1,11 @@
+--- a/src/mcts/coevol166.rs
++++ b/src/mcts/coevol166.rs
+@@ -2733 +2733,7 @@
+-                if rem_ns <= min_guard {
++                // One frozen fit to the synchronous cost of releasing the tree.
++                // No change to required work, server reserve or virtual decisions.
++                let next_visits = u64::from(engine.root.n_total.load(Ordering::Relaxed))
++                    .saturating_add(u64::from(block_sims));
++                let per_visit = 0_u64.saturating_add(5_u64.saturating_mul(root_leg_len as u64));
++                let estimated_drop = 290222_u64.saturating_add(next_visits.saturating_mul(per_visit));
++                if rem_ns <= min_guard.saturating_add(estimated_drop) {

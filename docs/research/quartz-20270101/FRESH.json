@@ -1,0 +1,166 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "stage": "Jan-fresh",
+  "source": "97f8dbf097422e69f3152e887cd1f77b010b6c200a9905370da20fe2c57ff5ce",
+  "binaries": [
+    "d46b52639f6ecc89b15cd12a8c7c4fe599c6c06ca5ede8a8d7bab4522a73b2b1",
+    "57daf99335dc42e86327f15f43ee6182bbfbc243d22c37dfcdecacabcd654799"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070 Ti",
+  "reference": "81b56112767bb2b15ea7f7a1c64a6676586d10a0d7ed96f2bf1e564e757495d6",
+  "distinct": 68,
+  "joined": "75cdb23cc65570af8f381cdf99ac387ac53e8d381452accc216a7d502355208e",
+  "requests": 2304,
+  "overlap": 13,
+  "new_histories": 55,
+  "changed_in_adjacent_pairs": 75,
+  "events": [
+    {
+      "model": "Combo171",
+      "arm": "fixed",
+      "lane": "gomoku7",
+      "version": "before",
+      "traced": true,
+      "rtt_ns": 8128957,
+      "server": 7.882681,
+      "search": 6.539868
+    },
+    {
+      "model": "Combo171",
+      "arm": "fixed",
+      "lane": "gomoku7",
+      "version": "before",
+      "traced": false,
+      "rtt_ns": 8216942,
+      "server": 8.023969,
+      "search": 6.477741
+    },
+    {
+      "model": "Gen2-174",
+      "arm": "fixed",
+      "lane": "gomoku7",
+      "version": "before",
+      "traced": false,
+      "rtt_ns": 8100201,
+      "server": 7.963323,
+      "search": 6.522074
+    },
+    {
+      "model": "Gen2-174",
+      "arm": "fixed",
+      "lane": "gomoku7",
+      "version": "after",
+      "traced": true,
+      "rtt_ns": 8002026,
+      "server": 7.854578,
+      "search": 6.513929
+    },
+    {
+      "model": "Gen2-174",
+      "arm": "fixed",
+      "lane": "gomoku7",
+      "version": "before",
+      "traced": false,
+      "rtt_ns": 8340254,
+      "server": 8.180794,
+      "search": 6.543685
+    },
+    {
+      "model": "Gen2-174",
+      "arm": "fixed",
+      "lane": "go9_cn",
+      "version": "after",
+      "traced": false,
+      "rtt_ns": 8232130,
+      "server": 8.165185,
+      "search": 7.922046
+    }
+  ],
+  "cells": {
+    "before_quartz_prod": {
+      "untraced_n": 288,
+      "untraced_late": 0,
+      "new_n": 448,
+      "new_late": 0
+    },
+    "after_quartz_prod": {
+      "untraced_n": 288,
+      "untraced_late": 0,
+      "new_n": 448,
+      "new_late": 0
+    },
+    "before_fixed": {
+      "untraced_n": 288,
+      "untraced_late": 3,
+      "new_n": 448,
+      "new_late": 4
+    },
+    "after_fixed": {
+      "untraced_n": 288,
+      "untraced_late": 1,
+      "new_n": 448,
+      "new_late": 2
+    }
+  },
+  "patch": "30f3239d549e98af496a7238c7eb106077e4c98930583ee31e7a3a41114b899f",
+  "breakdown": {
+    "before_quartz_prod": {
+      "rtt": {
+        "n": 576,
+        "median": 6735682.5,
+        "p95": 7347262,
+        "maximum": 7871760
+      },
+      "over": 0,
+      "server_over": 0,
+      "search_over": 0,
+      "sims": 630268,
+      "blocks": 39498,
+      "gpu_blocks": 672
+    },
+    "before_fixed": {
+      "rtt": {
+        "n": 576,
+        "median": 6785315.5,
+        "p95": 7423545,
+        "maximum": 8340254
+      },
+      "over": 4,
+      "server_over": 2,
+      "search_over": 0,
+      "sims": 368513,
+      "blocks": 23109,
+      "gpu_blocks": 576
+    },
+    "after_quartz_prod": {
+      "rtt": {
+        "n": 576,
+        "median": 6442063.0,
+        "p95": 7073925,
+        "maximum": 7686812
+      },
+      "over": 0,
+      "server_over": 0,
+      "search_over": 0,
+      "sims": 601796,
+      "blocks": 37628,
+      "gpu_blocks": 664
+    },
+    "after_fixed": {
+      "rtt": {
+        "n": 576,
+        "median": 6492358.0,
+        "p95": 7172391,
+        "maximum": 8232130
+      },
+      "over": 2,
+      "server_over": 1,
+      "search_over": 0,
+      "sims": 355520,
+      "blocks": 22233,
+      "gpu_blocks": 576
+    }
+  }
+}
