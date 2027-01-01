@@ -1,0 +1,13 @@
+--- a/src/mcts/coevol166.rs
++++ b/src/mcts/coevol166.rs
+@@ -2670,0 +2671,6 @@
++                    // Midgame refreshes can use fewer than sixteen visits.
++                    // Only the predeclared 48-visit prefix may consume a right.
++                    if engine.root.n_total.load(Ordering::Relaxed) != 48 {
++                        early_stopped = true;
++                        break;
++                    }
+@@ -3118 +3124,2 @@
+-            || engine.root.n_total.load(Ordering::Relaxed) != if resume { 160 } else { 48 }
++            || (!resume && engine.root.n_total.load(Ordering::Relaxed) != 48)
++            || (resume && engine.root.n_total.load(Ordering::Relaxed) <= 48)
