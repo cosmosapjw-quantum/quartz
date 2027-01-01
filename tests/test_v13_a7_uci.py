@@ -228,3 +228,65 @@ def test_native_long_history():
             a6_play.c.legal(b, table, state["legal"])
             assert a6_play.c.outcome(b, state) is None
             assert table == {index(m): m.uci() for m in b.legal_moves}
+
+
+def test_forfeit_requires_material_or_legal_line():
+    from tools.v13.a7_clock import adjudicate
+
+    b = chess.Board()
+    assert adjudicate(b, 1, 0) == "IN_TIME"
+    assert adjudicate(b, 1, 1) == "FLAG_NEEDS_ARBITER"
+    assert adjudicate(b, 1, 1, "f2f3 e7e5 g2g4 d8h4".split()) == "FLAG_LOSS"
+    with pytest.raises(ValueError):
+        adjudicate(b, 1, 1, ["e2e4"])
+    b = chess.Board("4k3/8/8/8/8/8/R7/4K3 w - - 0 1")
+    assert adjudicate(b, 1, 1) == "FLAG_DRAW"
+    assert (
+        adjudicate(u.position("startpos moves f2f3 e7e5 g2g4 d8h4".split()), 1, 1)
+        == "CHECKMATE"
+    )
+
+
+def test_subprocess_transcript():
+    from tools.v13.a7_clock import run
+
+    report = run()
+    assert report["backend"] == "mock"
+    assert len(report["rows"]) == 8
+    assert not any(r["backend_reply"] or r["searched"] for r in report["rows"])
+    assert report["rows"][-1]["clock_result"] == "FLAG_LOSS"
+    assert report["rows"][-2]["emergency"]
+
+
+def test_fallback_watchdog_intercepts_stalled_worker():
+    e = Engine()
+    done = Event()
+
+    class Output(StringIO):
+        def flush(self):
+            if "bestmove" in self.getvalue():
+                done.set()
+
+    out = Output()
+
+    def feed():
+        yield "isready"
+        yield "position startpos"
+        yield "go movetime 150"
+        assert e.started.wait(2)
+        assert done.wait(2)
+        e.release.set()
+        yield "stop"
+
+    u.serve(feed(), out, lambda: e)
+    assert out.getvalue().count("bestmove") == 1
+    assert "emergency" in out.getvalue() and "watchdog" in out.getvalue()
+
+
+def test_bad_search_retires_engine():
+    e = Engine()
+    e.search = lambda *_: ("a1h8", "invalid")
+    out = StringIO()
+    with pytest.raises(RuntimeError, match="retired"):
+        u.serve(["position startpos", "go"], out, lambda: e)
+    assert "fatal" in out.getvalue() and out.getvalue().count("bestmove 0000") == 1
