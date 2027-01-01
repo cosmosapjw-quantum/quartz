@@ -79,6 +79,8 @@ def read(p):
 
 
 def bindings():
+    from .a6_migration import binding
+
     paths = [
         PLAN / "PLAN_KO.md",
         *DOC.iterdir(),
@@ -97,7 +99,8 @@ def bindings():
             and path.resolve().is_relative_to(ROOT),
             "binding",
         )
-        out[str(path.relative_to(ROOT))] = digest(path)
+        name, pin = binding(path)
+        out[name] = pin
     return out
 
 

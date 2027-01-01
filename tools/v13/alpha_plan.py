@@ -61,6 +61,8 @@ FUTURE = [
 
 
 def bindings():
+    from .a6_migration import binding
+
     paths = [
         PLAN / "PLAN_KO.md",
         *DOC.iterdir(),
@@ -79,7 +81,8 @@ def bindings():
             p.is_file() and not p.is_symlink() and p.resolve().is_relative_to(ROOT),
             "binding",
         )
-        out[str(p.relative_to(ROOT))] = digest(p)
+        name, pin = binding(p)
+        out[name] = pin
     return out
 
 

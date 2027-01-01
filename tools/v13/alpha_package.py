@@ -62,9 +62,12 @@ def code():
         for x in (BASE / "src").rglob("*")
         if x.is_file() and (x.suffix in (".rs", ".md") or x.parent.name == "alpha2")
     )
-    return {str(p.relative_to(BASE)): p for p in paths} | {
-        "README.md": BASE / "prototype/engine/README.md"
-    }
+    from .a6_migration import package_sources
+
+    return package_sources(
+        {str(p.relative_to(BASE)): p for p in paths}
+        | {"README.md": BASE / "prototype/engine/README.md"}
+    )
 
 
 def sha(b):

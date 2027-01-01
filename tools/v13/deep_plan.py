@@ -7,6 +7,7 @@ from . import dev_production as prior
 from .deep_capture import OUT
 from .dev_replay import DEV, require, digest
 from . import recovery
+from .a6_migration import historical_path
 
 PLAN = prior.PLAN.with_name("quartz-v1.3-production-clipr-20261230")
 PIN = "c26c09d06b0843a7896ddc373a3689be8d65dfee45424f34df2605449b9a9c0f"
@@ -109,7 +110,10 @@ def check(r):
         f["before"] == b["sources"]
         and f["p0b"] == digest(OUT / "p0b.json")
         and f["runs"]["release"]["binary"] == PROOF
-        and all(digest(OUT.parents[2] / k) == x for k, x in f["after"].items()),
+        and all(
+            digest(historical_path(OUT.parents[2] / k)) == x
+            for k, x in f["after"].items()
+        ),
         "candidate",
     )
     for mode in ("debug", "release"):
@@ -285,7 +289,7 @@ def load():
             path.is_relative_to(root)
             and ".." not in path.parts
             and not path.is_symlink()
-            and digest(path) == h,
+            and digest(historical_path(path)) == h,
             name,
         )
         if path.parent == OUT and path.suffix == ".json":

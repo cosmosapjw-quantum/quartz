@@ -1,5 +1,6 @@
 import json
 from tools.v13.deep_cert import ROOT, panel, d
+from tools.v13.a6_migration import historical_path
 
 
 def test_persistent_wins_audit_is_bound_to_the_candidate():
@@ -28,7 +29,7 @@ def test_persistent_wins_audit_is_bound_to_the_candidate():
         src for src, h in report["after"].items() if report["before"][src] != h
     } == {"src/mcts/coevol166.rs", "src/mcts_server.rs"}
     for src, h in report["after"].items():
-        assert d.digest(ROOT / src) == h
+        assert d.digest(historical_path(ROOT / src)) == h
     for mode in ("debug", "release"):
         z = r["modes"][mode]
         for key in ("proof", "legacy"):

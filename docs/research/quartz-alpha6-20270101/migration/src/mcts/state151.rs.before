@@ -1,0 +1,407 @@
+//! Origin151: typed, history-owned native state and explicit computation receipts.
+//! Reuses existing game rules, SmallNet and MCTS. No board-only state replacement.
+use crate::game::{GameState, Evaluator};
+use crate::games::{TicTacToe, Gomoku, Gomoku15, Go, Chess};
+use crate::games::go::GoRuleset;
+use crate::games::gomoku15::GomokuVariant;
+use super::{MctsConfig, MctsEngine};
+use super::search::FixedIterations;
+use super::meta::{MetaConfig, CertKind};
+use super::parallel::VlMode;
+use serde_json::{json, Value};
+use std::{collections::HashMap, io::{self, BufRead, Write}, sync::Arc,
+    sync::atomic::Ordering, time::Instant};
+#[path="hetero139_gravity.rs"] mod gravity;
+#[path="hetero139_hex.rs"] mod hex;
+#[path="hetero139_nn.rs"] mod nn;
+use gravity::Gravity;
+use hex::Hex;
+
+const SCHEMA: &str = "quartz_state151_v1";
+pub(crate) const LANES: &[&str] = &["tictactoe","gomoku7","gomoku9","gomoku15_free",
+ "gomoku15_std","gomoku15_omok","gomoku15_renju","gomoku15_caro","rapfi15",
+ "chess","chess960","go5_cn","go9_cn","go9_jp","go9_kr","go13_cn","go13_jp",
+ "go13_kr","go19_cn","go19_jp","go19_kr","gravity_connect4","hex5"];
+
+fn cpu_ns() -> u64 {
+    let mut t = libc::timespec { tv_sec:0, tv_nsec:0 };
+    let ok = unsafe { libc::clock_gettime(libc::CLOCK_PROCESS_CPUTIME_ID, &mut t) };
+    assert_eq!(ok,0,"CLOCK_PROCESS_CPUTIME_ID unavailable");
+    (t.tv_sec as u64)*1_000_000_000 + t.tv_nsec as u64
+}
+fn digest(bytes: &[u8]) -> String {
+    let mut h=0xcbf29ce484222325u64;
+    for &b in bytes { h ^= b as u64; h=h.wrapping_mul(0x100000001b3); }
+    format!("{h:016x}")
+}
+fn get_u64(v:&Value,k:&str) -> Result<u64,String> {
+    v.get(k).and_then(Value::as_u64).ok_or_else(||format!("{k} must be an unsigned integer"))
+}
+fn plain_meta<G:GameState>(s:&G)->Value {
+    json!({"board_record":s.board_state_record(),"board_record_kind":"GameState::board_state_record"})
+}
+fn plain_wire<G:GameState>(_:&G,m:G::Move)->String {format!("{m:?}")}
+
+struct Session<G:GameState> {
+    state:G, lane:String, config:Value, history:Vec<G::Move>, version:u64,
+    describe:fn(&G)->Value, wire:fn(&G,G::Move)->String,
+}
+trait StateApi: Send {
+    fn inspect(&self,features:bool)->Value;
+    fn step(&mut self,v:&Value)->Result<Value,String>;
+    fn search(&self,v:&Value)->Result<Value,String>;
+    fn certify(&self,v:&Value)->Result<Value,String>;
+}
+impl<G:GameState> Session<G> where usize:From<G::Move> {
+    fn descriptor(&self,m:G::Move)->Value {
+        json!({"move_id":usize::from(m),"policy_idx":self.state.move_to_idx(m),
+            "display":format!("{m:?}"),"wire":(self.wire)(&self.state,m)})
+    }
+    fn resolve(&self,token:&Value)->Result<G::Move,String> {
+        if self.state.is_terminal(){return Err("TERMINAL_STATE: no further action is legal".into());}
+        let moves=self.state.legal_moves();
+        let found:Vec<_>=moves.into_iter().filter(|&m|{
+            if let Some(id)=token.as_u64(){return usize::from(m) as u64==id;}
+            if let Some(text)=token.as_str(){return format!("{m:?}")==text;}
+            let Some(obj)=token.as_object() else{return false};
+            if !["move_id","policy_idx","display","wire"].iter().any(|k|obj.contains_key(*k)){return false;}
+            obj.get("move_id").map_or(true,|v|v.as_u64()==Some(usize::from(m) as u64))
+            && obj.get("policy_idx").map_or(true,|v|v.as_u64()==Some(self.state.move_to_idx(m) as u64))
+            && obj.get("display").map_or(true,|v|v.as_str()==Some(format!("{m:?}").as_str()))
+            && obj.get("wire").map_or(true,|v|v.as_str()==Some((self.wire)(&self.state,m).as_str()))
+        }).collect();
+        match found.as_slice() {
+            [m]=>Ok(*m),
+            []=>Err(format!("ILLEGAL_ACTION: {token}")),
+            _=>Err(format!("AMBIGUOUS_ACTION: {token}; {} typed matches",found.len()))
+        }
+    }
+    fn apply(&mut self,t:&Value)->Result<(),String> {
+        let m=self.resolve(t)?;
+        let next=self.state.apply_move(m); // assign only after validation + complete transition
+        self.state=next;self.history.push(m);self.version+=1;Ok(())
+    }
+    fn check_version(&self,v:&Value)->Result<(),String>{
+        let expected=get_u64(v,"state_version")?;
+        if expected!=self.version {Err(format!("STALE_STATE_VERSION: expected {}, got {expected}",self.version))}
+        else {Ok(())}
+    }
+    fn receipt(&self,features:bool)->Value {
+        let terminal=self.state.is_terminal();
+        let cp=self.state.current_player();
+        let oc=if terminal{Some(self.state.outcome())}else{None};
+        let ids:Vec<usize>=self.history.iter().copied().map(usize::from).collect();
+        let transcript=json!({"config":self.config,"typed_history":ids});
+        let mut r=json!({"schema":SCHEMA,"lane":self.lane,"config":self.config,
+          "state_version":self.version,"history":ids,"history_debug":self.history.iter().map(|m|format!("{m:?}")).collect::<Vec<_>>(),
+          "history_digest":digest(&serde_json::to_vec(&transcript).unwrap()),
+          "history_digest_kind":"fnv1a64_noncryptographic_transcript_index",
+          "native_hash":format!("{:016x}",self.state.hash()),"tt_hash":format!("{:016x}",self.state.tt_hash()),
+          "encoder_revision":self.state.eval_encoder_revision(),"terminal":terminal,
+          "current_player":cp,"outcome_current":oc,"outcome_first":oc.map(|x|x*f32::from(cp)),
+          "player_plus_one":if self.lane.starts_with("chess"){"white"}else{"black_or_X"},
+          "outcome_black":oc.map(|x|x*f32::from(cp)*if self.lane.starts_with("chess"){-1.0}else{1.0}),
+          "outcome_provenance":"native_GameState_rules_not_external_adjudication",
+          "legal":if terminal{Vec::new()}else{self.state.legal_moves().into_iter().map(|m|self.descriptor(m)).collect()},
+          "metadata":(self.describe)(&self.state),"evaluator_calls":0});
+        if features {
+            let planes=self.state.encode_planes();
+            let bytes:Vec<u8>=planes.iter().flat_map(|x|x.to_le_bytes()).collect();
+            r["raw_planes"]=json!(planes);r["x256"]=json!(nn::features(&self.state));
+            r["feature_digest"]=json!(digest(&bytes));
+        }
+        r
+    }
+}
+fn prove<G:GameState>(s:&G,depth:u32,left:&mut u64,used:&mut u64)->Option<f32>{
+    if s.is_terminal(){return Some(s.outcome());}
+    if depth==0 || *left==0 {return None}
+    *left-=1;*used+=1;
+    let legal=s.legal_moves();
+    if legal.is_empty(){return None;}
+    let mut best=-1f32;let mut all=true;
+    for m in legal {
+        let n=s.apply_move(m);
+        let v=prove(&n,depth-1,left,used).map(|v|v*f32::from(n.current_player()*s.current_player()));
+        match v {Some(v)=>{best=best.max(v);if best==1.0{return Some(1.0)}},None=>all=false}
+    }
+    if all{Some(best)}else{None}
+}
+impl<G:GameState> StateApi for Session<G> where usize:From<G::Move> {
+    fn inspect(&self,features:bool)->Value {self.receipt(features)}
+    fn step(&mut self,v:&Value)->Result<Value,String>{
+        self.check_version(v)?;
+        let token=v.get("action").or_else(||v.get("move_id")).ok_or("move_id or typed action required")?;
+        self.apply(token)?;
+        Ok(self.receipt(v["include_features"].as_bool().unwrap_or(false)))
+    }
+    fn certify(&self,v:&Value)->Result<Value,String>{
+        self.check_version(v)?;
+        let depth=v.get("max_depth").and_then(Value::as_u64).unwrap_or(1);
+        let cap=v.get("node_cap").and_then(Value::as_u64).unwrap_or(10000);
+        if depth>4 || cap>1_000_000 {return Err("proof bounds exceed max_depth4/node_cap1000000".into());}
+        let mut left=cap;let mut nodes=0u64;
+        let legal=if self.state.is_terminal(){vec![]}else{self.state.legal_moves()};
+        let next:Vec<G>=legal.iter().map(|&m|self.state.apply_move(m)).collect();
+        // Read every immediate terminal before spending the bounded deeper proof budget.
+        let mut child:Vec<Option<f32>>=next.iter().map(|n|if n.is_terminal(){Some(n.outcome()*f32::from(n.current_player()*self.state.current_player()))}else{None}).collect();
+        for(i,n)in next.iter().enumerate(){
+            if child[i].is_none() && depth>1 {
+                child[i]=prove(n,depth as u32-1,&mut left,&mut nodes)
+                    .map(|x|x*f32::from(n.current_player()*self.state.current_player()));
+            }
+        }
+        let value=if self.state.is_terminal(){Some(self.state.outcome())}
+            else if child.iter().any(|x|*x==Some(1.0)){Some(1.0)}
+            else if !child.is_empty() && child.iter().all(Option::is_some){
+                child.iter().flatten().copied().reduce(f32::max)
+            } else {None};
+        let support:Vec<bool>=child.iter().map(|x|value.is_some() && *x==value).collect();
+        let old_diff:Vec<_>=next.iter().enumerate().filter(|(_,n)|n.is_terminal() && n.outcome()!=0.0
+            && n.outcome()*f32::from(n.current_player()*self.state.current_player())<0.0)
+            .map(|(i,_)|self.descriptor(legal[i])).collect();
+        let mut r=self.receipt(v["include_features"].as_bool().unwrap_or(false));
+        r["proof"]=json!({"method":"bounded_native_minimax","value_exact":value,"child_exact":child,
+            "support":support,"max_depth":depth,"node_cap":cap,"nodes":nodes,
+            "complete":value.is_some(),"all_children_known":child.iter().all(Option::is_some),
+            "budget_exhausted":left==0,"legacy_default_false_winning_moves":old_diff,
+            "value_perspective":"current_player_at_queried_state",
+            "child_value_perspective":"current_player_at_queried_state",
+            "native_rules_only":true,"evaluator_calls":0});
+        Ok(r)
+    }
+    fn search(&self,v:&Value)->Result<Value,String>{
+        self.check_version(v)?;
+        let t=Instant::now();let c=cpu_ns();
+        let arm=v.get("arm").and_then(Value::as_str).unwrap_or("baseline");
+        let semantics=match arm {
+            "baseline"|"baseline_PUCT"=>"baseline_PUCT",
+            "candidate"|"full_meta23_transfer"=>"full_meta23_transfer",
+            "generic_meta23"=>"generic_meta23",
+            _=>return Err(format!("unknown search arm {arm}"))
+        };
+        if self.state.is_terminal(){
+            let mut r=self.receipt(false);
+            r["search"]=json!({"arm":arm,"arm_semantics":semantics,"chosen":null,"policy":[],
+                "evaluator_calls":0,"root_visits":0,"iterations":0,"certificate":null,
+                "root_certificate_checked":false,"root_certificate_probes":0,
+                "model_load_policy":"skipped_terminal","model_load_cpu_ns":0,"model_load_wall_ns":0,
+                "process_cpu_ns":cpu_ns()-c,"wall_ns":t.elapsed().as_nanos() as u64,
+                "stop_reason":"native_terminal"});
+            return Ok(r)
+        }
+        let cap=get_u64(v,"iters")?;
+        if cap==0 || cap>1_000_000 {return Err("iters must be1..1000000".into());}
+        let seed=v.get("seed").and_then(Value::as_u64).unwrap_or(151);
+        let model=v.get("model_path").and_then(Value::as_str).ok_or("model_path required")?;
+        let mt=Instant::now();let mc=cpu_ns();
+        let bytes=std::fs::read(model).map_err(|e|format!("model read: {e}"))?;
+        if bytes.len()<20 || &bytes[..8]!=b"QZ139MLP" {return Err("invalid QZ139MLP model header".into());}
+        let net=nn::SmallNet::load(std::path::Path::new(model),self.state.num_actions());
+        let model_cpu=cpu_ns()-mc;let model_wall=mt.elapsed().as_nanos() as u64;
+        let mut cfg=MctsConfig::evaluation(2.0).with_seed(seed);
+        cfg.vl_mode=VlMode::Disabled;
+        if semantics!="baseline_PUCT"{cfg.meta=Some(MetaConfig::from_flags(23,1.0,0));}
+        let cert_t=Instant::now();let cert_c=cpu_ns();
+        let checked=semantics=="full_meta23_transfer";
+        let (cert,cert_probes)=if checked{super::policy::tactical::tactical_certificate_counted(&self.state,true)}else{(None,0)};
+        let cert_cpu=cpu_ns()-cert_c;let cert_wall=cert_t.elapsed().as_nanos() as u64;
+        let mut r=self.receipt(false);
+        let mut details;
+        if let Some(cert)=cert {
+            let chosen=self.descriptor(cert.mv);
+            let exact=match cert.kind {CertKind::Win|CertKind::Win3=>Some(1.0),CertKind::Lost=>Some(-1.0),CertKind::Block=>None};
+            details=json!({"arm":arm,"arm_semantics":semantics,"chosen":chosen,
+              "policy":[{"move_id":usize::from(cert.mv),"policy_idx":self.state.move_to_idx(cert.mv),"prob":1.0}],
+              "evaluator_calls":0,"root_visits":0,"iterations":0,"root_certificate_checked":true,
+              "root_certificate_probes":cert.probes,
+              "certificate":{"kind":cert.kind.as_str(),"move":chosen,"probes":cert.probes,"safe_moves":cert.safe,
+                  "value_exact":exact,"value_perspective":"current_player","source":"native_rules_corrected_mover_perspective"},
+              "stop_reason":format!("root_certificate_{}",cert.kind.as_str())});
+        } else {
+            let eval:Arc<dyn Evaluator<G>>=Arc::new(net);
+            let engine=MctsEngine::new(self.state.clone(),eval,cfg);
+            let stats=engine.run(&mut FixedIterations::new(cap as u32));
+            let best=engine.best_move().ok_or("nonterminal search has no typed best move")?;
+            if !self.state.legal_moves().contains(&best){return Err("MCTS returned illegal typed move".into());}
+            let policy:Vec<_>=engine.pi_target(1.0).into_iter().map(|(m,p)|json!({
+                "move_id":usize::from(m),"policy_idx":self.state.move_to_idx(m),"prob":p})).collect();
+            let locks=engine.meta_tel.snapshot();
+            details=json!({"arm":arm,"arm_semantics":semantics,"chosen":self.descriptor(best),
+              "policy":policy,"evaluator_calls":engine.evaluator_call_count(),
+              "root_visits":engine.root.n_total.load(Ordering::Relaxed),"iterations":stats.iterations,
+              "root_value":engine.root.mean_q(),"root_value_semantics":"root_mean_backed_up_return",
+              "root_certificate_checked":checked,
+              "root_certificate_probes":cert_probes,"certificate":null,
+              "stop_reason":format!("{:?}",stats.stop_reason),
+              "meta_lock":{"first_exact":locks.0,"first_relaxed":locks.1,"stopped":locks.2}});
+        }
+        details["requested_iters"]=json!(cap);details["seed"]=json!(seed);
+        details["config"]=json!({"c_puct":2.0,"n_threads":1,"halt":"fixed_cap",
+            "vl_mode":"off","root_forced_win":true,"meta_flags":if semantics=="baseline_PUCT"{0}else{23},
+            "strict_lock_kappa":1.0,"quartz_shaping":false,"root_precheck":checked,
+            "historical_NN7_A1_identity":false});
+        details["model_path"]=json!(model);
+        details["model_bytes"]=json!(bytes.len());
+        details["model_digest"]=json!(digest(&bytes));
+        details["model_load_policy"]=json!("per_search");
+        details["model_load_cpu_ns"]=json!(model_cpu);details["model_load_wall_ns"]=json!(model_wall);
+        details["certificate_process_cpu_ns"]=json!(cert_cpu);details["certificate_wall_ns"]=json!(cert_wall);
+        details["process_cpu_ns"]=json!(cpu_ns()-c);details["wall_ns"]=json!(t.elapsed().as_nanos() as u64);
+        r["search"]=details;Ok(r)
+    }
+}
+fn boxed<G:GameState>(lane:&str,state:G,config:Value,v:&Value,
+    describe:fn(&G)->Value,wire:fn(&G,G::Move)->String)->Result<Box<dyn StateApi>,String>
+where usize:From<G::Move>{
+    let mut s=Session{state,lane:lane.into(),config,history:vec![],version:0,describe,wire};
+    if let Some(history)=v.get("history"){
+        let history=history.as_array().ok_or("history must be array")?;
+        if history.len()>4096{return Err("history exceeds4096moves".into());}
+        for (i,m) in history.iter().enumerate(){s.apply(m).map_err(|e|format!("history ply{i}: {e}"))?;}
+    }
+    Ok(Box::new(s))
+}
+fn new_session(v:&Value)->Result<Box<dyn StateApi>,String>{
+    let lane=v.get("lane").and_then(Value::as_str).ok_or("lane required")?;
+    if !LANES.contains(&lane){return Err(format!("unknown lane {lane}"));}
+    let initial=v.get("initial_options").cloned().unwrap_or(json!({}));
+    let mut cfg=json!({"lane":lane,"origin":"native_initial","initial_options":initial});
+    match lane {
+      "tictactoe"=>boxed(lane,TicTacToe::initial(),cfg,v,plain_meta,plain_wire),
+      "gomoku7"=>{cfg["win_length"]=json!(4);boxed(lane,Gomoku::new_with_win(7,4),cfg,v,plain_meta,plain_wire)},
+      "gomoku9"=>{cfg["win_length"]=json!(5);boxed(lane,Gomoku::new(9),cfg,v,plain_meta,plain_wire)},
+      "gravity_connect4"=>{cfg["geometry"]=json!([7,6]);boxed(lane,Gravity::initial(),cfg,v,plain_meta,plain_wire)},
+      "hex5"=>{cfg["size"]=json!(5);cfg["swap"]=json!(false);boxed(lane,Hex::initial(),cfg,v,plain_meta,plain_wire)},
+      "chess"|"chess960"=>{
+        let index=initial.get("chess960_index").and_then(Value::as_u64).unwrap_or(137);
+        if index>959{return Err("chess960_index exceeds959".into());}
+        let state=if let Some(fen)=initial.get("fen").and_then(Value::as_str){
+            cfg["origin"]=json!("explicit_FEN_snapshot_history_starts_here");
+            Chess::from_fen(fen).map_err(str::to_owned)?
+        } else if lane=="chess960"{Chess::from_960(index as u16)}else{Chess::standard()};
+        cfg["chess960_index"]=if lane=="chess960"{json!(index)}else{Value::Null};
+        boxed(lane,state,cfg,v,|s|json!({"fen":s.to_fen(),"history_hashes":s.history_hashes(),"scoring":"native_chess_terminal"}),
+            |s,m|s.state151_wire_move(m))
+      },
+      n if n.starts_with("go") && !n.starts_with("gomoku")=>{
+        let (sz,rule)=n[2..].split_once('_').ok_or("Go lane requires rules")?;
+        let size=sz.parse::<usize>().map_err(|_|"invalid Go size")?;
+        let rules=match rule{"cn"=>GoRuleset::Chinese,"jp"=>GoRuleset::Japanese,"kr"=>GoRuleset::Korean,_=>return Err("unknown Go rules".into())};
+        let komi=initial.get("komi").and_then(Value::as_f64).unwrap_or(7.5);
+        if !komi.is_finite() || komi.abs()>1000.0{return Err("invalid komi".into());}
+        cfg["size"]=json!(size);cfg["komi"]=json!(komi);cfg["rules"]=json!(rule);
+        boxed(lane,Go::new_with_rules(size,komi as f32,rules),cfg,v,|s|s.state151_metadata(),plain_wire)
+      },
+      _=>{
+        let variant=match lane{"gomoku15_free"|"rapfi15"=>GomokuVariant::Freestyle,
+          "gomoku15_std"=>GomokuVariant::Standard,"gomoku15_omok"=>GomokuVariant::Omok,
+          "gomoku15_renju"=>GomokuVariant::Renju,"gomoku15_caro"=>GomokuVariant::Caro,
+          _=>return Err("unsupported lane".into())};
+        cfg["rule"]=json!(format!("{variant:?}"));cfg["size"]=json!(15);
+        boxed(lane,Gomoku15::new(variant),cfg,v,plain_meta,plain_wire)
+      }
+    }
+}
+struct Server { sessions:HashMap<u64,Box<dyn StateApi>>, next:u64 }
+impl Server {
+    fn new()->Self{Self{sessions:HashMap::new(),next:1}}
+    fn request(&mut self,v:&Value)->Result<Value,String>{
+        let cmd=v.get("cmd").and_then(Value::as_str).ok_or("cmd required")?;
+        if cmd=="capabilities"{return Ok(json!({"schema":SCHEMA,"lanes":LANES,
+            "commands":["open","inspect","step","search","certify","close"],"typed_move_id":"native packed integer",
+            "cpu_clock":"CLOCK_PROCESS_CPUTIME_ID","model_format":"QZ139MLP_D256_H32"}));}
+        if cmd=="open"{
+            let session=new_session(v)?;let id=self.next;self.next+=1;
+            let mut r=session.inspect(v["include_features"].as_bool().unwrap_or(false));
+            self.sessions.insert(id,session);r["session_id"]=json!(id);return Ok(r)
+        }
+        let id=get_u64(v,"session_id")?;
+        if cmd=="close"{
+            if self.sessions.remove(&id).is_none(){return Err("unknown session_id".into());}
+            return Ok(json!({"schema":SCHEMA,"session_id":id,"closed":true,"evaluator_calls":0}))
+        }
+        let s=self.sessions.get_mut(&id).ok_or("unknown session_id")?;
+        let mut r=match cmd {
+            "inspect"=>s.inspect(v["include_features"].as_bool().unwrap_or(false)),
+            "step"=>s.step(v)?,"search"=>s.search(v)?,"certify"=>s.certify(v)?,
+            _=>return Err(format!("unknown command {cmd}"))
+        };
+        r["session_id"]=json!(id);Ok(r)
+    }
+}
+pub(crate) fn serve(){
+    let stdin=io::stdin();let mut out=io::stdout().lock();let mut server=Server::new();
+    for line in stdin.lock().lines(){
+        let line=match line{Ok(x)=>x,Err(_)=>break};
+        let t=Instant::now();let c=cpu_ns();
+        let call=std::panic::catch_unwind(std::panic::AssertUnwindSafe(||{
+            let v:Value=serde_json::from_str(&line).map_err(|e|format!("JSON: {e}"))?;
+            server.request(&v)
+        }));
+        let mut r=match call {
+            Ok(Ok(mut r))=>{r["ok"]=json!(true);r},
+            Ok(Err(e))=>json!({"ok":false,"schema":SCHEMA,"error":e}),
+            Err(_)=>json!({"ok":false,"schema":SCHEMA,"error":"native request panic; see stderr"})
+        };
+        r["operation_process_cpu_ns"]=json!(cpu_ns()-c);
+        r["operation_wall_ns"]=json!(t.elapsed().as_nanos() as u64);
+        r["cpu_clock"]=json!("CLOCK_PROCESS_CPUTIME_ID");
+        if writeln!(out,"{r}").and_then(|_|out.flush()).is_err(){break;}
+    }
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn losing_second_pass_is_not_win() {
+        let mut s=Go::new_with_rules(9,7.5,GoRuleset::Chinese);
+        let h=[40,39,48,74,30,65,38,54,67,4,24,41,50,43,61,66,76,13,11,56,58,12,20,69,25,36,46,2,22,0,14,78,70,10,45,52,60,15,5,27,28,9,21,51,33,16,7,32,42,26,35,81];
+        for m in h {assert!(s.legal_moves().contains(&m));s=s.apply_move(m);}
+        assert_eq!(s.current_player(),1);
+        let t=s.apply_move(81);assert!(t.is_terminal());
+        assert_eq!(t.outcome()*f32::from(t.current_player()),-1.0);
+        assert!(!s.is_winning_move(81),"losing Black second pass is not a Black win");
+        assert!(!super::super::meta::is_safe_move(&s,81),"losing terminal is not safe");
+        if let Some(c)=super::super::meta::tactical_certificate(&s,true){
+            assert!(!(c.mv==81 && matches!(c.kind,CertKind::Win|CertKind::Win3|CertKind::Block)));
+        }
+    }
+    #[test]
+    fn typed_chess960_alias_survives() {
+        let mut s=Server::new();
+        let r=s.request(&json!({"cmd":"open","lane":"chess960","initial_options":{"fen":"4k3/8/8/8/8/8/8/5K1R w H - 0 1"}})).unwrap();
+        let legal=r["legal"].as_array().unwrap();
+        let aliases:Vec<_>=legal.iter().filter(|m|m["display"]=="f1g1").collect();
+        assert_eq!(aliases.len(),2);assert_ne!(aliases[0]["move_id"],aliases[1]["move_id"]);
+        assert_eq!(aliases[0]["policy_idx"],aliases[1]["policy_idx"]);assert_ne!(aliases[0]["wire"],aliases[1]["wire"]);
+        assert!(s.request(&json!({"cmd":"step","session_id":r["session_id"],"state_version":0,"action":{"display":"f1g1"}})).is_err());
+        assert_eq!(s.request(&json!({"cmd":"inspect","session_id":r["session_id"]})).unwrap()["history_digest"],r["history_digest"]);
+    }
+    #[test]
+    fn typed_terminal_and_atomic_rejection() {
+        let mut s=Server::new();
+        let r=s.request(&json!({"cmd":"open","lane":"tictactoe","history":[0,3,1,4,2]})).unwrap();
+        assert_eq!(r["terminal"],true);assert_eq!(r["outcome_black"],1.0);
+        assert!(s.request(&json!({"cmd":"step","session_id":r["session_id"],"state_version":5,"move_id":6})).is_err());
+        let q=s.request(&json!({"cmd":"search","session_id":r["session_id"],"state_version":5,"arm":"candidate","iters":16})).unwrap();
+        assert_eq!(q["search"]["evaluator_calls"],0);assert!(q["search"]["chosen"].is_null());
+        assert_eq!(q["history_digest"],r["history_digest"]);
+    }
+    #[test]
+    fn all_lanes_open_and_illegal_go_is_atomic() {
+        let mut s=Server::new();
+        for lane in LANES {let r=s.request(&json!({"cmd":"open","lane":lane,"include_features":true})).unwrap();assert!(!r["legal"].as_array().unwrap().is_empty());assert_eq!(r["x256"].as_array().unwrap().len(),256);}
+        let r=s.request(&json!({"cmd":"open","lane":"go5_cn","history":[0]})).unwrap();
+        assert!(s.request(&json!({"cmd":"step","session_id":r["session_id"],"state_version":1,"move_id":0})).is_err());
+        let q=s.request(&json!({"cmd":"inspect","session_id":r["session_id"]})).unwrap();
+        assert_eq!(r["history_digest"],q["history_digest"]);
+    }
+    #[test]
+    fn c4_hex_terminal_replay() {
+        for (lane,h) in [("gravity_connect4",vec![0,1,0,1,0,1,0]),("hex5",vec![0,1,5,2,10,3,15,4,20])] {
+            let r=new_session(&json!({"lane":lane,"history":h})).unwrap().inspect(false);
+            assert_eq!(r["terminal"],true);assert_eq!(r["outcome_black"],1.0);
+        }
+    }
+}
