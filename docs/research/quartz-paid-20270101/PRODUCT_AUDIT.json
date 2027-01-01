@@ -1,0 +1,1308 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "source": "8936c5d7286b4233dd1a67d93e36b426ac2a929e5b1a80efc1faca32ee68db5d",
+  "product": "12b806a7072f17f689783865bcfb3e791bc55196f2387dba9067b6b463270ac5",
+  "calibration": "2c2c23b9bd6d8b2358d5d2847d0950c97391aa5296b907e0aa76cafc3a25ac7d",
+  "mask_recomputed": [
+    "uncertainty",
+    "fixed",
+    "likelihood_product",
+    "reentry_product"
+  ],
+  "mask_scored_only": [
+    "rank",
+    "reopen"
+  ],
+  "reference": "Use original masks outside Othello, no reallocation. Expected loss uses fixed realized purchases within each retained environment.",
+  "mantissa_bits": 64,
+  "results": {
+    "Gen2-174": {
+      "support": "7e5b79e7c6ac4757ba135e929d13aef368c01077c918552e795560076840e5b8",
+      "work": {
+        "calls": 1280,
+        "rows": 8874,
+        "slots": 15360,
+        "sims": 117488
+      },
+      "short_only": [
+        "gomoku7",
+        255
+      ],
+      "orders": {
+        "forward": {
+          "uncertainty": {
+            "total": {
+              "expect": 63.47478533102335,
+              "loss": 45,
+              "paid": 551,
+              "harm": 5,
+              "help": 28,
+              "within": 18.474785331023348
+            },
+            "families": {
+              "othello": {
+                "expect": 57.515625,
+                "loss": 43,
+                "paid": 292,
+                "harm": 5,
+                "help": 24,
+                "within": 14.515625
+              },
+              "connect4": {
+                "expect": 0.5209580838323353,
+                "loss": 0,
+                "paid": 80,
+                "harm": 0,
+                "help": 1,
+                "within": 0.5209580838323353
+              },
+              "hex": {
+                "expect": 5.438202247191011,
+                "loss": 2,
+                "paid": 76,
+                "harm": 0,
+                "help": 3,
+                "within": 3.438202247191011
+              },
+              "gomoku": {
+                "expect": 0.0,
+                "loss": 0,
+                "paid": 103,
+                "harm": 0,
+                "help": 0,
+                "within": 0.0
+              }
+            },
+            "without_othello": {
+              "expect": 5.959160331023346,
+              "loss": 2,
+              "paid": 259,
+              "harm": 0,
+              "help": 4,
+              "within": 3.9591603310233467
+            }
+          },
+          "rank": {
+            "total": {
+              "expect": 58.594737140886764,
+              "loss": 61,
+              "paid": 551,
+              "harm": 4,
+              "help": 19,
+              "within": -2.4052628591132343
+            },
+            "families": {
+              "othello": {
+                "expect": 52.171875,
+                "loss": 57,
+                "paid": 376,
+                "harm": 4,
+                "help": 16,
+                "within": -4.828125
+              },
+              "connect4": {
+                "expect": 0.47904191616766467,
+                "loss": 0,
+                "paid": 87,
+                "harm": 0,
+                "help": 1,
+                "within": 0.47904191616766467
+              },
+              "hex": {
+                "expect": 5.943820224719101,
+                "loss": 4,
+                "paid": 61,
+                "harm": 0,
+                "help": 2,
+                "within": 1.9438202247191012
+              },
+              "gomoku": {
+                "expect": 0.0,
+                "loss": 0,
+                "paid": 27,
+                "harm": 0,
+                "help": 0,
+                "within": 0.0
+              }
+            },
+            "without_othello": {
+              "expect": 6.422862140886766,
+              "loss": 4,
+              "paid": 175,
+              "harm": 0,
+              "help": 3,
+              "within": 2.4228621408867657
+            }
+          },
+          "reopen": {
+            "total": {
+              "expect": 58.630533613251025,
+              "loss": 60,
+              "paid": 551,
+              "harm": 4,
+              "help": 20,
+              "within": -1.369466386748974
+            },
+            "families": {
+              "othello": {
+                "expect": 52.44140625,
+                "loss": 56,
+                "paid": 373,
+                "harm": 4,
+                "help": 17,
+                "within": -3.55859375
+              },
+              "connect4": {
+                "expect": 0.5149700598802395,
+                "loss": 0,
+                "paid": 81,
+                "harm": 0,
+                "help": 1,
+                "within": 0.5149700598802395
+              },
+              "hex": {
+                "expect": 5.674157303370786,
+                "loss": 4,
+                "paid": 69,
+                "harm": 0,
+                "help": 2,
+                "within": 1.6741573033707866
+              },
+              "gomoku": {
+                "expect": 0.0,
+                "loss": 0,
+                "paid": 28,
+                "harm": 0,
+                "help": 0,
+                "within": 0.0
+              }
+            },
+            "without_othello": {
+              "expect": 6.189127363251026,
+              "loss": 4,
+              "paid": 178,
+              "harm": 0,
+              "help": 3,
+              "within": 2.189127363251026
+            }
+          },
+          "fixed": {
+            "total": {
+              "expect": 64.0564404898069,
+              "loss": 45,
+              "paid": 551,
+              "harm": 5,
+              "help": 28,
+              "within": 19.056440489806903
+            },
+            "families": {
+              "othello": {
+                "expect": 58.125,
+                "loss": 43,
+                "paid": 280,
+                "harm": 5,
+                "help": 24,
+                "within": 15.125
+              },
+              "connect4": {
+                "expect": 0.5269461077844312,
+                "loss": 0,
+                "paid": 79,
+                "harm": 0,
+                "help": 1,
+                "within": 0.5269461077844312
+              },
+              "hex": {
+                "expect": 5.404494382022472,
+                "loss": 2,
+                "paid": 77,
+                "harm": 0,
+                "help": 3,
+                "within": 3.404494382022472
+              },
+              "gomoku": {
+                "expect": 0.0,
+                "loss": 0,
+                "paid": 115,
+                "harm": 0,
+                "help": 0,
+                "within": 0.0
+              }
+            },
+            "without_othello": {
+              "expect": 5.931440489806903,
+              "loss": 2,
+              "paid": 271,
+              "harm": 0,
+              "help": 4,
+              "within": 3.931440489806903
+            }
+          },
+          "likelihood_product": {
+            "total": {
+              "expect": 64.09121381534683,
+              "loss": 45,
+              "paid": 551,
+              "harm": 5,
+              "help": 28,
+              "within": 19.091213815346833
+            },
+            "families": {
+              "othello": {
+                "expect": 57.9140625,
+                "loss": 43,
+                "paid": 286,
+                "harm": 5,
+                "help": 24,
+                "within": 14.9140625
+              },
+              "connect4": {
+                "expect": 0.5029940119760479,
+                "loss": 0,
+                "paid": 83,
+                "harm": 0,
+                "help": 1,
+                "within": 0.5029940119760479
+              },
+              "hex": {
+                "expect": 5.674157303370786,
+                "loss": 2,
+                "paid": 69,
+                "harm": 0,
+                "help": 3,
+                "within": 3.6741573033707864
+              },
+              "gomoku": {
+                "expect": 0.0,
+                "loss": 0,
+                "paid": 113,
+                "harm": 0,
+                "help": 0,
+                "within": 0.0
+              }
+            },
+            "without_othello": {
+              "expect": 6.177151315346834,
+              "loss": 2,
+              "paid": 265,
+              "harm": 0,
+              "help": 4,
+              "within": 4.177151315346834
+            }
+          },
+          "reentry_product": {
+            "total": {
+              "expect": 64.59252369558635,
+              "loss": 41,
+              "paid": 551,
+              "harm": 3,
+              "help": 28,
+              "within": 23.592523695586355
+            },
+            "families": {
+              "othello": {
+                "expect": 58.4453125,
+                "loss": 39,
+                "paid": 278,
+                "harm": 3,
+                "help": 24,
+                "within": 19.4453125
+              },
+              "connect4": {
+                "expect": 0.47305389221556887,
+                "loss": 0,
+                "paid": 88,
+                "harm": 0,
+                "help": 1,
+                "within": 0.47305389221556887
+              },
+              "hex": {
+                "expect": 5.674157303370786,
+                "loss": 2,
+                "paid": 69,
+                "harm": 0,
+                "help": 3,
+                "within": 3.6741573033707864
+              },
+              "gomoku": {
+                "expect": 0.0,
+                "loss": 0,
+                "paid": 116,
+                "harm": 0,
+                "help": 0,
+                "within": 0.0
+              }
+            },
+            "without_othello": {
+              "expect": 6.1472111955863555,
+              "loss": 2,
+              "paid": 273,
+              "harm": 0,
+              "help": 4,
+              "within": 4.1472111955863555
+            }
+          }
+        },
+        "reverse": {
+          "uncertainty": {
+            "total": {
+              "expect": 63.55055154788737,
+              "loss": 46,
+              "paid": 551,
+              "harm": 4,
+              "help": 26,
+              "within": 17.55055154788737
+            },
+            "families": {
+              "othello": {
+                "expect": 57.58984375,
+                "loss": 44,
+                "paid": 287,
+                "harm": 4,
+                "help": 22,
+                "within": 13.58984375
+              },
+              "connect4": {
+                "expect": 0.4550898203592814,
+                "loss": 0,
+                "paid": 91,
+                "harm": 0,
+                "help": 1,
+                "within": 0.4550898203592814
+              },
+              "hex": {
+                "expect": 5.50561797752809,
+                "loss": 2,
+                "paid": 74,
+                "harm": 0,
+                "help": 3,
+                "within": 3.50561797752809
+              },
+              "gomoku": {
+                "expect": 0.0,
+                "loss": 0,
+                "paid": 99,
+                "harm": 0,
+                "help": 0,
+                "within": 0.0
+              }
+            },
+            "without_othello": {
+              "expect": 5.9607077978873715,
+              "loss": 2,
+              "paid": 264,
+              "harm": 0,
+              "help": 4,
+              "within": 3.9607077978873715
+            }
+          },
+          "rank": {
+            "total": {
+              "expect": 58.38368084757452,
+              "loss": 57,
+              "paid": 551,
+              "harm": 5,
+              "help": 22,
+              "within": 1.383680847574514
+            },
+            "families": {
+              "othello": {
+                "expect": 51.9765625,
+                "loss": 53,
+                "paid": 374,
+                "harm": 5,
+                "help": 19,
+                "within": -1.0234375
+              },
+              "connect4": {
+                "expect": 0.49700598802395207,
+                "loss": 0,
+                "paid": 84,
+                "harm": 0,
+                "help": 1,
+                "within": 0.49700598802395207
+              },
+              "hex": {
+                "expect": 5.910112359550562,
+                "loss": 4,
+                "paid": 62,
+                "harm": 0,
+                "help": 2,
+                "within": 1.9101123595505618
+              },
+              "gomoku": {
+                "expect": 0.0,
+                "loss": 0,
+                "paid": 31,
+                "harm": 0,
+                "help": 0,
+                "within": 0.0
+              }
+            },
+            "without_othello": {
+              "expect": 6.407118347574514,
+              "loss": 4,
+              "paid": 177,
+              "harm": 0,
+              "help": 3,
+              "within": 2.4071183475745137
+            }
+          },
+          "reopen": {
+            "total": {
+              "expect": 57.875254669733565,
+              "loss": 53,
+              "paid": 551,
+              "harm": 5,
+              "help": 24,
+              "within": 4.875254669733566
+            },
+            "families": {
+              "othello": {
+                "expect": 51.52734375,
+                "loss": 49,
+                "paid": 379,
+                "harm": 5,
+                "help": 21,
+                "within": 2.52734375
+              },
+              "connect4": {
+                "expect": 0.5389221556886228,
+                "loss": 0,
+                "paid": 77,
+                "harm": 0,
+                "help": 1,
+                "within": 0.5389221556886228
+              },
+              "hex": {
+                "expect": 5.808988764044944,
+                "loss": 4,
+                "paid": 65,
+                "harm": 0,
+                "help": 2,
+                "within": 1.8089887640449438
+              },
+              "gomoku": {
+                "expect": 0.0,
+                "loss": 0,
+                "paid": 30,
+                "harm": 0,
+                "help": 0,
+                "within": 0.0
+              }
+            },
+            "without_othello": {
+              "expect": 6.347910919733566,
+              "loss": 4,
+              "paid": 172,
+              "harm": 0,
+              "help": 3,
+              "within": 2.3479109197335664
+            }
+          },
+          "fixed": {
+            "total": {
+              "expect": 64.6471226262363,
+              "loss": 46,
+              "paid": 551,
+              "harm": 4,
+              "help": 26,
+              "within": 18.647122626236293
+            },
+            "families": {
+              "othello": {
+                "expect": 58.87890625,
+                "loss": 44,
+                "paid": 269,
+                "harm": 4,
+                "help": 22,
+                "within": 14.87890625
+              },
+              "connect4": {
+                "expect": 0.4311377245508982,
+                "loss": 0,
+                "paid": 95,
+                "harm": 0,
+                "help": 1,
+                "within": 0.4311377245508982
+              },
+              "hex": {
+                "expect": 5.337078651685394,
+                "loss": 2,
+                "paid": 79,
+                "harm": 0,
+                "help": 3,
+                "within": 3.337078651685393
+              },
+              "gomoku": {
+                "expect": 0.0,
+                "loss": 0,
+                "paid": 108,
+                "harm": 0,
+                "help": 0,
+                "within": 0.0
+              }
+            },
+            "without_othello": {
+              "expect": 5.768216376236292,
+              "loss": 2,
+              "paid": 282,
+              "harm": 0,
+              "help": 4,
+              "within": 3.7682163762362912
+            }
+          },
+          "likelihood_product": {
+            "total": {
+              "expect": 64.70729643241607,
+              "loss": 46,
+              "paid": 551,
+              "harm": 4,
+              "help": 26,
+              "within": 18.707296432416065
+            },
+            "families": {
+              "othello": {
+                "expect": 58.703125,
+                "loss": 44,
+                "paid": 272,
+                "harm": 4,
+                "help": 22,
+                "within": 14.703125
+              },
+              "connect4": {
+                "expect": 0.4311377245508982,
+                "loss": 0,
+                "paid": 95,
+                "harm": 0,
+                "help": 1,
+                "within": 0.4311377245508982
+              },
+              "hex": {
+                "expect": 5.573033707865169,
+                "loss": 2,
+                "paid": 72,
+                "harm": 0,
+                "help": 3,
+                "within": 3.5730337078651684
+              },
+              "gomoku": {
+                "expect": 0.0,
+                "loss": 0,
+                "paid": 112,
+                "harm": 0,
+                "help": 0,
+                "within": 0.0
+              }
+            },
+            "without_othello": {
+              "expect": 6.004171432416067,
+              "loss": 2,
+              "paid": 279,
+              "harm": 0,
+              "help": 4,
+              "within": 4.004171432416067
+            }
+          },
+          "reentry_product": {
+            "total": {
+              "expect": 64.44904502792168,
+              "loss": 46,
+              "paid": 551,
+              "harm": 4,
+              "help": 26,
+              "within": 18.449045027921684
+            },
+            "families": {
+              "othello": {
+                "expect": 58.34375,
+                "loss": 44,
+                "paid": 276,
+                "harm": 4,
+                "help": 22,
+                "within": 14.34375
+              },
+              "connect4": {
+                "expect": 0.4311377245508982,
+                "loss": 0,
+                "paid": 95,
+                "harm": 0,
+                "help": 1,
+                "within": 0.4311377245508982
+              },
+              "hex": {
+                "expect": 5.674157303370786,
+                "loss": 2,
+                "paid": 69,
+                "harm": 0,
+                "help": 3,
+                "within": 3.6741573033707864
+              },
+              "gomoku": {
+                "expect": 0.0,
+                "loss": 0,
+                "paid": 111,
+                "harm": 0,
+                "help": 0,
+                "within": 0.0
+              }
+            },
+            "without_othello": {
+              "expect": 6.105295027921684,
+              "loss": 2,
+              "paid": 275,
+              "harm": 0,
+              "help": 4,
+              "within": 4.105295027921684
+            }
+          }
+        }
+      }
+    },
+    "Combo171": {
+      "support": "7e5b79e7c6ac4757ba135e929d13aef368c01077c918552e795560076840e5b8",
+      "work": {
+        "calls": 1280,
+        "rows": 8874,
+        "slots": 15360,
+        "sims": 117488
+      },
+      "short_only": [
+        "gomoku7",
+        255
+      ],
+      "orders": {
+        "forward": {
+          "uncertainty": {
+            "total": {
+              "expect": 54.38718030074339,
+              "loss": 33,
+              "paid": 551,
+              "harm": 2,
+              "help": 35,
+              "within": 21.38718030074339
+            },
+            "families": {
+              "othello": {
+                "expect": 47.5703125,
+                "loss": 31,
+                "paid": 314,
+                "harm": 2,
+                "help": 30,
+                "within": 16.5703125
+              },
+              "connect4": {
+                "expect": 0.46107784431137727,
+                "loss": 0,
+                "paid": 90,
+                "harm": 0,
+                "help": 1,
+                "within": 0.46107784431137727
+              },
+              "hex": {
+                "expect": 5.674157303370786,
+                "loss": 2,
+                "paid": 69,
+                "harm": 0,
+                "help": 3,
+                "within": 3.6741573033707864
+              },
+              "gomoku": {
+                "expect": 0.6816326530612244,
+                "loss": 0,
+                "paid": 78,
+                "harm": 0,
+                "help": 1,
+                "within": 0.6816326530612244
+              }
+            },
+            "without_othello": {
+              "expect": 6.816867800743388,
+              "loss": 2,
+              "paid": 237,
+              "harm": 0,
+              "help": 5,
+              "within": 4.816867800743388
+            }
+          },
+          "rank": {
+            "total": {
+              "expect": 49.68222135148128,
+              "loss": 47,
+              "paid": 551,
+              "harm": 2,
+              "help": 28,
+              "within": 2.6822213514812843
+            },
+            "families": {
+              "othello": {
+                "expect": 42.18359375,
+                "loss": 42,
+                "paid": 364,
+                "harm": 2,
+                "help": 25,
+                "within": 0.18359375
+              },
+              "connect4": {
+                "expect": 0.6586826347305389,
+                "loss": 0,
+                "paid": 57,
+                "harm": 0,
+                "help": 1,
+                "within": 0.6586826347305389
+              },
+              "hex": {
+                "expect": 6.146067415730337,
+                "loss": 4,
+                "paid": 55,
+                "harm": 0,
+                "help": 2,
+                "within": 2.146067415730337
+              },
+              "gomoku": {
+                "expect": 0.6938775510204082,
+                "loss": 1,
+                "paid": 75,
+                "harm": 0,
+                "help": 0,
+                "within": -0.30612244897959184
+              }
+            },
+            "without_othello": {
+              "expect": 7.498627601481284,
+              "loss": 5,
+              "paid": 187,
+              "harm": 0,
+              "help": 3,
+              "within": 2.4986276014812843
+            }
+          },
+          "reopen": {
+            "total": {
+              "expect": 50.447058186710734,
+              "loss": 47,
+              "paid": 551,
+              "harm": 2,
+              "help": 28,
+              "within": 3.4470581867107337
+            },
+            "families": {
+              "othello": {
+                "expect": 43.234375,
+                "loss": 42,
+                "paid": 356,
+                "harm": 2,
+                "help": 25,
+                "within": 1.234375
+              },
+              "connect4": {
+                "expect": 0.7005988023952096,
+                "loss": 0,
+                "paid": 50,
+                "harm": 0,
+                "help": 1,
+                "within": 0.7005988023952096
+              },
+              "hex": {
+                "expect": 5.842696629213483,
+                "loss": 4,
+                "paid": 64,
+                "harm": 0,
+                "help": 2,
+                "within": 1.8426966292134832
+              },
+              "gomoku": {
+                "expect": 0.6693877551020408,
+                "loss": 1,
+                "paid": 81,
+                "harm": 0,
+                "help": 0,
+                "within": -0.3306122448979592
+              }
+            },
+            "without_othello": {
+              "expect": 7.212683186710733,
+              "loss": 5,
+              "paid": 195,
+              "harm": 0,
+              "help": 3,
+              "within": 2.2126831867107337
+            }
+          },
+          "fixed": {
+            "total": {
+              "expect": 54.953167643945655,
+              "loss": 31,
+              "paid": 551,
+              "harm": 2,
+              "help": 36,
+              "within": 23.953167643945655
+            },
+            "families": {
+              "othello": {
+                "expect": 48.12109375,
+                "loss": 29,
+                "paid": 310,
+                "harm": 2,
+                "help": 31,
+                "within": 19.12109375
+              },
+              "connect4": {
+                "expect": 0.46706586826347307,
+                "loss": 0,
+                "paid": 89,
+                "harm": 0,
+                "help": 1,
+                "within": 0.46706586826347307
+              },
+              "hex": {
+                "expect": 5.707865168539326,
+                "loss": 2,
+                "paid": 68,
+                "harm": 0,
+                "help": 3,
+                "within": 3.707865168539326
+              },
+              "gomoku": {
+                "expect": 0.6571428571428571,
+                "loss": 0,
+                "paid": 84,
+                "harm": 0,
+                "help": 1,
+                "within": 0.6571428571428571
+              }
+            },
+            "without_othello": {
+              "expect": 6.8320738939456565,
+              "loss": 2,
+              "paid": 241,
+              "harm": 0,
+              "help": 5,
+              "within": 4.8320738939456565
+            }
+          },
+          "likelihood_product": {
+            "total": {
+              "expect": 55.51754055020548,
+              "loss": 31,
+              "paid": 551,
+              "harm": 2,
+              "help": 36,
+              "within": 24.51754055020548
+            },
+            "families": {
+              "othello": {
+                "expect": 48.6953125,
+                "loss": 29,
+                "paid": 305,
+                "harm": 2,
+                "help": 31,
+                "within": 19.6953125
+              },
+              "connect4": {
+                "expect": 0.40718562874251496,
+                "loss": 0,
+                "paid": 99,
+                "harm": 0,
+                "help": 1,
+                "within": 0.40718562874251496
+              },
+              "hex": {
+                "expect": 5.741573033707865,
+                "loss": 2,
+                "paid": 67,
+                "harm": 0,
+                "help": 3,
+                "within": 3.741573033707865
+              },
+              "gomoku": {
+                "expect": 0.673469387755102,
+                "loss": 0,
+                "paid": 80,
+                "harm": 0,
+                "help": 1,
+                "within": 0.673469387755102
+              }
+            },
+            "without_othello": {
+              "expect": 6.822228050205482,
+              "loss": 2,
+              "paid": 246,
+              "harm": 0,
+              "help": 5,
+              "within": 4.822228050205482
+            }
+          },
+          "reentry_product": {
+            "total": {
+              "expect": 54.854249943918056,
+              "loss": 31,
+              "paid": 551,
+              "harm": 2,
+              "help": 36,
+              "within": 23.854249943918056
+            },
+            "families": {
+              "othello": {
+                "expect": 47.99609375,
+                "loss": 29,
+                "paid": 311,
+                "harm": 2,
+                "help": 31,
+                "within": 18.99609375
+              },
+              "connect4": {
+                "expect": 0.4431137724550898,
+                "loss": 0,
+                "paid": 93,
+                "harm": 0,
+                "help": 1,
+                "within": 0.4431137724550898
+              },
+              "hex": {
+                "expect": 5.741573033707865,
+                "loss": 2,
+                "paid": 67,
+                "harm": 0,
+                "help": 3,
+                "within": 3.741573033707865
+              },
+              "gomoku": {
+                "expect": 0.673469387755102,
+                "loss": 0,
+                "paid": 80,
+                "harm": 0,
+                "help": 1,
+                "within": 0.673469387755102
+              }
+            },
+            "without_othello": {
+              "expect": 6.858156193918057,
+              "loss": 2,
+              "paid": 240,
+              "harm": 0,
+              "help": 5,
+              "within": 4.858156193918057
+            }
+          }
+        },
+        "reverse": {
+          "uncertainty": {
+            "total": {
+              "expect": 54.63036973125808,
+              "loss": 35,
+              "paid": 551,
+              "harm": 2,
+              "help": 34,
+              "within": 19.630369731258074
+            },
+            "families": {
+              "othello": {
+                "expect": 47.89453125,
+                "loss": 33,
+                "paid": 311,
+                "harm": 2,
+                "help": 29,
+                "within": 14.89453125
+              },
+              "connect4": {
+                "expect": 0.4311377245508982,
+                "loss": 0,
+                "paid": 95,
+                "harm": 0,
+                "help": 1,
+                "within": 0.4311377245508982
+              },
+              "hex": {
+                "expect": 5.606741573033708,
+                "loss": 2,
+                "paid": 71,
+                "harm": 0,
+                "help": 3,
+                "within": 3.606741573033708
+              },
+              "gomoku": {
+                "expect": 0.6979591836734694,
+                "loss": 0,
+                "paid": 74,
+                "harm": 0,
+                "help": 1,
+                "within": 0.6979591836734694
+              }
+            },
+            "without_othello": {
+              "expect": 6.735838481258075,
+              "loss": 2,
+              "paid": 240,
+              "harm": 0,
+              "help": 5,
+              "within": 4.735838481258075
+            }
+          },
+          "rank": {
+            "total": {
+              "expect": 50.37716870310914,
+              "loss": 48,
+              "paid": 551,
+              "harm": 2,
+              "help": 27,
+              "within": 2.3771687031091453
+            },
+            "families": {
+              "othello": {
+                "expect": 42.76171875,
+                "loss": 41,
+                "paid": 361,
+                "harm": 2,
+                "help": 25,
+                "within": 1.76171875
+              },
+              "connect4": {
+                "expect": 0.5988023952095808,
+                "loss": 0,
+                "paid": 67,
+                "harm": 0,
+                "help": 1,
+                "within": 0.5988023952095808
+              },
+              "hex": {
+                "expect": 6.314606741573034,
+                "loss": 6,
+                "paid": 50,
+                "harm": 0,
+                "help": 1,
+                "within": 0.3146067415730337
+              },
+              "gomoku": {
+                "expect": 0.7020408163265306,
+                "loss": 1,
+                "paid": 73,
+                "harm": 0,
+                "help": 0,
+                "within": -0.2979591836734694
+              }
+            },
+            "without_othello": {
+              "expect": 7.615449953109145,
+              "loss": 7,
+              "paid": 190,
+              "harm": 0,
+              "help": 2,
+              "within": 0.6154499531091452
+            }
+          },
+          "reopen": {
+            "total": {
+              "expect": 50.47670069028419,
+              "loss": 53,
+              "paid": 551,
+              "harm": 2,
+              "help": 24,
+              "within": -2.5232993097158127
+            },
+            "families": {
+              "othello": {
+                "expect": 42.984375,
+                "loss": 46,
+                "paid": 358,
+                "harm": 2,
+                "help": 22,
+                "within": -3.015625
+              },
+              "connect4": {
+                "expect": 0.6227544910179641,
+                "loss": 0,
+                "paid": 63,
+                "harm": 0,
+                "help": 1,
+                "within": 0.6227544910179641
+              },
+              "hex": {
+                "expect": 6.179775280898877,
+                "loss": 6,
+                "paid": 54,
+                "harm": 0,
+                "help": 1,
+                "within": 0.1797752808988764
+              },
+              "gomoku": {
+                "expect": 0.689795918367347,
+                "loss": 1,
+                "paid": 76,
+                "harm": 0,
+                "help": 0,
+                "within": -0.31020408163265306
+              }
+            },
+            "without_othello": {
+              "expect": 7.492325690284187,
+              "loss": 7,
+              "paid": 193,
+              "harm": 0,
+              "help": 2,
+              "within": 0.49232569028418743
+            }
+          },
+          "fixed": {
+            "total": {
+              "expect": 55.101359398192265,
+              "loss": 36,
+              "paid": 551,
+              "harm": 2,
+              "help": 33,
+              "within": 19.101359398192265
+            },
+            "families": {
+              "othello": {
+                "expect": 48.29296875,
+                "loss": 34,
+                "paid": 307,
+                "harm": 2,
+                "help": 28,
+                "within": 14.29296875
+              },
+              "connect4": {
+                "expect": 0.4311377245508982,
+                "loss": 0,
+                "paid": 95,
+                "harm": 0,
+                "help": 1,
+                "within": 0.4311377245508982
+              },
+              "hex": {
+                "expect": 5.707865168539326,
+                "loss": 2,
+                "paid": 68,
+                "harm": 0,
+                "help": 3,
+                "within": 3.707865168539326
+              },
+              "gomoku": {
+                "expect": 0.6693877551020408,
+                "loss": 0,
+                "paid": 81,
+                "harm": 0,
+                "help": 1,
+                "within": 0.6693877551020408
+              }
+            },
+            "without_othello": {
+              "expect": 6.8083906481922645,
+              "loss": 2,
+              "paid": 244,
+              "harm": 0,
+              "help": 5,
+              "within": 4.8083906481922645
+            }
+          },
+          "likelihood_product": {
+            "total": {
+              "expect": 55.2790701437929,
+              "loss": 36,
+              "paid": 551,
+              "harm": 2,
+              "help": 33,
+              "within": 19.2790701437929
+            },
+            "families": {
+              "othello": {
+                "expect": 48.4921875,
+                "loss": 34,
+                "paid": 305,
+                "harm": 2,
+                "help": 28,
+                "within": 14.4921875
+              },
+              "connect4": {
+                "expect": 0.38922155688622756,
+                "loss": 0,
+                "paid": 102,
+                "harm": 0,
+                "help": 1,
+                "within": 0.38922155688622756
+              },
+              "hex": {
+                "expect": 5.707865168539326,
+                "loss": 2,
+                "paid": 68,
+                "harm": 0,
+                "help": 3,
+                "within": 3.707865168539326
+              },
+              "gomoku": {
+                "expect": 0.689795918367347,
+                "loss": 0,
+                "paid": 76,
+                "harm": 0,
+                "help": 1,
+                "within": 0.689795918367347
+              }
+            },
+            "without_othello": {
+              "expect": 6.7868826437929,
+              "loss": 2,
+              "paid": 246,
+              "harm": 0,
+              "help": 5,
+              "within": 4.7868826437929
+            }
+          },
+          "reentry_product": {
+            "total": {
+              "expect": 55.53751070469986,
+              "loss": 36,
+              "paid": 551,
+              "harm": 2,
+              "help": 33,
+              "within": 19.537510704699866
+            },
+            "families": {
+              "othello": {
+                "expect": 48.81640625,
+                "loss": 34,
+                "paid": 302,
+                "harm": 2,
+                "help": 28,
+                "within": 14.81640625
+              },
+              "connect4": {
+                "expect": 0.40718562874251496,
+                "loss": 0,
+                "paid": 99,
+                "harm": 0,
+                "help": 1,
+                "within": 0.40718562874251496
+              },
+              "hex": {
+                "expect": 5.640449438202247,
+                "loss": 2,
+                "paid": 70,
+                "harm": 0,
+                "help": 3,
+                "within": 3.640449438202247
+              },
+              "gomoku": {
+                "expect": 0.673469387755102,
+                "loss": 0,
+                "paid": 80,
+                "harm": 0,
+                "help": 1,
+                "within": 0.673469387755102
+              }
+            },
+            "without_othello": {
+              "expect": 6.721104454699864,
+              "loss": 2,
+              "paid": 249,
+              "harm": 0,
+              "help": 5,
+              "within": 4.721104454699864
+            }
+          }
+        }
+      }
+    }
+  }
+}
