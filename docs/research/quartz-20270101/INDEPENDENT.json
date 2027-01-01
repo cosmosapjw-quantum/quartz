@@ -1,0 +1,385 @@
+{
+  "scope": "development_only",
+  "eligible_for_release": false,
+  "eligible_for_confirmation": false,
+  "source": "46ed94d61272b065a9195b913e9c788055f7b80cfb4925e1ed2c2142f78ba5b4",
+  "manifests": {
+    "tree/tmpr85d62b8": "fb01626a75ac3ed297f81226d127e2ca66519f2a7f56bd280e36826d39c861e2",
+    "replica/Gen2-174-b8t4s6cv": "d7150020090d1eed017cca279bd06c2f69eacbe23d83885a34e2b45e3a2b016e",
+    "replica/Combo171-ffklln8e": "3feaa4a649aad83d6c419f7c2db769ef8a7044c79ed35d4cfa9185bfadea9a73"
+  },
+  "panel": "087ccc9efe2aa1425410dfd589f2c99d7051c7cb9f0f9f2efe3e6d7880a138ce",
+  "calibration": "659dc5e5544658d203bb51834ff7943106b723495f2fdd03fc57289a7f7ec489",
+  "equal_evaluator_support": true,
+  "zero_extra_suffix_gpu_work": true,
+  "results": {
+    "Gen2-174": {
+      "work": {
+        "short": {
+          "calls": 1909,
+          "slots": 22908,
+          "real": 10685,
+          "sims": 56688,
+          "requests": 1909
+        },
+        "long": {
+          "calls": 1632,
+          "slots": 19584,
+          "real": 9241,
+          "sims": 261120,
+          "requests": 1632
+        },
+        "alternate": {
+          "calls": 1632,
+          "slots": 19584,
+          "real": 9241,
+          "sims": 156672,
+          "requests": 1632
+        },
+        "gap": {
+          "calls": 1632,
+          "slots": 19584,
+          "real": 9241,
+          "sims": 156672,
+          "requests": 1632
+        },
+        "static": {
+          "calls": 1632,
+          "slots": 19584,
+          "real": 9241,
+          "sims": 156672,
+          "requests": 1632
+        },
+        "reopen": {
+          "calls": 1632,
+          "slots": 19584,
+          "real": 9241,
+          "sims": 156672,
+          "requests": 1632
+        },
+        "rank": {
+          "calls": 1632,
+          "slots": 19584,
+          "real": 9241,
+          "sims": 156672,
+          "requests": 1632
+        },
+        "likelihood": {
+          "calls": 1632,
+          "slots": 19584,
+          "real": 9241,
+          "sims": 156672,
+          "requests": 1632
+        }
+      },
+      "lanes": {
+        "othello6": {
+          "all_roots": 384,
+          "n": 384,
+          "bought": 192,
+          "oracle": 10,
+          "short": 45,
+          "long": 10,
+          "improved": 23,
+          "harmed": 0,
+          "regret": {
+            "alternate": 33,
+            "gap": 28,
+            "static": 31,
+            "reopen": 26,
+            "rank": 27,
+            "likelihood": 26
+          }
+        },
+        "othello8": {
+          "all_roots": 384,
+          "n": 384,
+          "bought": 192,
+          "oracle": 8,
+          "short": 40,
+          "long": 8,
+          "improved": 21,
+          "harmed": 0,
+          "regret": {
+            "alternate": 27,
+            "gap": 22,
+            "static": 23,
+            "reopen": 18,
+            "rank": 24,
+            "likelihood": 20
+          }
+        },
+        "gravity_connect4": {
+          "all_roots": 384,
+          "n": 234,
+          "bought": 117,
+          "oracle": 0,
+          "short": 0,
+          "long": 0,
+          "improved": 0,
+          "harmed": 0,
+          "regret": {
+            "alternate": 0,
+            "gap": 0,
+            "static": 0,
+            "reopen": 0,
+            "rank": 0,
+            "likelihood": 0
+          }
+        },
+        "hex5": {
+          "all_roots": 384,
+          "n": 266,
+          "bought": 133,
+          "oracle": 0,
+          "short": 8,
+          "long": 0,
+          "improved": 4,
+          "harmed": 0,
+          "regret": {
+            "alternate": 4,
+            "gap": 6,
+            "static": 0,
+            "reopen": 2,
+            "rank": 2,
+            "likelihood": 2
+          }
+        },
+        "gomoku7": {
+          "all_roots": 373,
+          "n": 364,
+          "bought": 182,
+          "oracle": 0,
+          "short": 0,
+          "long": 0,
+          "improved": 0,
+          "harmed": 0,
+          "regret": {
+            "alternate": 0,
+            "gap": 0,
+            "static": 0,
+            "reopen": 0,
+            "rank": 0,
+            "likelihood": 0
+          }
+        }
+      },
+      "totals": {
+        "alternate": {
+          "regret": 64,
+          "macro": 0.0232906484962406
+        },
+        "gap": {
+          "regret": 56,
+          "macro": 0.02191513941102757
+        },
+        "static": {
+          "regret": 54,
+          "macro": 0.017578125
+        },
+        "reopen": {
+          "regret": 46,
+          "macro": 0.016202615914786965
+        },
+        "rank": {
+          "regret": 53,
+          "macro": 0.0184812617481203
+        },
+        "likelihood": {
+          "regret": 48,
+          "macro": 0.016853657581453633
+        }
+      },
+      "max_absolute_error": {
+        "raw": 0.0,
+        "score": 3.497202527569243e-15,
+        "cutoff": 4.263256414560601e-14
+      },
+      "oracle": 18
+    },
+    "Combo171": {
+      "work": {
+        "short": {
+          "calls": 1909,
+          "slots": 22908,
+          "real": 10685,
+          "sims": 56688,
+          "requests": 1909
+        },
+        "long": {
+          "calls": 1632,
+          "slots": 19584,
+          "real": 9241,
+          "sims": 261120,
+          "requests": 1632
+        },
+        "alternate": {
+          "calls": 1632,
+          "slots": 19584,
+          "real": 9241,
+          "sims": 156672,
+          "requests": 1632
+        },
+        "gap": {
+          "calls": 1632,
+          "slots": 19584,
+          "real": 9241,
+          "sims": 156672,
+          "requests": 1632
+        },
+        "static": {
+          "calls": 1632,
+          "slots": 19584,
+          "real": 9241,
+          "sims": 156672,
+          "requests": 1632
+        },
+        "reopen": {
+          "calls": 1632,
+          "slots": 19584,
+          "real": 9241,
+          "sims": 156672,
+          "requests": 1632
+        },
+        "rank": {
+          "calls": 1632,
+          "slots": 19584,
+          "real": 9241,
+          "sims": 156672,
+          "requests": 1632
+        },
+        "likelihood": {
+          "calls": 1632,
+          "slots": 19584,
+          "real": 9241,
+          "sims": 156672,
+          "requests": 1632
+        }
+      },
+      "lanes": {
+        "othello6": {
+          "all_roots": 384,
+          "n": 384,
+          "bought": 192,
+          "oracle": 4,
+          "short": 51,
+          "long": 4,
+          "improved": 27,
+          "harmed": 0,
+          "regret": {
+            "alternate": 26,
+            "gap": 27,
+            "static": 17,
+            "reopen": 20,
+            "rank": 19,
+            "likelihood": 19
+          }
+        },
+        "othello8": {
+          "all_roots": 384,
+          "n": 384,
+          "bought": 192,
+          "oracle": 6,
+          "short": 47,
+          "long": 7,
+          "improved": 25,
+          "harmed": 1,
+          "regret": {
+            "alternate": 28,
+            "gap": 29,
+            "static": 28,
+            "reopen": 26,
+            "rank": 24,
+            "likelihood": 27
+          }
+        },
+        "gravity_connect4": {
+          "all_roots": 384,
+          "n": 234,
+          "bought": 117,
+          "oracle": 0,
+          "short": 0,
+          "long": 0,
+          "improved": 0,
+          "harmed": 0,
+          "regret": {
+            "alternate": 0,
+            "gap": 0,
+            "static": 0,
+            "reopen": 0,
+            "rank": 0,
+            "likelihood": 0
+          }
+        },
+        "hex5": {
+          "all_roots": 384,
+          "n": 266,
+          "bought": 133,
+          "oracle": 0,
+          "short": 12,
+          "long": 0,
+          "improved": 6,
+          "harmed": 0,
+          "regret": {
+            "alternate": 6,
+            "gap": 10,
+            "static": 6,
+            "reopen": 4,
+            "rank": 2,
+            "likelihood": 4
+          }
+        },
+        "gomoku7": {
+          "all_roots": 373,
+          "n": 364,
+          "bought": 182,
+          "oracle": 0,
+          "short": 0,
+          "long": 0,
+          "improved": 0,
+          "harmed": 0,
+          "regret": {
+            "alternate": 0,
+            "gap": 0,
+            "static": 0,
+            "reopen": 0,
+            "rank": 0,
+            "likelihood": 0
+          }
+        }
+      },
+      "totals": {
+        "alternate": {
+          "regret": 60,
+          "macro": 0.023217222744360902
+        },
+        "gap": {
+          "regret": 66,
+          "macro": 0.027627662907268168
+        },
+        "static": {
+          "regret": 51,
+          "macro": 0.020287535244360902
+        },
+        "reopen": {
+          "regret": 50,
+          "macro": 0.018733356829573933
+        },
+        "rank": {
+          "regret": 45,
+          "macro": 0.015877095081453633
+        },
+        "likelihood": {
+          "regret": 50,
+          "macro": 0.018733356829573933
+        }
+      },
+      "max_absolute_error": {
+        "raw": 0.0,
+        "score": 2.706168622523819e-15,
+        "cutoff": 3.197442310920451e-14
+      },
+      "oracle": 10
+    }
+  }
+}
