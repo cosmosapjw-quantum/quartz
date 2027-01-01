@@ -1,0 +1,2828 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "source": "d4bf5608f0558b1bac44fedcf16e68dd158862b3668a1ce1331da152388696fb",
+  "audit": "b0cc1f925230d308cf6b90e177d039a156bfdcec1823e7edc538596ca08130a5",
+  "protocol": "eabe62633daaa8f99dc37aa1e7452a4964f1a60c01062f7346aece9b18bab47c",
+  "proof": "08a5a8b3b48264764faf5d11a3ae2a244a2661878b9e10644cd9d91928aa5102",
+  "reader_binary": "44517e397a3cd27f93f0c614133718f95b9cdcc614ba0e9cf6189695d6b1068b",
+  "anchor": "d7963b7859d8d84a",
+  "anchor_binary": "718214d0ec5c37f7ef096e78c397ea3b7a67caaffd39948ffd6887d530ecf6ed",
+  "openings": [
+    "O2_03_37",
+    "O2_01_44",
+    "O2_09_45",
+    "O2_00_04",
+    "O2_16_19",
+    "O2_01_41",
+    "O2_08_32",
+    "O2_17_03",
+    "O2_10_28",
+    "O2_24_02",
+    "O2_02_36",
+    "O2_10_07",
+    "O2_02_35",
+    "O2_09_23",
+    "O2_03_45",
+    "O2_10_22",
+    "O2_17_08",
+    "O2_03_44",
+    "O2_02_17",
+    "O2_02_05",
+    "O2_00_16",
+    "O2_09_28",
+    "O2_17_24",
+    "O2_17_38"
+  ],
+  "results": {
+    "EXIT1": {
+      "id": "2396f21b6553d9dba59b56388d6646996968c74353565676a78b685f36888954",
+      "raw": "ebd6ca2d0d0cc92c595ddefd45bf8a3970fffa7d6b8c6a7b408df59b92c2d7f3",
+      "weights": "08e179a2aef68675299498f1bb4a1a81bb400a59a4d490727a818bfc421063f0",
+      "observer": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+      "contrasts": {
+        "GQ-A1": {
+          "games": 48,
+          "wdl": [
+            16,
+            0,
+            32
+          ],
+          "score": 0.3333333333333333,
+          "score_lower": 0.22916666666666666,
+          "ratio": 0.23187965867314245,
+          "ratio_upper": 0.25392619391303484,
+          "original_resampling": {
+            "score_lower": 0.22916666666666666,
+            "ratio_upper": 0.2547043506136184
+          },
+          "screen_only": false,
+          "X": {
+            "moves": 192,
+            "sims": 6672,
+            "evaluated_rows": 2200,
+            "slots": 2200,
+            "physical_batches": 286,
+            "proof_nodes": 14579563,
+            "proof_ns": 564595361,
+            "elapsed_ns": 1840518909,
+            "skipped": 80,
+            "forced_loss": 32,
+            "native_stop": 0,
+            "examined": 8235,
+            "rows_per_move": 11.458333333333334,
+            "batches_per_move": 1.4895833333333333,
+            "sims_per_move": 34.75,
+            "paid_moves": 112,
+            "sims_per_paid": 59.57142857142857,
+            "rows_per_paid": 19.642857142857142
+          },
+          "Y": {
+            "moves": 200,
+            "sims": 12974,
+            "evaluated_rows": 9883,
+            "slots": 9883,
+            "physical_batches": 5105,
+            "proof_nodes": 0,
+            "proof_ns": 0,
+            "elapsed_ns": 26704611101,
+            "skipped": 0,
+            "forced_loss": 0,
+            "native_stop": 0,
+            "examined": 0,
+            "rows_per_move": 49.415,
+            "batches_per_move": 25.525,
+            "sims_per_move": 64.87,
+            "paid_moves": 200,
+            "sims_per_paid": 64.87,
+            "rows_per_paid": 49.415
+          }
+        },
+        "Q-A1": {
+          "games": 48,
+          "wdl": [
+            17,
+            0,
+            31
+          ],
+          "score": 0.3541666666666667,
+          "score_lower": 0.25,
+          "ratio": 0.31634171375231296,
+          "ratio_upper": 0.3358868435704478,
+          "original_resampling": {
+            "score_lower": 0.25,
+            "ratio_upper": 0.3356456957721494
+          },
+          "screen_only": false,
+          "X": {
+            "moves": 192,
+            "sims": 10041,
+            "evaluated_rows": 3079,
+            "slots": 3079,
+            "physical_batches": 417,
+            "proof_nodes": 0,
+            "proof_ns": 0,
+            "elapsed_ns": 1749202572,
+            "skipped": 0,
+            "forced_loss": 0,
+            "native_stop": 17,
+            "examined": 0,
+            "rows_per_move": 16.036458333333332,
+            "batches_per_move": 2.171875,
+            "sims_per_move": 52.296875,
+            "paid_moves": 175,
+            "sims_per_paid": 57.37714285714286,
+            "rows_per_paid": 17.594285714285714
+          },
+          "Y": {
+            "moves": 199,
+            "sims": 12911,
+            "evaluated_rows": 10088,
+            "slots": 10088,
+            "physical_batches": 5200,
+            "proof_nodes": 0,
+            "proof_ns": 0,
+            "elapsed_ns": 26879012852,
+            "skipped": 0,
+            "forced_loss": 0,
+            "native_stop": 0,
+            "examined": 0,
+            "rows_per_move": 50.69346733668342,
+            "batches_per_move": 26.13065326633166,
+            "sims_per_move": 64.87939698492463,
+            "paid_moves": 199,
+            "sims_per_paid": 64.87939698492463,
+            "rows_per_paid": 50.69346733668342
+          }
+        },
+        "GA1-A1": {
+          "games": 48,
+          "wdl": [
+            22,
+            0,
+            26
+          ],
+          "score": 0.4583333333333333,
+          "score_lower": 0.4166666666666667,
+          "ratio": 0.6621779952054685,
+          "ratio_upper": 0.7014110422545105,
+          "original_resampling": {
+            "score_lower": 0.4166666666666667,
+            "ratio_upper": 0.7000987985747658
+          },
+          "screen_only": false,
+          "X": {
+            "moves": 191,
+            "sims": 6240,
+            "evaluated_rows": 6293,
+            "slots": 6293,
+            "physical_batches": 3233,
+            "proof_nodes": 14451683,
+            "proof_ns": 552373461,
+            "elapsed_ns": 15776235658,
+            "skipped": 95,
+            "forced_loss": 26,
+            "native_stop": 0,
+            "examined": 8179,
+            "rows_per_move": 32.94764397905759,
+            "batches_per_move": 16.926701570680628,
+            "sims_per_move": 32.67015706806283,
+            "paid_moves": 96,
+            "sims_per_paid": 65.0,
+            "rows_per_paid": 65.55208333333333
+          },
+          "Y": {
+            "moves": 193,
+            "sims": 12521,
+            "evaluated_rows": 9603,
+            "slots": 9603,
+            "physical_batches": 4951,
+            "proof_nodes": 0,
+            "proof_ns": 0,
+            "elapsed_ns": 25796318082,
+            "skipped": 0,
+            "forced_loss": 0,
+            "native_stop": 0,
+            "examined": 0,
+            "rows_per_move": 49.75647668393783,
+            "batches_per_move": 25.65284974093264,
+            "sims_per_move": 64.87564766839378,
+            "paid_moves": 193,
+            "sims_per_paid": 64.87564766839378,
+            "rows_per_paid": 49.75647668393783
+          }
+        },
+        "GQ-Q": {
+          "games": 48,
+          "wdl": [
+            24,
+            0,
+            24
+          ],
+          "score": 0.5,
+          "score_lower": 0.5,
+          "ratio": 0.6706958510290756,
+          "ratio_upper": 0.7043539232745049,
+          "original_resampling": {
+            "score_lower": 0.5,
+            "ratio_upper": 0.7048506440120581
+          },
+          "screen_only": false,
+          "X": {
+            "moves": 208,
+            "sims": 6552,
+            "evaluated_rows": 2053,
+            "slots": 2053,
+            "physical_batches": 271,
+            "proof_nodes": 15388651,
+            "proof_ns": 601379011,
+            "elapsed_ns": 1748684220,
+            "skipped": 99,
+            "forced_loss": 24,
+            "native_stop": 0,
+            "examined": 8838,
+            "rows_per_move": 9.870192307692308,
+            "batches_per_move": 1.3028846153846154,
+            "sims_per_move": 31.5,
+            "paid_moves": 109,
+            "sims_per_paid": 60.11009174311926,
+            "rows_per_paid": 18.834862385321102
+          },
+          "Y": {
+            "moves": 208,
+            "sims": 10993,
+            "evaluated_rows": 3061,
+            "slots": 3061,
+            "physical_batches": 424,
+            "proof_nodes": 0,
+            "proof_ns": 0,
+            "elapsed_ns": 1666755774,
+            "skipped": 0,
+            "forced_loss": 0,
+            "native_stop": 24,
+            "examined": 0,
+            "rows_per_move": 14.716346153846153,
+            "batches_per_move": 2.0384615384615383,
+            "sims_per_move": 52.85096153846154,
+            "paid_moves": 184,
+            "sims_per_paid": 59.744565217391305,
+            "rows_per_paid": 16.63586956521739
+          }
+        }
+      },
+      "fixed_replay": {
+        "Q-A1": {
+          "n": 192,
+          "actual": 3079,
+          "save": 779,
+          "save_forced": 403,
+          "already_free": 17,
+          "same_action_save": 376,
+          "changed": 38
+        },
+        "GQ-Q": {
+          "n": 208,
+          "actual": 3061,
+          "save": 1008,
+          "save_forced": 580,
+          "already_free": 24,
+          "same_action_save": 441,
+          "changed": 65
+        }
+      },
+      "first_divergence": {
+        "certificate": 23,
+        "identical": 1
+      },
+      "handover": {
+        "GQ-A1": {
+          "first": {
+            "Y_next_4": 13,
+            "Y_loss": 14,
+            "X_next_4": 26,
+            "X_loss": 26,
+            "X_all_exposed": 6,
+            "Y_already_3": 1,
+            "Y_all_exposed": 2
+          },
+          "cases": [
+            [
+              0,
+              true,
+              "Y",
+              5,
+              5,
+              0,
+              "next_4",
+              true
+            ],
+            [
+              0,
+              false,
+              "Y",
+              6,
+              18,
+              9,
+              "next_4",
+              true
+            ],
+            [
+              1,
+              false,
+              "X",
+              5,
+              8,
+              4,
+              "next_4",
+              true
+            ],
+            [
+              1,
+              true,
+              "X",
+              4,
+              0,
+              43,
+              "next_4",
+              true
+            ],
+            [
+              2,
+              true,
+              "X",
+              4,
+              18,
+              42,
+              "next_4",
+              true
+            ],
+            [
+              2,
+              false,
+              "X",
+              3,
+              16,
+              1,
+              "next_4",
+              true
+            ],
+            [
+              3,
+              true,
+              "X",
+              10,
+              33,
+              12,
+              "next_4",
+              true
+            ],
+            [
+              4,
+              true,
+              "X",
+              6,
+              39,
+              1,
+              "next_4",
+              true
+            ],
+            [
+              4,
+              false,
+              "X",
+              5,
+              28,
+              9,
+              "next_4",
+              true
+            ],
+            [
+              5,
+              false,
+              "Y",
+              14,
+              8,
+              22,
+              "already_3",
+              true
+            ],
+            [
+              5,
+              true,
+              "X",
+              8,
+              13,
+              12,
+              "next_4",
+              true
+            ],
+            [
+              6,
+              true,
+              "X",
+              4,
+              35,
+              29,
+              "next_4",
+              true
+            ],
+            [
+              7,
+              false,
+              "Y",
+              6,
+              26,
+              2,
+              "next_4",
+              true
+            ],
+            [
+              8,
+              true,
+              "X",
+              8,
+              39,
+              2,
+              "next_4",
+              true
+            ],
+            [
+              10,
+              true,
+              "X",
+              4,
+              16,
+              15,
+              "next_4",
+              true
+            ],
+            [
+              10,
+              false,
+              "X",
+              9,
+              18,
+              1,
+              "next_4",
+              true
+            ],
+            [
+              11,
+              false,
+              "X",
+              5,
+              37,
+              2,
+              "next_4",
+              true
+            ],
+            [
+              11,
+              true,
+              "Y",
+              5,
+              17,
+              2,
+              "next_4",
+              true
+            ],
+            [
+              12,
+              true,
+              "X",
+              6,
+              19,
+              3,
+              "next_4",
+              true
+            ],
+            [
+              13,
+              false,
+              "Y",
+              6,
+              10,
+              21,
+              "next_4",
+              true
+            ],
+            [
+              13,
+              true,
+              "X",
+              4,
+              16,
+              21,
+              "next_4",
+              true
+            ],
+            [
+              14,
+              true,
+              "X",
+              6,
+              16,
+              6,
+              "next_4",
+              true
+            ],
+            [
+              14,
+              false,
+              "Y",
+              6,
+              18,
+              8,
+              "next_4",
+              true
+            ],
+            [
+              15,
+              false,
+              "Y",
+              4,
+              44,
+              14,
+              "next_4",
+              true
+            ],
+            [
+              16,
+              true,
+              "Y",
+              3,
+              26,
+              3,
+              "next_4",
+              true
+            ],
+            [
+              16,
+              false,
+              "X",
+              3,
+              16,
+              3,
+              "next_4",
+              true
+            ],
+            [
+              17,
+              false,
+              "X",
+              5,
+              36,
+              18,
+              "next_4",
+              true
+            ],
+            [
+              17,
+              true,
+              "Y",
+              7,
+              17,
+              37,
+              "next_4",
+              true
+            ],
+            [
+              18,
+              true,
+              "X",
+              4,
+              48,
+              3,
+              "next_4",
+              true
+            ],
+            [
+              18,
+              false,
+              "Y",
+              4,
+              48,
+              3,
+              "next_4",
+              true
+            ],
+            [
+              19,
+              false,
+              "Y",
+              6,
+              33,
+              9,
+              "next_4",
+              true
+            ],
+            [
+              19,
+              true,
+              "X",
+              6,
+              48,
+              1,
+              "next_4",
+              true
+            ],
+            [
+              20,
+              true,
+              "X",
+              6,
+              23,
+              14,
+              "next_4",
+              true
+            ],
+            [
+              20,
+              false,
+              "X",
+              7,
+              38,
+              4,
+              "next_4",
+              true
+            ],
+            [
+              21,
+              false,
+              "X",
+              3,
+              22,
+              2,
+              "next_4",
+              true
+            ],
+            [
+              21,
+              true,
+              "Y",
+              3,
+              22,
+              2,
+              "next_4",
+              true
+            ],
+            [
+              22,
+              true,
+              "X",
+              4,
+              18,
+              8,
+              "next_4",
+              true
+            ],
+            [
+              22,
+              false,
+              "X",
+              3,
+              10,
+              9,
+              "next_4",
+              true
+            ],
+            [
+              23,
+              false,
+              "X",
+              3,
+              39,
+              3,
+              "next_4",
+              true
+            ],
+            [
+              23,
+              true,
+              "Y",
+              3,
+              39,
+              3,
+              "next_4",
+              true
+            ]
+          ]
+        },
+        "Q-A1": {
+          "first": {
+            "Y_next_4": 14,
+            "Y_loss": 15,
+            "X_next_4": 24,
+            "X_loss": 24,
+            "Y_already_3": 2,
+            "X_all_exposed": 7,
+            "Y_all_exposed": 2
+          },
+          "cases": [
+            [
+              0,
+              true,
+              "Y",
+              5,
+              5,
+              0,
+              "next_4",
+              true
+            ],
+            [
+              0,
+              false,
+              "Y",
+              6,
+              18,
+              9,
+              "next_4",
+              true
+            ],
+            [
+              1,
+              false,
+              "X",
+              5,
+              8,
+              4,
+              "next_4",
+              true
+            ],
+            [
+              1,
+              true,
+              "X",
+              4,
+              0,
+              43,
+              "next_4",
+              true
+            ],
+            [
+              2,
+              true,
+              "X",
+              4,
+              18,
+              43,
+              "next_4",
+              true
+            ],
+            [
+              2,
+              false,
+              "X",
+              3,
+              16,
+              1,
+              "next_4",
+              true
+            ],
+            [
+              3,
+              false,
+              "Y",
+              12,
+              5,
+              27,
+              "already_3",
+              true
+            ],
+            [
+              3,
+              true,
+              "X",
+              6,
+              33,
+              3,
+              "next_4",
+              true
+            ],
+            [
+              4,
+              true,
+              "X",
+              6,
+              39,
+              1,
+              "next_4",
+              true
+            ],
+            [
+              4,
+              false,
+              "X",
+              5,
+              28,
+              9,
+              "next_4",
+              true
+            ],
+            [
+              5,
+              false,
+              "Y",
+              14,
+              8,
+              22,
+              "already_3",
+              true
+            ],
+            [
+              5,
+              true,
+              "Y",
+              5,
+              17,
+              4,
+              "next_4",
+              true
+            ],
+            [
+              6,
+              true,
+              "X",
+              4,
+              35,
+              29,
+              "next_4",
+              true
+            ],
+            [
+              7,
+              false,
+              "Y",
+              6,
+              26,
+              2,
+              "next_4",
+              false
+            ],
+            [
+              7,
+              true,
+              "X",
+              6,
+              0,
+              13,
+              "next_4",
+              true
+            ],
+            [
+              8,
+              true,
+              "X",
+              6,
+              48,
+              14,
+              "next_4",
+              true
+            ],
+            [
+              10,
+              true,
+              "X",
+              4,
+              16,
+              15,
+              "next_4",
+              true
+            ],
+            [
+              10,
+              false,
+              "Y",
+              14,
+              31,
+              1,
+              "next_4",
+              true
+            ],
+            [
+              11,
+              false,
+              "X",
+              5,
+              37,
+              2,
+              "next_4",
+              true
+            ],
+            [
+              12,
+              true,
+              "X",
+              8,
+              48,
+              3,
+              "next_4",
+              true
+            ],
+            [
+              13,
+              false,
+              "Y",
+              4,
+              44,
+              21,
+              "next_4",
+              true
+            ],
+            [
+              13,
+              true,
+              "X",
+              4,
+              16,
+              21,
+              "next_4",
+              true
+            ],
+            [
+              14,
+              false,
+              "Y",
+              6,
+              18,
+              8,
+              "next_4",
+              true
+            ],
+            [
+              15,
+              false,
+              "Y",
+              4,
+              48,
+              14,
+              "next_4",
+              true
+            ],
+            [
+              16,
+              true,
+              "Y",
+              3,
+              26,
+              3,
+              "next_4",
+              true
+            ],
+            [
+              16,
+              false,
+              "X",
+              3,
+              16,
+              3,
+              "next_4",
+              true
+            ],
+            [
+              17,
+              false,
+              "X",
+              5,
+              36,
+              18,
+              "next_4",
+              true
+            ],
+            [
+              17,
+              true,
+              "Y",
+              9,
+              31,
+              37,
+              "next_4",
+              true
+            ],
+            [
+              18,
+              true,
+              "X",
+              4,
+              48,
+              3,
+              "next_4",
+              true
+            ],
+            [
+              18,
+              false,
+              "Y",
+              4,
+              7,
+              3,
+              "next_4",
+              true
+            ],
+            [
+              19,
+              false,
+              "Y",
+              6,
+              33,
+              9,
+              "next_4",
+              true
+            ],
+            [
+              19,
+              true,
+              "X",
+              6,
+              48,
+              1,
+              "next_4",
+              true
+            ],
+            [
+              20,
+              true,
+              "X",
+              6,
+              23,
+              14,
+              "next_4",
+              true
+            ],
+            [
+              20,
+              false,
+              "X",
+              7,
+              38,
+              4,
+              "next_4",
+              true
+            ],
+            [
+              21,
+              false,
+              "X",
+              3,
+              22,
+              2,
+              "next_4",
+              true
+            ],
+            [
+              21,
+              true,
+              "Y",
+              3,
+              22,
+              2,
+              "next_4",
+              true
+            ],
+            [
+              22,
+              true,
+              "X",
+              4,
+              18,
+              8,
+              "next_4",
+              true
+            ],
+            [
+              22,
+              false,
+              "X",
+              3,
+              10,
+              9,
+              "next_4",
+              true
+            ],
+            [
+              23,
+              false,
+              "X",
+              3,
+              39,
+              3,
+              "next_4",
+              true
+            ],
+            [
+              23,
+              true,
+              "Y",
+              3,
+              39,
+              3,
+              "next_4",
+              true
+            ]
+          ]
+        },
+        "GA1-A1": {
+          "first": {
+            "Y_next_4": 20,
+            "Y_loss": 20,
+            "X_next_4": 24,
+            "X_loss": 24,
+            "X_all_exposed": 2,
+            "Y_all_exposed": 2
+          },
+          "cases": [
+            [
+              0,
+              true,
+              "Y",
+              9,
+              45,
+              17,
+              "next_4",
+              true
+            ],
+            [
+              0,
+              false,
+              "X",
+              5,
+              5,
+              0,
+              "next_4",
+              true
+            ],
+            [
+              1,
+              false,
+              "Y",
+              4,
+              16,
+              43,
+              "next_4",
+              true
+            ],
+            [
+              1,
+              true,
+              "X",
+              4,
+              16,
+              43,
+              "next_4",
+              true
+            ],
+            [
+              2,
+              true,
+              "Y",
+              3,
+              28,
+              1,
+              "next_4",
+              true
+            ],
+            [
+              2,
+              false,
+              "X",
+              3,
+              28,
+              1,
+              "next_4",
+              true
+            ],
+            [
+              3,
+              false,
+              "X",
+              7,
+              13,
+              2,
+              "next_4",
+              true
+            ],
+            [
+              3,
+              true,
+              "X",
+              4,
+              39,
+              1,
+              "next_4",
+              true
+            ],
+            [
+              4,
+              true,
+              "X",
+              6,
+              44,
+              1,
+              "next_4",
+              true
+            ],
+            [
+              4,
+              false,
+              "Y",
+              6,
+              44,
+              1,
+              "next_4",
+              true
+            ],
+            [
+              5,
+              false,
+              "Y",
+              6,
+              13,
+              3,
+              "next_4",
+              true
+            ],
+            [
+              5,
+              true,
+              "X",
+              6,
+              13,
+              3,
+              "next_4",
+              true
+            ],
+            [
+              7,
+              false,
+              "Y",
+              6,
+              48,
+              30,
+              "next_4",
+              true
+            ],
+            [
+              7,
+              true,
+              "X",
+              6,
+              43,
+              30,
+              "next_4",
+              true
+            ],
+            [
+              8,
+              true,
+              "X",
+              6,
+              7,
+              14,
+              "next_4",
+              true
+            ],
+            [
+              8,
+              false,
+              "Y",
+              6,
+              7,
+              14,
+              "next_4",
+              true
+            ],
+            [
+              10,
+              true,
+              "X",
+              4,
+              39,
+              9,
+              "next_4",
+              true
+            ],
+            [
+              10,
+              false,
+              "Y",
+              4,
+              15,
+              9,
+              "next_4",
+              true
+            ],
+            [
+              11,
+              false,
+              "X",
+              5,
+              17,
+              2,
+              "next_4",
+              true
+            ],
+            [
+              11,
+              true,
+              "Y",
+              5,
+              17,
+              2,
+              "next_4",
+              true
+            ],
+            [
+              12,
+              true,
+              "X",
+              6,
+              13,
+              3,
+              "next_4",
+              true
+            ],
+            [
+              12,
+              false,
+              "Y",
+              6,
+              48,
+              9,
+              "next_4",
+              true
+            ],
+            [
+              13,
+              false,
+              "Y",
+              4,
+              48,
+              21,
+              "next_4",
+              true
+            ],
+            [
+              13,
+              true,
+              "X",
+              4,
+              5,
+              15,
+              "next_4",
+              true
+            ],
+            [
+              14,
+              true,
+              "Y",
+              7,
+              16,
+              31,
+              "next_4",
+              true
+            ],
+            [
+              14,
+              false,
+              "X",
+              7,
+              16,
+              31,
+              "next_4",
+              true
+            ],
+            [
+              15,
+              false,
+              "Y",
+              4,
+              39,
+              1,
+              "next_4",
+              true
+            ],
+            [
+              15,
+              true,
+              "X",
+              4,
+              39,
+              1,
+              "next_4",
+              true
+            ],
+            [
+              16,
+              true,
+              "Y",
+              3,
+              26,
+              3,
+              "next_4",
+              true
+            ],
+            [
+              16,
+              false,
+              "X",
+              3,
+              18,
+              3,
+              "next_4",
+              true
+            ],
+            [
+              17,
+              false,
+              "X",
+              7,
+              17,
+              37,
+              "next_4",
+              true
+            ],
+            [
+              17,
+              true,
+              "Y",
+              7,
+              17,
+              37,
+              "next_4",
+              true
+            ],
+            [
+              18,
+              true,
+              "X",
+              4,
+              48,
+              3,
+              "next_4",
+              true
+            ],
+            [
+              18,
+              false,
+              "Y",
+              4,
+              48,
+              3,
+              "next_4",
+              true
+            ],
+            [
+              19,
+              false,
+              "X",
+              7,
+              19,
+              4,
+              "next_4",
+              true
+            ],
+            [
+              19,
+              true,
+              "X",
+              6,
+              10,
+              9,
+              "next_4",
+              true
+            ],
+            [
+              20,
+              true,
+              "X",
+              6,
+              1,
+              14,
+              "next_4",
+              true
+            ],
+            [
+              20,
+              false,
+              "Y",
+              6,
+              1,
+              14,
+              "next_4",
+              true
+            ],
+            [
+              21,
+              false,
+              "X",
+              3,
+              22,
+              2,
+              "next_4",
+              true
+            ],
+            [
+              21,
+              true,
+              "Y",
+              3,
+              22,
+              2,
+              "next_4",
+              true
+            ],
+            [
+              22,
+              true,
+              "Y",
+              3,
+              18,
+              9,
+              "next_4",
+              true
+            ],
+            [
+              22,
+              false,
+              "X",
+              3,
+              18,
+              9,
+              "next_4",
+              true
+            ],
+            [
+              23,
+              false,
+              "X",
+              3,
+              39,
+              3,
+              "next_4",
+              true
+            ],
+            [
+              23,
+              true,
+              "Y",
+              3,
+              39,
+              3,
+              "next_4",
+              true
+            ]
+          ]
+        },
+        "GQ-Q": {
+          "first": {
+            "X_next_4": 19,
+            "X_loss": 19,
+            "Y_next_4": 19,
+            "Y_loss": 19,
+            "X_all_exposed": 5,
+            "Y_all_exposed": 5
+          },
+          "cases": [
+            [
+              0,
+              true,
+              "X",
+              8,
+              18,
+              9,
+              "next_4",
+              true
+            ],
+            [
+              0,
+              false,
+              "Y",
+              8,
+              18,
+              9,
+              "next_4",
+              true
+            ],
+            [
+              1,
+              false,
+              "Y",
+              4,
+              16,
+              43,
+              "next_4",
+              true
+            ],
+            [
+              1,
+              true,
+              "X",
+              4,
+              16,
+              43,
+              "next_4",
+              true
+            ],
+            [
+              2,
+              true,
+              "Y",
+              5,
+              28,
+              2,
+              "next_4",
+              true
+            ],
+            [
+              2,
+              false,
+              "X",
+              5,
+              28,
+              2,
+              "next_4",
+              true
+            ],
+            [
+              4,
+              true,
+              "X",
+              8,
+              43,
+              14,
+              "next_4",
+              true
+            ],
+            [
+              4,
+              false,
+              "Y",
+              8,
+              43,
+              14,
+              "next_4",
+              true
+            ],
+            [
+              5,
+              false,
+              "X",
+              5,
+              17,
+              4,
+              "next_4",
+              true
+            ],
+            [
+              5,
+              true,
+              "Y",
+              5,
+              17,
+              4,
+              "next_4",
+              true
+            ],
+            [
+              6,
+              true,
+              "X",
+              4,
+              35,
+              29,
+              "next_4",
+              true
+            ],
+            [
+              6,
+              false,
+              "Y",
+              4,
+              35,
+              29,
+              "next_4",
+              true
+            ],
+            [
+              8,
+              true,
+              "X",
+              6,
+              48,
+              14,
+              "next_4",
+              true
+            ],
+            [
+              8,
+              false,
+              "Y",
+              6,
+              48,
+              14,
+              "next_4",
+              true
+            ],
+            [
+              10,
+              true,
+              "X",
+              4,
+              16,
+              15,
+              "next_4",
+              true
+            ],
+            [
+              10,
+              false,
+              "Y",
+              4,
+              16,
+              15,
+              "next_4",
+              true
+            ],
+            [
+              11,
+              false,
+              "X",
+              5,
+              37,
+              2,
+              "next_4",
+              true
+            ],
+            [
+              11,
+              true,
+              "Y",
+              5,
+              37,
+              2,
+              "next_4",
+              true
+            ],
+            [
+              12,
+              true,
+              "Y",
+              7,
+              28,
+              14,
+              "next_4",
+              true
+            ],
+            [
+              12,
+              false,
+              "X",
+              7,
+              28,
+              14,
+              "next_4",
+              true
+            ],
+            [
+              13,
+              false,
+              "Y",
+              4,
+              16,
+              21,
+              "next_4",
+              true
+            ],
+            [
+              13,
+              true,
+              "X",
+              4,
+              16,
+              21,
+              "next_4",
+              true
+            ],
+            [
+              14,
+              true,
+              "Y",
+              5,
+              16,
+              2,
+              "next_4",
+              true
+            ],
+            [
+              14,
+              false,
+              "X",
+              5,
+              16,
+              2,
+              "next_4",
+              true
+            ],
+            [
+              16,
+              true,
+              "Y",
+              3,
+              16,
+              3,
+              "next_4",
+              true
+            ],
+            [
+              16,
+              false,
+              "X",
+              3,
+              16,
+              3,
+              "next_4",
+              true
+            ],
+            [
+              17,
+              false,
+              "X",
+              5,
+              36,
+              18,
+              "next_4",
+              true
+            ],
+            [
+              17,
+              true,
+              "Y",
+              5,
+              36,
+              18,
+              "next_4",
+              true
+            ],
+            [
+              18,
+              true,
+              "X",
+              4,
+              48,
+              3,
+              "next_4",
+              true
+            ],
+            [
+              18,
+              false,
+              "Y",
+              4,
+              48,
+              3,
+              "next_4",
+              true
+            ],
+            [
+              20,
+              true,
+              "X",
+              6,
+              23,
+              4,
+              "next_4",
+              true
+            ],
+            [
+              20,
+              false,
+              "Y",
+              6,
+              23,
+              4,
+              "next_4",
+              true
+            ],
+            [
+              21,
+              false,
+              "X",
+              3,
+              22,
+              2,
+              "next_4",
+              true
+            ],
+            [
+              21,
+              true,
+              "Y",
+              3,
+              22,
+              2,
+              "next_4",
+              true
+            ],
+            [
+              22,
+              true,
+              "X",
+              4,
+              18,
+              8,
+              "next_4",
+              true
+            ],
+            [
+              22,
+              false,
+              "Y",
+              4,
+              18,
+              8,
+              "next_4",
+              true
+            ],
+            [
+              23,
+              false,
+              "X",
+              3,
+              39,
+              3,
+              "next_4",
+              true
+            ],
+            [
+              23,
+              true,
+              "Y",
+              3,
+              39,
+              3,
+              "next_4",
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "Gen2-174": {
+      "id": "11a279c22b74d45d0da35900bc69d7dc5f82e3bfa8997e97bbbb8ed56c22d29e",
+      "raw": "3122c6da0b6959650503a1e22f40d9ef399bd953fffef5adb05ec38331ac74c6",
+      "weights": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+      "observer": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+      "contrasts": {
+        "GQ-Q": {
+          "games": 48,
+          "wdl": [
+            28,
+            0,
+            20
+          ],
+          "score": 0.5833333333333334,
+          "score_lower": 0.5208333333333334,
+          "ratio": 0.6186597268403949,
+          "ratio_upper": 0.656614101534781,
+          "original_resampling": {
+            "score_lower": 0.5208333333333334,
+            "ratio_upper": 0.6566766937911167
+          },
+          "screen_only": true,
+          "X": {
+            "moves": 433,
+            "sims": 15672,
+            "evaluated_rows": 4504,
+            "slots": 4504,
+            "physical_batches": 610,
+            "proof_nodes": 23444832,
+            "proof_ns": 963030418,
+            "elapsed_ns": 6520215381,
+            "skipped": 176,
+            "forced_loss": 20,
+            "native_stop": 0,
+            "examined": 16120,
+            "rows_per_move": 10.401847575057737,
+            "batches_per_move": 1.4087759815242493,
+            "sims_per_move": 36.19399538106236,
+            "paid_moves": 257,
+            "sims_per_paid": 60.98054474708171,
+            "rows_per_paid": 17.525291828793776
+          },
+          "Y": {
+            "moves": 429,
+            "sims": 21254,
+            "evaluated_rows": 7213,
+            "slots": 7236,
+            "physical_batches": 977,
+            "proof_nodes": 0,
+            "proof_ns": 0,
+            "elapsed_ns": 7884991602,
+            "skipped": 0,
+            "forced_loss": 0,
+            "native_stop": 20,
+            "examined": 0,
+            "rows_per_move": 16.813519813519815,
+            "batches_per_move": 2.277389277389277,
+            "sims_per_move": 49.54312354312354,
+            "paid_moves": 409,
+            "sims_per_paid": 51.965770171149146,
+            "rows_per_paid": 17.635696821515893
+          }
+        }
+      },
+      "fixed_replay": {
+        "GQ-Q": {
+          "n": 429,
+          "actual": 7213,
+          "save": 3199,
+          "save_forced": 1353,
+          "already_free": 20,
+          "same_action_save": 1317,
+          "changed": 97
+        }
+      },
+      "first_divergence": {
+        "certificate": 24
+      },
+      "handover": {
+        "GQ-Q": {
+          "first": {
+            "Y_all_exposed": 14,
+            "X_all_exposed": 13,
+            "X_next_4": 11,
+            "X_loss": 9,
+            "Y_next_4": 14,
+            "Y_loss": 14
+          },
+          "cases": [
+            [
+              1,
+              false,
+              "X",
+              13,
+              24,
+              15,
+              "next_4",
+              true
+            ],
+            [
+              1,
+              true,
+              "Y",
+              13,
+              24,
+              15,
+              "next_4",
+              true
+            ],
+            [
+              2,
+              true,
+              "Y",
+              11,
+              23,
+              17,
+              "next_4",
+              true
+            ],
+            [
+              2,
+              false,
+              "X",
+              11,
+              23,
+              17,
+              "next_4",
+              false
+            ],
+            [
+              2,
+              false,
+              "Y",
+              28,
+              30,
+              20,
+              "next_4",
+              true
+            ],
+            [
+              7,
+              false,
+              "Y",
+              16,
+              23,
+              6,
+              "next_4",
+              true
+            ],
+            [
+              9,
+              false,
+              "Y",
+              10,
+              16,
+              5,
+              "next_4",
+              true
+            ],
+            [
+              9,
+              true,
+              "X",
+              10,
+              16,
+              5,
+              "next_4",
+              true
+            ],
+            [
+              10,
+              true,
+              "X",
+              10,
+              10,
+              15,
+              "next_4",
+              true
+            ],
+            [
+              10,
+              false,
+              "Y",
+              10,
+              10,
+              15,
+              "next_4",
+              true
+            ],
+            [
+              11,
+              false,
+              "Y",
+              14,
+              16,
+              5,
+              "next_4",
+              true
+            ],
+            [
+              14,
+              true,
+              "Y",
+              11,
+              16,
+              17,
+              "next_4",
+              true
+            ],
+            [
+              14,
+              false,
+              "X",
+              11,
+              16,
+              17,
+              "next_4",
+              true
+            ],
+            [
+              16,
+              true,
+              "Y",
+              7,
+              4,
+              15,
+              "next_4",
+              true
+            ],
+            [
+              16,
+              false,
+              "X",
+              7,
+              4,
+              15,
+              "next_4",
+              true
+            ],
+            [
+              17,
+              false,
+              "X",
+              11,
+              16,
+              17,
+              "next_4",
+              true
+            ],
+            [
+              17,
+              true,
+              "Y",
+              11,
+              16,
+              17,
+              "next_4",
+              true
+            ],
+            [
+              18,
+              true,
+              "X",
+              16,
+              24,
+              5,
+              "next_4",
+              true
+            ],
+            [
+              18,
+              false,
+              "Y",
+              16,
+              24,
+              5,
+              "next_4",
+              true
+            ],
+            [
+              19,
+              false,
+              "Y",
+              20,
+              23,
+              18,
+              "next_4",
+              true
+            ],
+            [
+              19,
+              true,
+              "X",
+              20,
+              23,
+              18,
+              "next_4",
+              true
+            ],
+            [
+              21,
+              false,
+              "Y",
+              10,
+              7,
+              14,
+              "next_4",
+              true
+            ],
+            [
+              21,
+              true,
+              "X",
+              10,
+              7,
+              14,
+              "next_4",
+              false
+            ],
+            [
+              22,
+              true,
+              "X",
+              8,
+              3,
+              23,
+              "next_4",
+              true
+            ],
+            [
+              22,
+              false,
+              "Y",
+              8,
+              3,
+              23,
+              "next_4",
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "Combo171": {
+      "id": "38bc2f16610de91c9afdeab05696be891ff3240ea39f276567803c9b488e9e67",
+      "raw": "96ffdb44fda59f9f4841a66ed0bf73c05e64b1c77ecbecec7f675363165f1d80",
+      "weights": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "observer": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+      "contrasts": {
+        "GQ-Q": {
+          "games": 48,
+          "wdl": [
+            36,
+            1,
+            11
+          ],
+          "score": 0.7604166666666666,
+          "score_lower": 0.6770833333333334,
+          "ratio": 0.529000073266826,
+          "ratio_upper": 0.57985718275087,
+          "original_resampling": {
+            "score_lower": 0.6770833333333334,
+            "ratio_upper": 0.5796722359934289
+          },
+          "screen_only": true,
+          "X": {
+            "moves": 456,
+            "sims": 16192,
+            "evaluated_rows": 4042,
+            "slots": 4050,
+            "physical_batches": 574,
+            "proof_nodes": 24267795,
+            "proof_ns": 1011573450,
+            "elapsed_ns": 5794551429,
+            "skipped": 196,
+            "forced_loss": 11,
+            "native_stop": 0,
+            "examined": 16936,
+            "rows_per_move": 8.864035087719298,
+            "batches_per_move": 1.2587719298245614,
+            "sims_per_move": 35.50877192982456,
+            "paid_moves": 260,
+            "sims_per_paid": 62.276923076923076,
+            "rows_per_paid": 15.546153846153846
+          },
+          "Y": {
+            "moves": 443,
+            "sims": 24205,
+            "evaluated_rows": 7423,
+            "slots": 7519,
+            "physical_batches": 1018,
+            "proof_nodes": 0,
+            "proof_ns": 0,
+            "elapsed_ns": 10223904565,
+            "skipped": 0,
+            "forced_loss": 0,
+            "native_stop": 11,
+            "examined": 0,
+            "rows_per_move": 16.756207674943568,
+            "batches_per_move": 2.2979683972911964,
+            "sims_per_move": 54.63882618510158,
+            "paid_moves": 432,
+            "sims_per_paid": 56.030092592592595,
+            "rows_per_paid": 17.18287037037037
+          }
+        }
+      },
+      "fixed_replay": {
+        "GQ-Q": {
+          "n": 443,
+          "actual": 7423,
+          "save": 3717,
+          "save_forced": 2296,
+          "already_free": 11,
+          "same_action_save": 2059,
+          "changed": 84
+        }
+      },
+      "first_divergence": {
+        "certificate": 24
+      },
+      "handover": {
+        "GQ-Q": {
+          "first": {
+            "Y_next_4": 25,
+            "Y_loss": 25,
+            "X_next_4": 17,
+            "X_loss": 8,
+            "X_all_exposed": 7,
+            "Y_all_exposed": 11
+          },
+          "cases": [
+            [
+              0,
+              true,
+              "Y",
+              13,
+              12,
+              16,
+              "next_4",
+              true
+            ],
+            [
+              0,
+              false,
+              "X",
+              13,
+              12,
+              16,
+              "next_4",
+              true
+            ],
+            [
+              2,
+              true,
+              "Y",
+              15,
+              10,
+              16,
+              "next_4",
+              true
+            ],
+            [
+              2,
+              false,
+              "X",
+              15,
+              10,
+              16,
+              "next_4",
+              true
+            ],
+            [
+              3,
+              true,
+              "Y",
+              11,
+              6,
+              15,
+              "next_4",
+              true
+            ],
+            [
+              4,
+              true,
+              "Y",
+              13,
+              5,
+              15,
+              "next_4",
+              true
+            ],
+            [
+              4,
+              false,
+              "X",
+              13,
+              5,
+              15,
+              "next_4",
+              false
+            ],
+            [
+              4,
+              false,
+              "Y",
+              16,
+              6,
+              18,
+              "next_4",
+              true
+            ],
+            [
+              5,
+              false,
+              "X",
+              11,
+              12,
+              15,
+              "next_4",
+              true
+            ],
+            [
+              5,
+              true,
+              "Y",
+              11,
+              12,
+              15,
+              "next_4",
+              true
+            ],
+            [
+              6,
+              true,
+              "X",
+              10,
+              11,
+              15,
+              "next_4",
+              false
+            ],
+            [
+              6,
+              false,
+              "Y",
+              10,
+              11,
+              15,
+              "next_4",
+              true
+            ],
+            [
+              7,
+              false,
+              "X",
+              11,
+              7,
+              11,
+              "next_4",
+              true
+            ],
+            [
+              7,
+              true,
+              "Y",
+              11,
+              7,
+              11,
+              "next_4",
+              true
+            ],
+            [
+              8,
+              true,
+              "Y",
+              15,
+              5,
+              15,
+              "next_4",
+              true
+            ],
+            [
+              8,
+              false,
+              "X",
+              15,
+              5,
+              15,
+              "next_4",
+              false
+            ],
+            [
+              8,
+              false,
+              "Y",
+              20,
+              13,
+              19,
+              "next_4",
+              true
+            ],
+            [
+              9,
+              true,
+              "Y",
+              15,
+              5,
+              15,
+              "next_4",
+              true
+            ],
+            [
+              10,
+              true,
+              "Y",
+              9,
+              5,
+              15,
+              "next_4",
+              true
+            ],
+            [
+              10,
+              false,
+              "X",
+              9,
+              5,
+              15,
+              "next_4",
+              true
+            ],
+            [
+              11,
+              false,
+              "X",
+              11,
+              4,
+              17,
+              "next_4",
+              true
+            ],
+            [
+              11,
+              true,
+              "Y",
+              11,
+              4,
+              17,
+              "next_4",
+              true
+            ],
+            [
+              12,
+              true,
+              "X",
+              12,
+              12,
+              16,
+              "next_4",
+              false
+            ],
+            [
+              12,
+              true,
+              "Y",
+              17,
+              20,
+              18,
+              "next_4",
+              true
+            ],
+            [
+              12,
+              false,
+              "Y",
+              12,
+              12,
+              16,
+              "next_4",
+              true
+            ],
+            [
+              14,
+              true,
+              "X",
+              10,
+              7,
+              15,
+              "next_4",
+              false
+            ],
+            [
+              14,
+              false,
+              "Y",
+              10,
+              7,
+              15,
+              "next_4",
+              true
+            ],
+            [
+              16,
+              true,
+              "X",
+              10,
+              0,
+              11,
+              "next_4",
+              false
+            ],
+            [
+              16,
+              false,
+              "Y",
+              10,
+              0,
+              11,
+              "next_4",
+              true
+            ],
+            [
+              17,
+              false,
+              "X",
+              11,
+              12,
+              16,
+              "next_4",
+              false
+            ],
+            [
+              17,
+              false,
+              "Y",
+              16,
+              6,
+              14,
+              "next_4",
+              true
+            ],
+            [
+              17,
+              true,
+              "Y",
+              11,
+              12,
+              16,
+              "next_4",
+              true
+            ],
+            [
+              18,
+              true,
+              "X",
+              12,
+              5,
+              10,
+              "next_4",
+              false
+            ],
+            [
+              18,
+              true,
+              "Y",
+              17,
+              13,
+              19,
+              "next_4",
+              true
+            ],
+            [
+              18,
+              false,
+              "Y",
+              12,
+              5,
+              10,
+              "next_4",
+              true
+            ],
+            [
+              20,
+              true,
+              "X",
+              18,
+              14,
+              19,
+              "next_4",
+              true
+            ],
+            [
+              20,
+              false,
+              "Y",
+              18,
+              14,
+              19,
+              "next_4",
+              true
+            ],
+            [
+              21,
+              false,
+              "X",
+              11,
+              10,
+              14,
+              "next_4",
+              true
+            ],
+            [
+              21,
+              true,
+              "Y",
+              11,
+              10,
+              14,
+              "next_4",
+              true
+            ],
+            [
+              22,
+              true,
+              "X",
+              8,
+              0,
+              15,
+              "next_4",
+              false
+            ],
+            [
+              22,
+              true,
+              "Y",
+              13,
+              10,
+              16,
+              "next_4",
+              true
+            ],
+            [
+              22,
+              false,
+              "Y",
+              8,
+              0,
+              15,
+              "next_4",
+              true
+            ]
+          ]
+        }
+      }
+    }
+  }
+}
