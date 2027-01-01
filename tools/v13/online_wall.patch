@@ -1,0 +1,60 @@
+--- a/src/mcts/coevol166.rs
++++ b/src/mcts/coevol166.rs
+@@ -2655,0 +2656,7 @@
++    let mut retained = None;
++    let arm = if is_prod && hard_budget && gpu_avail && vclock.is_none() && work_deadline_mono_ns.is_some() {
++        std::env::var("QUARTZ_WALL_PAIR").ok()
++    } else { None };
++    let capped = matches!(arm.as_deref(),Some("U"|"coin"|"first"));
++    let active = capped || matches!(arm.as_deref(), Some("Uwall"|"coinwall"));
++
+@@ -2737,0 +2745,19 @@
++        if active && ctrl.blocks_done == 3 {
++            let snap = carried_snapshot.as_ref().expect("wall prefix");
++            if snap.n_total != 48 { break; }
++            let q = snap.top1_q;
++            let buy = WALL_PAIR.with(|pair| {
++                let (i,first) = pair.get();
++                let grant = if i % 2 == 1 { !first }
++                    else if matches!(arm.as_deref(),Some("U"|"Uwall")) {
++                        1.0 - (q as f64).powi(2) >= 0.5465531748064272
++                    } else if arm.as_deref()==Some("first") { true }
++                    else { wall_coin(seed) };
++                WALL_EVENT.with(|e|e.set(Some((seed,i,q,grant,elapsed_ns))));
++                pair.set((i+1,grant));
++                grant
++            });
++            retained=Some((std::ptr::from_ref(&*engine.root),buy));
++            if !buy { early_stopped = true; break; }
++        }
++        if capped && ctrl.blocks_done >= 10 { break; }
+@@ -3113,0 +3140,7 @@
++    if let Some((root,buy))=retained {
++        let n=engine.root.n_total.load(Ordering::Relaxed);
++        if !std::ptr::eq(root,std::ptr::from_ref(&*engine.root))
++            || n < 48 || (!buy && n!=48) || (capped && n>160) {
++            return Err(("online_wall_discontinuity","root change or wrong visit count".into()));
++        }
++    }
+@@ -6312,0 +6346,17 @@
++}
++
++// Isolated wall-time experiment. One stream per process. A request may only
++// consume an eligible ticket if the original deadline guards admitted block 4.
++thread_local! {
++    static WALL_PAIR: std::cell::Cell<(u64,bool)> = const { std::cell::Cell::new((0,false)) };
++    static WALL_EVENT: std::cell::Cell<Option<(u64,u64,f32,bool,u64)>> = const { std::cell::Cell::new(None) };
++}
++pub(crate) fn online_wall_event() -> Option<(u64,u64,f32,bool,u64)> {
++    WALL_EVENT.with(|e|e.take())
++}
++
++fn wall_coin(seed: u64) -> bool {
++    let mut z = seed.wrapping_add(0x9e3779b97f4a7c15);
++    z = (z ^ (z >> 30)).wrapping_mul(0xbf58476d1ce4e5b9);
++    z = (z ^ (z >> 27)).wrapping_mul(0x94d049bb133111eb);
++    (z ^ (z >> 31)) & 1 == 1
+--- a/src/mcts_server.rs
++++ b/src/mcts_server.rs
+@@ -4304,0 +4305 @@
++                    "wall_pair": crate::mcts::coevol166::online_wall_event(),
