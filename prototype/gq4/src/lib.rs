@@ -42,6 +42,7 @@ fn windows(w: usize, h: usize) -> Vec<u64> {
     v
 }
 static FOUR: LazyLock<Vec<u64>> = LazyLock::new(|| windows(7, 7));
+#[cfg(test)]
 static GRAVITY: LazyLock<Vec<u64>> = LazyLock::new(|| windows(7, 6));
 const LEFT: u64 = 0x108421;
 fn connected(stones: u64, black: bool) -> bool {
@@ -71,6 +72,7 @@ fn connected(stones: u64, black: bool) -> bool {
         found = next;
     }
 }
+#[cfg(test)]
 fn shift(m: u64, n: usize, d: usize) -> u64 {
     let (left, mask) = if n == 8 {
         (0x0101010101010101, u64::MAX)
@@ -90,17 +92,74 @@ fn shift(m: u64, n: usize, d: usize) -> u64 {
         _ => r << (n + 1),
     }) & mask
 }
-fn placements(me: u64, them: u64, n: usize) -> u64 {
-    let mut out = 0;
-    for d in 0..8 {
-        let mut run = shift(me, n, d) & them;
-        while run != 0 {
-            let step = shift(run, n, d);
-            out |= step;
-            run = step & them
+
+// Two discs of opposite colours followed by an open square certify that
+// at least one player has a move. A miss always falls back to exact rays.
+#[inline(always)]
+fn witness(a: u64, b: u64, n: usize) -> bool {
+    let (mask, left) = if n == 8 {
+        (u64::MAX, 0x0101010101010101)
+    } else {
+        ((1 << 36) - 1, 0x41041041)
+    };
+    let e = mask & !(a | b);
+    let inside = !(left | (left << (n - 1)));
+    let ends = |d, m| {
+        (((a << d) & b | (b << d) & a) & m & (e >> d))
+            | (((a >> d) & b | (b >> d) & a) & m & (e << d))
+    };
+    ends(1, inside) | ends(n, u64::MAX) != 0
+}
+// Parallel directional fill. Every intervening disc in a nonvertical
+// direction lies off both edge files. Grow a run by 1, 1, 2 and 2 cells.
+#[inline(always)]
+fn rays<const N: usize, const TAKE: bool>(src: u64, others: u64, end: u64) -> u64 {
+    let board = u64::MAX >> (64 - N * N);
+    let left = board / ((1 << N) - 1);
+    let inner = board & !(left | left << (N - 1));
+    let mut result = 0;
+    for d in [1, N - 1, N, N + 1] {
+        let opp = if d == N { others } else { others & inner };
+        let mut up = (src << d) & opp;
+        let mut down = (src >> d) & opp;
+        up |= (up << d) & opp;
+        down |= (down >> d) & opp;
+        let u = opp & (opp << d);
+        let v = opp & (opp >> d);
+        up |= (up << (2 * d)) & u;
+        down |= (down >> (2 * d)) & v;
+        if N == 8 {
+            up |= (up << (2 * d)) & u;
+            down |= (down >> (2 * d)) & v;
+        }
+        let a = (up << d) & end;
+        let b = (down >> d) & end;
+        if TAKE {
+            result |= if a != 0 { up } else { 0 };
+            result |= if b != 0 { down } else { 0 };
+        } else {
+            result |= a | b
         }
     }
-    out & !(me | them)
+    result & board
+}
+#[inline(always)]
+fn placements(me: u64, them: u64, n: usize) -> u64 {
+    let free = !(me | them);
+    if n == 6 {
+        rays::<6, false>(me, them, free)
+    } else {
+        rays::<8, false>(me, them, free)
+    }
+}
+#[inline(always)]
+fn four(stones: u64) -> bool {
+    let row = 0x810204081u64;
+    let test = |d: usize| {
+        let pair = stones & (stones >> d);
+        pair & (pair >> (2 * d))
+    };
+    test(7) | (test(1) | test(8)) & (row * 15) | test(6) & (row * 120) != 0
 }
 impl State {
     fn initial(name: &str) -> Result<Self, &'static str> {
@@ -124,7 +183,7 @@ impl State {
         match self.g {
             Game::Four => FOUR.iter().any(|m| self.them & m == *m),
             Game::Hex => connected(self.them, (self.me | self.them).count_ones() % 2 == 1),
-            Game::Gravity => GRAVITY.iter().any(|m| self.them & m == *m),
+            Game::Gravity => four(self.them),
             Game::Discs(_) => false,
         }
     }
@@ -161,17 +220,11 @@ impl State {
             Game::Discs(n) if a == n * n => {}
             Game::Discs(n) => {
                 take = 1 << a;
-                for d in 0..8 {
-                    let mut x = shift(take, n, d);
-                    let mut ray = 0;
-                    while x & self.them != 0 {
-                        ray |= x;
-                        x = shift(x, n, d)
-                    }
-                    if x & self.me != 0 {
-                        flip |= ray
-                    }
-                }
+                flip = if n == 6 {
+                    rays::<6, true>(take, self.them, self.me)
+                } else {
+                    rays::<8, true>(take, self.them, self.me)
+                };
             }
             _ => take = 1 << a,
         }
@@ -183,6 +236,29 @@ impl State {
     }
     fn bound(&self, depth: u8, nodes: &mut usize) -> (i8, i8) {
         *nodes += 1;
+        if depth == 0 {
+            match self.g {
+                Game::Discs(n) => {
+                    if witness(self.me, self.them, n)
+                        || self.legal() != 0
+                        || placements(self.them, self.me, n) != 0
+                    {
+                        return (-1, 1);
+                    }
+                    let v = (self.me.count_ones() as i8 - self.them.count_ones() as i8).signum();
+                    return (v, v);
+                }
+                _ => {
+                    return if self.won() {
+                        (-1, -1)
+                    } else if self.legal() == 0 {
+                        (0, 0)
+                    } else {
+                        (-1, 1)
+                    }
+                }
+            }
+        }
         let actions = self.actions();
         if actions.is_empty() {
             let v = if matches!(self.g, Game::Discs(_)) {
@@ -194,9 +270,7 @@ impl State {
             };
             return (v, v);
         }
-        if depth == 0 {
-            return (-1, 1);
-        }
+
         let (mut lo, mut hi) = (-1, -1);
         for a in actions {
             let (l, h) = self.child(a).bound(depth - 1, nodes);
@@ -298,4 +372,71 @@ pub fn solve(name: &str, history: &[usize]) -> Result<Report, &'static str> {
     }
     let (n, b) = s.table(&actions);
     Ok((if history.len() % 2 == 0 { 1 } else { -1 }, n, b))
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn rays_and_terminal_witnesses() {
+        let mut x: u64 = 93545187;
+        let mut next = || {
+            x ^= x << 13;
+            x ^= x >> 7;
+            x ^= x << 17;
+            x
+        };
+        for n in [6, 8] {
+            let board = if n == 8 { u64::MAX } else { (1u64 << 36) - 1 };
+            for _ in 0..2500 {
+                let a = next() & board;
+                let b = next() & board & !a;
+                let mut slow = 0;
+                for d in 0..8 {
+                    let mut run = shift(a, n, d) & b;
+                    while run != 0 {
+                        let step = shift(run, n, d);
+                        slow |= step;
+                        run = step & b
+                    }
+                }
+                assert_eq!(slow & !(a | b), placements(a, b, n));
+                if witness(a, b, n) {
+                    assert_ne!(placements(a, b, n) | placements(b, a, n), 0)
+                }
+                for i in bits(placements(a, b, n)) {
+                    let mut changed = 0;
+                    for d in 0..8 {
+                        let mut z = shift(1 << i, n, d);
+                        let mut r = 0;
+                        while z & b != 0 {
+                            r |= z;
+                            z = shift(z, n, d)
+                        }
+                        if z & a != 0 {
+                            changed |= r
+                        }
+                    }
+                    let t = State {
+                        g: Game::Discs(n),
+                        me: a,
+                        them: b,
+                    }
+                    .child(i);
+                    assert_eq!(t.me, b & !changed);
+                    assert_eq!(t.them, a | changed | (1 << i));
+                }
+            }
+        }
+    }
+    #[test]
+    fn sliding_windows() {
+        let mut x = 934482357u64;
+        for _ in 0..10000 {
+            x ^= x << 13;
+            x ^= x >> 7;
+            x ^= x << 17;
+            let m = x & ((1 << 42) - 1);
+            assert_eq!(four(m), GRAVITY.iter().any(|w| m & w == *w));
+        }
+    }
 }

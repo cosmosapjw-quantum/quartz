@@ -3,6 +3,9 @@
 from dataclasses import dataclass
 import json
 import math
+import os
+import selectors
+import time
 import subprocess
 import threading
 from pathlib import Path
@@ -59,7 +62,12 @@ class Result:
 class Gate:
     """One trusted local Rust worker. The caller supplies a lazy MCTS callback."""
 
-    def __init__(self, exe):
+    def __init__(self, exe, *, timeout=2.0):
+        check(
+            type(timeout) in (int, float) and 0 < timeout <= 86400,
+            "timeout seconds out of range",
+        )
+        self.timeout = timeout
         self.exe = str(Path(exe).resolve(strict=True))
         self.lock = threading.Lock()
         self.proc = None
@@ -73,6 +81,8 @@ class Gate:
             text=True,
             encoding="ascii",
         )
+        self.poller = selectors.PollSelector()
+        self.poller.register(self.proc.stdout, selectors.EVENT_READ)
         return self
 
     def __exit__(self, *exc):
@@ -80,6 +90,7 @@ class Gate:
         self.proc = None
         if p is not None:
             try:
+                self.poller.close()
                 p.stdin.close()
                 p.wait(timeout=2)
             finally:
@@ -101,9 +112,23 @@ class Gate:
             if p is None or p.poll() is not None:
                 raise RuntimeError("gate not running")
             print(game, *moves, file=p.stdin, flush=True)
-            raw = p.stdout.readline(4096)
-        if not raw.endswith("\n"):
-            raise RuntimeError("truncated proof")
+            limit = time.monotonic() + self.timeout
+            data = bytearray()
+            while len(data) < 4096 and not data.endswith(b"\n"):
+                left = limit - time.monotonic()
+                if left <= 0 or not self.poller.select(left):
+                    p.kill()
+                    p.wait()
+                    raise TimeoutError("gate response timeout")
+                chunk = os.read(p.stdout.fileno(), 4096 - len(data))
+                if not chunk:
+                    break
+                data.extend(chunk)
+            raw = data.decode("ascii")
+            if raw.count("\n") != 1 or not raw.endswith("\n"):
+                p.kill()
+                p.wait()
+                raise RuntimeError("framing error")
         msg = json.loads(raw)
         if isinstance(msg, dict):
             raise ValueError(msg.get("error", "unexpected response"))

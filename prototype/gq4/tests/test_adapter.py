@@ -35,3 +35,24 @@ class Contract(unittest.TestCase):
             self.assertEqual(r.action, 17)
             self.assertFalse(r.skipped)
             self.assertEqual(r.probes[0][0], 17)
+
+
+class Transport(unittest.TestCase):
+    def test_invalid_time(self):
+        for sec in [0, -1, float("inf"), float("nan")]:
+            with self.assertRaises(ValueError):
+                Gate(__file__, timeout=sec)
+
+    @unittest.skipUnless(os.name == "posix", "POSIX pipes")
+    def test_stall(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as path:
+            worker = Path(path) / "bad"
+            worker.write_text("#!/bin/sh\nprintf '[1,'\nexec sleep 8\n")
+            worker.chmod(0o700)
+            with Gate(worker, timeout=0.1) as g:
+                with self.assertRaises(TimeoutError):
+                    g.query("hex5", [])
+                with self.assertRaises(RuntimeError):
+                    g.query("hex5", [])
