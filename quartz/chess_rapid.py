@@ -45,7 +45,7 @@ def _date(s):
 
 
 def _unit(unit):
-    import chess
+    from .dead import Board
 
     check(
         type(unit) is dict
@@ -65,7 +65,7 @@ def _unit(unit):
     pe._sha(unit["attestation"])
     moves = unit["moves"]
     check(type(moves) is list and len(moves) == 8, "expected eight-ply opening")
-    board = chess.Board()
+    board = Board()
     for token in moves:
         check(
             type(token) is str
@@ -86,7 +86,7 @@ def _unit(unit):
 
 def _game(pgn, seat, candidate, unit, spec, k, period):
     """Require a single standard game in the documented canonical PGN subset."""
-    import chess
+    from .dead import Board
 
     check(type(pgn) is str and "\r" not in pgn, "expected PGN string with LF")
     header, body = pgn.strip().split("\n\n", 1)
@@ -135,7 +135,7 @@ def _game(pgn, seat, candidate, unit, spec, k, period):
     # a move number, exact SAN or the final result. Reject null moves and RAV.
     words = re.findall(r"\{[^{}]*\}|[^\s]+", body)
     check(words and words.pop() == result, "missing or mismatched result")
-    board = chess.Board()
+    board = Board()
     clocks = {True: 600000, False: 600000}
     i = 0
     while i < len(words):

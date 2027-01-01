@@ -33,7 +33,9 @@ def position(words):
         "malformed history",
     )
     _check(len(words) - 2 <= MAX_PLIES, "impossible history length")
-    b = chess.Board()
+    from quartz.dead import Board
+
+    b = Board()
     for ply, token in enumerate(words[2:], 1):
         _check(not b.is_game_over(claim_draw=False), "move after termination")
         _check(
@@ -269,7 +271,7 @@ def serve(lines, output, factory):
 
 
 def main():
-    from . import a6_play as play, a6_cycle, a6_field
+    from . import a6_play as play, a6_field
 
     asset = base.credentials(
         os.getenv("QUARTZ_A7_WEIGHTS"), os.getenv("QUARTZ_A7_SHA256")
@@ -280,7 +282,9 @@ def main():
 
     def audited_binary():
         if binary is None:
-            return a6_cycle.wire()
+            from .a7_cycle import binary as default_binary
+
+            return default_binary()
         _check(digest(binary[0]) == binary[1], "engine SHA mismatch")
         return binary[0]
 
