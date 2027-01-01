@@ -1,33 +1,8 @@
-"""Self-contained, anchor-free Whole-History Bradley-Terry / Logistic MLE ELO system.
+"""Descriptive regularized Bradley-Terry ratings and approximate uncertainty.
 
-Design guarantees (verified by adversarial unit tests):
-1. **Zero external reference / zero anchor distortion**:
-   - No fake unplayed anchors (`random`, `search_only`) and no affine slope
-     warping (`a != 1`). Ratings obey the exact logistic Elo scale:
-       E[S_ij] = 1 / (1 + 10^((R_j - R_i) / 400)).
-   - Translation gauge is fixed purely internally per connected component:
-     either `R[reference_id] == 0.0` (e.g., `gen_0` during iterative training)
-     or exact zero-mean `sum_{i in C} R_i == 0.0` (e.g., symmetric round-robin
-     ablation tournament).
-2. **Order-invariant & chunk-invariant**:
-   - All matches between an unordered pair `{i, j}` are aggregated into exact
-     sufficient statistics `(wins_ij, draws_ij, losses_ij)`. Reordering match
-     insertions or splitting/merging matches between two players produces
-     bit-identical MLE ratings and Fisher-information standard errors.
-3. **Finite & strictly concave everywhere**:
-   - Uses a small symmetric Jeffreys edge prior (`edge_prior=0.5` pseudo-wins
-     and `0.5` pseudo-losses per active match edge) plus tiny gauge ridge
-     `1e-6`, guaranteeing unique finite MLEs even on 100%-0% sweeps without
-     ad-hoc clamping or chunk-dependent Glicko-2 RD drift.
-4. **Exact Fisher-information SEs, connected components & intransitivity audit**:
-   - Computes covariance via Moore-Penrose pseudoinverse of the component
-     Hessian `H` at the MLE, yielding per-player `se` (`rd_elo`), exact
-     pairwise `delta_se(i, j)`, explicit `component_id` comparability flags,
-     and empirical-vs-predicted edge/3-cycle intransitivity residuals.
-5. **Exact paired color-swapped & trinomial score statistics**:
-   - Cancels first-player bias identically when color-swapped pairs on identical
-     openings are supplied, and uses exact trinomial variance (with Jeffreys
-     boundary regularization) rather than invalid Bernoulli `p*(1-p)` approximations.
+Legacy finite summaries include edge pseudo-games, gauge ridge and local
+normal approximations. Do not treat them as sequential promotion evidence.
+For direct comparisons on a frozen gen_0 scale use tools.v13.a5_elo.
 """
 
 from __future__ import annotations
@@ -105,7 +80,21 @@ def _normal_ppf(prob: float) -> float:
     )
 
 
+def _count(x):
+    if (
+        isinstance(x, (bool, np.bool_))
+        or not isinstance(x, (int, float, np.integer, np.floating))
+        or not float(x).is_integer()
+        or x < 0
+    ):
+        raise ValueError("expected a nonnegative integer game count")
+    return int(x)
+
+
 def score_to_elo_delta(score_rate: float) -> float:
+    """Legacy finite display with a clipped logit at endpoint scores."""
+    if not 0 <= float(score_rate) <= 1:
+        raise ValueError("invalid score rate")
     p = min(max(float(score_rate), 1e-9), 1.0 - 1e-9)
     return ELO_SCALE * math.log10(p / (1.0 - p))
 
@@ -135,31 +124,39 @@ class PairwiseMatchStats:
 def extract_color_swapped_pair_scores(
     records: Sequence[object], player_a: str, player_b: str
 ) -> list[float]:
-    """Group consecutive color-swapped pairs (A=Black/B=White, B=Black/A=White)
-    into independent per-pair scores y_k in {0, 0.25, 0.5, 0.75, 1.0}."""
-    scored = []
-    for rec in records or []:
-        if getattr(rec, "is_void", False):
+    """Use original two-game slots. Never bridge a failed or void game."""
+    pairs = []
+    if records is None:
+        return pairs
+    it = iter(records)
+    for first, second in zip(it, it):
+        if any(getattr(r, "is_void", False) for r in (first, second)):
             continue
-        sb = getattr(rec, "score_black", None)
-        if sb is None:
+        if tuple(getattr(first, "opening", None) or ()) != tuple(
+            getattr(second, "opening", None) or ()
+        ):
             continue
-        eb = getattr(rec, "engine_black", None)
-        ew = getattr(rec, "engine_white", None)
-        if eb == player_a and ew == player_b:
-            scored.append(("ab", float(sb), tuple(getattr(rec, "opening", []) or [])))
-        elif eb == player_b and ew == player_a:
-            scored.append(("ba", 1.0 - float(sb), tuple(getattr(rec, "opening", []) or [])))
-    pairs: list[float] = []
-    idx = 0
-    while idx + 1 < len(scored):
-        side1, s1, op1 = scored[idx]
-        side2, s2, op2 = scored[idx + 1]
-        if side1 != side2 and op1 == op2:
-            pairs.append(0.5 * (s1 + s2))
-            idx += 2
-        else:
-            idx += 1
+        a, b = (
+            getattr(first, "engine_black", None),
+            getattr(first, "engine_white", None),
+        )
+        if a == b or {a, b} != {player_a, player_b}:
+            continue
+        if (
+            getattr(second, "engine_black", None),
+            getattr(second, "engine_white", None),
+        ) != (b, a):
+            continue
+        sb, sw = (
+            getattr(first, "score_black", None),
+            getattr(second, "score_black", None),
+        )
+        if sb is None or sw is None:
+            continue
+        if sb not in (0, 0.5, 1) or sw not in (0, 0.5, 1):
+            raise ValueError("invalid WDL score")
+        score = (1 + float(sb) - float(sw)) / 2
+        pairs.append(score if a == player_a else 1 - score)
     return pairs
 
 
@@ -173,11 +170,21 @@ def paired_or_trinomial_score_stats(
     pair_scores: Sequence[float] | None = None,
     prior_games: float = 2.0,
 ) -> PairwiseMatchStats:
-    """Compute exact color-swapped paired or trinomial score stats + finite MLE Elo CI."""
-    w = max(0, int(wins))
-    d = max(0, int(draws))
-    l = max(0, int(losses))
-    total = w + d + l
+    """Legacy paired/trinomial normal approximation for fixed sample sizes."""
+    if (
+        not 0 < confidence < 1
+        or not 0 <= threshold <= 1
+        or not math.isfinite(prior_games)
+        or prior_games < 0
+    ):
+        raise ValueError("invalid legacy statistics options")
+    w, d, lost = map(_count, (wins, draws, losses))
+    total = w + d + lost
+    pairs = [float(y) for y in pair_scores] if pair_scores is not None else []
+    if len(pairs) * 2 > total or any(y not in (0, 0.25, 0.5, 0.75, 1) for y in pairs):
+        raise ValueError("invalid paired score")
+    if len(pairs) * 2 == total and 2 * sum(pairs) != w + 0.5 * d:
+        raise ValueError("pair scores disagree with WDL")
     if total <= 0:
         return PairwiseMatchStats(
             wins=0,
@@ -205,12 +212,11 @@ def paired_or_trinomial_score_stats(
     p_smooth = (score_sum + half_prior) / (total + 2.0 * half_prior)
     elo_delta = score_to_elo_delta(p_smooth)
 
-    pairs = [float(y) for y in (pair_scores or [])]
     if len(pairs) >= 2 and 2 * len(pairs) == total:
         k = len(pairs)
         mean_y = sum(pairs) / k
         # Sample variance of pair means with small-sample Jeffreys floor
-        # so 100%-draw or 100%-split matches stay finite and well-calibrated.
+        # for finite display at 100%-draw or 100%-split matches.
         ss = sum((y - mean_y) ** 2 for y in pairs)
         sample_var = ss / max(k - 1, 1)
         # Jeffreys boundary floor: 0.25 / (k * (k + 1)) shrinks as O(1/k^2)
@@ -219,14 +225,14 @@ def paired_or_trinomial_score_stats(
         method = "paired_color_swap_v1"
         num_pairs = k
     else:
-        # Exact trinomial variance of single-game score X in {0, 0.5, 1}
+        # Approximate trinomial variance of single-game score X in {0, 0.5, 1}
         # with Jeffreys boundary regularization (+0.5 win, +0.5 loss).
         n_eff = total + 1.0
         p_j = (score_sum + 0.5) / n_eff
         var_single = (
             (w + 0.5) * (1.0 - p_j) ** 2
             + d * (0.5 - p_j) ** 2
-            + (l + 0.5) * (0.0 - p_j) ** 2
+            + (lost + 0.5) * (0.0 - p_j) ** 2
         ) / n_eff
         score_se = math.sqrt(max(var_single / total, 1e-12))
         method = "trinomial_jeffreys_v1"
@@ -235,7 +241,7 @@ def paired_or_trinomial_score_stats(
     lo = max(0.0, score_rate - z * score_se)
     hi = min(1.0, score_rate + z * score_se)
 
-    # Delta-method Elo SE + exact monotonic transformation of smoothed score CI
+    # Delta-method Elo SE + monotonic transformation of smoothed score CI
     d_elo_dp = ELO_SCALE / (math.log(10.0) * max(p_smooth * (1.0 - p_smooth), 1e-6))
     elo_se = min(700.0, score_se * d_elo_dp)
     p_lo = min(max(p_smooth - z * score_se, 1e-6), 1.0 - 1e-6)
@@ -243,14 +249,14 @@ def paired_or_trinomial_score_stats(
     elo_ci = (score_to_elo_delta(p_lo), score_to_elo_delta(p_hi))
 
     # One-sided test H0: E[score] <= threshold vs H1: E[score] > threshold
-    # Works continuously for ALL total >= 1 (no broken total < 30 cliff!).
+    # Fixed-look normal approximation. May be anti-conservative in small samples.
     z_stat = (score_rate - float(threshold)) / max(score_se, 1e-12)
-    p_val = max(0.0, min(1.0, 1.0 - _normal_cdf(z_stat)))
+    p_val = max(0.0, min(1.0, 0.5 * math.erfc(z_stat / math.sqrt(2.0))))
 
     return PairwiseMatchStats(
         wins=w,
         draws=d,
-        losses=l,
+        losses=lost,
         total=total,
         score_rate=float(score_rate),
         score_se=float(score_se),
@@ -295,6 +301,14 @@ def fit_bradley_terry_elo(
         Symmetric Jeffreys pseudo-wins/pseudo-losses added per active undirected
         match edge (default ``0.5`` -> ``+0.5`` win & ``+0.5`` loss).
     """
+    if (
+        not all(math.isfinite(x) and x >= 0 for x in (ridge, edge_prior))
+        or not math.isfinite(tol)
+        or tol <= 0
+        or _count(max_iter) < 1
+    ):
+        raise ValueError("invalid regularization or solver settings")
+    max_iter = int(max_iter)
     player_set = {str(p) for p in players}
     agg: dict[tuple[str, str], list[float]] = {}
     games_by_player: dict[str, int] = {p: 0 for p in player_set}
@@ -302,16 +316,18 @@ def fit_bradley_terry_elo(
     for raw_a, raw_b, score_a, n_games in edges:
         a = str(raw_a)
         b = str(raw_b)
-        n = float(n_games)
-        if a == b or n <= 0.0:
+        n = _count(n_games)
+        s = float(score_a)
+        if not 0 <= s <= n or (a == b and n):
+            raise ValueError("invalid Bradley-Terry edge")
+        if not n:
             continue
-        s = min(max(float(score_a), 0.0), n)
         player_set.add(a)
         player_set.add(b)
         games_by_player.setdefault(a, 0)
         games_by_player.setdefault(b, 0)
-        games_by_player[a] += int(round(n))
-        games_by_player[b] += int(round(n))
+        games_by_player[a] += n
+        games_by_player[b] += n
         if a < b:
             key = (a, b)
             entry = agg.setdefault(key, [0.0, 0.0])
@@ -324,11 +340,10 @@ def fit_bradley_terry_elo(
             entry[1] += n
 
     sorted_players = sorted(player_set)
-    idx_of = {p: i for i, p in enumerate(sorted_players)}
 
     # Build adjacency for connected components (deterministic order)
     adj: dict[str, list[str]] = {p: [] for p in sorted_players}
-    for (u, v) in agg:
+    for u, v in agg:
         adj[u].append(v)
         adj[v].append(u)
 
@@ -434,13 +449,12 @@ def fit_bradley_terry_elo(
             if float(np.max(np.abs(scale * step))) < tol:
                 break
 
-        # Exact Fisher information matrix (unregularized likelihood Hessian at MLE)
+        # Data-only model curvature at the penalized fit. No pseudo-game information.
         fisher_elo = np.zeros((m, m), dtype=np.float64)
         for i, j, _s_ij, n_ij in comp_edges:
             d = float(theta[i] - theta[j])
             p_ij = _sigmoid(d)
-            n_eff = n_ij + 2.0 * alpha
-            w_elo = (ELO_BETA**2) * n_eff * p_ij * (1.0 - p_ij)
+            w_elo = (ELO_BETA**2) * n_ij * p_ij * (1.0 - p_ij)
             fisher_elo[i, i] += w_elo
             fisher_elo[j, j] += w_elo
             fisher_elo[i, j] -= w_elo
@@ -466,7 +480,7 @@ def fit_bradley_terry_elo(
         for i, p in enumerate(comp):
             ratings[p] = float(elo_vec[i])
             var_i = max(float(cov[i, i]), 0.0)
-            ses[p] = float(min(350.0, math.sqrt(var_i)))
+            ses[p] = float(math.sqrt(var_i))
 
         for i, j, s_ij, n_ij in comp_edges:
             p_pred = _sigmoid(float(theta[i] - theta[j]))
@@ -475,23 +489,20 @@ def fit_bradley_terry_elo(
 
     # Intransitivity 3-cycle curl diagnostic across all triangles (i < j < k)
     triad_curls: list[float] = []
-    for i_idx in range(len(sorted_players)):
-        pi = sorted_players[i_idx]
-        for j_idx in range(i_idx + 1, len(sorted_players)):
-            pj = sorted_players[j_idx]
-            if (pi, pj) not in edge_emp:
-                continue
-            for k_idx in range(j_idx + 1, len(sorted_players)):
-                pk = sorted_players[k_idx]
-                if (pi, pk) not in edge_emp or (pj, pk) not in edge_emp:
-                    continue
-                p_ij, _ = edge_emp[(pi, pj)]
-                p_jk, _ = edge_emp[(pj, pk)]
-                p_ik, _ = edge_emp[(pi, pk)]
-                # Smooth slightly for finite logit curl
-                s = lambda p: score_to_elo_delta(min(max(p, 0.02), 0.98))
-                curl = abs(s(p_ij) + s(p_jk) - s(p_ik))
-                triad_curls.append(curl)
+
+    def smoothed_logit(p):
+        return score_to_elo_delta(min(max(p, 0.02), 0.98))
+
+    # Count actual triangles once. Sparse schedules rarely have all edges.
+    forward = {node: {v for v in adj[node] if node < v} for node in sorted_players}
+    for (pi, pj), (p_ij, _) in edge_emp.items():
+        for pk in forward[pi] & forward[pj]:
+            p_jk, _ = edge_emp[(pj, pk)]
+            p_ik, _ = edge_emp[(pi, pk)]
+            curl = abs(
+                smoothed_logit(p_ij) + smoothed_logit(p_jk) - smoothed_logit(p_ik)
+            )
+            triad_curls.append(curl)
 
     max_prob_res = max(edge_residuals) if edge_residuals else 0.0
     rms_prob_res = (
@@ -510,7 +521,7 @@ def fit_bradley_terry_elo(
         ia = comp_names.index(a)
         ib = comp_names.index(b)
         var = float(cov[ia, ia] + cov[ib, ib] - 2.0 * cov[ia, ib])
-        return float(min(700.0, math.sqrt(max(var, 0.0))))
+        return float(math.sqrt(max(var, 0.0)))
 
     player_rows = {}
     for p in sorted_players:
@@ -522,6 +533,10 @@ def fit_bradley_terry_elo(
             "ci95": [r - 1.96 * se, r + 1.96 * se],
             "games": games_by_player.get(p, 0),
             "component_id": comp_of[p],
+            "has_games": games_by_player.get(p, 0) > 0,
+            "comparable_to_reference": reference_id in comp_of
+            and comp_of[reference_id] == comp_of[p]
+            and games_by_player.get(p, 0) > 0,
         }
 
     return {
@@ -536,6 +551,12 @@ def fit_bradley_terry_elo(
             "chunk_invariant": True,
             "fixed_elo_scale": ELO_SCALE,
             "edge_prior": float(edge_prior),
+            "ridge_theta": max(float(ridge), 1e-9),
+            "uncertainty": "data_curvature_local_normal",
+            "direct_confirmation": False,
+            "reference_connected": bool(
+                reference_id in comp_of and games_by_player[reference_id] > 0
+            ),
             "component_count": len(components),
             "edge_count": len(agg),
             "max_edge_prob_residual": round(float(max_prob_res), 6),
@@ -573,7 +594,9 @@ class SelfContainedEloLadder:
         self, player_a: str, player_b: str, wins_a: int, draws: int, wins_b: int
     ) -> None:
         a, b = str(player_a), str(player_b)
-        wa, d, wb = max(0, int(wins_a)), max(0, int(draws)), max(0, int(wins_b))
+        wa, d, wb = map(_count, (wins_a, draws, wins_b))
+        if a == b and wa + d + wb:
+            raise ValueError("cannot rate self-play against the same player ID")
         self._players.add(a)
         self._players.add(b)
         if a == b or (wa + d + wb) <= 0:
@@ -630,8 +653,8 @@ class SelfContainedEloLadder:
             ladder.record_match(
                 edge["a"],
                 edge["b"],
-                int(edge.get("wins_a", 0)),
-                int(edge.get("draws", 0)),
-                int(edge.get("wins_b", 0)),
+                edge.get("wins_a", 0),
+                edge.get("draws", 0),
+                edge.get("wins_b", 0),
             )
         return ladder
