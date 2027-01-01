@@ -33,6 +33,11 @@ def _manifest():
     doc = json.loads(path.read_bytes())
     if doc["base"] != BASE:
         raise ValueError("wrong source generation")
+    from .a7_sources import successor
+
+    for name, row in doc["files"].items():
+        row["current"] = successor(name, row["current"])
+
     return doc["files"]
 
 

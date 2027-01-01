@@ -229,7 +229,9 @@ def build():
         *(ROOT / "tests").glob("test_v13_a6_*.py"),
         *[x for x in DOC.rglob("*") if x.is_file()],
     ]
-    files = {str(path.relative_to(ROOT)): digest(path) for path in sorted(paths)}
+    from .a7_sources import historical
+
+    files = {str(path.relative_to(ROOT)): historical(path) for path in sorted(paths)}
     graph.update(
         schema="quartz.v13.production-plan.15",
         parent_dag=PIN,
