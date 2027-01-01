@@ -1,0 +1,123 @@
+{
+ "scope": "development_only",
+ "eligible_for_confirmation": false,
+ "eligible_for_release": false,
+ "source": "d06cc0ab346327713db38cd6850916bdb8ba8c2f628fc896d5c78d6b25110c11",
+ "stockfish": "00628bd9c9855c1b7ff93d7f8d51b413586cdc6336fe637f9a14a61531a05aca",
+ "reference": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df",
+ "protocol": "ede49400cfbc48d51340e87f5f00b905bc61c701a9e4356d58317e891fa894d6",
+ "fit": {
+  "steps": 18,
+  "order": "e0e781cee7ed2aa047ce6fe9ea6012b50cd3e082d916b44dcd743ffb92593ca2",
+  "losses": [
+   3.6546435356140137,
+   3.3010876178741455,
+   3.4236302375793457,
+   3.2277824878692627,
+   3.199580192565918,
+   3.2544171810150146,
+   3.2127819061279297,
+   3.1841821670532227,
+   3.0755228996276855,
+   3.163910150527954,
+   3.28727126121521,
+   3.0856773853302,
+   3.28749418258667,
+   3.0622928142547607,
+   3.109849452972412,
+   3.2423527240753174,
+   3.015866279602051,
+   2.890462636947632
+  ],
+  "rows": 1093,
+  "inputs": "128d4766c191bfd7b53267bf293de6cf9c3b0110dd3bc8942d086b2f9c577d6e",
+  "child": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2",
+  "parent": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df",
+  "target_mix": {
+   "('opponent', -1)": 97,
+   "('self', 1)": 268,
+   "('self', -1)": 262,
+   "('self', 0)": 466
+  }
+ },
+ "records": {
+  "opponent": {
+   "wdlc": [
+    0,
+    0,
+    8,
+    0
+   ],
+   "weights": {
+    "base": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df"
+   },
+   "observer": "e54e21de81ee5abac502d0161ba29accf8c0780dbc83315a7431168f2d025dff",
+   "games": "9be89d505f11ec9b8a88dc2c34f942153b95d1370b059ba9ca4089087d752424",
+   "turns": 222,
+   "late": 1,
+   "sf_late": 108
+  },
+  "self": {
+   "wdlc": [
+    4,
+    2,
+    2,
+    0
+   ],
+   "weights": {
+    "base": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df",
+    "clone": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df"
+   },
+   "observer": "e54e21de81ee5abac502d0161ba29accf8c0780dbc83315a7431168f2d025dff",
+   "games": "7c210b642ae3c01dae8ef8aa19303cd458fa4306f5b3f4f90d408142f7b09fb5",
+   "turns": 1009,
+   "late": 4,
+   "sf_late": 0
+  },
+  "eval": {
+   "wdlc": [
+    4,
+    5,
+    7,
+    0
+   ],
+   "weights": {
+    "base": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df",
+    "new": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2"
+   },
+   "observer": "e54e21de81ee5abac502d0161ba29accf8c0780dbc83315a7431168f2d025dff",
+   "games": "8f14b1003e3abee0162d2792f226eec9f630ffc97eecd7aa4295f40db3ac1c7d",
+   "turns": 1583,
+   "late": 1,
+   "sf_late": 0
+  }
+ },
+ "overlap": 0,
+ "rating": {
+  "game": "chess",
+  "protocol": "ede49400cfbc48d51340e87f5f00b905bc61c701a9e4356d58317e891fa894d6",
+  "anchor": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df",
+  "candidate": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2",
+  "diagnostic": true,
+  "checkpoint": 1,
+  "pairs": 8,
+  "score": 0.40625,
+  "elo": -65.9240994583969,
+  "elo_boundary": null,
+  "histogram": [
+   0,
+   4,
+   3,
+   1,
+   0
+  ],
+  "risk": 0.025,
+  "lower_score": 0.19920509479845083,
+  "upper_score": 0.6993438489987963,
+  "lower_elo": -241.68834393258513,
+  "upper_elo": 146.64826644760674,
+  "threshold_score": 0.9968476908167399,
+  "target": 1000,
+  "crossed": false
+ }
+}
