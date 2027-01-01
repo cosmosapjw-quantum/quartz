@@ -1,13 +1,9 @@
-"""
-QUARTZ Evaluation System — Final Version
-=========================================
+"""QUARTZ evaluation.
 
-Architecture: Three-layer separation of concerns.
-
-  Layer 1 — PromotionGate (2-agent, per checkpoint)
-  Layer 2 — SanityCheck (diagnostic, periodic)
-  Layer 3 — RatingLadder (Glicko-2, analytical)
-  Layer 4 — ScaleCalibrator (affine published Elo)
+The default evaluator consumes a frozen-panel ledger. Use evaluate_panel or
+TrainingEvaluator.evaluate, or run quartz-eval FILE [--campaign]. This path
+never updates a champion or infers human ratings. The legacy live two-agent
+evaluate_checkpoint method retains its own promotion contract and BT records.
 """
 
 import importlib.util
@@ -23,7 +19,6 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from enum import Enum
 
-import numpy as np
 
 try:
     from quartz import elo as _elo_mod
@@ -31,7 +26,9 @@ except Exception:
     import sys as _sys
 
     _elo_path = Path(__file__).resolve().with_name("elo.py")
-    _elo_spec = importlib.util.spec_from_file_location("quartz_elo_standalone", _elo_path)
+    _elo_spec = importlib.util.spec_from_file_location(
+        "quartz_elo_standalone", _elo_path
+    )
     _elo_mod = importlib.util.module_from_spec(_elo_spec)
     assert _elo_spec is not None and _elo_spec.loader is not None
     _sys.modules[_elo_spec.name] = _elo_mod
@@ -301,7 +298,9 @@ class ScaleCalibrator:
 class RatingLadder:
     """Anchor-free, order- and chunk-invariant Whole-History BT-MLE ladder."""
 
-    def __init__(self, P=None, reference_id: Optional[str] = None, edge_prior: float = 0.5):
+    def __init__(
+        self, P=None, reference_id: Optional[str] = None, edge_prior: float = 0.5
+    ):
         self.P = P or RatingParams()
         self.players: Dict[str, RatingRecord] = {}
         self._period = 0
@@ -360,13 +359,13 @@ class RatingLadder:
 
     def update_from_period(self, matches):
         touched = set()
-        for p, o, w, d, l in matches:
-            total = int(w) + int(d) + int(l)
+        for p, o, w, d, lost in matches:
+            total = int(w) + int(d) + int(lost)
             if total <= 0:
                 continue
             self._ensure(p)
             self._ensure(o)
-            self._bt.record_match(p, o, int(w), int(d), int(l))
+            self._bt.record_match(p, o, int(w), int(d), int(lost))
             touched.add(str(p))
             touched.add(str(o))
         if touched:
@@ -1089,7 +1088,9 @@ class PromotionGate:
             tally.losses,
             confidence=self.cfg.confidence,
             threshold=0.5,
-            pair_scores=pair_scores if pair_scores is not None else getattr(tally, "pair_scores", None),
+            pair_scores=pair_scores
+            if pair_scores is not None
+            else getattr(tally, "pair_scores", None),
         )
         sr = stats.score_rate
         sr_ci = stats.score_ci
@@ -1318,7 +1319,17 @@ class EvalResult:
         return {k: v for k, v in self.__dict__.items() if v is not None}
 
 
+def evaluate_panel(*, campaign=False, **ledger):
+    """Evaluate only a complete panel, with no writes to legacy state."""
+    from quartz import evaluate_panel as run
+
+    return run(campaign=campaign, **ledger)
+
+
 class TrainingEvaluator:
+    evaluate = staticmethod(evaluate_panel)
+    evaluate_panel = staticmethod(evaluate_panel)
+
     def __init__(self, config=None, manifest=None):
         self.cfg = config or EvalConfig()
         self.gate = PromotionGate(
@@ -1453,6 +1464,7 @@ class TrainingEvaluator:
         candidate_factory=None,
         champion_factory=None,
     ):
+        """Legacy two-agent gate, independent of panel and human calibration."""
         t0 = time.time()
         cfg = self.cfg
         self._eval_count += 1
@@ -1522,6 +1534,8 @@ class TrainingEvaluator:
             candidate=candidate_key,
             champion=champion_key,
             conditions={
+                "evaluator": "legacy_two_agent",
+                "promotion_scope": "legacy_champion_only",
                 "num_games": cfg.num_games,
                 "color_swap": cfg.color_swap,
                 "seed": cfg.seed,
@@ -1558,7 +1572,7 @@ class TrainingEvaluator:
         a, b = self.calibrator.calibrate(self.ladder)
         cand_pub_raw = round(self.calibrator.published_elo(cand_rec.mu_elo), 1)
         champ_pub = round(self.calibrator.published_elo(champ_rec.mu_elo), 1)
-        # No artificial max() clamping: BT-MLE is naturally monotone and conserved.
+        # The historical ladder can move both up and down on a refit.
         cand_pub = cand_pub_raw
         match_delta = estimate_match_delta_elo(tally.wins, tally.draws, tally.losses)
         ladder_delta = cand_rec.mu_elo - champ_rec.mu_elo
@@ -1572,6 +1586,10 @@ class TrainingEvaluator:
             pair_scores=getattr(tally, "pair_scores", None),
         )
         result.elo = {
+            "scale": "legacy_internal_bt",
+            "diagnostic": True,
+            "human_elo": None,
+            "crossed": False,
             "candidate": round(cand_rec.mu_elo, 1),
             "champion": round(champ_rec.mu_elo, 1),
             "delta": round(match_delta, 1),
@@ -1579,11 +1597,18 @@ class TrainingEvaluator:
             "candidate_se": round(cand_rec.rd_elo, 1),
             "champion_se": round(champ_rec.rd_elo, 1),
             "delta_se": round(pair_se if pair_se is not None else pair_stats.elo_se, 1),
-            "elo_ci95": [round(pair_stats.elo_ci[0], 1), round(pair_stats.elo_ci[1], 1)],
+            "elo_ci95": [
+                round(pair_stats.elo_ci[0], 1),
+                round(pair_stats.elo_ci[1], 1),
+            ],
             "stats_method": pair_stats.method,
             "diagnostics": self.ladder.diagnostics(),
         }
         result.published = {
+            "scale": "legacy_translated_bt",
+            "diagnostic": True,
+            "human_elo": None,
+            "crossed": False,
             "candidate_abs": cand_pub,
             "candidate_abs_raw": cand_pub_raw,
             "champion_abs": champ_pub,
@@ -1609,7 +1634,7 @@ class TrainingEvaluator:
 # §12 Self-Tests
 
 
-def _run_all():
+def _self_test():
     # Glicko-2
     terms = []
     for mu_j, phi_j, s_j in [
@@ -1675,16 +1700,22 @@ def _run_all():
     assert a == 1.0
     assert abs(cal.published_elo(ld.get("A0").mu_elo)) < 1e-6
     print(f"[PASS] Pure-translation ScaleCalibrator (a={a:.3f}, b={b:.1f})")
-    print(f"\n[ALL PASS] Self-contained ELO tests passed.")
+    print("\n[ALL PASS] Self-contained ELO tests passed.")
 
+
+def main():
+    """Dispatch to the frozen-panel CLI, or run the explicit legacy self-test."""
+    import sys
+
+    if sys.argv[1:] == ["--self-test"]:
+        return _self_test()
+    from quartz.panel_elo import main as panel_main
+
+    return panel_main()
+
+
+# Compatibility for existing editable-install console wrappers.
+_run_all = main
 
 if __name__ == "__main__":
-    import sys, argparse
-
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--self-test", action="store_true")
-    args = parser.parse_args()
-    if args.self_test:
-        _run_all()
-        sys.exit(0)
-    print("Use TrainingEvaluator programmatically. --self-test for verification.")
+    main()

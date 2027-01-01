@@ -55,7 +55,7 @@ torchaudio = { index = "pytorch-cu128" }
 
 [project.scripts]
 quartz-train = "quartz.train:main"
-quartz-eval = "quartz.evaluation:_run_all"
+quartz-eval = "quartz.evaluation:main"
 quartz-gpu = "quartz.gpu_detect:main"
 quartz-play = "quartz.play_gui:main"
 
