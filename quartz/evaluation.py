@@ -1322,7 +1322,7 @@ class EvalResult:
 
 def evaluate_panel(*, campaign=False, **ledger):
     """Evaluate only a complete panel, with no writes to legacy state."""
-    from quartz import evaluate_panel as run
+    from quartz.stability import assess as run
 
     return run(campaign=campaign, **ledger)
 
@@ -1731,7 +1731,7 @@ def main():
         from quartz.chess_rapid import main as human_main
 
         return human_main(sys.argv[2:])
-    from quartz.panel_elo import main as panel_main
+    from quartz.stability import main as panel_main
 
     return panel_main()
 
