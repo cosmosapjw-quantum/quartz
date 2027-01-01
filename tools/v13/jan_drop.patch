@@ -1,0 +1,24 @@
+--- a/src/mcts/coevol166.rs
++++ b/src/mcts/coevol166.rs
+@@ -2470,0 +2471,5 @@
++// January diagnostic only. The post-search cost stays inside the same request.
++thread_local! {
++    pub(crate) static JAN_DROP: std::cell::Cell<Option<(u64,u64)>> = const { std::cell::Cell::new(None) };
++}
++
+@@ -2488,0 +2494 @@
++    JAN_DROP.with(|x| x.set(None));
+@@ -3145,0 +3152,6 @@
++    let drop_start = Instant::now();
++    drop(engine);
++    let engine_ns = drop_start.elapsed().as_nanos() as u64;
++    drop(eval_arc);
++    let both_ns = drop_start.elapsed().as_nanos() as u64;
++    JAN_DROP.with(|x| x.set(Some((engine_ns, both_ns))));
+--- a/src/mcts_server.rs
++++ b/src/mcts_server.rs
+@@ -3229,0 +3230,4 @@
++    if let Some((engine, both)) = crate::mcts::coevol166::JAN_DROP.with(|x| x.take()) {
++        j["jan_engine_ns"] = serde_json::json!(engine);
++        j["jan_engine_eval_ns"] = serde_json::json!(both);
++    }
