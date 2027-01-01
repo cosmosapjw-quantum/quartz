@@ -1,0 +1,2758 @@
+{
+  "active_weights": 9,
+  "adapter": "2a2f7d6fcd21ca372439ee5dbab5fd25e78b7cbcee30840bc19c910831e71133",
+  "audit": "935540b68f51b14396bc04899456be7643966052817fb2ebbcab023836352e54",
+  "checked": "05b06f216cd70f1f0a8107376dfab9421e6467b20240ad522391683663059d43",
+  "clock": {
+    "late": 25,
+    "mean_ms": 5.432601332605975,
+    "n": 31163,
+    "p99_ms": 6.862533
+  },
+  "cost": {
+    "bypass": 3704,
+    "calls": 32191,
+    "changed": 38,
+    "count_excess": 3,
+    "count_shortfall": 111,
+    "dropped": 3,
+    "expired": 0,
+    "internal_late": 13,
+    "logical_blocks": 32299,
+    "native": 14566,
+    "probes": 3319,
+    "proof_ns": 154394654,
+    "rows": 157007,
+    "sims": 29544655,
+    "slots": 207652
+  },
+  "design": {
+    "binary": "f8efca056bea76f8680b093f3305b964a6a916e7779a3228e01a7dd0a3cabe44",
+    "eligible_for_confirmation": false,
+    "eligible_for_release": false,
+    "fit": "9d2706892420a9a421e23d12648eb12332ca341682887dde6a8bc9897e5a8483",
+    "meter": "775de4abc116f3af2dcbd20519b821a38330a47bf4bf6eaaece96104d20fb3e1",
+    "models": {
+      "4109201-CC.pt": "1efc4b193161e8230c59082d97b504f6c9c09067e6e29d4d39132bf02327ce26",
+      "4109201-OO.pt": "b01bfe49bb3d77127dca7d67fa023a16660a9dc7ccc8225c38209074439c4e4d",
+      "4109201-PR.pt": "e6c0971306b9eb06fbd65a45278267cdc987d03a2d5c8903ebb127c72936e18c",
+      "4109202-CC.pt": "888b6df859bb21b239a10925e9cdb8090183228d8dc6a01e56a2e2d067146223",
+      "4109202-OO.pt": "43e116efc00fe9ec1e3c6be40b22bf97651bfc638dbadda88a6a2cf192fbd803",
+      "4109202-PR.pt": "75cfc5bb8d6628f03b5461c35282497fa834c681fc6ee185ff8cd9915687b0da",
+      "4109203-CC.pt": "1aae2743b49f9cb5de233a526f07449144145fd9f994fd2ea677137b4fe2a14e",
+      "4109203-OO.pt": "6aaeeb394a7eb28d6d7a50ea870e22425c845e059080349f102981f9888b76c1",
+      "4109203-PR.pt": "d58c2dc184f3c99d78e81f5b4d1768e72939b27991834fa10fc9cad543353a8a"
+    },
+    "plan": "2fcab1acbfeffa94498a2006ce7faf8a80b3efbfc22b8bc9cccccef39698c708",
+    "runner": "f482f2dc11cce090ce6b9d30d858a9f8b0fb5859d790f68435b6cbf699380117",
+    "scope": "development_only",
+    "server": "a661742798d9c24076807b40c3ecddfbe43076d4c652f8aad49dd78b434f20a3"
+  },
+  "device": "NVIDIA GeForce RTX 3070 Ti",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "games": 756,
+  "gate": "66df71a4e94faf23cda9b9a78151a27586fa3b96a668277cbbd8ade8c20e0c83",
+  "graph_max_abs": 2.8312206268310547e-07,
+  "groups": 81,
+  "opening_overlap": 0,
+  "overlap": 0,
+  "overlap_games": 0,
+  "peak_cuda_mib": 1538.0,
+  "raw": {
+    "4109201-chess-0": {
+      "record": "2eaee46244200883acccb3792b2984866adcf42c124692c01a604bdfef8ff2ef",
+      "stream": "61d23299676b7bd7ca55410890c89b3bba572da0b44fb2aaf3585646ecc85325"
+    },
+    "4109201-chess-1": {
+      "record": "8145d583f34039efc9b44fcad4de8384eab5d2a06e530cb7dfe5847f7263fcda",
+      "stream": "712f4d180a7cf65be143ec3e718f79d83147e0d23bc2f27e30e7928722d43c80"
+    },
+    "4109201-chess-2": {
+      "record": "302116dedcb9cb04e7e72b57c0efaf19f429c73dc5e20ab32c38c6efe591f270",
+      "stream": "d78738f19d86a76e12145cfabf9d8cd9e57d510c287e19fa642e125baf9d6546"
+    },
+    "4109201-go9_cn-0": {
+      "record": "ed4537161b96a6242c047696881dc0e9050c93c2997548cecd02762cab14b9a6",
+      "stream": "30236c2904a6e5275cabc9b40ed7f26c4bcdf02e71a32513353986116afffb86"
+    },
+    "4109201-go9_cn-1": {
+      "record": "ac6d6d232df4924dcfa0b8c30960a050ae026f730eb668ef039eb64610bae4b3",
+      "stream": "6a8d239303d02e0badb06954c2e7bb7e7160ed0afec61636dd0e537fb0479432"
+    },
+    "4109201-go9_cn-2": {
+      "record": "2e9f9461acae8ad01e4e396c1075c0fd7fb97879fef70b020ac282fd14250f1f",
+      "stream": "3e757793072c2107a7483226feb5bd803211d908f7c28ddf55ba39b06d1fb8c7"
+    },
+    "4109201-gomoku15_omok-0": {
+      "record": "49804a732de2fa5f3b1f7985ee32bf796889881a9af3ddabc9242df9de44a90b",
+      "stream": "100c5821541b015c707f21ba955e28d5bf67182be25323aa25d4f2db74456a12"
+    },
+    "4109201-gomoku15_omok-1": {
+      "record": "e843ee5aab0a8c5efcbdf38336687a7f7278d11219eb9d25bf4586a64fa2aa6c",
+      "stream": "70604c9873c72ad5a7a5c8546954c854c268de57f0540aa136866d6c21d4d3c7"
+    },
+    "4109201-gomoku15_omok-2": {
+      "record": "d002b3c58281f5853e526f10f8def3e557690e03dce02848367b9683c58a309f",
+      "stream": "3008378022761c15f6d6b05c2d1951ade6874032c529def1b6e1b84cf2a00fb5"
+    },
+    "4109201-gomoku7-0": {
+      "record": "e9ebe3ab795bfefe7c738ae9b34de1356840f6f16ba93b3f7fa3411404cb8f59",
+      "stream": "2f0d687641c8d9caf0a9f84e99d12c2933ee6fa8ed8f277543299ecae0ed1eb5"
+    },
+    "4109201-gomoku7-1": {
+      "record": "3603fd390c90d881e58d450dd885bb71170325e5a0ea974837d8c3d4f7119b5d",
+      "stream": "6081dad2d892e678f6eaa0cf11f2f261328c5d458c17c967264b7982ab7dc306"
+    },
+    "4109201-gomoku7-2": {
+      "record": "f93be1ea237319fd0f1ec0ae321a9eab3789b6c87bf143e9edbe88d7c0d3e632",
+      "stream": "bfe67bc82a37879611b4dc01d8b5ac933ab5434d74c2c23daf7cbf1b9a17d915"
+    },
+    "4109201-gravity_connect4-0": {
+      "record": "2528a9f0eb5955c2479f1b0b1c6794dc7ffcc97fde968e043849eaf33d63608e",
+      "stream": "e60abcbbb518265f79e138a0a6ea344ede5fc0f22ace4c013aa041edbf27e016"
+    },
+    "4109201-gravity_connect4-1": {
+      "record": "ef28ea9ef56c33cddac65c39850a15681e677fa61d808aec0bf9a743e27912ff",
+      "stream": "a5e03fc8197c71474baebff4e80becf460d89b2bd388b0c701465c9a020f2395"
+    },
+    "4109201-gravity_connect4-2": {
+      "record": "2302ecf263b80e29fa10eec197d9d132861797db7516e9cc0c573b23c4eab378",
+      "stream": "df31aaba4e5f91b3b61ca2191365361ce88c50f777be1a4cec343c6de44f5993"
+    },
+    "4109201-hex5-0": {
+      "record": "f44ee4954f9a62ca9e9d2d6614ad58983348ea8a77a722cfe7c9dfb22a3869de",
+      "stream": "e0e266f7ec9b5b8053a967ad10a5a40559f60813d120103778b03d8f5466c205"
+    },
+    "4109201-hex5-1": {
+      "record": "7ca94d726905be2fe800aa44f02a7985436a943d343bf51c07c1488267cf95a9",
+      "stream": "b17bcc1fe2fa4cc40c92c310560c16d87dd4e266f556d67f8286f2df0849344f"
+    },
+    "4109201-hex5-2": {
+      "record": "9d7e57f5172f12ef355e1f5327770f30828ddfe66ab1c49af90662c258badd62",
+      "stream": "6fb60732fd5c83d927058f0b3d8b56528778402a9c6d83bb4a636fa6b1b70acb"
+    },
+    "4109201-othello6-0": {
+      "record": "6cce35027c9c8a09696cb6a17a824971a75bde77974050c9782000b266313a13",
+      "stream": "db681ae0be65ddb10f069b9840cbb12b3594ccb91fe647c9628e8ccbe21a70c3"
+    },
+    "4109201-othello6-1": {
+      "record": "b2b4115219d85afb40f03261cc87a6c9967d88acd2893fb4809a162a1db2c4dc",
+      "stream": "7b1d745f6c19df39f89f6896324d5fb743fbf0225e2e39de3b9fe57440154cc2"
+    },
+    "4109201-othello6-2": {
+      "record": "9802d52df7066e88942f467b681f039566d02860cc5f19e32c5be0be134e31d7",
+      "stream": "b5f38a064fb88bbde72e652079b6f53e57156ebc0ace28b614e76ededefc5fd9"
+    },
+    "4109201-othello8-0": {
+      "record": "4e217d3f05f62c9ea75640bb78a50edc84b8bbfde93e159a0ab27703f702a2cf",
+      "stream": "3ce8c1420c825c00504479e228284d6aa71a172fd87d2d5f55012345fdc849a1"
+    },
+    "4109201-othello8-1": {
+      "record": "1a8a1eee93450379b0b58efb302bff674d5d9a81b67308e356af4abd7f2825d3",
+      "stream": "f570c980d486f126b9eeea69a876098908e837abb1ec21a0c25a39430575c266"
+    },
+    "4109201-othello8-2": {
+      "record": "9a5f2af9a702f34bac064cefe4463fc5ed200be21131411a00d7ddc98f47d9b3",
+      "stream": "040274a158ff52c4cf22cb451e655562c10cb95cadc68d9ddddfb8eb5957e6df"
+    },
+    "4109201-tictactoe-0": {
+      "record": "3a31f51c446e7912d95a996df4ebfe5c8845baffb37cd5eff2b0c242dd4796ef",
+      "stream": "9dca42f65a1dcc22f1dfcf4da912c956b564b84ad0f6bad03a96d13ef7d1eccc"
+    },
+    "4109201-tictactoe-1": {
+      "record": "270f2fb8c78a74fa0ae39789534ff4a7d71f7f904b56638318d81b8c128e3ae4",
+      "stream": "7267d4d6827adb8a11aea4336ee3b25192b8fd8cce0c71be8d13828dc7c4cba1"
+    },
+    "4109201-tictactoe-2": {
+      "record": "d455f2ea8bf7a84ec14901e295cc3255b86406b7f3728d18149ece48dbac31b6",
+      "stream": "454d2522535d8db20811f902481328193d0d3c7c656bb24f1b53ff851c3e7274"
+    },
+    "4109202-chess-0": {
+      "record": "4bb0a3d58fd64765bafcf1bf35019069e687f1d99dd11d1d388ef4d627fd9d10",
+      "stream": "3ff130c80e9a40b6a69de26dc013346cd003425053ca481b0d67f598c8da4bd5"
+    },
+    "4109202-chess-1": {
+      "record": "7cbcb1de919998b6899064d06c5cd0ffa9db786127cb912be1646341f473f9d7",
+      "stream": "f06418373db8c31e69dd0c44a077f9348c2b793702aa49523e2fc8b97b01ca53"
+    },
+    "4109202-chess-2": {
+      "record": "f9abcb4e0c7cf798a417f8617c9aa8146ca371e6a7dc81cbba2e6fe112a86289",
+      "stream": "775420da921596aaff0346b0d63bfda52350d7c2c8419a9b1a2b34e63c9d093b"
+    },
+    "4109202-go9_cn-0": {
+      "record": "ba7c3aa2ecc53818b78b56ec55a3347e1c9d22f400400105a0616005c04c0720",
+      "stream": "c1408fa7ab0daf21c7574cdbcd29ad08712e789c90f5673d5975a3636af3490c"
+    },
+    "4109202-go9_cn-1": {
+      "record": "4f373866814bae47d4b714f001585569bff6a5a493b43996ad8d752b0c0fd35d",
+      "stream": "6aebdd575996d154bf389a8888359f1cd4c762860780c05c37efc7706cb9d5de"
+    },
+    "4109202-go9_cn-2": {
+      "record": "63d534fdaf8a3f97037bfdb6feaa69823c675d383cc2a7416dfabf5e24345d57",
+      "stream": "d3eaf44bebf26c473719c12130b3db867c80ecba21fb17c07058f955de4beb62"
+    },
+    "4109202-gomoku15_omok-0": {
+      "record": "2577352ec12ae10efbd6990d10703d248d459311ee907b39777bae9fc85541e2",
+      "stream": "aec872399c96c41e2761a0abccb93c76f240a0af90e5982efb46945fe912df63"
+    },
+    "4109202-gomoku15_omok-1": {
+      "record": "985729982acdd957a02890e980277aa16fbbd833be1f91d4eec9af8f79375b73",
+      "stream": "33ed0d00e69c07ab3abe2ffca4491f160aa5c10ba95b62ecc41674f2dbda1e9f"
+    },
+    "4109202-gomoku15_omok-2": {
+      "record": "d9b44fb3124525a7b89ca98d08e75228fd5562b6af7e7aece539d56129f216c5",
+      "stream": "12f0121b9f4f10a6e0e7e73729896de5327e9c6cfbfe83c95cd73a34e803c706"
+    },
+    "4109202-gomoku7-0": {
+      "record": "4532566af9992b141839b032b6744ef253c16190748f38c9cb16da7bf0b92c7e",
+      "stream": "c26515c051dcc625a94ce75c0f0e2e22b229f83b0eeec41282fe7a69ee151013"
+    },
+    "4109202-gomoku7-1": {
+      "record": "21dfb316edc1df8323c55e665745ea1fe644dea50d461294f6b89618c3d653b9",
+      "stream": "69c0f3c0788431faf070834403a8ba75b123c92b697130391f7d00e51459890c"
+    },
+    "4109202-gomoku7-2": {
+      "record": "55e14847d088599c42588ae25605bb22988cc9477544b54604fd2b15f2fa86dd",
+      "stream": "cde890522d16373074744d206444ae46a283004a82564793aaa6b3b0e997786e"
+    },
+    "4109202-gravity_connect4-0": {
+      "record": "2032c7965bb24175bda01af6125724c914d233864fd7c765eae2631484fb7f0c",
+      "stream": "5749373c63090d75c96ebd4e8b78e058baf2f90877b4fe13b5930da47ce4b0d2"
+    },
+    "4109202-gravity_connect4-1": {
+      "record": "ca307053a651b814f5c906d611cc3edcd168b17643148bceadf6dc65aacc884b",
+      "stream": "a62970db543eb48e3addf4210cc0467e5304ac97298dc95ef8909386dbd1802f"
+    },
+    "4109202-gravity_connect4-2": {
+      "record": "9a00aa3b8a5bb94df3e22d629cb60164b26ef628ed0793008788c759f658e61f",
+      "stream": "77af0966d5dd23b872794f1000c6687e9b69b589bd5cf968ae437baf0fd5ea10"
+    },
+    "4109202-hex5-0": {
+      "record": "0cb957497c87770d4fa5102ae9252fac023a875110ad0ab47d6869a0721a88f0",
+      "stream": "2a64f020da9301bc92604970c9a10a844c1d82766f1edfe04d8d8ab9f54b9fba"
+    },
+    "4109202-hex5-1": {
+      "record": "57e91ae9877bba7742841062c313c6cf9042fb45a86c0938aadbda0d2f42edea",
+      "stream": "1b630e92b5244b89a0cae3e4ae95ee28b51831fd68f202639013b3ef20ead665"
+    },
+    "4109202-hex5-2": {
+      "record": "95c0b118a8d62591fc84798ff465823a4e9e6d86c366a4b5d7229a4b47f5cb11",
+      "stream": "b080097c5a434b8ff890fbb15f75705edc5a6cbe3c0946b3ab697aad4e686d80"
+    },
+    "4109202-othello6-0": {
+      "record": "2349dcda17d00cb404993a0ef505bddc77d8c12b2fd5c089e3950d93a482cb11",
+      "stream": "c106a0533e08c9952c16e35fe0163dcdc8f982f0a784c08429ca1826587d5c06"
+    },
+    "4109202-othello6-1": {
+      "record": "8bc53ce4516778471f38762cf3b155f8c03373a4b7a6e9b37a91b53562378a19",
+      "stream": "2a21d77fe773824e6ac25c190cd8dff53695ec3393e903f6f421bb26a8485704"
+    },
+    "4109202-othello6-2": {
+      "record": "5f352d34982c1a67828e2fc78f70379170eb53a09daa1f2486d0aeed5b7bcbee",
+      "stream": "c453689d7cc055ffdecaf061142b455129aff12c7283959da5303ade60e4a4fe"
+    },
+    "4109202-othello8-0": {
+      "record": "b570b8cfdedfca6a28e4487aa08e1d447b5a6981c86a6703d704b8391e2e0895",
+      "stream": "3624669bdc25b1738a785698fd65d26b6acc0403b5ab407175e9ecce2068bec9"
+    },
+    "4109202-othello8-1": {
+      "record": "c3bdae78b6163cec3e26de16f1cba7cb02e15ee7a08285f61fb3523a16907a33",
+      "stream": "f5955160e5cf69fc17543a1249204c841d053b5325418b34ae40d76b8de42190"
+    },
+    "4109202-othello8-2": {
+      "record": "483a21c1c4697815190b257ea82b4af0deb81080d0039a37e117b151220980cd",
+      "stream": "df2597e43bc79d939c0e9821bfb5b42086d0c93bec54e80c0703c9846e8f48f3"
+    },
+    "4109202-tictactoe-0": {
+      "record": "8c33d20b603b41c0b14a41576e3927ac6a066efc21c7e5db026b5a427d4f888f",
+      "stream": "0aa9c517f959f6d1718f35faf67e227365353c1762ef793a7d4b5a2b0a4fa599"
+    },
+    "4109202-tictactoe-1": {
+      "record": "d7c4368db16d9f266caea0331a8b2ef24a2ca1f0866a6be8882fb10ad1ea99d8",
+      "stream": "ef5b3d0dfb2c607aa706ac621858a88a05c1465dc231e7bc5837e40a1168fbcc"
+    },
+    "4109202-tictactoe-2": {
+      "record": "84a84a400c19f6792a5046ed98406169f4d3658c5ec6da264f422d9bb725b367",
+      "stream": "2fc0138f742316f1650990046b223ad58ed47055e68f42ad6c84c3faf69b2da1"
+    },
+    "4109203-chess-0": {
+      "record": "b86624764a0bf4964a2e4927fb5a5ce00928447dd562d7cfb0815e0709bb17f8",
+      "stream": "000a8b34d9d2adc2969e1e9bf289f0c2f70d0a5becc830ab7c35f5f12c6d3b5b"
+    },
+    "4109203-chess-1": {
+      "record": "d5a8a847f46305fe061026bbb8b3fbc1dd9e7e017daf74fb51045e365618b5e1",
+      "stream": "48fdde06bdb34a7cb6bbd74232949c649c2f75e1f94214047136c0b060919c5f"
+    },
+    "4109203-chess-2": {
+      "record": "cf7113c4c4d4b2a4790439fcc0cea1a8a2e0ba20769efcf804202f444a7c7a36",
+      "stream": "859d58cf814a5ae5c0462863c22c527145f7940cf406bbe2da9a4f91c97cb4f3"
+    },
+    "4109203-go9_cn-0": {
+      "record": "b93bc600cc048d49054a5e9c0560b90ced87d2a341f72f6db405c2aa9ed8c427",
+      "stream": "bb12d16aae3997895570145ff138fee3826b28085726fbbb0177e07363b93fa5"
+    },
+    "4109203-go9_cn-1": {
+      "record": "ef60e3ba4def3b5ae2a1fab0f03e48714cff8489c790b12bc47f9e6657bee157",
+      "stream": "1b0211de22ccb1bb665f9c6e1357c5cc609e791e44d387aa6e57cbe4fa6d6daf"
+    },
+    "4109203-go9_cn-2": {
+      "record": "299329a522dc4dd963b68e4eb3b36b7fb17763fe479d6f336bbe2b7777ac558d",
+      "stream": "d6e4433ab3fc7e4a5a60d88dad36bcf24191740c827bb6aec66630dd17ecc0fe"
+    },
+    "4109203-gomoku15_omok-0": {
+      "record": "f2603eae5c412299f9669b9f98bd77ae875af40a71ce7de1e4d2160450f67518",
+      "stream": "9bec85ab1720da1cc1050051305c8639cbf979c61c2e2e19b4d13fa82d7ebdb3"
+    },
+    "4109203-gomoku15_omok-1": {
+      "record": "3c6133367fd8446263112cd75dbb2b56d27b30b909100b9924fcfb3ede726deb",
+      "stream": "53f2deba0015eec0d7620ae8d70bdba237b6c5ebb7d0ef61bedad49068974a20"
+    },
+    "4109203-gomoku15_omok-2": {
+      "record": "e0b5940f6e1c50208e3c3b7a8a8304477edc6dafab4e6c02d7e7bbd044609324",
+      "stream": "c2c287eeaa01cbe4b51437be0d46a07be7c71b8d3b8453a644ea53777e08f4c2"
+    },
+    "4109203-gomoku7-0": {
+      "record": "cb0772f40f98b899ad41f13f71d635a120d63ed31bc556ebcbd9b9b6ea1a4922",
+      "stream": "4a5af0574f117c6de2892571b0c50ff371a3ce3d44fa12ce3883854691d82aa2"
+    },
+    "4109203-gomoku7-1": {
+      "record": "ea1ad10e1333f75904736e89b741e6b1f4a4efc986d5eb66ed1cb7e90650f563",
+      "stream": "9ce45aa6276c9fbda94ded608398a1d6eedb3afd1f005ed171c969b00a7fbe1f"
+    },
+    "4109203-gomoku7-2": {
+      "record": "41d4bbe30fba8758c1b8c02814aa2ba20028b0a262cadd5c414d0acd3cf4b412",
+      "stream": "64fc0ef4f281b2c7d661f936ceec8e73d00b1c15ea035fce0e35c86a3f97b8cf"
+    },
+    "4109203-gravity_connect4-0": {
+      "record": "2b1b823a4f0a670ada5f2e3388aab52c3c505716259526a16ad64bffc6b8142c",
+      "stream": "dc766b16f4e954a9b9713d97c75c1d4bf92587712ddb0c8d622c0dd43db1e174"
+    },
+    "4109203-gravity_connect4-1": {
+      "record": "85a4ff1172cd13a0de7cffd3c26fcc68cf6edd7a09ce3fa867999352416d73f1",
+      "stream": "36b13e643168633e7c62f4a7e64baf43eb655a1391693b46c8f00ebc002c30a6"
+    },
+    "4109203-gravity_connect4-2": {
+      "record": "01b09f66d31dba6f06d982f894964f941e8b4b7a68822cdb4f4c7747729a4601",
+      "stream": "76bc6a81173936d5d8af1f38df1fc01fbe7395200868a62a3783443c394b5762"
+    },
+    "4109203-hex5-0": {
+      "record": "cf96119df95275419a446e31272e02492d85b7fdcb56498114365784f76c7b9c",
+      "stream": "fa0f1f5a9b6c3c5aa14a1e4a450b2e89a960045b5454887f88ac025b7c1f3cae"
+    },
+    "4109203-hex5-1": {
+      "record": "32a3b394a049d09b9f4af49560011ffed40507e97ba23cdf74a0ae33274621ed",
+      "stream": "5ea674b7b9c9778db10a628664d1b6c4f5d85273b8594c2d5aadc9c64d25297f"
+    },
+    "4109203-hex5-2": {
+      "record": "9a41fc7a0bb30bf5e1da6dff354f6209c22b8f3c33ae799579252fe8c7f66a04",
+      "stream": "1a3c84668149f80ced8f6fb59be73609d0944a823737b38c728708496b92b61e"
+    },
+    "4109203-othello6-0": {
+      "record": "bc8ec4f4b2eab2b39f9fe2d92547897ad1affff7e00589f4d6bfbc431692048d",
+      "stream": "89d90f27c8f06db4cfecf743dd1db00f208097166915a86378efcd5aedca54c8"
+    },
+    "4109203-othello6-1": {
+      "record": "270afbe644b2be7e9216baf0a786a87c8992036fa810bbfbe3c1dbacfd7564b8",
+      "stream": "e984e6435f36b544bdb2b4af94452fc2fd973862158b40ed1368e43c17c46176"
+    },
+    "4109203-othello6-2": {
+      "record": "d316f111c8a4cab2722163ab3d82a740b7d3b608c7783f46066d6e61691032b1",
+      "stream": "3abcf6e055fa9b64cd9dd77cc20fbf5fac708d16596a1628779744c6a9edd169"
+    },
+    "4109203-othello8-0": {
+      "record": "e1da49b017d45902ba43987dbba78e5dee666dc467d95c88efc7a85cc5efce7e",
+      "stream": "9dedf05d4074c622b4e8596cee322a4bcd35590f92d6714f7ef77aa82f0cb189"
+    },
+    "4109203-othello8-1": {
+      "record": "443eebfd0a66d7fcbe1288a020a659d3428538dcaea1854c7b2cb53878461d92",
+      "stream": "057476b46453a3e9cc772073a17765c86a84fcf10f0c5874f3b71b8dd371cb9f"
+    },
+    "4109203-othello8-2": {
+      "record": "6b6dd7b70fe426ab9c10bf80d4e9ef11652258b86fe2c307023456b1f908c6c0",
+      "stream": "fb4e07db2b7b98a7a924a0c5405a9979379ab52e9cd6a9aca1e7ac0fd129c130"
+    },
+    "4109203-tictactoe-0": {
+      "record": "3542425244b4fac8020e0c32d728347eb23e88a3a13a7de37cff0128505ac164",
+      "stream": "22b1d5abe566f8904dd1c5a3af63776c8c205b139d0c49ac037879c7723be45e"
+    },
+    "4109203-tictactoe-1": {
+      "record": "8a91176d4bb7c46e48e2f2c8ff69305ec2f6d8f68f4d04f07d7c37afe6f080c7",
+      "stream": "73a2990ab673940a03f6022278ecc7d0a23ad8894739e4826636b6b9237d9ed8"
+    },
+    "4109203-tictactoe-2": {
+      "record": "9b01ddac0321276dc20d36e59c4a8e4f5fccae24e0ddebfd660ee28e23c26643",
+      "stream": "487330af826dd840c8cc2e42090280b51e406d935faca5176c0cc5d95986c990"
+    }
+  },
+  "scope": "development_only",
+  "slow_peer_drops": 0,
+  "summary": {
+    "baseline": {
+      "all": {
+        "CC-OO": [
+          -0.019841269841269882,
+          -0.003968253968253954
+        ],
+        "PR-CC": [
+          0.031746031746031744,
+          0.03968253968253965
+        ],
+        "PR-OO": [
+          0.011904761904761862,
+          0.0357142857142857
+        ]
+      },
+      "arms": {
+        "CC": {
+          "clock": {
+            "late": 4,
+            "mean_ms": 5.649423854829857,
+            "n": 3644,
+            "p99_ms": 6.894153
+          },
+          "macro": [
+            0.501984126984127,
+            0.501984126984127
+          ],
+          "wdlc": [
+            82,
+            3,
+            77,
+            0
+          ],
+          "work": {
+            "bypass": 327,
+            "calls": 3958,
+            "changed": 0,
+            "count_excess": 0,
+            "count_shortfall": 8,
+            "dropped": 0,
+            "expired": 0,
+            "internal_late": 2,
+            "logical_blocks": 3966,
+            "native": 1213,
+            "probes": 0,
+            "proof_ns": 10447319,
+            "rows": 18076,
+            "sims": 2638442,
+            "slots": 23043
+          }
+        },
+        "OO": {
+          "clock": {
+            "late": 6,
+            "mean_ms": 5.767529710661028,
+            "n": 4493,
+            "p99_ms": 6.88231
+          },
+          "macro": [
+            0.5059523809523809,
+            0.5218253968253969
+          ],
+          "wdlc": [
+            78,
+            6,
+            76,
+            2
+          ],
+          "work": {
+            "bypass": 292,
+            "calls": 4837,
+            "changed": 0,
+            "count_excess": 1,
+            "count_shortfall": 8,
+            "dropped": 1,
+            "expired": 0,
+            "internal_late": 4,
+            "logical_blocks": 4844,
+            "native": 1200,
+            "probes": 0,
+            "proof_ns": 10861683,
+            "rows": 19132,
+            "sims": 2903144,
+            "slots": 23977
+          }
+        },
+        "PR": {
+          "clock": {
+            "late": 3,
+            "mean_ms": 5.699892941455696,
+            "n": 3792,
+            "p99_ms": 6.863157
+          },
+          "macro": [
+            0.5337301587301587,
+            0.5416666666666666
+          ],
+          "wdlc": [
+            84,
+            3,
+            74,
+            1
+          ],
+          "work": {
+            "bypass": 304,
+            "calls": 4039,
+            "changed": 0,
+            "count_excess": 0,
+            "count_shortfall": 5,
+            "dropped": 0,
+            "expired": 0,
+            "internal_late": 2,
+            "logical_blocks": 4044,
+            "native": 1216,
+            "probes": 0,
+            "proof_ns": 11907472,
+            "rows": 17412,
+            "sims": 2733385,
+            "slots": 21914
+          }
+        }
+      },
+      "families": {
+        "chess": {
+          "CC-OO": [
+            -0.22222222222222227,
+            -0.22222222222222227
+          ],
+          "PR-CC": [
+            0.16666666666666669,
+            0.16666666666666669
+          ],
+          "PR-OO": [
+            -0.05555555555555558,
+            -0.05555555555555558
+          ]
+        },
+        "connect4": {
+          "CC-OO": [
+            -0.08333333333333337,
+            -0.08333333333333337
+          ],
+          "PR-CC": [
+            0.0,
+            0.0
+          ],
+          "PR-OO": [
+            -0.08333333333333337,
+            -0.08333333333333337
+          ]
+        },
+        "go": {
+          "CC-OO": [
+            0.0,
+            0.1111111111111111
+          ],
+          "PR-CC": [
+            0.11111111111111116,
+            0.16666666666666663
+          ],
+          "PR-OO": [
+            0.11111111111111116,
+            0.27777777777777773
+          ]
+        },
+        "gomoku": {
+          "CC-OO": [
+            0.16666666666666663,
+            0.16666666666666663
+          ],
+          "PR-CC": [
+            -0.08333333333333326,
+            -0.08333333333333326
+          ],
+          "PR-OO": [
+            0.08333333333333337,
+            0.08333333333333337
+          ]
+        },
+        "hex": {
+          "CC-OO": [
+            0.0,
+            0.0
+          ],
+          "PR-CC": [
+            0.05555555555555558,
+            0.05555555555555558
+          ],
+          "PR-OO": [
+            0.05555555555555558,
+            0.05555555555555558
+          ]
+        },
+        "othello": {
+          "CC-OO": [
+            0.0,
+            0.0
+          ],
+          "PR-CC": [
+            -0.02777777777777779,
+            -0.02777777777777779
+          ],
+          "PR-OO": [
+            -0.02777777777777779,
+            -0.02777777777777779
+          ]
+        },
+        "tictactoe": {
+          "CC-OO": [
+            0.0,
+            0.0
+          ],
+          "PR-CC": [
+            0.0,
+            0.0
+          ],
+          "PR-OO": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "ranks": {
+        "0": {
+          "CC-OO": [
+            -0.023809523809523836,
+            0.0
+          ],
+          "PR-CC": [
+            0.059523809523809534,
+            0.08333333333333337
+          ],
+          "PR-OO": [
+            0.0357142857142857,
+            0.08333333333333337
+          ]
+        },
+        "1": {
+          "CC-OO": [
+            -0.0357142857142857,
+            -0.0357142857142857
+          ],
+          "PR-CC": [
+            0.04761904761904767,
+            0.04761904761904767
+          ],
+          "PR-OO": [
+            0.011904761904761973,
+            0.011904761904761973
+          ]
+        },
+        "2": {
+          "CC-OO": [
+            0.0,
+            0.023809523809523836
+          ],
+          "PR-CC": [
+            -0.011904761904761862,
+            -0.011904761904761862
+          ],
+          "PR-OO": [
+            -0.011904761904761862,
+            0.011904761904761973
+          ]
+        }
+      },
+      "seeds": {
+        "4109201": {
+          "CC-OO": [
+            -0.06547619047619047,
+            -0.06547619047619047
+          ],
+          "PR-CC": [
+            0.011904761904761862,
+            0.011904761904761862
+          ],
+          "PR-OO": [
+            -0.0535714285714286,
+            -0.0535714285714286
+          ]
+        },
+        "4109202": {
+          "CC-OO": [
+            0.1071428571428571,
+            0.1071428571428571
+          ],
+          "PR-CC": [
+            0.04761904761904767,
+            0.04761904761904767
+          ],
+          "PR-OO": [
+            0.15476190476190477,
+            0.15476190476190477
+          ]
+        },
+        "4109203": {
+          "CC-OO": [
+            -0.10119047619047622,
+            -0.05357142857142855
+          ],
+          "PR-CC": [
+            0.03571428571428564,
+            0.05952380952380948
+          ],
+          "PR-OO": [
+            -0.06547619047619058,
+            0.005952380952380931
+          ]
+        }
+      }
+    },
+    "by_seed": {
+      "4109201": {
+        "CC": [
+          0.16666666666666669,
+          0.16666666666666669
+        ],
+        "OO": [
+          0.07291666666666674,
+          0.07291666666666674
+        ],
+        "PR": [
+          0.10416666666666669,
+          0.10416666666666669
+        ]
+      },
+      "4109202": {
+        "CC": [
+          -0.01041666666666663,
+          -0.01041666666666663
+        ],
+        "OO": [
+          0.06249999999999989,
+          0.06249999999999989
+        ],
+        "PR": [
+          -0.05208333333333326,
+          -0.05208333333333326
+        ]
+      },
+      "4109203": {
+        "CC": [
+          0.08333333333333337,
+          0.08333333333333337
+        ],
+        "OO": [
+          0.12499999999999994,
+          0.12499999999999994
+        ],
+        "PR": [
+          0.052083333333333315,
+          0.052083333333333315
+        ]
+      }
+    },
+    "lanes": {
+      "chess": {
+        "raw": {
+          "CC": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 6.288359646766169,
+              "n": 603,
+              "p99_ms": 6.813422
+            },
+            "macro": [
+              0.3611111111111111,
+              0.3611111111111111
+            ],
+            "wdlc": [
+              6,
+              1,
+              11,
+              0
+            ],
+            "work": {
+              "calls": 777,
+              "count_excess": 0,
+              "count_shortfall": 0,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 777,
+              "rows": 3242,
+              "sims": 175851,
+              "slots": 3714
+            }
+          },
+          "OO": {
+            "clock": {
+              "late": 2,
+              "mean_ms": 6.330343352066116,
+              "n": 605,
+              "p99_ms": 6.999142
+            },
+            "macro": [
+              0.5833333333333334,
+              0.5833333333333334
+            ],
+            "wdlc": [
+              10,
+              1,
+              7,
+              0
+            ],
+            "work": {
+              "calls": 694,
+              "count_excess": 0,
+              "count_shortfall": 0,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 1,
+              "logical_blocks": 694,
+              "rows": 2361,
+              "sims": 180592,
+              "slots": 2773
+            }
+          },
+          "PR": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 6.371791115771813,
+              "n": 596,
+              "p99_ms": 6.798765
+            },
+            "macro": [
+              0.5277777777777778,
+              0.5277777777777778
+            ],
+            "wdlc": [
+              9,
+              1,
+              8,
+              0
+            ],
+            "work": {
+              "calls": 660,
+              "count_excess": 0,
+              "count_shortfall": 0,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 660,
+              "rows": 1779,
+              "sims": 159290,
+              "slots": 2178
+            }
+          }
+        }
+      },
+      "go9_cn": {
+        "raw": {
+          "CC": {
+            "clock": {
+              "late": 2,
+              "mean_ms": 6.542527199233716,
+              "n": 1305,
+              "p99_ms": 6.93569
+            },
+            "macro": [
+              0.5,
+              0.5
+            ],
+            "wdlc": [
+              9,
+              0,
+              9,
+              0
+            ],
+            "work": {
+              "calls": 1659,
+              "count_excess": 0,
+              "count_shortfall": 0,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 1659,
+              "rows": 7002,
+              "sims": 274247,
+              "slots": 7676
+            }
+          },
+          "OO": {
+            "clock": {
+              "late": 2,
+              "mean_ms": 6.557462679040548,
+              "n": 1751,
+              "p99_ms": 6.914891
+            },
+            "macro": [
+              0.3888888888888889,
+              0.5
+            ],
+            "wdlc": [
+              7,
+              0,
+              9,
+              2
+            ],
+            "work": {
+              "calls": 2158,
+              "count_excess": 1,
+              "count_shortfall": 0,
+              "dropped": 1,
+              "expired": 0,
+              "internal_late": 1,
+              "logical_blocks": 2157,
+              "rows": 7982,
+              "sims": 310201,
+              "slots": 8439
+            }
+          },
+          "PR": {
+            "clock": {
+              "late": 1,
+              "mean_ms": 6.567672853813559,
+              "n": 1416,
+              "p99_ms": 6.944928
+            },
+            "macro": [
+              0.6111111111111112,
+              0.6666666666666666
+            ],
+            "wdlc": [
+              11,
+              0,
+              6,
+              1
+            ],
+            "work": {
+              "calls": 1785,
+              "count_excess": 0,
+              "count_shortfall": 0,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 1,
+              "logical_blocks": 1785,
+              "rows": 7253,
+              "sims": 280478,
+              "slots": 7791
+            }
+          }
+        }
+      },
+      "gomoku15_omok": {
+        "raw": {
+          "CC": {
+            "clock": {
+              "late": 2,
+              "mean_ms": 5.606826671206226,
+              "n": 514,
+              "p99_ms": 6.958526
+            },
+            "macro": [
+              0.7777777777777778,
+              0.7777777777777778
+            ],
+            "wdlc": [
+              14,
+              0,
+              4,
+              0
+            ],
+            "work": {
+              "calls": 500,
+              "count_excess": 0,
+              "count_shortfall": 0,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 2,
+              "logical_blocks": 500,
+              "rows": 500,
+              "sims": 83769,
+              "slots": 500
+            }
+          },
+          "OO": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 5.508361398706897,
+              "n": 928,
+              "p99_ms": 6.853847
+            },
+            "macro": [
+              0.4444444444444444,
+              0.4444444444444444
+            ],
+            "wdlc": [
+              6,
+              4,
+              8,
+              0
+            ],
+            "work": {
+              "calls": 938,
+              "count_excess": 0,
+              "count_shortfall": 0,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 938,
+              "rows": 1250,
+              "sims": 199623,
+              "slots": 1345
+            }
+          },
+          "PR": {
+            "clock": {
+              "late": 1,
+              "mean_ms": 5.473456780180181,
+              "n": 555,
+              "p99_ms": 6.821916
+            },
+            "macro": [
+              0.7222222222222222,
+              0.7222222222222222
+            ],
+            "wdlc": [
+              13,
+              0,
+              5,
+              0
+            ],
+            "work": {
+              "calls": 545,
+              "count_excess": 0,
+              "count_shortfall": 0,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 545,
+              "rows": 578,
+              "sims": 79370,
+              "slots": 578
+            }
+          }
+        }
+      },
+      "gomoku7": {
+        "proof": {
+          "CC": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 2.6604899319727893,
+              "n": 147,
+              "p99_ms": 7.042873
+            },
+            "macro": [
+              0.5,
+              0.5
+            ],
+            "wdlc": [
+              9,
+              0,
+              9,
+              0
+            ],
+            "work": {
+              "bypass": 89,
+              "calls": 128,
+              "changed": 0,
+              "count_excess": 0,
+              "count_shortfall": 4,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 132,
+              "native": 147,
+              "probes": 0,
+              "proof_ns": 475681,
+              "rows": 941,
+              "sims": 64473,
+              "slots": 942
+            }
+          },
+          "OO": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 2.5453221271186437,
+              "n": 118,
+              "p99_ms": 7.352666
+            },
+            "macro": [
+              0.5,
+              0.5
+            ],
+            "wdlc": [
+              9,
+              0,
+              9,
+              0
+            ],
+            "work": {
+              "bypass": 74,
+              "calls": 95,
+              "changed": 0,
+              "count_excess": 0,
+              "count_shortfall": 3,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 98,
+              "native": 118,
+              "probes": 0,
+              "proof_ns": 358734,
+              "rows": 689,
+              "sims": 42178,
+              "slots": 689
+            }
+          },
+          "PR": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 2.5023478409090907,
+              "n": 132,
+              "p99_ms": 7.047504
+            },
+            "macro": [
+              0.3888888888888889,
+              0.3888888888888889
+            ],
+            "wdlc": [
+              7,
+              0,
+              11,
+              0
+            ],
+            "work": {
+              "bypass": 83,
+              "calls": 103,
+              "changed": 0,
+              "count_excess": 0,
+              "count_shortfall": 4,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 107,
+              "native": 132,
+              "probes": 0,
+              "proof_ns": 404705,
+              "rows": 741,
+              "sims": 50095,
+              "slots": 741
+            }
+          }
+        },
+        "veto": {
+          "CC": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 2.7766525704697984,
+              "n": 149,
+              "p99_ms": 6.832417
+            },
+            "macro": [
+              0.6111111111111112,
+              0.6111111111111112
+            ],
+            "wdlc": [
+              11,
+              0,
+              7,
+              0
+            ],
+            "work": {
+              "bypass": 87,
+              "calls": 142,
+              "changed": 3,
+              "count_excess": 0,
+              "count_shortfall": 2,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 144,
+              "native": 149,
+              "probes": 151,
+              "proof_ns": 594285,
+              "rows": 1044,
+              "sims": 71582,
+              "slots": 1044
+            }
+          },
+          "OO": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 3.2535643999999997,
+              "n": 155,
+              "p99_ms": 6.895797
+            },
+            "macro": [
+              0.6666666666666666,
+              0.6666666666666666
+            ],
+            "wdlc": [
+              12,
+              0,
+              6,
+              0
+            ],
+            "work": {
+              "bypass": 79,
+              "calls": 175,
+              "changed": 11,
+              "count_excess": 0,
+              "count_shortfall": 16,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 191,
+              "native": 155,
+              "probes": 149,
+              "proof_ns": 681956,
+              "rows": 1440,
+              "sims": 86791,
+              "slots": 1440
+            }
+          },
+          "PR": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 2.863279263157895,
+              "n": 152,
+              "p99_ms": 7.074355
+            },
+            "macro": [
+              0.5555555555555556,
+              0.5555555555555556
+            ],
+            "wdlc": [
+              10,
+              0,
+              8,
+              0
+            ],
+            "work": {
+              "bypass": 87,
+              "calls": 148,
+              "changed": 12,
+              "count_excess": 0,
+              "count_shortfall": 9,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 157,
+              "native": 152,
+              "probes": 229,
+              "proof_ns": 678625,
+              "rows": 1160,
+              "sims": 75562,
+              "slots": 1160
+            }
+          }
+        }
+      },
+      "gravity_connect4": {
+        "proof": {
+          "CC": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 4.037072375968992,
+              "n": 258,
+              "p99_ms": 6.791429
+            },
+            "macro": [
+              0.4722222222222222,
+              0.4722222222222222
+            ],
+            "wdlc": [
+              8,
+              1,
+              9,
+              0
+            ],
+            "work": {
+              "bypass": 78,
+              "calls": 180,
+              "changed": 0,
+              "count_excess": 0,
+              "count_shortfall": 0,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 180,
+              "native": 258,
+              "probes": 0,
+              "proof_ns": 1663245,
+              "rows": 1302,
+              "sims": 473804,
+              "slots": 2160
+            }
+          },
+          "OO": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 4.4045785234375,
+              "n": 256,
+              "p99_ms": 6.695922
+            },
+            "macro": [
+              0.5555555555555556,
+              0.5555555555555556
+            ],
+            "wdlc": [
+              10,
+              0,
+              8,
+              0
+            ],
+            "work": {
+              "bypass": 58,
+              "calls": 198,
+              "changed": 0,
+              "count_excess": 0,
+              "count_shortfall": 0,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 198,
+              "native": 256,
+              "probes": 0,
+              "proof_ns": 1562734,
+              "rows": 1422,
+              "sims": 551806,
+              "slots": 2376
+            }
+          },
+          "PR": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 4.211093918215614,
+              "n": 269,
+              "p99_ms": 7.121191
+            },
+            "macro": [
+              0.4722222222222222,
+              0.4722222222222222
+            ],
+            "wdlc": [
+              8,
+              1,
+              9,
+              0
+            ],
+            "work": {
+              "bypass": 69,
+              "calls": 200,
+              "changed": 0,
+              "count_excess": 0,
+              "count_shortfall": 0,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 200,
+              "native": 269,
+              "probes": 0,
+              "proof_ns": 1680547,
+              "rows": 1419,
+              "sims": 542851,
+              "slots": 2400
+            }
+          }
+        },
+        "veto": {
+          "CC": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 4.163408007692308,
+              "n": 260,
+              "p99_ms": 6.756626
+            },
+            "macro": [
+              0.5,
+              0.5
+            ],
+            "wdlc": [
+              9,
+              0,
+              9,
+              0
+            ],
+            "work": {
+              "bypass": 75,
+              "calls": 185,
+              "changed": 1,
+              "count_excess": 0,
+              "count_shortfall": 0,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 185,
+              "native": 260,
+              "probes": 197,
+              "proof_ns": 2776632,
+              "rows": 1367,
+              "sims": 471017,
+              "slots": 2220
+            }
+          },
+          "OO": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 4.4357768515625,
+              "n": 256,
+              "p99_ms": 6.515459
+            },
+            "macro": [
+              0.6111111111111112,
+              0.6111111111111112
+            ],
+            "wdlc": [
+              11,
+              0,
+              7,
+              0
+            ],
+            "work": {
+              "bypass": 57,
+              "calls": 199,
+              "changed": 2,
+              "count_excess": 0,
+              "count_shortfall": 0,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 199,
+              "native": 256,
+              "probes": 205,
+              "proof_ns": 2494608,
+              "rows": 1424,
+              "sims": 550056,
+              "slots": 2388
+            }
+          },
+          "PR": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 4.1953909665427505,
+              "n": 269,
+              "p99_ms": 6.699105
+            },
+            "macro": [
+              0.3611111111111111,
+              0.3611111111111111
+            ],
+            "wdlc": [
+              6,
+              1,
+              11,
+              0
+            ],
+            "work": {
+              "bypass": 72,
+              "calls": 197,
+              "changed": 0,
+              "count_excess": 0,
+              "count_shortfall": 0,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 197,
+              "native": 269,
+              "probes": 208,
+              "proof_ns": 2643710,
+              "rows": 1390,
+              "sims": 534383,
+              "slots": 2364
+            }
+          }
+        }
+      },
+      "hex5": {
+        "proof": {
+          "CC": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 2.5708313545454544,
+              "n": 110,
+              "p99_ms": 6.657307
+            },
+            "macro": [
+              0.5555555555555556,
+              0.5555555555555556
+            ],
+            "wdlc": [
+              10,
+              0,
+              8,
+              0
+            ],
+            "work": {
+              "bypass": 66,
+              "calls": 97,
+              "changed": 0,
+              "count_excess": 0,
+              "count_shortfall": 2,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 99,
+              "native": 110,
+              "probes": 0,
+              "proof_ns": 239088,
+              "rows": 751,
+              "sims": 68925,
+              "slots": 757
+            }
+          },
+          "OO": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 2.2289508181818185,
+              "n": 110,
+              "p99_ms": 6.64864
+            },
+            "macro": [
+              0.5555555555555556,
+              0.5555555555555556
+            ],
+            "wdlc": [
+              10,
+              0,
+              8,
+              0
+            ],
+            "work": {
+              "bypass": 72,
+              "calls": 89,
+              "changed": 0,
+              "count_excess": 0,
+              "count_shortfall": 3,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 92,
+              "native": 110,
+              "probes": 0,
+              "proof_ns": 232547,
+              "rows": 704,
+              "sims": 54936,
+              "slots": 705
+            }
+          },
+          "PR": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 2.3308652654867257,
+              "n": 113,
+              "p99_ms": 6.76347
+            },
+            "macro": [
+              0.6111111111111112,
+              0.6111111111111112
+            ],
+            "wdlc": [
+              11,
+              0,
+              7,
+              0
+            ],
+            "work": {
+              "bypass": 73,
+              "calls": 94,
+              "changed": 0,
+              "count_excess": 0,
+              "count_shortfall": 1,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 95,
+              "native": 113,
+              "probes": 0,
+              "proof_ns": 253326,
+              "rows": 710,
+              "sims": 49876,
+              "slots": 710
+            }
+          }
+        },
+        "veto": {
+          "CC": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 2.5156646896551726,
+              "n": 116,
+              "p99_ms": 6.706883
+            },
+            "macro": [
+              0.7777777777777778,
+              0.7777777777777778
+            ],
+            "wdlc": [
+              14,
+              0,
+              4,
+              0
+            ],
+            "work": {
+              "bypass": 71,
+              "calls": 102,
+              "changed": 3,
+              "count_excess": 0,
+              "count_shortfall": 0,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 102,
+              "native": 116,
+              "probes": 99,
+              "proof_ns": 361389,
+              "rows": 770,
+              "sims": 62468,
+              "slots": 773
+            }
+          },
+          "OO": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 2.515770945454545,
+              "n": 110,
+              "p99_ms": 6.669249
+            },
+            "macro": [
+              0.6111111111111112,
+              0.6111111111111112
+            ],
+            "wdlc": [
+              11,
+              0,
+              7,
+              0
+            ],
+            "work": {
+              "bypass": 67,
+              "calls": 101,
+              "changed": 2,
+              "count_excess": 0,
+              "count_shortfall": 2,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 103,
+              "native": 110,
+              "probes": 120,
+              "proof_ns": 356016,
+              "rows": 783,
+              "sims": 60777,
+              "slots": 783
+            }
+          },
+          "PR": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 2.507782776785714,
+              "n": 112,
+              "p99_ms": 6.683878
+            },
+            "macro": [
+              0.6111111111111112,
+              0.6111111111111112
+            ],
+            "wdlc": [
+              11,
+              0,
+              7,
+              0
+            ],
+            "work": {
+              "bypass": 69,
+              "calls": 104,
+              "changed": 1,
+              "count_excess": 0,
+              "count_shortfall": 0,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 104,
+              "native": 112,
+              "probes": 120,
+              "proof_ns": 355848,
+              "rows": 786,
+              "sims": 60230,
+              "slots": 786
+            }
+          }
+        }
+      },
+      "othello6": {
+        "proof": {
+          "CC": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 4.659513912663755,
+              "n": 229,
+              "p99_ms": 6.832447
+            },
+            "macro": [
+              0.4444444444444444,
+              0.4444444444444444
+            ],
+            "wdlc": [
+              8,
+              0,
+              10,
+              0
+            ],
+            "work": {
+              "bypass": 43,
+              "calls": 186,
+              "changed": 0,
+              "count_excess": 0,
+              "count_shortfall": 0,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 186,
+              "native": 229,
+              "probes": 0,
+              "proof_ns": 1860163,
+              "rows": 1269,
+              "sims": 554797,
+              "slots": 2232
+            }
+          },
+          "OO": {
+            "clock": {
+              "late": 2,
+              "mean_ms": 4.666735047413793,
+              "n": 232,
+              "p99_ms": 6.78069
+            },
+            "macro": [
+              0.5277777777777778,
+              0.5277777777777778
+            ],
+            "wdlc": [
+              9,
+              1,
+              8,
+              0
+            ],
+            "work": {
+              "bypass": 47,
+              "calls": 185,
+              "changed": 0,
+              "count_excess": 0,
+              "count_shortfall": 0,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 2,
+              "logical_blocks": 185,
+              "native": 232,
+              "probes": 0,
+              "proof_ns": 1808336,
+              "rows": 1259,
+              "sims": 554007,
+              "slots": 2220
+            }
+          },
+          "PR": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 4.679320825327511,
+              "n": 229,
+              "p99_ms": 6.627581
+            },
+            "macro": [
+              0.4444444444444444,
+              0.4444444444444444
+            ],
+            "wdlc": [
+              8,
+              0,
+              10,
+              0
+            ],
+            "work": {
+              "bypass": 40,
+              "calls": 191,
+              "changed": 0,
+              "count_excess": 0,
+              "count_shortfall": 0,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 191,
+              "native": 229,
+              "probes": 0,
+              "proof_ns": 1817383,
+              "rows": 1315,
+              "sims": 582032,
+              "slots": 2270
+            }
+          }
+        },
+        "veto": {
+          "CC": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 4.68428225751073,
+              "n": 233,
+              "p99_ms": 6.711779
+            },
+            "macro": [
+              0.4166666666666667,
+              0.4166666666666667
+            ],
+            "wdlc": [
+              7,
+              1,
+              10,
+              0
+            ],
+            "work": {
+              "bypass": 43,
+              "calls": 190,
+              "changed": 0,
+              "count_excess": 0,
+              "count_shortfall": 0,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 190,
+              "native": 233,
+              "probes": 193,
+              "proof_ns": 3009176,
+              "rows": 1278,
+              "sims": 580960,
+              "slots": 2280
+            }
+          },
+          "OO": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 4.605901901709402,
+              "n": 234,
+              "p99_ms": 6.737368
+            },
+            "macro": [
+              0.6111111111111112,
+              0.6111111111111112
+            ],
+            "wdlc": [
+              11,
+              0,
+              7,
+              0
+            ],
+            "work": {
+              "bypass": 46,
+              "calls": 188,
+              "changed": 0,
+              "count_excess": 0,
+              "count_shortfall": 0,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 188,
+              "native": 234,
+              "probes": 189,
+              "proof_ns": 2940962,
+              "rows": 1280,
+              "sims": 567903,
+              "slots": 2256
+            }
+          },
+          "PR": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 4.81988516017316,
+              "n": 231,
+              "p99_ms": 6.609128
+            },
+            "macro": [
+              0.6388888888888888,
+              0.6388888888888888
+            ],
+            "wdlc": [
+              11,
+              1,
+              6,
+              0
+            ],
+            "work": {
+              "bypass": 30,
+              "calls": 201,
+              "changed": 0,
+              "count_excess": 0,
+              "count_shortfall": 0,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 201,
+              "native": 231,
+              "probes": 207,
+              "proof_ns": 3193886,
+              "rows": 1374,
+              "sims": 620368,
+              "slots": 2412
+            }
+          }
+        }
+      },
+      "othello8": {
+        "proof": {
+          "CC": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 5.525992901918976,
+              "n": 469,
+              "p99_ms": 6.743532
+            },
+            "macro": [
+              0.5277777777777778,
+              0.5277777777777778
+            ],
+            "wdlc": [
+              9,
+              1,
+              8,
+              0
+            ],
+            "work": {
+              "bypass": 51,
+              "calls": 431,
+              "changed": 0,
+              "count_excess": 0,
+              "count_shortfall": 2,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 433,
+              "native": 469,
+              "probes": 0,
+              "proof_ns": 6209142,
+              "rows": 3069,
+              "sims": 942576,
+              "slots": 5062
+            }
+          },
+          "OO": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 5.647557068181818,
+              "n": 484,
+              "p99_ms": 6.757325
+            },
+            "macro": [
+              0.4444444444444444,
+              0.4444444444444444
+            ],
+            "wdlc": [
+              8,
+              0,
+              10,
+              0
+            ],
+            "work": {
+              "bypass": 41,
+              "calls": 480,
+              "changed": 0,
+              "count_excess": 0,
+              "count_shortfall": 2,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 482,
+              "native": 484,
+              "probes": 0,
+              "proof_ns": 6899332,
+              "rows": 3465,
+              "sims": 1009801,
+              "slots": 5430
+            }
+          },
+          "PR": {
+            "clock": {
+              "late": 1,
+              "mean_ms": 5.666440090909091,
+              "n": 473,
+              "p99_ms": 6.853888
+            },
+            "macro": [
+              0.4722222222222222,
+              0.4722222222222222
+            ],
+            "wdlc": [
+              8,
+              1,
+              9,
+              0
+            ],
+            "work": {
+              "bypass": 39,
+              "calls": 461,
+              "changed": 0,
+              "count_excess": 0,
+              "count_shortfall": 0,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 1,
+              "logical_blocks": 461,
+              "native": 473,
+              "probes": 0,
+              "proof_ns": 7751511,
+              "rows": 3617,
+              "sims": 989393,
+              "slots": 5246
+            }
+          }
+        },
+        "veto": {
+          "CC": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 5.316833014925373,
+              "n": 469,
+              "p99_ms": 6.725285
+            },
+            "macro": [
+              0.4722222222222222,
+              0.4722222222222222
+            ],
+            "wdlc": [
+              8,
+              1,
+              9,
+              0
+            ],
+            "work": {
+              "bypass": 67,
+              "calls": 409,
+              "changed": 1,
+              "count_excess": 0,
+              "count_shortfall": 0,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 409,
+              "native": 469,
+              "probes": 403,
+              "proof_ns": 9815142,
+              "rows": 2740,
+              "sims": 938346,
+              "slots": 4842
+            }
+          },
+          "OO": {
+            "clock": {
+              "late": 1,
+              "mean_ms": 5.642759810234542,
+              "n": 469,
+              "p99_ms": 6.788223
+            },
+            "macro": [
+              0.5,
+              0.5
+            ],
+            "wdlc": [
+              9,
+              0,
+              9,
+              0
+            ],
+            "work": {
+              "bypass": 44,
+              "calls": 447,
+              "changed": 1,
+              "count_excess": 0,
+              "count_shortfall": 1,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 448,
+              "native": 469,
+              "probes": 426,
+              "proof_ns": 12408481,
+              "rows": 3232,
+              "sims": 932461,
+              "slots": 5144
+            }
+          },
+          "PR": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 5.686520095555556,
+              "n": 450,
+              "p99_ms": 6.707372
+            },
+            "macro": [
+              0.4444444444444444,
+              0.4444444444444444
+            ],
+            "wdlc": [
+              8,
+              0,
+              10,
+              0
+            ],
+            "work": {
+              "bypass": 35,
+              "calls": 450,
+              "changed": 1,
+              "count_excess": 0,
+              "count_shortfall": 0,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 450,
+              "native": 450,
+              "probes": 423,
+              "proof_ns": 13395955,
+              "rows": 3432,
+              "sims": 953396,
+              "slots": 5026
+            }
+          }
+        }
+      },
+      "tictactoe": {
+        "raw": {
+          "CC": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 0.06058411111111111,
+              "n": 9,
+              "p99_ms": 0.077606
+            },
+            "macro": [
+              0.5,
+              0.5
+            ],
+            "wdlc": [
+              9,
+              0,
+              9,
+              0
+            ],
+            "work": {
+              "calls": 0,
+              "count_excess": 0,
+              "count_shortfall": 0,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 0,
+              "rows": 0,
+              "sims": 0,
+              "slots": 0
+            }
+          },
+          "OO": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 0.063542,
+              "n": 9,
+              "p99_ms": 0.083798
+            },
+            "macro": [
+              0.5,
+              0.5
+            ],
+            "wdlc": [
+              9,
+              0,
+              9,
+              0
+            ],
+            "work": {
+              "calls": 0,
+              "count_excess": 0,
+              "count_shortfall": 0,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 0,
+              "rows": 0,
+              "sims": 0,
+              "slots": 0
+            }
+          },
+          "PR": {
+            "clock": {
+              "late": 0,
+              "mean_ms": 0.060074333333333334,
+              "n": 9,
+              "p99_ms": 0.075402
+            },
+            "macro": [
+              0.5,
+              0.5
+            ],
+            "wdlc": [
+              9,
+              0,
+              9,
+              0
+            ],
+            "work": {
+              "calls": 0,
+              "count_excess": 0,
+              "count_shortfall": 0,
+              "dropped": 0,
+              "expired": 0,
+              "internal_late": 0,
+              "logical_blocks": 0,
+              "rows": 0,
+              "sims": 0,
+              "slots": 0
+            }
+          }
+        }
+      }
+    },
+    "null_pair_trajectory_differences": 50,
+    "proof": {
+      "all": {
+        "CC-OO": [
+          -0.02083333333333337,
+          -0.02083333333333337
+        ],
+        "PR-CC": [
+          -0.020833333333333315,
+          -0.020833333333333315
+        ],
+        "PR-OO": [
+          -0.041666666666666685,
+          -0.041666666666666685
+        ]
+      },
+      "arms": {
+        "CC": {
+          "clock": {
+            "late": 0,
+            "mean_ms": 4.430476091508655,
+            "n": 1213,
+            "p99_ms": 6.810967
+          },
+          "macro": [
+            0.5034722222222222,
+            0.5034722222222222
+          ],
+          "wdlc": [
+            44,
+            2,
+            44,
+            0
+          ],
+          "work": {
+            "bypass": 327,
+            "calls": 1022,
+            "changed": 0,
+            "count_excess": 0,
+            "count_shortfall": 8,
+            "dropped": 0,
+            "expired": 0,
+            "internal_late": 0,
+            "logical_blocks": 1030,
+            "native": 1213,
+            "probes": 0,
+            "proof_ns": 10447319,
+            "rows": 7332,
+            "sims": 2104575,
+            "slots": 11153
+          }
+        },
+        "OO": {
+          "clock": {
+            "late": 2,
+            "mean_ms": 4.574337379166667,
+            "n": 1200,
+            "p99_ms": 6.768657
+          },
+          "macro": [
+            0.5243055555555556,
+            0.5243055555555556
+          ],
+          "wdlc": [
+            46,
+            1,
+            43,
+            0
+          ],
+          "work": {
+            "bypass": 292,
+            "calls": 1047,
+            "changed": 0,
+            "count_excess": 0,
+            "count_shortfall": 8,
+            "dropped": 0,
+            "expired": 0,
+            "internal_late": 2,
+            "logical_blocks": 1055,
+            "native": 1200,
+            "probes": 0,
+            "proof_ns": 10861683,
+            "rows": 7539,
+            "sims": 2212728,
+            "slots": 11420
+          }
+        },
+        "PR": {
+          "clock": {
+            "late": 1,
+            "mean_ms": 4.505158376644737,
+            "n": 1216,
+            "p99_ms": 6.863157
+          },
+          "macro": [
+            0.4826388888888889,
+            0.4826388888888889
+          ],
+          "wdlc": [
+            42,
+            2,
+            46,
+            0
+          ],
+          "work": {
+            "bypass": 304,
+            "calls": 1049,
+            "changed": 0,
+            "count_excess": 0,
+            "count_shortfall": 5,
+            "dropped": 0,
+            "expired": 0,
+            "internal_late": 1,
+            "logical_blocks": 1054,
+            "native": 1216,
+            "probes": 0,
+            "proof_ns": 11907472,
+            "rows": 7802,
+            "sims": 2214247,
+            "slots": 11367
+          }
+        }
+      },
+      "families": {
+        "connect4": {
+          "CC-OO": [
+            -0.08333333333333337,
+            -0.08333333333333337
+          ],
+          "PR-CC": [
+            0.0,
+            0.0
+          ],
+          "PR-OO": [
+            -0.08333333333333337,
+            -0.08333333333333337
+          ]
+        },
+        "gomoku": {
+          "CC-OO": [
+            0.0,
+            0.0
+          ],
+          "PR-CC": [
+            -0.1111111111111111,
+            -0.1111111111111111
+          ],
+          "PR-OO": [
+            -0.1111111111111111,
+            -0.1111111111111111
+          ]
+        },
+        "hex": {
+          "CC-OO": [
+            0.0,
+            0.0
+          ],
+          "PR-CC": [
+            0.05555555555555558,
+            0.05555555555555558
+          ],
+          "PR-OO": [
+            0.05555555555555558,
+            0.05555555555555558
+          ]
+        },
+        "othello": {
+          "CC-OO": [
+            0.0,
+            0.0
+          ],
+          "PR-CC": [
+            -0.02777777777777779,
+            -0.02777777777777779
+          ],
+          "PR-OO": [
+            -0.02777777777777779,
+            -0.02777777777777779
+          ]
+        }
+      },
+      "ranks": {
+        "0": {
+          "CC-OO": [
+            -0.03125,
+            -0.03125
+          ],
+          "PR-CC": [
+            0.02083333333333337,
+            0.02083333333333337
+          ],
+          "PR-OO": [
+            -0.01041666666666663,
+            -0.01041666666666663
+          ]
+        },
+        "1": {
+          "CC-OO": [
+            -0.041666666666666685,
+            -0.041666666666666685
+          ],
+          "PR-CC": [
+            0.10416666666666669,
+            0.10416666666666669
+          ],
+          "PR-OO": [
+            0.0625,
+            0.0625
+          ]
+        },
+        "2": {
+          "CC-OO": [
+            0.01041666666666663,
+            0.01041666666666663
+          ],
+          "PR-CC": [
+            -0.18749999999999994,
+            -0.18749999999999994
+          ],
+          "PR-OO": [
+            -0.17708333333333331,
+            -0.17708333333333331
+          ]
+        }
+      },
+      "seeds": {
+        "4109201": {
+          "CC-OO": [
+            -0.23958333333333331,
+            -0.23958333333333331
+          ],
+          "PR-CC": [
+            0.0625,
+            0.0625
+          ],
+          "PR-OO": [
+            -0.17708333333333331,
+            -0.17708333333333331
+          ]
+        },
+        "4109202": {
+          "CC-OO": [
+            0.12499999999999989,
+            0.12499999999999989
+          ],
+          "PR-CC": [
+            -0.04166666666666663,
+            -0.04166666666666663
+          ],
+          "PR-OO": [
+            0.08333333333333326,
+            0.08333333333333326
+          ]
+        },
+        "4109203": {
+          "CC-OO": [
+            0.052083333333333315,
+            0.052083333333333315
+          ],
+          "PR-CC": [
+            -0.08333333333333331,
+            -0.08333333333333331
+          ],
+          "PR-OO": [
+            -0.03125,
+            -0.03125
+          ]
+        }
+      }
+    },
+    "veto": {
+      "all": {
+        "CC-OO": [
+          -0.02777777777777779,
+          -0.02777777777777779
+        ],
+        "PR-CC": [
+          -0.06597222222222221,
+          -0.06597222222222221
+        ],
+        "PR-OO": [
+          -0.09375,
+          -0.09375
+        ]
+      },
+      "arms": {
+        "CC": {
+          "clock": {
+            "late": 0,
+            "mean_ms": 4.379019453137734,
+            "n": 1227,
+            "p99_ms": 6.793124
+          },
+          "macro": [
+            0.5833333333333334,
+            0.5833333333333334
+          ],
+          "wdlc": [
+            49,
+            2,
+            39,
+            0
+          ],
+          "work": {
+            "bypass": 343,
+            "calls": 1028,
+            "changed": 8,
+            "count_excess": 0,
+            "count_shortfall": 2,
+            "dropped": 0,
+            "expired": 0,
+            "internal_late": 0,
+            "logical_blocks": 1030,
+            "native": 1227,
+            "probes": 1043,
+            "proof_ns": 16556624,
+            "rows": 7199,
+            "sims": 2124373,
+            "slots": 11159
+          }
+        },
+        "OO": {
+          "clock": {
+            "late": 1,
+            "mean_ms": 4.608522513071896,
+            "n": 1224,
+            "p99_ms": 6.800047
+          },
+          "macro": [
+            0.6111111111111112,
+            0.6111111111111112
+          ],
+          "wdlc": [
+            54,
+            0,
+            36,
+            0
+          ],
+          "work": {
+            "bypass": 293,
+            "calls": 1110,
+            "changed": 16,
+            "count_excess": 0,
+            "count_shortfall": 19,
+            "dropped": 0,
+            "expired": 0,
+            "internal_late": 0,
+            "logical_blocks": 1129,
+            "native": 1224,
+            "probes": 1089,
+            "proof_ns": 18882023,
+            "rows": 8159,
+            "sims": 2197988,
+            "slots": 12011
+          }
+        },
+        "PR": {
+          "clock": {
+            "late": 0,
+            "mean_ms": 4.544462771004942,
+            "n": 1214,
+            "p99_ms": 6.794875
+          },
+          "macro": [
+            0.5173611111111112,
+            0.5173611111111112
+          ],
+          "wdlc": [
+            46,
+            2,
+            42,
+            0
+          ],
+          "work": {
+            "bypass": 293,
+            "calls": 1100,
+            "changed": 14,
+            "count_excess": 0,
+            "count_shortfall": 9,
+            "dropped": 0,
+            "expired": 0,
+            "internal_late": 0,
+            "logical_blocks": 1109,
+            "native": 1214,
+            "probes": 1187,
+            "proof_ns": 20268024,
+            "rows": 8142,
+            "sims": 2243939,
+            "slots": 11748
+          }
+        }
+      },
+      "families": {
+        "connect4": {
+          "CC-OO": [
+            -0.11111111111111116,
+            -0.11111111111111116
+          ],
+          "PR-CC": [
+            -0.1388888888888889,
+            -0.1388888888888889
+          ],
+          "PR-OO": [
+            -0.25000000000000006,
+            -0.25000000000000006
+          ]
+        },
+        "gomoku": {
+          "CC-OO": [
+            -0.05555555555555547,
+            -0.05555555555555547
+          ],
+          "PR-CC": [
+            -0.05555555555555558,
+            -0.05555555555555558
+          ],
+          "PR-OO": [
+            -0.11111111111111105,
+            -0.11111111111111105
+          ]
+        },
+        "hex": {
+          "CC-OO": [
+            0.16666666666666663,
+            0.16666666666666663
+          ],
+          "PR-CC": [
+            -0.16666666666666663,
+            -0.16666666666666663
+          ],
+          "PR-OO": [
+            0.0,
+            0.0
+          ]
+        },
+        "othello": {
+          "CC-OO": [
+            -0.11111111111111116,
+            -0.11111111111111116
+          ],
+          "PR-CC": [
+            0.09722222222222221,
+            0.09722222222222221
+          ],
+          "PR-OO": [
+            -0.01388888888888895,
+            -0.01388888888888895
+          ]
+        }
+      },
+      "ranks": {
+        "0": {
+          "CC-OO": [
+            -0.01041666666666663,
+            -0.01041666666666663
+          ],
+          "PR-CC": [
+            -0.02083333333333337,
+            -0.02083333333333337
+          ],
+          "PR-OO": [
+            -0.03125,
+            -0.03125
+          ]
+        },
+        "1": {
+          "CC-OO": [
+            -0.1250000000000001,
+            -0.1250000000000001
+          ],
+          "PR-CC": [
+            -0.06249999999999989,
+            -0.06249999999999989
+          ],
+          "PR-OO": [
+            -0.1875,
+            -0.1875
+          ]
+        },
+        "2": {
+          "CC-OO": [
+            0.05208333333333326,
+            0.05208333333333326
+          ],
+          "PR-CC": [
+            -0.11458333333333331,
+            -0.11458333333333331
+          ],
+          "PR-OO": [
+            -0.06250000000000006,
+            -0.06250000000000006
+          ]
+        }
+      },
+      "seeds": {
+        "4109201": {
+          "CC-OO": [
+            -0.14583333333333337,
+            -0.14583333333333337
+          ],
+          "PR-CC": [
+            0.0,
+            0.0
+          ],
+          "PR-OO": [
+            -0.14583333333333337,
+            -0.14583333333333337
+          ]
+        },
+        "4109202": {
+          "CC-OO": [
+            0.05208333333333337,
+            0.05208333333333337
+          ],
+          "PR-CC": [
+            -0.08333333333333326,
+            -0.08333333333333326
+          ],
+          "PR-OO": [
+            -0.03124999999999989,
+            -0.03124999999999989
+          ]
+        },
+        "4109203": {
+          "CC-OO": [
+            0.01041666666666674,
+            0.01041666666666674
+          ],
+          "PR-CC": [
+            -0.11458333333333337,
+            -0.11458333333333337
+          ],
+          "PR-OO": [
+            -0.10416666666666663,
+            -0.10416666666666663
+          ]
+        }
+      }
+    },
+    "veto_minus_proof": {
+      "CC": [
+        0.07986111111111116,
+        0.07986111111111116
+      ],
+      "OO": [
+        0.08680555555555558,
+        0.08680555555555558
+      ],
+      "PR": [
+        0.034722222222222265,
+        0.034722222222222265
+      ]
+    }
+  }
+}
