@@ -1,3 +1,5 @@
+import json
+from pathlib import Path
 from fractions import Fraction
 import itertools
 import math
@@ -46,7 +48,7 @@ def test_order_invariance():
 
 
 def test_policy():
-    cal = j.training()
+    cal = json.loads((Path(j.__file__).with_name("jan_ttt.json")).read_text())["rows"]
     for name in j.MODES:
         a = j.Allocator(name, 8, cal)
         m = dict(

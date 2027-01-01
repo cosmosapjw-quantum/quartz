@@ -1,3 +1,5 @@
+import json
+from pathlib import Path
 import copy
 import socket
 from concurrent.futures import Future
@@ -68,7 +70,10 @@ def test_early_reply_and_socket(tmp_path):
 def test_gameless():
     import numpy as np
 
-    p = s.a.Likelihood(128, s.j.training())
+    p = s.a.Likelihood(
+        128,
+        json.loads((Path(s.j.__file__).with_name("jan_ttt.json")).read_text())["rows"],
+    )
     p.update(np.linspace(0.01, 0.9, 28), True)
     assert p.bank.n == 1 and abs(p.bank.w.sum() - 1) < 1e-12
     assert np.isclose(p.bank.w[0] / p.bank.w[-1], 0.01 / 0.9)
