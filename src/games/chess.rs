@@ -1770,6 +1770,49 @@ impl Chess {
         self.half >= 150
     }
 
+    /// Sufficient certificate for a subset of FIDE 5.2.2 dead positions.
+    /// Up to a first pawn move or capture, the pawn attack maps are fixed.
+    /// Ignore the opposing king, enlarging each king's reachable component.
+    /// If even this cannot reach a capturable pawn, there can be no such first
+    /// event. Frozen pawns and non-adjacent kings can never give a new check.
+    fn frozen_pawn_wall(&self) -> bool {
+        let (w, b) = (self.bb[WP], self.bb[BP]);
+        let pawns = w | b;
+        if w == 0 || b == 0 || self.all_occ() != (pawns | self.bb[WK] | self.bb[BK])
+            || ((w << 8) | (b >> 8)) & !pawns != 0
+            || self.has_legal_ep_capture()
+        {
+            return false;
+        }
+        for (king, own, enemy, attacker) in [
+            (self.bb[WK], w, b, BLACK),
+            (self.bb[BK], b, w, WHITE),
+        ] {
+            let attacks = bits(enemy).fold(0, |mask, sq| {
+                mask | ATK.pawn_atk[attacker as usize][sq as usize]
+            });
+            if attacks & (king | own) != 0 {
+                return false; // current check or possible pawn capture
+            }
+            let mut seen = king;
+            let mut frontier = king;
+            while frontier != 0 {
+                let next = bits(frontier).fold(0, |mask, sq| mask | ATK.king[sq as usize])
+                    & !(seen | own | attacks);
+                if next & enemy != 0 {
+                    return false; // cannot certify an impenetrable wall
+                }
+                seen |= next;
+                frontier = next;
+            }
+        }
+        true
+    }
+
+    fn is_dead_position(&self) -> bool {
+        self.is_insufficient_material() || self.frozen_pawn_wall()
+    }
+
     fn is_insufficient_material(&self) -> bool {
         if (self.bb[WP] | self.bb[WR] | self.bb[WQ] | self.bb[BP] | self.bb[BR] | self.bb[BQ]) != 0
         {
@@ -1813,7 +1856,7 @@ impl Chess {
     }
 
     fn terminal_status(&self) -> TerminalStatus {
-        if self.is_insufficient_material() {
+        if self.is_dead_position() {
             return TerminalStatus::Draw;
         }
         if !self.has_any_legal_move() {
@@ -1861,7 +1904,7 @@ impl GameState for Chess {
     }
 
     fn legal_moves(&self) -> Vec<ChessMove> {
-        if self.is_insufficient_material() || self.is_fivefold() || self.is_seventy_five_move() {
+        if self.is_dead_position() || self.is_fivefold() || self.is_seventy_five_move() {
             return vec![];
         }
         self.generate_legal_moves()
@@ -3127,6 +3170,32 @@ mod tests {
         let d = play(&c, "e4g2");
         assert!(d.in_check());
         assert!(d.legal_moves().iter().all(|m| m.from_sq() == 60));
+    }
+
+    #[test]
+    fn a7_frozen_pawn_walls_and_near_misses() {
+        let pre = Chess::from_fen("k7/8/8/p1p1p1p1/2P1P1P1/P7/8/K7 w - - 0 1").unwrap();
+        assert!(!pre.is_terminal());
+        let closed = play(&pre, "a3a4");
+        assert!(closed.is_terminal() && closed.legal_moves().is_empty());
+        assert_eq!(closed.outcome(), 0.0);
+        // Perft still counts geometrically legal king moves, independent of adjudication.
+        assert_eq!(closed.perft(1), 3);
+        for fen in [
+            "7k/8/8/1p1p1p1p/1P1P1P1P/8/8/7K w - - 0 1",
+            "k7/8/8/p1p1p1p1/P1P1P1P1/8/8/K7 b - - 0 1",
+        ] {
+            assert_eq!(Chess::from_fen(fen).unwrap().terminal_status(), TerminalStatus::Draw);
+        }
+        for fen in [
+            "k7/8/8/p1p1p3/P1P1P3/8/8/K7 w - - 0 1", // kings can round the flank
+            "k7/8/8/p1ppp1p1/P1PPP1P1/8/8/K7 w - - 0 1", // diagonal capture
+            "k7/8/8/p1p1p1p1/P1P1P1P1/8/8/K1N5 w - - 0 1", // extra piece
+            "k7/8/2K5/p1p1p1p1/P1P1P1P1/8/8/8 w - - 0 1", // king behind wall
+            "k7/8/8/p1p1p1p1/PKP1P1P1/8/8/8 w - - 0 1", // check
+        ] {
+            assert!(!Chess::from_fen(fen).unwrap().is_terminal(), "{fen}");
+        }
     }
 
     #[test]

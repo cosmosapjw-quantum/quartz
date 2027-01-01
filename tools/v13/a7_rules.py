@@ -61,6 +61,60 @@ def walk(rpc, board, steps, stats, *, options=None, seed=None):
         rpc("close", session_id=sid)
 
 
+def frozen_walls(rpc):
+    """Exhaust the two-king graph with python-chess, ignoring move counters.
+
+    python-chess does not adjudicate all dead positions. Check the stronger
+    invariant that every continuation preserves the pawns and avoids check.
+    """
+    stats = Counter()
+    for offset in (0, 1):
+        for rank in range(1, 6):
+            board = chess.Board(None)
+            board.set_piece_at(chess.A1, chess.Piece.from_symbol("K"))
+            board.set_piece_at(chess.H8, chess.Piece.from_symbol("k"))
+            for file in range(offset, 8, 2):
+                board.set_piece_at(8 * rank + file, chess.Piece.from_symbol("P"))
+                board.set_piece_at(8 * (rank + 1) + file, chess.Piece.from_symbol("p"))
+            require(board.is_valid(), board.fen())
+            todo = [board]
+            seen = set()
+            while todo:
+                node = todo.pop()
+                key = (node.king(chess.WHITE), node.king(chess.BLACK), node.turn)
+                if key in seen:
+                    continue
+                seen.add(key)
+                require(not node.is_check(), node.fen())
+                for move in node.legal_moves:
+                    require(
+                        node.piece_type_at(move.from_square) == chess.KING
+                        and not node.is_capture(move),
+                        (node.fen(), move),
+                    )
+                    child = node.copy(stack=False)
+                    child.push(move)
+                    todo.append(child)
+                    stats["edges"] += 1
+            stats["vertices"] += len(seen)
+            stats["walls"] += 1
+            for side in (chess.WHITE, chess.BLACK):
+                board.turn = side
+                r = rpc("open", lane="chess", initial_options={"fen": board.fen()})
+                require(
+                    r["terminal"] and r["outcome_first"] == 0 and not r["legal"],
+                    board.fen(),
+                )
+                rpc("close", session_id=r["session_id"])
+                stats["adjudicated"] += 1
+            # Remove a pair, opening a gate. No draw certificate may remain.
+            board.remove_piece_at(rank * 8 + offset)
+            board.remove_piece_at((rank + 1) * 8 + offset)
+            walk(rpc, board, [], stats)
+            stats["near_misses"] += 1
+    return dict(stats)
+
+
 def audit(binary):
     require(chess.__version__ == "1.11.2", "reference version")
     result = {}
@@ -87,6 +141,7 @@ def audit(binary):
             else:
                 raise ValueError(("invalid root admitted", opts))
         result["rejected"] = n
+        result["frozen_walls"] = frozen_walls(rpc)
         stats = Counter()
         walk(rpc, chess.Board(), "g1f3 g8f6 f3g1 f6g8".split() * 4, stats)
         for half in [98, 99, 100, 149, 150]:
