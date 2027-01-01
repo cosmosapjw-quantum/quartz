@@ -1,0 +1,426 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "auditor": "93f8074ec44e19d056112d1b224133d76426482379c0dc6e4a427711e563fe14",
+  "protocol": "5b71582280bde0b769c512076feb8a261a6768253188767e0bc025e55ea64d18",
+  "cohorts": {
+    "veto": {
+      "meta": {
+        "eligible_for_confirmation": false,
+        "eligible_for_release": false,
+        "evidence": {
+          "games": 96,
+          "id": "08bab3ded9f5aa5b4121ffe4763858598901416d940273a61c171f884ca69691",
+          "moves": 231,
+          "raw": "47f610e3cd21f3dec117c6d50f4e997747201abfba7c9836e3c95dc0b21aac09",
+          "trace": "f01f009c1db7e20a779eec0ed67efb73e3e2ac45929e2c9ad81515510ba1ea00"
+        },
+        "instrumented": "1f4c0932e8c787f2e7121cb546ee501de569006e5c7008539d773377052d1110",
+        "obs": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+        "patch": "b598d712efb966d81f1635faf08b9bc2b6703cc0e81c730dc02af4a3f5301d9b",
+        "rc": "cfc44f482d289cf658dd95fa85b8377ccb7c77d9",
+        "rc_binary": "44517e397a3cd27f93f0c614133718f95b9cdcc614ba0e9cf6189695d6b1068b",
+        "scope": "development_only",
+        "source": "d90515e92293ef6165e98a689b21e9bc559bd6f6b3d0cb6672550787acdb02a7",
+        "torch": "2.11.0+cu128",
+        "weights": "08e179a2aef68675299498f1bb4a1a81bb400a59a4d490727a818bfc421063f0"
+      },
+      "reference": "6ad88a76f61dc0da237f5ceb0f709b6f6bb1a6a598907f4612560ccf27774300",
+      "results": {
+        "GQ4": {
+          "arm": "GQ4",
+          "score": 0.7708333333333334,
+          "lower": 0.6458333333333334,
+          "games": 48,
+          "X": {
+            "moves": 271,
+            "slots": 2664,
+            "sims": 7816,
+            "tree": 6330,
+            "wrapped": 132,
+            "terminal": 0,
+            "fallback": 5041,
+            "hit": 1289,
+            "prior_hit": 0,
+            "requested": 2664,
+            "cache_saved": 0,
+            "sent": 2664,
+            "calls": 343,
+            "consumed": 1289,
+            "unused": 1375,
+            "reuse": 0,
+            "replayed": 132,
+            "skips": 139,
+            "union": 7705,
+            "double_charge": 8994
+          },
+          "A1": {
+            "moves": 258,
+            "ec": 14113,
+            "calls": 7272,
+            "slots": 14113,
+            "sims": 16762
+          },
+          "ratios": {
+            "tree": {
+              "estimate": 0.42700679256491425,
+              "upper": 0.46014336707427894
+            },
+            "sent": {
+              "estimate": 0.17970712407471273,
+              "upper": 0.1959548527622981
+            },
+            "requested": {
+              "estimate": 0.17970712407471273,
+              "upper": 0.1959548527622981
+            },
+            "union": {
+              "estimate": 0.5197610326560291,
+              "upper": 0.5557187453457731
+            },
+            "double_charge": {
+              "estimate": 0.6067139166396269,
+              "upper": 0.6486177109603576
+            }
+          }
+        },
+        "GQ": {
+          "arm": "GQ",
+          "score": 0.4166666666666667,
+          "lower": 0.3333333333333333,
+          "games": 48,
+          "X": {
+            "moves": 187,
+            "slots": 2043,
+            "sims": 5832,
+            "tree": 4768,
+            "wrapped": 99,
+            "terminal": 0,
+            "fallback": 3850,
+            "hit": 918,
+            "prior_hit": 0,
+            "requested": 2043,
+            "cache_saved": 0,
+            "sent": 2043,
+            "calls": 261,
+            "consumed": 918,
+            "unused": 1125,
+            "reuse": 0,
+            "replayed": 99,
+            "skips": 88,
+            "union": 5893,
+            "double_charge": 6811
+          },
+          "A1": {
+            "moves": 191,
+            "ec": 9352,
+            "calls": 4830,
+            "slots": 9352,
+            "sims": 12392
+          },
+          "ratios": {
+            "tree": {
+              "estimate": 0.5207430822083869,
+              "upper": 0.5753982234292535
+            },
+            "sent": {
+              "estimate": 0.22312879969625302,
+              "upper": 0.2464823888723082
+            },
+            "requested": {
+              "estimate": 0.22312879969625302,
+              "upper": 0.2464823888723082
+            },
+            "union": {
+              "estimate": 0.6436113639794513,
+              "upper": 0.7061586536577721
+            },
+            "double_charge": {
+              "estimate": 0.7438718819046399,
+              "upper": 0.8156668592799353
+            }
+          }
+        }
+      }
+    },
+    "replica": {
+      "meta": {
+        "eligible_for_confirmation": false,
+        "eligible_for_release": false,
+        "evidence": {
+          "games": 136,
+          "id": "a61fdfebb5beb24ca5ba5ea46d353ddd99766287c3e2c94965498a9995d07585",
+          "moves": 386,
+          "raw": "cea8347cedd0eef799e6b2c625cf170c0a71aa80d523fa5629719cbad1deb22f",
+          "trace": "0c569fb789249794d42127753fdbbe442eb051e13745d7e96f18c03fa34a80c5"
+        },
+        "instrumented": "1f4c0932e8c787f2e7121cb546ee501de569006e5c7008539d773377052d1110",
+        "obs": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+        "patch": "b598d712efb966d81f1635faf08b9bc2b6703cc0e81c730dc02af4a3f5301d9b",
+        "rc": "cfc44f482d289cf658dd95fa85b8377ccb7c77d9",
+        "rc_binary": "44517e397a3cd27f93f0c614133718f95b9cdcc614ba0e9cf6189695d6b1068b",
+        "scope": "development_only",
+        "source": "d90515e92293ef6165e98a689b21e9bc559bd6f6b3d0cb6672550787acdb02a7",
+        "torch": "2.11.0+cu128",
+        "weights": "08e179a2aef68675299498f1bb4a1a81bb400a59a4d490727a818bfc421063f0"
+      },
+      "reference": "790041b80a3cd4c0da0bd34b7e2bcd8fc112c5226da9a7469357253d646ce5d4",
+      "results": {
+        "GQ4": {
+          "arm": "GQ4",
+          "score": 0.6470588235294118,
+          "lower": 0.5588235294117647,
+          "games": 68,
+          "X": {
+            "moves": 412,
+            "slots": 4153,
+            "sims": 13000,
+            "tree": 10719,
+            "wrapped": 217,
+            "terminal": 0,
+            "fallback": 8666,
+            "hit": 2053,
+            "prior_hit": 0,
+            "requested": 4153,
+            "cache_saved": 0,
+            "sent": 4153,
+            "calls": 545,
+            "consumed": 2053,
+            "unused": 2100,
+            "reuse": 0,
+            "replayed": 217,
+            "skips": 195,
+            "union": 12819,
+            "double_charge": 14872
+          },
+          "A1": {
+            "moves": 402,
+            "ec": 21706,
+            "calls": 11196,
+            "slots": 21706,
+            "sims": 26113
+          },
+          "ratios": {
+            "tree": {
+              "estimate": 0.48184050940234857,
+              "upper": 0.5137405260811413
+            },
+            "sent": {
+              "estimate": 0.1866856642921871,
+              "upper": 0.20228051948445036
+            },
+            "requested": {
+              "estimate": 0.1866856642921871,
+              "upper": 0.20228051948445036
+            },
+            "union": {
+              "estimate": 0.576239713595364,
+              "upper": 0.6143642751377918
+            },
+            "double_charge": {
+              "estimate": 0.6685261736945357,
+              "upper": 0.7119385777321516
+            }
+          }
+        },
+        "GQ": {
+          "arm": "GQ",
+          "score": 0.4264705882352941,
+          "lower": 0.3382352941176471,
+          "games": 68,
+          "X": {
+            "moves": 305,
+            "slots": 3121,
+            "sims": 10200,
+            "tree": 8893,
+            "wrapped": 169,
+            "terminal": 0,
+            "fallback": 7308,
+            "hit": 1585,
+            "prior_hit": 0,
+            "requested": 3121,
+            "cache_saved": 0,
+            "sent": 3121,
+            "calls": 415,
+            "consumed": 1585,
+            "unused": 1536,
+            "reuse": 0,
+            "replayed": 169,
+            "skips": 136,
+            "union": 10429,
+            "double_charge": 12014
+          },
+          "A1": {
+            "moves": 310,
+            "ec": 15652,
+            "calls": 8080,
+            "slots": 15652,
+            "sims": 20121
+          },
+          "ratios": {
+            "tree": {
+              "estimate": 0.5774844674959048,
+              "upper": 0.6158647811898585
+            },
+            "sent": {
+              "estimate": 0.20266828101368703,
+              "upper": 0.2202483217910342
+            },
+            "requested": {
+              "estimate": 0.20266828101368703,
+              "upper": 0.2202483217910342
+            },
+            "union": {
+              "estimate": 0.6772276522562455,
+              "upper": 0.7221231754866577
+            },
+            "double_charge": {
+              "estimate": 0.7801527485095918,
+              "upper": 0.833020745846198
+            }
+          }
+        }
+      }
+    },
+    "k04": {
+      "meta": {
+        "eligible_for_confirmation": false,
+        "eligible_for_release": false,
+        "evidence": {
+          "games": 192,
+          "id": "05699351f9dba60dc2dc135a6e2ae5ce70d7ead986232ca24c3c8b4b5da60548",
+          "moves": 427,
+          "raw": "d6a5d02274312ebb5fe5b1584c4b9e784552d3621434fa2b583c2e447371b43f",
+          "trace": "4b778253075f59df2eb25f048124f08e6eb80b0eb5188dd8b4f38ed92a3c64de"
+        },
+        "instrumented": "1f4c0932e8c787f2e7121cb546ee501de569006e5c7008539d773377052d1110",
+        "obs": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+        "patch": "b598d712efb966d81f1635faf08b9bc2b6703cc0e81c730dc02af4a3f5301d9b",
+        "rc": "cfc44f482d289cf658dd95fa85b8377ccb7c77d9",
+        "rc_binary": "44517e397a3cd27f93f0c614133718f95b9cdcc614ba0e9cf6189695d6b1068b",
+        "scope": "development_only",
+        "source": "d90515e92293ef6165e98a689b21e9bc559bd6f6b3d0cb6672550787acdb02a7",
+        "torch": "2.11.0+cu128",
+        "weights": "08e179a2aef68675299498f1bb4a1a81bb400a59a4d490727a818bfc421063f0"
+      },
+      "reference": "1001b1a83433b6a7dac56a6a62ee012bf9c2ab473bad9c6017a1825ecd496286",
+      "results": {
+        "GQ4": {
+          "arm": "GQ4",
+          "score": 0.6875,
+          "lower": 0.6145833333333334,
+          "games": 96,
+          "X": {
+            "moves": 505,
+            "slots": 4906,
+            "sims": 14024,
+            "tree": 10342,
+            "wrapped": 238,
+            "terminal": 0,
+            "fallback": 7788,
+            "hit": 2554,
+            "prior_hit": 0,
+            "requested": 4906,
+            "cache_saved": 0,
+            "sent": 4906,
+            "calls": 627,
+            "consumed": 2554,
+            "unused": 2352,
+            "reuse": 0,
+            "replayed": 238,
+            "skips": 267,
+            "union": 12694,
+            "double_charge": 15248
+          },
+          "A1": {
+            "moves": 487,
+            "ec": 25724,
+            "calls": 13265,
+            "slots": 25724,
+            "sims": 31630
+          },
+          "ratios": {
+            "tree": {
+              "estimate": 0.3877069762644123,
+              "upper": 0.4220548260073359
+            },
+            "sent": {
+              "estimate": 0.1839190123335145,
+              "upper": 0.19861856409494302
+            },
+            "requested": {
+              "estimate": 0.1839190123335145,
+              "upper": 0.19861856409494302
+            },
+            "union": {
+              "estimate": 0.47588013505129084,
+              "upper": 0.5142783716476268
+            },
+            "double_charge": {
+              "estimate": 0.5716259885979268,
+              "upper": 0.617639980659432
+            }
+          }
+        },
+        "GQ": {
+          "arm": "GQ",
+          "score": 0.4166666666666667,
+          "lower": 0.3541666666666667,
+          "games": 96,
+          "X": {
+            "moves": 368,
+            "slots": 3933,
+            "sims": 11112,
+            "tree": 8420,
+            "wrapped": 189,
+            "terminal": 0,
+            "fallback": 6419,
+            "hit": 2001,
+            "prior_hit": 0,
+            "requested": 3933,
+            "cache_saved": 0,
+            "sent": 3933,
+            "calls": 501,
+            "consumed": 2001,
+            "unused": 1932,
+            "reuse": 0,
+            "replayed": 189,
+            "skips": 179,
+            "union": 10352,
+            "double_charge": 12353
+          },
+          "A1": {
+            "moves": 376,
+            "ec": 18376,
+            "calls": 9489,
+            "slots": 18376,
+            "sims": 24393
+          },
+          "ratios": {
+            "tree": {
+              "estimate": 0.46816736385834073,
+              "upper": 0.5110486066639638
+            },
+            "sent": {
+              "estimate": 0.21868197649107532,
+              "upper": 0.23654837998866643
+            },
+            "requested": {
+              "estimate": 0.21868197649107532,
+              "upper": 0.23654837998866643
+            },
+            "union": {
+              "estimate": 0.5755900891522023,
+              "upper": 0.6233884862493431
+            },
+            "double_charge": {
+              "estimate": 0.686849340349416,
+              "upper": 0.7442528363461767
+            }
+          }
+        }
+      }
+    }
+  }
+}

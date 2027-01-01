@@ -1,0 +1,138 @@
+--- a/src/mcts/coevol166.rs
++++ b/src/mcts/coevol166.rs
+@@ -1157,6 +1157,10 @@
+                 keys.push(k);
+             }
+         }
++        LEDGER.with_borrow_mut(|r| {
++            r.requested += states.len();
++            r.cache_saved += states.len() - miss_indices.len();
++        });
+         let key_encode_ns = t_all.elapsed().as_nanos() as u64;
+
+         let mut call_ns = 0u64;
+@@ -1410,6 +1414,12 @@
+                 );
+             }
+             call_ns = t0.elapsed().as_nanos() as u64;
++            LEDGER.with_borrow_mut(|r| {
++                r.batches.push(miss_indices.len());
++                for &idx in &miss_indices {
++                    r.prefetched.push((keys[idx].clone(), false));
++                }
++            });
+             pipe.gpu_calls += 1;
+             pipe.gpu_states_sent += miss_indices.len() as u64;
+             pipe.gpu_wall_ns += call_ns;
+@@ -1912,6 +1922,38 @@
+     }
+ }
+
++// Virtual serial replay only. No global process counter or cache mutation.
++// A row is consumed if any tree lookup uses its exact engine cache key.
++#[derive(Default)]
++struct Ledger {
++    prefetched: Vec<(StaticGpuCacheKey166, bool)>,
++    batches: Vec<usize>,
++    requested: usize,
++    cache_saved: usize,
++    terminal: usize,
++    fallback: usize,
++    hit: usize,
++    prior_hit: usize,
++    tree: u64,
++    wrapped: u64,
++    sent: u64,
++    calls: u64,
++}
++
++thread_local! {
++    static LEDGER: std::cell::RefCell<Ledger> = Default::default();
++}
++
++pub(crate) fn ledger() -> serde_json::Value {
++    LEDGER.with_borrow(|r| serde_json::json!({
++        "tree":r.tree, "wrapped":r.wrapped, "terminal":r.terminal,
++        "fallback":r.fallback,"hit":r.hit,"prior_hit":r.prior_hit,
++        "requested":r.requested,"cache_saved":r.cache_saved,
++        "batches":r.batches,"sent":r.sent,"calls":r.calls,
++        "consumed":r.prefetched.iter().filter(|(_,seen)| *seen).count()
++    }))
++}
++
+ /// Fast CPU Evaluator backed by `StaticGpuCache166` (zero-IPC cache hits + ShortRollout fallback on misses).
+ struct CacheBackedEval {
+     lane_id: u16,
+@@ -1924,10 +1966,12 @@
+     fn evaluate(&self, state: &G) -> EvalResult<G::Move> {
+         self.calls.fetch_add(1, Ordering::Relaxed);
+         if state.is_terminal() {
++            LEDGER.with_borrow_mut(|r| r.terminal += 1);
+             return state.uniform_eval(state.outcome());
+         }
+         if let Some(pipe_arc) = &self.pipe {
+             let Some(ply) = state.model_ply169() else {
++                LEDGER.with_borrow_mut(|r| r.fallback += 1);
+                 return self.fallback.evaluate(state);
+             };
+             let mut pipe = pipe_arc.lock();
+@@ -1943,10 +1987,18 @@
+                 )
+             {
+                 drop(pipe);
++                LEDGER.with_borrow_mut(|r| r.fallback += 1);
+                 return self.fallback.evaluate(state);
+             }
+             let k = key169(state, self.lane_id, wdig, ply);
+             if let Some(entry) = pipe.cache.get(&k).cloned() {
++                LEDGER.with_borrow_mut(|r| {
++                    r.hit += 1;
++                    match r.prefetched.iter_mut().rev().find(|(key, _)| key == &k) {
++                        Some((_, seen)) => *seen = true,
++                        None => r.prior_hit += 1,
++                    }
++                });
+                 drop(pipe);
+                 let mut policy = Vec::with_capacity(entry.policy_probs.len());
+                 for (idx, pr) in entry.policy_probs {
+@@ -1960,6 +2012,7 @@
+                 return state.uniform_eval(entry.value);
+             }
+         }
++        LEDGER.with_borrow_mut(|r| r.fallback += 1);
+         self.fallback.evaluate(state)
+     }
+ }
+@@ -2433,6 +2486,8 @@
+     work_deadline_mono_ns: Option<u64>,
+     require_gpu_root: bool,
+ ) -> Result<SearchRunStats166, (&'static str, String)> {
++    LEDGER.with_borrow_mut(|r| *r = Ledger::default());
++    let start_counters = gpu_eval.stats();
+     let t_start = Instant::now();
+     let is_prod = is_prod_ctrl174(ctrl_mode);
+     let root_leg_len = root_state.legal_move_count();
+@@ -2997,6 +3052,13 @@
+     for e in edges {
+         action_qs.push((root_state.move_to_idx(e.mv), e.q()));
+     }
++    let end_counters = gpu_eval.stats();
++    LEDGER.with_borrow_mut(|r| {
++        r.tree = eval_arc.calls.load(Ordering::Relaxed);
++        r.wrapped = engine.evaluator_call_count();
++        r.calls = end_counters.0 - start_counters.0;
++        r.sent = end_counters.1 - start_counters.1;
++    });
+     let total_wall_ns = t_start.elapsed().as_nanos() as u64;
+     Ok(SearchRunStats166 {
+         chosen_idx: final_move_id,
+--- a/src/mcts_server.rs
++++ b/src/mcts_server.rs
+@@ -3196,6 +3196,7 @@
+         "sims_total": out.stats.sims_total,
+         "focus_blocks": out.stats.focus_blocks,
+         "gpu_blocks": out.stats.gpu_blocks,
++        "proto_ledger": crate::mcts::coevol166::ledger(),
+         "optional_skipped": out.stats.optional_skipped,
+         "late_dropped": out.stats.late_dropped,
+         "wall_ms": out.stats.total_wall_ns as f64 / 1e6,
