@@ -1,0 +1,40 @@
+name: quartz-alpha5
+on:
+  workflow_dispatch:
+  push:
+    paths: &scope
+      - ".github/workflows/quartz-alpha5.yml"
+      - "docs/superpowers/plans/quartz-v1.3-production-alpha5-*/DAG.json"
+      - "tools/v13/a5_*.py"
+      - "tests/test_v13_a5_*.py"
+      - "quartz/elo.py"
+  pull_request:
+    paths: *scope
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CUDA_VISIBLE_DEVICES: ""
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install public verification dependencies
+        run: |
+          python -m venv venv
+          venv/bin/python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.11.0
+          venv/bin/python -m pip install 'numpy>=2,<3' 'pytest>=9,<10' ruff==0.15.22 scipy psutil tqdm matplotlib chess==1.11.2
+      - name: Validate the Elo, chess and proof paths and production plan
+        run: |
+          venv/bin/ruff check quartz/elo.py tools/v13/a5_*.py tests/test_v13_a5_*.py
+          venv/bin/ruff format --check quartz/elo.py tools/v13/a5_*.py tests/test_v13_a5_*.py
+          venv/bin/python -B -m tools.v13.a5_plan --require integrated
+          venv/bin/python -B -m pytest -q -p no:cacheprovider tests/test_v13_a5_*.py
