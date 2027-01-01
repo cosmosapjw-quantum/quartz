@@ -1,0 +1,97 @@
+--- a/src/mcts/coevol166.rs
++++ b/src/mcts/coevol166.rs
+@@ -885,0 +886,3 @@
++    slot_keys: Vec<(StaticGpuCacheKey166, u32)>,
++    slot_pool: Vec<(usize, usize, usize)>,
++    slot_picks: Vec<usize>,
+@@ -1057,0 +1061,3 @@
++            slot_keys: Vec::new(),
++            slot_pool: Vec::new(),
++            slot_picks: Vec::new(),
+@@ -1491,0 +1498,59 @@
++    // Development-only virtual-trajectory probe. Preserve every mandatory row.
++    fn slot_probe<G: GameState>(&self, root: &G, ply: u16, seed: u64, mode: &str)
++        -> Result<(EvalResult<G::Move>, u64), String>
++    {
++        use rand::{SeedableRng, seq::SliceRandom, rngs::StdRng};
++        let mut states = vec![(root.clone(), ply)];
++        let mut labels = vec![];
++        let leg = root.legal_moves();
++        if leg.len() > 11 || !matches!(mode, "random" | "coverage" | "none") {
++            return Err("slot probe out of scope".into());
++        }
++        for mv in leg {
++            let child = root.apply_move(mv);
++            if !child.is_terminal() {
++                labels.push(root.move_to_idx(mv));
++                states.push((child, ply + 1));
++            }
++        }
++        let mut pipe = self.inner.as_ref().ok_or("no GPU")?.lock();
++        pipe.slot_keys.clear();
++        pipe.slot_pool.clear();
++        pipe.slot_picks.clear();
++        if states.len() > 1 && states.len() < 12 && mode != "none" {
++            let mut seen = std::collections::HashSet::new();
++            let mut choices = Vec::new();
++            for (i, (child, _)) in states[1..].iter().enumerate() {
++                let replies = child.legal_moves();
++                let d = replies.len();
++                for mv in replies {
++                    let next = child.apply_move(mv);
++                    if next.is_terminal() || next.model_ply169() != Some(ply + 2) { continue; }
++                    let key = key169(&next, self.lane_id, pipe.cache.active_weights_digest, ply + 2);
++                    if !seen.insert(key.clone()) { continue; }
++                    pipe.slot_pool.push((labels[i], child.move_to_idx(mv), d));
++                    choices.push((i, next, key));
++                }
++            }
++            let mut order: Vec<_> = (0..choices.len()).collect();
++            order.shuffle(&mut StdRng::seed_from_u64(seed ^ 0x51_07_01));
++            let mut k = vec![0usize; labels.len()];
++            while states.len() < 12 && !order.is_empty() {
++                let ix = if mode == "random" { 0 } else {
++                    (0..order.len()).min_by_key(|&t| {
++                        let j = order[t];
++                        pipe.slot_pool[j].2 * (1 + k[choices[j].0])
++                    }).unwrap()
++                };
++                let j = order.remove(ix);
++                let (i, next, key) = &choices[j];
++                k[*i] += 1;
++                pipe.slot_picks.push(j);
++                pipe.slot_keys.push((key.clone(), 0));
++                states.push((next.clone(), ply + 2));
++            }
++        }
++        drop(pipe);
++        self.eval_state_batch_deadline(&states, None, 0)
++    }
++
+@@ -1949,0 +2015,3 @@
++                if let Some((_, n)) = pipe.slot_keys.iter_mut().find(|(key, _)| *key == k) {
++                    *n += 1;
++                }
+@@ -2571,0 +2640,2 @@
++    let slot_mode = std::env::var("QUARTZ_SLOT_MODE").ok()
++        .filter(|_| is_prod && gpu_avail && vclock.is_some());
+@@ -2573 +2643,6 @@
+-        if is_prod {
++        if let Some(mode) = slot_mode.as_ref() {
++            let (ev, _) = gpu_eval.slot_probe(root_state, ply, seed, mode)
++                .map_err(|e| ("slot_failed", e))?;
++            gpu_root_v = ev.value;
++            gpu_blocks += 1;
++        } else if is_prod {
+@@ -3113,0 +3189,11 @@
++    if let Some(mode) = slot_mode.as_ref() {
++        let pipe = gpu_eval.inner.as_ref().unwrap().lock();
++        let counts: Vec<_> = pipe.slot_keys.iter().map(|(_, n)| *n).collect();
++        let row = serde_json::json!({"mode":mode,"seed":seed,"pool":pipe.slot_pool,
++                                     "picks":pipe.slot_picks,"hits":counts});
++        let path = std::env::var_os("QUARTZ_SLOT_LOG")
++            .ok_or_else(|| ("slot_log", "missing".into()))?;
++        let mut file = std::fs::OpenOptions::new().create(true).append(true).open(path)
++            .map_err(|e| ("slot_log", e.to_string()))?;
++        writeln!(file, "{}", row).map_err(|e| ("slot_log", e.to_string()))?;
++    }
