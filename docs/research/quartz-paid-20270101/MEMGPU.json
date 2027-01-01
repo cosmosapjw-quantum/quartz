@@ -1,0 +1,1807 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "binaries": [
+    "d46b52639f6ecc89b15cd12a8c7c4fe599c6c06ca5ede8a8d7bab4522a73b2b1",
+    "cd00c43841ad8200d94b32e4aa9d937c603118d4e0f138d9ecb72f7ad5b7f250"
+  ],
+  "source": "f9b4d648a6cfd47ac1e5bd9b4f54f7da062087bba152060a370e34989fc0c5dd",
+  "raw": "3b83d1d98e109e33b90aa09ad1499f9e15df37c35fd107823bdcb0fa6e5e94d3",
+  "fixture": "75cdb23cc65570af8f381cdf99ac387ac53e8d381452accc216a7d502355208e",
+  "gpu": "NVIDIA GeForce RTX 3070 Ti",
+  "peak_reserved_mib": 1986.0,
+  "audit": "7e2d2f2e0ea95b9178d900b6e8b416c04ef8adf5651c4421256cd987c0d110eb",
+  "requests": 2304,
+  "histories": 68,
+  "grouped_only": true,
+  "virtual": {
+    "pairs": 576,
+    "different_action": 0,
+    "posthoc_disagreement": {
+      "groups": 288,
+      "within": [
+        0,
+        0
+      ],
+      "cross": 0,
+      "excess": 0.0
+    },
+    "before": {
+      "n": 576,
+      "rtt_ns": {
+        "n": 576,
+        "p50": 2432840,
+        "p95": 14868922,
+        "max": 22386637,
+        "total": 2498647064
+      },
+      "over": 73,
+      "server_over": 73,
+      "search_over": 71,
+      "late_drop": 0,
+      "worker_skips": 0,
+      "simulations": 91936,
+      "gpu_blocks": 764,
+      "calls": 764,
+      "graphs": 764,
+      "real_rows": 6160,
+      "slots": 7408
+    },
+    "after": {
+      "n": 576,
+      "rtt_ns": {
+        "n": 576,
+        "p50": 2433171,
+        "p95": 15030857,
+        "max": 21526620,
+        "total": 2525896600
+      },
+      "over": 76,
+      "server_over": 76,
+      "search_over": 74,
+      "late_drop": 0,
+      "worker_skips": 0,
+      "simulations": 91936,
+      "gpu_blocks": 764,
+      "calls": 764,
+      "graphs": 764,
+      "real_rows": 6160,
+      "slots": 7408
+    },
+    "by_arm": {
+      "fixed": {
+        "pairs": 288,
+        "different_action": 0,
+        "posthoc_disagreement": {
+          "groups": 144,
+          "within": [
+            0,
+            0
+          ],
+          "cross": 0,
+          "excess": 0.0
+        },
+        "before": {
+          "n": 288,
+          "rtt_ns": {
+            "n": 288,
+            "p50": 2160910,
+            "p95": 13630276,
+            "max": 15841551,
+            "total": 1140150497
+          },
+          "over": 32,
+          "server_over": 32,
+          "search_over": 32,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 46080,
+          "gpu_blocks": 288,
+          "calls": 288,
+          "graphs": 288,
+          "real_rows": 2832,
+          "slots": 3456
+        },
+        "after": {
+          "n": 288,
+          "rtt_ns": {
+            "n": 288,
+            "p50": 2140872,
+            "p95": 13857003,
+            "max": 16365985,
+            "total": 1146855514
+          },
+          "over": 32,
+          "server_over": 32,
+          "search_over": 32,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 46080,
+          "gpu_blocks": 288,
+          "calls": 288,
+          "graphs": 288,
+          "real_rows": 2832,
+          "slots": 3456
+        }
+      },
+      "quartz_prod": {
+        "pairs": 288,
+        "different_action": 0,
+        "posthoc_disagreement": {
+          "groups": 144,
+          "within": [
+            0,
+            0
+          ],
+          "cross": 0,
+          "excess": 0.0
+        },
+        "before": {
+          "n": 288,
+          "rtt_ns": {
+            "n": 288,
+            "p50": 3005025,
+            "p95": 15812586,
+            "max": 22386637,
+            "total": 1358496567
+          },
+          "over": 41,
+          "server_over": 41,
+          "search_over": 39,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 45856,
+          "gpu_blocks": 476,
+          "calls": 476,
+          "graphs": 476,
+          "real_rows": 3328,
+          "slots": 3952
+        },
+        "after": {
+          "n": 288,
+          "rtt_ns": {
+            "n": 288,
+            "p50": 3028229,
+            "p95": 15801356,
+            "max": 21526620,
+            "total": 1379041086
+          },
+          "over": 44,
+          "server_over": 44,
+          "search_over": 42,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 45856,
+          "gpu_blocks": 476,
+          "calls": 476,
+          "graphs": 476,
+          "real_rows": 3328,
+          "slots": 3952
+        }
+      }
+    },
+    "by_model": {
+      "Combo171": {
+        "pairs": 288,
+        "different_action": 0,
+        "posthoc_disagreement": {
+          "groups": 144,
+          "within": [
+            0,
+            0
+          ],
+          "cross": 0,
+          "excess": 0.0
+        },
+        "before": {
+          "n": 288,
+          "rtt_ns": {
+            "n": 288,
+            "p50": 2484687,
+            "p95": 14311475,
+            "max": 17094244,
+            "total": 1254003688
+          },
+          "over": 33,
+          "server_over": 33,
+          "search_over": 33,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 45984,
+          "gpu_blocks": 380,
+          "calls": 380,
+          "graphs": 380,
+          "real_rows": 3056,
+          "slots": 3680
+        },
+        "after": {
+          "n": 288,
+          "rtt_ns": {
+            "n": 288,
+            "p50": 2672550,
+            "p95": 14509587,
+            "max": 21526620,
+            "total": 1273487237
+          },
+          "over": 32,
+          "server_over": 32,
+          "search_over": 32,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 45984,
+          "gpu_blocks": 380,
+          "calls": 380,
+          "graphs": 380,
+          "real_rows": 3056,
+          "slots": 3680
+        }
+      },
+      "Gen2-174": {
+        "pairs": 288,
+        "different_action": 0,
+        "posthoc_disagreement": {
+          "groups": 144,
+          "within": [
+            0,
+            0
+          ],
+          "cross": 0,
+          "excess": 0.0
+        },
+        "before": {
+          "n": 288,
+          "rtt_ns": {
+            "n": 288,
+            "p50": 2253905,
+            "p95": 15459453,
+            "max": 22386637,
+            "total": 1244643376
+          },
+          "over": 40,
+          "server_over": 40,
+          "search_over": 38,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 45952,
+          "gpu_blocks": 384,
+          "calls": 384,
+          "graphs": 384,
+          "real_rows": 3104,
+          "slots": 3728
+        },
+        "after": {
+          "n": 288,
+          "rtt_ns": {
+            "n": 288,
+            "p50": 2265335,
+            "p95": 15466877,
+            "max": 19886049,
+            "total": 1252409363
+          },
+          "over": 44,
+          "server_over": 44,
+          "search_over": 42,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 45952,
+          "gpu_blocks": 384,
+          "calls": 384,
+          "graphs": 384,
+          "real_rows": 3104,
+          "slots": 3728
+        }
+      }
+    },
+    "by_lane": {
+      "chess": {
+        "pairs": 64,
+        "different_action": 0,
+        "posthoc_disagreement": {
+          "groups": 32,
+          "within": [
+            0,
+            0
+          ],
+          "cross": 0,
+          "excess": 0.0
+        },
+        "before": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 5579602,
+            "p95": 6748166,
+            "max": 7664990,
+            "total": 362554717
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 10240,
+          "gpu_blocks": 96,
+          "calls": 96,
+          "graphs": 96,
+          "real_rows": 800,
+          "slots": 800
+        },
+        "after": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 5661826,
+            "p95": 6798001,
+            "max": 7733217,
+            "total": 366989262
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 10240,
+          "gpu_blocks": 96,
+          "calls": 96,
+          "graphs": 96,
+          "real_rows": 800,
+          "slots": 800
+        }
+      },
+      "go9_cn": {
+        "pairs": 64,
+        "different_action": 0,
+        "posthoc_disagreement": {
+          "groups": 32,
+          "within": [
+            0,
+            0
+          ],
+          "cross": 0,
+          "excess": 0.0
+        },
+        "before": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 6752014,
+            "p95": 8908496,
+            "max": 10250526,
+            "total": 441641095
+          },
+          "over": 9,
+          "server_over": 9,
+          "search_over": 7,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 10176,
+          "gpu_blocks": 104,
+          "calls": 104,
+          "graphs": 104,
+          "real_rows": 896,
+          "slots": 896
+        },
+        "after": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 6742327,
+            "p95": 8776027,
+            "max": 9164718,
+            "total": 443586727
+          },
+          "over": 12,
+          "server_over": 12,
+          "search_over": 10,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 10176,
+          "gpu_blocks": 104,
+          "calls": 104,
+          "graphs": 104,
+          "real_rows": 896,
+          "slots": 896
+        }
+      },
+      "gomoku15_omok": {
+        "pairs": 64,
+        "different_action": 0,
+        "posthoc_disagreement": {
+          "groups": 32,
+          "within": [
+            0,
+            0
+          ],
+          "cross": 0,
+          "excess": 0.0
+        },
+        "before": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 14505830,
+            "p95": 17153606,
+            "max": 22386637,
+            "total": 944815848
+          },
+          "over": 64,
+          "server_over": 64,
+          "search_over": 64,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 10240,
+          "gpu_blocks": 96,
+          "calls": 96,
+          "graphs": 96,
+          "real_rows": 800,
+          "slots": 800
+        },
+        "after": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 14672323,
+            "p95": 18124768,
+            "max": 21526620,
+            "total": 956420246
+          },
+          "over": 64,
+          "server_over": 64,
+          "search_over": 64,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 10240,
+          "gpu_blocks": 96,
+          "calls": 96,
+          "graphs": 96,
+          "real_rows": 800,
+          "slots": 800
+        }
+      },
+      "gomoku7": {
+        "pairs": 64,
+        "different_action": 0,
+        "posthoc_disagreement": {
+          "groups": 32,
+          "within": [
+            0,
+            0
+          ],
+          "cross": 0,
+          "excess": 0.0
+        },
+        "before": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 2978355,
+            "p95": 4380379,
+            "max": 5087077,
+            "total": 197193778
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 10208,
+          "gpu_blocks": 100,
+          "calls": 100,
+          "graphs": 100,
+          "real_rows": 848,
+          "slots": 848
+        },
+        "after": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 2942407,
+            "p95": 4296943,
+            "max": 4908941,
+            "total": 198546445
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 10208,
+          "gpu_blocks": 100,
+          "calls": 100,
+          "graphs": 100,
+          "real_rows": 848,
+          "slots": 848
+        }
+      },
+      "gravity_connect4": {
+        "pairs": 64,
+        "different_action": 0,
+        "posthoc_disagreement": {
+          "groups": 32,
+          "within": [
+            0,
+            0
+          ],
+          "cross": 0,
+          "excess": 0.0
+        },
+        "before": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 1614893,
+            "p95": 2320759,
+            "max": 4377594,
+            "total": 112605336
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 10240,
+          "gpu_blocks": 64,
+          "calls": 64,
+          "graphs": 64,
+          "real_rows": 512,
+          "slots": 768
+        },
+        "after": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 1621817,
+            "p95": 2420617,
+            "max": 3037587,
+            "total": 112005903
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 10240,
+          "gpu_blocks": 64,
+          "calls": 64,
+          "graphs": 64,
+          "real_rows": 512,
+          "slots": 768
+        }
+      },
+      "hex5": {
+        "pairs": 64,
+        "different_action": 0,
+        "posthoc_disagreement": {
+          "groups": 32,
+          "within": [
+            0,
+            0
+          ],
+          "cross": 0,
+          "excess": 0.0
+        },
+        "before": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 2717415,
+            "p95": 4460629,
+            "max": 5547692,
+            "total": 182726409
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 10112,
+          "gpu_blocks": 112,
+          "calls": 112,
+          "graphs": 112,
+          "real_rows": 992,
+          "slots": 992
+        },
+        "after": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 2761909,
+            "p95": 4838369,
+            "max": 6567869,
+            "total": 191754510
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 10112,
+          "gpu_blocks": 112,
+          "calls": 112,
+          "graphs": 112,
+          "real_rows": 992,
+          "slots": 992
+        }
+      },
+      "othello6": {
+        "pairs": 64,
+        "different_action": 0,
+        "posthoc_disagreement": {
+          "groups": 32,
+          "within": [
+            0,
+            0
+          ],
+          "cross": 0,
+          "excess": 0.0
+        },
+        "before": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 1322084,
+            "p95": 1964391,
+            "max": 2529863,
+            "total": 90387734
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 10240,
+          "gpu_blocks": 64,
+          "calls": 64,
+          "graphs": 64,
+          "real_rows": 360,
+          "slots": 768
+        },
+        "after": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 1293279,
+            "p95": 1907484,
+            "max": 2028309,
+            "total": 87801117
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 10240,
+          "gpu_blocks": 64,
+          "calls": 64,
+          "graphs": 64,
+          "real_rows": 360,
+          "slots": 768
+        }
+      },
+      "othello8": {
+        "pairs": 64,
+        "different_action": 0,
+        "posthoc_disagreement": {
+          "groups": 32,
+          "within": [
+            0,
+            0
+          ],
+          "cross": 0,
+          "excess": 0.0
+        },
+        "before": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 1425929,
+            "p95": 1878600,
+            "max": 2492904,
+            "total": 95908122
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 10240,
+          "gpu_blocks": 64,
+          "calls": 64,
+          "graphs": 64,
+          "real_rows": 376,
+          "slots": 768
+        },
+        "after": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 1448331,
+            "p95": 1868961,
+            "max": 2547946,
+            "total": 96243127
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 10240,
+          "gpu_blocks": 64,
+          "calls": 64,
+          "graphs": 64,
+          "real_rows": 376,
+          "slots": 768
+        }
+      },
+      "tictactoe": {
+        "pairs": 64,
+        "different_action": 0,
+        "posthoc_disagreement": {
+          "groups": 32,
+          "within": [
+            0,
+            0
+          ],
+          "cross": 0,
+          "excess": 0.0
+        },
+        "before": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 1045434,
+            "p95": 1472015,
+            "max": 1576252,
+            "total": 70814025
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 10240,
+          "gpu_blocks": 64,
+          "calls": 64,
+          "graphs": 64,
+          "real_rows": 576,
+          "slots": 768
+        },
+        "after": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 1078787,
+            "p95": 1509295,
+            "max": 1609524,
+            "total": 72549263
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 10240,
+          "gpu_blocks": 64,
+          "calls": 64,
+          "graphs": 64,
+          "real_rows": 576,
+          "slots": 768
+        }
+      }
+    },
+    "by_phase": {
+      "0": {
+        "pairs": 288,
+        "different_action": 0,
+        "posthoc_disagreement": {
+          "groups": 144,
+          "within": [
+            0,
+            0
+          ],
+          "cross": 0,
+          "excess": 0.0
+        },
+        "before": {
+          "n": 288,
+          "rtt_ns": {
+            "n": 288,
+            "p50": 2475992,
+            "p95": 14983117,
+            "max": 22386637,
+            "total": 1266749164
+          },
+          "over": 36,
+          "server_over": 36,
+          "search_over": 35,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 45968,
+          "gpu_blocks": 382,
+          "calls": 382,
+          "graphs": 382,
+          "real_rows": 3080,
+          "slots": 3704
+        },
+        "after": {
+          "n": 288,
+          "rtt_ns": {
+            "n": 288,
+            "p50": 2538909,
+            "p95": 15738587,
+            "max": 21526620,
+            "total": 1296445503
+          },
+          "over": 38,
+          "server_over": 38,
+          "search_over": 37,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 45968,
+          "gpu_blocks": 382,
+          "calls": 382,
+          "graphs": 382,
+          "real_rows": 3080,
+          "slots": 3704
+        }
+      },
+      "1": {
+        "pairs": 288,
+        "different_action": 0,
+        "posthoc_disagreement": {
+          "groups": 144,
+          "within": [
+            0,
+            0
+          ],
+          "cross": 0,
+          "excess": 0.0
+        },
+        "before": {
+          "n": 288,
+          "rtt_ns": {
+            "n": 288,
+            "p50": 2361486,
+            "p95": 14505830,
+            "max": 17587431,
+            "total": 1231897900
+          },
+          "over": 37,
+          "server_over": 37,
+          "search_over": 36,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 45968,
+          "gpu_blocks": 382,
+          "calls": 382,
+          "graphs": 382,
+          "real_rows": 3080,
+          "slots": 3704
+        },
+        "after": {
+          "n": 288,
+          "rtt_ns": {
+            "n": 288,
+            "p50": 2326470,
+            "p95": 14436289,
+            "max": 18427939,
+            "total": 1229451097
+          },
+          "over": 38,
+          "server_over": 38,
+          "search_over": 37,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 45968,
+          "gpu_blocks": 382,
+          "calls": 382,
+          "graphs": 382,
+          "real_rows": 3080,
+          "slots": 3704
+        }
+      }
+    }
+  },
+  "wall": {
+    "pairs": 576,
+    "different_action": 27,
+    "posthoc_disagreement": {
+      "groups": 288,
+      "within": [
+        13,
+        16
+      ],
+      "cross": 52,
+      "excess": -0.005208333333333333
+    },
+    "before": {
+      "n": 576,
+      "rtt_ns": {
+        "n": 576,
+        "p50": 6597605,
+        "p95": 7057388,
+        "max": 7975193,
+        "total": 3383892633
+      },
+      "over": 0,
+      "server_over": 0,
+      "search_over": 0,
+      "late_drop": 0,
+      "worker_skips": 0,
+      "simulations": 539639,
+      "gpu_blocks": 634,
+      "calls": 634,
+      "graphs": 634,
+      "real_rows": 4600,
+      "slots": 5848
+    },
+    "after": {
+      "n": 576,
+      "rtt_ns": {
+        "n": 576,
+        "p50": 6605850,
+        "p95": 7063199,
+        "max": 8302687,
+        "total": 3398871079
+      },
+      "over": 1,
+      "server_over": 1,
+      "search_over": 0,
+      "late_drop": 0,
+      "worker_skips": 0,
+      "simulations": 534510,
+      "gpu_blocks": 633,
+      "calls": 633,
+      "graphs": 633,
+      "real_rows": 4588,
+      "slots": 5836
+    },
+    "by_arm": {
+      "fixed": {
+        "pairs": 288,
+        "different_action": 15,
+        "posthoc_disagreement": {
+          "groups": 144,
+          "within": [
+            6,
+            7
+          ],
+          "cross": 25,
+          "excess": -0.001736111111111111
+        },
+        "before": {
+          "n": 288,
+          "rtt_ns": {
+            "n": 288,
+            "p50": 6661003,
+            "p95": 7116539,
+            "max": 7975193,
+            "total": 1559301496
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 195567,
+          "gpu_blocks": 288,
+          "calls": 288,
+          "graphs": 288,
+          "real_rows": 2832,
+          "slots": 3456
+        },
+        "after": {
+          "n": 288,
+          "rtt_ns": {
+            "n": 288,
+            "p50": 6655454,
+            "p95": 7139462,
+            "max": 8302687,
+            "total": 1568846206
+          },
+          "over": 1,
+          "server_over": 1,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 193088,
+          "gpu_blocks": 288,
+          "calls": 288,
+          "graphs": 288,
+          "real_rows": 2832,
+          "slots": 3456
+        }
+      },
+      "quartz_prod": {
+        "pairs": 288,
+        "different_action": 12,
+        "posthoc_disagreement": {
+          "groups": 144,
+          "within": [
+            7,
+            9
+          ],
+          "cross": 27,
+          "excess": -0.008680555555555556
+        },
+        "before": {
+          "n": 288,
+          "rtt_ns": {
+            "n": 288,
+            "p50": 6562238,
+            "p95": 6997606,
+            "max": 7710014,
+            "total": 1824591137
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 344072,
+          "gpu_blocks": 346,
+          "calls": 346,
+          "graphs": 346,
+          "real_rows": 1768,
+          "slots": 2392
+        },
+        "after": {
+          "n": 288,
+          "rtt_ns": {
+            "n": 288,
+            "p50": 6578609,
+            "p95": 6968501,
+            "max": 7528664,
+            "total": 1830024873
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 341422,
+          "gpu_blocks": 345,
+          "calls": 345,
+          "graphs": 345,
+          "real_rows": 1756,
+          "slots": 2380
+        }
+      }
+    },
+    "by_model": {
+      "Combo171": {
+        "pairs": 288,
+        "different_action": 21,
+        "posthoc_disagreement": {
+          "groups": 144,
+          "within": [
+            10,
+            11
+          ],
+          "cross": 40,
+          "excess": -0.003472222222222222
+        },
+        "before": {
+          "n": 288,
+          "rtt_ns": {
+            "n": 288,
+            "p50": 6624946,
+            "p95": 7143169,
+            "max": 7975193,
+            "total": 1710028512
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 266561,
+          "gpu_blocks": 313,
+          "calls": 313,
+          "graphs": 313,
+          "real_rows": 2252,
+          "slots": 2876
+        },
+        "after": {
+          "n": 288,
+          "rtt_ns": {
+            "n": 288,
+            "p50": 6629194,
+            "p95": 7120606,
+            "max": 8302687,
+            "total": 1720098939
+          },
+          "over": 1,
+          "server_over": 1,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 262614,
+          "gpu_blocks": 316,
+          "calls": 316,
+          "graphs": 316,
+          "real_rows": 2288,
+          "slots": 2912
+        }
+      },
+      "Gen2-174": {
+        "pairs": 288,
+        "different_action": 6,
+        "posthoc_disagreement": {
+          "groups": 144,
+          "within": [
+            3,
+            5
+          ],
+          "cross": 12,
+          "excess": -0.006944444444444444
+        },
+        "before": {
+          "n": 288,
+          "rtt_ns": {
+            "n": 288,
+            "p50": 6560615,
+            "p95": 6975534,
+            "max": 7766510,
+            "total": 1673864121
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 273078,
+          "gpu_blocks": 321,
+          "calls": 321,
+          "graphs": 321,
+          "real_rows": 2348,
+          "slots": 2972
+        },
+        "after": {
+          "n": 288,
+          "rtt_ns": {
+            "n": 288,
+            "p50": 6580082,
+            "p95": 6955527,
+            "max": 7528664,
+            "total": 1678772140
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 271896,
+          "gpu_blocks": 317,
+          "calls": 317,
+          "graphs": 317,
+          "real_rows": 2300,
+          "slots": 2924
+        }
+      }
+    },
+    "by_lane": {
+      "chess": {
+        "pairs": 64,
+        "different_action": 20,
+        "posthoc_disagreement": {
+          "groups": 32,
+          "within": [
+            9,
+            9
+          ],
+          "cross": 36,
+          "excess": 0.0
+        },
+        "before": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 6667195,
+            "p95": 6869195,
+            "max": 6997606,
+            "total": 426258597
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 14291,
+          "gpu_blocks": 86,
+          "calls": 86,
+          "graphs": 86,
+          "real_rows": 680,
+          "slots": 680
+        },
+        "after": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 6661675,
+            "p95": 6962790,
+            "max": 7090821,
+            "total": 427478465
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 14255,
+          "gpu_blocks": 87,
+          "calls": 87,
+          "graphs": 87,
+          "real_rows": 692,
+          "slots": 692
+        }
+      },
+      "go9_cn": {
+        "pairs": 64,
+        "different_action": 0,
+        "posthoc_disagreement": {
+          "groups": 32,
+          "within": [
+            0,
+            0
+          ],
+          "cross": 0,
+          "excess": 0.0
+        },
+        "before": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 6710016,
+            "p95": 6866169,
+            "max": 6922746,
+            "total": 429509385
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 11999,
+          "gpu_blocks": 64,
+          "calls": 64,
+          "graphs": 64,
+          "real_rows": 416,
+          "slots": 416
+        },
+        "after": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 6711197,
+            "p95": 6968501,
+            "max": 7116559,
+            "total": 430467826
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 11281,
+          "gpu_blocks": 64,
+          "calls": 64,
+          "graphs": 64,
+          "real_rows": 416,
+          "slots": 416
+        }
+      },
+      "gomoku15_omok": {
+        "pairs": 64,
+        "different_action": 0,
+        "posthoc_disagreement": {
+          "groups": 32,
+          "within": [
+            0,
+            0
+          ],
+          "cross": 0,
+          "excess": 0.0
+        },
+        "before": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 6651105,
+            "p95": 6951138,
+            "max": 7202731,
+            "total": 426966614
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 4374,
+          "gpu_blocks": 64,
+          "calls": 64,
+          "graphs": 64,
+          "real_rows": 416,
+          "slots": 416
+        },
+        "after": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 6635256,
+            "p95": 6998748,
+            "max": 7159421,
+            "total": 426707084
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 4436,
+          "gpu_blocks": 64,
+          "calls": 64,
+          "graphs": 64,
+          "real_rows": 416,
+          "slots": 416
+        }
+      },
+      "gomoku7": {
+        "pairs": 64,
+        "different_action": 3,
+        "posthoc_disagreement": {
+          "groups": 32,
+          "within": [
+            1,
+            2
+          ],
+          "cross": 4,
+          "excess": -0.015625
+        },
+        "before": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 6904281,
+            "p95": 7525026,
+            "max": 7975193,
+            "total": 447092989
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 45455,
+          "gpu_blocks": 69,
+          "calls": 69,
+          "graphs": 69,
+          "real_rows": 476,
+          "slots": 476
+        },
+        "after": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 6919359,
+            "p95": 7563569,
+            "max": 8302687,
+            "total": 448810722
+          },
+          "over": 1,
+          "server_over": 1,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 43455,
+          "gpu_blocks": 66,
+          "calls": 66,
+          "graphs": 66,
+          "real_rows": 440,
+          "slots": 440
+        }
+      },
+      "gravity_connect4": {
+        "pairs": 64,
+        "different_action": 1,
+        "posthoc_disagreement": {
+          "groups": 32,
+          "within": [
+            2,
+            1
+          ],
+          "cross": 4,
+          "excess": -0.015625
+        },
+        "before": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 6300586,
+            "p95": 6784615,
+            "max": 7143169,
+            "total": 363166219
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 76929,
+          "gpu_blocks": 64,
+          "calls": 64,
+          "graphs": 64,
+          "real_rows": 512,
+          "slots": 768
+        },
+        "after": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 6289225,
+            "p95": 6724623,
+            "max": 7414719,
+            "total": 365276468
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 79139,
+          "gpu_blocks": 64,
+          "calls": 64,
+          "graphs": 64,
+          "real_rows": 512,
+          "slots": 768
+        }
+      },
+      "hex5": {
+        "pairs": 64,
+        "different_action": 2,
+        "posthoc_disagreement": {
+          "groups": 32,
+          "within": [
+            1,
+            3
+          ],
+          "cross": 6,
+          "excess": -0.015625
+        },
+        "before": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 6813059,
+            "p95": 7220324,
+            "max": 7710014,
+            "total": 438532725
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 46851,
+          "gpu_blocks": 95,
+          "calls": 95,
+          "graphs": 95,
+          "real_rows": 788,
+          "slots": 788
+        },
+        "after": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 6796048,
+            "p95": 7052459,
+            "max": 7139462,
+            "total": 435221630
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 46110,
+          "gpu_blocks": 96,
+          "calls": 96,
+          "graphs": 96,
+          "real_rows": 800,
+          "slots": 800
+        }
+      },
+      "othello6": {
+        "pairs": 64,
+        "different_action": 1,
+        "posthoc_disagreement": {
+          "groups": 32,
+          "within": [
+            0,
+            1
+          ],
+          "cross": 2,
+          "excess": 0.0
+        },
+        "before": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 4795148,
+            "p95": 6763245,
+            "max": 7014057,
+            "total": 323249040
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 92416,
+          "gpu_blocks": 64,
+          "calls": 64,
+          "graphs": 64,
+          "real_rows": 360,
+          "slots": 768
+        },
+        "after": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 5409152,
+            "p95": 6915861,
+            "max": 6996944,
+            "total": 329491873
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 91087,
+          "gpu_blocks": 64,
+          "calls": 64,
+          "graphs": 64,
+          "real_rows": 360,
+          "slots": 768
+        }
+      },
+      "othello8": {
+        "pairs": 64,
+        "different_action": 0,
+        "posthoc_disagreement": {
+          "groups": 32,
+          "within": [
+            0,
+            0
+          ],
+          "cross": 0,
+          "excess": 0.0
+        },
+        "before": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 5863736,
+            "p95": 6647868,
+            "max": 6853104,
+            "total": 344650000
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 83484,
+          "gpu_blocks": 64,
+          "calls": 64,
+          "graphs": 64,
+          "real_rows": 376,
+          "slots": 768
+        },
+        "after": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 5805966,
+            "p95": 6910953,
+            "max": 7152096,
+            "total": 347777335
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 80907,
+          "gpu_blocks": 64,
+          "calls": 64,
+          "graphs": 64,
+          "real_rows": 376,
+          "slots": 768
+        }
+      },
+      "tictactoe": {
+        "pairs": 64,
+        "different_action": 0,
+        "posthoc_disagreement": {
+          "groups": 32,
+          "within": [
+            0,
+            0
+          ],
+          "cross": 0,
+          "excess": 0.0
+        },
+        "before": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 2143536,
+            "p95": 4266946,
+            "max": 4800498,
+            "total": 184467064
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 163840,
+          "gpu_blocks": 64,
+          "calls": 64,
+          "graphs": 64,
+          "real_rows": 576,
+          "slots": 768
+        },
+        "after": {
+          "n": 64,
+          "rtt_ns": {
+            "n": 64,
+            "p50": 2717896,
+            "p95": 4600764,
+            "max": 5284056,
+            "total": 187639676
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 163840,
+          "gpu_blocks": 64,
+          "calls": 64,
+          "graphs": 64,
+          "real_rows": 576,
+          "slots": 768
+        }
+      }
+    },
+    "by_phase": {
+      "0": {
+        "pairs": 288,
+        "different_action": 14,
+        "posthoc_disagreement": {
+          "groups": 144,
+          "within": [
+            5,
+            10
+          ],
+          "cross": 25,
+          "excess": -0.008680555555555556
+        },
+        "before": {
+          "n": 288,
+          "rtt_ns": {
+            "n": 288,
+            "p50": 6603545,
+            "p95": 7014057,
+            "max": 7975193,
+            "total": 1692039218
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 270129,
+          "gpu_blocks": 321,
+          "calls": 321,
+          "graphs": 321,
+          "real_rows": 2348,
+          "slots": 2972
+        },
+        "after": {
+          "n": 288,
+          "rtt_ns": {
+            "n": 288,
+            "p50": 6595481,
+            "p95": 7048481,
+            "max": 7571123,
+            "total": 1697351510
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 266379,
+          "gpu_blocks": 318,
+          "calls": 318,
+          "graphs": 318,
+          "real_rows": 2312,
+          "slots": 2936
+        }
+      },
+      "1": {
+        "pairs": 288,
+        "different_action": 13,
+        "posthoc_disagreement": {
+          "groups": 144,
+          "within": [
+            8,
+            6
+          ],
+          "cross": 27,
+          "excess": -0.001736111111111111
+        },
+        "before": {
+          "n": 288,
+          "rtt_ns": {
+            "n": 288,
+            "p50": 6587235,
+            "p95": 7081963,
+            "max": 7766510,
+            "total": 1691853415
+          },
+          "over": 0,
+          "server_over": 0,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 269510,
+          "gpu_blocks": 313,
+          "calls": 313,
+          "graphs": 313,
+          "real_rows": 2252,
+          "slots": 2876
+        },
+        "after": {
+          "n": 288,
+          "rtt_ns": {
+            "n": 288,
+            "p50": 6613795,
+            "p95": 7063199,
+            "max": 8302687,
+            "total": 1701519569
+          },
+          "over": 1,
+          "server_over": 1,
+          "search_over": 0,
+          "late_drop": 0,
+          "worker_skips": 0,
+          "simulations": 268131,
+          "gpu_blocks": 315,
+          "calls": 315,
+          "graphs": 315,
+          "real_rows": 2276,
+          "slots": 2900
+        }
+      }
+    },
+    "events": [
+      {
+        "lane": "gomoku7",
+        "model": "Combo171",
+        "arm": "fixed",
+        "version": 1,
+        "j": 2,
+        "phase": 1,
+        "rtt_ns": 8302687,
+        "server_ms": 8.088244,
+        "search_ms": 6.489662
+      }
+    ]
+  }
+}
