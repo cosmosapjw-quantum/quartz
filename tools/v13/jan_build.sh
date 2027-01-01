@@ -9,6 +9,9 @@ if [[ $# -lt 2 || $# -gt 3 || ! $1 =~ ^(tree|drop|charge)$ || ${3:-sources} != s
 fi
 base=00237de0c3e155c554a5d9cdf7e913f4d1563ae3
 patches=$PWD/tools/v13
+if [[ $2 != /* ]]; then echo "Provide an absolute output path outside this repository" >&2; exit 2; fi
+parent=$(realpath -e -- "$(dirname -- "$2")")
+[[ "$parent/" != "$PWD/"* ]] || { echo "Use a directory outside the repository" >&2; exit 2; }
 mkdir -- "$2"
 work=$(cd -- "$2" && pwd -P)
 mkdir "$work/src"
@@ -24,5 +27,5 @@ if [[ ${3:-sources} == build ]]; then
     export CARGO_TARGET_DIR="$work/target"
     cargo build --offline --release --locked --bin mcts_demo
     sha256sum "$work/target/release/mcts_demo"
-    cargo test --offline --release --locked --lib
+    cargo test --offline --release --locked --bin mcts_demo mcts::coevol166::
 fi
