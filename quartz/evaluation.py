@@ -1,7 +1,8 @@
 """QUARTZ evaluation.
 
 The default evaluator consumes a frozen-panel ledger. Use evaluate_panel or
-TrainingEvaluator.evaluate, or run quartz-eval FILE [--campaign]. This path
+TrainingEvaluator.evaluate, or run quartz-eval FILE [--campaign]. For separate
+offline human evidence use quartz-eval --human --help. Default evaluation
 never updates a champion or infers human ratings. The legacy live two-agent
 evaluate_checkpoint method retains its own promotion contract and BT records.
 """
@@ -1326,7 +1327,22 @@ def evaluate_panel(*, campaign=False, **ledger):
     return run(campaign=campaign, **ledger)
 
 
+def evaluate_human(campaign, witness, *, candidate, spec, receipt, excluded=()):
+    """Conditional target test from paired, independently witnessed offline games."""
+    from quartz.chess_rapid import audit
+
+    return audit(
+        campaign,
+        witness,
+        candidate=candidate,
+        spec=spec,
+        receipt=receipt,
+        excluded=excluded,
+    )
+
+
 class TrainingEvaluator:
+    evaluate_human = staticmethod(evaluate_human)
     evaluate = staticmethod(evaluate_panel)
     evaluate_panel = staticmethod(evaluate_panel)
 
@@ -1709,6 +1725,12 @@ def main():
 
     if sys.argv[1:] == ["--self-test"]:
         return _self_test()
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        print("Offline rapid cohort audit: quartz-eval --human --help")
+    if sys.argv[1:2] == ["--human"]:
+        from quartz.chess_rapid import main as human_main
+
+        return human_main(sys.argv[2:])
     from quartz.panel_elo import main as panel_main
 
     return panel_main()
