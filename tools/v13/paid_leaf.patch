@@ -1,0 +1,137 @@
+--- a/src/mcts/coevol166.rs
++++ b/src/mcts/coevol166.rs
+@@ -932,0 +933 @@
++#[derive(Clone)]
+@@ -1916,0 +1918 @@
++    paid: Option<Arc<Mutex<PaidLeaf>>>,
+@@ -1920,0 +1923,50 @@
++}
++
++
++// Per-root, one-shot intervention in a virtual research request only.
++struct PaidLeaf {
++    gpu: BatchedGpuEval,
++    pending: Option<(std::ffi::OsString, serde_json::Value)>,
++    taken: bool,
++    error: Option<String>,
++}
++
++impl PaidLeaf {
++    fn dispatch<G: GameState>(&mut self, state: &G, ply: u16) -> Result<Option<EvalResult<G::Move>>, String> {
++        use std::io::{Read, Write};
++        use std::os::unix::net::UnixStream;
++        let Some((path,mut prefix))=self.pending.take() else { return Ok(None); };
++        let err = |e: std::io::Error| e.to_string();
++        let mut socket=UnixStream::connect(path).map_err(err)?;
++        let timeout=Some(std::time::Duration::from_secs(5));
++        socket.set_read_timeout(timeout).map_err(err)?;
++        socket.set_write_timeout(timeout).map_err(err)?;
++        prefix["leaf_ply"]=serde_json::json!(ply);
++        prefix["leaf_legal"]=serde_json::json!(state.legal_move_count());
++        writeln!(socket,"{}",prefix).map_err(err)?;
++        let mut byte=[0u8;1];
++        socket.read_exact(&mut byte).map_err(err)?;
++        match byte[0] {
++            b'0'=>Ok(None),
++            b'1'=>{
++                let (v,_)=self.gpu.eval_state_batch_deadline(&[(state.clone(),ply)],None,0)?;
++                self.taken=true;
++                Ok(Some(v))
++            }
++            _=>Err("expected a paid bit".into()),
++        }
++    }
++}
++
++impl CacheBackedEval {
++    fn paid_or_rollout<G: GameState>(&self,state:&G)->EvalResult<G::Move>{
++        if let (Some(ticket),Some(ply))=(&self.paid,state.model_ply169()){
++            let mut ticket=ticket.lock();
++            match ticket.dispatch(state,ply) {
++                Ok(Some(ev))=>return ev,
++                Err(s)=>ticket.error=Some(s),
++                _=>{}
++            }
++        }
++        self.fallback.evaluate(state)
++    }
+@@ -1931 +1983 @@
+-                return self.fallback.evaluate(state);
++                return self.paid_or_rollout(state);
+@@ -1946 +1998 @@
+-                return self.fallback.evaluate(state);
++                return self.paid_or_rollout(state);
+@@ -1963 +2015 @@
+-        self.fallback.evaluate(state)
++        self.paid_or_rollout(state)
+@@ -2620 +2672,8 @@
+-    let eval_arc = Arc::new(CacheBackedEval {
++    let paid_path = if is_prod && gpu_avail && vclock.as_ref().is_some_and(|v|v.max_blocks==10)
++        && std::env::var_os("QUARTZ_TREE_PROBE").is_none() {
++        std::env::var_os("QUARTZ_PAID_PROBE")
++    }else{None};
++    let paid=paid_path.as_ref().map(|_|Arc::new(Mutex::new(PaidLeaf{
++        gpu:gpu_eval.clone(),pending:None,taken:false,error:None
++    })));
++    let eval_arc = Arc::new(CacheBackedEval { paid: paid.clone(),
+@@ -2669,0 +2729,27 @@
++                if let (Some(probe),Some(path))=(&paid,&paid_path){
++                    let fin = snapshot_root(&engine, root_state);
++                    let edges = engine.root.read_edges();
++                    let (final_move_id, visit_probs_out) = if let Some(id) = proved_choice {
++                        (id, fin.visit_shares)
++                    } else if let Some(ref safe_idxs) = safe_subset {
++                        let (best_safe, safe_probs) = select_best_safe_edge173(&engine, root_state, safe_idxs);
++                        (root_state.move_to_idx(edges[best_safe].mv), safe_probs)
++                    } else if is_prod && !edges.is_empty() {
++                        let safe_edge_idx = tactical_safe_veto173(
++                            &engine,
++                            root_state,
++                            fin.best_idx,
++                            tactical_clock,
++                        );
++                        (root_state.move_to_idx(edges[safe_edge_idx].mv), fin.visit_shares)
++                    } else {
++                        (fin.best_move_id, fin.visit_shares)
++                    };
++                    let msg = serde_json::json!({
++                        "seed": seed, "blocks": ctrl.blocks_done, "gpu_blocks": gpu_blocks,
++                        "sims_total": fin.n_total, "root_value": fin.top1_q,
++                        "chosen_idx": final_move_id, "visit_probs": visit_probs_out
++                    });
++                    probe.lock().pending=Some((path.clone(),msg));
++                    tree_probe=Some((std::ptr::from_ref(&*engine.root),fin.n_total,true));
++                }
+@@ -3113,0 +3200,5 @@
++    if let Some(probe)=paid{
++        let mut probe=probe.lock();
++        if let Some(msg)=probe.error.take(){return Err(("paid_leaf_failed",msg));}
++        if probe.taken { gpu_blocks+=1; }
++    }
+@@ -3575 +3666 @@
+-        let eval_base = Arc::new(CacheBackedEval {
++        let eval_base = Arc::new(CacheBackedEval { paid: None,
+@@ -3614 +3705 @@
+-                    let deep_eval = Arc::new(CacheBackedEval {
++                    let deep_eval = Arc::new(CacheBackedEval { paid: None,
+@@ -4230 +4321 @@
+-        let eval_arc = Arc::new(CacheBackedEval {
++        let eval_arc = Arc::new(CacheBackedEval { paid: None,
+@@ -4331 +4422 @@
+-        let ev = Arc::new(CacheBackedEval {
++        let ev = Arc::new(CacheBackedEval { paid: None,
+@@ -4377 +4468 @@
+-        let deep_ev_dq2 = Arc::new(CacheBackedEval {
++        let deep_ev_dq2 = Arc::new(CacheBackedEval { paid: None,
+@@ -4400 +4491 @@
+-                    let deep_ev = Arc::new(CacheBackedEval {
++                    let deep_ev = Arc::new(CacheBackedEval { paid: None,
+@@ -4419 +4510 @@
+-            let ev_base_g = Arc::new(CacheBackedEval {
++            let ev_base_g = Arc::new(CacheBackedEval { paid: None,
+@@ -4428 +4519 @@
+-            let ev_cached = Arc::new(CacheBackedEval {
++            let ev_cached = Arc::new(CacheBackedEval { paid: None,
+@@ -5756 +5847 @@
+-        let eval = Arc::new(CacheBackedEval { lane_id: lane_id_of("tictactoe"), pipe: None,
++        let eval = Arc::new(CacheBackedEval { paid: None, lane_id: lane_id_of("tictactoe"), pipe: None,
