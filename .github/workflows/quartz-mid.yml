@@ -1,0 +1,36 @@
+name: quartz-mid
+on:
+  push:
+    paths:
+      - ".github/workflows/quartz-mid.yml"
+      - "tools/v13/future*"
+      - "tests/test_v13_future*"
+      - "docs/research/quartz-mid-20270101/**"
+      - "docs/superpowers/plans/quartz-v1.3-production-mid-20270101/**"
+  pull_request:
+    paths:
+      - ".github/workflows/quartz-mid.yml"
+      - "tools/v13/future*"
+      - "tests/test_v13_future*"
+      - "docs/research/quartz-mid-20270101/**"
+      - "docs/superpowers/plans/quartz-v1.3-production-mid-20270101/**"
+permissions:
+  contents: read
+jobs:
+  development:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CUDA_VISIBLE_DEVICES: ""
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e '.[dev]' --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: |
+          python -m ruff check tools/v13/future*.py tests/test_v13_future*.py
+          python -m ruff format --check tools/v13/future*.py tests/test_v13_future*.py
+          python -B -m pytest -p no:cacheprovider -q tests/test_v13_future_*.py
