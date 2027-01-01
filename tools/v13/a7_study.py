@@ -49,17 +49,20 @@ def orbit(x):
     return symmetry_orbit_key_v174("chess", x)[2]
 
 
-def heldout():
+def heldout(*, dest=ROOT, seed="quartz/a7/sealed/paired/v1", forbidden=(), engine=None):
     """New signed probes, independent of all model outputs."""
     import chess
     from . import dev_learning as l
 
-    rng = random.Random("quartz/a7/sealed/paired/v1")
+    rng = random.Random(seed)
     prior = read(p.ROOT / "proof/witness.json")
     seen = {x["position"] for batch in prior.values() for x in batch}
     used = {h for vals in read(C3 / "exposure.gz") for h in vals}
+    used.update(forbidden)
+    exe = engine or q.wire()
+    dest.mkdir(exist_ok=True)
     rows, certs = [], []
-    with closing(l.PlanesEncoder(q.wire())) as enc, a.c.LegalProbe(q.wire()) as rules:
+    with closing(l.PlanesEncoder(exe)) as enc, a.c.LegalProbe(exe) as rules:
         for t in range(5000):
             x = p.sample(rng)
             if not x or x["position"] in seen or not x["moves"]:
@@ -90,13 +93,13 @@ def heldout():
                     break
     require(len(certs) == 64, "insufficient pairs")
     q.put(
-        ROOT / "witness.json",
+        dest / "witness.json",
         dict(
             trials=t + 1,
             pairs=certs,
             source=digest(Path(__file__)),
-            engine=digest(q.wire()),
+            engine=digest(exe),
         ),
     )
-    (ROOT / "pairs.gz").write_bytes(gzip.compress(encode(rows).encode(), mtime=0))
-    print("HELDOUT", t + 1, len(rows), digest(ROOT / "pairs.gz"), flush=True)
+    (dest / "pairs.gz").write_bytes(gzip.compress(encode(rows).encode(), mtime=0))
+    print("HELDOUT", t + 1, len(rows), digest(dest / "pairs.gz"), flush=True)

@@ -300,11 +300,11 @@ def main():
             for name in NAMES:
                 start = sources[name]
                 path = D / (name + str(k))
-                labels = {orbit(x) for x in groups[name]["sf"]}
+                labels = {id(x) for x in groups[name]["sf"]}
                 counts[name] = dict(
                     selfplay=len(groups[name]["clone"]),
                     sf=len(groups[name]["sf"]),
-                    sf_selected=sum(orbit(x) in labels for x in rows[name]),
+                    sf_selected=sum(id(x) in labels for x in rows[name]),
                     unique=len({orbit(x) for x in rows[name]}),
                 )
                 archive(D / f"{name}{k}.gz", rows[name])
