@@ -1,0 +1,54 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "source": "443f3bc07381aaf3f1fe3457cc91c3e5d74fbeac4c87e8e2953afb22a0996aaa",
+  "origin": {
+    "base": "00237de0c3e155c554a5d9cdf7e913f4d1563ae3",
+    "rules": {
+      "game": "0324cabf8bdbb924274fd9940d7f30b8bb80f040af0f7d8a8d013227f512589c",
+      "games/othello": "0f02b36bbb35f9d68775b1ee5250032c8e5e470cfa2d2d848439f63f24c85dc2",
+      "games/gomoku": "cd60b8dc5980fe25d3607c4e0719f3221a86193f68a0684fa27a9046f3ebb1b3",
+      "mcts/hetero139_hex": "d3c2216584afe36e6def9ea75fb08e866b63949f331457fa6c7e21191c7bd9c2",
+      "mcts/hetero139_gravity": "c704d5c9d2a3cf3bf0b1dbf4986b71c81d45afc7529b3a299ec86b0d27c87e29"
+    },
+    "rand": "6dbf526aa26a31569af594c9d95aae951b5327dfcf23ec23761dc2e3ae2c9a83",
+    "oracle": "d9029cdea2ee6233e429e7ebc1811ec6a2d0a2c753b36e636bc0c35356a127f7",
+    "builder": "8fe9d21d537da14fb9ff32d361aefe5cac8ade7f9a21270f17e76951c57e2c7f",
+    "panel": "475c97d0525cc99cc2d183e9df413e1474ee5135e0d78a4ad490aefdb640cfab",
+    "binary": "977e2c8905b28f7b537069c11ac2076b6488b67974d2fa47c66a43cac9ab3b12"
+  },
+  "lanes": {
+    "othello6": {
+      "n": 256,
+      "actions": 1219,
+      "differing": 106,
+      "repeated_history": 0
+    },
+    "othello8": {
+      "n": 256,
+      "actions": 1383,
+      "differing": 114,
+      "repeated_history": 0
+    },
+    "gravity_connect4": {
+      "n": 256,
+      "actions": 873,
+      "differing": 76,
+      "repeated_history": 0
+    },
+    "hex5": {
+      "n": 256,
+      "actions": 2048,
+      "differing": 96,
+      "repeated_history": 0
+    },
+    "gomoku7": {
+      "n": 256,
+      "actions": 2048,
+      "differing": 7,
+      "repeated_history": 0
+    }
+  },
+  "prior": "f44010745d26f0632169d63716393baa32ffa590f8e704bf4232ac44363eabcf"
+}
