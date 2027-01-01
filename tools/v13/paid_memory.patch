@@ -1,0 +1,8 @@
+--- a/src/mcts/tt.rs
++++ b/src/mcts/tt.rs
+@@ -410 +410,4 @@
+-                    self.arena = Bump::with_capacity(64 * 1024);
++                    // A pooled miss still has the untouched Bump::new() created
++                    // by lazy(). Let its first allocation size the first chunk.
++                    // Hits retain the existing pool policy and synchronous drop.
++                    debug_assert_eq!(self.arena.allocated_bytes(), 0);

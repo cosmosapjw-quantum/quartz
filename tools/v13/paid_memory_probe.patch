@@ -1,0 +1,25 @@
+--- a/src/mcts/tt.rs
++++ b/src/mcts/tt.rs
+@@ -1867,0 +1868,22 @@
++
++#[test]
++fn paid_memory_empty_then_occupied() {
++    clear_thread_local_tt_pool164();
++    let mut b = TtBucket::<u16>::lazy(true);
++    let p = AtomicPtr::new(std::ptr::null_mut());
++    b.ensure(&p);
++    assert_eq!(b.arena.allocated_bytes(), 0);
++    assert!(!p.load(Ordering::Acquire).is_null());
++    let old = Bump::<1>::with_capacity(64 * 1024);
++    let slot_bytes = std::mem::size_of_val(&*b.slots);
++    assert_eq!(b.occupied.len(), 0);
++    drop(b);
++    assert_eq!(clear_thread_local_tt_pool164(), slot_bytes);
++    let tt = TranspositionTable::<u16>::with_layout_163(true, true, true, true);
++    tt.get_or_create(1, None);
++    assert_eq!(tt.size(), 1);
++    drop(tt);
++    let new = clear_thread_local_tt_pool164();
++    eprintln!("paid_memory slot_bytes={slot_bytes} old={} new={new}", old.allocated_bytes()+slot_bytes);
++    assert!(slot_bytes < new && new < old.allocated_bytes() + slot_bytes);
++}

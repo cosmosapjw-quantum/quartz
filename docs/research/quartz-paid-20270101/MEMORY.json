@@ -1,0 +1,2440 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "source": "b05e79466e8bd1a1302ea40279ebe9d6252189440e719bf47b816fc4fbacd35f",
+  "patch": "346f63748433b6f9bfb13fbbce7cd8c986df949e022c502a8ab26b9a8a92126e",
+  "inputs": "1205e79dfc89205dc27a7c937ad6c2e9071b72c02e24bfe8b131486b2ecd056e",
+  "raw": "9eb9be926730bb4fa253b7e3db02661dc1810abed1468035d3a19e29d80b98de",
+  "lifecycle": "8e6ae2787a0c4dc8a6ad75c3eaa500002186c36a98c0a8da983b3badd5d9cb1a",
+  "env": {
+    "QUARTZ173_PROD": "1",
+    "Q170_CACHE_FAST": "1",
+    "QUARTZ164_TT_PROFILE": "1"
+  },
+  "servers": [
+    {
+      "binary": "d46b52639f6ecc89b15cd12a8c7c4fe599c6c06ca5ede8a8d7bab4522a73b2b1",
+      "close_ns": 16160794,
+      "last_kib": {
+        "VmHWM": 86824,
+        "VmRSS": 86776
+      },
+      "launch_ns": 6231957,
+      "rc": 0,
+      "virtual_kib": [
+        {
+          "VmHWM": 84068,
+          "VmRSS": 84068
+        },
+        {
+          "VmHWM": 85764,
+          "VmRSS": 85764
+        },
+        {
+          "VmHWM": 86356,
+          "VmRSS": 86356
+        },
+        {
+          "VmHWM": 86352,
+          "VmRSS": 86352
+        }
+      ],
+      "wall_kib": [
+        {
+          "VmHWM": 86812,
+          "VmRSS": 86812
+        },
+        {
+          "VmHWM": 86636,
+          "VmRSS": 86636
+        },
+        {
+          "VmHWM": 86840,
+          "VmRSS": 86840
+        },
+        {
+          "VmHWM": 86824,
+          "VmRSS": 86776
+        }
+      ],
+      "pool": {
+        "cap_bytes": 33554432,
+        "live_bytes": 0,
+        "peak_bytes": 33521280,
+        "hits": 177480,
+        "puts": 279328,
+        "drops": 0,
+        "cap_evicts": 101458
+      }
+    },
+    {
+      "binary": "cd00c43841ad8200d94b32e4aa9d937c603118d4e0f138d9ecb72f7ad5b7f250",
+      "close_ns": 9316687,
+      "last_kib": {
+        "VmHWM": 70012,
+        "VmRSS": 70012
+      },
+      "launch_ns": 5491317,
+      "rc": 0,
+      "virtual_kib": [
+        {
+          "VmHWM": 61864,
+          "VmRSS": 61864
+        },
+        {
+          "VmHWM": 63828,
+          "VmRSS": 63828
+        },
+        {
+          "VmHWM": 64472,
+          "VmRSS": 64472
+        },
+        {
+          "VmHWM": 64704,
+          "VmRSS": 64704
+        }
+      ],
+      "wall_kib": [
+        {
+          "VmHWM": 69368,
+          "VmRSS": 69368
+        },
+        {
+          "VmHWM": 69684,
+          "VmRSS": 69684
+        },
+        {
+          "VmHWM": 69892,
+          "VmRSS": 69892
+        },
+        {
+          "VmHWM": 70012,
+          "VmRSS": 70012
+        }
+      ],
+      "pool": {
+        "cap_bytes": 33554432,
+        "live_bytes": 0,
+        "peak_bytes": 33554432,
+        "hits": 276077,
+        "puts": 279328,
+        "drops": 0,
+        "cap_evicts": 2502
+      }
+    }
+  ],
+  "binaries": [
+    "d46b52639f6ecc89b15cd12a8c7c4fe599c6c06ca5ede8a8d7bab4522a73b2b1",
+    "cd00c43841ad8200d94b32e4aa9d937c603118d4e0f138d9ecb72f7ad5b7f250"
+  ],
+  "requests": 2208,
+  "virtual": {
+    "before": {
+      "rtt_ns": {
+        "n": 552,
+        "p50": 1296704,
+        "p95": 13703711,
+        "max": 19846000,
+        "total": 1898482601
+      },
+      "sims": {
+        "n": 552,
+        "p50": 160,
+        "p95": 160,
+        "max": 160,
+        "total": 88320
+      },
+      "search_ns": {
+        "n": 552,
+        "p50": 1085998,
+        "p95": 12651406,
+        "max": 18610861,
+        "total": 1704092038
+      },
+      "rtt_over": 71,
+      "late_search": 69,
+      "late_server": 1,
+      "late_delivery": 1,
+      "misses_relative_budget": 0
+    },
+    "after": {
+      "rtt_ns": {
+        "n": 552,
+        "p50": 1182710,
+        "p95": 13440798,
+        "max": 24202677,
+        "total": 1791807273
+      },
+      "sims": {
+        "n": 552,
+        "p50": 160,
+        "p95": 160,
+        "max": 160,
+        "total": 88320
+      },
+      "search_ns": {
+        "n": 552,
+        "p50": 1036055,
+        "p95": 12573700,
+        "max": 23054372,
+        "total": 1634802789
+      },
+      "rtt_over": 67,
+      "late_search": 65,
+      "late_server": 2,
+      "late_delivery": 0,
+      "misses_relative_budget": 0
+    },
+    "different_action": 0,
+    "server_less_search_ns": [
+      {
+        "n": 552,
+        "p50": 143569,
+        "p95": 935846,
+        "max": 1816770,
+        "total": 147100612
+      },
+      {
+        "n": 552,
+        "p50": 85781,
+        "p95": 791967,
+        "max": 2336405,
+        "total": 110125993
+      }
+    ],
+    "rtt_after_minus_before_ns": {
+      "n": 552,
+      "p50": -57207,
+      "p95": 1021777,
+      "max": 6523965,
+      "total": -106675328
+    },
+    "by_round": [
+      {
+        "before": {
+          "rtt_ns": {
+            "n": 138,
+            "p50": 1422911,
+            "p95": 14187058,
+            "max": 19846000,
+            "total": 493006742
+          },
+          "sims": {
+            "n": 138,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 22080
+          },
+          "search_ns": {
+            "n": 138,
+            "p50": 1125072,
+            "p95": 13150823,
+            "max": 18610861,
+            "total": 441370878
+          },
+          "rtt_over": 17,
+          "late_search": 17,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 138,
+            "p50": 1181658,
+            "p95": 14000879,
+            "max": 19531790,
+            "total": 470134777
+          },
+          "sims": {
+            "n": 138,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 22080
+          },
+          "search_ns": {
+            "n": 138,
+            "p50": 1049369,
+            "p95": 12673126,
+            "max": 18494903,
+            "total": 420496440
+          },
+          "rtt_over": 17,
+          "late_search": 16,
+          "late_server": 1,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "different_action": 0
+      },
+      {
+        "before": {
+          "rtt_ns": {
+            "n": 138,
+            "p50": 1207125,
+            "p95": 13558749,
+            "max": 18880187,
+            "total": 453740311
+          },
+          "sims": {
+            "n": 138,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 22080
+          },
+          "search_ns": {
+            "n": 138,
+            "p50": 991381,
+            "p95": 12651406,
+            "max": 17936606,
+            "total": 412661113
+          },
+          "rtt_over": 17,
+          "late_search": 16,
+          "late_server": 0,
+          "late_delivery": 1,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 138,
+            "p50": 1143657,
+            "p95": 13421672,
+            "max": 18907818,
+            "total": 438359251
+          },
+          "sims": {
+            "n": 138,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 22080
+          },
+          "search_ns": {
+            "n": 138,
+            "p50": 1032989,
+            "p95": 12410975,
+            "max": 17751398,
+            "total": 405152449
+          },
+          "rtt_over": 16,
+          "late_search": 16,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "different_action": 0
+      },
+      {
+        "before": {
+          "rtt_ns": {
+            "n": 138,
+            "p50": 1307434,
+            "p95": 13826812,
+            "max": 17408484,
+            "total": 472345371
+          },
+          "sims": {
+            "n": 138,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 22080
+          },
+          "search_ns": {
+            "n": 138,
+            "p50": 1122216,
+            "p95": 12929979,
+            "max": 15489623,
+            "total": 421958485
+          },
+          "rtt_over": 17,
+          "late_search": 17,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 138,
+            "p50": 1242282,
+            "p95": 13222367,
+            "max": 15983500,
+            "total": 437414297
+          },
+          "sims": {
+            "n": 138,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 22080
+          },
+          "search_ns": {
+            "n": 138,
+            "p50": 1074748,
+            "p95": 12817297,
+            "max": 14945352,
+            "total": 400553919
+          },
+          "rtt_over": 16,
+          "late_search": 16,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "different_action": 0
+      },
+      {
+        "before": {
+          "rtt_ns": {
+            "n": 138,
+            "p50": 1207055,
+            "p95": 13839586,
+            "max": 18836145,
+            "total": 479390177
+          },
+          "sims": {
+            "n": 138,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 22080
+          },
+          "search_ns": {
+            "n": 138,
+            "p50": 1076380,
+            "p95": 12416715,
+            "max": 17024443,
+            "total": 428101562
+          },
+          "rtt_over": 20,
+          "late_search": 19,
+          "late_server": 1,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 138,
+            "p50": 1144018,
+            "p95": 13710574,
+            "max": 24202677,
+            "total": 445898948
+          },
+          "sims": {
+            "n": 138,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 22080
+          },
+          "search_ns": {
+            "n": 138,
+            "p50": 1021006,
+            "p95": 12573700,
+            "max": 23054372,
+            "total": 408599981
+          },
+          "rtt_over": 18,
+          "late_search": 17,
+          "late_server": 1,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "different_action": 0
+      }
+    ],
+    "by_role": {
+      "quartz_prod": {
+        "before": {
+          "rtt_ns": {
+            "n": 276,
+            "p50": 1210051,
+            "p95": 14688198,
+            "max": 19846000,
+            "total": 1002781109
+          },
+          "sims": {
+            "n": 276,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 44160
+          },
+          "search_ns": {
+            "n": 276,
+            "p50": 1043058,
+            "p95": 13761870,
+            "max": 18610861,
+            "total": 905361560
+          },
+          "rtt_over": 36,
+          "late_search": 34,
+          "late_server": 1,
+          "late_delivery": 1,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 276,
+            "p50": 1181658,
+            "p95": 14496108,
+            "max": 24202677,
+            "total": 959995082
+          },
+          "sims": {
+            "n": 276,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 44160
+          },
+          "search_ns": {
+            "n": 276,
+            "p50": 1058867,
+            "p95": 13657414,
+            "max": 23054372,
+            "total": 881040794
+          },
+          "rtt_over": 33,
+          "late_search": 33,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "different_action": 0
+      },
+      "fixed": {
+        "before": {
+          "rtt_ns": {
+            "n": 276,
+            "p50": 1315840,
+            "p95": 12569212,
+            "max": 15777233,
+            "total": 895701492
+          },
+          "sims": {
+            "n": 276,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 44160
+          },
+          "search_ns": {
+            "n": 276,
+            "p50": 1131815,
+            "p95": 11400839,
+            "max": 14450883,
+            "total": 798730478
+          },
+          "rtt_over": 35,
+          "late_search": 35,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 276,
+            "p50": 1182710,
+            "p95": 12075625,
+            "max": 15983500,
+            "total": 831812191
+          },
+          "sims": {
+            "n": 276,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 44160
+          },
+          "search_ns": {
+            "n": 276,
+            "p50": 1027869,
+            "p95": 11206183,
+            "max": 14945352,
+            "total": 753761995
+          },
+          "rtt_over": 34,
+          "late_search": 32,
+          "late_server": 2,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "different_action": 0
+      }
+    },
+    "by_game": {
+      "tictactoe": {
+        "before": {
+          "rtt_ns": {
+            "n": 48,
+            "p50": 316494,
+            "p95": 864583,
+            "max": 929295,
+            "total": 20838571
+          },
+          "sims": {
+            "n": 48,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 7680
+          },
+          "search_ns": {
+            "n": 48,
+            "p50": 233408,
+            "p95": 651182,
+            "max": 665469,
+            "total": 15353947
+          },
+          "rtt_over": 0,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 48,
+            "p50": 328216,
+            "p95": 614012,
+            "max": 1141583,
+            "total": 18477161
+          },
+          "sims": {
+            "n": 48,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 7680
+          },
+          "search_ns": {
+            "n": 48,
+            "p50": 246192,
+            "p95": 458360,
+            "max": 811213,
+            "total": 13717674
+          },
+          "rtt_over": 0,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "different_action": 0
+      },
+      "othello6": {
+        "before": {
+          "rtt_ns": {
+            "n": 56,
+            "p50": 494999,
+            "p95": 1315369,
+            "max": 5014982,
+            "total": 38799518
+          },
+          "sims": {
+            "n": 56,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 8960
+          },
+          "search_ns": {
+            "n": 56,
+            "p50": 380915,
+            "p95": 919917,
+            "max": 3700205,
+            "total": 29790933
+          },
+          "rtt_over": 0,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 56,
+            "p50": 458581,
+            "p95": 799411,
+            "max": 6164200,
+            "total": 33530437
+          },
+          "sims": {
+            "n": 56,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 8960
+          },
+          "search_ns": {
+            "n": 56,
+            "p50": 375154,
+            "p95": 612911,
+            "max": 2601523,
+            "total": 24210854
+          },
+          "rtt_over": 0,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "different_action": 0
+      },
+      "othello8": {
+        "before": {
+          "rtt_ns": {
+            "n": 64,
+            "p50": 637106,
+            "p95": 1335817,
+            "max": 1696294,
+            "total": 45592065
+          },
+          "sims": {
+            "n": 64,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 10240
+          },
+          "search_ns": {
+            "n": 64,
+            "p50": 482806,
+            "p95": 1073335,
+            "max": 1210101,
+            "total": 35694778
+          },
+          "rtt_over": 0,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 64,
+            "p50": 522020,
+            "p95": 800663,
+            "max": 961925,
+            "total": 35492144
+          },
+          "sims": {
+            "n": 64,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 10240
+          },
+          "search_ns": {
+            "n": 64,
+            "p50": 426190,
+            "p95": 630163,
+            "max": 768092,
+            "total": 28497347
+          },
+          "rtt_over": 0,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "different_action": 0
+      },
+      "gravity_connect4": {
+        "before": {
+          "rtt_ns": {
+            "n": 64,
+            "p50": 749447,
+            "p95": 1770102,
+            "max": 3461437,
+            "total": 58276555
+          },
+          "sims": {
+            "n": 64,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 10240
+          },
+          "search_ns": {
+            "n": 64,
+            "p50": 621567,
+            "p95": 1289771,
+            "max": 3103776,
+            "total": 46364086
+          },
+          "rtt_over": 0,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 64,
+            "p50": 619723,
+            "p95": 1240609,
+            "max": 1454881,
+            "total": 44300032
+          },
+          "sims": {
+            "n": 64,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 10240
+          },
+          "search_ns": {
+            "n": 64,
+            "p50": 515648,
+            "p95": 1003384,
+            "max": 1077422,
+            "total": 36162375
+          },
+          "rtt_over": 0,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "different_action": 0
+      },
+      "hex5": {
+        "before": {
+          "rtt_ns": {
+            "n": 64,
+            "p50": 1172431,
+            "p95": 2340393,
+            "max": 5287554,
+            "total": 91697533
+          },
+          "sims": {
+            "n": 64,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 10240
+          },
+          "search_ns": {
+            "n": 64,
+            "p50": 1019954,
+            "p95": 1999093,
+            "max": 2647199,
+            "total": 75747699
+          },
+          "rtt_over": 0,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 64,
+            "p50": 1156952,
+            "p95": 1819946,
+            "max": 2197715,
+            "total": 79512520
+          },
+          "sims": {
+            "n": 64,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 10240
+          },
+          "search_ns": {
+            "n": 64,
+            "p50": 1036055,
+            "p95": 1581078,
+            "max": 1829063,
+            "total": 69846953
+          },
+          "rtt_over": 0,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "different_action": 0
+      },
+      "chess": {
+        "before": {
+          "rtt_ns": {
+            "n": 64,
+            "p50": 3854535,
+            "p95": 5634505,
+            "max": 9202162,
+            "total": 264348015
+          },
+          "sims": {
+            "n": 64,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 10240
+          },
+          "search_ns": {
+            "n": 64,
+            "p50": 3499508,
+            "p95": 4873987,
+            "max": 8509492,
+            "total": 238652861
+          },
+          "rtt_over": 1,
+          "late_search": 1,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 64,
+            "p50": 3224813,
+            "p95": 4229018,
+            "max": 8315056,
+            "total": 217587400
+          },
+          "sims": {
+            "n": 64,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 10240
+          },
+          "search_ns": {
+            "n": 64,
+            "p50": 2987447,
+            "p95": 3924146,
+            "max": 7697497,
+            "total": 203049931
+          },
+          "rtt_over": 1,
+          "late_search": 0,
+          "late_server": 1,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "different_action": 0
+      },
+      "gomoku7": {
+        "before": {
+          "rtt_ns": {
+            "n": 64,
+            "p50": 1435164,
+            "p95": 3376407,
+            "max": 7634319,
+            "total": 114378850
+          },
+          "sims": {
+            "n": 64,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 10240
+          },
+          "search_ns": {
+            "n": 64,
+            "p50": 1264083,
+            "p95": 2668358,
+            "max": 6045106,
+            "total": 96705579
+          },
+          "rtt_over": 0,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 64,
+            "p50": 1420826,
+            "p95": 3019357,
+            "max": 6502705,
+            "total": 110739692
+          },
+          "sims": {
+            "n": 64,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 10240
+          },
+          "search_ns": {
+            "n": 64,
+            "p50": 1257090,
+            "p95": 2305057,
+            "max": 3256452,
+            "total": 91771849
+          },
+          "rtt_over": 0,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "different_action": 0
+      },
+      "gomoku15_omok": {
+        "before": {
+          "rtt_ns": {
+            "n": 64,
+            "p50": 13215705,
+            "p95": 18463805,
+            "max": 19846000,
+            "total": 864218452
+          },
+          "sims": {
+            "n": 64,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 10240
+          },
+          "search_ns": {
+            "n": 64,
+            "p50": 12328750,
+            "p95": 16909197,
+            "max": 18610861,
+            "total": 800612558
+          },
+          "rtt_over": 64,
+          "late_search": 64,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 64,
+            "p50": 13156814,
+            "p95": 18907818,
+            "max": 24202677,
+            "total": 864820320
+          },
+          "sims": {
+            "n": 64,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 10240
+          },
+          "search_ns": {
+            "n": 64,
+            "p50": 12287472,
+            "p95": 17043590,
+            "max": 23054372,
+            "total": 805441776
+          },
+          "rtt_over": 64,
+          "late_search": 64,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "different_action": 0
+      },
+      "go9_cn": {
+        "before": {
+          "rtt_ns": {
+            "n": 64,
+            "p50": 5831064,
+            "p95": 8864308,
+            "max": 10977524,
+            "total": 400333042
+          },
+          "sims": {
+            "n": 64,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 10240
+          },
+          "search_ns": {
+            "n": 64,
+            "p50": 5460138,
+            "p95": 8305840,
+            "max": 10356769,
+            "total": 365169597
+          },
+          "rtt_over": 6,
+          "late_search": 4,
+          "late_server": 1,
+          "late_delivery": 1,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 64,
+            "p50": 5950198,
+            "p95": 7750968,
+            "max": 10067626,
+            "total": 387347567
+          },
+          "sims": {
+            "n": 64,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 10240
+          },
+          "search_ns": {
+            "n": 64,
+            "p50": 5488872,
+            "p95": 7304160,
+            "max": 9532572,
+            "total": 362104030
+          },
+          "rtt_over": 2,
+          "late_search": 1,
+          "late_server": 1,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "different_action": 0
+      }
+    }
+  },
+  "wall": {
+    "before": {
+      "rtt_ns": {
+        "n": 552,
+        "p50": 6799542,
+        "p95": 7542016,
+        "max": 8608327,
+        "total": 3257809136
+      },
+      "sims": {
+        "n": 552,
+        "p50": 1008,
+        "p95": 2704,
+        "max": 4096,
+        "total": 562003
+      },
+      "search_ns": {
+        "n": 552,
+        "p50": 6372060,
+        "p95": 6533333,
+        "max": 6679457,
+        "total": 2979742982
+      },
+      "rtt_over": 4,
+      "late_search": 0,
+      "late_server": 2,
+      "late_delivery": 2,
+      "misses_relative_budget": 0
+    },
+    "after": {
+      "rtt_ns": {
+        "n": 552,
+        "p50": 6782219,
+        "p95": 7355646,
+        "max": 8035392,
+        "total": 3230557503
+      },
+      "sims": {
+        "n": 552,
+        "p50": 992,
+        "p95": 2832,
+        "max": 4096,
+        "total": 563697
+      },
+      "search_ns": {
+        "n": 552,
+        "p50": 6386837,
+        "p95": 6531900,
+        "max": 6577516,
+        "total": 2975239198
+      },
+      "rtt_over": 1,
+      "late_search": 0,
+      "late_server": 0,
+      "late_delivery": 1,
+      "misses_relative_budget": 0
+    },
+    "different_action": 38,
+    "server_less_search_ns": [
+      {
+        "n": 552,
+        "p50": 352812,
+        "p95": 901202,
+        "max": 1919633,
+        "total": 227329075
+      },
+      {
+        "n": 552,
+        "p50": 313889,
+        "p95": 780836,
+        "max": 1151381,
+        "total": 197337350
+      }
+    ],
+    "rtt_after_minus_before_ns": {
+      "n": 552,
+      "p50": -53991,
+      "p95": 750118,
+      "max": 2114861,
+      "total": -27251633
+    },
+    "by_round": [
+      {
+        "before": {
+          "rtt_ns": {
+            "n": 138,
+            "p50": 6821103,
+            "p95": 7619772,
+            "max": 8308805,
+            "total": 820390473
+          },
+          "sims": {
+            "n": 138,
+            "p50": 1024,
+            "p95": 2720,
+            "max": 4096,
+            "total": 138605
+          },
+          "search_ns": {
+            "n": 138,
+            "p50": 6377340,
+            "p95": 6531068,
+            "max": 6551998,
+            "total": 746009323
+          },
+          "rtt_over": 2,
+          "late_search": 0,
+          "late_server": 1,
+          "late_delivery": 1,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 138,
+            "p50": 6799362,
+            "p95": 7511408,
+            "max": 8035392,
+            "total": 812274602
+          },
+          "sims": {
+            "n": 138,
+            "p50": 922,
+            "p95": 2832,
+            "max": 4096,
+            "total": 140284
+          },
+          "search_ns": {
+            "n": 138,
+            "p50": 6395153,
+            "p95": 6534816,
+            "max": 6551046,
+            "total": 744388051
+          },
+          "rtt_over": 1,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 1,
+          "misses_relative_budget": 0
+        },
+        "different_action": 7
+      },
+      {
+        "before": {
+          "rtt_ns": {
+            "n": 138,
+            "p50": 6759667,
+            "p95": 7333535,
+            "max": 8119780,
+            "total": 800043138
+          },
+          "sims": {
+            "n": 138,
+            "p50": 1024,
+            "p95": 3024,
+            "max": 4096,
+            "total": 143398
+          },
+          "search_ns": {
+            "n": 138,
+            "p50": 6211519,
+            "p95": 6532571,
+            "max": 6548852,
+            "total": 737628726
+          },
+          "rtt_over": 1,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 1,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 138,
+            "p50": 6725233,
+            "p95": 7227656,
+            "max": 7661109,
+            "total": 796509835
+          },
+          "sims": {
+            "n": 138,
+            "p50": 1024,
+            "p95": 2960,
+            "max": 4096,
+            "total": 141733
+          },
+          "search_ns": {
+            "n": 138,
+            "p50": 6220767,
+            "p95": 6531730,
+            "max": 6551868,
+            "total": 738115016
+          },
+          "rtt_over": 0,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "different_action": 10
+      },
+      {
+        "before": {
+          "rtt_ns": {
+            "n": 138,
+            "p50": 6836352,
+            "p95": 7622107,
+            "max": 8608327,
+            "total": 820708104
+          },
+          "sims": {
+            "n": 138,
+            "p50": 976,
+            "p95": 2704,
+            "max": 4096,
+            "total": 138714
+          },
+          "search_ns": {
+            "n": 138,
+            "p50": 6388731,
+            "p95": 6536338,
+            "max": 6551026,
+            "total": 748588300
+          },
+          "rtt_over": 1,
+          "late_search": 0,
+          "late_server": 1,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 138,
+            "p50": 6799302,
+            "p95": 7386584,
+            "max": 7698419,
+            "total": 813058422
+          },
+          "sims": {
+            "n": 138,
+            "p50": 1021,
+            "p95": 2720,
+            "max": 4096,
+            "total": 140470
+          },
+          "search_ns": {
+            "n": 138,
+            "p50": 6376819,
+            "p95": 6531900,
+            "max": 6545426,
+            "total": 746892433
+          },
+          "rtt_over": 0,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "different_action": 13
+      },
+      {
+        "before": {
+          "rtt_ns": {
+            "n": 138,
+            "p50": 6789884,
+            "p95": 7491461,
+            "max": 7839063,
+            "total": 816667421
+          },
+          "sims": {
+            "n": 138,
+            "p50": 992,
+            "p95": 2592,
+            "max": 4096,
+            "total": 141286
+          },
+          "search_ns": {
+            "n": 138,
+            "p50": 6365899,
+            "p95": 6534124,
+            "max": 6679457,
+            "total": 747516633
+          },
+          "rtt_over": 0,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 138,
+            "p50": 6765558,
+            "p95": 7400380,
+            "max": 7799750,
+            "total": 808714644
+          },
+          "sims": {
+            "n": 138,
+            "p50": 960,
+            "p95": 2896,
+            "max": 4096,
+            "total": 141210
+          },
+          "search_ns": {
+            "n": 138,
+            "p50": 6406896,
+            "p95": 6529937,
+            "max": 6577516,
+            "total": 745843698
+          },
+          "rtt_over": 0,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "different_action": 8
+      }
+    ],
+    "by_role": {
+      "quartz_prod": {
+        "before": {
+          "rtt_ns": {
+            "n": 276,
+            "p50": 6820432,
+            "p95": 7491461,
+            "max": 8608327,
+            "total": 1810071545
+          },
+          "sims": {
+            "n": 276,
+            "p50": 955,
+            "p95": 4096,
+            "max": 4096,
+            "total": 363200
+          },
+          "search_ns": {
+            "n": 276,
+            "p50": 6409571,
+            "p95": 6537541,
+            "max": 6679457,
+            "total": 1664192883
+          },
+          "rtt_over": 2,
+          "late_search": 0,
+          "late_server": 1,
+          "late_delivery": 1,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 276,
+            "p50": 6806426,
+            "p95": 7465422,
+            "max": 8035392,
+            "total": 1807193749
+          },
+          "sims": {
+            "n": 276,
+            "p50": 944,
+            "p95": 4096,
+            "max": 4096,
+            "total": 364572
+          },
+          "search_ns": {
+            "n": 276,
+            "p50": 6403779,
+            "p95": 6534816,
+            "max": 6577516,
+            "total": 1666328899
+          },
+          "rtt_over": 1,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 1,
+          "misses_relative_budget": 0
+        },
+        "different_action": 20
+      },
+      "fixed": {
+        "before": {
+          "rtt_ns": {
+            "n": 276,
+            "p50": 6727948,
+            "p95": 7593974,
+            "max": 8308805,
+            "total": 1447737591
+          },
+          "sims": {
+            "n": 276,
+            "p50": 1024,
+            "p95": 1024,
+            "max": 1024,
+            "total": 198803
+          },
+          "search_ns": {
+            "n": 276,
+            "p50": 6302029,
+            "p95": 6525468,
+            "max": 6545326,
+            "total": 1315550099
+          },
+          "rtt_over": 2,
+          "late_search": 0,
+          "late_server": 1,
+          "late_delivery": 1,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 276,
+            "p50": 6728380,
+            "p95": 7353903,
+            "max": 7905879,
+            "total": 1423363754
+          },
+          "sims": {
+            "n": 276,
+            "p50": 1024,
+            "p95": 1024,
+            "max": 1024,
+            "total": 199125
+          },
+          "search_ns": {
+            "n": 276,
+            "p50": 6318449,
+            "p95": 6529014,
+            "max": 6549884,
+            "total": 1308910299
+          },
+          "rtt_over": 0,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "different_action": 18
+      }
+    },
+    "by_game": {
+      "tictactoe": {
+        "before": {
+          "rtt_ns": {
+            "n": 48,
+            "p50": 2059936,
+            "p95": 3935326,
+            "max": 4200114,
+            "total": 106699647
+          },
+          "sims": {
+            "n": 48,
+            "p50": 1024,
+            "p95": 4096,
+            "max": 4096,
+            "total": 122880
+          },
+          "search_ns": {
+            "n": 48,
+            "p50": 1819736,
+            "p95": 3506282,
+            "max": 3667704,
+            "total": 97768158
+          },
+          "rtt_over": 0,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 48,
+            "p50": 1986749,
+            "p95": 3874332,
+            "max": 4615634,
+            "total": 106475327
+          },
+          "sims": {
+            "n": 48,
+            "p50": 1024,
+            "p95": 4096,
+            "max": 4096,
+            "total": 122880
+          },
+          "search_ns": {
+            "n": 48,
+            "p50": 1612006,
+            "p95": 3500180,
+            "max": 3629833,
+            "total": 97378693
+          },
+          "rtt_over": 0,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "different_action": 0
+      },
+      "othello6": {
+        "before": {
+          "rtt_ns": {
+            "n": 56,
+            "p50": 4504705,
+            "p95": 7014977,
+            "max": 7143277,
+            "total": 267668274
+          },
+          "sims": {
+            "n": 56,
+            "p50": 1024,
+            "p95": 2704,
+            "max": 3024,
+            "total": 92512
+          },
+          "search_ns": {
+            "n": 56,
+            "p50": 4015807,
+            "p95": 6111661,
+            "max": 6124566,
+            "total": 243384924
+          },
+          "rtt_over": 0,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 56,
+            "p50": 4534381,
+            "p95": 7032519,
+            "max": 7180737,
+            "total": 265287230
+          },
+          "sims": {
+            "n": 56,
+            "p50": 1024,
+            "p95": 2848,
+            "max": 2960,
+            "total": 96192
+          },
+          "search_ns": {
+            "n": 56,
+            "p50": 3937791,
+            "p95": 6106201,
+            "max": 6109588,
+            "total": 241556170
+          },
+          "rtt_over": 0,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "different_action": 0
+      },
+      "othello8": {
+        "before": {
+          "rtt_ns": {
+            "n": 64,
+            "p50": 4571630,
+            "p95": 6896153,
+            "max": 7067896,
+            "total": 315003408
+          },
+          "sims": {
+            "n": 64,
+            "p50": 1024,
+            "p95": 2512,
+            "max": 2880,
+            "total": 96954
+          },
+          "search_ns": {
+            "n": 64,
+            "p50": 4126525,
+            "p95": 6108966,
+            "max": 6125167,
+            "total": 287045862
+          },
+          "rtt_over": 0,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 64,
+            "p50": 4617738,
+            "p95": 7048841,
+            "max": 7483707,
+            "total": 316420482
+          },
+          "sims": {
+            "n": 64,
+            "p50": 1024,
+            "p95": 2336,
+            "max": 2576,
+            "total": 96910
+          },
+          "search_ns": {
+            "n": 64,
+            "p50": 4023833,
+            "p95": 6107063,
+            "max": 6123444,
+            "total": 286618625
+          },
+          "rtt_over": 0,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "different_action": 2
+      },
+      "gravity_connect4": {
+        "before": {
+          "rtt_ns": {
+            "n": 64,
+            "p50": 5055659,
+            "p95": 6953852,
+            "max": 7188001,
+            "total": 324221038
+          },
+          "sims": {
+            "n": 64,
+            "p50": 1024,
+            "p95": 2272,
+            "max": 2496,
+            "total": 93637
+          },
+          "search_ns": {
+            "n": 64,
+            "p50": 4403796,
+            "p95": 6111601,
+            "max": 6115729,
+            "total": 297739126
+          },
+          "rtt_over": 0,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 64,
+            "p50": 4371365,
+            "p95": 6870235,
+            "max": 7465422,
+            "total": 318278440
+          },
+          "sims": {
+            "n": 64,
+            "p50": 1024,
+            "p95": 2272,
+            "max": 2432,
+            "total": 93469
+          },
+          "search_ns": {
+            "n": 64,
+            "p50": 3848102,
+            "p95": 6116560,
+            "max": 6121530,
+            "total": 292325628
+          },
+          "rtt_over": 0,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "different_action": 5
+      },
+      "hex5": {
+        "before": {
+          "rtt_ns": {
+            "n": 64,
+            "p50": 6963911,
+            "p95": 7622107,
+            "max": 8119780,
+            "total": 438898280
+          },
+          "sims": {
+            "n": 64,
+            "p50": 1008,
+            "p95": 1104,
+            "max": 1184,
+            "total": 61863
+          },
+          "search_ns": {
+            "n": 64,
+            "p50": 6464163,
+            "p95": 6531940,
+            "max": 6537571,
+            "total": 401268743
+          },
+          "rtt_over": 1,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 1,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 64,
+            "p50": 6924346,
+            "p95": 7555742,
+            "max": 7799750,
+            "total": 437614243
+          },
+          "sims": {
+            "n": 64,
+            "p50": 1008,
+            "p95": 1103,
+            "max": 1146,
+            "total": 61977
+          },
+          "search_ns": {
+            "n": 64,
+            "p50": 6452892,
+            "p95": 6534145,
+            "max": 6538432,
+            "total": 402473280
+          },
+          "rtt_over": 0,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "different_action": 2
+      },
+      "chess": {
+        "before": {
+          "rtt_ns": {
+            "n": 64,
+            "p50": 6973890,
+            "p95": 7456616,
+            "max": 7813706,
+            "total": 449376583
+          },
+          "sims": {
+            "n": 64,
+            "p50": 334,
+            "p95": 384,
+            "max": 392,
+            "total": 20605
+          },
+          "search_ns": {
+            "n": 64,
+            "p50": 6506402,
+            "p95": 6533333,
+            "max": 6541748,
+            "total": 415841974
+          },
+          "rtt_over": 0,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 64,
+            "p50": 6815212,
+            "p95": 7188292,
+            "max": 8035392,
+            "total": 440175925
+          },
+          "sims": {
+            "n": 64,
+            "p50": 344,
+            "p95": 395,
+            "max": 423,
+            "total": 21762
+          },
+          "search_ns": {
+            "n": 64,
+            "p50": 6507715,
+            "p95": 6533483,
+            "max": 6549884,
+            "total": 415971388
+          },
+          "rtt_over": 1,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 1,
+          "misses_relative_budget": 0
+        },
+        "different_action": 27
+      },
+      "gomoku7": {
+        "before": {
+          "rtt_ns": {
+            "n": 64,
+            "p50": 7136545,
+            "p95": 7704361,
+            "max": 8608327,
+            "total": 454113064
+          },
+          "sims": {
+            "n": 64,
+            "p50": 880,
+            "p95": 1024,
+            "max": 1024,
+            "total": 55460
+          },
+          "search_ns": {
+            "n": 64,
+            "p50": 6506893,
+            "p95": 6548852,
+            "max": 6551998,
+            "total": 409533345
+          },
+          "rtt_over": 1,
+          "late_search": 0,
+          "late_server": 1,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 64,
+            "p50": 7085540,
+            "p95": 7637294,
+            "max": 7698419,
+            "total": 455245748
+          },
+          "sims": {
+            "n": 64,
+            "p50": 813,
+            "p95": 1024,
+            "max": 1024,
+            "total": 52429
+          },
+          "search_ns": {
+            "n": 64,
+            "p50": 6499489,
+            "p95": 6545426,
+            "max": 6551868,
+            "total": 412921431
+          },
+          "rtt_over": 0,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "different_action": 2
+      },
+      "gomoku15_omok": {
+        "before": {
+          "rtt_ns": {
+            "n": 64,
+            "p50": 6999958,
+            "p95": 7643076,
+            "max": 8067803,
+            "total": 451449064
+          },
+          "sims": {
+            "n": 64,
+            "p50": 87,
+            "p95": 110,
+            "max": 125,
+            "total": 5638
+          },
+          "search_ns": {
+            "n": 64,
+            "p50": 6448424,
+            "p95": 6511062,
+            "max": 6679457,
+            "total": 412339983
+          },
+          "rtt_over": 1,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 1,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 64,
+            "p50": 6935908,
+            "p95": 7300313,
+            "max": 7905879,
+            "total": 447210950
+          },
+          "sims": {
+            "n": 64,
+            "p50": 89,
+            "p95": 109,
+            "max": 122,
+            "total": 5723
+          },
+          "search_ns": {
+            "n": 64,
+            "p50": 6439627,
+            "p95": 6498597,
+            "max": 6577516,
+            "total": 412095016
+          },
+          "rtt_over": 0,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "different_action": 0
+      },
+      "go9_cn": {
+        "before": {
+          "rtt_ns": {
+            "n": 64,
+            "p50": 6922002,
+            "p95": 7729949,
+            "max": 8308805,
+            "total": 450379778
+          },
+          "sims": {
+            "n": 64,
+            "p50": 192,
+            "p95": 232,
+            "max": 247,
+            "total": 12454
+          },
+          "search_ns": {
+            "n": 64,
+            "p50": 6488889,
+            "p95": 6537541,
+            "max": 6547499,
+            "total": 414820867
+          },
+          "rtt_over": 1,
+          "late_search": 0,
+          "late_server": 1,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 64,
+            "p50": 6870455,
+            "p95": 7333845,
+            "max": 7425347,
+            "total": 443849158
+          },
+          "sims": {
+            "n": 64,
+            "p50": 192,
+            "p95": 231,
+            "max": 247,
+            "total": 12355
+          },
+          "search_ns": {
+            "n": 64,
+            "p50": 6480152,
+            "p95": 6526570,
+            "max": 6544745,
+            "total": 413898967
+          },
+          "rtt_over": 0,
+          "late_search": 0,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "different_action": 0
+      }
+    }
+  },
+  "order": {
+    "scope": "development_only",
+    "eligible_for_confirmation": false,
+    "eligible_for_release": false,
+    "source": "f1fb31ec30b608e263ef9b641b917770d55d51252d8dee47134e4a8255f2314f",
+    "post_hoc": true,
+    "inputs": "9eb9be926730bb4fa253b7e3db02661dc1810abed1468035d3a19e29d80b98de",
+    "binaries": [
+      "d46b52639f6ecc89b15cd12a8c7c4fe599c6c06ca5ede8a8d7bab4522a73b2b1",
+      "cd00c43841ad8200d94b32e4aa9d937c603118d4e0f138d9ecb72f7ad5b7f250"
+    ],
+    "arms": [
+      {
+        "grouped": false,
+        "servers": [
+          {
+            "peak_kib": 86444,
+            "pool": {
+              "cap_bytes": 33554432,
+              "live_bytes": 0,
+              "peak_bytes": 33521280,
+              "hits": 87596,
+              "puts": 138256,
+              "drops": 0,
+              "cap_evicts": 50270
+            }
+          },
+          {
+            "peak_kib": 64616,
+            "pool": {
+              "cap_bytes": 33554432,
+              "live_bytes": 0,
+              "peak_bytes": 33554432,
+              "hits": 137409,
+              "puts": 138256,
+              "drops": 0,
+              "cap_evicts": 82
+            }
+          }
+        ],
+        "raw": "d1dbcfa504cbf84e2a5919cb709b7c0f65493a07bc3cb15345b59276aab72782",
+        "before": {
+          "rtt_ns": {
+            "n": 552,
+            "p50": 1203270,
+            "p95": 12586070,
+            "max": 17875552,
+            "total": 1709941451
+          },
+          "sims": {
+            "n": 552,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 88320
+          },
+          "search_ns": {
+            "n": 552,
+            "p50": 1032809,
+            "p95": 11723732,
+            "max": 16877578,
+            "total": 1560154957
+          },
+          "rtt_over": 65,
+          "late_search": 65,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 552,
+            "p50": 1029283,
+            "p95": 12594326,
+            "max": 22964566,
+            "total": 1625909540
+          },
+          "sims": {
+            "n": 552,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 88320
+          },
+          "search_ns": {
+            "n": 552,
+            "p50": 932560,
+            "p95": 11507675,
+            "max": 20975731,
+            "total": 1501924253
+          },
+          "rtt_over": 67,
+          "late_search": 64,
+          "late_server": 3,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "different_action": 0
+      },
+      {
+        "grouped": true,
+        "servers": [
+          {
+            "peak_kib": 61432,
+            "pool": {
+              "cap_bytes": 33554432,
+              "live_bytes": 0,
+              "peak_bytes": 33521280,
+              "hits": 137488,
+              "puts": 138256,
+              "drops": 0,
+              "cap_evicts": 378
+            }
+          },
+          {
+            "peak_kib": 63768,
+            "pool": {
+              "cap_bytes": 33554432,
+              "live_bytes": 0,
+              "peak_bytes": 33554432,
+              "hits": 137488,
+              "puts": 138256,
+              "drops": 0,
+              "cap_evicts": 78
+            }
+          }
+        ],
+        "raw": "f89c7eb46591975b48c691fcd193bc439bbfcfde39aa214e3af2d4eabb178239",
+        "before": {
+          "rtt_ns": {
+            "n": 552,
+            "p50": 810753,
+            "p95": 10565678,
+            "max": 13605365,
+            "total": 1302417211
+          },
+          "sims": {
+            "n": 552,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 88320
+          },
+          "search_ns": {
+            "n": 552,
+            "p50": 723789,
+            "p95": 10132745,
+            "max": 12948252,
+            "total": 1227058713
+          },
+          "rtt_over": 62,
+          "late_search": 59,
+          "late_server": 2,
+          "late_delivery": 1,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 552,
+            "p50": 823807,
+            "p95": 10942915,
+            "max": 15307290,
+            "total": 1340163517
+          },
+          "sims": {
+            "n": 552,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 88320
+          },
+          "search_ns": {
+            "n": 552,
+            "p50": 736643,
+            "p95": 10555418,
+            "max": 14232222,
+            "total": 1257962580
+          },
+          "rtt_over": 65,
+          "late_search": 64,
+          "late_server": 1,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "different_action": 0
+      },
+      {
+        "grouped": true,
+        "servers": [
+          {
+            "peak_kib": 61428,
+            "pool": {
+              "cap_bytes": 33554432,
+              "live_bytes": 0,
+              "peak_bytes": 33521280,
+              "hits": 137488,
+              "puts": 138256,
+              "drops": 0,
+              "cap_evicts": 378
+            }
+          },
+          {
+            "peak_kib": 63768,
+            "pool": {
+              "cap_bytes": 33554432,
+              "live_bytes": 0,
+              "peak_bytes": 33554432,
+              "hits": 137488,
+              "puts": 138256,
+              "drops": 0,
+              "cap_evicts": 78
+            }
+          }
+        ],
+        "raw": "60e7901e0f33a8839bff815f6304f25fd62462883d7628c2c57a4c88ab969805",
+        "before": {
+          "rtt_ns": {
+            "n": 552,
+            "p50": 905440,
+            "p95": 11014250,
+            "max": 15854738,
+            "total": 1377121141
+          },
+          "sims": {
+            "n": 552,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 88320
+          },
+          "search_ns": {
+            "n": 552,
+            "p50": 793430,
+            "p95": 10605733,
+            "max": 14869258,
+            "total": 1282012758
+          },
+          "rtt_over": 65,
+          "late_search": 63,
+          "late_server": 2,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 552,
+            "p50": 926981,
+            "p95": 11184760,
+            "max": 17769123,
+            "total": 1399641448
+          },
+          "sims": {
+            "n": 552,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 88320
+          },
+          "search_ns": {
+            "n": 552,
+            "p50": 811583,
+            "p95": 10668441,
+            "max": 16558470,
+            "total": 1301891035
+          },
+          "rtt_over": 65,
+          "late_search": 63,
+          "late_server": 2,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "different_action": 0
+      },
+      {
+        "grouped": false,
+        "servers": [
+          {
+            "peak_kib": 86444,
+            "pool": {
+              "cap_bytes": 33554432,
+              "live_bytes": 0,
+              "peak_bytes": 33521280,
+              "hits": 87596,
+              "puts": 138256,
+              "drops": 0,
+              "cap_evicts": 50270
+            }
+          },
+          {
+            "peak_kib": 64612,
+            "pool": {
+              "cap_bytes": 33554432,
+              "live_bytes": 0,
+              "peak_bytes": 33554432,
+              "hits": 137409,
+              "puts": 138256,
+              "drops": 0,
+              "cap_evicts": 82
+            }
+          }
+        ],
+        "raw": "02ecf79e0a23d1b19be183daf2c80d470814922e74e753625914965575c0dd6e",
+        "before": {
+          "rtt_ns": {
+            "n": 552,
+            "p50": 1059289,
+            "p95": 12489189,
+            "max": 21848392,
+            "total": 1629979573
+          },
+          "sims": {
+            "n": 552,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 88320
+          },
+          "search_ns": {
+            "n": 552,
+            "p50": 936017,
+            "p95": 11782353,
+            "max": 19165825,
+            "total": 1502065354
+          },
+          "rtt_over": 64,
+          "late_search": 64,
+          "late_server": 0,
+          "late_delivery": 0,
+          "misses_relative_budget": 0
+        },
+        "after": {
+          "rtt_ns": {
+            "n": 552,
+            "p50": 989238,
+            "p95": 11973482,
+            "max": 16057078,
+            "total": 1529436457
+          },
+          "sims": {
+            "n": 552,
+            "p50": 160,
+            "p95": 160,
+            "max": 160,
+            "total": 88320
+          },
+          "search_ns": {
+            "n": 552,
+            "p50": 883028,
+            "p95": 11322268,
+            "max": 15471428,
+            "total": 1427882409
+          },
+          "rtt_over": 64,
+          "late_search": 62,
+          "late_server": 1,
+          "late_delivery": 1,
+          "misses_relative_budget": 0
+        },
+        "different_action": 0
+      }
+    ]
+  }
+}
