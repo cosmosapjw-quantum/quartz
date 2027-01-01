@@ -1,0 +1,127 @@
+{
+  "base": "59456d41c1fb2ae57f7fd557f6faaf8c5bed88a0469d08a5cb823dfbe811b36b",
+  "release": "HOLD",
+  "promotion": false,
+  "nodes": [
+    {
+      "id": "A7VALUE",
+      "parents": [
+        "A6DUAL",
+        "A6CYCLE"
+      ],
+      "task": "Test exact ordering and calibration against a constant predictor on new proof families",
+      "status": "raw_value_not_accepted"
+    },
+    {
+      "id": "A7MIX",
+      "parents": [
+        "A7VALUE"
+      ],
+      "task": "Replicate entire mixed and self-only generation trajectories on equal fresh panels and seeds",
+      "status": "matched_updates_cost_not_equal"
+    },
+    {
+      "id": "A7TIME",
+      "parents": [
+        "A6FIELD"
+      ],
+      "task": "Check GUI end-to-end flagging, cancellation, adjudication and longer games with measured overhead",
+      "status": "clock_and_rules_scoped"
+    },
+    {
+      "id": "A7OPS",
+      "parents": [
+        "A6CYCLE"
+      ],
+      "task": "Exercise unclean CUDA job restart before and after evaluation registration, rotation and disk pressure",
+      "status": "bounded_restart_only"
+    },
+    {
+      "id": "A7HUMAN",
+      "parents": [
+        "A7TIME",
+        "A6RATING"
+      ],
+      "task": "Register one consented target pool and clocks, independently attest humans or keep target unknown",
+      "status": "no_human_games"
+    },
+    {
+      "id": "A7REVIEW",
+      "parents": [
+        "A7MIX",
+        "A7TIME",
+        "A7OPS",
+        "A7HUMAN"
+      ],
+      "task": "Decide long training, opponent withdrawal, stagnation and full release independently",
+      "status": "supervised_only"
+    }
+  ],
+  "binding": {
+    "docs/research/quartz-alpha7-20270101/BALANCE.json": "a3f3f576883bf1d52aea317e5870d5099d390df947648eaa21c9d2a52df2456b",
+    "docs/research/quartz-alpha7-20270101/CONFIRM.json": "283857122216e77ec8111283311522e8f0540524305a67b34fffa935e0486b5d",
+    "docs/research/quartz-alpha7-20270101/DUEL.pgn": "a5e1b6757513b21afcd51d00291cafd9d047746c833b7ed9b61ac3d50e7585ea",
+    "docs/research/quartz-alpha7-20270101/ERROR.json": "85a1edd42957893f2736cd833e0baf9295a0b0115756ff10ec5e91e625dc44ed",
+    "docs/research/quartz-alpha7-20270101/FAULTS.json": "9ab6da6acab7ba80a09060abdb1f5593e77bb5753b76c2fde553c743a9b52061",
+    "docs/research/quartz-alpha7-20270101/FAULTS.md": "4c9e85e267e16aff22c55e9334101508302a53c2940ee82cbe09b4d5ce6eaa34",
+    "docs/research/quartz-alpha7-20270101/FIXED.json": "4c697baa1d5367277fe68490ef497c10bed425cf31ebb5cd797e91b729b738ef",
+    "docs/research/quartz-alpha7-20270101/G3.json": "fc3860fbe3e8f0518a9a524601908489cb0ee4c6a09e7f1db30eac533e5b3575",
+    "docs/research/quartz-alpha7-20270101/G3.pgn": "4af676136f7e74c97c711c18e7da6179fa87a78d737324cb0f10c2341036d645",
+    "docs/research/quartz-alpha7-20270101/GPU.json": "d45596510f333d0e8ea5cd0b1f3ca37f3a76d1dbc035cb3c07b2d448cb243b6f",
+    "docs/research/quartz-alpha7-20270101/MIX_RAW.json": "fd34330bc541f44de56b25ad2d8206f88e4a5b2ef951b134a62ecfa86aecd232",
+    "docs/research/quartz-alpha7-20270101/ONE.json": "88bcaff02626146eba701171236d477f9ec2ed9eb366e2761c3bb61ad4bee643",
+    "docs/research/quartz-alpha7-20270101/ORIGINS.json": "77f97969f514b0ee2588045b9bd0ff4f9265fbda4e3a5feadaf35d38f686d772",
+    "docs/research/quartz-alpha7-20270101/PROOF.json": "867ff3c53044f57370d693d6e5c5dedb97dd5123d8389ca7c38aca7c0bfde1fe",
+    "docs/research/quartz-alpha7-20270101/RAPID.md": "aa7f51ffea62b7b5e0bb5b97998c61941ab3e1faea6fbe263e140d2479da6063",
+    "docs/research/quartz-alpha7-20270101/REGISTRATION.json": "fac82da805667cf52cf9fca59c16c81ad7dc445aa2447a8d9e110024b38f2788",
+    "docs/research/quartz-alpha7-20270101/RULES.json": "134e87c647f653482463ebec406ae1eec60f0a52e6ff0f914f26123bfbf03aed",
+    "docs/research/quartz-alpha7-20270101/SCOPED.txt": "b3c0e4e7da03253238c10e1c63c42819780a8c32e05d748f70eb915c57f00c18",
+    "docs/research/quartz-alpha7-20270101/SUITE.txt": "71b3d34650dcfa75c15adb47da38b48d9d96f0ff874f8f6ab7e78f123e949b3f",
+    "docs/research/quartz-alpha7-20270101/THREE.json": "5d4d86ec4c9abd0af7eea6ee0d1bf0742216f8b9e867877e79593914b3788736",
+    "docs/research/quartz-alpha7-20270101/TWO.json": "3cc72f71ce12f7e9801d4e5041063efa1b19d7443d7037b9d62f220a283a7efa",
+    "docs/research/quartz-alpha7-20270101/UCI.md": "b75743053976fc1a9316c189e49ce0ee7459dbdd8d34b46d74f55989ff40d08b",
+    "docs/research/quartz-alpha7-20270101/UCI_CPU.json": "e8a0b967fcd34a08ba430ae7c3d14bcb8d94c01f640e52271079662962b993a1",
+    "docs/research/quartz-alpha7-20270101/UCI_F1.json": "e4bdb25867b5868e4776b565735a7b2e501abca74378410cf58dd15c697e6cd7",
+    "docs/research/quartz-alpha7-20270101/UCI_F2.json": "15dfc13036ad41c07706eabc9f76b1b8a25f1d333176265884a77cfe5e297002",
+    "docs/research/quartz-alpha7-20270101/UCI_REPLAY.json": "d7d1d17a12ec1107c1bee88c35e1602731e1fb7dc0c722f0e5fddbc7aaec170d",
+    "docs/research/quartz-alpha7-20270101/WOLFRAM.txt": "14b5857d31d983fa37c8effb134eef767a775107b136aa767d01d5589ad30ce9",
+    "docs/research/quartz-alpha7-20270101/sources/quartz/evaluation.py.before": "7e8e2326e9b390de9fe1e80cc78ba5d0ecaec3706fb64be0c303e3fe89b08a87",
+    "docs/research/quartz-alpha7-20270101/sources/src/games/chess.rs.before": "0d12d565bb39dd66561dc3b2f61c0f6232cabe0a2423e2c423bc87b27faeb014",
+    "docs/research/quartz-alpha7-20270101/sources/src/mcts/state151.rs.before": "abbe56e42e6453463cd2debd23f99e8bfee16a73a85a438873b3112059660925",
+    "docs/research/quartz-alpha7-20270101/sources/src/mcts/state152.rs.before": "b42f852e51b9074825889190b7bbfd01d3d309b01993d5d7e99f54aaf60ae603",
+    "docs/research/quartz-alpha7-20270101/sources/src/mcts_server.rs.before": "b338e1266300d0c0403d32bf9e375a25d7e352a93c246ef94d842e8b565ae488",
+    "docs/research/quartz-alpha7-20270101/sources/tools/v13/a6_migration.py.before": "d4078b39e736a40ea6ea4bcf686c9f626a78c5743d1515a8ebb8349d38602e16",
+    "docs/research/quartz-alpha7-20270101/sources/tools/v13/a6_plan.py.before": "4c5138659bb7e8dc2921c2f97b24d78f50bc0a68e982640acbf06a0409b9f789",
+    "quartz/chess_rapid.py": "706ab5213ff773fc01aff62614f66325f9bb569ce4daf2b39b88b23d4a49e594",
+    "quartz/dead.py": "21f282036b7b07a9cc2317fb9ad4b7ff5cd7e6f569de50396ad85dcb0a5e31b4",
+    "quartz/stability.py": "c45172c18e2472d58049eeaeaf1ebdc7226364fdd937812fd9134a667c7b17b3",
+    "tests/test_v13_a7_dag.py": "ad41594df275a96bfedf6fb40a55408a725fbf50f99fd4e0d62d263fb3eaf2c6",
+    "tests/test_v13_a7_dead.py": "51f1974ee09df4257f0ac771268c3c62c11fdd46ea726c2425b1465fe1cfa351",
+    "tests/test_v13_a7_rapid.py": "d3274b92a1c95324d8b156ba006989a0716dc86f80959dd673b265e76f6c04d6",
+    "tests/test_v13_a7_recovery.py": "741f779041a084cff75333ecd31c49d6decbada64a85f0aed34bb92e5e02bf3c",
+    "tests/test_v13_a7_scale.py": "af3ce5767f5af10b52b434610a6c645411f41e3b3f19c56f77a84430957b2a39",
+    "tests/test_v13_a7_study.py": "0df5823b8924732ef4f4cfc5aed031c2712b1ddcccaf7097dc72a76f1f859a73",
+    "tests/test_v13_a7_uci.py": "dda4112a06c704fccea90bd31708cf64ce3d9b140cb828743c6f2cc9c73bd6de",
+    "tools/v13/a7.sh": "998af09538badab08d60e36f71430cb37800accfc78412073ef23899d1815709",
+    "tools/v13/a7_balance.py": "be07b2f2ae0ad497057b2153223422a6ef1308bf5d73764c8e2ac906153439a6",
+    "tools/v13/a7_clock.py": "5c916e31da71cb9b2fa5bf7f05bb1ec3c95b3c2a8eb112ba8eebbbb791419af3",
+    "tools/v13/a7_confirm.py": "53840390c2b5268db4c7f5843171b29bc63b877993b9f9510762338e66f78dfb",
+    "tools/v13/a7_cycle.py": "585edad85c45f0e7d3002e4edb88a05c529846c5e35f90c52fff6ca2b09224be",
+    "tools/v13/a7_cycle.sh": "dde26a25d04a8b26273c034e1d488efcfa7e30606566a4200ab33f64cd971da6",
+    "tools/v13/a7_env.py": "665af3ad8cb3f54d6ac48ca4b5eca64d3f85a1a9b23bb61b590d9ce04b87ec5d",
+    "tools/v13/a7_faults.py": "2af1a5571b954b26b4ebfdbdf086fec5e9e10e332f401a0d1c6332fef6738bb7",
+    "tools/v13/a7_gpu.py": "f51e6cdb62ffdcd1409a290b8073aaf71ac80c69209df288f0fc3b11c9fb0cee",
+    "tools/v13/a7_mix.py": "16c4a3a6fadf3e91659caa33963828c67bdba720b55b1317b8223dceb3752b6e",
+    "tools/v13/a7_recount.py": "ace26e159073f61bf6b2b6616966a3214a72a483e06389b18ca143eca7cd6995",
+    "tools/v13/a7_recovery.py": "6ef0fbf414a9d548714f9194d0540d0b328b42180e6458493524db8faed64c31",
+    "tools/v13/a7_registration.py": "589b8d2926bce4459392054991ef05540b5cf993804d3184f9fe3cb7efb0099e",
+    "tools/v13/a7_review.py": "a765e819c4e6a8b60c1b2d479281b80c7a3d7ef2d94e9e4ecf818760228da48d",
+    "tools/v13/a7_rules.py": "6e1e092fa3980fa1e29c21c99d1b6b6807c31f4c57daf7b974242644d0f24361",
+    "tools/v13/a7_sources.py": "748d7c6c2aaea4526879895df9acb6d7799b3ae4d00668096ebee8c9fe741e2c",
+    "tools/v13/a7_study.py": "26a980d8eabde925eb0e3b1fe112b6fbf4bd93192a33118e70452c345947478c",
+    "tools/v13/a7_uci.py": "f63bb613a66d6587dee86f433f6d923e70b44bc7c2c03144660b0daa7bba11df",
+    "tools/v13/a7_uci.sh": "3d609a8bce18adb0a021f748260e7ade7f12a5854f09583877a9ca80a69a9292",
+    "tools/v13/a7_uci_replay.py": "3d487503a6ab548279e439d9a3baccd6849d39b809b9b89e1667b416d41b7a42",
+    "tools/v13/a7_verify_witness.py": "ec017c38451108ab8b2a0812f4d7e35d53688128e72ec4594b6e54c1d917b204"
+  }
+}

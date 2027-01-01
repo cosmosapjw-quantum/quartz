@@ -4,7 +4,7 @@
 
 ## 사용법
 
-감독형 워크스테이션에서 실행기 경로를 GUI에 등록한다. 기본 모델은 A6 C2이며 기본 서버는 A6 WIRE.json에 기록된 버전이다. 변경할 때는 `QUARTZ_A7_WEIGHTS`와 `QUARTZ_A7_SHA256`, 필요하면 `QUARTZ_A7_BINARY`와 `QUARTZ_A7_BINARY_SHA256`를 각각 함께 설정한다. 새 파일 사용 시 이전 검증의 적용 범위가 달라진다. 로컬 GPU 잠금과 자원 점검은 기존 실행기를 거친다.
+감독형 워크스테이션에서 실행기 경로를 GUI에 등록한다. a7_uci.sh의 기본 모델은 A6 C2이고 서버는 A7 수정본이다. a7.sh engine은 검증한 F2와 A7 서버를 함께 고정한다. 변경할 때는 `QUARTZ_A7_WEIGHTS`와 `QUARTZ_A7_SHA256`, 필요하면 `QUARTZ_A7_BINARY`와 `QUARTZ_A7_BINARY_SHA256`를 각각 함께 설정한다. 새 파일 사용 시 이전 검증의 적용 범위가 달라진다. 로컬 GPU 잠금과 자원 점검은 기존 실행기를 거친다.
 
 ~~~bash
 tools/v13/a7_uci.sh

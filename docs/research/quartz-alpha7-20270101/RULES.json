@@ -1,0 +1,360 @@
+{
+  "a6-wall": {
+    "binary": "3383acfaf486072a3d9253414b2a6841c87ef61ca58a9b7c1a415ce918b49946",
+    "claim_draw": false,
+    "encoder_revision": 2,
+    "pgn_manifest": "d3ba6e375869bf97e39d0344247fb9b15a7b07f2a56f2eb8608c2d237629581e",
+    "records": {
+      "960": {
+        "castle": 84,
+        "ep": 0,
+        "legal_actions": 20582,
+        "states": 1128,
+        "underpromotion": 0
+      },
+      "eval": {
+        "CHECKMATE": 11,
+        "FIVEFOLD_REPETITION": 5,
+        "castle": 0,
+        "ep": 1,
+        "games": 16,
+        "legal_actions": 41413,
+        "plies": 1711,
+        "states": 1727,
+        "underpromotion": 34
+      },
+      "fixed": {
+        "CHECKMATE": 44,
+        "FIVEFOLD_REPETITION": 7,
+        "INSUFFICIENT_MATERIAL": 11,
+        "SEVENTYFIVE_MOVES": 2,
+        "castle": 0,
+        "ep": 2,
+        "games": 64,
+        "legal_actions": 249008,
+        "plies": 9655,
+        "states": 9719,
+        "underpromotion": 187
+      },
+      "opponent": {
+        "CHECKMATE": 8,
+        "castle": 1,
+        "ep": 1,
+        "games": 8,
+        "legal_actions": 8218,
+        "plies": 286,
+        "states": 294,
+        "underpromotion": 1
+      },
+      "self": {
+        "CHECKMATE": 6,
+        "FIVEFOLD_REPETITION": 1,
+        "INSUFFICIENT_MATERIAL": 1,
+        "castle": 0,
+        "ep": 0,
+        "games": 8,
+        "legal_actions": 28695,
+        "plies": 1073,
+        "states": 1081,
+        "underpromotion": 11
+      },
+      "special": {
+        "castle": 2,
+        "ep": 1,
+        "legal_actions": 5479,
+        "states": 332,
+        "underpromotion": 18
+      }
+    },
+    "reference": "chess==1.11.2",
+    "rules": "40591b9f2e2ebee9a76198d3e81d83607cdb327f9ce1793faef271e452281604",
+    "source": "960c9532e9fc3f28c508396587cf2204b1a47c1da41e64da480dc84f7430cef3"
+  },
+  "a7-wall": {
+    "binary": "3383acfaf486072a3d9253414b2a6841c87ef61ca58a9b7c1a415ce918b49946",
+    "records": {
+      "blockades_960": {
+        "can_claim_fifty": 0,
+        "can_claim_threefold": 0,
+        "castle_denied": 906,
+        "castles": 606,
+        "legal_actions": 25432,
+        "states": 2118
+      },
+      "chess": {
+        "can_claim_fifty": 0,
+        "can_claim_threefold": 0,
+        "castles": 1,
+        "legal_actions": 98274,
+        "states": 3104
+      },
+      "chess960": {
+        "can_claim_fifty": 0,
+        "can_claim_threefold": 0,
+        "castles": 9,
+        "legal_actions": 91334,
+        "states": 2999
+      },
+      "claims_and_rooks": {
+        "can_claim_fifty": 3,
+        "can_claim_threefold": 9,
+        "castles": 1,
+        "legal_actions": 443,
+        "states": 26
+      },
+      "frozen_walls": {
+        "adjudicated": 20,
+        "can_claim_fifty": 0,
+        "can_claim_threefold": 0,
+        "edges": 43840,
+        "legal_actions": 26,
+        "near_misses": 10,
+        "states": 10,
+        "vertices": 8960,
+        "walls": 10
+      },
+      "rejected": 11
+    },
+    "reference": "chess==1.11.2",
+    "source": {
+      "src/games/chess.rs": "40591b9f2e2ebee9a76198d3e81d83607cdb327f9ce1793faef271e452281604",
+      "src/mcts/state151.rs": "db4bd63ba110e5d971ca44612f0bcb581b17e6f3fa0642b0b1f7cd8348041fa4",
+      "src/mcts/state152.rs": "aea31896eb8d50c5cb896215ab5b738ced161f861fa3c6746c8803a4e0b9e7f6",
+      "src/mcts_server.rs": "e1065858f5697446d53f46b7b65fcfd15dbdb49d4c1a243702e95f89e945be41",
+      "tools/v13/a6_rules.py": "960c9532e9fc3f28c508396587cf2204b1a47c1da41e64da480dc84f7430cef3",
+      "tools/v13/a7_rules.py": "6e1e092fa3980fa1e29c21c99d1b6b6807c31f4c57daf7b974242644d0f24361"
+    }
+  },
+  "base": "47a067c53cce8f4a6b1d4ce39ac0161224f9c5ab",
+  "binary": "3383acfaf486072a3d9253414b2a6841c87ef61ca58a9b7c1a415ce918b49946",
+  "cargo": {
+    "full-wall-recheck.log": "test result: ok. 959 passed; 0 failed; 89 ignored; 0 measured; 0 filtered out; finished in 46.82s",
+    "full-wall.log": "test result: FAILED. 958 passed; 1 failed; 89 ignored; 0 measured; 0 filtered out; finished in 37.61s",
+    "red.log": "test result: FAILED. 1 passed; 6 failed; 0 ignored; 0 measured; 1040 filtered out; finished in 0.85s",
+    "wall-red.log": "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1047 filtered out; finished in 0.00s"
+  },
+  "commits": [
+    "d6807b5d61470165304ac6943dac0060d0ec81c5",
+    "c0ba6586fa02a37dc1be7490ccc31dcd5f5470c7"
+  ],
+  "evidence": {
+    "a6-wall.json": "de78742363c3ad6d76857a7873fffb108d8d5f5c83754d85a609dd04e8eb563a",
+    "a7-wall.json": "53e73a30abc935a72711f42b5817ab3ccf4bd7dface0afaafdc4b6fdfe5e3d44",
+    "build-wall.log": "eb67b640503475697c8967a3cd78fc7925a59aee3fb6e951e42a2234e7f2803c",
+    "full-wall-recheck.log": "9aea18c50af7b9e985c693ec2dd3407d0bc2a6ddb9a93e9f709f0d1c7452dfde",
+    "full-wall.log": "f4538c1f79678f00f2aca8250de274e3fbe6e37008ebf38ab14141cef3cc9e50",
+    "red.log": "c36549e7a938730844b3e11b88843cb8d675297359c5766a00ab82282d0d8765",
+    "stockfish.log": "a4678d59a7e39df3ea0c33d75efdfa690194ae426c148f7bd1ae20e4778f3516",
+    "wall-grid.json": "3bd9abb76bfa6082d7603182a275f3149e57e967b6f11f00786de6b4ca39a760",
+    "wall-grid.py": "73a073795f881a8b680262faa66033fa94d23b3cf48333e4ec2e09a77292d519",
+    "wall-red.log": "81ea2e170113052baaa9c0abc16910fffa2c998b4a4e82ee5c18c2200b801497"
+  },
+  "files": {
+    "src/games/chess.rs": "40591b9f2e2ebee9a76198d3e81d83607cdb327f9ce1793faef271e452281604",
+    "src/mcts/state151.rs": "db4bd63ba110e5d971ca44612f0bcb581b17e6f3fa0642b0b1f7cd8348041fa4",
+    "src/mcts/state152.rs": "aea31896eb8d50c5cb896215ab5b738ced161f861fa3c6746c8803a4e0b9e7f6",
+    "src/mcts_server.rs": "e1065858f5697446d53f46b7b65fcfd15dbdb49d4c1a243702e95f89e945be41",
+    "tools/v13/a6_rules.py": "960c9532e9fc3f28c508396587cf2204b1a47c1da41e64da480dc84f7430cef3",
+    "tools/v13/a7_rules.py": "6e1e092fa3980fa1e29c21c99d1b6b6807c31f4c57daf7b974242644d0f24361"
+  },
+  "scope": "FIDE 5.2.2 sufficient subset including selected frozen pawn walls. No exhaustive reachability claim for arbitrary dead positions. Draw claims are disclosed as options, not automatically taken. External legacy hash histories are trusted metadata.",
+  "stockfish": [
+    "Stockfish 16 by the Stockfish developers (see AUTHORS file)",
+    "Nodes searched: 674624",
+    "Nodes searched: 422333",
+    "Nodes searched: 2103487"
+  ],
+  "timing_failure": "TicTacToe test_v13_zero_salvage_wall_clock_block_cap got 60 blocks on first wall suite attempt under 25 ms, passed unchanged in full serial rerun.",
+  "wall-grid": {
+    "binary": "3383acfaf486072a3d9253414b2a6841c87ef61ca58a9b7c1a415ce918b49946",
+    "reference": "1.11.2",
+    "summary": {
+      "joint_states": 40320,
+      "legal_edges": 197280,
+      "roots": 2550,
+      "wall": 90
+    },
+    "walls": [
+      [
+        73,
+        1
+      ],
+      [
+        73,
+        2
+      ],
+      [
+        73,
+        3
+      ],
+      [
+        73,
+        4
+      ],
+      [
+        73,
+        5
+      ],
+      [
+        74,
+        1
+      ],
+      [
+        74,
+        2
+      ],
+      [
+        74,
+        3
+      ],
+      [
+        74,
+        4
+      ],
+      [
+        74,
+        5
+      ],
+      [
+        82,
+        1
+      ],
+      [
+        82,
+        2
+      ],
+      [
+        82,
+        3
+      ],
+      [
+        82,
+        4
+      ],
+      [
+        82,
+        5
+      ],
+      [
+        85,
+        1
+      ],
+      [
+        85,
+        2
+      ],
+      [
+        85,
+        3
+      ],
+      [
+        85,
+        4
+      ],
+      [
+        85,
+        5
+      ],
+      [
+        146,
+        1
+      ],
+      [
+        146,
+        2
+      ],
+      [
+        146,
+        3
+      ],
+      [
+        146,
+        4
+      ],
+      [
+        146,
+        5
+      ],
+      [
+        149,
+        1
+      ],
+      [
+        149,
+        2
+      ],
+      [
+        149,
+        3
+      ],
+      [
+        149,
+        4
+      ],
+      [
+        149,
+        5
+      ],
+      [
+        165,
+        1
+      ],
+      [
+        165,
+        2
+      ],
+      [
+        165,
+        3
+      ],
+      [
+        165,
+        4
+      ],
+      [
+        165,
+        5
+      ],
+      [
+        169,
+        1
+      ],
+      [
+        169,
+        2
+      ],
+      [
+        169,
+        3
+      ],
+      [
+        169,
+        4
+      ],
+      [
+        169,
+        5
+      ],
+      [
+        170,
+        1
+      ],
+      [
+        170,
+        2
+      ],
+      [
+        170,
+        3
+      ],
+      [
+        170,
+        4
+      ],
+      [
+        170,
+        5
+      ]
+    ]
+  }
+}
