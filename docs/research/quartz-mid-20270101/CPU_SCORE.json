@@ -1,0 +1,5377 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "inputs": {
+    "roots": "7a545b79ee40ebeb8d43936d27b0f549eb494ff133a6e0cb029ba4e8a4a66e7f",
+    "wall": "8bc04eabc04498780579c24279d2bbb3a68c44bd4509c1dc6079037346937a72",
+    "follow": "f938464cdc9271acce17c5fd5fdc76eea9fff5b9a4203a7a8be963f07b8c0002",
+    "routed": "61c2b88732a5bf0063a3a286af439b670ca728509d79d19448fbc9997179886c"
+  },
+  "source": "0603e4f9acc0d6b4df179fce5c09c4e3618273a6efed0acdd715a130b8f8b8f9",
+  "device": "cpu-fp32",
+  "results": {
+    "Gen2-174": {
+      "lanes": {
+        "othello6": {
+          "pairs": {
+            "n": 96,
+            "active": 96,
+            "pairs": 48,
+            "odd": 0,
+            "auto": 0,
+            "non48": 0,
+            "disagree": 0,
+            "all": {
+              "first": {
+                "n": 48,
+                "calls": 98,
+                "rows": 741,
+                "slots": 1154,
+                "sims": 9984,
+                "score": 54.5
+              },
+              "second": {
+                "n": 48,
+                "calls": 98,
+                "rows": 741,
+                "slots": 1154,
+                "sims": 9984,
+                "score": 56.0
+              },
+              "u": {
+                "n": 48,
+                "calls": 98,
+                "rows": 741,
+                "slots": 1154,
+                "sims": 9984,
+                "score": 54.5
+              },
+              "reentry": {
+                "n": 48,
+                "calls": 98,
+                "rows": 741,
+                "slots": 1154,
+                "sims": 9984,
+                "score": 54.5
+              },
+              "spread": {
+                "n": 48,
+                "calls": 98,
+                "rows": 741,
+                "slots": 1154,
+                "sims": 9984,
+                "score": 54.0
+              },
+              "swap": {
+                "n": 48,
+                "calls": 98,
+                "rows": 741,
+                "slots": 1154,
+                "sims": 9984,
+                "score": 55.0
+              }
+            },
+            "fixed": {
+              "first": {
+                "n": 48,
+                "calls": 98,
+                "rows": 741,
+                "slots": 1154,
+                "sims": 9984,
+                "score": 54.5
+              },
+              "second": {
+                "n": 48,
+                "calls": 98,
+                "rows": 741,
+                "slots": 1154,
+                "sims": 9984,
+                "score": 56.0
+              },
+              "u": {
+                "n": 48,
+                "calls": 98,
+                "rows": 741,
+                "slots": 1154,
+                "sims": 9984,
+                "score": 54.5
+              },
+              "reentry": {
+                "n": 48,
+                "calls": 98,
+                "rows": 741,
+                "slots": 1154,
+                "sims": 9984,
+                "score": 54.5
+              },
+              "spread": {
+                "n": 48,
+                "calls": 98,
+                "rows": 741,
+                "slots": 1154,
+                "sims": 9984,
+                "score": 54.0
+              },
+              "swap": {
+                "n": 48,
+                "calls": 98,
+                "rows": 741,
+                "slots": 1154,
+                "sims": 9984,
+                "score": 55.0
+              }
+            },
+            "full": {
+              "u": {
+                "calls": 98,
+                "rows": 741,
+                "slots": 1154,
+                "sims": 9984,
+                "n": 96,
+                "score": 54.5,
+                "paid": 48
+              },
+              "reentry": {
+                "calls": 98,
+                "rows": 741,
+                "slots": 1154,
+                "sims": 9984,
+                "n": 96,
+                "score": 54.5,
+                "paid": 48
+              }
+            },
+            "contrasts": {
+              "u_fair": {
+                "plus": 1,
+                "minus": 3,
+                "ties": 44,
+                "score_gain": -0.75
+              },
+              "u_middle": {
+                "plus": 2,
+                "minus": 2,
+                "ties": 44,
+                "score_gain": 0.0
+              },
+              "reentry_u": {
+                "plus": 0,
+                "minus": 0,
+                "ties": 48,
+                "score_gain": 0.0
+              }
+            }
+          },
+          "wall": [
+            {
+              "native": {
+                "n": 96,
+                "on_time": 0,
+                "score": 51.0,
+                "deadline_score": 0.0,
+                "queue_ns": 36909447364,
+                "elapsed_ns": 1155850348,
+                "delay_ns": 38065297712,
+                "sims": 944,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1130,
+                "engine_miss": 94,
+                "no_ticket": 96,
+                "rtt_in_time": 2,
+                "drain_ns": 768513461,
+                "tickets": 0
+              },
+              "pace": {
+                "n": 96,
+                "on_time": 0,
+                "score": 51.0,
+                "deadline_score": 0.0,
+                "queue_ns": 39782270278,
+                "elapsed_ns": 1210556284,
+                "delay_ns": 40992826562,
+                "sims": 192,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1130,
+                "engine_miss": 94,
+                "no_ticket": 96,
+                "rtt_in_time": 2,
+                "drain_ns": 823342228,
+                "tickets": 0
+              },
+              "U": {
+                "n": 96,
+                "on_time": 0,
+                "score": 51.0,
+                "deadline_score": 0.0,
+                "queue_ns": 45936347594,
+                "elapsed_ns": 1271095969,
+                "delay_ns": 47207443563,
+                "sims": 323,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1130,
+                "engine_miss": 94,
+                "no_ticket": 94,
+                "rtt_in_time": 2,
+                "drain_ns": 883915047,
+                "tickets": 2
+              },
+              "Uwall": {
+                "n": 96,
+                "on_time": 0,
+                "score": 51.0,
+                "deadline_score": 0.0,
+                "queue_ns": 35464224233,
+                "elapsed_ns": 1108199074,
+                "delay_ns": 36572423307,
+                "sims": 604,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1130,
+                "engine_miss": 94,
+                "no_ticket": 94,
+                "rtt_in_time": 2,
+                "drain_ns": 720843536,
+                "tickets": 2
+              },
+              "coinwall": {
+                "n": 96,
+                "on_time": 0,
+                "score": 51.0,
+                "deadline_score": 0.0,
+                "queue_ns": 31105705360,
+                "elapsed_ns": 1035422452,
+                "delay_ns": 32141127812,
+                "sims": 988,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1130,
+                "engine_miss": 94,
+                "no_ticket": 94,
+                "rtt_in_time": 2,
+                "drain_ns": 648033558,
+                "tickets": 2
+              }
+            },
+            {
+              "native": {
+                "n": 96,
+                "on_time": 0,
+                "score": 51.0,
+                "deadline_score": 0.0,
+                "queue_ns": 27021251901,
+                "elapsed_ns": 953744841,
+                "delay_ns": 27974996742,
+                "sims": 2268,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1130,
+                "engine_miss": 94,
+                "no_ticket": 96,
+                "rtt_in_time": 2,
+                "drain_ns": 566209291,
+                "tickets": 0
+              },
+              "pace": {
+                "n": 96,
+                "on_time": 0,
+                "score": 51.0,
+                "deadline_score": 0.0,
+                "queue_ns": 28144817561,
+                "elapsed_ns": 1001641361,
+                "delay_ns": 29146458922,
+                "sims": 192,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1130,
+                "engine_miss": 94,
+                "no_ticket": 96,
+                "rtt_in_time": 2,
+                "drain_ns": 614210895,
+                "tickets": 0
+              },
+              "U": {
+                "n": 96,
+                "on_time": 0,
+                "score": 51.0,
+                "deadline_score": 0.0,
+                "queue_ns": 33967420156,
+                "elapsed_ns": 1092722210,
+                "delay_ns": 35060142366,
+                "sims": 396,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1130,
+                "engine_miss": 94,
+                "no_ticket": 94,
+                "rtt_in_time": 2,
+                "drain_ns": 705303209,
+                "tickets": 2
+              },
+              "Uwall": {
+                "n": 96,
+                "on_time": 0,
+                "score": 51.0,
+                "deadline_score": 0.0,
+                "queue_ns": 30413954515,
+                "elapsed_ns": 1042483737,
+                "delay_ns": 31456438252,
+                "sims": 396,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1130,
+                "engine_miss": 94,
+                "no_ticket": 94,
+                "rtt_in_time": 2,
+                "drain_ns": 655056609,
+                "tickets": 2
+              },
+              "coinwall": {
+                "n": 96,
+                "on_time": 0,
+                "score": 51.0,
+                "deadline_score": 0.0,
+                "queue_ns": 33303977753,
+                "elapsed_ns": 1073377123,
+                "delay_ns": 34377354876,
+                "sims": 1115,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1130,
+                "engine_miss": 94,
+                "no_ticket": 94,
+                "rtt_in_time": 2,
+                "drain_ns": 686005900,
+                "tickets": 2
+              }
+            }
+          ],
+          "route": {
+            "native": {
+              "n": 96,
+              "skips": 0,
+              "score": 55.0,
+              "lost": 0,
+              "lost_score": 0.0,
+              "lost_rows": 0,
+              "elapsed_ns": 1308794741,
+              "proof_ns": 0,
+              "nodes": 0,
+              "rows": 741,
+              "calls": 98,
+              "slots": 1154
+            },
+            "all": {
+              "n": 96,
+              "skips": 0,
+              "score": 55.0,
+              "lost": 0,
+              "lost_score": 0.0,
+              "lost_rows": 0,
+              "elapsed_ns": 1305002834,
+              "proof_ns": 11453271,
+              "nodes": 33479,
+              "rows": 741,
+              "calls": 98,
+              "slots": 1154
+            },
+            "preserve": {
+              "n": 96,
+              "skips": 0,
+              "score": 55.0,
+              "lost": 0,
+              "lost_score": 0.0,
+              "lost_rows": 0,
+              "elapsed_ns": 1312421658,
+              "proof_ns": 11970606,
+              "nodes": 33479,
+              "rows": 741,
+              "calls": 98,
+              "slots": 1154
+            }
+          }
+        },
+        "othello8": {
+          "pairs": {
+            "n": 96,
+            "active": 92,
+            "pairs": 46,
+            "odd": 0,
+            "auto": 0,
+            "non48": 4,
+            "disagree": 0,
+            "all": {
+              "first": {
+                "n": 46,
+                "calls": 137,
+                "rows": 1043,
+                "slots": 1149,
+                "sims": 9568,
+                "score": 48.5
+              },
+              "second": {
+                "n": 46,
+                "calls": 137,
+                "rows": 1043,
+                "slots": 1149,
+                "sims": 9568,
+                "score": 51.5
+              },
+              "u": {
+                "n": 46,
+                "calls": 137,
+                "rows": 1043,
+                "slots": 1149,
+                "sims": 9568,
+                "score": 48.5
+              },
+              "reentry": {
+                "n": 46,
+                "calls": 137,
+                "rows": 1043,
+                "slots": 1149,
+                "sims": 9568,
+                "score": 48.5
+              },
+              "spread": {
+                "n": 46,
+                "calls": 137,
+                "rows": 1043,
+                "slots": 1149,
+                "sims": 9568,
+                "score": 48.0
+              },
+              "swap": {
+                "n": 46,
+                "calls": 137,
+                "rows": 1043,
+                "slots": 1149,
+                "sims": 9568,
+                "score": 47.0
+              }
+            },
+            "fixed": {
+              "first": {
+                "n": 46,
+                "calls": 137,
+                "rows": 1043,
+                "slots": 1149,
+                "sims": 9568,
+                "score": 48.5
+              },
+              "second": {
+                "n": 46,
+                "calls": 137,
+                "rows": 1043,
+                "slots": 1149,
+                "sims": 9568,
+                "score": 51.5
+              },
+              "u": {
+                "n": 46,
+                "calls": 137,
+                "rows": 1043,
+                "slots": 1149,
+                "sims": 9568,
+                "score": 48.5
+              },
+              "reentry": {
+                "n": 46,
+                "calls": 137,
+                "rows": 1043,
+                "slots": 1149,
+                "sims": 9568,
+                "score": 48.5
+              },
+              "spread": {
+                "n": 46,
+                "calls": 137,
+                "rows": 1043,
+                "slots": 1149,
+                "sims": 9568,
+                "score": 48.0
+              },
+              "swap": {
+                "n": 46,
+                "calls": 137,
+                "rows": 1043,
+                "slots": 1149,
+                "sims": 9568,
+                "score": 47.0
+              }
+            },
+            "full": {
+              "u": {
+                "calls": 149,
+                "rows": 1143,
+                "slots": 1249,
+                "sims": 9728,
+                "n": 96,
+                "score": 50.5,
+                "paid": 46
+              },
+              "reentry": {
+                "calls": 149,
+                "rows": 1143,
+                "slots": 1249,
+                "sims": 9728,
+                "n": 96,
+                "score": 50.5,
+                "paid": 46
+              }
+            },
+            "contrasts": {
+              "u_fair": {
+                "plus": 1,
+                "minus": 5,
+                "ties": 40,
+                "score_gain": -1.5
+              },
+              "u_middle": {
+                "plus": 2,
+                "minus": 1,
+                "ties": 43,
+                "score_gain": 1.0
+              },
+              "reentry_u": {
+                "plus": 0,
+                "minus": 0,
+                "ties": 46,
+                "score_gain": 0.0
+              }
+            }
+          },
+          "wall": [
+            {
+              "native": {
+                "n": 96,
+                "on_time": 0,
+                "score": 51.0,
+                "deadline_score": 0.0,
+                "queue_ns": 28276863730,
+                "elapsed_ns": 951159950,
+                "delay_ns": 29228023680,
+                "sims": 47725,
+                "calls": 96,
+                "rows": 507,
+                "slots": 613,
+                "engine_miss": 47,
+                "no_ticket": 96,
+                "rtt_in_time": 49,
+                "drain_ns": 563747626,
+                "tickets": 0
+              },
+              "pace": {
+                "n": 96,
+                "on_time": 0,
+                "score": 51.0,
+                "deadline_score": 0.0,
+                "queue_ns": 16365032294,
+                "elapsed_ns": 705042553,
+                "delay_ns": 17070074847,
+                "sims": 885,
+                "calls": 96,
+                "rows": 507,
+                "slots": 613,
+                "engine_miss": 47,
+                "no_ticket": 96,
+                "rtt_in_time": 49,
+                "drain_ns": 317463978,
+                "tickets": 0
+              },
+              "U": {
+                "n": 96,
+                "on_time": 0,
+                "score": 51.0,
+                "deadline_score": 0.0,
+                "queue_ns": 28736259851,
+                "elapsed_ns": 992704269,
+                "delay_ns": 29728964120,
+                "sims": 5246,
+                "calls": 96,
+                "rows": 507,
+                "slots": 613,
+                "engine_miss": 47,
+                "no_ticket": 47,
+                "rtt_in_time": 49,
+                "drain_ns": 605275374,
+                "tickets": 49
+              },
+              "Uwall": {
+                "n": 96,
+                "on_time": 0,
+                "score": 51.0,
+                "deadline_score": 0.0,
+                "queue_ns": 29149872349,
+                "elapsed_ns": 962936377,
+                "delay_ns": 30112808726,
+                "sims": 18982,
+                "calls": 96,
+                "rows": 507,
+                "slots": 613,
+                "engine_miss": 47,
+                "no_ticket": 48,
+                "rtt_in_time": 49,
+                "drain_ns": 575624008,
+                "tickets": 48
+              },
+              "coinwall": {
+                "n": 96,
+                "on_time": 0,
+                "score": 51.0,
+                "deadline_score": 0.0,
+                "queue_ns": 31009046111,
+                "elapsed_ns": 1022993224,
+                "delay_ns": 32032039335,
+                "sims": 24484,
+                "calls": 96,
+                "rows": 507,
+                "slots": 613,
+                "engine_miss": 47,
+                "no_ticket": 47,
+                "rtt_in_time": 49,
+                "drain_ns": 635615797,
+                "tickets": 49
+              }
+            },
+            {
+              "native": {
+                "n": 96,
+                "on_time": 0,
+                "score": 51.0,
+                "deadline_score": 0.0,
+                "queue_ns": 24389789187,
+                "elapsed_ns": 907347990,
+                "delay_ns": 25297137177,
+                "sims": 53567,
+                "calls": 96,
+                "rows": 507,
+                "slots": 613,
+                "engine_miss": 47,
+                "no_ticket": 96,
+                "rtt_in_time": 49,
+                "drain_ns": 519884294,
+                "tickets": 0
+              },
+              "pace": {
+                "n": 96,
+                "on_time": 1,
+                "score": 51.0,
+                "deadline_score": 1.0,
+                "queue_ns": 17444397228,
+                "elapsed_ns": 772132649,
+                "delay_ns": 18216529877,
+                "sims": 348,
+                "calls": 96,
+                "rows": 507,
+                "slots": 613,
+                "engine_miss": 48,
+                "no_ticket": 96,
+                "rtt_in_time": 49,
+                "drain_ns": 384701514,
+                "tickets": 0
+              },
+              "U": {
+                "n": 96,
+                "on_time": 1,
+                "score": 51.0,
+                "deadline_score": 1.0,
+                "queue_ns": 26949959521,
+                "elapsed_ns": 966871638,
+                "delay_ns": 27916831159,
+                "sims": 5147,
+                "calls": 96,
+                "rows": 507,
+                "slots": 613,
+                "engine_miss": 47,
+                "no_ticket": 47,
+                "rtt_in_time": 49,
+                "drain_ns": 579482436,
+                "tickets": 49
+              },
+              "Uwall": {
+                "n": 96,
+                "on_time": 1,
+                "score": 51.0,
+                "deadline_score": 1.0,
+                "queue_ns": 20931805952,
+                "elapsed_ns": 863639706,
+                "delay_ns": 21795445658,
+                "sims": 25208,
+                "calls": 96,
+                "rows": 507,
+                "slots": 613,
+                "engine_miss": 47,
+                "no_ticket": 47,
+                "rtt_in_time": 49,
+                "drain_ns": 476194614,
+                "tickets": 49
+              },
+              "coinwall": {
+                "n": 96,
+                "on_time": 0,
+                "score": 51.0,
+                "deadline_score": 0.0,
+                "queue_ns": 26106073874,
+                "elapsed_ns": 928112177,
+                "delay_ns": 27034186051,
+                "sims": 27456,
+                "calls": 96,
+                "rows": 507,
+                "slots": 613,
+                "engine_miss": 47,
+                "no_ticket": 47,
+                "rtt_in_time": 49,
+                "drain_ns": 540576799,
+                "tickets": 49
+              }
+            }
+          ],
+          "route": {
+            "native": {
+              "n": 96,
+              "skips": 0,
+              "score": 54.0,
+              "lost": 0,
+              "lost_score": 0.0,
+              "lost_rows": 0,
+              "elapsed_ns": 1869737436,
+              "proof_ns": 0,
+              "nodes": 0,
+              "rows": 1143,
+              "calls": 149,
+              "slots": 1249
+            },
+            "all": {
+              "n": 96,
+              "skips": 0,
+              "score": 54.0,
+              "lost": 0,
+              "lost_score": 0.0,
+              "lost_rows": 0,
+              "elapsed_ns": 1917136982,
+              "proof_ns": 18985739,
+              "nodes": 167281,
+              "rows": 1143,
+              "calls": 149,
+              "slots": 1249
+            },
+            "preserve": {
+              "n": 96,
+              "skips": 0,
+              "score": 54.0,
+              "lost": 0,
+              "lost_score": 0.0,
+              "lost_rows": 0,
+              "elapsed_ns": 1919076854,
+              "proof_ns": 18553193,
+              "nodes": 167281,
+              "rows": 1143,
+              "calls": 149,
+              "slots": 1249
+            }
+          }
+        },
+        "gravity_connect4": {
+          "pairs": {
+            "n": 96,
+            "active": 58,
+            "pairs": 29,
+            "odd": 0,
+            "auto": 38,
+            "non48": 38,
+            "disagree": 0,
+            "all": {
+              "first": {
+                "n": 29,
+                "calls": 58,
+                "rows": 428,
+                "slots": 696,
+                "sims": 6032,
+                "score": 22.5
+              },
+              "second": {
+                "n": 29,
+                "calls": 58,
+                "rows": 428,
+                "slots": 696,
+                "sims": 6032,
+                "score": 20.5
+              },
+              "u": {
+                "n": 29,
+                "calls": 58,
+                "rows": 428,
+                "slots": 696,
+                "sims": 6032,
+                "score": 21.5
+              },
+              "reentry": {
+                "n": 29,
+                "calls": 58,
+                "rows": 428,
+                "slots": 696,
+                "sims": 6032,
+                "score": 21.5
+              },
+              "spread": {
+                "n": 29,
+                "calls": 58,
+                "rows": 428,
+                "slots": 696,
+                "sims": 6032,
+                "score": 20.5
+              },
+              "swap": {
+                "n": 29,
+                "calls": 58,
+                "rows": 428,
+                "slots": 696,
+                "sims": 6032,
+                "score": 22.5
+              }
+            },
+            "fixed": {
+              "first": {
+                "n": 29,
+                "calls": 58,
+                "rows": 428,
+                "slots": 696,
+                "sims": 6032,
+                "score": 22.5
+              },
+              "second": {
+                "n": 29,
+                "calls": 58,
+                "rows": 428,
+                "slots": 696,
+                "sims": 6032,
+                "score": 20.5
+              },
+              "u": {
+                "n": 29,
+                "calls": 58,
+                "rows": 428,
+                "slots": 696,
+                "sims": 6032,
+                "score": 21.5
+              },
+              "reentry": {
+                "n": 29,
+                "calls": 58,
+                "rows": 428,
+                "slots": 696,
+                "sims": 6032,
+                "score": 21.5
+              },
+              "spread": {
+                "n": 29,
+                "calls": 58,
+                "rows": 428,
+                "slots": 696,
+                "sims": 6032,
+                "score": 20.5
+              },
+              "swap": {
+                "n": 29,
+                "calls": 58,
+                "rows": 428,
+                "slots": 696,
+                "sims": 6032,
+                "score": 22.5
+              }
+            },
+            "full": {
+              "u": {
+                "calls": 96,
+                "rows": 717,
+                "slots": 1152,
+                "sims": 6640,
+                "n": 96,
+                "score": 33.0,
+                "paid": 29
+              },
+              "reentry": {
+                "calls": 96,
+                "rows": 717,
+                "slots": 1152,
+                "sims": 6640,
+                "n": 96,
+                "score": 33.0,
+                "paid": 29
+              }
+            },
+            "contrasts": {
+              "u_fair": {
+                "plus": 3,
+                "minus": 3,
+                "ties": 23,
+                "score_gain": 0.0
+              },
+              "u_middle": {
+                "plus": 1,
+                "minus": 1,
+                "ties": 27,
+                "score_gain": 0.0
+              },
+              "reentry_u": {
+                "plus": 0,
+                "minus": 0,
+                "ties": 29,
+                "score_gain": 0.0
+              }
+            }
+          },
+          "wall": [
+            {
+              "native": {
+                "n": 96,
+                "on_time": 0,
+                "score": 23.5,
+                "deadline_score": 0.0,
+                "queue_ns": 29422259268,
+                "elapsed_ns": 995828452,
+                "delay_ns": 30418087720,
+                "sims": 192,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1152,
+                "engine_miss": 96,
+                "no_ticket": 96,
+                "rtt_in_time": 0,
+                "drain_ns": 608434135,
+                "tickets": 0
+              },
+              "pace": {
+                "n": 96,
+                "on_time": 0,
+                "score": 23.5,
+                "deadline_score": 0.0,
+                "queue_ns": 29433493914,
+                "elapsed_ns": 979047635,
+                "delay_ns": 30412541549,
+                "sims": 192,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1152,
+                "engine_miss": 96,
+                "no_ticket": 96,
+                "rtt_in_time": 0,
+                "drain_ns": 591623820,
+                "tickets": 0
+              },
+              "U": {
+                "n": 96,
+                "on_time": 0,
+                "score": 23.5,
+                "deadline_score": 0.0,
+                "queue_ns": 30927309079,
+                "elapsed_ns": 1026348579,
+                "delay_ns": 31953657658,
+                "sims": 192,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1152,
+                "engine_miss": 96,
+                "no_ticket": 96,
+                "rtt_in_time": 0,
+                "drain_ns": 638983460,
+                "tickets": 0
+              },
+              "Uwall": {
+                "n": 96,
+                "on_time": 0,
+                "score": 23.5,
+                "deadline_score": 0.0,
+                "queue_ns": 31909859956,
+                "elapsed_ns": 1024325470,
+                "delay_ns": 32934185426,
+                "sims": 192,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1152,
+                "engine_miss": 96,
+                "no_ticket": 96,
+                "rtt_in_time": 0,
+                "drain_ns": 636935704,
+                "tickets": 0
+              },
+              "coinwall": {
+                "n": 96,
+                "on_time": 0,
+                "score": 23.5,
+                "deadline_score": 0.0,
+                "queue_ns": 24760419867,
+                "elapsed_ns": 922296892,
+                "delay_ns": 25682716759,
+                "sims": 192,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1152,
+                "engine_miss": 96,
+                "no_ticket": 96,
+                "rtt_in_time": 0,
+                "drain_ns": 534765922,
+                "tickets": 0
+              }
+            },
+            {
+              "native": {
+                "n": 96,
+                "on_time": 0,
+                "score": 23.5,
+                "deadline_score": 0.0,
+                "queue_ns": 27055818239,
+                "elapsed_ns": 948366787,
+                "delay_ns": 28004185026,
+                "sims": 192,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1152,
+                "engine_miss": 96,
+                "no_ticket": 96,
+                "rtt_in_time": 0,
+                "drain_ns": 560879297,
+                "tickets": 0
+              },
+              "pace": {
+                "n": 96,
+                "on_time": 0,
+                "score": 23.5,
+                "deadline_score": 0.0,
+                "queue_ns": 24984666903,
+                "elapsed_ns": 930576864,
+                "delay_ns": 25915243767,
+                "sims": 192,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1152,
+                "engine_miss": 96,
+                "no_ticket": 96,
+                "rtt_in_time": 0,
+                "drain_ns": 543034674,
+                "tickets": 0
+              },
+              "U": {
+                "n": 96,
+                "on_time": 0,
+                "score": 23.5,
+                "deadline_score": 0.0,
+                "queue_ns": 28569590180,
+                "elapsed_ns": 992011581,
+                "delay_ns": 29561601761,
+                "sims": 192,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1152,
+                "engine_miss": 96,
+                "no_ticket": 96,
+                "rtt_in_time": 0,
+                "drain_ns": 604585171,
+                "tickets": 0
+              },
+              "Uwall": {
+                "n": 96,
+                "on_time": 0,
+                "score": 23.5,
+                "deadline_score": 0.0,
+                "queue_ns": 29678583020,
+                "elapsed_ns": 988348852,
+                "delay_ns": 30666931872,
+                "sims": 192,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1152,
+                "engine_miss": 96,
+                "no_ticket": 96,
+                "rtt_in_time": 0,
+                "drain_ns": 600929794,
+                "tickets": 0
+              },
+              "coinwall": {
+                "n": 96,
+                "on_time": 0,
+                "score": 23.5,
+                "deadline_score": 0.0,
+                "queue_ns": 30629822335,
+                "elapsed_ns": 1020935388,
+                "delay_ns": 31650757723,
+                "sims": 192,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1152,
+                "engine_miss": 96,
+                "no_ticket": 96,
+                "rtt_in_time": 0,
+                "drain_ns": 633527571,
+                "tickets": 0
+              }
+            }
+          ],
+          "route": {
+            "native": {
+              "n": 96,
+              "skips": 0,
+              "score": 33.0,
+              "lost": 22,
+              "lost_score": 0.0,
+              "lost_rows": 162,
+              "elapsed_ns": 1539577642,
+              "proof_ns": 0,
+              "nodes": 0,
+              "rows": 717,
+              "calls": 96,
+              "slots": 1152
+            },
+            "all": {
+              "n": 96,
+              "skips": 67,
+              "score": 33.0,
+              "lost": 22,
+              "lost_score": 0.0,
+              "lost_rows": 0,
+              "elapsed_ns": 478790570,
+              "proof_ns": 9924257,
+              "nodes": 26931,
+              "rows": 212,
+              "calls": 29,
+              "slots": 348
+            },
+            "preserve": {
+              "n": 96,
+              "skips": 45,
+              "score": 33.0,
+              "lost": 22,
+              "lost_score": 0.0,
+              "lost_rows": 162,
+              "elapsed_ns": 850203231,
+              "proof_ns": 8004668,
+              "nodes": 26931,
+              "rows": 374,
+              "calls": 51,
+              "slots": 612
+            }
+          }
+        },
+        "hex5": {
+          "pairs": {
+            "n": 96,
+            "active": 22,
+            "pairs": 11,
+            "odd": 0,
+            "auto": 9,
+            "non48": 74,
+            "disagree": 0,
+            "all": {
+              "first": {
+                "n": 11,
+                "calls": 44,
+                "rows": 286,
+                "slots": 286,
+                "sims": 2288,
+                "score": 16.0
+              },
+              "second": {
+                "n": 11,
+                "calls": 44,
+                "rows": 286,
+                "slots": 286,
+                "sims": 2288,
+                "score": 16.0
+              },
+              "u": {
+                "n": 11,
+                "calls": 44,
+                "rows": 286,
+                "slots": 286,
+                "sims": 2288,
+                "score": 16.0
+              },
+              "reentry": {
+                "n": 11,
+                "calls": 44,
+                "rows": 286,
+                "slots": 286,
+                "sims": 2288,
+                "score": 16.0
+              },
+              "spread": {
+                "n": 11,
+                "calls": 44,
+                "rows": 286,
+                "slots": 286,
+                "sims": 2288,
+                "score": 16.0
+              },
+              "swap": {
+                "n": 11,
+                "calls": 44,
+                "rows": 286,
+                "slots": 286,
+                "sims": 2288,
+                "score": 16.0
+              }
+            },
+            "fixed": {
+              "first": {
+                "n": 11,
+                "calls": 44,
+                "rows": 286,
+                "slots": 286,
+                "sims": 2288,
+                "score": 16.0
+              },
+              "second": {
+                "n": 11,
+                "calls": 44,
+                "rows": 286,
+                "slots": 286,
+                "sims": 2288,
+                "score": 16.0
+              },
+              "u": {
+                "n": 11,
+                "calls": 44,
+                "rows": 286,
+                "slots": 286,
+                "sims": 2288,
+                "score": 16.0
+              },
+              "reentry": {
+                "n": 11,
+                "calls": 44,
+                "rows": 286,
+                "slots": 286,
+                "sims": 2288,
+                "score": 16.0
+              },
+              "spread": {
+                "n": 11,
+                "calls": 44,
+                "rows": 286,
+                "slots": 286,
+                "sims": 2288,
+                "score": 16.0
+              },
+              "swap": {
+                "n": 11,
+                "calls": 44,
+                "rows": 286,
+                "slots": 286,
+                "sims": 2288,
+                "score": 16.0
+              }
+            },
+            "full": {
+              "u": {
+                "calls": 257,
+                "rows": 2027,
+                "slots": 2028,
+                "sims": 5032,
+                "n": 96,
+                "score": 49.0,
+                "paid": 11
+              },
+              "reentry": {
+                "calls": 257,
+                "rows": 2027,
+                "slots": 2028,
+                "sims": 5032,
+                "n": 96,
+                "score": 49.0,
+                "paid": 11
+              }
+            },
+            "contrasts": {
+              "u_fair": {
+                "plus": 0,
+                "minus": 0,
+                "ties": 11,
+                "score_gain": 0.0
+              },
+              "u_middle": {
+                "plus": 0,
+                "minus": 0,
+                "ties": 11,
+                "score_gain": 0.0
+              },
+              "reentry_u": {
+                "plus": 0,
+                "minus": 0,
+                "ties": 11,
+                "score_gain": 0.0
+              }
+            }
+          },
+          "wall": [
+            {
+              "native": {
+                "n": 96,
+                "on_time": 1,
+                "score": 59.0,
+                "deadline_score": 1.0,
+                "queue_ns": 9232671935,
+                "elapsed_ns": 577131210,
+                "delay_ns": 9809803145,
+                "sims": 150125,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 96,
+                "rtt_in_time": 96,
+                "drain_ns": 189579937,
+                "tickets": 0
+              },
+              "pace": {
+                "n": 96,
+                "on_time": 96,
+                "score": 56.0,
+                "deadline_score": 56.0,
+                "queue_ns": 5541697,
+                "elapsed_ns": 243122748,
+                "delay_ns": 248664445,
+                "sims": 5669,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 96,
+                "rtt_in_time": 96,
+                "drain_ns": 0,
+                "tickets": 0
+              },
+              "U": {
+                "n": 96,
+                "on_time": 96,
+                "score": 56.0,
+                "deadline_score": 56.0,
+                "queue_ns": 6508571,
+                "elapsed_ns": 257770340,
+                "delay_ns": 264278911,
+                "sims": 9136,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 9,
+                "rtt_in_time": 96,
+                "drain_ns": 0,
+                "tickets": 87
+              },
+              "Uwall": {
+                "n": 96,
+                "on_time": 7,
+                "score": 57.0,
+                "deadline_score": 7.0,
+                "queue_ns": 1719599263,
+                "elapsed_ns": 414112076,
+                "delay_ns": 2133711339,
+                "sims": 75664,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 9,
+                "rtt_in_time": 96,
+                "drain_ns": 27255507,
+                "tickets": 87
+              },
+              "coinwall": {
+                "n": 96,
+                "on_time": 13,
+                "score": 57.0,
+                "deadline_score": 10.0,
+                "queue_ns": 1337837094,
+                "elapsed_ns": 406053180,
+                "delay_ns": 1743890274,
+                "sims": 79392,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 9,
+                "rtt_in_time": 96,
+                "drain_ns": 18456473,
+                "tickets": 87
+              }
+            },
+            {
+              "native": {
+                "n": 96,
+                "on_time": 1,
+                "score": 59.0,
+                "deadline_score": 1.0,
+                "queue_ns": 9048341737,
+                "elapsed_ns": 573970525,
+                "delay_ns": 9622312262,
+                "sims": 154012,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 96,
+                "rtt_in_time": 96,
+                "drain_ns": 186405620,
+                "tickets": 0
+              },
+              "pace": {
+                "n": 96,
+                "on_time": 96,
+                "score": 54.0,
+                "deadline_score": 54.0,
+                "queue_ns": 11163490,
+                "elapsed_ns": 244618057,
+                "delay_ns": 255781547,
+                "sims": 5454,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 96,
+                "rtt_in_time": 96,
+                "drain_ns": 0,
+                "tickets": 0
+              },
+              "U": {
+                "n": 96,
+                "on_time": 96,
+                "score": 56.0,
+                "deadline_score": 56.0,
+                "queue_ns": 6803603,
+                "elapsed_ns": 262518639,
+                "delay_ns": 269322242,
+                "sims": 9248,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 9,
+                "rtt_in_time": 96,
+                "drain_ns": 0,
+                "tickets": 87
+              },
+              "Uwall": {
+                "n": 96,
+                "on_time": 2,
+                "score": 56.0,
+                "deadline_score": 1.0,
+                "queue_ns": 1529687603,
+                "elapsed_ns": 415247940,
+                "delay_ns": 1944935543,
+                "sims": 79344,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 9,
+                "rtt_in_time": 96,
+                "drain_ns": 27662721,
+                "tickets": 87
+              },
+              "coinwall": {
+                "n": 96,
+                "on_time": 3,
+                "score": 58.0,
+                "deadline_score": 2.0,
+                "queue_ns": 1817914899,
+                "elapsed_ns": 414197150,
+                "delay_ns": 2232112049,
+                "sims": 74088,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 9,
+                "rtt_in_time": 96,
+                "drain_ns": 26620344,
+                "tickets": 87
+              }
+            }
+          ],
+          "route": {
+            "native": {
+              "n": 96,
+              "skips": 0,
+              "score": 55.0,
+              "lost": 5,
+              "lost_score": 0.0,
+              "lost_rows": 124,
+              "elapsed_ns": 2209974136,
+              "proof_ns": 0,
+              "nodes": 0,
+              "rows": 2027,
+              "calls": 257,
+              "slots": 2028
+            },
+            "all": {
+              "n": 96,
+              "skips": 41,
+              "score": 56.0,
+              "lost": 5,
+              "lost_score": 0.0,
+              "lost_rows": 0,
+              "elapsed_ns": 1403528752,
+              "proof_ns": 20075866,
+              "nodes": 178548,
+              "rows": 1279,
+              "calls": 157,
+              "slots": 1279
+            },
+            "preserve": {
+              "n": 96,
+              "skips": 36,
+              "score": 56.0,
+              "lost": 5,
+              "lost_score": 0.0,
+              "lost_rows": 124,
+              "elapsed_ns": 1559339524,
+              "proof_ns": 23686397,
+              "nodes": 178548,
+              "rows": 1403,
+              "calls": 172,
+              "slots": 1404
+            }
+          }
+        },
+        "gomoku7": {
+          "pairs": {
+            "n": 96,
+            "active": 10,
+            "pairs": 5,
+            "odd": 0,
+            "auto": 7,
+            "non48": 86,
+            "disagree": 0,
+            "all": {
+              "first": {
+                "n": 5,
+                "calls": 20,
+                "rows": 130,
+                "slots": 130,
+                "sims": 1040,
+                "score": 8.0
+              },
+              "second": {
+                "n": 5,
+                "calls": 20,
+                "rows": 130,
+                "slots": 130,
+                "sims": 1040,
+                "score": 9.0
+              },
+              "u": {
+                "n": 5,
+                "calls": 20,
+                "rows": 130,
+                "slots": 130,
+                "sims": 1040,
+                "score": 9.0
+              },
+              "reentry": {
+                "n": 5,
+                "calls": 20,
+                "rows": 130,
+                "slots": 130,
+                "sims": 1040,
+                "score": 9.0
+              },
+              "spread": {
+                "n": 5,
+                "calls": 20,
+                "rows": 130,
+                "slots": 130,
+                "sims": 1040,
+                "score": 8.0
+              },
+              "swap": {
+                "n": 5,
+                "calls": 20,
+                "rows": 130,
+                "slots": 130,
+                "sims": 1040,
+                "score": 8.0
+              }
+            },
+            "fixed": {
+              "first": {
+                "n": 5,
+                "calls": 20,
+                "rows": 130,
+                "slots": 130,
+                "sims": 1040,
+                "score": 8.0
+              },
+              "second": {
+                "n": 5,
+                "calls": 20,
+                "rows": 130,
+                "slots": 130,
+                "sims": 1040,
+                "score": 9.0
+              },
+              "u": {
+                "n": 5,
+                "calls": 20,
+                "rows": 130,
+                "slots": 130,
+                "sims": 1040,
+                "score": 9.0
+              },
+              "reentry": {
+                "n": 5,
+                "calls": 20,
+                "rows": 130,
+                "slots": 130,
+                "sims": 1040,
+                "score": 9.0
+              },
+              "spread": {
+                "n": 5,
+                "calls": 20,
+                "rows": 130,
+                "slots": 130,
+                "sims": 1040,
+                "score": 8.0
+              },
+              "swap": {
+                "n": 5,
+                "calls": 20,
+                "rows": 130,
+                "slots": 130,
+                "sims": 1040,
+                "score": 8.0
+              }
+            },
+            "full": {
+              "u": {
+                "calls": 252,
+                "rows": 1927,
+                "slots": 1968,
+                "sims": 3875,
+                "n": 96,
+                "score": 26.0,
+                "paid": 5
+              },
+              "reentry": {
+                "calls": 252,
+                "rows": 1927,
+                "slots": 1968,
+                "sims": 3875,
+                "n": 96,
+                "score": 26.0,
+                "paid": 5
+              }
+            },
+            "contrasts": {
+              "u_fair": {
+                "plus": 1,
+                "minus": 0,
+                "ties": 4,
+                "score_gain": 0.5
+              },
+              "u_middle": {
+                "plus": 1,
+                "minus": 0,
+                "ties": 4,
+                "score_gain": 1.0
+              },
+              "reentry_u": {
+                "plus": 0,
+                "minus": 0,
+                "ties": 5,
+                "score_gain": 0.0
+              }
+            }
+          },
+          "wall": [
+            {
+              "native": {
+                "n": 96,
+                "on_time": 5,
+                "score": 26.0,
+                "deadline_score": 1.0,
+                "queue_ns": 5244632853,
+                "elapsed_ns": 524412020,
+                "delay_ns": 5769044873,
+                "sims": 165801,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 96,
+                "rtt_in_time": 96,
+                "drain_ns": 136895383,
+                "tickets": 0
+              },
+              "pace": {
+                "n": 96,
+                "on_time": 96,
+                "score": 20.0,
+                "deadline_score": 20.0,
+                "queue_ns": 7487953,
+                "elapsed_ns": 261650643,
+                "delay_ns": 269138596,
+                "sims": 1695,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 96,
+                "rtt_in_time": 96,
+                "drain_ns": 0,
+                "tickets": 0
+              },
+              "U": {
+                "n": 96,
+                "on_time": 96,
+                "score": 24.5,
+                "deadline_score": 24.5,
+                "queue_ns": 6713425,
+                "elapsed_ns": 259539305,
+                "delay_ns": 266252730,
+                "sims": 7713,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 26,
+                "rtt_in_time": 96,
+                "drain_ns": 0,
+                "tickets": 70
+              },
+              "Uwall": {
+                "n": 96,
+                "on_time": 49,
+                "score": 24.5,
+                "deadline_score": 15.5,
+                "queue_ns": 467055207,
+                "elapsed_ns": 381819219,
+                "delay_ns": 848874426,
+                "sims": 112399,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 26,
+                "rtt_in_time": 96,
+                "drain_ns": 10194204,
+                "tickets": 70
+              },
+              "coinwall": {
+                "n": 96,
+                "on_time": 43,
+                "score": 25.0,
+                "deadline_score": 8.0,
+                "queue_ns": 396354056,
+                "elapsed_ns": 385158341,
+                "delay_ns": 781512397,
+                "sims": 113054,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 26,
+                "rtt_in_time": 96,
+                "drain_ns": 5669693,
+                "tickets": 70
+              }
+            },
+            {
+              "native": {
+                "n": 96,
+                "on_time": 0,
+                "score": 26.0,
+                "deadline_score": 0.0,
+                "queue_ns": 7499974479,
+                "elapsed_ns": 515322420,
+                "delay_ns": 8015296899,
+                "sims": 207985,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 96,
+                "rtt_in_time": 96,
+                "drain_ns": 127748181,
+                "tickets": 0
+              },
+              "pace": {
+                "n": 96,
+                "on_time": 96,
+                "score": 21.5,
+                "deadline_score": 21.5,
+                "queue_ns": 5656181,
+                "elapsed_ns": 249271209,
+                "delay_ns": 254927390,
+                "sims": 2314,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 96,
+                "rtt_in_time": 96,
+                "drain_ns": 0,
+                "tickets": 0
+              },
+              "U": {
+                "n": 96,
+                "on_time": 96,
+                "score": 24.5,
+                "deadline_score": 24.5,
+                "queue_ns": 14410743,
+                "elapsed_ns": 270833956,
+                "delay_ns": 285244699,
+                "sims": 7713,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 26,
+                "rtt_in_time": 96,
+                "drain_ns": 0,
+                "tickets": 70
+              },
+              "Uwall": {
+                "n": 96,
+                "on_time": 2,
+                "score": 24.5,
+                "deadline_score": 0.0,
+                "queue_ns": 1049277785,
+                "elapsed_ns": 393281978,
+                "delay_ns": 1442559763,
+                "sims": 90970,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 26,
+                "rtt_in_time": 96,
+                "drain_ns": 5691908,
+                "tickets": 70
+              },
+              "coinwall": {
+                "n": 96,
+                "on_time": 3,
+                "score": 24.5,
+                "deadline_score": 0.5,
+                "queue_ns": 1028724232,
+                "elapsed_ns": 388479314,
+                "delay_ns": 1417203546,
+                "sims": 108913,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 26,
+                "rtt_in_time": 96,
+                "drain_ns": 875483,
+                "tickets": 70
+              }
+            }
+          ],
+          "route": {
+            "native": {
+              "n": 96,
+              "skips": 0,
+              "score": 26.0,
+              "lost": 56,
+              "lost_score": 0.0,
+              "lost_rows": 1359,
+              "elapsed_ns": 2889221835,
+              "proof_ns": 0,
+              "nodes": 0,
+              "rows": 1927,
+              "calls": 252,
+              "slots": 1968
+            },
+            "all": {
+              "n": 96,
+              "skips": 95,
+              "score": 27.0,
+              "lost": 56,
+              "lost_score": 0.0,
+              "lost_rows": 0,
+              "elapsed_ns": 86825834,
+              "proof_ns": 68691999,
+              "nodes": 1277808,
+              "rows": 13,
+              "calls": 2,
+              "slots": 13
+            },
+            "preserve": {
+              "n": 96,
+              "skips": 39,
+              "score": 27.0,
+              "lost": 56,
+              "lost_score": 0.0,
+              "lost_rows": 1359,
+              "elapsed_ns": 2154121079,
+              "proof_ns": 61812098,
+              "nodes": 1277808,
+              "rows": 1372,
+              "calls": 170,
+              "slots": 1413
+            }
+          }
+        }
+      },
+      "total": {
+        "all": {
+          "first": {
+            "n": 139,
+            "calls": 357,
+            "rows": 2628,
+            "slots": 3415,
+            "sims": 28912,
+            "score": 149.5
+          },
+          "second": {
+            "n": 139,
+            "calls": 357,
+            "rows": 2628,
+            "slots": 3415,
+            "sims": 28912,
+            "score": 153.0
+          },
+          "u": {
+            "n": 139,
+            "calls": 357,
+            "rows": 2628,
+            "slots": 3415,
+            "sims": 28912,
+            "score": 149.5
+          },
+          "reentry": {
+            "n": 139,
+            "calls": 357,
+            "rows": 2628,
+            "slots": 3415,
+            "sims": 28912,
+            "score": 149.5
+          },
+          "spread": {
+            "n": 139,
+            "calls": 357,
+            "rows": 2628,
+            "slots": 3415,
+            "sims": 28912,
+            "score": 146.5
+          },
+          "swap": {
+            "n": 139,
+            "calls": 357,
+            "rows": 2628,
+            "slots": 3415,
+            "sims": 28912,
+            "score": 148.5
+          }
+        },
+        "fixed": {
+          "first": {
+            "n": 139,
+            "calls": 357,
+            "rows": 2628,
+            "slots": 3415,
+            "sims": 28912,
+            "score": 149.5
+          },
+          "second": {
+            "n": 139,
+            "calls": 357,
+            "rows": 2628,
+            "slots": 3415,
+            "sims": 28912,
+            "score": 153.0
+          },
+          "u": {
+            "n": 139,
+            "calls": 357,
+            "rows": 2628,
+            "slots": 3415,
+            "sims": 28912,
+            "score": 149.5
+          },
+          "reentry": {
+            "n": 139,
+            "calls": 357,
+            "rows": 2628,
+            "slots": 3415,
+            "sims": 28912,
+            "score": 149.5
+          },
+          "spread": {
+            "n": 139,
+            "calls": 357,
+            "rows": 2628,
+            "slots": 3415,
+            "sims": 28912,
+            "score": 146.5
+          },
+          "swap": {
+            "n": 139,
+            "calls": 357,
+            "rows": 2628,
+            "slots": 3415,
+            "sims": 28912,
+            "score": 148.5
+          }
+        },
+        "full": {
+          "u": {
+            "calls": 852,
+            "rows": 6555,
+            "slots": 7551,
+            "sims": 35259,
+            "n": 480,
+            "score": 213.0,
+            "paid": 139
+          },
+          "reentry": {
+            "calls": 852,
+            "rows": 6555,
+            "slots": 7551,
+            "sims": 35259,
+            "n": 480,
+            "score": 213.0,
+            "paid": 139
+          }
+        },
+        "contrasts": {
+          "u_fair": {
+            "plus": 6,
+            "minus": 11,
+            "ties": 122,
+            "score_gain": -1.75
+          },
+          "u_middle": {
+            "plus": 6,
+            "minus": 4,
+            "ties": 129,
+            "score_gain": 2.0
+          },
+          "reentry_u": {
+            "plus": 0,
+            "minus": 0,
+            "ties": 139,
+            "score_gain": 0.0
+          }
+        },
+        "route": {
+          "native": {
+            "n": 480,
+            "skips": 0,
+            "score": 223.0,
+            "lost": 83,
+            "lost_score": 0.0,
+            "lost_rows": 1645,
+            "elapsed_ns": 9817305790,
+            "proof_ns": 0,
+            "nodes": 0,
+            "rows": 6555,
+            "calls": 852,
+            "slots": 7551
+          },
+          "all": {
+            "n": 480,
+            "skips": 203,
+            "score": 225.0,
+            "lost": 83,
+            "lost_score": 0.0,
+            "lost_rows": 0,
+            "elapsed_ns": 5191284972,
+            "proof_ns": 129131132,
+            "nodes": 1684047,
+            "rows": 3388,
+            "calls": 435,
+            "slots": 4043
+          },
+          "preserve": {
+            "n": 480,
+            "skips": 120,
+            "score": 225.0,
+            "lost": 83,
+            "lost_score": 0.0,
+            "lost_rows": 1645,
+            "elapsed_ns": 7795162346,
+            "proof_ns": 124026962,
+            "nodes": 1684047,
+            "rows": 5033,
+            "calls": 640,
+            "slots": 5832
+          }
+        },
+        "subset": {
+          "n": 397,
+          "native_rows": 4910,
+          "paid_rows": 3388,
+          "saved_on_subset": 0.309979633401222,
+          "saved_with_preservation": 0.23218916857360794,
+          "score_gain": 2.0
+        },
+        "phase0": {
+          "native": {
+            "n": 480,
+            "on_time": 6,
+            "score": 210.5,
+            "deadline_score": 2.0,
+            "queue_ns": 109085875150,
+            "elapsed_ns": 4204381980,
+            "delay_ns": 113290257130,
+            "sims": 364787,
+            "calls": 480,
+            "rows": 2133,
+            "slots": 3087,
+            "engine_miss": 237,
+            "no_ticket": 480,
+            "rtt_in_time": 243,
+            "drain_ns": 2267170542,
+            "tickets": 0
+          },
+          "pace": {
+            "n": 480,
+            "on_time": 192,
+            "score": 201.5,
+            "deadline_score": 76.0,
+            "queue_ns": 85593826136,
+            "elapsed_ns": 3399419863,
+            "delay_ns": 88993245999,
+            "sims": 8633,
+            "calls": 480,
+            "rows": 2133,
+            "slots": 3087,
+            "engine_miss": 237,
+            "no_ticket": 480,
+            "rtt_in_time": 243,
+            "drain_ns": 1732430026,
+            "tickets": 0
+          },
+          "U": {
+            "n": 480,
+            "on_time": 192,
+            "score": 206.0,
+            "deadline_score": 80.5,
+            "queue_ns": 105613138520,
+            "elapsed_ns": 3807458462,
+            "delay_ns": 109420596982,
+            "sims": 22610,
+            "calls": 480,
+            "rows": 2133,
+            "slots": 3087,
+            "engine_miss": 237,
+            "no_ticket": 272,
+            "rtt_in_time": 243,
+            "drain_ns": 2128173881,
+            "tickets": 208
+          },
+          "Uwall": {
+            "n": 480,
+            "on_time": 56,
+            "score": 207.0,
+            "deadline_score": 22.5,
+            "queue_ns": 98710611008,
+            "elapsed_ns": 3891392216,
+            "delay_ns": 102602003224,
+            "sims": 207841,
+            "calls": 480,
+            "rows": 2133,
+            "slots": 3087,
+            "engine_miss": 237,
+            "no_ticket": 273,
+            "rtt_in_time": 243,
+            "drain_ns": 1970852959,
+            "tickets": 207
+          },
+          "coinwall": {
+            "n": 480,
+            "on_time": 56,
+            "score": 207.5,
+            "deadline_score": 18.0,
+            "queue_ns": 88609362488,
+            "elapsed_ns": 3771924089,
+            "delay_ns": 92381286577,
+            "sims": 218110,
+            "calls": 480,
+            "rows": 2133,
+            "slots": 3087,
+            "engine_miss": 237,
+            "no_ticket": 272,
+            "rtt_in_time": 243,
+            "drain_ns": 1842541443,
+            "tickets": 208
+          }
+        },
+        "phase1": {
+          "native": {
+            "n": 480,
+            "on_time": 1,
+            "score": 210.5,
+            "deadline_score": 1.0,
+            "queue_ns": 95015175543,
+            "elapsed_ns": 3898752563,
+            "delay_ns": 98913928106,
+            "sims": 418024,
+            "calls": 480,
+            "rows": 2133,
+            "slots": 3087,
+            "engine_miss": 237,
+            "no_ticket": 480,
+            "rtt_in_time": 243,
+            "drain_ns": 1961126683,
+            "tickets": 0
+          },
+          "pace": {
+            "n": 480,
+            "on_time": 193,
+            "score": 201.0,
+            "deadline_score": 76.5,
+            "queue_ns": 70590701363,
+            "elapsed_ns": 3198240140,
+            "delay_ns": 73788941503,
+            "sims": 8500,
+            "calls": 480,
+            "rows": 2133,
+            "slots": 3087,
+            "engine_miss": 238,
+            "no_ticket": 480,
+            "rtt_in_time": 243,
+            "drain_ns": 1541947083,
+            "tickets": 0
+          },
+          "U": {
+            "n": 480,
+            "on_time": 193,
+            "score": 206.0,
+            "deadline_score": 81.5,
+            "queue_ns": 89508184203,
+            "elapsed_ns": 3584958024,
+            "delay_ns": 93093142227,
+            "sims": 22696,
+            "calls": 480,
+            "rows": 2133,
+            "slots": 3087,
+            "engine_miss": 237,
+            "no_ticket": 272,
+            "rtt_in_time": 243,
+            "drain_ns": 1889370816,
+            "tickets": 208
+          },
+          "Uwall": {
+            "n": 480,
+            "on_time": 5,
+            "score": 206.0,
+            "deadline_score": 2.0,
+            "queue_ns": 83603308875,
+            "elapsed_ns": 3703002213,
+            "delay_ns": 87306311088,
+            "sims": 196110,
+            "calls": 480,
+            "rows": 2133,
+            "slots": 3087,
+            "engine_miss": 237,
+            "no_ticket": 272,
+            "rtt_in_time": 243,
+            "drain_ns": 1765535646,
+            "tickets": 208
+          },
+          "coinwall": {
+            "n": 480,
+            "on_time": 6,
+            "score": 208.0,
+            "deadline_score": 2.5,
+            "queue_ns": 92886513093,
+            "elapsed_ns": 3825101152,
+            "delay_ns": 96711614245,
+            "sims": 211764,
+            "calls": 480,
+            "rows": 2133,
+            "slots": 3087,
+            "engine_miss": 237,
+            "no_ticket": 272,
+            "rtt_in_time": 243,
+            "drain_ns": 1887606097,
+            "tickets": 208
+          }
+        },
+        "coverage": {
+          "active": 278,
+          "pairs": 139,
+          "odd": 0,
+          "auto": 54,
+          "non48": 202,
+          "disagree": 0
+        }
+      },
+      "outside": {
+        "all": {
+          "first": {
+            "n": 45,
+            "calls": 122,
+            "rows": 844,
+            "slots": 1112,
+            "sims": 9360,
+            "score": 46.5
+          },
+          "second": {
+            "n": 45,
+            "calls": 122,
+            "rows": 844,
+            "slots": 1112,
+            "sims": 9360,
+            "score": 45.5
+          },
+          "u": {
+            "n": 45,
+            "calls": 122,
+            "rows": 844,
+            "slots": 1112,
+            "sims": 9360,
+            "score": 46.5
+          },
+          "reentry": {
+            "n": 45,
+            "calls": 122,
+            "rows": 844,
+            "slots": 1112,
+            "sims": 9360,
+            "score": 46.5
+          },
+          "spread": {
+            "n": 45,
+            "calls": 122,
+            "rows": 844,
+            "slots": 1112,
+            "sims": 9360,
+            "score": 44.5
+          },
+          "swap": {
+            "n": 45,
+            "calls": 122,
+            "rows": 844,
+            "slots": 1112,
+            "sims": 9360,
+            "score": 46.5
+          }
+        },
+        "fixed": {
+          "first": {
+            "n": 45,
+            "calls": 122,
+            "rows": 844,
+            "slots": 1112,
+            "sims": 9360,
+            "score": 46.5
+          },
+          "second": {
+            "n": 45,
+            "calls": 122,
+            "rows": 844,
+            "slots": 1112,
+            "sims": 9360,
+            "score": 45.5
+          },
+          "u": {
+            "n": 45,
+            "calls": 122,
+            "rows": 844,
+            "slots": 1112,
+            "sims": 9360,
+            "score": 46.5
+          },
+          "reentry": {
+            "n": 45,
+            "calls": 122,
+            "rows": 844,
+            "slots": 1112,
+            "sims": 9360,
+            "score": 46.5
+          },
+          "spread": {
+            "n": 45,
+            "calls": 122,
+            "rows": 844,
+            "slots": 1112,
+            "sims": 9360,
+            "score": 44.5
+          },
+          "swap": {
+            "n": 45,
+            "calls": 122,
+            "rows": 844,
+            "slots": 1112,
+            "sims": 9360,
+            "score": 46.5
+          }
+        },
+        "full": {
+          "u": {
+            "calls": 605,
+            "rows": 4671,
+            "slots": 5148,
+            "sims": 15547,
+            "n": 288,
+            "score": 108.0,
+            "paid": 45
+          },
+          "reentry": {
+            "calls": 605,
+            "rows": 4671,
+            "slots": 5148,
+            "sims": 15547,
+            "n": 288,
+            "score": 108.0,
+            "paid": 45
+          }
+        },
+        "contrasts": {
+          "u_fair": {
+            "plus": 4,
+            "minus": 3,
+            "ties": 38,
+            "score_gain": 0.5
+          },
+          "u_middle": {
+            "plus": 2,
+            "minus": 1,
+            "ties": 42,
+            "score_gain": 1.0
+          },
+          "reentry_u": {
+            "plus": 0,
+            "minus": 0,
+            "ties": 45,
+            "score_gain": 0.0
+          }
+        },
+        "route": {
+          "native": {
+            "n": 288,
+            "skips": 0,
+            "score": 114.0,
+            "lost": 83,
+            "lost_score": 0.0,
+            "lost_rows": 1645,
+            "elapsed_ns": 6638773613,
+            "proof_ns": 0,
+            "nodes": 0,
+            "rows": 4671,
+            "calls": 605,
+            "slots": 5148
+          },
+          "all": {
+            "n": 288,
+            "skips": 203,
+            "score": 116.0,
+            "lost": 83,
+            "lost_score": 0.0,
+            "lost_rows": 0,
+            "elapsed_ns": 1969145156,
+            "proof_ns": 98692122,
+            "nodes": 1483287,
+            "rows": 1504,
+            "calls": 188,
+            "slots": 1640
+          },
+          "preserve": {
+            "n": 288,
+            "skips": 120,
+            "score": 116.0,
+            "lost": 83,
+            "lost_score": 0.0,
+            "lost_rows": 1645,
+            "elapsed_ns": 4563663834,
+            "proof_ns": 93503163,
+            "nodes": 1483287,
+            "rows": 3149,
+            "calls": 393,
+            "slots": 3429
+          }
+        },
+        "subset": {
+          "n": 205,
+          "native_rows": 3026,
+          "paid_rows": 1504,
+          "saved_on_subset": 0.5029742233972241,
+          "saved_with_preservation": 0.3258402911582102,
+          "score_gain": 2.0
+        },
+        "phase0": {
+          "native": {
+            "n": 288,
+            "on_time": 6,
+            "score": 108.5,
+            "deadline_score": 2.0,
+            "queue_ns": 43899564056,
+            "elapsed_ns": 2097371682,
+            "delay_ns": 45996935738,
+            "sims": 316118,
+            "calls": 288,
+            "rows": 909,
+            "slots": 1344,
+            "engine_miss": 96,
+            "no_ticket": 288,
+            "rtt_in_time": 192,
+            "drain_ns": 934909455,
+            "tickets": 0
+          },
+          "pace": {
+            "n": 288,
+            "on_time": 192,
+            "score": 99.5,
+            "deadline_score": 76.0,
+            "queue_ns": 29446523564,
+            "elapsed_ns": 1483821026,
+            "delay_ns": 30930344590,
+            "sims": 7556,
+            "calls": 288,
+            "rows": 909,
+            "slots": 1344,
+            "engine_miss": 96,
+            "no_ticket": 288,
+            "rtt_in_time": 192,
+            "drain_ns": 591623820,
+            "tickets": 0
+          },
+          "U": {
+            "n": 288,
+            "on_time": 192,
+            "score": 104.0,
+            "deadline_score": 80.5,
+            "queue_ns": 30940531075,
+            "elapsed_ns": 1543658224,
+            "delay_ns": 32484189299,
+            "sims": 17041,
+            "calls": 288,
+            "rows": 909,
+            "slots": 1344,
+            "engine_miss": 96,
+            "no_ticket": 131,
+            "rtt_in_time": 192,
+            "drain_ns": 638983460,
+            "tickets": 157
+          },
+          "Uwall": {
+            "n": 288,
+            "on_time": 56,
+            "score": 105.0,
+            "deadline_score": 22.5,
+            "queue_ns": 34096514426,
+            "elapsed_ns": 1820256765,
+            "delay_ns": 35916771191,
+            "sims": 188255,
+            "calls": 288,
+            "rows": 909,
+            "slots": 1344,
+            "engine_miss": 96,
+            "no_ticket": 131,
+            "rtt_in_time": 192,
+            "drain_ns": 674385415,
+            "tickets": 157
+          },
+          "coinwall": {
+            "n": 288,
+            "on_time": 56,
+            "score": 105.5,
+            "deadline_score": 18.0,
+            "queue_ns": 26494611017,
+            "elapsed_ns": 1713508413,
+            "delay_ns": 28208119430,
+            "sims": 192638,
+            "calls": 288,
+            "rows": 909,
+            "slots": 1344,
+            "engine_miss": 96,
+            "no_ticket": 131,
+            "rtt_in_time": 192,
+            "drain_ns": 558892088,
+            "tickets": 157
+          }
+        },
+        "phase1": {
+          "native": {
+            "n": 288,
+            "on_time": 1,
+            "score": 108.5,
+            "deadline_score": 1.0,
+            "queue_ns": 43604134455,
+            "elapsed_ns": 2037659732,
+            "delay_ns": 45641794187,
+            "sims": 362189,
+            "calls": 288,
+            "rows": 909,
+            "slots": 1344,
+            "engine_miss": 96,
+            "no_ticket": 288,
+            "rtt_in_time": 192,
+            "drain_ns": 875033098,
+            "tickets": 0
+          },
+          "pace": {
+            "n": 288,
+            "on_time": 192,
+            "score": 99.0,
+            "deadline_score": 75.5,
+            "queue_ns": 25001486574,
+            "elapsed_ns": 1424466130,
+            "delay_ns": 26425952704,
+            "sims": 7960,
+            "calls": 288,
+            "rows": 909,
+            "slots": 1344,
+            "engine_miss": 96,
+            "no_ticket": 288,
+            "rtt_in_time": 192,
+            "drain_ns": 543034674,
+            "tickets": 0
+          },
+          "U": {
+            "n": 288,
+            "on_time": 192,
+            "score": 104.0,
+            "deadline_score": 80.5,
+            "queue_ns": 28590804526,
+            "elapsed_ns": 1525364176,
+            "delay_ns": 30116168702,
+            "sims": 17153,
+            "calls": 288,
+            "rows": 909,
+            "slots": 1344,
+            "engine_miss": 96,
+            "no_ticket": 131,
+            "rtt_in_time": 192,
+            "drain_ns": 604585171,
+            "tickets": 157
+          },
+          "Uwall": {
+            "n": 288,
+            "on_time": 4,
+            "score": 104.0,
+            "deadline_score": 1.0,
+            "queue_ns": 32257548408,
+            "elapsed_ns": 1796878770,
+            "delay_ns": 34054427178,
+            "sims": 170506,
+            "calls": 288,
+            "rows": 909,
+            "slots": 1344,
+            "engine_miss": 96,
+            "no_ticket": 131,
+            "rtt_in_time": 192,
+            "drain_ns": 634284423,
+            "tickets": 157
+          },
+          "coinwall": {
+            "n": 288,
+            "on_time": 6,
+            "score": 106.0,
+            "deadline_score": 2.5,
+            "queue_ns": 33476461466,
+            "elapsed_ns": 1823611852,
+            "delay_ns": 35300073318,
+            "sims": 183193,
+            "calls": 288,
+            "rows": 909,
+            "slots": 1344,
+            "engine_miss": 96,
+            "no_ticket": 131,
+            "rtt_in_time": 192,
+            "drain_ns": 661023398,
+            "tickets": 157
+          }
+        },
+        "coverage": {
+          "active": 90,
+          "pairs": 45,
+          "odd": 0,
+          "auto": 54,
+          "non48": 198,
+          "disagree": 0
+        }
+      }
+    },
+    "Combo171": {
+      "lanes": {
+        "othello6": {
+          "pairs": {
+            "n": 96,
+            "active": 95,
+            "pairs": 47,
+            "odd": 1,
+            "auto": 0,
+            "non48": 1,
+            "disagree": 0,
+            "all": {
+              "first": {
+                "n": 47,
+                "calls": 95,
+                "rows": 719,
+                "slots": 1129,
+                "sims": 9776,
+                "score": 47.5
+              },
+              "second": {
+                "n": 47,
+                "calls": 95,
+                "rows": 719,
+                "slots": 1129,
+                "sims": 9776,
+                "score": 45.0
+              },
+              "u": {
+                "n": 47,
+                "calls": 95,
+                "rows": 719,
+                "slots": 1129,
+                "sims": 9776,
+                "score": 47.5
+              },
+              "reentry": {
+                "n": 47,
+                "calls": 95,
+                "rows": 719,
+                "slots": 1129,
+                "sims": 9776,
+                "score": 47.5
+              },
+              "spread": {
+                "n": 47,
+                "calls": 95,
+                "rows": 719,
+                "slots": 1129,
+                "sims": 9776,
+                "score": 44.5
+              },
+              "swap": {
+                "n": 47,
+                "calls": 95,
+                "rows": 719,
+                "slots": 1129,
+                "sims": 9776,
+                "score": 49.0
+              }
+            },
+            "fixed": {
+              "first": {
+                "n": 47,
+                "calls": 95,
+                "rows": 719,
+                "slots": 1129,
+                "sims": 9776,
+                "score": 47.5
+              },
+              "second": {
+                "n": 47,
+                "calls": 95,
+                "rows": 719,
+                "slots": 1129,
+                "sims": 9776,
+                "score": 45.0
+              },
+              "u": {
+                "n": 47,
+                "calls": 95,
+                "rows": 719,
+                "slots": 1129,
+                "sims": 9776,
+                "score": 47.5
+              },
+              "reentry": {
+                "n": 47,
+                "calls": 95,
+                "rows": 719,
+                "slots": 1129,
+                "sims": 9776,
+                "score": 47.5
+              },
+              "spread": {
+                "n": 47,
+                "calls": 95,
+                "rows": 719,
+                "slots": 1129,
+                "sims": 9776,
+                "score": 44.5
+              },
+              "swap": {
+                "n": 47,
+                "calls": 95,
+                "rows": 719,
+                "slots": 1129,
+                "sims": 9776,
+                "score": 49.0
+              }
+            },
+            "full": {
+              "u": {
+                "calls": 99,
+                "rows": 753,
+                "slots": 1166,
+                "sims": 9976,
+                "n": 96,
+                "score": 49.5,
+                "paid": 48
+              },
+              "reentry": {
+                "calls": 99,
+                "rows": 753,
+                "slots": 1166,
+                "sims": 9976,
+                "n": 96,
+                "score": 49.5,
+                "paid": 48
+              }
+            },
+            "contrasts": {
+              "u_fair": {
+                "plus": 5,
+                "minus": 3,
+                "ties": 39,
+                "score_gain": 1.25
+              },
+              "u_middle": {
+                "plus": 7,
+                "minus": 5,
+                "ties": 35,
+                "score_gain": 0.75
+              },
+              "reentry_u": {
+                "plus": 0,
+                "minus": 0,
+                "ties": 47,
+                "score_gain": 0.0
+              }
+            }
+          },
+          "wall": [
+            {
+              "native": {
+                "n": 96,
+                "on_time": 0,
+                "score": 41.5,
+                "deadline_score": 0.0,
+                "queue_ns": 27942443611,
+                "elapsed_ns": 971475531,
+                "delay_ns": 28913919142,
+                "sims": 2092,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1130,
+                "engine_miss": 94,
+                "no_ticket": 96,
+                "rtt_in_time": 2,
+                "drain_ns": 583982274,
+                "tickets": 0
+              },
+              "pace": {
+                "n": 96,
+                "on_time": 0,
+                "score": 41.5,
+                "deadline_score": 0.0,
+                "queue_ns": 20459723084,
+                "elapsed_ns": 816654979,
+                "delay_ns": 21276378063,
+                "sims": 221,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1130,
+                "engine_miss": 94,
+                "no_ticket": 96,
+                "rtt_in_time": 2,
+                "drain_ns": 429054979,
+                "tickets": 0
+              },
+              "U": {
+                "n": 96,
+                "on_time": 0,
+                "score": 41.5,
+                "deadline_score": 0.0,
+                "queue_ns": 29195118332,
+                "elapsed_ns": 992417113,
+                "delay_ns": 30187535445,
+                "sims": 396,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1130,
+                "engine_miss": 94,
+                "no_ticket": 94,
+                "rtt_in_time": 2,
+                "drain_ns": 604833552,
+                "tickets": 2
+              },
+              "Uwall": {
+                "n": 96,
+                "on_time": 0,
+                "score": 41.5,
+                "deadline_score": 0.0,
+                "queue_ns": 22374816551,
+                "elapsed_ns": 853208328,
+                "delay_ns": 23228024879,
+                "sims": 1084,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1130,
+                "engine_miss": 94,
+                "no_ticket": 94,
+                "rtt_in_time": 2,
+                "drain_ns": 465655748,
+                "tickets": 2
+              },
+              "coinwall": {
+                "n": 96,
+                "on_time": 0,
+                "score": 41.5,
+                "deadline_score": 0.0,
+                "queue_ns": 29179271749,
+                "elapsed_ns": 995931304,
+                "delay_ns": 30175203053,
+                "sims": 1244,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1130,
+                "engine_miss": 94,
+                "no_ticket": 94,
+                "rtt_in_time": 2,
+                "drain_ns": 608349120,
+                "tickets": 2
+              }
+            },
+            {
+              "native": {
+                "n": 96,
+                "on_time": 0,
+                "score": 41.5,
+                "deadline_score": 0.0,
+                "queue_ns": 30231506643,
+                "elapsed_ns": 987020230,
+                "delay_ns": 31218526873,
+                "sims": 1402,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1130,
+                "engine_miss": 94,
+                "no_ticket": 96,
+                "rtt_in_time": 2,
+                "drain_ns": 599654432,
+                "tickets": 0
+              },
+              "pace": {
+                "n": 96,
+                "on_time": 0,
+                "score": 41.5,
+                "deadline_score": 0.0,
+                "queue_ns": 22396509946,
+                "elapsed_ns": 851537044,
+                "delay_ns": 23248046990,
+                "sims": 206,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1130,
+                "engine_miss": 94,
+                "no_ticket": 96,
+                "rtt_in_time": 2,
+                "drain_ns": 464007663,
+                "tickets": 0
+              },
+              "U": {
+                "n": 96,
+                "on_time": 0,
+                "score": 41.5,
+                "deadline_score": 0.0,
+                "queue_ns": 32165198505,
+                "elapsed_ns": 1049709329,
+                "delay_ns": 33214907834,
+                "sims": 396,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1130,
+                "engine_miss": 94,
+                "no_ticket": 94,
+                "rtt_in_time": 2,
+                "drain_ns": 662148168,
+                "tickets": 2
+              },
+              "Uwall": {
+                "n": 96,
+                "on_time": 0,
+                "score": 41.5,
+                "deadline_score": 0.0,
+                "queue_ns": 23257171160,
+                "elapsed_ns": 858398762,
+                "delay_ns": 24115569922,
+                "sims": 908,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1130,
+                "engine_miss": 94,
+                "no_ticket": 94,
+                "rtt_in_time": 2,
+                "drain_ns": 470852464,
+                "tickets": 2
+              },
+              "coinwall": {
+                "n": 96,
+                "on_time": 0,
+                "score": 41.5,
+                "deadline_score": 0.0,
+                "queue_ns": 39823194105,
+                "elapsed_ns": 1228155313,
+                "delay_ns": 41051349418,
+                "sims": 908,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1130,
+                "engine_miss": 94,
+                "no_ticket": 94,
+                "rtt_in_time": 2,
+                "drain_ns": 840885713,
+                "tickets": 2
+              }
+            }
+          ],
+          "route": {
+            "native": {
+              "n": 96,
+              "skips": 0,
+              "score": 51.0,
+              "lost": 0,
+              "lost_score": 0.0,
+              "lost_rows": 0,
+              "elapsed_ns": 1374004613,
+              "proof_ns": 0,
+              "nodes": 0,
+              "rows": 753,
+              "calls": 99,
+              "slots": 1166
+            },
+            "all": {
+              "n": 96,
+              "skips": 0,
+              "score": 51.0,
+              "lost": 0,
+              "lost_score": 0.0,
+              "lost_rows": 0,
+              "elapsed_ns": 1386267289,
+              "proof_ns": 9939367,
+              "nodes": 33479,
+              "rows": 753,
+              "calls": 99,
+              "slots": 1166
+            },
+            "preserve": {
+              "n": 96,
+              "skips": 0,
+              "score": 51.0,
+              "lost": 0,
+              "lost_score": 0.0,
+              "lost_rows": 0,
+              "elapsed_ns": 1383248432,
+              "proof_ns": 10378844,
+              "nodes": 33479,
+              "rows": 753,
+              "calls": 99,
+              "slots": 1166
+            }
+          }
+        },
+        "othello8": {
+          "pairs": {
+            "n": 96,
+            "active": 80,
+            "pairs": 40,
+            "odd": 0,
+            "auto": 0,
+            "non48": 16,
+            "disagree": 0,
+            "all": {
+              "first": {
+                "n": 40,
+                "calls": 113,
+                "rows": 887,
+                "slots": 993,
+                "sims": 8320,
+                "score": 29.0
+              },
+              "second": {
+                "n": 40,
+                "calls": 113,
+                "rows": 887,
+                "slots": 993,
+                "sims": 8320,
+                "score": 31.0
+              },
+              "u": {
+                "n": 40,
+                "calls": 113,
+                "rows": 887,
+                "slots": 993,
+                "sims": 8320,
+                "score": 29.0
+              },
+              "reentry": {
+                "n": 40,
+                "calls": 113,
+                "rows": 887,
+                "slots": 993,
+                "sims": 8320,
+                "score": 29.0
+              },
+              "spread": {
+                "n": 40,
+                "calls": 113,
+                "rows": 887,
+                "slots": 993,
+                "sims": 8320,
+                "score": 28.0
+              },
+              "swap": {
+                "n": 40,
+                "calls": 113,
+                "rows": 887,
+                "slots": 993,
+                "sims": 8320,
+                "score": 30.5
+              }
+            },
+            "fixed": {
+              "first": {
+                "n": 40,
+                "calls": 113,
+                "rows": 887,
+                "slots": 993,
+                "sims": 8320,
+                "score": 29.0
+              },
+              "second": {
+                "n": 40,
+                "calls": 113,
+                "rows": 887,
+                "slots": 993,
+                "sims": 8320,
+                "score": 31.0
+              },
+              "u": {
+                "n": 40,
+                "calls": 113,
+                "rows": 887,
+                "slots": 993,
+                "sims": 8320,
+                "score": 29.0
+              },
+              "reentry": {
+                "n": 40,
+                "calls": 113,
+                "rows": 887,
+                "slots": 993,
+                "sims": 8320,
+                "score": 29.0
+              },
+              "spread": {
+                "n": 40,
+                "calls": 113,
+                "rows": 887,
+                "slots": 993,
+                "sims": 8320,
+                "score": 28.0
+              },
+              "swap": {
+                "n": 40,
+                "calls": 113,
+                "rows": 887,
+                "slots": 993,
+                "sims": 8320,
+                "score": 30.5
+              }
+            },
+            "full": {
+              "u": {
+                "calls": 161,
+                "rows": 1287,
+                "slots": 1393,
+                "sims": 8960,
+                "n": 96,
+                "score": 39.5,
+                "paid": 40
+              },
+              "reentry": {
+                "calls": 161,
+                "rows": 1287,
+                "slots": 1393,
+                "sims": 8960,
+                "n": 96,
+                "score": 39.5,
+                "paid": 40
+              }
+            },
+            "contrasts": {
+              "u_fair": {
+                "plus": 4,
+                "minus": 5,
+                "ties": 31,
+                "score_gain": -1.0
+              },
+              "u_middle": {
+                "plus": 5,
+                "minus": 3,
+                "ties": 32,
+                "score_gain": -0.25
+              },
+              "reentry_u": {
+                "plus": 0,
+                "minus": 0,
+                "ties": 40,
+                "score_gain": 0.0
+              }
+            }
+          },
+          "wall": [
+            {
+              "native": {
+                "n": 96,
+                "on_time": 0,
+                "score": 43.5,
+                "deadline_score": 0.0,
+                "queue_ns": 39033346481,
+                "elapsed_ns": 1201223902,
+                "delay_ns": 40234570383,
+                "sims": 31608,
+                "calls": 96,
+                "rows": 507,
+                "slots": 613,
+                "engine_miss": 47,
+                "no_ticket": 96,
+                "rtt_in_time": 49,
+                "drain_ns": 813897796,
+                "tickets": 0
+              },
+              "pace": {
+                "n": 96,
+                "on_time": 0,
+                "score": 43.5,
+                "deadline_score": 0.0,
+                "queue_ns": 31152243671,
+                "elapsed_ns": 999825340,
+                "delay_ns": 32152069011,
+                "sims": 212,
+                "calls": 96,
+                "rows": 507,
+                "slots": 613,
+                "engine_miss": 51,
+                "no_ticket": 96,
+                "rtt_in_time": 49,
+                "drain_ns": 612412587,
+                "tickets": 0
+              },
+              "U": {
+                "n": 96,
+                "on_time": 0,
+                "score": 43.5,
+                "deadline_score": 0.0,
+                "queue_ns": 29639798749,
+                "elapsed_ns": 997344202,
+                "delay_ns": 30637142951,
+                "sims": 5246,
+                "calls": 96,
+                "rows": 507,
+                "slots": 613,
+                "engine_miss": 47,
+                "no_ticket": 47,
+                "rtt_in_time": 49,
+                "drain_ns": 609906163,
+                "tickets": 49
+              },
+              "Uwall": {
+                "n": 96,
+                "on_time": 0,
+                "score": 43.5,
+                "deadline_score": 0.0,
+                "queue_ns": 30211078564,
+                "elapsed_ns": 998816760,
+                "delay_ns": 31209895324,
+                "sims": 24299,
+                "calls": 96,
+                "rows": 507,
+                "slots": 613,
+                "engine_miss": 47,
+                "no_ticket": 47,
+                "rtt_in_time": 49,
+                "drain_ns": 611344132,
+                "tickets": 49
+              },
+              "coinwall": {
+                "n": 96,
+                "on_time": 0,
+                "score": 43.5,
+                "deadline_score": 0.0,
+                "queue_ns": 34488721110,
+                "elapsed_ns": 1109475736,
+                "delay_ns": 35598196846,
+                "sims": 21481,
+                "calls": 96,
+                "rows": 507,
+                "slots": 613,
+                "engine_miss": 47,
+                "no_ticket": 47,
+                "rtt_in_time": 49,
+                "drain_ns": 722052135,
+                "tickets": 49
+              }
+            },
+            {
+              "native": {
+                "n": 96,
+                "on_time": 1,
+                "score": 43.5,
+                "deadline_score": 1.0,
+                "queue_ns": 29930482726,
+                "elapsed_ns": 1031119723,
+                "delay_ns": 30961602449,
+                "sims": 52317,
+                "calls": 96,
+                "rows": 507,
+                "slots": 613,
+                "engine_miss": 47,
+                "no_ticket": 96,
+                "rtt_in_time": 49,
+                "drain_ns": 643597200,
+                "tickets": 0
+              },
+              "pace": {
+                "n": 96,
+                "on_time": 1,
+                "score": 43.5,
+                "deadline_score": 1.0,
+                "queue_ns": 27850400476,
+                "elapsed_ns": 937836365,
+                "delay_ns": 28788236841,
+                "sims": 288,
+                "calls": 96,
+                "rows": 507,
+                "slots": 613,
+                "engine_miss": 53,
+                "no_ticket": 96,
+                "rtt_in_time": 49,
+                "drain_ns": 550389525,
+                "tickets": 0
+              },
+              "U": {
+                "n": 96,
+                "on_time": 1,
+                "score": 43.5,
+                "deadline_score": 1.0,
+                "queue_ns": 26273821441,
+                "elapsed_ns": 955906993,
+                "delay_ns": 27229728434,
+                "sims": 5246,
+                "calls": 96,
+                "rows": 507,
+                "slots": 613,
+                "engine_miss": 47,
+                "no_ticket": 47,
+                "rtt_in_time": 49,
+                "drain_ns": 568416982,
+                "tickets": 49
+              },
+              "Uwall": {
+                "n": 96,
+                "on_time": 1,
+                "score": 43.5,
+                "deadline_score": 1.0,
+                "queue_ns": 26319705733,
+                "elapsed_ns": 956901305,
+                "delay_ns": 27276607038,
+                "sims": 27373,
+                "calls": 96,
+                "rows": 507,
+                "slots": 613,
+                "engine_miss": 47,
+                "no_ticket": 47,
+                "rtt_in_time": 49,
+                "drain_ns": 569380939,
+                "tickets": 49
+              },
+              "coinwall": {
+                "n": 96,
+                "on_time": 1,
+                "score": 43.5,
+                "deadline_score": 1.0,
+                "queue_ns": 28000846309,
+                "elapsed_ns": 983246062,
+                "delay_ns": 28984092371,
+                "sims": 26204,
+                "calls": 96,
+                "rows": 507,
+                "slots": 613,
+                "engine_miss": 47,
+                "no_ticket": 47,
+                "rtt_in_time": 49,
+                "drain_ns": 595717052,
+                "tickets": 49
+              }
+            }
+          ],
+          "route": {
+            "native": {
+              "n": 96,
+              "skips": 0,
+              "score": 39.0,
+              "lost": 0,
+              "lost_score": 0.0,
+              "lost_rows": 0,
+              "elapsed_ns": 2352164785,
+              "proof_ns": 0,
+              "nodes": 0,
+              "rows": 1287,
+              "calls": 161,
+              "slots": 1393
+            },
+            "all": {
+              "n": 96,
+              "skips": 0,
+              "score": 39.0,
+              "lost": 0,
+              "lost_score": 0.0,
+              "lost_rows": 0,
+              "elapsed_ns": 2392003491,
+              "proof_ns": 28719977,
+              "nodes": 167281,
+              "rows": 1287,
+              "calls": 161,
+              "slots": 1393
+            },
+            "preserve": {
+              "n": 96,
+              "skips": 0,
+              "score": 39.0,
+              "lost": 0,
+              "lost_score": 0.0,
+              "lost_rows": 0,
+              "elapsed_ns": 2405763131,
+              "proof_ns": 27472692,
+              "nodes": 167281,
+              "rows": 1287,
+              "calls": 161,
+              "slots": 1393
+            }
+          }
+        },
+        "gravity_connect4": {
+          "pairs": {
+            "n": 96,
+            "active": 58,
+            "pairs": 29,
+            "odd": 0,
+            "auto": 38,
+            "non48": 38,
+            "disagree": 1,
+            "all": {
+              "first": {
+                "n": 29,
+                "calls": 58,
+                "rows": 428,
+                "slots": 696,
+                "sims": 6032,
+                "score": 21.0
+              },
+              "second": {
+                "n": 29,
+                "calls": 58,
+                "rows": 428,
+                "slots": 696,
+                "sims": 6032,
+                "score": 23.5
+              },
+              "u": {
+                "n": 29,
+                "calls": 58,
+                "rows": 428,
+                "slots": 696,
+                "sims": 6032,
+                "score": 22.0
+              },
+              "reentry": {
+                "n": 29,
+                "calls": 58,
+                "rows": 428,
+                "slots": 696,
+                "sims": 6032,
+                "score": 22.0
+              },
+              "spread": {
+                "n": 29,
+                "calls": 58,
+                "rows": 428,
+                "slots": 696,
+                "sims": 6032,
+                "score": 21.5
+              },
+              "swap": {
+                "n": 29,
+                "calls": 58,
+                "rows": 428,
+                "slots": 696,
+                "sims": 6032,
+                "score": 21.0
+              }
+            },
+            "fixed": {
+              "first": {
+                "n": 29,
+                "calls": 58,
+                "rows": 428,
+                "slots": 696,
+                "sims": 6032,
+                "score": 21.0
+              },
+              "second": {
+                "n": 29,
+                "calls": 58,
+                "rows": 428,
+                "slots": 696,
+                "sims": 6032,
+                "score": 23.5
+              },
+              "u": {
+                "n": 29,
+                "calls": 58,
+                "rows": 428,
+                "slots": 696,
+                "sims": 6032,
+                "score": 22.0
+              },
+              "reentry": {
+                "n": 29,
+                "calls": 58,
+                "rows": 428,
+                "slots": 696,
+                "sims": 6032,
+                "score": 22.0
+              },
+              "spread": {
+                "n": 29,
+                "calls": 58,
+                "rows": 428,
+                "slots": 696,
+                "sims": 6032,
+                "score": 21.5
+              },
+              "swap": {
+                "n": 29,
+                "calls": 58,
+                "rows": 428,
+                "slots": 696,
+                "sims": 6032,
+                "score": 21.0
+              }
+            },
+            "full": {
+              "u": {
+                "calls": 96,
+                "rows": 717,
+                "slots": 1152,
+                "sims": 6640,
+                "n": 96,
+                "score": 34.0,
+                "paid": 29
+              },
+              "reentry": {
+                "calls": 96,
+                "rows": 717,
+                "slots": 1152,
+                "sims": 6640,
+                "n": 96,
+                "score": 34.0,
+                "paid": 29
+              }
+            },
+            "contrasts": {
+              "u_fair": {
+                "plus": 1,
+                "minus": 2,
+                "ties": 26,
+                "score_gain": -0.25
+              },
+              "u_middle": {
+                "plus": 1,
+                "minus": 1,
+                "ties": 27,
+                "score_gain": 0.75
+              },
+              "reentry_u": {
+                "plus": 0,
+                "minus": 0,
+                "ties": 29,
+                "score_gain": 0.0
+              }
+            }
+          },
+          "wall": [
+            {
+              "native": {
+                "n": 96,
+                "on_time": 0,
+                "score": 19.5,
+                "deadline_score": 0.0,
+                "queue_ns": 30840151300,
+                "elapsed_ns": 1070174887,
+                "delay_ns": 31910326187,
+                "sims": 192,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1152,
+                "engine_miss": 96,
+                "no_ticket": 96,
+                "rtt_in_time": 0,
+                "drain_ns": 682831051,
+                "tickets": 0
+              },
+              "pace": {
+                "n": 96,
+                "on_time": 0,
+                "score": 19.5,
+                "deadline_score": 0.0,
+                "queue_ns": 38744304001,
+                "elapsed_ns": 1166183652,
+                "delay_ns": 39910487653,
+                "sims": 192,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1152,
+                "engine_miss": 96,
+                "no_ticket": 96,
+                "rtt_in_time": 0,
+                "drain_ns": 778735112,
+                "tickets": 0
+              },
+              "U": {
+                "n": 96,
+                "on_time": 0,
+                "score": 19.5,
+                "deadline_score": 0.0,
+                "queue_ns": 33426837728,
+                "elapsed_ns": 1116703922,
+                "delay_ns": 34543541650,
+                "sims": 192,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1152,
+                "engine_miss": 96,
+                "no_ticket": 96,
+                "rtt_in_time": 0,
+                "drain_ns": 729336737,
+                "tickets": 0
+              },
+              "Uwall": {
+                "n": 96,
+                "on_time": 0,
+                "score": 19.5,
+                "deadline_score": 0.0,
+                "queue_ns": 34695707762,
+                "elapsed_ns": 1165089661,
+                "delay_ns": 35860797423,
+                "sims": 192,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1152,
+                "engine_miss": 96,
+                "no_ticket": 96,
+                "rtt_in_time": 0,
+                "drain_ns": 777854318,
+                "tickets": 0
+              },
+              "coinwall": {
+                "n": 96,
+                "on_time": 0,
+                "score": 19.5,
+                "deadline_score": 0.0,
+                "queue_ns": 44197207578,
+                "elapsed_ns": 1331205187,
+                "delay_ns": 45528412765,
+                "sims": 192,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1152,
+                "engine_miss": 96,
+                "no_ticket": 96,
+                "rtt_in_time": 0,
+                "drain_ns": 943998602,
+                "tickets": 0
+              }
+            },
+            {
+              "native": {
+                "n": 96,
+                "on_time": 0,
+                "score": 19.5,
+                "deadline_score": 0.0,
+                "queue_ns": 28777241549,
+                "elapsed_ns": 996598350,
+                "delay_ns": 29773839899,
+                "sims": 192,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1152,
+                "engine_miss": 96,
+                "no_ticket": 96,
+                "rtt_in_time": 0,
+                "drain_ns": 609158648,
+                "tickets": 0
+              },
+              "pace": {
+                "n": 96,
+                "on_time": 0,
+                "score": 19.5,
+                "deadline_score": 0.0,
+                "queue_ns": 40448551742,
+                "elapsed_ns": 1199511964,
+                "delay_ns": 41648063706,
+                "sims": 192,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1152,
+                "engine_miss": 96,
+                "no_ticket": 96,
+                "rtt_in_time": 0,
+                "drain_ns": 812093635,
+                "tickets": 0
+              },
+              "U": {
+                "n": 96,
+                "on_time": 0,
+                "score": 19.5,
+                "deadline_score": 0.0,
+                "queue_ns": 33896260095,
+                "elapsed_ns": 1087090273,
+                "delay_ns": 34983350368,
+                "sims": 192,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1152,
+                "engine_miss": 96,
+                "no_ticket": 96,
+                "rtt_in_time": 0,
+                "drain_ns": 699707394,
+                "tickets": 0
+              },
+              "Uwall": {
+                "n": 96,
+                "on_time": 0,
+                "score": 19.5,
+                "deadline_score": 0.0,
+                "queue_ns": 33877942828,
+                "elapsed_ns": 1083107589,
+                "delay_ns": 34961050417,
+                "sims": 192,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1152,
+                "engine_miss": 96,
+                "no_ticket": 96,
+                "rtt_in_time": 0,
+                "drain_ns": 695765107,
+                "tickets": 0
+              },
+              "coinwall": {
+                "n": 96,
+                "on_time": 0,
+                "score": 19.5,
+                "deadline_score": 0.0,
+                "queue_ns": 40230927849,
+                "elapsed_ns": 1256974776,
+                "delay_ns": 41487902625,
+                "sims": 192,
+                "calls": 96,
+                "rows": 717,
+                "slots": 1152,
+                "engine_miss": 96,
+                "no_ticket": 96,
+                "rtt_in_time": 0,
+                "drain_ns": 869637348,
+                "tickets": 0
+              }
+            }
+          ],
+          "route": {
+            "native": {
+              "n": 96,
+              "skips": 0,
+              "score": 34.5,
+              "lost": 22,
+              "lost_score": 0.0,
+              "lost_rows": 162,
+              "elapsed_ns": 1520119715,
+              "proof_ns": 0,
+              "nodes": 0,
+              "rows": 717,
+              "calls": 96,
+              "slots": 1152
+            },
+            "all": {
+              "n": 96,
+              "skips": 67,
+              "score": 34.5,
+              "lost": 22,
+              "lost_score": 0.0,
+              "lost_rows": 0,
+              "elapsed_ns": 475332684,
+              "proof_ns": 8644502,
+              "nodes": 26931,
+              "rows": 212,
+              "calls": 29,
+              "slots": 348
+            },
+            "preserve": {
+              "n": 96,
+              "skips": 45,
+              "score": 34.5,
+              "lost": 22,
+              "lost_score": 0.0,
+              "lost_rows": 162,
+              "elapsed_ns": 804772513,
+              "proof_ns": 6580292,
+              "nodes": 26931,
+              "rows": 374,
+              "calls": 51,
+              "slots": 612
+            }
+          }
+        },
+        "hex5": {
+          "pairs": {
+            "n": 96,
+            "active": 23,
+            "pairs": 11,
+            "odd": 1,
+            "auto": 9,
+            "non48": 73,
+            "disagree": 0,
+            "all": {
+              "first": {
+                "n": 11,
+                "calls": 44,
+                "rows": 286,
+                "slots": 286,
+                "sims": 2288,
+                "score": 14.0
+              },
+              "second": {
+                "n": 11,
+                "calls": 44,
+                "rows": 286,
+                "slots": 286,
+                "sims": 2288,
+                "score": 14.0
+              },
+              "u": {
+                "n": 11,
+                "calls": 44,
+                "rows": 286,
+                "slots": 286,
+                "sims": 2288,
+                "score": 14.0
+              },
+              "reentry": {
+                "n": 11,
+                "calls": 44,
+                "rows": 286,
+                "slots": 286,
+                "sims": 2288,
+                "score": 14.0
+              },
+              "spread": {
+                "n": 11,
+                "calls": 44,
+                "rows": 286,
+                "slots": 286,
+                "sims": 2288,
+                "score": 14.0
+              },
+              "swap": {
+                "n": 11,
+                "calls": 44,
+                "rows": 286,
+                "slots": 286,
+                "sims": 2288,
+                "score": 14.0
+              }
+            },
+            "fixed": {
+              "first": {
+                "n": 11,
+                "calls": 44,
+                "rows": 286,
+                "slots": 286,
+                "sims": 2288,
+                "score": 14.0
+              },
+              "second": {
+                "n": 11,
+                "calls": 44,
+                "rows": 286,
+                "slots": 286,
+                "sims": 2288,
+                "score": 14.0
+              },
+              "u": {
+                "n": 11,
+                "calls": 44,
+                "rows": 286,
+                "slots": 286,
+                "sims": 2288,
+                "score": 14.0
+              },
+              "reentry": {
+                "n": 11,
+                "calls": 44,
+                "rows": 286,
+                "slots": 286,
+                "sims": 2288,
+                "score": 14.0
+              },
+              "spread": {
+                "n": 11,
+                "calls": 44,
+                "rows": 286,
+                "slots": 286,
+                "sims": 2288,
+                "score": 14.0
+              },
+              "swap": {
+                "n": 11,
+                "calls": 44,
+                "rows": 286,
+                "slots": 286,
+                "sims": 2288,
+                "score": 14.0
+              }
+            },
+            "full": {
+              "u": {
+                "calls": 256,
+                "rows": 2015,
+                "slots": 2016,
+                "sims": 5040,
+                "n": 96,
+                "score": 47.0,
+                "paid": 11
+              },
+              "reentry": {
+                "calls": 256,
+                "rows": 2015,
+                "slots": 2016,
+                "sims": 5040,
+                "n": 96,
+                "score": 47.0,
+                "paid": 11
+              }
+            },
+            "contrasts": {
+              "u_fair": {
+                "plus": 0,
+                "minus": 0,
+                "ties": 11,
+                "score_gain": 0.0
+              },
+              "u_middle": {
+                "plus": 0,
+                "minus": 0,
+                "ties": 11,
+                "score_gain": 0.0
+              },
+              "reentry_u": {
+                "plus": 0,
+                "minus": 0,
+                "ties": 11,
+                "score_gain": 0.0
+              }
+            }
+          },
+          "wall": [
+            {
+              "native": {
+                "n": 96,
+                "on_time": 1,
+                "score": 52.0,
+                "deadline_score": 1.0,
+                "queue_ns": 9803296738,
+                "elapsed_ns": 586413400,
+                "delay_ns": 10389710138,
+                "sims": 109034,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 96,
+                "rtt_in_time": 96,
+                "drain_ns": 198852757,
+                "tickets": 0
+              },
+              "pace": {
+                "n": 96,
+                "on_time": 96,
+                "score": 48.0,
+                "deadline_score": 48.0,
+                "queue_ns": 6764352,
+                "elapsed_ns": 267190247,
+                "delay_ns": 273954599,
+                "sims": 192,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 96,
+                "rtt_in_time": 96,
+                "drain_ns": 0,
+                "tickets": 0
+              },
+              "U": {
+                "n": 96,
+                "on_time": 96,
+                "score": 47.0,
+                "deadline_score": 47.0,
+                "queue_ns": 10611717,
+                "elapsed_ns": 283455421,
+                "delay_ns": 294067138,
+                "sims": 9136,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 9,
+                "rtt_in_time": 96,
+                "drain_ns": 0,
+                "tickets": 87
+              },
+              "Uwall": {
+                "n": 96,
+                "on_time": 5,
+                "score": 52.0,
+                "deadline_score": 4.0,
+                "queue_ns": 1555695871,
+                "elapsed_ns": 410737311,
+                "delay_ns": 1966433182,
+                "sims": 80320,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 9,
+                "rtt_in_time": 96,
+                "drain_ns": 23139486,
+                "tickets": 87
+              },
+              "coinwall": {
+                "n": 96,
+                "on_time": 5,
+                "score": 52.0,
+                "deadline_score": 5.0,
+                "queue_ns": 2767611859,
+                "elapsed_ns": 443462844,
+                "delay_ns": 3211074703,
+                "sims": 54033,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 9,
+                "rtt_in_time": 96,
+                "drain_ns": 56052128,
+                "tickets": 87
+              }
+            },
+            {
+              "native": {
+                "n": 96,
+                "on_time": 1,
+                "score": 56.0,
+                "deadline_score": 1.0,
+                "queue_ns": 9069438477,
+                "elapsed_ns": 574614735,
+                "delay_ns": 9644053212,
+                "sims": 149228,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 96,
+                "rtt_in_time": 96,
+                "drain_ns": 187047105,
+                "tickets": 0
+              },
+              "pace": {
+                "n": 96,
+                "on_time": 96,
+                "score": 44.0,
+                "deadline_score": 44.0,
+                "queue_ns": 5623765,
+                "elapsed_ns": 245383210,
+                "delay_ns": 251006975,
+                "sims": 3201,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 96,
+                "rtt_in_time": 96,
+                "drain_ns": 0,
+                "tickets": 0
+              },
+              "U": {
+                "n": 96,
+                "on_time": 96,
+                "score": 50.0,
+                "deadline_score": 50.0,
+                "queue_ns": 7018754,
+                "elapsed_ns": 268614249,
+                "delay_ns": 275633003,
+                "sims": 9248,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 9,
+                "rtt_in_time": 96,
+                "drain_ns": 0,
+                "tickets": 87
+              },
+              "Uwall": {
+                "n": 96,
+                "on_time": 9,
+                "score": 52.0,
+                "deadline_score": 7.0,
+                "queue_ns": 1445048583,
+                "elapsed_ns": 414414616,
+                "delay_ns": 1859463199,
+                "sims": 78286,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 9,
+                "rtt_in_time": 96,
+                "drain_ns": 26961915,
+                "tickets": 87
+              },
+              "coinwall": {
+                "n": 96,
+                "on_time": 5,
+                "score": 54.0,
+                "deadline_score": 4.0,
+                "queue_ns": 1593527108,
+                "elapsed_ns": 413219687,
+                "delay_ns": 2006746795,
+                "sims": 71728,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 9,
+                "rtt_in_time": 96,
+                "drain_ns": 25632849,
+                "tickets": 87
+              }
+            }
+          ],
+          "route": {
+            "native": {
+              "n": 96,
+              "skips": 0,
+              "score": 53.0,
+              "lost": 5,
+              "lost_score": 0.0,
+              "lost_rows": 124,
+              "elapsed_ns": 2040522084,
+              "proof_ns": 0,
+              "nodes": 0,
+              "rows": 2015,
+              "calls": 256,
+              "slots": 2016
+            },
+            "all": {
+              "n": 96,
+              "skips": 41,
+              "score": 55.0,
+              "lost": 5,
+              "lost_score": 0.0,
+              "lost_rows": 0,
+              "elapsed_ns": 1269669230,
+              "proof_ns": 21020035,
+              "nodes": 178548,
+              "rows": 1219,
+              "calls": 152,
+              "slots": 1219
+            },
+            "preserve": {
+              "n": 96,
+              "skips": 36,
+              "score": 55.0,
+              "lost": 5,
+              "lost_score": 0.0,
+              "lost_rows": 124,
+              "elapsed_ns": 1380907508,
+              "proof_ns": 19540002,
+              "nodes": 178548,
+              "rows": 1343,
+              "calls": 167,
+              "slots": 1344
+            }
+          }
+        },
+        "gomoku7": {
+          "pairs": {
+            "n": 96,
+            "active": 6,
+            "pairs": 3,
+            "odd": 0,
+            "auto": 2,
+            "non48": 90,
+            "disagree": 0,
+            "all": {
+              "first": {
+                "n": 3,
+                "calls": 12,
+                "rows": 78,
+                "slots": 78,
+                "sims": 624,
+                "score": 2.0
+              },
+              "second": {
+                "n": 3,
+                "calls": 12,
+                "rows": 78,
+                "slots": 78,
+                "sims": 624,
+                "score": 2.0
+              },
+              "u": {
+                "n": 3,
+                "calls": 12,
+                "rows": 78,
+                "slots": 78,
+                "sims": 624,
+                "score": 2.0
+              },
+              "reentry": {
+                "n": 3,
+                "calls": 12,
+                "rows": 78,
+                "slots": 78,
+                "sims": 624,
+                "score": 2.0
+              },
+              "spread": {
+                "n": 3,
+                "calls": 12,
+                "rows": 78,
+                "slots": 78,
+                "sims": 624,
+                "score": 2.0
+              },
+              "swap": {
+                "n": 3,
+                "calls": 12,
+                "rows": 78,
+                "slots": 78,
+                "sims": 624,
+                "score": 2.0
+              }
+            },
+            "fixed": {
+              "first": {
+                "n": 3,
+                "calls": 12,
+                "rows": 78,
+                "slots": 78,
+                "sims": 624,
+                "score": 2.0
+              },
+              "second": {
+                "n": 3,
+                "calls": 12,
+                "rows": 78,
+                "slots": 78,
+                "sims": 624,
+                "score": 2.0
+              },
+              "u": {
+                "n": 3,
+                "calls": 12,
+                "rows": 78,
+                "slots": 78,
+                "sims": 624,
+                "score": 2.0
+              },
+              "reentry": {
+                "n": 3,
+                "calls": 12,
+                "rows": 78,
+                "slots": 78,
+                "sims": 624,
+                "score": 2.0
+              },
+              "spread": {
+                "n": 3,
+                "calls": 12,
+                "rows": 78,
+                "slots": 78,
+                "sims": 624,
+                "score": 2.0
+              },
+              "swap": {
+                "n": 3,
+                "calls": 12,
+                "rows": 78,
+                "slots": 78,
+                "sims": 624,
+                "score": 2.0
+              }
+            },
+            "full": {
+              "u": {
+                "calls": 256,
+                "rows": 2008,
+                "slots": 2016,
+                "sims": 3624,
+                "n": 96,
+                "score": 18.5,
+                "paid": 3
+              },
+              "reentry": {
+                "calls": 256,
+                "rows": 2008,
+                "slots": 2016,
+                "sims": 3624,
+                "n": 96,
+                "score": 18.5,
+                "paid": 3
+              }
+            },
+            "contrasts": {
+              "u_fair": {
+                "plus": 0,
+                "minus": 0,
+                "ties": 3,
+                "score_gain": 0.0
+              },
+              "u_middle": {
+                "plus": 0,
+                "minus": 0,
+                "ties": 3,
+                "score_gain": 0.0
+              },
+              "reentry_u": {
+                "plus": 0,
+                "minus": 0,
+                "ties": 3,
+                "score_gain": 0.0
+              }
+            }
+          },
+          "wall": [
+            {
+              "native": {
+                "n": 96,
+                "on_time": 5,
+                "score": 23.5,
+                "deadline_score": 1.0,
+                "queue_ns": 5485294186,
+                "elapsed_ns": 517642186,
+                "delay_ns": 6002936372,
+                "sims": 207125,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 96,
+                "rtt_in_time": 96,
+                "drain_ns": 130894852,
+                "tickets": 0
+              },
+              "pace": {
+                "n": 96,
+                "on_time": 96,
+                "score": 15.5,
+                "deadline_score": 15.5,
+                "queue_ns": 6085031,
+                "elapsed_ns": 253112114,
+                "delay_ns": 259197145,
+                "sims": 664,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 96,
+                "rtt_in_time": 96,
+                "drain_ns": 0,
+                "tickets": 0
+              },
+              "U": {
+                "n": 96,
+                "on_time": 96,
+                "score": 19.5,
+                "deadline_score": 19.5,
+                "queue_ns": 6466558,
+                "elapsed_ns": 274472186,
+                "delay_ns": 280938744,
+                "sims": 7720,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 26,
+                "rtt_in_time": 96,
+                "drain_ns": 0,
+                "tickets": 70
+              },
+              "Uwall": {
+                "n": 96,
+                "on_time": 43,
+                "score": 21.5,
+                "deadline_score": 9.5,
+                "queue_ns": 503567196,
+                "elapsed_ns": 394577546,
+                "delay_ns": 898144742,
+                "sims": 108008,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 26,
+                "rtt_in_time": 96,
+                "drain_ns": 13120049,
+                "tickets": 70
+              },
+              "coinwall": {
+                "n": 96,
+                "on_time": 25,
+                "score": 20.5,
+                "deadline_score": 5.0,
+                "queue_ns": 1046690261,
+                "elapsed_ns": 406100403,
+                "delay_ns": 1452790664,
+                "sims": 91553,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 26,
+                "rtt_in_time": 96,
+                "drain_ns": 26784737,
+                "tickets": 70
+              }
+            },
+            {
+              "native": {
+                "n": 96,
+                "on_time": 0,
+                "score": 23.5,
+                "deadline_score": 0.0,
+                "queue_ns": 8221994573,
+                "elapsed_ns": 533185809,
+                "delay_ns": 8755180382,
+                "sims": 154626,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 96,
+                "rtt_in_time": 96,
+                "drain_ns": 145673560,
+                "tickets": 0
+              },
+              "pace": {
+                "n": 96,
+                "on_time": 96,
+                "score": 9.0,
+                "deadline_score": 9.0,
+                "queue_ns": 6942515,
+                "elapsed_ns": 292165987,
+                "delay_ns": 299108502,
+                "sims": 234,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 1,
+                "no_ticket": 96,
+                "rtt_in_time": 96,
+                "drain_ns": 0,
+                "tickets": 0
+              },
+              "U": {
+                "n": 96,
+                "on_time": 96,
+                "score": 18.5,
+                "deadline_score": 18.5,
+                "queue_ns": 32217575,
+                "elapsed_ns": 349698987,
+                "delay_ns": 381916562,
+                "sims": 7720,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 26,
+                "rtt_in_time": 96,
+                "drain_ns": 0,
+                "tickets": 70
+              },
+              "Uwall": {
+                "n": 96,
+                "on_time": 2,
+                "score": 19.5,
+                "deadline_score": 0.0,
+                "queue_ns": 3507569249,
+                "elapsed_ns": 441295018,
+                "delay_ns": 3948864267,
+                "sims": 57129,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 26,
+                "rtt_in_time": 96,
+                "drain_ns": 53862447,
+                "tickets": 70
+              },
+              "coinwall": {
+                "n": 96,
+                "on_time": 0,
+                "score": 20.5,
+                "deadline_score": 0.0,
+                "queue_ns": 3812720493,
+                "elapsed_ns": 445170814,
+                "delay_ns": 4257891307,
+                "sims": 61773,
+                "calls": 96,
+                "rows": 96,
+                "slots": 96,
+                "engine_miss": 0,
+                "no_ticket": 26,
+                "rtt_in_time": 96,
+                "drain_ns": 57716418,
+                "tickets": 70
+              }
+            }
+          ],
+          "route": {
+            "native": {
+              "n": 96,
+              "skips": 0,
+              "score": 20.5,
+              "lost": 56,
+              "lost_score": 0.0,
+              "lost_rows": 1368,
+              "elapsed_ns": 2914079819,
+              "proof_ns": 0,
+              "nodes": 0,
+              "rows": 2008,
+              "calls": 256,
+              "slots": 2016
+            },
+            "all": {
+              "n": 96,
+              "skips": 95,
+              "score": 25.5,
+              "lost": 56,
+              "lost_score": 0.0,
+              "lost_rows": 0,
+              "elapsed_ns": 99948059,
+              "proof_ns": 63476945,
+              "nodes": 1277808,
+              "rows": 25,
+              "calls": 3,
+              "slots": 25
+            },
+            "preserve": {
+              "n": 96,
+              "skips": 39,
+              "score": 25.5,
+              "lost": 56,
+              "lost_score": 0.0,
+              "lost_rows": 1368,
+              "elapsed_ns": 2103493867,
+              "proof_ns": 56872825,
+              "nodes": 1277808,
+              "rows": 1393,
+              "calls": 169,
+              "slots": 1401
+            }
+          }
+        }
+      },
+      "total": {
+        "all": {
+          "first": {
+            "n": 130,
+            "calls": 322,
+            "rows": 2398,
+            "slots": 3182,
+            "sims": 27040,
+            "score": 113.5
+          },
+          "second": {
+            "n": 130,
+            "calls": 322,
+            "rows": 2398,
+            "slots": 3182,
+            "sims": 27040,
+            "score": 115.5
+          },
+          "u": {
+            "n": 130,
+            "calls": 322,
+            "rows": 2398,
+            "slots": 3182,
+            "sims": 27040,
+            "score": 114.5
+          },
+          "reentry": {
+            "n": 130,
+            "calls": 322,
+            "rows": 2398,
+            "slots": 3182,
+            "sims": 27040,
+            "score": 114.5
+          },
+          "spread": {
+            "n": 130,
+            "calls": 322,
+            "rows": 2398,
+            "slots": 3182,
+            "sims": 27040,
+            "score": 110.0
+          },
+          "swap": {
+            "n": 130,
+            "calls": 322,
+            "rows": 2398,
+            "slots": 3182,
+            "sims": 27040,
+            "score": 116.5
+          }
+        },
+        "fixed": {
+          "first": {
+            "n": 130,
+            "calls": 322,
+            "rows": 2398,
+            "slots": 3182,
+            "sims": 27040,
+            "score": 113.5
+          },
+          "second": {
+            "n": 130,
+            "calls": 322,
+            "rows": 2398,
+            "slots": 3182,
+            "sims": 27040,
+            "score": 115.5
+          },
+          "u": {
+            "n": 130,
+            "calls": 322,
+            "rows": 2398,
+            "slots": 3182,
+            "sims": 27040,
+            "score": 114.5
+          },
+          "reentry": {
+            "n": 130,
+            "calls": 322,
+            "rows": 2398,
+            "slots": 3182,
+            "sims": 27040,
+            "score": 114.5
+          },
+          "spread": {
+            "n": 130,
+            "calls": 322,
+            "rows": 2398,
+            "slots": 3182,
+            "sims": 27040,
+            "score": 110.0
+          },
+          "swap": {
+            "n": 130,
+            "calls": 322,
+            "rows": 2398,
+            "slots": 3182,
+            "sims": 27040,
+            "score": 116.5
+          }
+        },
+        "full": {
+          "u": {
+            "calls": 868,
+            "rows": 6780,
+            "slots": 7743,
+            "sims": 34240,
+            "n": 480,
+            "score": 188.5,
+            "paid": 131
+          },
+          "reentry": {
+            "calls": 868,
+            "rows": 6780,
+            "slots": 7743,
+            "sims": 34240,
+            "n": 480,
+            "score": 188.5,
+            "paid": 131
+          }
+        },
+        "contrasts": {
+          "u_fair": {
+            "plus": 10,
+            "minus": 10,
+            "ties": 110,
+            "score_gain": 0.0
+          },
+          "u_middle": {
+            "plus": 13,
+            "minus": 9,
+            "ties": 108,
+            "score_gain": 1.25
+          },
+          "reentry_u": {
+            "plus": 0,
+            "minus": 0,
+            "ties": 130,
+            "score_gain": 0.0
+          }
+        },
+        "route": {
+          "native": {
+            "n": 480,
+            "skips": 0,
+            "score": 198.0,
+            "lost": 83,
+            "lost_score": 0.0,
+            "lost_rows": 1654,
+            "elapsed_ns": 10200891016,
+            "proof_ns": 0,
+            "nodes": 0,
+            "rows": 6780,
+            "calls": 868,
+            "slots": 7743
+          },
+          "all": {
+            "n": 480,
+            "skips": 203,
+            "score": 205.0,
+            "lost": 83,
+            "lost_score": 0.0,
+            "lost_rows": 0,
+            "elapsed_ns": 5623220753,
+            "proof_ns": 131800826,
+            "nodes": 1684047,
+            "rows": 3496,
+            "calls": 444,
+            "slots": 4151
+          },
+          "preserve": {
+            "n": 480,
+            "skips": 120,
+            "score": 205.0,
+            "lost": 83,
+            "lost_score": 0.0,
+            "lost_rows": 1654,
+            "elapsed_ns": 8078185451,
+            "proof_ns": 120844655,
+            "nodes": 1684047,
+            "rows": 5150,
+            "calls": 647,
+            "slots": 5916
+          }
+        },
+        "subset": {
+          "n": 397,
+          "native_rows": 5126,
+          "paid_rows": 3496,
+          "saved_on_subset": 0.3179867342957472,
+          "saved_with_preservation": 0.24041297935103245,
+          "score_gain": 7.0
+        },
+        "phase0": {
+          "native": {
+            "n": 480,
+            "on_time": 6,
+            "score": 180.0,
+            "deadline_score": 2.0,
+            "queue_ns": 113104532316,
+            "elapsed_ns": 4346929906,
+            "delay_ns": 117451462222,
+            "sims": 350051,
+            "calls": 480,
+            "rows": 2133,
+            "slots": 3087,
+            "engine_miss": 237,
+            "no_ticket": 480,
+            "rtt_in_time": 243,
+            "drain_ns": 2410458730,
+            "tickets": 0
+          },
+          "pace": {
+            "n": 480,
+            "on_time": 192,
+            "score": 168.0,
+            "deadline_score": 63.5,
+            "queue_ns": 90369120139,
+            "elapsed_ns": 3502966332,
+            "delay_ns": 93872086471,
+            "sims": 1481,
+            "calls": 480,
+            "rows": 2133,
+            "slots": 3087,
+            "engine_miss": 241,
+            "no_ticket": 480,
+            "rtt_in_time": 243,
+            "drain_ns": 1820202678,
+            "tickets": 0
+          },
+          "U": {
+            "n": 480,
+            "on_time": 192,
+            "score": 171.0,
+            "deadline_score": 66.5,
+            "queue_ns": 92278833084,
+            "elapsed_ns": 3664392844,
+            "delay_ns": 95943225928,
+            "sims": 22690,
+            "calls": 480,
+            "rows": 2133,
+            "slots": 3087,
+            "engine_miss": 237,
+            "no_ticket": 272,
+            "rtt_in_time": 243,
+            "drain_ns": 1944076452,
+            "tickets": 208
+          },
+          "Uwall": {
+            "n": 480,
+            "on_time": 48,
+            "score": 178.0,
+            "deadline_score": 13.5,
+            "queue_ns": 89340865944,
+            "elapsed_ns": 3822429606,
+            "delay_ns": 93163295550,
+            "sims": 213903,
+            "calls": 480,
+            "rows": 2133,
+            "slots": 3087,
+            "engine_miss": 237,
+            "no_ticket": 272,
+            "rtt_in_time": 243,
+            "drain_ns": 1891113733,
+            "tickets": 208
+          },
+          "coinwall": {
+            "n": 480,
+            "on_time": 30,
+            "score": 177.0,
+            "deadline_score": 10.0,
+            "queue_ns": 111679502557,
+            "elapsed_ns": 4286175474,
+            "delay_ns": 115965678031,
+            "sims": 168503,
+            "calls": 480,
+            "rows": 2133,
+            "slots": 3087,
+            "engine_miss": 237,
+            "no_ticket": 272,
+            "rtt_in_time": 243,
+            "drain_ns": 2357236722,
+            "tickets": 208
+          }
+        },
+        "phase1": {
+          "native": {
+            "n": 480,
+            "on_time": 2,
+            "score": 184.0,
+            "deadline_score": 2.0,
+            "queue_ns": 106230663968,
+            "elapsed_ns": 4122538847,
+            "delay_ns": 110353202815,
+            "sims": 357765,
+            "calls": 480,
+            "rows": 2133,
+            "slots": 3087,
+            "engine_miss": 237,
+            "no_ticket": 480,
+            "rtt_in_time": 243,
+            "drain_ns": 2185130945,
+            "tickets": 0
+          },
+          "pace": {
+            "n": 480,
+            "on_time": 193,
+            "score": 157.5,
+            "deadline_score": 54.0,
+            "queue_ns": 90708028444,
+            "elapsed_ns": 3526434570,
+            "delay_ns": 94234463014,
+            "sims": 4121,
+            "calls": 480,
+            "rows": 2133,
+            "slots": 3087,
+            "engine_miss": 244,
+            "no_ticket": 480,
+            "rtt_in_time": 243,
+            "drain_ns": 1826490823,
+            "tickets": 0
+          },
+          "U": {
+            "n": 480,
+            "on_time": 193,
+            "score": 173.0,
+            "deadline_score": 69.5,
+            "queue_ns": 92374516370,
+            "elapsed_ns": 3711019831,
+            "delay_ns": 96085536201,
+            "sims": 22802,
+            "calls": 480,
+            "rows": 2133,
+            "slots": 3087,
+            "engine_miss": 237,
+            "no_ticket": 272,
+            "rtt_in_time": 243,
+            "drain_ns": 1930272544,
+            "tickets": 208
+          },
+          "Uwall": {
+            "n": 480,
+            "on_time": 12,
+            "score": 176.0,
+            "deadline_score": 8.0,
+            "queue_ns": 88407437553,
+            "elapsed_ns": 3754117290,
+            "delay_ns": 92161554843,
+            "sims": 163888,
+            "calls": 480,
+            "rows": 2133,
+            "slots": 3087,
+            "engine_miss": 237,
+            "no_ticket": 272,
+            "rtt_in_time": 243,
+            "drain_ns": 1816822872,
+            "tickets": 208
+          },
+          "coinwall": {
+            "n": 480,
+            "on_time": 6,
+            "score": 179.0,
+            "deadline_score": 5.0,
+            "queue_ns": 113461215864,
+            "elapsed_ns": 4326766652,
+            "delay_ns": 117787982516,
+            "sims": 160805,
+            "calls": 480,
+            "rows": 2133,
+            "slots": 3087,
+            "engine_miss": 237,
+            "no_ticket": 272,
+            "rtt_in_time": 243,
+            "drain_ns": 2389589380,
+            "tickets": 208
+          }
+        },
+        "coverage": {
+          "active": 262,
+          "pairs": 130,
+          "odd": 2,
+          "auto": 49,
+          "non48": 218,
+          "disagree": 1
+        }
+      },
+      "outside": {
+        "all": {
+          "first": {
+            "n": 43,
+            "calls": 114,
+            "rows": 792,
+            "slots": 1060,
+            "sims": 8944,
+            "score": 37.0
+          },
+          "second": {
+            "n": 43,
+            "calls": 114,
+            "rows": 792,
+            "slots": 1060,
+            "sims": 8944,
+            "score": 39.5
+          },
+          "u": {
+            "n": 43,
+            "calls": 114,
+            "rows": 792,
+            "slots": 1060,
+            "sims": 8944,
+            "score": 38.0
+          },
+          "reentry": {
+            "n": 43,
+            "calls": 114,
+            "rows": 792,
+            "slots": 1060,
+            "sims": 8944,
+            "score": 38.0
+          },
+          "spread": {
+            "n": 43,
+            "calls": 114,
+            "rows": 792,
+            "slots": 1060,
+            "sims": 8944,
+            "score": 37.5
+          },
+          "swap": {
+            "n": 43,
+            "calls": 114,
+            "rows": 792,
+            "slots": 1060,
+            "sims": 8944,
+            "score": 37.0
+          }
+        },
+        "fixed": {
+          "first": {
+            "n": 43,
+            "calls": 114,
+            "rows": 792,
+            "slots": 1060,
+            "sims": 8944,
+            "score": 37.0
+          },
+          "second": {
+            "n": 43,
+            "calls": 114,
+            "rows": 792,
+            "slots": 1060,
+            "sims": 8944,
+            "score": 39.5
+          },
+          "u": {
+            "n": 43,
+            "calls": 114,
+            "rows": 792,
+            "slots": 1060,
+            "sims": 8944,
+            "score": 38.0
+          },
+          "reentry": {
+            "n": 43,
+            "calls": 114,
+            "rows": 792,
+            "slots": 1060,
+            "sims": 8944,
+            "score": 38.0
+          },
+          "spread": {
+            "n": 43,
+            "calls": 114,
+            "rows": 792,
+            "slots": 1060,
+            "sims": 8944,
+            "score": 37.5
+          },
+          "swap": {
+            "n": 43,
+            "calls": 114,
+            "rows": 792,
+            "slots": 1060,
+            "sims": 8944,
+            "score": 37.0
+          }
+        },
+        "full": {
+          "u": {
+            "calls": 608,
+            "rows": 4740,
+            "slots": 5184,
+            "sims": 15304,
+            "n": 288,
+            "score": 99.5,
+            "paid": 43
+          },
+          "reentry": {
+            "calls": 608,
+            "rows": 4740,
+            "slots": 5184,
+            "sims": 15304,
+            "n": 288,
+            "score": 99.5,
+            "paid": 43
+          }
+        },
+        "contrasts": {
+          "u_fair": {
+            "plus": 1,
+            "minus": 2,
+            "ties": 40,
+            "score_gain": -0.25
+          },
+          "u_middle": {
+            "plus": 1,
+            "minus": 1,
+            "ties": 41,
+            "score_gain": 0.75
+          },
+          "reentry_u": {
+            "plus": 0,
+            "minus": 0,
+            "ties": 43,
+            "score_gain": 0.0
+          }
+        },
+        "route": {
+          "native": {
+            "n": 288,
+            "skips": 0,
+            "score": 108.0,
+            "lost": 83,
+            "lost_score": 0.0,
+            "lost_rows": 1654,
+            "elapsed_ns": 6474721618,
+            "proof_ns": 0,
+            "nodes": 0,
+            "rows": 4740,
+            "calls": 608,
+            "slots": 5184
+          },
+          "all": {
+            "n": 288,
+            "skips": 203,
+            "score": 115.0,
+            "lost": 83,
+            "lost_score": 0.0,
+            "lost_rows": 0,
+            "elapsed_ns": 1844949973,
+            "proof_ns": 93141482,
+            "nodes": 1483287,
+            "rows": 1456,
+            "calls": 184,
+            "slots": 1592
+          },
+          "preserve": {
+            "n": 288,
+            "skips": 120,
+            "score": 115.0,
+            "lost": 83,
+            "lost_score": 0.0,
+            "lost_rows": 1654,
+            "elapsed_ns": 4289173888,
+            "proof_ns": 82993119,
+            "nodes": 1483287,
+            "rows": 3110,
+            "calls": 387,
+            "slots": 3357
+          }
+        },
+        "subset": {
+          "n": 205,
+          "native_rows": 3086,
+          "paid_rows": 1456,
+          "saved_on_subset": 0.5281918340894362,
+          "saved_with_preservation": 0.3438818565400844,
+          "score_gain": 7.0
+        },
+        "phase0": {
+          "native": {
+            "n": 288,
+            "on_time": 6,
+            "score": 95.0,
+            "deadline_score": 2.0,
+            "queue_ns": 46128742224,
+            "elapsed_ns": 2174230473,
+            "delay_ns": 48302972697,
+            "sims": 316351,
+            "calls": 288,
+            "rows": 909,
+            "slots": 1344,
+            "engine_miss": 96,
+            "no_ticket": 288,
+            "rtt_in_time": 192,
+            "drain_ns": 1012578660,
+            "tickets": 0
+          },
+          "pace": {
+            "n": 288,
+            "on_time": 192,
+            "score": 83.0,
+            "deadline_score": 63.5,
+            "queue_ns": 38757153384,
+            "elapsed_ns": 1686486013,
+            "delay_ns": 40443639397,
+            "sims": 1048,
+            "calls": 288,
+            "rows": 909,
+            "slots": 1344,
+            "engine_miss": 96,
+            "no_ticket": 288,
+            "rtt_in_time": 192,
+            "drain_ns": 778735112,
+            "tickets": 0
+          },
+          "U": {
+            "n": 288,
+            "on_time": 192,
+            "score": 86.0,
+            "deadline_score": 66.5,
+            "queue_ns": 33443916003,
+            "elapsed_ns": 1674631529,
+            "delay_ns": 35118547532,
+            "sims": 17048,
+            "calls": 288,
+            "rows": 909,
+            "slots": 1344,
+            "engine_miss": 96,
+            "no_ticket": 131,
+            "rtt_in_time": 192,
+            "drain_ns": 729336737,
+            "tickets": 157
+          },
+          "Uwall": {
+            "n": 288,
+            "on_time": 48,
+            "score": 93.0,
+            "deadline_score": 13.5,
+            "queue_ns": 36754970829,
+            "elapsed_ns": 1970404518,
+            "delay_ns": 38725375347,
+            "sims": 188520,
+            "calls": 288,
+            "rows": 909,
+            "slots": 1344,
+            "engine_miss": 96,
+            "no_ticket": 131,
+            "rtt_in_time": 192,
+            "drain_ns": 814113853,
+            "tickets": 157
+          },
+          "coinwall": {
+            "n": 288,
+            "on_time": 30,
+            "score": 92.0,
+            "deadline_score": 10.0,
+            "queue_ns": 48011509698,
+            "elapsed_ns": 2180768434,
+            "delay_ns": 50192278132,
+            "sims": 145778,
+            "calls": 288,
+            "rows": 909,
+            "slots": 1344,
+            "engine_miss": 96,
+            "no_ticket": 131,
+            "rtt_in_time": 192,
+            "drain_ns": 1026835467,
+            "tickets": 157
+          }
+        },
+        "phase1": {
+          "native": {
+            "n": 288,
+            "on_time": 1,
+            "score": 99.0,
+            "deadline_score": 1.0,
+            "queue_ns": 46068674599,
+            "elapsed_ns": 2104398894,
+            "delay_ns": 48173073493,
+            "sims": 304046,
+            "calls": 288,
+            "rows": 909,
+            "slots": 1344,
+            "engine_miss": 96,
+            "no_ticket": 288,
+            "rtt_in_time": 192,
+            "drain_ns": 941879313,
+            "tickets": 0
+          },
+          "pace": {
+            "n": 288,
+            "on_time": 192,
+            "score": 72.5,
+            "deadline_score": 53.0,
+            "queue_ns": 40461118022,
+            "elapsed_ns": 1737061161,
+            "delay_ns": 42198179183,
+            "sims": 3627,
+            "calls": 288,
+            "rows": 909,
+            "slots": 1344,
+            "engine_miss": 97,
+            "no_ticket": 288,
+            "rtt_in_time": 192,
+            "drain_ns": 812093635,
+            "tickets": 0
+          },
+          "U": {
+            "n": 288,
+            "on_time": 192,
+            "score": 88.0,
+            "deadline_score": 68.5,
+            "queue_ns": 33935496424,
+            "elapsed_ns": 1705403509,
+            "delay_ns": 35640899933,
+            "sims": 17160,
+            "calls": 288,
+            "rows": 909,
+            "slots": 1344,
+            "engine_miss": 96,
+            "no_ticket": 131,
+            "rtt_in_time": 192,
+            "drain_ns": 699707394,
+            "tickets": 157
+          },
+          "Uwall": {
+            "n": 288,
+            "on_time": 11,
+            "score": 91.0,
+            "deadline_score": 7.0,
+            "queue_ns": 38830560660,
+            "elapsed_ns": 1938817223,
+            "delay_ns": 40769377883,
+            "sims": 135607,
+            "calls": 288,
+            "rows": 909,
+            "slots": 1344,
+            "engine_miss": 96,
+            "no_ticket": 131,
+            "rtt_in_time": 192,
+            "drain_ns": 776589469,
+            "tickets": 157
+          },
+          "coinwall": {
+            "n": 288,
+            "on_time": 5,
+            "score": 94.0,
+            "deadline_score": 4.0,
+            "queue_ns": 45637175450,
+            "elapsed_ns": 2115365277,
+            "delay_ns": 47752540727,
+            "sims": 133693,
+            "calls": 288,
+            "rows": 909,
+            "slots": 1344,
+            "engine_miss": 96,
+            "no_ticket": 131,
+            "rtt_in_time": 192,
+            "drain_ns": 952986615,
+            "tickets": 157
+          }
+        },
+        "coverage": {
+          "active": 87,
+          "pairs": 43,
+          "odd": 1,
+          "auto": 49,
+          "non48": 201,
+          "disagree": 1
+        }
+      }
+    }
+  }
+}
