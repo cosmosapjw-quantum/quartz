@@ -1,0 +1,73 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "origin": {
+    "base": "00237de0c3e155c554a5d9cdf7e913f4d1563ae3",
+    "rules": {
+      "game": "0324cabf8bdbb924274fd9940d7f30b8bb80f040af0f7d8a8d013227f512589c",
+      "games/othello": "0f02b36bbb35f9d68775b1ee5250032c8e5e470cfa2d2d848439f63f24c85dc2",
+      "games/gomoku": "cd60b8dc5980fe25d3607c4e0719f3221a86193f68a0684fa27a9046f3ebb1b3",
+      "mcts/hetero139_hex": "d3c2216584afe36e6def9ea75fb08e866b63949f331457fa6c7e21191c7bd9c2",
+      "mcts/hetero139_gravity": "c704d5c9d2a3cf3bf0b1dbf4986b71c81d45afc7529b3a299ec86b0d27c87e29"
+    },
+    "rand": "6dbf526aa26a31569af594c9d95aae951b5327dfcf23ec23761dc2e3ae2c9a83",
+    "oracle": "437ad9c0e04e758c641a9822fcb9058121b0b81b1c18a556af6c736321d01d02",
+    "builder": "19b4d202bdd43ec9707de21f657255332aa14b21ff1e42d9d2f99d44f504ebc3",
+    "panel": "5d2c42ef00aefe33d305c252944a196038ed3af6585f88c8102ebcaf33acf2a3",
+    "binary": "6fa4af2c48911af2e5b5f037564ce37b4bf32f4a9356495d8743d56a23b8b236"
+  },
+  "verifier": "78c7fbc66a9b69268e1d5d1a3c2475e13c5652a5eb11824a120e5260ba490d12",
+  "priors": [
+    "8a182399c2aa607a0df1eb138322b8f317035dd575e81f07dedf74a6438f6620",
+    "475c97d0525cc99cc2d183e9df413e1474ee5135e0d78a4ad490aefdb640cfab",
+    "f44010745d26f0632169d63716393baa32ffa590f8e704bf4232ac44363eabcf"
+  ],
+  "lanes": {
+    "othello6": {
+      "n": 256,
+      "actions": 1207,
+      "shared": [
+        0,
+        0,
+        0
+      ]
+    },
+    "othello8": {
+      "n": 256,
+      "actions": 1384,
+      "shared": [
+        0,
+        0,
+        0
+      ]
+    },
+    "gravity_connect4": {
+      "n": 256,
+      "actions": 866,
+      "shared": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hex5": {
+      "n": 256,
+      "actions": 2048,
+      "shared": [
+        0,
+        0,
+        0
+      ]
+    },
+    "gomoku7": {
+      "n": 256,
+      "actions": 2048,
+      "shared": [
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}
