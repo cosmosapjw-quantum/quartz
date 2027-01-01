@@ -1,0 +1,3368 @@
+{
+  "schema": "quartz.v13.production-plan.12",
+  "kind": "development-only QUARTZ CLIPR proof and scheduling",
+  "date_kst": "2027-01-01",
+  "target": "v1.3.0",
+  "branch": "research/quartz-v1.3-dev-20261230",
+  "base": "2cf67f9b14be72e47a03e8064bb44ad38b49ecad",
+  "base_tree": "938c625eaa6760ceb02ae44baf5a45142925b7f5",
+  "evidence": "6b5e39c087e3ac155cb41a7057f0ebf5df9a7d7b",
+  "spec": "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c",
+  "games_tree": "36d090d84773438951f7cb7b832c2a0d17d426d8",
+  "joint": {
+    "clock": "wall",
+    "io": "bin_io_fast_unix",
+    "budget_scope": "request",
+    "budget_us": 8000,
+    "budget_reserve_us": 1250,
+    "hard_budget": true,
+    "require_evaluator": true,
+    "models": [
+      "Combo171",
+      "Gen2-174"
+    ],
+    "loads": [
+      "low",
+      "shared"
+    ],
+    "strict_score_lcb_gt": 0.48,
+    "per_lane_p95_us_max": 8000,
+    "per_lane_exceedance_ucb_max": 0.05,
+    "candidate_gt100ms_count_max": 0,
+    "alpha": "0.05/(k*(k+1)), k starts at 1"
+  },
+  "families": {
+    "ttt": [
+      "tictactoe"
+    ],
+    "othello": [
+      "othello6",
+      "othello8"
+    ],
+    "connect4": [
+      "gravity_connect4"
+    ],
+    "hex": [
+      "hex5"
+    ],
+    "chess": [
+      "chess"
+    ],
+    "gomoku": [
+      "gomoku7",
+      "gomoku15_omok"
+    ],
+    "go": [
+      "go9_cn"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "B00",
+      "title": "기준점 독립 복원",
+      "parents": [],
+      "output": "restore_baseline.json",
+      "work": "외장 raw, RC와 참조 실행 파일·모델·관측기, SQLite, 원장, 독립 Git bundle을 두 매체에서 대조한다. 별도 빈 경로에 복원한다.",
+      "check": "git fsck, 전 파일 해시·원장 대조, SQLite integrity_check, 차이 0건. 과거 절대 링크는 복원본에서 동등한 상대 대상에 매핑한다.",
+      "repair": "B00",
+      "experiment": "외장 raw, RC와 참조 실행 파일·모델·관측기, SQLite, 원장, 독립 Git bundle을 두 매체에서 대조한다. 별도 빈 경로에 복원한다.",
+      "negative_test": "git fsck, 전 파일 해시·원장 대조, SQLite integrity_check, 차이 0건. 과거 절대 링크는 복원본에서 동등한 상대 대상에 매핑한다."
+    },
+    {
+      "id": "N00",
+      "parents": [
+        "B00"
+      ],
+      "title": "배포 기준점과 복구",
+      "work": "태그·바이너리·모델·규격·evidence를 대조한다. v1.1 부모, 누락 journal, arrays, 81 fits를 포함해 독립 복원한다.",
+      "output": "inventory.json",
+      "check": "빈 경로에서 v1.2 서버 API와 실제 GPU smoke를 재현하고 복원 목록의 SHA를 전수 확인한다.",
+      "repair": "N00",
+      "experiment": "과거 N00의 RTX 3070과 현재 GPU를 분리한다. UUID·PCI·driver·VRAM·affinity·SMT·governor·클록·메모리·장비별 worker 해시를 재수집한다.",
+      "negative_test": "GPU 이름만 같은 변경 장치를 주입한다. 다른 환경의 벽시계 증거가 현재 RC로 이전되면 실패다."
+    },
+    {
+      "id": "N01",
+      "parents": [
+        "N00"
+      ],
+      "title": "감사 재계산과 동기",
+      "work": "시작 README부터 THESIS P1–P4, Origin165–174와 RC까지 계보를 작성한다. A01/P02 및 30개 receipt, 극단 RTT와 학습 오차를 raw에서 재산출한다.",
+      "output": "baseline.json",
+      "check": "1,200개 해시·51개 조항·5개 불변조건의 차이를 해소한다. 실패·철회·서로 다른 scope를 보존한다.",
+      "repair": "N00",
+      "experiment": "TicTacToe부터 Go까지 원시 쌍과 일정을 재생하고 과거 97,200판의 수치와 159개 원장 사건을 기준점으로 둔다.",
+      "negative_test": "k4 저부하 18.40%, k9 15.66%, shared 100ms 초과 5건을 모두 찾아야 한다. 과거 DONE의 수치 재현을 승인으로 사용하지 않는다."
+    },
+    {
+      "id": "B01",
+      "title": "시도별 노출과 철회",
+      "parents": [
+        "N01"
+      ],
+      "output": "exposure.json",
+      "work": "원장, 중단본, 부분 로그와 노출된 개발·학습·확증 seed를 통합한다. k9 공유 세 사본과 불완전 gzip을 기록하고 소비된 시도마다 고유 번호를 배정한다.",
+      "check": "첫 100개 일정 행의 동일 해시를 검출한다. 재개 증명 없는 두 번의 추가 시작을 보수적으로 포함해 다음 k는 적어도 12다. 미기록 시작이 있으면 더 높인다. 기존 원장은 수정하지 않는다.",
+      "repair": "B01",
+      "experiment": "원장, 중단본, 부분 로그와 노출된 개발·학습·확증 seed를 통합한다. k9 공유 세 사본과 불완전 gzip을 기록하고 소비된 시도마다 고유 번호를 배정한다.",
+      "negative_test": "첫 100개 일정 행의 동일 해시를 검출한다. 재개 증명 없는 두 번의 추가 시작을 보수적으로 포함해 다음 k는 적어도 12다. 미기록 시작이 있으면 더 높인다. 기존 원장은 수정하지 않는다."
+    },
+    {
+      "id": "R01",
+      "parents": [
+        "N01",
+        "B01"
+      ],
+      "title": "추정 대상과 반증",
+      "work": "각 주장의 모집단·분모·노출·대조군·허용 손실·검정 방향·다중성·재시도 비용을 등록한다.",
+      "output": "estimands.json",
+      "check": "직접 대국, Fixed, Gomoku7 원목표, 학습, 실시간, 구현 효율의 성공조건을 구별한다.",
+      "repair": "R01",
+      "experiment": "동일 환경의 의사결정 위험, 비용, 학습 효용, P8 운영, 논문 명제 P1–P4를 각기 별도 추정량으로 잠근다.",
+      "negative_test": "같은 binary와 다른 worker로 얻은 점수·원래 기준군이 아닌 Elo를 이전하면 기각한다."
+    },
+    {
+      "id": "R02",
+      "parents": [
+        "R01"
+      ],
+      "title": "계보와 문헌",
+      "work": "origin 이력, Foundry, 수동 후보, AutoSim KB, 음성 결과를 원전 가정·코드 소비자에 연결한다.",
+      "output": "lineage.jsonl",
+      "check": "전체 ID 차집합·중복·누락 근거를 제시하고 철회 C14와 C14R, S와 F를 구별한다.",
+      "repair": "R02",
+      "experiment": "최초 README·THESIS의 A1, O1–O6, Origin165–174와 12월 28일 role-access의 의존 관계 및 실패 가정을 원전별로 표로 만든다.",
+      "negative_test": "역사적 명칭만 같은 후보를 동일시하지 않는다. 원전·가정·기전·반례·활성 소스 열의 누락은 보류한다."
+    },
+    {
+      "id": "R03",
+      "parents": [
+        "R02"
+      ],
+      "title": "root risk 유도",
+      "work": "잠재 행동가치와 정보집합에서 조건부 기대 손실을 유도하고 후속 계산의 상호작용을 계산한다.",
+      "output": "risk.md",
+      "check": "유한 사례로 손실 부호·단위·동점·정지·상보성 반례를 정확 계산한다.",
+      "repair": "R03",
+      "experiment": "실제 선택의 초과위험 δ를 포함해 1·2단계의 기대 이득 g+δ현재−Eδ다음을 유도한다. TT 공유와 고정 상대 가정을 드러낸다.",
+      "negative_test": "XOR 보완성과 잘못된 최종 선택의 음수 예를 유리수 및 작은 게임에서 각각 재생한다."
+    },
+    {
+      "id": "R04",
+      "parents": [
+        "R03"
+      ],
+      "title": "시간과 검열",
+      "work": "초기 평가·필수 첫 블록·선택 블록·회신을 겹치지 않게 모델링한다. 취소·검열과 자기상관을 포함한다.",
+      "output": "latency.md",
+      "check": "조건부 상계의 가정, 확률 합산 증명, 한계 반례 및 규격상 불가능한 보장을 명시한다.",
+      "repair": "R04",
+      "experiment": "생존함수 비로 잔여시간을 계산하고 완료 표본만 사용하는 추정의 검열 편향을 도출한다. 요청 총비용과 개별 블록 비용을 분리한다.",
+      "negative_test": "선택 취소로 빠진 호출에 양 극단을 대입하고 필수 평가만으로 예산을 넘긴 예를 분리한다."
+    },
+    {
+      "id": "R05",
+      "parents": [
+        "R04"
+      ],
+      "title": "인지·제어 가설",
+      "work": "기대 제어가치와 증거 누적을 가설로 바꾼다. 정적 불확실성과 순서 의존 예측을 분리한다.",
+      "output": "cognition.md",
+      "check": "동일 분산·상이한 민감도 쌍, 순서 섞기와 observer 차단에서 구분되는 예측을 제시한다.",
+      "repair": "R03",
+      "experiment": "제어가치 가설을 prefix의 gap·entropy·순위 역전 예측과 비용으로 분해한다. CPU 관측기를 입력 교란·순서 교환·zero로 교체한다.",
+      "negative_test": "미래 이득 또는 상대의 숨은 상태를 입력하면 탈락한다. O1–O6를 튜닝에 쓰지 않는다."
+    },
+    {
+      "id": "R06",
+      "parents": [
+        "R05"
+      ],
+      "title": "실패 요소의 재조합",
+      "work": "부모별 보존 요소와 제거 요소를 적는다. 비용·위험·관측·학습 축에서 독립 자식과 조합 자식을 만든다.",
+      "output": "mutations.jsonl",
+      "check": "중복 검색과 신규 기전 기록, 부모 회귀, 주효과·상호작용 판별 실험이 있다.",
+      "repair": "R02",
+      "experiment": "실패 후보별로 재사용할 요소와 반증할 원인을 하나씩 기록한다. q95 상계와 평균 비용을 분리하고 role-access의 후보 삭제 규칙을 독립 변이로 둔다.",
+      "negative_test": "동치 연산자를 하나로 접고 신규 가설의 검색 범위를 남긴다. 7ms의 별도 576판은 개발용으로만 쓴다."
+    },
+    {
+      "id": "R07",
+      "parents": [
+        "R06"
+      ],
+      "title": "반례 및 검산",
+      "work": "정확 산술, 작은 트리와 과거 지연 진단에 반례를 주입한다. 다른 구현으로 결과를 다시 계산한다.",
+      "output": "falsifiers.json",
+      "check": "느린 예측기, 상관된 지연, 고정 denominator 누락, 오라클 누수를 적발하고 실패 사례를 fixture로 남긴다.",
+      "repair": "R03",
+      "experiment": "동일 root 복제에서 즉시 종료, 추가 1·2블록, 무관한 정보 추가를 비교한다. 비용 단위는 평가 상태 또는 ns로 한 실험 안에 고정한다.",
+      "negative_test": "비용 0, 동점, 관측기 무응답, TT 충돌·재사용과 지배되는 선택을 포함한다. 한 게임의 반례를 삭제하지 않는다."
+    },
+    {
+      "id": "R08",
+      "parents": [
+        "R07"
+      ],
+      "title": "통계·검정력·자원",
+      "work": "ARENA 및 LEARNING의 블록·패널 검정, 표본 규모 선택 함수, 재표집·실패 처리와 시간·디스크 예산을 설계한다.",
+      "output": "design.json",
+      "check": "귀무 경계·교란·희소 사건을 모의검정하고 허용 오차와 검정력 미달 시 결정을 고정한다.",
+      "repair": "R01",
+      "experiment": "k별 지출, 체스 단일 조건 Chernoff 상계, 시간 블록 규칙, 학습 검정의 이산성·공동 산술평균 조건을 함께 등록한다.",
+      "negative_test": "k9의 기존 1,800라운드 설계에서 체스 상계 1.981e-27 미만을 검산한다. 최소 패널 수와 검정력 표본 수를 혼동하면 보류한다."
+    },
+    {
+      "id": "R09",
+      "parents": [
+        "R08"
+      ],
+      "title": "수식과 구현 계약",
+      "work": "기호별 타입·단위·관측시점·소비 함수·실패 반환·테스트를 연결한다. 공개 API와 진단 경로를 분리한다.",
+      "output": "traceability.tsv",
+      "check": "모든 과학 명제에 계산식, fixture, 코드 경로, 반증과 해제 실험이 있다.",
+      "repair": "R03",
+      "experiment": "명제 ID별로 수식·Rust 함수·worker 이벤트·학습 행·관측 단위·검정 모듈·실패 fixture를 양방향 연결한다.",
+      "negative_test": "gpu_blocks 한 열을 NN 상태 수와 호출 수로 중복 대입하는 경우를 검출한다."
+    },
+    {
+      "id": "R10",
+      "parents": [
+        "R09"
+      ],
+      "title": "이론 잠금",
+      "work": "R01–09·원 규격·추가 관문·데이터 분리·후보 선택·검정력 함수와 보정 규칙을 사전에 고정한다.",
+      "output": "theory.lock.json",
+      "check": "독립 해시 대조. 파일럿으로 정할 수 있는 항목을 열거하고 그 외 사후 조정을 거부한다.",
+      "repair": "R01",
+      "experiment": "출하 후보 1개, 대조군·동결 모델·대안 분포·반증·제외 조건 및 연구 전용 후보를 분리해 잠근다.",
+      "negative_test": "결과 개봉 뒤 변경 시 새 회차로 전환한다. P8과 효율 목표를 서로 대체할 수 없다."
+    },
+    {
+      "id": "C01",
+      "parents": [
+        "R10"
+      ],
+      "title": "실패 테스트 선행",
+      "work": "별도 브랜치와 재현 환경에서 1.62초 지연 모사, 양쪽 방문확률 누락, 평가기 교란, 잘못된 학습 캐시를 재현한다.",
+      "output": "red.json",
+      "check": "잘못된 동작으로 실패한 테스트 로그를 남긴다. 기존 v1.2에서 이미 막는 사례는 음성 대조로 유지한다.",
+      "repair": "C01",
+      "experiment": "감사 지적별로 기존 코드에서 실패가 드러나는 실제 파일 또는 축소 fixture를 만든다.",
+      "negative_test": "기대 실패의 원문, 종료 코드, 수정 뒤 통과를 한 세트로 보관한다. 예외를 상수로 발생시키면 기각한다."
+    },
+    {
+      "id": "C02",
+      "parents": [
+        "C01"
+      ],
+      "title": "실행 소유권과 재개",
+      "work": "실행 ID, 자원 lease, 시드 분할·디스크 예측·checkpoint, 구조화된 증거 및 ACK 검사를 구현한다.",
+      "output": "environment.json",
+      "check": "중간 강제 종료·손상·다른 PID 점유 시 중복 실행과 미완료 승격이 없다.",
+      "repair": "C02",
+      "experiment": "구 원장·새 DAG 실행 기록·출력 폴더·lease를 분리한다. 기존 부분 결과와 충돌하면 새 attempt를 발급한다.",
+      "negative_test": "오래된 ACK, 중복 기동, 해시 단절, 브랜치 불일치, 과거 경로 쓰기와 비소유 lease 해제를 거부한다."
+    },
+    {
+      "id": "C03",
+      "parents": [
+        "C02"
+      ],
+      "title": "증거 검사기",
+      "work": "실험 명세에서 예정된 요청과 대국 목록을 만든다. 일대일 결합·단위·관점·digest·검열·종국을 검사한다.",
+      "output": "schema.json",
+      "check": "누락·중복·가짜 PASS·NaN·오래된 모델·미종국·시간 역전·비용 누락·오염된 split을 모두 거부한다.",
+      "repair": "C03",
+      "experiment": "실험 원장과 게시 직전 검사를 분리한다. 원격 commit·worker·model·binary·CUDA 환경·snapshot·활성 부모를 결합한다.",
+      "negative_test": "입력 파손은 HOLD 또는 FAILED다. 허위 PASS, 누락 및 다른 시도 결과로의 대체를 차단한다."
+    },
+    {
+      "id": "B02",
+      "title": "승인 경로 차단",
+      "parents": [
+        "C03"
+      ],
+      "output": "admission.json",
+      "work": "A01·A02·P01을 정상 및 최적화 모드의 게시 API 대역에 연결한다. 51개 조건과 5개 불변식을 원자료에서 재구성한다.",
+      "check": "패키지·observer·model·worker·이전 commit·원격 tag·누락 digest를 각각 변조하고 외부 쓰기 호출 0건을 검증한다.",
+      "repair": "C03",
+      "experiment": "A01·A02·P01을 정상 및 최적화 모드의 게시 API 대역에 연결한다. 51개 조건과 5개 불변식을 원자료에서 재구성한다.",
+      "negative_test": "패키지·observer·model·worker·이전 commit·원격 tag·누락 digest를 각각 변조하고 외부 쓰기 호출 0건을 검증한다."
+    },
+    {
+      "id": "C04",
+      "parents": [
+        "C03"
+      ],
+      "title": "관측 경로",
+      "work": "DEADLINE에 따라 client, Rust, worker, device 구간과 queue를 동일 ID로 추적한다. 정상 wall 경로와 virtual 경로를 분리한다.",
+      "output": "traces.json",
+      "check": "9개 lane 양 모델에서 clock 범위·중첩·측정 오버헤드를 검사한다. 로깅 off에서 동일 입력을 대조한다.",
+      "repair": "C04",
+      "experiment": "요청·응답 바이트, action·seed, 모델 hash, 종국, 캐시, 요청 ns와 CPU/GPU 시각을 결합한다. 오류는 무한대 초과로 별도 표시한다.",
+      "negative_test": "실패 직전의 미완 요청도 로그에 남긴다. 기록 오버헤드는 동일 요청 AB/BA로 계측한다."
+    },
+    {
+      "id": "C05",
+      "parents": [
+        "C04"
+      ],
+      "title": "대국·학습 어댑터",
+      "work": "비교 양쪽의 binary, 실제 evaluator 호출, 입력·출력, TT·observer 초기화, 학습 캐시 키를 추적한다. 모든 로컬 보조 스크립트를 버전 관리한다.",
+      "output": "adapters.json",
+      "check": "3ms 하드코딩·기존 checkpoint alias·n_games 단독 캐시·타 scope 합산이 거부된다. tiny game과 GPU 호출이 왕복한다.",
+      "repair": "C03",
+      "experiment": "원래 v1.2 전체 설치와 legacy170 호환 경로를 분리 비교한다. 9 lane 규칙·마스크·패스·반복·캐슬링 및 선후 부호를 재생한다.",
+      "negative_test": "참조 설치가 다르면 결과 재사용을 거부한다. 불법수·누락·모델 불일치 0건을 요구한다."
+    },
+    {
+      "id": "B03",
+      "title": "개시 국면 격리",
+      "parents": [
+        "C05",
+        "B01"
+      ],
+      "output": "populations.json",
+      "work": "과거 개발·학습·확증·중단 자료에 합법 대칭과 규칙 이력을 적용한다. TTT, Othello 및 C4의 유한 풀과 4-ply 대형 풀을 분리한다.",
+      "check": "기존 Gomoku7 1,651 및 Go9 662개 겹침을 검출하고 신규 대형 풀 교집합 0건을 확인한다. 유한 풀은 사전 열거하고 복원추출하며 독립 ID 수를 따로 공개한다.",
+      "repair": "C05",
+      "experiment": "과거 개발·학습·확증·중단 자료에 합법 대칭과 규칙 이력을 적용한다. TTT, Othello 및 C4의 유한 풀과 4-ply 대형 풀을 분리한다.",
+      "negative_test": "기존 Gomoku7 1,651 및 Go9 662개 겹침을 검출하고 신규 대형 풀 교집합 0건을 확인한다. 유한 풀은 사전 열거하고 복원추출하며 독립 ID 수를 따로 공개한다."
+    },
+    {
+      "id": "B04",
+      "title": "최종 학습 입력 검사",
+      "parents": [
+        "C05",
+        "B01"
+      ],
+      "output": "leakage.json",
+      "work": "주 실험·제거·동일시간·다세대 전부에 공집합 및 exact·orbit 중복을 주입한다. 증강·matching 이후 optimizer 직전까지 검사한다.",
+      "check": "누수 0건, 빈 lane 훈련 0건, 과거 35/90 및 24/72 fixture 검출을 요구한다.",
+      "repair": "C05",
+      "experiment": "주 실험·제거·동일시간·다세대 전부에 공집합 및 exact·orbit 중복을 주입한다. 증강·matching 이후 optimizer 직전까지 검사한다.",
+      "negative_test": "누수 0건, 빈 lane 훈련 0건, 과거 35/90 및 24/72 fixture 검출을 요구한다."
+    },
+    {
+      "id": "B05",
+      "title": "부하와 판정기 역검사",
+      "parents": [
+        "C04",
+        "B02"
+      ],
+      "output": "corruptions.json",
+      "work": "저부하 18.40%, 15.66%, 공유 CPU 70% 기록을 반려한다. 온전한 fixture와 RTT 100ms 행 누락, 수순·종국·키·측·교환·라운드 부하 변조본을 실제 판정기에 전달한다.",
+      "check": "모든 변조를 거부해야 한다. 정상 8ms 정각과 1ns 초과, 100ms 정각을 각각 독립 확인한다.",
+      "repair": "C03",
+      "experiment": "저부하 18.40%, 15.66%, 공유 CPU 70% 기록을 반려한다. 온전한 fixture와 RTT 100ms 행 누락, 수순·종국·키·측·교환·라운드 부하 변조본을 실제 판정기에 전달한다.",
+      "negative_test": "모든 변조를 거부해야 한다. 정상 8ms 정각과 1ns 초과, 100ms 정각을 각각 독립 확인한다."
+    },
+    {
+      "id": "B06",
+      "title": "검정력과 자원 설계",
+      "parents": [
+        "R08",
+        "B05"
+      ],
+      "output": "power.json",
+      "work": "체스 상계, 2% 독립·군집 초과, 희귀 사건 근거, 민감도 격자·비용·난수·중단 규칙을 등록한다. 과거 자료의 개발 실험은 봉인 표본에 합치지 않는다.",
+      "check": "표본·희귀율·블록별 전 수치의 결합 사건을 계산한다. min 주변확률과 동일하게 잘못 구현한 반례를 반려한다.",
+      "repair": "R08",
+      "experiment": "체스 상계, 2% 독립·군집 초과, 희귀 사건 근거, 민감도 격자·비용·난수·중단 규칙을 등록한다. 과거 자료의 개발 실험은 봉인 표본에 합치지 않는다.",
+      "negative_test": "표본·희귀율·블록별 전 수치의 결합 사건을 계산한다. min 주변확률과 동일하게 잘못 구현한 반례를 반려한다."
+    },
+    {
+      "id": "D01",
+      "parents": [
+        "C04"
+      ],
+      "title": "긴 지연 분해",
+      "work": "저부하와 정해진 공유 부하에서 과거 극단 trace를 재생하고 구간별 지연·경합을 독립적으로 주입한다.",
+      "output": "attribution.json",
+      "check": "시간 잔차, 재현 가능한 원인과 미식별 구간을 분리한다. v1.2와 같은 입력에서 주입 구간을 바르게 지목한다.",
+      "repair": "C04",
+      "experiment": "프로세스별 VmLck와 mlock errno, fault·swap·PSI·스케줄러, serialization·queue·H2D·compute·D2H의 공통 시각을 기록한다.",
+      "negative_test": "통제된 압박 유무를 교차한다. UID 합산 가설을 사용하지 않는다. 원인 불명은 불명으로 남긴다."
+    },
+    {
+      "id": "D02",
+      "parents": [
+        "D01",
+        "C05"
+      ],
+      "title": "기한과 연결 격리",
+      "work": "실측 병목을 최소 변경으로 수리한다. 요청별 기한 전파, 늦은 응답 격리, 취소 복구, 종료비용을 구현한다.",
+      "output": "transport.json",
+      "check": "서버·worker 경계에서 이전 응답·TT 오염·고아 요청·무한 대기가 없다. 필수 evaluator·첫 블록과 기본 API를 지킨다.",
+      "repair": "D01",
+      "experiment": "AF_UNIX 접속·mutex 획득·parse 이후 cache commit 직전에 남은 기한을 다시 검사한다. 필수 요청과 optional 폐기를 구분한다.",
+      "negative_test": "포화된 접속 큐, 잠금 지연과 late frame에 따른 오염·무한 대기를 검사한다. 85ms 오류 격리를 P8 성공으로 기록하지 않는다."
+    },
+    {
+      "id": "D03",
+      "parents": [
+        "D02",
+        "B05"
+      ],
+      "title": "장애 시퀀스",
+      "work": "DEADLINE의 지연, 부분 프레임, 재시작, 과부하와 회복 시험을 반복한다. 장시간 RSS·FD·queue를 추적한다.",
+      "output": "faults.json",
+      "check": "오답 성공·stale commit·미회수 자원이 0이다. 주입 실패는 정상 확증과 격리해 전수 공개한다.",
+      "repair": "D02",
+      "experiment": "캐시를 유지한 채 잘못된 digest·지연·절단 후 동일 요청과 다른 요청을 새 서버에 대조한다. FD, RSS, worker 종료를 측정한다.",
+      "negative_test": "격리 실패, 무단 CPU 대체, 미회수 또는 wrong_success 한 건이라도 남으면 재시도한다. 장애 주입을 확증 대국에 섞지 않는다."
+    },
+    {
+      "id": "M01",
+      "parents": [
+        "C05"
+      ],
+      "title": "MathHarness 갱신",
+      "work": "철회·상관·환경·실패 원인을 반영해 과거 기록으로 proposal weight를 재구성한다. 동결 가중치 대조군을 둔다.",
+      "output": "weights.json",
+      "check": "재접수·별칭·철회 후 replay가 멱등이다. 실패 비용과 부정적 효과를 보존하고 확증 데이터를 읽지 않는다.",
+      "repair": "R02",
+      "experiment": "1,392행을 철회·교사·alias로 분해하고 479개 signature의 연산자별 가중치를 순서 독립적으로 계산한다. 중복 효과의 총질량을 1로 제한한다.",
+      "negative_test": "116개 다중연산자 귀속에 역순·무작위·복제 시험을 적용한다. 균등 배정과 동일한 4×8 결과로 가중치 우월성을 주장하지 않는다."
+    },
+    {
+      "id": "M02",
+      "parents": [
+        "M01",
+        "D01"
+      ],
+      "title": "AutoSim 원생 비교",
+      "work": "구 36×8 CPU 데이터 실패를 재생한다. 신규 GPU trace의 서로 다른 분할에서 잔차 기반 자식과 단순 대조를 실행한다.",
+      "output": "autosim.jsonl",
+      "check": "원생 KB 부모·자식, 예측 시점·검열, 비용·꼬리 손실·해제 실험을 기록한다. 미채택 사유도 유효한 연구 결과다.",
+      "repair": "M01",
+      "experiment": "원생 problem/run/evaluate의 CLI·모델·입력 SHA와 KB 부모 간선을 대조한다. 같은 72개 궤적에서 scripted 및 실제 잔차 기반 제안을 구분한다.",
+      "negative_test": "실패한 CLI를 SQLite로 대체해 통과시키지 않는다. Gen2 과소예측률·MAE·pinball·예측 비용을 독립 재계산한다."
+    },
+    {
+      "id": "M03",
+      "parents": [
+        "M02",
+        "D03"
+      ],
+      "title": "수학적 예산 배분",
+      "work": "동일 transport 위에서 정적 정책, 분석적 정책, 허용된 예측기 입력을 각각 연결한다. 위험·비용 관측을 교란한다.",
+      "output": "controller.json",
+      "check": "실제 Rust 결정 경로와 자원 변화, B-off 동등성, 입력 이상 복구를 검증한다. 이득이 없으면 단순 경로를 유지한다.",
+      "repair": "D02",
+      "experiment": "평균 비용은 블록 배분, q95·q99는 위험 예산 추정에 사용한다. 고정 기준과 비교해 통제기 의사결정 변경을 기록한다.",
+      "negative_test": "B-off는 독립적인 소스·설정으로 검증한다. 같은 후보를 두 번 호출하거나 관측기가 직접 중단을 결정하면 실패다."
+    },
+    {
+      "id": "L01",
+      "parents": [
+        "C05",
+        "B03",
+        "B04"
+      ],
+      "title": "학습 표본 감사",
+      "work": "v1.2 raw에서 바둑·Connect4 관점·합법수·타깃·분포를 추적한다. 게임 간 공통 인코더와 패널 분리기를 검증한다.",
+      "output": "panels.json",
+      "check": "거울·색교대·중복 상태·후손·미래 결과 누수 fixture와 CE 정규화 오류를 검출한다.",
+      "repair": "C05",
+      "experiment": "학습 opening 그룹·규칙 이력·선수·planes·legal·orbit·세대·증강을 manifest에 고정한다. 두 평가 원천을 1대1로 균형화한다.",
+      "negative_test": "빈 열을 원본으로 채우거나 Chess에서 prefix가 사라지면 실패다. 반례 접힘 전후의 고유 대국 및 행 수를 남긴다."
+    },
+    {
+      "id": "L02",
+      "parents": [
+        "L01",
+        "M03"
+      ],
+      "title": "관측기와 평가기 실험",
+      "work": "LEARNING에 따라 CPU 피드백과 GPU QCN·Transformer·SE를 분리해 실제 CUDA 훈련과 추론, 제거 실험을 한다.",
+      "output": "architectures.json",
+      "check": "구조별 파라미터·비용·OOM·무효 결과를 공개한다. 배포 두 모델을 임의 교체하지 않는다.",
+      "repair": "L01",
+      "experiment": "5군·9 lane·16판·2패널 self-play에서 H0/H1과 CPU 관측기·SE·capsule·Transformer 제거 실험을 독립 재실행한다.",
+      "negative_test": "40개 주 fit과 제거 실험별 실제 CUDA·VRAM·업데이트·잔여 행과 누수 0을 대조한다. 공집합이면 새 개발 풀로 돌아간다."
+    },
+    {
+      "id": "M04",
+      "parents": [
+        "M03",
+        "L02"
+      ],
+      "title": "후보 제거 실험",
+      "work": "구현·controller·observer·모형 효과를 분해한다. 동일 시간과 동일 평가 횟수로 실측하고 개발자료로만 Pareto 선택한다.",
+      "output": "ablation.json",
+      "check": "효과가 없는 요소는 기본 경로에서 빼고 실패 자식을 보존한다. 새 정책이 탈락해도 수리된 transport를 검사한다.",
+      "repair": "M03",
+      "experiment": "전송·탐색 상한·예산 정책·관측기·응답 삭제를 하나씩 제거한다. 7ms 연구 분기의 삭제 후보도 동일 시간과 작업량에서 각각 비교한다.",
+      "negative_test": "처리량 향상에 동반된 regret, GPU 비용, 가족별 손실을 공개한다. Fixed 대조와 A1 대조를 분리한다."
+    },
+    {
+      "id": "B07",
+      "title": "원 명제 측정기",
+      "parents": [
+        "M04",
+        "D03"
+      ],
+      "output": "physics.json",
+      "work": "A1, Fixed, B-off를 분리한다. 엔진과 worker 양쪽에서 평가 상태 수·배치·캐시·폐기·요청 시간을 대조한다.",
+      "check": "G03 O1–O6와 oracle을 셔플해도 실행 결정은 불변이어야 한다. 상태 수와 호출 수가 다른 예를 통과해야 한다.",
+      "repair": "M03",
+      "experiment": "A1, Fixed, B-off를 분리한다. 엔진과 worker 양쪽에서 평가 상태 수·배치·캐시·폐기·요청 시간을 대조한다.",
+      "negative_test": "G03 O1–O6와 oracle을 셔플해도 실행 결정은 불변이어야 한다. 상태 수와 호출 수가 다른 예를 통과해야 한다."
+    },
+    {
+      "id": "B08",
+      "title": "자원과 학습 타당성",
+      "parents": [
+        "L02",
+        "B06",
+        "B07"
+      ],
+      "output": "budget.json",
+      "work": "패널별 seed, 군별 유효 행, GPU초·디스크, 부호검정 및 산술평균 교집합 검정력을 검산한다. 유료 자원 없이 실제 소요량을 산정한다.",
+      "check": "검정력 미달의 선택 주장과 필수 비교 미수행을 분리한다. 학습 결과에 따라 panel 수를 바꾸지 않는다.",
+      "repair": "L01",
+      "experiment": "패널별 seed, 군별 유효 행, GPU초·디스크, 부호검정 및 산술평균 교집합 검정력을 검산한다. 유료 자원 없이 실제 소요량을 산정한다.",
+      "negative_test": "검정력 미달의 선택 주장과 필수 비교 미수행을 분리한다. 학습 결과에 따라 panel 수를 바꾸지 않는다."
+    },
+    {
+      "id": "C06",
+      "parents": [
+        "M04",
+        "L02",
+        "B08",
+        "B02"
+      ],
+      "title": "개발 회귀",
+      "work": "Rust release·Foundry·Python 전체, API 1.1, 메모리·캐시·관측기·빌드 재현 검사를 수행한다.",
+      "output": "regression.json",
+      "check": "원 규격의 통과 수·무시 목록·코드 경로를 대조한다. 필터 성공이나 fixture 대체를 거부한다.",
+      "repair": "C01",
+      "experiment": "새 소스와 두 빌드의 binary·worker SHA를 잠근다. Rust 기본·Foundry·Python·기존 재생 및 복구 테스트 전부를 실행한다.",
+      "negative_test": "skip·ignored·오류 원인을 개별 공개한다. 과거 C06 로그 복사 또는 새 코드 미반영이면 거부한다."
+    },
+    {
+      "id": "C07",
+      "parents": [
+        "C06"
+      ],
+      "title": "과학적 동등성",
+      "work": "9개 lane 고정 입력, 양 모델 virtual clock, 8종 외부 어댑터와 추가 가용 엔진, 규칙·관점·TT·정확 regret을 검증한다.",
+      "output": "parity.json",
+      "check": "변경 분류 A와 B-off는 결과 필드가 일치한다. B-on은 적법성·비용·결정 차이를 별도 검사한다.",
+      "repair": "C05",
+      "experiment": "체스 500판과 Othello 500×2, Renju 및 이용 가능한 외부 엔진, 9-lane 가상 시계, 두 GPU 모델을 같은 빌드에서 대조한다.",
+      "negative_test": "7군 공통 제어 구조와 실제 설정의 SHA를 기록한다. 게임별 Optuna 및 누락 adapter가 있으면 기각한다."
+    },
+    {
+      "id": "B09",
+      "title": "C08 선행 판정",
+      "parents": [
+        "C07",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08"
+      ],
+      "output": "preflight.json",
+      "work": "동일 소스·worker·실행 파일·모델·장비에서 신규 C06·C07, B00–08, D03 증거를 결합한다. 노출 회계와 검정력 입력을 잠근다.",
+      "check": "필수 P0/P1 잔여 0, 독립 검토, 원격·백업 ACK, 과거 시도 경로 비충돌을 요구한다. 증거가 없으면 첫 GPU 호출 전에 중단한다.",
+      "repair": "B01",
+      "experiment": "동일 소스·worker·실행 파일·모델·장비에서 신규 C06·C07, B00–08, D03 증거를 결합한다. 노출 회계와 검정력 입력을 잠근다.",
+      "negative_test": "필수 P0/P1 잔여 0, 독립 검토, 원격·백업 ACK, 과거 시도 경로 비충돌을 요구한다. 증거가 없으면 첫 GPU 호출 전에 중단한다."
+    },
+    {
+      "id": "X01",
+      "parents": [
+        "B01"
+      ],
+      "title": "P0 · 요청 종료 비용",
+      "work": "입출력까지 포함한 8 ms 지연의 원인을 판별한다.",
+      "experiment": "M02 입력을 재생하고 서버 역할을 바꿔 계측 활성·비활성을 ABBA와 BAAB로 비교한다. 명령 수신부터 JSON 구성, 문자열 변환, write, flush, 클라이언트 수신까지 단조 시계를 정렬한다.",
+      "check": "1,152건, 288묶음, 단계합과 RTT 일치. 초과와 음의 잔여를 모두 남긴다.",
+      "negative_test": "순번, 전송 길이, 시각을 각각 변조하면 실패해야 한다. 과거 gomoku7의 원인으로 일반화하지 않는다.",
+      "repair": "X01",
+      "output": "latency.json",
+      "files": [
+        "latency.json"
+      ]
+    },
+    {
+      "id": "X02",
+      "parents": [
+        "B01"
+      ],
+      "title": "P0 · 실제 평가량",
+      "work": "상태 수·padding·호출·시뮬레이션의 동등성을 분리한다.",
+      "experiment": "9게임과 두 모델을 원본, 12행 상한, 단일행 graph로 비교한다. 실제 실행된 행과 합성 응답을 분리하고 부족한 쌍도 집계한다.",
+      "check": "단일행 정량 40묶음의 한 반복에서 행·슬롯·호출이 제어기별 각각 480이다. 배치 QUARTZ 520슬롯·80호출과 구별한다. 동일한 sims 부분집합은 별도로 보고한다.",
+      "negative_test": "합성행을 NN 행에 합산하거나 12행 미달을 포함하면 기각한다. 간접 지표로 승률을 판정하지 않는다.",
+      "repair": "X02",
+      "output": "equal.json",
+      "files": [
+        "equal.json"
+      ]
+    },
+    {
+      "id": "X03",
+      "parents": [
+        "B01"
+      ],
+      "title": "P0 · 선택과 방문분포의 충돌",
+      "work": "전술 개입 가능성과 데이터 오류를 나눈다.",
+      "experiment": "dev_learning generate로 9게임 × 12개 개시 × 2방식의 216판을 생성해 파일별 SHA와 panel.json을 동결한다. 실제 선택과 방문된 대안에서 상대의 합법 응수를 전수 검사한다. 유효한 입력과 행동을 보존하고 바뀐 행동을 학습 타깃으로 덮어쓰지 않는다.",
+      "check": "15개 충돌과 58개 대안에 대해 동결 엔진 결과를 재계산한다. 관측한 전술적 구제와 실제 코드 분기 입증을 구별한다.",
+      "negative_test": "무승부를 패배로 읽거나 player 부호를 바꾸면 실패해야 한다.",
+      "repair": "X03",
+      "output": "veto.json",
+      "files": [
+        "panel.json",
+        "veto.json"
+      ]
+    },
+    {
+      "id": "X04",
+      "parents": [
+        "X01"
+      ],
+      "title": "P1 · 비용 보정 변이",
+      "work": "과도하게 보수적인 비용 상한의 장점을 유지하고 실행 가능한 탐색을 덜 포기한다.",
+      "experiment": "36개 과거 Combo171 요청에서 첫 예산 교차점 점수를 계산한다. q=0과 이전 전체 증가 상한, 새 경계 점수를 과거 Gen2와 동결 후 GPU 재생으로 검증한다.",
+      "check": "정수 동률, 6,561개 열거, 순위 단조성과 완전 기록을 검사한다. 배포 기한 효력은 미확인으로 둔다.",
+      "negative_test": "검열을 0으로 채우거나 모델 이동에서 95%를 보장하면 기각한다.",
+      "repair": "X01",
+      "output": "boundary.json",
+      "files": [
+        "boundary.json",
+        "retimed.json"
+      ]
+    },
+    {
+      "id": "X05",
+      "parents": [
+        "X02"
+      ],
+      "title": "P1 · CPU 관측 피드백",
+      "work": "수학적 제어기에 제공할 인과적 관측만 예측한다.",
+      "experiment": "X02의 계수 검토를 선행한다. 입력은 상한형 응답과 분리한 기존 results.json의 GPU 가상 기록 5회다. 7계열을 하나씩 제외한다. LSTM, Plastic CTM, CMM-Koopman을 동결한 학습량으로 학습하고 직전 교체 통계에 대해 다음 선두 교체와 가치 변화를 평가한다.",
+      "check": "21개 체크포인트의 재현성과 접두부 인과성을 확인한다. 열세이면 관측기 교체를 보류한다.",
+      "negative_test": "계열 누수, 미래 특징, 중복 가중, 행동 직접 선택을 모두 기각한다.",
+      "repair": "X02",
+      "output": "observer.json",
+      "files": [
+        "observer.json"
+      ]
+    },
+    {
+      "id": "X06",
+      "parents": [
+        "X03"
+      ],
+      "title": "P1 · 종국 자기대국과 학습",
+      "work": "Q와 F의 자기대국 자료가 다음 평가기에 주는 영향을 검증한다.",
+      "experiment": "X03에 동결한 동일 패널에서 환경별 훈련 8개와 검증 4개의 두 방식 자기대국을 재검증한다. 동일 초기화와 학습량의 Quick-CapsNet·Transformer·SE를 세 seed에서 직접 학습한다.",
+      "check": "216판의 종국 및 시점별 부호를 재검증한다. 충돌 9쌍 격리, 6개 재로딩, 교사 증류와 게임별 튜닝 없음.",
+      "negative_test": "미완주를 무승부 처리하거나 지지집합 밖 행동에 확률을 합성하면 실패한다.",
+      "repair": "X03",
+      "output": "learning.json",
+      "files": [
+        "learning.json"
+      ]
+    },
+    {
+      "id": "X07",
+      "parents": [
+        "X06"
+      ],
+      "title": "P1 · 공통 검증과 감도",
+      "work": "학습과 평가 분포 이동을 분리한다.",
+      "experiment": "충돌한 15개 시점만 제외한 대조를 다시 학습한다. 주 분석의 공통 3,211행에 총 12개 가중치를 재투입하고 상수 0과 합법 균등 정책에 비교한다.",
+      "check": "두 학습 자료 해시와 교집합, 검증행 중복 횟수, 계열별 지표 재계산이 일치해야 한다.",
+      "negative_test": "검증 자료만 바꿔 개선을 주장하거나 초기화 3종을 독립 대국 표본으로 세면 실패한다.",
+      "repair": "X06",
+      "output": "sensitivity.json",
+      "files": [
+        "sensitivity.json",
+        "cross.json",
+        "common-audit.json"
+      ]
+    },
+    {
+      "id": "X08",
+      "parents": [
+        "X07"
+      ],
+      "title": "P1 · 동일 학습량 대조",
+      "work": "오목 자료 구성과 추가 갱신의 혼동을 줄인다.",
+      "experiment": "동일한 대국 순서로 348행에서 37행을 결정론적으로 취한다. 8게임의 자료 불변, 팔당 2,705행·230회 갱신과 3,211행 공통 평가를 검증한다.",
+      "check": "6개 모델 재로딩과 모든 seed 결과를 보존한다. 생성비용·분포가 같지 않음을 명시한다.",
+      "negative_test": "시드별 최고 결과만 선택하거나 모델별 배치 순서가 달라지면 기각한다.",
+      "repair": "X07",
+      "output": "matched.json",
+      "files": [
+        "matched.json"
+      ]
+    },
+    {
+      "id": "X09",
+      "parents": [
+        "X06",
+        "X02"
+      ],
+      "title": "P1 · 신경망 재투입",
+      "work": "실제 검색이 학습한 평가기를 사용할 수 있는지 확인한다.",
+      "experiment": "주 실험 6개 체크포인트를 온전한 matched_mean 읽기 경로로 불러온다. 같은 제어기에서 모델 출처만 바꾸고 9개 게임에서 좌석을 교대한다.",
+      "check": "출처·합법성·종국·검열·신경망 호출을 추적한다. 부분 대국을 분모에서 숨기지 않는다.",
+      "negative_test": "미지원 모델을 다른 판독기로 열거나 검열을 무승부로 간주하거나 개발 국면에서 우위를 확증하면 실패한다.",
+      "repair": "X06",
+      "output": "return.json",
+      "files": [
+        "return.json"
+      ]
+    },
+    {
+      "id": "Y01",
+      "title": "원전과 두 기준선",
+      "work": "QUARTZ의 기대 후회 감소와 CLIPR의 철회·재진입을 분리하고 이전 두 문서 해시를 검증한다.",
+      "experiment": "QUARTZ의 기대 후회 감소와 CLIPR의 철회·재진입을 분리하고 이전 두 문서 해시를 검증한다.",
+      "negative_test": "게임별 재조정 또는 제어기 대체를 시도하면 중단한다.",
+      "check": "근거 파일과 원자료를 대조한 뒤 다음 반증을 적용한다. 게임별 재조정 또는 제어기 대체를 시도하면 중단한다.",
+      "output": "Y01-review.json",
+      "parents": [
+        "B09",
+        "X03",
+        "X05"
+      ],
+      "repair": "B09",
+      "evidence": "DESIGN.md",
+      "decision": "개발 범위 고정"
+    },
+    {
+      "id": "Y02",
+      "title": "P0-A 시간 경계",
+      "work": "217수 문제에서 CPU 실제·가상 시계와 빌드별 마지막 블록 및 전술 종료 원인을 대조한다.",
+      "experiment": "217수 문제에서 CPU 실제·가상 시계와 빌드별 마지막 블록 및 전술 종료 원인을 대조한다.",
+      "negative_test": "가상 시계에 실제 시각 의존성을 주입하거나 5/50 실패를 삭제하면 실패한다.",
+      "check": "근거 파일과 원자료를 대조한 뒤 다음 반증을 적용한다. 가상 시계에 실제 시각 의존성을 주입하거나 5/50 실패를 삭제하면 실패한다.",
+      "output": "Y02-review.json",
+      "parents": [
+        "Y01",
+        "X01"
+      ],
+      "repair": "X03",
+      "evidence": "P0A.md",
+      "decision": "시간 수정만으로 방어 실패가 남았다."
+    },
+    {
+      "id": "Y03",
+      "title": "P0-B 규칙별 위협",
+      "work": "Freestyle·Omok에서 유일 방어를 독립 전수 검사와 대조한다. 검증한 집합만 채택한다.",
+      "experiment": "Freestyle·Omok에서 유일 방어를 독립 전수 검사와 대조한다. 검증한 집합만 채택한다.",
+      "negative_test": "금수 방어, 자기 즉시 승리, 이중 위협 및 미지원 변형을 검사한다.",
+      "check": "근거 파일과 원자료를 대조한 뒤 다음 반증을 적용한다. 금수 방어, 자기 즉시 승리, 이중 위협 및 미지원 변형을 검사한다.",
+      "output": "Y03-review.json",
+      "parents": [
+        "Y02",
+        "X03"
+      ],
+      "repair": "Y02",
+      "evidence": "P0B.md",
+      "decision": "152상태에서 4170696개 응수 확인"
+    },
+    {
+      "id": "Y04",
+      "title": "응답과 기한 재감사",
+      "work": "명시적 move와 필수 평가를 분리하고 절대 기한이 지난 증명이 거부되는지 확인한다.",
+      "experiment": "명시적 move와 필수 평가를 분리하고 절대 기한이 지난 증명이 거부되는지 확인한다.",
+      "negative_test": "CLI, search, 자기대국에 증명 전용 응답이 새거나 가짜 가치가 기록되면 중단한다.",
+      "check": "근거 파일과 원자료를 대조한 뒤 다음 반증을 적용한다. CLI, search, 자기대국에 증명 전용 응답이 새거나 가짜 가치가 기록되면 중단한다.",
+      "output": "Y04-review.json",
+      "parents": [
+        "Y03"
+      ],
+      "repair": "Y03",
+      "evidence": "P0FIX.md",
+      "decision": "기존 옵션 누출 수정. debug 왕복 초과 2건"
+    },
+    {
+      "id": "Y05",
+      "title": "P0 최종 실시간 대조",
+      "work": "9환경 두 GPU 평가기에서 2304건씩 세 회차를 구분하고 초과의 검색·서버·수신 경계를 찾는다.",
+      "experiment": "9환경 두 GPU 평가기에서 2304건씩 세 회차를 구분하고 초과의 검색·서버·수신 경계를 찾는다.",
+      "negative_test": "응답 누락, 재시도 성공으로 최초 실패 덮기, 미계측 호출을 성공으로 처리하면 실패한다.",
+      "check": "근거 파일과 원자료를 대조한 뒤 다음 반증을 적용한다. 응답 누락, 재시도 성공으로 최초 실패 덮기, 미계측 호출을 성공으로 처리하면 실패한다.",
+      "output": "Y05-review.json",
+      "parents": [
+        "Y04",
+        "X02"
+      ],
+      "repair": "Y04",
+      "evidence": "GUARD.md",
+      "decision": "최종 QUARTZ 4/576 초과. X10 미결"
+    },
+    {
+      "id": "Y06",
+      "title": "P1-A 게임 간 정확해",
+      "work": "독립 규칙으로 후반 전체를 재계산하고 삼목 고정표로 동일 시뮬레이션 예산을 배정한다.",
+      "experiment": "독립 규칙으로 후반 전체를 재계산하고 삼목 고정표로 동일 시뮬레이션 예산을 배정한다.",
+      "negative_test": "긴 검색으로 평가 표본을 선택하거나 형제 환경을 훈련에 섞으면 실패한다.",
+      "check": "근거 파일과 원자료를 대조한 뒤 다음 반증을 적용한다. 긴 검색으로 평가 표본을 선택하거나 형제 환경을 훈련에 섞으면 실패한다.",
+      "output": "Y06-review.json",
+      "parents": [
+        "Y01"
+      ],
+      "repair": "Y01",
+      "evidence": "P1A.md",
+      "decision": "88에서 74. Hex에 개선 집중"
+    },
+    {
+      "id": "Y07",
+      "title": "P1-B 재진입",
+      "work": "고정·교체·짧은 관측 고정 대조에서 지연 두 쌍, 미선택 결과 검열과 전환 경로 질량을 검증한다.",
+      "experiment": "고정·교체·짧은 관측 고정 대조에서 지연 두 쌍, 미선택 결과 검열과 전환 경로 질량을 검증한다.",
+      "negative_test": "전환의 결합 질량 손실이나 미래 관측 교란의 전파를 거부한다.",
+      "check": "근거 파일과 원자료를 대조한 뒤 다음 반증을 적용한다. 전환의 결합 질량 손실이나 미래 관측 교란의 전파를 거부한다.",
+      "output": "Y07-review.json",
+      "parents": [
+        "Y06"
+      ],
+      "repair": "Y06",
+      "evidence": "P1B.md",
+      "decision": "재진입의 독립 우위 미확인"
+    },
+    {
+      "id": "Y08",
+      "title": "P1-C 두 추정 항의 교차",
+      "work": "동일 훈련 관측에서 계열을 통째로 제외하고 변화와 이득 각 항을 신경망 또는 직접법으로 비교한다.",
+      "experiment": "동일 훈련 관측에서 계열을 통째로 제외하고 변화와 이득 각 항을 신경망 또는 직접법으로 비교한다.",
+      "negative_test": "게임 ID 및 형제 크기 유입과 가중치 불일치를 거부한다.",
+      "check": "근거 파일과 원자료를 대조한 뒤 다음 반증을 적용한다. 게임 ID 및 형제 크기 유입과 가중치 불일치를 거부한다.",
+      "output": "Y08-review.json",
+      "parents": [
+        "Y06",
+        "X05"
+      ],
+      "repair": "Y06",
+      "evidence": "P1C.md",
+      "decision": "네 CPU 모델. 이득만 신경망인 경우 총후회 75"
+    },
+    {
+      "id": "Y09",
+      "title": "평가기 외삽",
+      "work": "동일 가중치의 256개 입력과 기존 기록을 재현한 후 다른 평가기에 전이한다. 계열 가중 평균을 같이 제시한다.",
+      "experiment": "동일 가중치의 256개 입력과 기존 기록을 재현한 후 다른 평가기에 전이한다. 계열 가중 평균을 같이 제시한다.",
+      "negative_test": "합산 개선만 보존하고 Hex 손실을 삭제하면 실패한다.",
+      "check": "근거 파일과 원자료를 대조한 뒤 다음 반증을 적용한다. 합산 개선만 보존하고 Hex 손실을 삭제하면 실패한다.",
+      "output": "Y09-review.json",
+      "parents": [
+        "Y07",
+        "Y08"
+      ],
+      "repair": "Y08",
+      "evidence": "TRANSFER2.md",
+      "decision": "Combo171 총합 80→73. 계열 평균 25% 악화"
+    },
+    {
+      "id": "Y10",
+      "title": "P1-D 실대국",
+      "work": "같은 3025행과 255회 갱신으로 9회 학습하고 27개 새 개시에서 108판과 방어 사례를 재검증한다.",
+      "experiment": "같은 3025행과 255회 갱신으로 9회 학습하고 27개 새 개시에서 108판과 방어 사례를 재검증한다.",
+      "negative_test": "동일 시드 중복, 중단 대국 은폐, 행동과 방문 표적 혼동을 거부한다.",
+      "check": "근거 파일과 원자료를 대조한 뒤 다음 반증을 적용한다. 동일 시드 중복, 중단 대국 은폐, 행동과 방문 표적 혼동을 거부한다.",
+      "output": "Y10-review.json",
+      "parents": [
+        "Y01",
+        "X09"
+      ],
+      "repair": "X06",
+      "evidence": "P1D.md",
+      "decision": "마스크와 교정의 강도 우위 보류"
+    },
+    {
+      "id": "Y11",
+      "title": "P1-E 트리 보존",
+      "work": "두 루트의 32회 시점에서 중단하고 하나만 128회를 더 검색한다. 4032개 접두 및 종료점을 동결 실행과 대조한다.",
+      "experiment": "두 루트의 32회 시점에서 중단하고 하나만 128회를 더 검색한다. 4032개 접두 및 종료점을 동결 실행과 대조한다.",
+      "negative_test": "재시작, 합성행, 만료 응답, 불일치 루트 또는 정책별 실측 작업량 차이를 거부한다.",
+      "check": "근거 파일과 원자료를 대조한 뒤 다음 반증을 적용한다. 재시작, 합성행, 만료 응답, 불일치 루트 또는 정책별 실측 작업량 차이를 거부한다.",
+      "output": "Y11-review.json",
+      "parents": [
+        "Y01",
+        "X02"
+      ],
+      "repair": "Y01",
+      "evidence": "P1E.md",
+      "decision": "동일 계산량에서 변화 75, 가치 60"
+    },
+    {
+      "id": "Y12",
+      "title": "P1-E2 순차 중단",
+      "work": "한 루트만 열고 보정 자료의 기회비용으로 연장을 결정한다. 48회 모두 84개 중 42회 예산 소진을 검사한다.",
+      "experiment": "한 루트만 열고 보정 자료의 기회비용으로 연장을 결정한다. 48회 모두 84개 중 42회 예산 소진을 검사한다.",
+      "negative_test": "다음 국면의 정보 유입, 미선택 학습, 의무 연장 누락을 거부한다.",
+      "check": "근거 파일과 원자료를 대조한 뒤 다음 반증을 적용한다. 다음 국면의 정보 유입, 미선택 학습, 의무 연장 누락을 거부한다.",
+      "output": "Y12-review.json",
+      "parents": [
+        "Y11"
+      ],
+      "repair": "Y11",
+      "evidence": "P1E_ONLINE.md",
+      "decision": "관계 빈도 53, 신경망 가치 56, 신경망 변화 76"
+    },
+    {
+      "id": "Z01",
+      "parents": [
+        "Y01",
+        "Y04",
+        "Y11"
+      ],
+      "title": "출처와 비용",
+      "work": "동결 RC와 개발 트리 및 CLIPR 재진입 원전을 대조한다.",
+      "experiment": "동결 RC와 개발 트리 및 CLIPR 재진입 원전을 대조한다. 옛 제어 계약과 관측기 경계를 유지한다.",
+      "check": "옛 제어 계약과 관측기 경계를 유지한다.",
+      "negative_test": "게임별 튜닝이나 가중치의 제어권 인수를 거부한다.",
+      "repair": "Y01",
+      "evidence": "docs/research/quartz-20270101/DESIGN.md",
+      "output": "Z01-review.json",
+      "decision": "동결 유지"
+    },
+    {
+      "id": "Z02",
+      "parents": [
+        "Z01",
+        "Y05"
+      ],
+      "title": "P0-A 기한과 루트 보존",
+      "work": "요청 기한을 내부 검사에 반영하고 중복 통계를 제거한다.",
+      "experiment": "요청 기한을 내부 검사에 반영하고 중복 통계를 제거한다. 가상 시계의 동일 응답과 실제 시계의 왕복을 각각 확인한다.",
+      "check": "가상 시계의 동일 응답과 실제 시계의 왕복을 각각 확인한다.",
+      "negative_test": "검색 초과가 없어도 서버와 전송 초과를 누락하면 실패한다.",
+      "repair": "Z01",
+      "evidence": "docs/research/quartz-20270101/WALL.json",
+      "output": "Z02-review.json",
+      "decision": "기존 키에서 초과 잔존"
+    },
+    {
+      "id": "Z03",
+      "parents": [
+        "Z02"
+      ],
+      "title": "반환 경로 분해",
+      "work": "표 재사용과 엔진 해제의 경과 시간을 분리 계측한다.",
+      "experiment": "표 재사용과 엔진 해제의 경과 시간을 분리 계측한다. CPU 네 조건과 GPU 교차에서 계측 부작용을 보존한다.",
+      "check": "CPU 네 조건과 GPU 교차에서 계측 부작용을 보존한다.",
+      "negative_test": "CPU 잔여 비율을 GPU 전체 시간에 적용하지 않는다.",
+      "repair": "Z02",
+      "evidence": "docs/research/quartz-20270101/DROP.json",
+      "output": "Z03-review.json",
+      "decision": "엔진 해제 비용 확인"
+    },
+    {
+      "id": "Z04",
+      "parents": [
+        "Z03"
+      ],
+      "title": "회수 비용 추정",
+      "work": "계측 표본을 합쳐 비음수 최소제곱을 한 번 적용한다.",
+      "experiment": "계측 표본을 합쳐 비음수 최소제곱을 한 번 적용한다. 표본수와 단위 및 예측 부족분을 공개한다.",
+      "check": "표본수와 단위 및 예측 부족분을 공개한다.",
+      "negative_test": "새 시드에 재적합하거나 추정치를 상한으로 쓰면 기각한다.",
+      "repair": "Z03",
+      "evidence": "docs/research/quartz-20270101/PROFILE.json",
+      "output": "Z04-review.json",
+      "decision": "국소 추정만 허용"
+    },
+    {
+      "id": "Z05",
+      "parents": [
+        "Z04",
+        "Y03"
+      ],
+      "title": "P0-B 행동과 비용 대조",
+      "work": "가상 행동을 대조하고 새 시드에서 옵션 블록 허용식의 값을 검사한다.",
+      "experiment": "가상 행동을 대조하고 새 시드에서 옵션 블록 허용식의 값을 검사한다. 두 대조군의 초과와 실제 작업량 및 선택 변화를 모두 보존하고 217수 전술 회귀를 재검한다.",
+      "check": "두 대조군의 초과와 실제 작업량 및 선택 변화를 모두 보존하고 217수 전술 회귀를 재검한다.",
+      "negative_test": "계측 없는 하위군 누락과 실시간 행동 변화를 무비용으로 보는 해석을 거부한다.",
+      "repair": "Z02",
+      "evidence": "docs/research/quartz-20270101/FRESH.json",
+      "output": "Z05-review.json",
+      "decision": "실시간 우위 미확정, release 전술 회귀 확인, debug 재검 필요"
+    },
+    {
+      "id": "Z06",
+      "parents": [
+        "Z01",
+        "Y06",
+        "Y12"
+      ],
+      "title": "P1-A와 E 정확해와 순위",
+      "work": "다섯 환경의 모든 행동 가치를 별도 구현으로 확인하고 6칸 연장을 검산한다.",
+      "experiment": "다섯 환경의 모든 행동 가치를 별도 구현으로 확인하고 6칸 연장을 검산한다. 실행 중 이력만 이용하고 구매 수와 GPU 행 수를 대조한다.",
+      "check": "실행 중 이력만 이용하고 구매 수와 GPU 행 수를 대조한다.",
+      "negative_test": "사후 정답이 제어기로 들어가면 중단한다.",
+      "repair": "Y06",
+      "evidence": "docs/research/quartz-20270101/INDEPENDENT.json",
+      "output": "Z06-review.json",
+      "decision": "6칸 결정 재현"
+    },
+    {
+      "id": "Z07",
+      "parents": [
+        "Z06",
+        "Y07",
+        "Y09"
+      ],
+      "title": "P1-B와 E2 재진입과 순차 배정",
+      "work": "8칸에서 적격성 사전 조사 없이 6개 정책을 실행한다.",
+      "experiment": "8칸에서 적격성 사전 조사 없이 6개 정책을 실행한다. 자동 종료 비용과 구매, 지연 공개, 정책별 후회 및 계열 평균을 확인한다.",
+      "check": "자동 종료 비용과 구매, 지연 공개, 정책별 후회 및 계열 평균을 확인한다.",
+      "negative_test": "우도 대조를 빼거나 CPU 연장을 GPU 재평가로 세면 기각한다.",
+      "repair": "Z06",
+      "evidence": "docs/research/quartz-20270101/STREAM.json",
+      "output": "Z07-review.json",
+      "decision": "평가기 의존성 잔존"
+    },
+    {
+      "id": "Z08",
+      "parents": [
+        "Z07",
+        "Y08"
+      ],
+      "title": "P1-C 절대 이득과 자유 정지",
+      "work": "계열을 뺀 6칸 훈련에서 8칸의 연장 여부를 예측한다.",
+      "experiment": "계열을 뺀 6칸 훈련에서 8칸의 연장 여부를 예측한다. 영 비용, 강제 쿼터, 단기 및 장기 대조를 구분하고 관측기의 부호와 오차를 검사한다.",
+      "check": "영 비용, 강제 쿼터, 단기 및 장기 대조를 구분하고 관측기의 부호와 오차를 검사한다.",
+      "negative_test": "평가 계열 유입과 가변 비용을 동일 예산으로 취급하는 해석을 거부한다.",
+      "repair": "Z06",
+      "evidence": "docs/research/quartz-20270101/GAIN.json",
+      "output": "Z08-review.json",
+      "decision": "실비 하 자유 정지 미확정"
+    },
+    {
+      "id": "Z09",
+      "parents": [
+        "Z01",
+        "Y10"
+      ],
+      "title": "P1-D 훈련 표적",
+      "work": "세 초기화와 세 개시의 두 좌석을 교차한다.",
+      "experiment": "세 초기화와 세 개시의 두 좌석을 교차한다. 아홉 환경에서 미완주 범위와 계열 균등 점수를 복원한다.",
+      "check": "아홉 환경에서 미완주 범위와 계열 균등 점수를 복원한다.",
+      "negative_test": "누락 조합, 미완주 무승부 대체, 재사용 대국 중복 합산을 거부한다.",
+      "repair": "Y10",
+      "evidence": "docs/research/quartz-20270101/ARENA.json",
+      "output": "Z09-review.json",
+      "decision": "새로운 훈련 우위 주장 보류"
+    },
+    {
+      "id": "W01",
+      "parents": [
+        "Z02",
+        "Z05"
+      ],
+      "title": "P0-1 기한",
+      "work": "필수 및 선택 검사 시점을 분리한다.",
+      "experiment": "필수 및 선택 검사 시점을 분리한다. 경계 양쪽과 실제 프레임을 검산한다.",
+      "check": "경계 양쪽과 실제 프레임을 검산한다.",
+      "negative_test": "생략 근거 누락과 이중 차감을 거부한다.",
+      "repair": "Z02",
+      "evidence": "docs/research/quartz-paid-20270101/DEADLINE.md",
+      "output": "W01-review.json",
+      "decision": "과거 실패의 원인 미확정"
+    },
+    {
+      "id": "W02",
+      "parents": [
+        "Z03",
+        "Z04",
+        "Z05"
+      ],
+      "title": "P0-2 전이표",
+      "work": "동기 반환을 유지하며 버킷 초기 예약을 지연한다.",
+      "experiment": "동기 반환을 유지하며 버킷 초기 예약을 지연한다. CPU 순서와 9환경 GPU 작업량을 대조한다.",
+      "check": "CPU 순서와 9환경 GPU 작업량을 대조한다.",
+      "negative_test": "혼합 순서에서만 빨라지는 후보를 보류한다.",
+      "repair": "Z03",
+      "evidence": "docs/research/quartz-paid-20270101/MEMGPU.md",
+      "output": "W02-review.json",
+      "decision": "기준 유지"
+    },
+    {
+      "id": "W03",
+      "parents": [
+        "Z06",
+        "Z07"
+      ],
+      "title": "P1-1 한 잎",
+      "work": "실제 미스에 추가 평가를 삽입한다.",
+      "experiment": "실제 미스에 추가 평가를 삽입한다. 단기 접두와 160회 대조, 행과 키를 확인한다.",
+      "check": "단기 접두와 160회 대조, 행과 키를 확인한다.",
+      "negative_test": "동가치 행동 변경을 이득으로 세면 실패한다.",
+      "repair": "Z06",
+      "evidence": "docs/research/quartz-paid-20270101/EIGHT.json",
+      "output": "W03-review.json",
+      "decision": "현 표본에서 승격 제외"
+    },
+    {
+      "id": "W04",
+      "parents": [
+        "W03",
+        "Z08"
+      ],
+      "title": "P1-2·3 변화와 가치",
+      "work": "계열 제외 모형, 지연 피드백과 거절 집합의 추가 구매를 검사한다.",
+      "experiment": "계열 제외 모형, 지연 피드백과 거절 집합의 추가 구매를 검사한다. 실제 7개 정책 및 무작위 보충을 재계산한다.",
+      "check": "실제 7개 정책 및 무작위 보충을 재계산한다.",
+      "negative_test": "미선택 정보 사용과 비용 누락을 거부한다.",
+      "repair": "W03",
+      "evidence": "docs/research/quartz-paid-20270101/MATH.md",
+      "output": "W04-review.json",
+      "decision": "증분 가치 미확인"
+    },
+    {
+      "id": "W05",
+      "parents": [
+        "W04"
+      ],
+      "title": "P1-3 지평 및 배정",
+      "work": "새 국면에서 불확실성과 세 결합 규칙을 양방향 검증한다.",
+      "experiment": "새 국면에서 불확실성과 세 결합 규칙을 양방향 검증한다. 환경 내 배정 및 오델로 제외 효과를 분리한다.",
+      "check": "환경 내 배정 및 오델로 제외 효과를 분리한다.",
+      "negative_test": "특정 순서의 승리를 재진입의 우위로 인정하지 않는다.",
+      "repair": "W04",
+      "evidence": "docs/research/quartz-paid-20270101/PRODUCT.md",
+      "output": "W05-review.json",
+      "decision": "U는 후속 기준"
+    },
+    {
+      "id": "W06",
+      "parents": [
+        "W05",
+        "W01"
+      ],
+      "title": "P1-3 단일 트리",
+      "work": "48회에서 현재 트리의 연장 비트를 송신한다.",
+      "experiment": "48회에서 현재 트리의 연장 비트를 송신한다. 동일 국면별 최종 응답과 계산량을 검사한다.",
+      "check": "동일 국면별 최종 응답과 계산량을 검사한다.",
+      "negative_test": "미리 센 기회 수를 일반 온라인 중단으로 취급하지 않는다.",
+      "repair": "W05",
+      "evidence": "docs/research/quartz-paid-20270101/CONTINUE.md",
+      "output": "W06-review.json",
+      "decision": "실시간 검증 필요"
+    },
+    {
+      "id": "W07",
+      "parents": [
+        "Z09"
+      ],
+      "title": "P1-4 훈련",
+      "work": "세 표적과 세 초기화를 교차한다.",
+      "experiment": "세 표적과 세 초기화를 교차한다. 가치 오차, 방어 및 계열 기여를 검사한다.",
+      "check": "가치 오차, 방어 및 계열 기여를 검사한다.",
+      "negative_test": "특정 계열의 기여로 운영 표적을 변경하지 않는다.",
+      "repair": "Z09",
+      "evidence": "docs/research/quartz-paid-20270101/TRAIN.md",
+      "output": "W07-review.json",
+      "decision": "방문 유지"
+    },
+    {
+      "id": "Q01",
+      "parents": [
+        "W05",
+        "W06"
+      ],
+      "title": "입력 분리",
+      "work": "기존 세 패널과 신규 패널의 대칭을 확인한다.",
+      "experiment": "기존 세 패널과 신규 패널의 대칭을 확인한다. 규칙과 합법 행동 가치를 모두 다시 계산한다.",
+      "check": "규칙과 합법 행동 가치를 모두 다시 계산한다.",
+      "negative_test": "중복을 독립 표본으로 세면 실패한다.",
+      "repair": "W05",
+      "evidence": "docs/research/quartz-online-20270101/PANEL.json",
+      "output": "Q01-review.json",
+      "decision": "7553개 행동 확인"
+    },
+    {
+      "id": "Q02",
+      "parents": [
+        "Q01"
+      ],
+      "title": "P0-A 미지의 지평",
+      "work": "48회에서 첫 판단과 보완 배정을 집행한다.",
+      "experiment": "48회에서 첫 판단과 보완 배정을 집행한다. 선택한 미래 신호만 두 쌍 뒤 공개한다.",
+      "check": "선택한 미래 신호만 두 쌍 뒤 공개한다.",
+      "negative_test": "후속 국면·남은 개수·미구매 결과 누설을 거부한다.",
+      "repair": "Q01",
+      "evidence": "docs/research/quartz-online-20270101/AUDIT.json",
+      "output": "Q02-review.json",
+      "decision": "고정 계산량에서 방향 재현"
+    },
+    {
+      "id": "Q03",
+      "parents": [
+        "Q02"
+      ],
+      "title": "P0-A 중간 예산",
+      "work": "쌍당 208회로 집중과 분산을 대조한다.",
+      "experiment": "쌍당 208회로 집중과 분산을 대조한다. 96과 112의 국면별 최저 손실을 합산한다.",
+      "check": "96과 112의 국면별 최저 손실을 합산한다.",
+      "negative_test": "홀수 비용을 숨기면 실패한다.",
+      "repair": "Q02",
+      "evidence": "docs/research/quartz-online-20270101/MIDDLE.md",
+      "output": "Q03-review.json",
+      "decision": "유한 패널에 한정"
+    },
+    {
+      "id": "Q04",
+      "parents": [
+        "W01",
+        "W02",
+        "Q02"
+      ],
+      "title": "P0-B 8 ms",
+      "work": "시간 제한에서 연장·동전·기존 엔진을 함께 측정한다.",
+      "experiment": "시간 제한에서 연장·동전·기존 엔진을 함께 측정한다. 결정 이전 동일성과 세 종류의 기한을 분리한다.",
+      "check": "결정 이전 동일성과 세 종류의 기한을 분리한다.",
+      "negative_test": "강제 종료를 배정 성공으로 세지 않는다.",
+      "repair": "W01",
+      "evidence": "docs/research/quartz-online-20270101/WALL.md",
+      "output": "Q04-review.json",
+      "decision": "원래 엔진 유지"
+    },
+    {
+      "id": "Q05",
+      "parents": [
+        "W03",
+        "W04"
+      ],
+      "title": "P1-B 슬롯",
+      "work": "남는 슬롯의 손자 선점을 무작위와 대조한다.",
+      "experiment": "남는 슬롯의 손자 선점을 무작위와 대조한다. 캐시 적중과 원게임 손익을 별도 검산한다.",
+      "check": "캐시 적중과 원게임 손익을 별도 검산한다.",
+      "negative_test": "실평가 행 비용 누락을 거부한다.",
+      "repair": "W03",
+      "evidence": "docs/research/quartz-online-20270101/SLOT.md",
+      "output": "Q05-review.json",
+      "decision": "빈 슬롯 유지"
+    },
+    {
+      "id": "Q06",
+      "parents": [
+        "Q01",
+        "W04"
+      ],
+      "title": "P1-C 부호",
+      "work": "Gen2에서 계열을 제외하고 8개 관측기를 학습한다.",
+      "experiment": "Gen2에서 계열을 제외하고 8개 관측기를 학습한다. KT와 두 예측기의 오차 항등식을 계산한다.",
+      "check": "KT와 두 예측기의 오차 항등식을 계산한다.",
+      "negative_test": "미지 계열의 표적이나 평가기 재보정을 금한다.",
+      "repair": "W04",
+      "evidence": "docs/research/quartz-online-20270101/SIGN.md",
+      "output": "Q06-review.json",
+      "decision": "정책 손익을 별도 평가"
+    },
+    {
+      "id": "Q07",
+      "parents": [
+        "Q02",
+        "Q06"
+      ],
+      "title": "P1-A·E 제어 결합",
+      "work": "U와 고정·우도·재진입·부호 모형을 비교한다.",
+      "experiment": "U와 고정·우도·재진입·부호 모형을 비교한다. 입력 순서와 오델로 제외 효과를 분해한다.",
+      "check": "입력 순서와 오델로 제외 효과를 분해한다.",
+      "negative_test": "표본 MSE 감소만으로 승격하지 않는다.",
+      "repair": "Q06",
+      "evidence": "docs/research/quartz-online-20270101/SCORE.json",
+      "output": "Q07-review.json",
+      "decision": "U를 저예산 대조로 유지"
+    },
+    {
+      "id": "Q08",
+      "parents": [
+        "W07"
+      ],
+      "title": "P1-D 대국",
+      "work": "3개 훈련 표적을 9환경에서 교차한다.",
+      "experiment": "3개 훈련 표적을 9환경에서 교차한다. 정확해 판독과 양쪽 좌석 대국을 구분한다.",
+      "check": "정확해 판독과 양쪽 좌석 대국을 구분한다.",
+      "negative_test": "선호하는 초기화만 고르거나 미완주를 배제하지 않는다.",
+      "repair": "W07",
+      "evidence": "docs/research/quartz-online-20270101/ARENA.md",
+      "output": "Q08-review.json",
+      "decision": "방문분포 유지"
+    },
+    {
+      "id": "Q09",
+      "parents": [
+        "Z01"
+      ],
+      "title": "P0-C 자동 검사",
+      "work": "전체 이력과 외부 실행 자산이 필요한 검사를 복구한다.",
+      "experiment": "전체 이력과 외부 실행 자산이 필요한 검사를 복구한다. 기존 서식 게이트와 독립 연구 검사를 모두 읽는다.",
+      "check": "기존 서식 게이트와 독립 연구 검사를 모두 읽는다.",
+      "negative_test": "기존 실패를 성공으로 재분류하지 않는다.",
+      "repair": "Z01",
+      "evidence": "docs/research/quartz-online-20270101/CI.md",
+      "output": "Q09-review.json",
+      "decision": "저장소 전체 미해결"
+    },
+    {
+      "id": "J01",
+      "parents": [
+        "Q01"
+      ],
+      "title": "중반 분리",
+      "work": "기존 궤도와 겹치지 않는 개시를 생성하고 선수와 규칙을 기록한다.",
+      "experiment": "기존 궤도와 겹치지 않는 개시를 생성하고 선수와 규칙을 기록한다. 환경별 96개와 필터 탈락을 대조한다.",
+      "check": "환경별 96개와 필터 탈락을 대조한다.",
+      "negative_test": "중복과 조기 종결을 주입한다.",
+      "repair": "Q01",
+      "evidence": "docs/research/quartz-mid-20270101/PANEL.json",
+      "output": "J01-review.json",
+      "decision": "480개 조건부 표본"
+    },
+    {
+      "id": "J02",
+      "parents": [
+        "Q02",
+        "J01"
+      ],
+      "title": "동일 트리",
+      "work": "실제 방문수 48일 때만 연장권을 발행한다.",
+      "experiment": "실제 방문수 48일 때만 연장권을 발행한다. 첫 구간 및 최종 행동과 비용을 독립 종료점에 대조한다.",
+      "check": "첫 구간 및 최종 행동과 비용을 독립 종료점에 대조한다.",
+      "negative_test": "16회 및 48회 미만과 홀수 요청을 남긴다.",
+      "repair": "J01",
+      "evidence": "docs/research/quartz-mid-20270101/CPU_ROOTS.json",
+      "output": "J02-review.json",
+      "decision": "Gen2 278건, Combo 262건 적격"
+    },
+    {
+      "id": "J03",
+      "parents": [
+        "Q03",
+        "J02"
+      ],
+      "title": "배정 효과",
+      "work": "같은 후속 정책과 수별 시드로 중반 대조를 재생한다.",
+      "experiment": "같은 후속 정책과 수별 시드로 중반 대조를 재생한다. 208회와 행·호출·슬롯 일치 및 오델로 제외 방향을 비교한다.",
+      "check": "208회와 행·호출·슬롯 일치 및 오델로 제외 방향을 비교한다.",
+      "negative_test": "단일 쌍의 행 수도 바꿔 본다.",
+      "repair": "J02",
+      "evidence": "docs/research/quartz-mid-20270101/CPU_SCORE.json",
+      "output": "J03-review.json",
+      "decision": "동전 대비 U 이득 재현 실패"
+    },
+    {
+      "id": "J04",
+      "parents": [
+        "Q04",
+        "J02"
+      ],
+      "title": "도착 기한",
+      "work": "4 ms 간격 8 ms 한도의 대기열에서 증명과 균일 경로를 교차한다.",
+      "experiment": "4 ms 간격 8 ms 한도의 대기열에서 증명과 균일 경로를 교차한다. 반환 기한과 같은 시간의 완료 수와 정시 승점을 검증한다.",
+      "check": "반환 기한과 같은 시간의 완료 수와 정시 승점을 검증한다.",
+      "negative_test": "서비스 시작 기준으로 바꿔 대기 누락을 탐지한다.",
+      "repair": "J02",
+      "evidence": "docs/research/quartz-mid-20270101/CPU_WALL.json",
+      "output": "J04-review.json",
+      "decision": "CPU 단독 측정, GPU 결합 미결"
+    },
+    {
+      "id": "J05",
+      "parents": [
+        "Q05",
+        "J01"
+      ],
+      "title": "추론 전 증명",
+      "work": "세 수 구간으로 생략하고 모든 수 패배일 때 원 경로도 비교한다.",
+      "experiment": "세 수 구간으로 생략하고 모든 수 패배일 때 원 경로도 비교한다. 실제 호출·행·슬롯과 수당 비용 및 양 좌석을 원래 A1과 대조한다.",
+      "check": "실제 호출·행·슬롯과 수당 비용 및 양 좌석을 원래 A1과 대조한다.",
+      "negative_test": "패배 국면 삭제와 유지의 분모 혼동을 차단한다.",
+      "repair": "J01",
+      "evidence": "docs/research/quartz-mid-20270101/COST.json",
+      "output": "J05-review.json",
+      "decision": "개발 후속 후보, 현행 P2 미결"
+    },
+    {
+      "id": "J06",
+      "parents": [
+        "Q06",
+        "J01"
+      ],
+      "title": "배정 표적",
+      "work": "무작위로 선택한 쪽의 이득을 관측해 지연 입력과 함께 학습한다.",
+      "experiment": "무작위로 선택한 쪽의 이득을 관측해 지연 입력과 함께 학습한다. 양쪽 관측과 비교하고 훈련의 영점 분포를 검산한다.",
+      "check": "양쪽 관측과 비교하고 훈련의 영점 분포를 검산한다.",
+      "negative_test": "전부 0인 계열에서 부호를 학습했다고 판단하지 않는다.",
+      "repair": "J01",
+      "evidence": "docs/research/quartz-mid-20270101/SIGN_AUDIT.json",
+      "output": "J06-review.json",
+      "decision": "오델로 제외 표적 희소"
+    },
+    {
+      "id": "J07",
+      "parents": [
+        "Q07",
+        "J03",
+        "J06"
+      ],
+      "title": "CLIPR 추가 효과",
+      "work": "U·고정·우도·재진입을 같은 비용에서 비교한다.",
+      "experiment": "U·고정·우도·재진입을 같은 비용에서 비교한다. 두 Reader와 순서 및 계열 제외에서 추가 이득을 요구한다.",
+      "check": "두 Reader와 순서 및 계열 제외에서 추가 이득을 요구한다.",
+      "negative_test": "미래 관측과 0점 변화를 구별한다.",
+      "repair": "J06",
+      "evidence": "docs/research/quartz-mid-20270101/SIGN.json",
+      "output": "J07-review.json",
+      "decision": "신경망은 관측 전용"
+    },
+    {
+      "id": "J08",
+      "parents": [
+        "Q08"
+      ],
+      "title": "출력 교차",
+      "work": "같은 시드와 개시 및 좌석에서 정책과 가치 출처를 교차한다.",
+      "experiment": "같은 시드와 개시 및 좌석에서 정책과 가치 출처를 교차한다. 미완주 양 극단과 계열·초기화별 대조를 유지한다.",
+      "check": "미완주 양 극단과 계열·초기화별 대조를 유지한다.",
+      "negative_test": "동일 행동의 작업량 불일치도 실패로 남긴다.",
+      "repair": "Q08",
+      "evidence": "docs/research/quartz-mid-20270101/HEAD.json",
+      "output": "J08-review.json",
+      "decision": "기본 OO 유지, 손실별 재훈련 미결"
+    },
+    {
+      "id": "J09",
+      "parents": [
+        "Q09"
+      ],
+      "title": "과거 CI",
+      "work": "서식 변경을 격리하고 원본과 바이트 및 AST를 대조한다.",
+      "experiment": "서식 변경을 격리하고 원본과 바이트 및 AST를 대조한다. 전체 이력과 고정 자산을 연결해 원격 전체 검사를 실행한다.",
+      "check": "전체 이력과 고정 자산을 연결해 원격 전체 검사를 실행한다.",
+      "negative_test": "자료가 없는 독립 복제본에서도 실패를 보존한다.",
+      "repair": "Q09",
+      "evidence": "docs/research/quartz-mid-20270101/CI.json",
+      "output": "J09-review.json",
+      "decision": "독립 검사와 전체 실패 분리"
+    },
+    {
+      "id": "K01",
+      "parents": [
+        "J01"
+      ],
+      "title": "Disjoint positions",
+      "work": "Freeze new development orbits and natural play separately.",
+      "experiment": "Freeze new development orbits and natural play separately. Check role, terminal state and overlap.",
+      "check": "Check role, terminal state and overlap.",
+      "negative_test": "Inject a rotated duplicate.",
+      "repair": "J01",
+      "evidence": "docs/research/quartz-joint-20270101/PANEL.json",
+      "output": "K01-review.json",
+      "decision": "Previous development openings exhausted",
+      "prototype_review": {
+        "status": "development openings frozen",
+        "report": "docs/research/quartz-proto-20270101/ARENA_PLAN.json",
+        "next_work": "Reserve a new distribution before another generalization claim."
+      },
+      "alpha2_review": {
+        "report": "docs/research/quartz-alpha2-20270101/PLAY_PLAN.json",
+        "note": "27 new development starts"
+      }
+    },
+    {
+      "id": "K02",
+      "parents": [
+        "J02",
+        "J03",
+        "K01"
+      ],
+      "title": "Tree accounting",
+      "work": "Trace logical demand through prefetch, cache and GPU batches.",
+      "experiment": "Trace logical demand through prefetch, cache and GPU batches. Replay both stopping points and exact grants including restarts.",
+      "check": "Replay both stopping points and exact grants including restarts.",
+      "negative_test": "Inject a missing padded row and an odd tail.",
+      "repair": "J02",
+      "evidence": "docs/research/quartz-joint-20270101/WALL.json",
+      "output": "K02-review.json",
+      "decision": "Physical rows observed, logical equivalence open",
+      "prototype_review": {
+        "status": "matched serial traffic",
+        "report": "docs/research/quartz-proto-20270101/LEDGER.json",
+        "next_work": "Match paused tree state and attach counters to a future frozen RC."
+      },
+      "alpha2_review": {
+        "report": "docs/research/quartz-alpha2-20270101/PLAY.json",
+        "note": "Count logical blocks and physical batches separately"
+      }
+    },
+    {
+      "id": "K03",
+      "parents": [
+        "J04",
+        "K02"
+      ],
+      "title": "Paid control",
+      "work": "Compare proof4 and pace on the same arrival schedule, with common prefixes.",
+      "experiment": "Compare proof4 and pace on the same arrival schedule, with common prefixes. Count all late arrivals and actual completions by family and reader.",
+      "check": "Count all late arrivals and actual completions by family and reader.",
+      "negative_test": "Remove a slow completion.",
+      "repair": "K02",
+      "evidence": "docs/research/quartz-joint-20270101/SCORE.json",
+      "output": "K03-review.json",
+      "decision": "Fixed fallback retained for development",
+      "prototype_review": {
+        "status": "shared deadline experiment",
+        "report": "docs/research/quartz-proto-20270101/RETEST.json",
+        "next_work": "Require no loss in timely delivery before switching defaults."
+      },
+      "alpha2_review": {
+        "report": "docs/research/quartz-alpha2-20270101/WIRE.json",
+        "note": "Fixed-work comparison on remote ZIP"
+      }
+    },
+    {
+      "id": "K04",
+      "parents": [
+        "J05",
+        "K01"
+      ],
+      "title": "Authentic A1",
+      "work": "Use original A1 and shared checkpoint on both seats.",
+      "experiment": "Use original A1 and shared checkpoint on both seats. Reconcile logical requests with physical rows and seat scores.",
+      "check": "Reconcile logical requests with physical rows and seat scores.",
+      "negative_test": "Replace the opponent with a proxy.",
+      "repair": "K02",
+      "evidence": "docs/research/quartz-joint-20270101/ARENA.json",
+      "output": "K04-review.json",
+      "decision": "Base GQ failed quality",
+      "prototype_review": {
+        "status": "original A1 compared",
+        "report": "docs/research/quartz-proto-20270101/ARENA.json",
+        "next_work": "Keep the reference checkpoint and both seats."
+      },
+      "alpha2_review": {
+        "report": "docs/research/quartz-alpha2-20270101/CAUSE.json",
+        "note": "Direct action effects separated from trajectory variation"
+      }
+    },
+    {
+      "id": "K05",
+      "parents": [
+        "K04"
+      ],
+      "title": "Refutation cost",
+      "work": "Share only state-identical proof subtrees and keep candidate order.",
+      "experiment": "Share only state-identical proof subtrees and keep candidate order. Replay each bound and chosen action with and without reuse, then time both.",
+      "check": "Replay each bound and chosen action with and without reuse, then time both.",
+      "negative_test": "Change rules, player, history or remaining depth on a cache hit.",
+      "repair": "K04",
+      "evidence": "docs/research/quartz-joint-20270101/VETO.json",
+      "output": "K05-review.json",
+      "decision": "Conditional minimax result only",
+      "prototype_review": {
+        "status": "exact prototype delivered",
+        "report": "docs/research/quartz-proto-20270101/REPLAY.json",
+        "next_work": "Invalidate on any mismatched interval, ranking or final action."
+      },
+      "alpha2_review": {
+        "report": "docs/research/quartz-alpha2-20270101/NATIVE.json",
+        "note": "Rust in-process proof and refutation"
+      }
+    },
+    {
+      "id": "K06",
+      "parents": [
+        "K05",
+        "K03"
+      ],
+      "title": "Transport",
+      "work": "Test new openings with frozen probes and match wall time.",
+      "experiment": "Test new openings with frozen probes and match wall time. Charge proof and opponent work, compare the same proposal and end-to-end scores.",
+      "check": "Charge proof and opponent work, compare the same proposal and end-to-end scores.",
+      "negative_test": "Substitute the direct effect for the measured contrast.",
+      "repair": "K05",
+      "evidence": "docs/research/quartz-joint-20270101/REPLICA.json",
+      "output": "K06-review.json",
+      "decision": "A1 improvement repeated, timed GPU advantage absent",
+      "prototype_review": {
+        "status": "runtime measured across five lanes",
+        "report": "docs/research/quartz-proto-20270101/INTEGRATION.json",
+        "next_work": "Separate tactical effect from changed MCTS work in further games."
+      },
+      "alpha2_review": {
+        "report": "docs/research/quartz-alpha2-20270101/BENCH.json",
+        "note": "Trace parity and matched CPU costs"
+      }
+    },
+    {
+      "id": "K07",
+      "parents": [
+        "J06",
+        "J07",
+        "K01"
+      ],
+      "title": "Observer feedback",
+      "work": "Withhold the unchosen outcome and replay the two-pair lag.",
+      "experiment": "Withhold the unchosen outcome and replay the two-pair lag. Verify both readers and held-out families against uniform grants.",
+      "check": "Verify both readers and held-out families against uniform grants.",
+      "negative_test": "Reveal an unchosen return.",
+      "repair": "J06",
+      "evidence": "docs/research/quartz-joint-20270101/OBSERVE_AUDIT.json",
+      "output": "K07-review.json",
+      "decision": "No allocation change",
+      "prototype_review": {
+        "status": "advisory only",
+        "report": "docs/research/quartz-proto-20270101/LEDGER_BOUNDARY.json",
+        "next_work": "Test fresh paired feedback before allocating extra work."
+      },
+      "alpha2_review": {
+        "report": "docs/research/quartz-alpha2-20270101/DELIVERY.json",
+        "note": "Seven advisory observers, no controller replacement"
+      }
+    },
+    {
+      "id": "K08",
+      "parents": [
+        "J08",
+        "K01"
+      ],
+      "title": "CLIPR learning",
+      "work": "Replay deterministic policy and value interventions on fresh matched seats.",
+      "experiment": "Replay deterministic policy and value interventions on fresh matched seats. Check tensor equality, family exclusions, work and terminal coverage.",
+      "check": "Check tensor equality, family exclusions, work and terminal coverage.",
+      "negative_test": "Reuse an original nondeterministic prediction.",
+      "repair": "J08",
+      "evidence": "docs/research/quartz-joint-20270101/HEADS_AUDIT.json",
+      "output": "K08-review.json",
+      "decision": "Keep original targets",
+      "prototype_review": {
+        "status": "CC development candidate",
+        "report": "docs/research/quartz-proto-20270101/HEADS.json",
+        "next_work": "Test several unseen openings per family and track Hex separately."
+      },
+      "alpha2_review": {
+        "report": "docs/research/quartz-alpha2-20270101/LEARN.json",
+        "note": "Paired OO, CC and PR training, no PR promotion"
+      }
+    },
+    {
+      "id": "K09",
+      "parents": [
+        "J09"
+      ],
+      "title": "Reproducible CI",
+      "work": "Provide pinned artifacts and full required history in isolated CI.",
+      "experiment": "Provide pinned artifacts and full required history in isolated CI. Require original global checks and scoped tests on same tree.",
+      "check": "Require original global checks and scoped tests on same tree.",
+      "negative_test": "Omit a historical commit or asset.",
+      "repair": "J09",
+      "evidence": "docs/research/quartz-joint-20270101/CI.json",
+      "output": "K09-review.json",
+      "decision": "Local reproduction only",
+      "prototype_review": {
+        "status": "component CI passed",
+        "report": "docs/research/quartz-proto-20270101/RETEST.json",
+        "next_work": "Global CI still requires historical evidence repair."
+      },
+      "alpha2_review": {
+        "report": "docs/research/quartz-alpha2-20270101/GPU.json",
+        "note": "Bit-matched inference and scoped build tests"
+      }
+    },
+    {
+      "id": "X10",
+      "parents": [
+        "X01",
+        "X02",
+        "X03",
+        "Y05",
+        "Z05",
+        "W01",
+        "W02",
+        "Q04",
+        "Q09",
+        "J04",
+        "J09",
+        "K03",
+        "K09"
+      ],
+      "title": "P0 · 경계 및 행동 계약",
+      "work": "개발 계측에서 남은 정식 실행 전 결함을 격리한다. tactical.json, post_patch.json, crossover.json은 중간 진단이다. 217수 방어 문제의 debug 잔여 실패와 로컬 타이머 의존성을 해결할 때까지 열어 둔다.",
+      "experiment": "서버 경계 전후 초과와 전술 지지 충돌을 보존한 고정 사례에서 마지막 선택 블록, 호출 만료, 전술 분기 원인, stdout의 기록을 확보한다. 가상 시계에서 로컬 전술 시간 상한의 효과를 반복 비교한다. 방문분포와 실행 행동, 손실 사용 마스크를 분리한다.",
+      "check": "합법 행동 누락과 전술 구제를 구별하고 제어에 합성 응답이 유입되지 않으며 시간 초과를 보존해야 한다. 코드 변경 시 C01부터 영향 노드 재검증.",
+      "negative_test": "잘못된 승패 부호, 누락된 응답, 출력 기록을 누락한 초과, 실제 불법 수를 주입한다.",
+      "repair": "X03",
+      "output": "interface_review.json"
+    },
+    {
+      "id": "X11",
+      "parents": [
+        "X04",
+        "X05",
+        "X07",
+        "X08",
+        "X09",
+        "Y09",
+        "Y10",
+        "Y12",
+        "Z07",
+        "Z08",
+        "Z09",
+        "W04",
+        "W06",
+        "W07",
+        "Q03",
+        "Q05",
+        "Q07",
+        "Q08",
+        "J03",
+        "J05",
+        "J07",
+        "J08",
+        "K05",
+        "K06",
+        "K07",
+        "K08"
+      ],
+      "title": "P1 · 독립 평가 또는 후보 철회",
+      "work": "수동 파라미터 탐색 없이 학습과 검색의 효과를 분리한다. candidate_decisions.json은 이번 개발 후보의 판정만 기록한다.",
+      "experiment": "비용 보정·관측기·학습 후보 각각에 대해 동결 유지, 철회 또는 새 실험을 명시한다. 긍정 주장은 새 개발 패널에서 자료 생성 비용과 훈련량을 함께 맞추고 관측기 유무 및 피드백 순서 교란 대조를 둔다.",
+      "check": "효과가 재현되지 않으면 학습 개선 주장을 철회하고 기준선을 유지한다. 음성 결과로 노드 종료가 가능하다. 승격에는 별도 L03/L04와 G01이 필요하다.",
+      "negative_test": "단일 좋은 시드, 조건이 다른 학습량 또는 합성 응답이 들어간 상대 성능을 승격 근거로 내면 실패한다.",
+      "repair": "X06",
+      "output": "candidate_decisions.json"
+    },
+    {
+      "id": "Y13",
+      "title": "재통합과 복구",
+      "work": "새 규칙 트리와 프로브, 동결 RC의 출처를 분리한다. 재진입·이득의 채택은 별도 새 국면과 비용이 일치한 게임 간 검증을 요구한다.",
+      "experiment": "새 규칙 트리와 프로브, 동결 RC의 출처를 분리한다. 재진입·이득의 채택은 별도 새 국면과 비용이 일치한 게임 간 검증을 요구한다.",
+      "negative_test": "구 원장 승인 상속, 다른 후보의 측정 재사용 또는 CI 실패 누락을 거부한다.",
+      "check": "근거 파일과 원자료를 대조한 뒤 다음 반증을 적용한다. 구 원장 승인 상속, 다른 후보의 측정 재사용 또는 CI 실패 누락을 거부한다.",
+      "output": "Y13-review.json",
+      "parents": [
+        "X10",
+        "X11",
+        "Y05",
+        "Y09",
+        "Y10",
+        "Y12"
+      ],
+      "repair": "B09",
+      "evidence": "README.md",
+      "decision": "승격 보류. X10·X11부터 재검증"
+    },
+    {
+      "id": "Z10",
+      "parents": [
+        "Y13",
+        "Z05",
+        "Z07",
+        "Z08",
+        "Z09"
+      ],
+      "title": "복구와 발행 검증",
+      "work": "독립 경로에서 Git 번들과 원자료를 확인하고 선행 판정을 보존한다.",
+      "experiment": "독립 경로에서 Git 번들과 원자료를 확인하고 선행 판정을 보존한다. 기존 계약과 새 증거를 모두 고정하고 실시간, 학습, 탐색의 미결 사항을 분리한다.",
+      "check": "기존 계약과 새 증거를 모두 고정하고 실시간, 학습, 탐색의 미결 사항을 분리한다.",
+      "negative_test": "구 영수증 승계와 검증 실패를 무시한 승격을 거부한다.",
+      "repair": "Y13",
+      "evidence": "docs/research/quartz-20270101/README.md",
+      "output": "Z10-review.json",
+      "decision": "HOLD"
+    },
+    {
+      "id": "W08",
+      "parents": [
+        "Z10",
+        "Y13",
+        "W01",
+        "W02",
+        "W04",
+        "W06",
+        "W07"
+      ],
+      "title": "통합 판정",
+      "work": "개발 근거를 고정하고 되돌림 경로를 확인한다.",
+      "experiment": "개발 근거를 고정하고 되돌림 경로를 확인한다. 모든 신규 노드의 출하 하위 경로를 계산한다.",
+      "check": "모든 신규 노드의 출하 하위 경로를 계산한다.",
+      "negative_test": "개발 증거에서 출하 권한을 생성하면 실패한다.",
+      "repair": "Y13",
+      "evidence": "docs/research/quartz-paid-20270101/README.md",
+      "output": "W08-review.json",
+      "decision": "HOLD"
+    },
+    {
+      "id": "Q10",
+      "parents": [
+        "W08",
+        "Y13",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q07",
+        "Q08",
+        "Q09"
+      ],
+      "title": "통합",
+      "work": "원 연구 목표와 개발 기능의 차이를 명시한다.",
+      "experiment": "원 연구 목표와 개발 기능의 차이를 명시한다. 상위 DAG와 원자료를 복구한다.",
+      "check": "상위 DAG와 원자료를 복구한다.",
+      "negative_test": "기존 영수증 상속을 거부한다.",
+      "repair": "W08",
+      "evidence": "docs/research/quartz-online-20270101/README.md",
+      "output": "Q10-review.json",
+      "decision": "HOLD"
+    },
+    {
+      "id": "J10",
+      "parents": [
+        "Q10",
+        "J04",
+        "J05",
+        "J07",
+        "J08",
+        "J09",
+        "X10",
+        "X11"
+      ],
+      "title": "합류 판정",
+      "work": "세 수 증명 후보를 새 개시와 실시간 A1 대조에서 평가한다.",
+      "experiment": "세 수 증명 후보를 새 개시와 실시간 A1 대조에서 평가한다. 원래 P2 비열등성과 30% 절감 및 이전 승인 절차를 지킨다.",
+      "check": "원래 P2 비열등성과 30% 절감 및 이전 승인 절차를 지킨다.",
+      "negative_test": "개발 자료의 승인 전용 및 오염된 표본을 거부한다.",
+      "repair": "J05",
+      "evidence": "docs/research/quartz-mid-20270101/README.md",
+      "output": "J10-review.json",
+      "decision": "HOLD"
+    },
+    {
+      "id": "K10",
+      "parents": [
+        "J10",
+        "K06",
+        "K07",
+        "K08",
+        "K09",
+        "X10",
+        "X11"
+      ],
+      "title": "Release decision",
+      "work": "Freeze a single candidate only after both joins.",
+      "experiment": "Freeze a single candidate only after both joins. Rebuild chain and verify original quality, cost and recovery obligations.",
+      "check": "Rebuild chain and verify original quality, cost and recovery obligations.",
+      "negative_test": "Substitute development scores for confirmation.",
+      "repair": "K06",
+      "evidence": "docs/research/quartz-joint-20270101/LIVE.json",
+      "output": "K10-review.json",
+      "decision": "HOLD",
+      "prototype_review": {
+        "status": "component available",
+        "report": "docs/research/quartz-proto-20270101/INTEGRATION.json",
+        "next_work": "Keep original release process for the full engine."
+      },
+      "alpha2_review": {
+        "report": "docs/research/quartz-alpha2-20270101/DELIVERY.json",
+        "note": "Opt-in native package delivered"
+      }
+    },
+    {
+      "id": "X12",
+      "parents": [
+        "B09",
+        "X10",
+        "X11",
+        "Y13",
+        "Z10",
+        "W08",
+        "Q10",
+        "J10",
+        "K10"
+      ],
+      "title": "재통합 전 출처 검증",
+      "work": "선택한 실행 파일과 원장의 일관성을 확인한다.",
+      "experiment": "복구 브랜치를 유지할지 변경 전용 후보를 만들지 결정한다. 후자면 수정 내용별 최초 영향 노드부터 원장과 별도 증거 브랜치를 재구성한다. B09에서 모델·observer·worker·장치 및 현재 k를 다시 대조한다.",
+      "check": "유효 부모, 공개본, 복원 파일, RC 해시와 미해결 P0/P1 결함 0건을 확인한다. 유휴 조건 불충족 시 개발만 계속한다.",
+      "negative_test": "새 소스 HEAD에서 이전 C06 이후 증거를 그대로 상속하거나 실패 시도 번호를 재사용하면 중단한다.",
+      "repair": "B09",
+      "output": "rebind.json"
+    },
+    {
+      "id": "C08",
+      "parents": [
+        "C07",
+        "B09",
+        "X12"
+      ],
+      "title": "실측 파일럿",
+      "work": "저·공유 부하 교차, 4개 P8 층, 원 search, 훈련 패널을 개발셋에서 돌린다. 표본 크기·검정력·ETA·디스크를 계산한다.",
+      "output": "pilot.json",
+      "check": "오버헤드와 병목을 해소한 뒤 독립 확증이 가능해야 한다. 샘플 부족을 성공으로 기록하지 않는다.",
+      "repair": "D01",
+      "experiment": "새 개시 분할에서 네 층 각 32개 개발 라운드를 계측한다. 모든 n,d,점수 및 부하와 중단 이력을 남긴다. 판정은 실제 GPU·실시간으로 제한한다.",
+      "negative_test": "희귀 실패율 근거가 없거나 전체 모의 결과가 없으면 보류한다. 하위 구간만 선택해 채우지 않는다."
+    },
+    {
+      "id": "B10",
+      "title": "파일럿 독립 재분석",
+      "parents": [
+        "C08"
+      ],
+      "output": "power_review.json",
+      "work": "네 층의 원시 배열을 두 번째 구현에서 검산한다. 시나리오별 10,000회 이상, 전체 격자 Monte Carlo 오차 하한이 80% 이상이어야 한다.",
+      "check": "잔여 시간 의존·치명 사건 확률·운영 비용을 방어할 수 없으면 동결하지 않는다. 단일 라운드 가정이 깨지면 다중 라운드 통계 구현부터 다시 검증한다.",
+      "repair": "B06",
+      "experiment": "네 층의 원시 배열을 두 번째 구현에서 검산한다. 시나리오별 10,000회 이상, 전체 격자 Monte Carlo 오차 하한이 80% 이상이어야 한다.",
+      "negative_test": "잔여 시간 의존·치명 사건 확률·운영 비용을 방어할 수 없으면 동결하지 않는다. 단일 라운드 가정이 깨지면 다중 라운드 통계 구현부터 다시 검증한다."
+    },
+    {
+      "id": "X13",
+      "parents": [
+        "B10",
+        "X12"
+      ],
+      "title": "공식 동결 전 재검산",
+      "work": "파일럿과 진단 자료의 경계를 유지한다.",
+      "experiment": "C08와 B10의 네 층 원자료로 종료 비용과 초과, CPU·GPU 부하 및 표본수 가정을 다시 계산한다.",
+      "check": "개발 결과가 공식 파일럿의 분자·분모에 없고, 실패 시도와 검열 모두 보존해야 한다.",
+      "negative_test": "개발 JSON이나 유리한 부하 구간만 넣은 자료를 거부한다.",
+      "repair": "C08",
+      "output": "pilot_review.json"
+    },
+    {
+      "id": "F01",
+      "parents": [
+        "C08",
+        "B10",
+        "X13"
+      ],
+      "title": "확증 대상 고정",
+      "work": "버전·API·빌드 입력을 먼저 확정한다. 단일 RC의 commit과 바이너리·평가기·관측기, 확증 표본·부하·분석기·k를 봉인한다.",
+      "output": "freeze.json",
+      "check": "사전 규칙으로 산출한 표본수와 SHA를 불변 evidence에 게시한다. 예약 ID와 기존 노출의 충돌이 없다.",
+      "repair": "R10",
+      "experiment": "대국 k와 학습 k를 별도로 봉인한다. 코드·worker·장치·compiler·모델·설정·블록·sample size·seed·소요량·분석 코드를 함께 잠근다.",
+      "negative_test": "기존 k9 중단본 및 k10 예비 풀의 일정 재사용을 차단한다. 결과 개봉 뒤 설정 변경은 새 RC와 새 확증이다."
+    },
+    {
+      "id": "V01",
+      "parents": [
+        "F01"
+      ],
+      "title": "RC 재실행",
+      "work": "깨끗한 RC에서 C06–C07과 D03, C08의 원 규격 검사 및 기존 search 대국을 재실행한다. 공동 P8 확증셋은 쓰지 않는다.",
+      "output": "compat.json",
+      "check": "회귀·재현·게임·VRAM·API 실패 0, 기존 search와 P8 결과 분리. 승인표 전용 근거가 남는다.",
+      "repair": "C06",
+      "experiment": "기본 search 경로와 request 경로의 계약을 구분해 v1.1·v1.2와 동등 작업 재생 및 직접 대국을 수행한다.",
+      "negative_test": "Connect4 제외 민감도와 전체 7군을 함께 보고한다. 특정 lane 이득을 일반화하지 않는다."
+    },
+    {
+      "id": "G01",
+      "parents": [
+        "V01"
+      ],
+      "title": "P8 공동 확증",
+      "work": "ARENA의 두 모델 × 두 부하로 동일 프로필 v1.3 대 v1.2를 대국한다. 같은 수에서 왕복시간과 결과를 결합한다.",
+      "output": "joint.json",
+      "check": "네 층 모두 점수 하한 >0.48, 각 lane p95 ≤8ms와 초과율 상한 ≤5%, 극단·무효 사건 기준을 함께 충족한다.",
+      "repair": "D01",
+      "experiment": "사전 봉인된 네 층의 동일 모델에서 라운드별 선후 교환과 독립 추출을 실행한다. 첫 노출 전에 k를 영구 예약한다.",
+      "negative_test": "L>0.48, 각 U≤0.05, ceil-p95≤8ms, RC 100ms 초과 0, 양측 오류·오염 0, 전 종국 및 라운드 부하를 모두 요구한다. 일부 층 재사용 금지."
+    },
+    {
+      "id": "G02",
+      "parents": [
+        "V01"
+      ],
+      "title": "독립 Fixed·Rapfi",
+      "work": "원 6개 suite, Fixed와의 동등 evaluator 실험 및 Rapfi freestyle·fair, BT 분석을 수행한다.",
+      "output": "league.json",
+      "check": "G_PROD_06 대국 조항 전부 충족. evaluator 다름, 분리 graph, 미종국을 검사한다.",
+      "repair": "C05",
+      "experiment": "동일 evaluator에서 Fixed, 기존 6개 suite 및 Rapfi freestyle·fair를 다시 비교한다. Elo 불확실성과 lane별 성능을 제시한다.",
+      "negative_test": "상대 모델을 의도적으로 바꾼 음성 대조를 검출한다. Fixed 이득을 v1.2 대비 이득으로 표기하지 않는다."
+    },
+    {
+      "id": "G03",
+      "parents": [
+        "V01"
+      ],
+      "title": "원 연구 명제",
+      "work": "같은 모델의 A1 대비 Gomoku7 단기 예산 비용·대국, 작은 문제의 정확 regret과 O1–O6·오프라인 지표를 시험한다.",
+      "output": "thesis.json",
+      "check": "P1–P4를 개별 판정한다. 30%와 질 보존이 함께 확인될 때만 P2 지지. 비지지 결과도 기록한다.",
+      "repair": "R03",
+      "experiment": "P1은 실제 결정 경로의 단일 원리, P2는 A1 대비 같은 강도의 평가 상태 수, P3는 사전 O1–O6·offline VOC, P4는 8·16·기타 방문 수별 CPU 비용을 각각 검증한다.",
+      "negative_test": "P2 비용비 상한 0.70 이하와 원 강도 조건을 동시 적용한다. exact regret만으로 P1·P3를 통과시키지 않는다. 미실행과 유효한 기각을 구분한다."
+    },
+    {
+      "id": "L03",
+      "parents": [
+        "V01"
+      ],
+      "title": "생성기 교차 검증",
+      "work": "같은 초기화로 v1.2·동결 RC 생성기 데이터를 훈련한다. Fixed 및 호환 가능한 v1.1은 별도 대조한다. 같은 상태수·시간·학습비용을 나눠 비교한다.",
+      "output": "fits.jsonl",
+      "check": "실제 GPU fit과 체크포인트, 학습곡선, 패널별 MSE·CE·보정·비용 및 부정적 결과를 보존한다.",
+      "repair": "L01",
+      "experiment": "B/G × H0/H1과 2개 초기화, 동일 행·동일 생성시간·동일 GPU시간의 분모를 각각 기록한다. 패널 평균 1개가 독립 표본이다.",
+      "negative_test": "양수 횟수와 점수 평균을 7군 및 각 군 MSE·CE에서 모두 판정한다. 남은 공통 행 0, 재사용, 검정력 부족은 승격 불가다."
+    },
+    {
+      "id": "L04",
+      "parents": [
+        "L03"
+      ],
+      "title": "다세대 및 피해 평가",
+      "work": "원 Gen0→Gen2 7군 개입을 반복하고 바둑·Connect4·정책 CE와 다중성 보정 효과를 재검산한다.",
+      "output": "multigen.json",
+      "check": "G_PROD_06 필수 학습 조항 통과. 선택 연구의 기각·미결 가중치와 효과 주장은 배포에서 제외한다.",
+      "repair": "L01",
+      "experiment": "세 head와 독립 seed별 Gen0→1→2의 누적·신규 데이터를 분리한다. 두 평가 원천별 결과와 Go·Connect4 구간별 결과를 공개한다.",
+      "negative_test": "Fixed 원천·특정 가족 피해를 숨기지 않는다. 미채택 가중치와 서비스 가중치를 분리하며 새 가중치 출하 시 전 실험 재수행이다."
+    },
+    {
+      "id": "X14",
+      "parents": [
+        "G01",
+        "G02",
+        "G03",
+        "L04"
+      ],
+      "title": "검색·학습 주장 분리",
+      "work": "동일 동결 후보의 강도·지연·학습을 독립적으로 판정한다.",
+      "experiment": "네 영역의 모든 사전등록 지표와 효과 방향, 불확실성, 계열별 역전을 감사한다. 효율성은 기존 예산 기준, 학습은 초기화와 대조군 기준을 함께 제시한다.",
+      "check": "유효한 음성 결과와 미완료를 구분한다. G01 미통과는 출하 불가이고 부차적 학습 열위는 허용 범위 내에서 주장을 철회한다.",
+      "negative_test": "P8을 가상 블록 일치로 대체하거나 자체 대국 점수를 외부 기준 강도로 번역하면 실패한다.",
+      "repair": "L04",
+      "output": "joint_claims_review.json"
+    },
+    {
+      "id": "C09",
+      "parents": [
+        "G01",
+        "G02",
+        "G03",
+        "L04",
+        "X14"
+      ],
+      "title": "독립 재분석",
+      "work": "후보 생성기와 분리된 코드로 raw join·통계·표본·비용과 철회 ledger를 재계산한다. 손상된 승인표로 역검사한다.",
+      "output": "review.json",
+      "check": "P0·P1 0건, 모든 원자료 및 RC 해시 일치, 불확실·기각 주장 격리, 반증 주입 성공.",
+      "repair": "C03",
+      "experiment": "저장된 요청·응답 및 수순에서 합법성과 종국을 독립 재생한다. raw→통계→판정 비교와 완전한 파일 변조 fixture를 실행한다.",
+      "negative_test": "위조 종국, 일부 긴 RTT 삭제, 표본 재사용, 압축 꼬리 유실, 누락 쌍, 다른 observer를 모두 검출한다."
+    },
+    {
+      "id": "B11",
+      "title": "독립 반증과 주장 분리",
+      "parents": [
+        "C09"
+      ],
+      "output": "claims.json",
+      "work": "독립 분석자가 4층·학습·명제·패키지별 claim을 원시 경로에 대조한다. 반증, 미결 및 기각을 별도 표시한다.",
+      "check": "미해결·기각된 선택 주장의 홍보, 필수 연구 미실행, 검증기 자체 오류 및 서로 다른 RC 혼합을 차단한다.",
+      "repair": "C03",
+      "experiment": "독립 분석자가 4층·학습·명제·패키지별 claim을 원시 경로에 대조한다. 반증, 미결 및 기각을 별도 표시한다.",
+      "negative_test": "미해결·기각된 선택 주장의 홍보, 필수 연구 미실행, 검증기 자체 오류 및 서로 다른 RC 혼합을 차단한다."
+    },
+    {
+      "id": "C10",
+      "parents": [
+        "C09",
+        "B11"
+      ],
+      "title": "배포물 조립",
+      "work": "F01의 정확한 소스·바이너리로 SBOM·라이선스·제한사항·설치·복구·근거를 담은 패키지를 만든다.",
+      "output": "package.json",
+      "check": "내외부 manifest가 검증되고 런타임이 고정본과 일치한다. 문서 변경도 RC 커밋에 사후 삽입하지 않는다.",
+      "repair": "F01",
+      "experiment": "깨끗한 별도 디렉터리에서 패키지 두 개를 재조립한다. SBOM·lockfile·모델·worker·실행 파일 및 자산 해시를 기록한다.",
+      "negative_test": "경로·개인정보·비밀·재배포 권한·필수 파일 누락을 점검한다. RC 변경 시 동결을 해제한다."
+    },
+    {
+      "id": "A01",
+      "parents": [
+        "C10"
+      ],
+      "title": "독립 승인 감사",
+      "work": "빈 공간에서 두 번 재빌드하고 원 규격·추가 관문을 소스부터 해시·연산자·표본까지 재판정한다.",
+      "output": "approval.json",
+      "check": "5개 불변조건, 8개 gate 51개 조항, v1.3 필수 관문 모두 충족. 위조·누락·과거 원용을 거부한다.",
+      "repair": "C09",
+      "experiment": "독립된 51개 조건·5개 불변식과 C09 오류 주입을 같은 활성 부모 경로에서 다시 판독한다. P0/P1의 근거를 연결한다.",
+      "negative_test": "가짜 승인, 이전 D03, hardcoded True, 최적화 모드 우회에 대해 명시적 오류가 발생해야 한다."
+    },
+    {
+      "id": "A02",
+      "parents": [
+        "A01"
+      ],
+      "title": "복구와 롤백",
+      "work": "독립 백업에서 작업본 없이 복구한다. RC 설치→v1.2 복귀→RC 재전환하며 실제 GPU와 기존 클라이언트로 검증한다.",
+      "output": "restore.json",
+      "check": "서버와 모델·API·checksum 일치, journal·배열·원생 KB 복구 후 RC_VERIFIED를 기록한다.",
+      "repair": "C10",
+      "experiment": "빈 설치 환경에 독립 백업을 복원하고 v1.3→v1.2→v1.3 전환을 실제 서버와 GPU로 검증한다.",
+      "negative_test": "원본 디렉터리 의존성을 차단한다. 재다운로드 해시와 전환 후 두 모델의 정상 동작을 모두 요구한다."
+    },
+    {
+      "id": "X15",
+      "parents": [
+        "A02",
+        "X14"
+      ],
+      "title": "게시 직전 독립 확인",
+      "work": "배포 패키지와 동의 범위를 재확인한다.",
+      "experiment": "A01·A02, 배포 승인 SHA, 태그, 다섯 자산, 독립 복원 기록과 롤백 상태를 재대조한다.",
+      "check": "기존 게시 권한과 원격 상태가 모두 일치할 때만 P01로 이동한다. 개발 브랜치 push는 배포 승인이 아니다.",
+      "negative_test": "기존 태그 이동, 다른 승인 SHA, 개발 전용 로그의 정식 증거 재사용을 거부한다.",
+      "repair": "A02",
+      "output": "publication_check.json"
+    },
+    {
+      "id": "P01",
+      "parents": [
+        "A02",
+        "X15"
+      ],
+      "title": "정식 게시",
+      "work": "직접 배포 지시와 승인 SHA를 확인하고 새 release 브랜치, annotated tag, draft·자산을 점검해 정식 전환한다.",
+      "output": "publish.json",
+      "check": "원격 peeled SHA, 자산, 공개 상태가 일치한다. 부분 성공은 조회 후 누락만 재개한다.",
+      "repair": "A02",
+      "experiment": "검증된 RC만 새 production ref와 annotated tag로 올린 뒤 draft를 구성한다. 승인된 자산 5개를 다운로드해 비교한 뒤 공개한다.",
+      "negative_test": "다른 SHA를 가리키는 tag는 이동하지 않는다. 미승인 원격 변경, 업로드 digest 누락, 차이를 만나면 게시 중단 및 증거 보존이다."
+    },
+    {
+      "id": "P02",
+      "parents": [
+        "P01"
+      ],
+      "title": "배포 후 검증",
+      "work": "새 경로에서 GitHub 자산을 다시 내려받고 무결성·API·GPU smoke·롤백을 확인한다. 최종 증거와 복구 ACK를 닫는다.",
+      "output": "postrelease.json",
+      "check": "원격 게시·재다운로드·최종 journal 백업·복구 모두 검증한 경우에만 RELEASE_VERIFIED를 보고한다.",
+      "repair": "P01",
+      "experiment": "공개 URL에서 독립 재설치하고 태그·peeled commit·자산·API·GPU·롤백을 검산한다. journal 마지막 ACK를 재확인한다.",
+      "negative_test": "성공 시에만 RELEASE_VERIFIED다. 결함 시 새 공개 실패 기록과 v1.2 복귀를 남기고 원 태그를 보존한 채 별도 수정 버전 절차로 전환한다."
+    },
+    {
+      "id": "A3DATA",
+      "parents": [
+        "K01",
+        "K08"
+      ],
+      "title": "A3DATA",
+      "work": "Split by symmetry before generating new certified training histories",
+      "experiment": "Split by symmetry before generating new certified training histories",
+      "output": "docs/research/quartz-alpha3-20270101/DATA.md",
+      "evidence": [
+        "docs/research/quartz-alpha3-20270101/DATA.md",
+        "docs/research/quartz-alpha3-20270101/CONFIRM.md",
+        "docs/research/quartz-alpha3-20270101/DATA.json",
+        "docs/research/quartz-alpha3-20270101/rows.json",
+        "docs/research/quartz-alpha3-20270101/SHALLOW.json",
+        "docs/research/quartz-alpha3-20270101/opens.json"
+      ],
+      "check": "22 train and nine evaluation reversals",
+      "negative_test": "Reject overlap or ambiguous maxima",
+      "repair": "K01",
+      "status": "executed"
+    },
+    {
+      "id": "A3LEDGER",
+      "parents": [
+        "K02",
+        "K03"
+      ],
+      "title": "A3LEDGER",
+      "work": "Resume an interrupted tree without duplicate payment",
+      "experiment": "Resume an interrupted tree without duplicate payment",
+      "output": "docs/research/quartz-alpha3-20270101/LEDGER.md",
+      "evidence": [
+        "docs/research/quartz-alpha3-20270101/LEDGER.md",
+        "docs/research/quartz-alpha3-20270101/LEDGER.json"
+      ],
+      "check": "144 resident resume boundaries, settled faults",
+      "negative_test": "Reject duplicate or lost payment",
+      "repair": "K02",
+      "status": "executed"
+    },
+    {
+      "id": "A3EXACT",
+      "parents": [
+        "K04",
+        "K05"
+      ],
+      "title": "A3EXACT",
+      "work": "Treat horizon uncertainty separately from exact endgame values",
+      "experiment": "Treat horizon uncertainty separately from exact endgame values",
+      "output": "docs/research/quartz-alpha3-20270101/EXACT.md",
+      "evidence": [
+        "docs/research/quartz-alpha3-20270101/EXACT.md",
+        "docs/research/quartz-alpha3-20270101/REFINE.md",
+        "docs/research/quartz-alpha3-20270101/CONFIRM.json"
+      ],
+      "check": "Five old zero gains, 5627 endgame actions cross-checked",
+      "negative_test": "Reject any interval escape",
+      "repair": "K05",
+      "status": "executed"
+    },
+    {
+      "id": "A3MODEL",
+      "parents": [
+        "A3DATA",
+        "A3EXACT"
+      ],
+      "title": "A3MODEL",
+      "work": "Contrast certified mass transport with CC and PR on fixed updates",
+      "experiment": "Contrast certified mass transport with CC and PR on fixed updates",
+      "output": "docs/research/quartz-alpha3-20270101/MODEL.md",
+      "evidence": [
+        "docs/research/quartz-alpha3-20270101/MODEL.md",
+        "docs/research/quartz-alpha3-20270101/MODEL.json",
+        "docs/research/quartz-alpha3-20270101/RESCORE.md",
+        "docs/research/quartz-alpha3-20270101/RESCORE.json",
+        "docs/research/quartz-alpha3-20270101/OMIT.json"
+      ],
+      "check": "Nine matched fits and twelve real-ply evaluations",
+      "negative_test": "Reject seed substitution or input mismatch",
+      "repair": "A3DATA",
+      "status": "executed"
+    },
+    {
+      "id": "A3CLOCK",
+      "parents": [
+        "A3LEDGER",
+        "A3MODEL",
+        "K06",
+        "K07"
+      ],
+      "title": "A3CLOCK",
+      "work": "Compare both fixed work and fresh real-time games",
+      "experiment": "Compare both fixed work and fresh real-time games",
+      "output": "docs/research/quartz-alpha3-20270101/CLOCK.md",
+      "evidence": [
+        "docs/research/quartz-alpha3-20270101/CLOCK.md",
+        "docs/research/quartz-alpha3-20270101/CLOCK.json",
+        "docs/research/quartz-alpha3-20270101/GPU.md",
+        "docs/research/quartz-alpha3-20270101/GPU.json",
+        "docs/research/quartz-alpha3-20270101/OPTION.md",
+        "docs/research/quartz-alpha3-20270101/LIVE.md",
+        "docs/research/quartz-alpha3-20270101/LIVE.json"
+      ],
+      "check": "216 fixed pairs and 270 timed games, 60 exploratory games separate",
+      "negative_test": "Charge late responses and preserve interrupted records",
+      "repair": "A3LEDGER",
+      "status": "executed"
+    },
+    {
+      "id": "A3BUILD",
+      "parents": [
+        "K09"
+      ],
+      "title": "A3BUILD",
+      "work": "Reproduce both historical and integrated execution trees",
+      "experiment": "Reproduce both historical and integrated execution trees",
+      "output": "docs/research/quartz-alpha3-20270101/BUILD.md",
+      "evidence": [
+        "docs/research/quartz-alpha3-20270101/BUILD.md",
+        "docs/research/quartz-alpha3-20270101/NATIVE.md",
+        "docs/research/quartz-alpha3-20270101/DELIVERY.json"
+      ],
+      "check": "Rebuilt and reinstalled, 36 GPU combinations",
+      "negative_test": "Reject checksum drift or invalid rollback",
+      "repair": "K09",
+      "status": "executed"
+    },
+    {
+      "id": "A3REVIEW",
+      "parents": [
+        "A3BUILD",
+        "A3CLOCK",
+        "K10"
+      ],
+      "title": "A3REVIEW",
+      "work": "Decide whether a frozen full-engine candidate can be proposed",
+      "experiment": "Decide whether a frozen full-engine candidate can be proposed",
+      "output": "docs/research/quartz-alpha3-20270101/REVIEW.md",
+      "evidence": [
+        "docs/research/quartz-alpha3-20270101/REVIEW.md",
+        "docs/research/quartz-alpha3-20270101/REVIEW.json",
+        "docs/research/quartz-alpha3-20270101/README.md"
+      ],
+      "check": "Opt-in delivered, no nomination",
+      "negative_test": "No stable promotion from reused data",
+      "repair": "A3CLOCK",
+      "status": "executed"
+    }
+  ],
+  "parent_dag": "7c86ac9c34fa67fa8b2e8988a5f4842fee28c5467514b7257b1cbabed674d1c5",
+  "source_anchor": "7544d443bf2ee065bc6f11b4f9161084a5484154",
+  "evidence_anchor": "0c7548124ebb9da4a580530f1f604975f44bf509",
+  "historical_tip": "08601a20105effce5d29c09671c22ec37874eb7b03a0a7fc41dbbf77bfe8ce93",
+  "receipts_inherited": false,
+  "can_publish": false,
+  "diagnostics": {
+    "X01": {
+      "latency.json": "722c42939450c3ff780721ba2ccc47ce67ed0056b7713bbe461a952e4619d088"
+    },
+    "X02": {
+      "equal.json": "6ee5bd9f66027494315116ed74be1dc2edee466cb5feb8a8d5c7e5d645673ad8"
+    },
+    "X03": {
+      "panel.json": "dfecce98099293963676d425d1cbd5e428d74faf052ff75fb15efafcbf6995f8",
+      "veto.json": "cfbdc697e1d4bdfe4d333ce7e71fd7144140c2fbd7e120ef9907c8ef9f078804"
+    },
+    "X04": {
+      "boundary.json": "730bbaf9a63edb6a60cf9f3994c11194757517030caf107a16a25d445468be45",
+      "retimed.json": "78fbbb192456e26eb1b94c38e532572d1b7ea2208c3845b7cb1376abff45325a"
+    },
+    "X05": {
+      "observer.json": "557f7192cc18b3e49ed8e377082db0edd5aa45e9d68058ef12bdacc3b06ba7bd"
+    },
+    "X06": {
+      "learning.json": "3305302da2156ba03aba59ccb5e560ec1482ddb64a873527b0ec003f11dfd460"
+    },
+    "X07": {
+      "sensitivity.json": "b5108b23e306cc2005fc83fd983df7ab0582f37005ba8e787ed74e6bae1887f5",
+      "cross.json": "06fe547f1ca13aa621291a7eb867938d77fb0a1fafdc696e76a68bd2a424433d",
+      "common-audit.json": "b6af1f5fd9eb4405425bf272da900a3f9113d23a4f878073b42d0754e4ca5c89"
+    },
+    "X08": {
+      "matched.json": "3919af2f7db60ebc82c617e3c3dcfcd0dc7c4ab67a16108bc33d48690a3ed45b"
+    },
+    "X09": {
+      "return.json": "d710ece903498a02ca80326cf9f1a184b0e8c870fda4eff64fa760c18261c298"
+    }
+  },
+  "thesis": "02ffa31af60ecbb1fa46f8bfebe4590caa365aca22f3c3d17817017a8ef5cb8f",
+  "supplement": {
+    "X10": {
+      "tactical.json": "c1358524c25203a6fe6ca3f9956346b8b1bd56cdb122194542a60bf8e520f09e",
+      "post_patch.json": "be16354558470700d10960d1457b8faa61b12cfc4fa44c7e3a5b96caec7efab7",
+      "crossover.json": "ba73f8b857961c26e324f3adbebc60712e09b1aecb4d81b9e8a5cc1d7053c7e6"
+    },
+    "X11": {
+      "candidate_decisions.json": "ef3dfe16f326c4c73003a1075206d9671ff02c27549146166b32cda67022b417"
+    }
+  },
+  "fusion": "2b103e0a2a2f4a196f28c58d7e56e8948d12269d30f7f7febf686cbd961b0738",
+  "can_launch": false,
+  "release": "HOLD",
+  "bindings": {
+    "docs/research/quartz-deeper-20261230/DESIGN.md": "6ed32755ded4e2d4ff722879d4ced5ce0dc9246b64741b883ecd8fe04f528c5d",
+    "docs/research/quartz-deeper-20261230/GUARD.md": "acdd8cb3cb672164772b9ccbbe0a3dbe7198ef1159cf41c9da209a83e2eb800e",
+    "docs/research/quartz-deeper-20261230/P0A.md": "65caf7d778de722431efb34729d568e6e661849a8d4e5adf1f3e52477c1ab547",
+    "docs/research/quartz-deeper-20261230/P0B.md": "df92f1d5f594c7ed6cdd5d7f5dd8f360cffce10797fe02cd6e0bfb29e93fc715",
+    "docs/research/quartz-deeper-20261230/P0FIX.md": "379eb060a2f2d459a8f1caf9e713f4114d814392cbfa3e79ceca33c0ca2504b7",
+    "docs/research/quartz-deeper-20261230/P1A.md": "b6d6c3aa3da8d70bf59e42c11df79f77fb83e55f2e88b2eab4cb2568148dce82",
+    "docs/research/quartz-deeper-20261230/P1B.md": "4755a2cc480fd7e478745debaae17a8081894bc187d573dc94a8a093032f6477",
+    "docs/research/quartz-deeper-20261230/P1C.md": "c9c394515b0b305e42299281f79f9c649d6a2ecb326e39b0cf6d1b99adb7048f",
+    "docs/research/quartz-deeper-20261230/P1D.md": "fc737639fe74207db487ec1b8132e9d7928cbba5e39b4b8442f06e7d7d42c0d5",
+    "docs/research/quartz-deeper-20261230/P1E.md": "280bef3e8fcfff423a829293eeed30ceafe925bd85a48c3367fe908a7fac9d5b",
+    "docs/research/quartz-deeper-20261230/P1E_ONLINE.md": "3aa172351d3556c46889ade134264ee87001ce7648902b6e24451df7988b09d5",
+    "docs/research/quartz-deeper-20261230/README.md": "4badf142db7a24077b28b94d9406ab1ca56370a7011f5efcc261a307c5f2914d",
+    "docs/research/quartz-deeper-20261230/TRANSFER2.md": "a554ac96d0b52d6df4b876b13183f2b8eb14a0b8d2a9a9e7879b0a5a98324a79",
+    "docs/research/quartz-deeper-20261230/WALL.md": "a52da3ee95eba1aacd9336eb0706685e2e5b70b39cc302c3b52923da76d4500e",
+    "docs/research/quartz-deeper-20261230/alternate.json": "b3bc46cc0dfbda5d5b086c7ac87d6c4cc3161b56db155347d639cdec076a71be",
+    "docs/research/quartz-deeper-20261230/finalwall.json": "b79e7ed957238992345353958a5486ff9d8efa6dbf6c7f05a04f0ff19ba5c54d",
+    "docs/research/quartz-deeper-20261230/online.json": "159cc146e4b40d0ff3064a41520cad48f4df86219cafbe664870bada646ef73c",
+    "docs/research/quartz-deeper-20261230/p0a.json": "e42e281aa97bb067ad2dcc5ec17da31b9b40c784d17987fbf9e4c877f7a7b348",
+    "docs/research/quartz-deeper-20261230/p0b.json": "e34d23e074490b0cede095703d27b284dc288e2fb5790a752616be349c1e9f70",
+    "docs/research/quartz-deeper-20261230/p0fix.json": "573643c97e7016358bc76f7e8bbb0fbc771d4bd0e2068c53b3f9babb3f93860a",
+    "docs/research/quartz-deeper-20261230/relations.json": "ba50f357054794b8aa875a4274fc48554f9329e8bb690d97cbc3f2d3823dcce6",
+    "docs/research/quartz-deeper-20261230/reopen.json": "5431089f64a1f3c718ffaa8bb7238a91c393f0c0f15bdaa668747aa4ee07a410",
+    "docs/research/quartz-deeper-20261230/required.json": "4018c61f52e28b2344ccac15df9fd39b8eedbdde104858f79c84a458d2b55f48",
+    "docs/research/quartz-deeper-20261230/tail.json": "503275a936c13f200114ae99b0d77dbe9c77e6cdc200aa767d542ca36574693c",
+    "docs/research/quartz-deeper-20261230/train.json": "505da16363b943e339019fc51af8fb47f00d04d9332e9945c42ae30ea4436c2d",
+    "docs/research/quartz-deeper-20261230/train_tactics.json": "7952774dee37be8a051fabf2a712a8111559041e4185d29de40cf7f7ccb44a1d",
+    "docs/research/quartz-deeper-20261230/transfer.json": "f4b9fb9f63c08a8ac31aea722f72c3e70dac4ad725656746060b4f80aeececa0",
+    "docs/research/quartz-deeper-20261230/tree.json": "a5ce5bf213e1bbcfa1f650da6df2f8f4f1d775417ec78c97c5b26cd30531fa8e",
+    "docs/research/quartz-deeper-20261230/wall.json": "11ec086fbd373ed0e7cbb4e643879cfb2d5f123eb9b976067a894fc84c6dc7bd",
+    "docs/superpowers/plans/quartz-v1.3-production-clipr-20261230/PLAN_KO.md": "dc19733d238bb6f7d1a31728c39487eba46d9371b91027e649f81ccf9f725049",
+    "tests/test_v13_deep_defense.py": "062ae13d9afef74d622e70485551fe1e32f05fe5cfbbb0f80d68b4bcba9657a6",
+    "tests/test_v13_deep_plan.py": "d0d86fe94b9eea6ca2278d41aee183d3fcb8987a8afc5fdc41bd3b171459119f",
+    "tests/test_v13_deep_relations.py": "780057206887e8bc1beac6425a729e8abc4ba3280c6ea04ad2bfdae624e97c47",
+    "tests/test_v13_deep_reopen.py": "c997379d7072b55f884b41929532d5e11e204398e0b2c8c3b3c090a1ce8eeae5",
+    "tests/test_v13_deep_required.py": "b14b1c82495620b135a4be8a54c91c585e4ae33f1d8ed8c42871f4a899c295dc",
+    "tests/test_v13_deep_tactical.py": "a84a9da6e33a22c18d6fef199b6c6e482bfd5b00d413507c9b3e3867aa421b39",
+    "tests/test_v13_deep_train.py": "9de9642d99cc0ef9aefb9f73a4ebdc4ed8b36d5e80368397d2b0dc61b238c326",
+    "tests/test_v13_deep_transfer.py": "4b7daa12f036bb1de4787c30f03b08ffa37460161a416d66a24bcbf6d3a97587",
+    "tests/test_v13_deep_tree.py": "f1833eabb1bf28b882efade8e3087caf7fca060f7fa8617d3a149ebd86ae71d9",
+    "tests/test_v13_deep_tree_online.py": "bde44258a5bbdad5f5ae55cacaf84033e02bb62441b4019f4acc2ea18a512a19",
+    "tools/v13/deep_capture.py": "f5522faa4782301dc406e093d5dfc71cd4897c80727ff546ac1551d677231754",
+    "tools/v13/deep_cert.py": "74bf791d3927242fe9db85a6a8e3a5046a86804c82f6dda03f277906578fe531",
+    "tools/v13/deep_cert.rs": "d3df1a0f714bd04df9f7e1425c35d5430524a5e3c8fac92bb21d5348384291fd",
+    "tools/v13/deep_defense.py": "73566395e115fffcc9b37b98cb35f6d0235a89d623475478105b1b9440042e7d",
+    "tools/v13/deep_end.rs": "180d7cafbd4d7c2a21e12be8051c6471e58acc0e3cf048ac40c55e90f05d20d7",
+    "tools/v13/deep_generate.py": "8ab11dfe5e9b842657f0f44b44c16f7e401b8e8d38a5b4bba18f1ff0b358fbad",
+    "tools/v13/deep_panel.py": "d2027b731bfe496f7ccab6b6450239529fc46fb85e85dbae4a95f489e627dbe3",
+    "tools/v13/deep_relations.py": "307c71c0a7af08bbc96a5c4e6c65c2afe8d27448464826143b79731bf57e215d",
+    "tools/v13/deep_reopen.py": "8f7df1f02a7dce3337aa7bfce0c76231eef56aa4566b5c4043410e4be5ea5217",
+    "tools/v13/deep_required.py": "41ca3866ffa418c4f1e8b072386f594549b2b82147b25ecf4389613db3e344a7",
+    "tools/v13/deep_scope.py": "082a9e308e9819169ae95971360c653ec06ea9b74da29d73a4eec616c99fe08d",
+    "tools/v13/deep_tactical.py": "84b79921da40419908055f45625ee394e3f26877d7a84b7378ecff8f4f4a0848",
+    "tools/v13/deep_tail.py": "ff3692770d2d400b5a4baaf8214ae32df20514728d4a64f27990a4d4393d2156",
+    "tools/v13/deep_train.py": "338cc26aa9d60a9b64b01b64bfba3022f3cd6afab71a12ddc516b130fb5e2d41",
+    "tools/v13/deep_train_audit.py": "9f69683ffdc699763ce39d988bf0ebfbd82d136098341d37ac105c39121f3f52",
+    "tools/v13/deep_train_play.py": "b2a4783d825caafe4211c3c5014521bae3de887c448bdfbb7efaf4eff91d92ed",
+    "tools/v13/deep_train_tactics.py": "098cc3ef0dfd5bfb7d82422845c0b4bb37976f4620ef9c663378ae09a3b75553",
+    "tools/v13/deep_transfer.py": "460d0ae1eca83e88b288ce86adbaba3b569d9e6ddc597239b876c9fb7813fe5f",
+    "tools/v13/deep_transport.py": "45fa81d4079f18520cf6c8682833e78b5127d28f9368dafe7081d5f52ff017a7",
+    "tools/v13/deep_tree.patch": "b6d32017c78ed732400310ce129cbf6a6ffd3eb1491d3969b7601fc7fcdf6ae1",
+    "tools/v13/deep_tree.py": "48a2c68dd7007639100c1543325be5077295ce19808feda0b8445903e3a25d34",
+    "tools/v13/deep_tree_online.py": "25ae74681671a850f1efc66f6966bed99c443a1efdcdf33b37f446c4f1dfdd1c",
+    "tools/v13/deep_tree_serial_audit.py": "1daef6997a6ba3ac99e3d91d629c70cafc0cc1bd224f0cea7b505a3478e6f8ee",
+    "tools/v13/deep_tree_verify.py": "ddf2897eaa22b5141e7e3d2bae5f95dd10bafcad51523bf0609e7188605c3f46",
+    "tools/v13/deep_verify.py": "99c3b69873043a91ef129d38314017064c2d7830a52f1c875debbf7981d27958",
+    "tools/v13/deep_wall.py": "073a543129715203944f1975832ff64fd86d688fc2f0aa02606eef0c6c5e654c"
+  },
+  "development_base": "39f764c8750e17d6efb8877f4c5215b21950d4b6",
+  "candidate_anchor": "4d7b1ad230aaf66bfc744b29341142a27ed5144f",
+  "jan_base": "00237de0c3e155c554a5d9cdf7e913f4d1563ae3",
+  "jan_bindings": {
+    "docs/research/quartz-20270101/ARENA.json": "d303c56d810308a6a38dee42aaa3eb007a1bdd54cd5ebc40df318b1db878a2af",
+    "docs/research/quartz-20270101/ARENA.md": "d2911e74fdb58c8f27f54ca2eac58fe72dc3d7ae501a2f3438718a7215d2543b",
+    "docs/research/quartz-20270101/CHARGE_PROTOCOL.txt": "542d69f790c1a68d58ea27ac4f3895081f94c9956301931f644d3eed3574238f",
+    "docs/research/quartz-20270101/CONDITIONAL.json": "5415d6218d77e98d51466d0cfff3210bbfd756b4cf8479c8ce5e68bc4c271e97",
+    "docs/research/quartz-20270101/CONDITIONAL.md": "793168f28d0e08d67c6af914d42f1d7475345dbb48cbc5c9d8826f0a8c4b7421",
+    "docs/research/quartz-20270101/COST.md": "4ebc46376c132e67ec94889f439b44a7c7aa4c8b05ffb320532aa45f4095a71c",
+    "docs/research/quartz-20270101/DEFENSE.json": "78233a0e510c84ddfe597957719aeecf969cfb1fbd4c6fba42f9adec4fa840f9",
+    "docs/research/quartz-20270101/DESIGN.md": "a92e5751bf6cd0bd47cc66054c7dca628f6301686b7f3625fa2a3d057ec0c320",
+    "docs/research/quartz-20270101/DROP.json": "1a934109a4bff80e7f3cc00ad19088a01a167402c4ef715e775779bc5601d6a0",
+    "docs/research/quartz-20270101/DROP.md": "594432c2a6fce62c8fe044faf2976172f08756b37ab4aa2dd5fa05ec6b2fdf81",
+    "docs/research/quartz-20270101/EIGHT.json": "30246010cdcaba9f35bd0a635fc08d87462a33cb0a256232748bebd59e92a39a",
+    "docs/research/quartz-20270101/FRESH.json": "8212813cb2dae89c78273fc6b25613b90ac86d28be0a7448a1f04980df8c1f9f",
+    "docs/research/quartz-20270101/GAIN.json": "acf0735ad082fef2cfe9e69b486a2083b1f6765a388b22c50032d9636d7baffa",
+    "docs/research/quartz-20270101/GAIN.md": "18b6fbb18f9975191943f351fea0f33ebe4c4aea287d29e92466eeea3149b326",
+    "docs/research/quartz-20270101/INDEPENDENT.json": "3f0f1d6fb05c4bf6f4013a9ab45e0410ecea11cb48e0ced21920c8c77ca1d7f8",
+    "docs/research/quartz-20270101/LATENCY.json": "0b844b8b37d8243e3e3e08efd0c53e6c88dc64d05669d567a10fd9180d17fcd3",
+    "docs/research/quartz-20270101/LATENCY.md": "cd93c9ae266ca5b46aa59626a7c9a4cb3db5a8cad58ef3b11c38fd98e8b86017",
+    "docs/research/quartz-20270101/LATENCY_GPU.json": "8580edbbc4dc4b14af519f5b71734523ad14c78d6482296e16e9919020219712",
+    "docs/research/quartz-20270101/MATH.md": "477aa4c28407b99f87c8fcb9a2879225a8e6459ad096797064935c6d5cd1e1ff",
+    "docs/research/quartz-20270101/NUMERIC.json": "774e523184adefbcfa2c14fc171009cb09e46ed575e8d459cb30de347f29ce56",
+    "docs/research/quartz-20270101/PARITY.json": "b88cda4520d21fca4d05bbb41e9eab9c96cf97cad390814dc6701ce401e28bda",
+    "docs/research/quartz-20270101/PROFILE.json": "6720fb073796bbdbe58116dd1b9b3fbd4dd46bc40805e661a2d0b101d3d0f209",
+    "docs/research/quartz-20270101/README.md": "d26c9bb63dc310c271059da2eb9ca7328c7b6441b57e7050a536a619939abf9f",
+    "docs/research/quartz-20270101/REPLICA.json": "a80af64903d560e20af78fb2843538a8687278392f8470d0fe1d890fa5c37967",
+    "docs/research/quartz-20270101/STREAM.json": "06af712d4d2f319d5b2fd3ac00649ee3741375379013fa73f93c81cad4d903f0",
+    "docs/research/quartz-20270101/STREAM_PROTOCOL.md": "078bfd348b4a7e62d2c26fd46ae201b55637b05928b89daff4121010ef46401b",
+    "docs/research/quartz-20270101/TRANSFER.json": "f1e3b8367b9860fb4569f4d0620ceeb9a15e17191cfc45de03294043386257f5",
+    "docs/research/quartz-20270101/TRANSFER.md": "4e04ebbdfe8ce9188af92ac695b4268e969c6c2f8c41b37e10cc5debb1aac2aa",
+    "docs/research/quartz-20270101/TRANSFER_LEVEL.json": "a4dcc66efccc285e8376443c05bf16cda677f79b318fc83e693fa4f561a36f7f",
+    "docs/research/quartz-20270101/TREE.json": "fb01626a75ac3ed297f81226d127e2ca66519f2a7f56bd280e36826d39c861e2",
+    "docs/research/quartz-20270101/WALL.json": "af23af9404545189d58cfeb38f7449851bc6154d490da85c76466e4b180c9655",
+    "docs/research/quartz-20270101/panel.json": "429ea784314ec07adebe40c8ae479b79f3e3337bf614bb71b156ff93a6326294",
+    "docs/superpowers/plans/quartz-v1.3-production-20270101/PLAN_KO.md": "e289bb315325c51d0465e0cf23f5034e21cc05f846f388cd2948d23c56b9db2a",
+    "tests/test_v13_jan_arena.py": "21228542e56ab4923711278b230f3d5f294f740215b81d024e07ae1e682f5c0a",
+    "tests/test_v13_jan_conditional.py": "20cfb5a1d64a059f32aeee6ccf97572f29d4fb37370bcd40b30b8a6c1afd1adb",
+    "tests/test_v13_jan_drop.py": "5fcf005f9802f57e3e3bf5e877dca13ee2dfae02c0a4f21d697e18afbcad0d8e",
+    "tests/test_v13_jan_eight.py": "8b1d8d5ceb63c61e1994865dcb6ff7a8c39bc92d8e5762d2b5716677ecc4e74f",
+    "tests/test_v13_jan_frontier.py": "7e8ac99ed87be7709582fb5b7fb15df298c53b9fadb929558d462695913d50fb",
+    "tests/test_v13_jan_gain.py": "abbd3c4eaecbe94c0157b7d406228468e0cca97148f2460c24bc4104afac64bb",
+    "tests/test_v13_jan_latency.py": "c2d15c5b774f3ca8c1d1a9286f3213605c03511fcd32362bd4fc46e238f9aa2b",
+    "tests/test_v13_jan_plan.py": "4526fe4f26d2e2ec60e6fd9e2889bba908e6856cc4b06b609d65705564fe954c",
+    "tests/test_v13_jan_rank.py": "860869977d0e743747b85a769e7c06a7a863ade8b34cd1a480f4fffe77b23374",
+    "tests/test_v13_jan_stream.py": "93c7bfbef5759dd5ef4d114afe990426d15280f6ba19344d8e995e0e499704f6",
+    "tests/test_v13_jan_transfer.py": "8604676c09183844499c44742f261c0e747a810408bef9f6e32510536348a3a1",
+    "tools/v13/jan_arena.py": "b59b3c439f5e1475f7b47c02a4745cd61486a8c21eb1d79e7423d687dc211ad1",
+    "tools/v13/jan_arena_audit.py": "ce05f7c865a4ae9c6ae01dc0d8fa2e5ce14e7bd7d1d8add6ce61c76d9987e7d8",
+    "tools/v13/jan_build.sh": "109a6b51f01865b25032589ef3517b5aa56d5ac0f4cbc8a093b1a0b48bab198f",
+    "tools/v13/jan_charge.patch": "30f3239d549e98af496a7238c7eb106077e4c98930583ee31e7a3a41114b899f",
+    "tools/v13/jan_charge.py": "ed6856287d5c0531be94b234e2b302b34417956fb86b7daf33fdd57d54cc8b8c",
+    "tools/v13/jan_check.wls": "72e9d68aa18c647d5babba14ff6fceedfe82d74ad5653b825e0154a389f2af00",
+    "tools/v13/jan_conditional.py": "ed14dec673b64261002cb0ffd010662aa952c1f63114aef11d9307a43dee58b2",
+    "tools/v13/jan_defense.py": "bce09d2a331cf72c99931f47b3811e53883481ce51887f17d795464b964cf6a4",
+    "tools/v13/jan_drop.patch": "ff3f75d82f37a13d1645cb451218e78b04d4c1bc85d780630cbf71ff39be6c0d",
+    "tools/v13/jan_drop.py": "5a219d23ba2292fb07f07cbfda835981488d707fdd6d8521ffde5f463387f372",
+    "tools/v13/jan_drop_audit.py": "761efac7fe405d3df1477fe609cf3536166487054204a9034302b230f82c744a",
+    "tools/v13/jan_drop_report.py": "ef5dae4dbf9e1fcca9fdfe9201c99eb3309918b8ef21af34791098b2c1cbfbf9",
+    "tools/v13/jan_eight.py": "73e94c140ef3f1752a93fa05330933c2230723d3ae7d6a7e5725968571a3d0e9",
+    "tools/v13/jan_eight.rs": "e426faa84ea39e6f08ebec50b1cf981db7c4d0a60a1f1d72836d5c1ba2d9325e",
+    "tools/v13/jan_eight_verify.py": "a5d97f86a5bf809ab8d5b537089359b2a30fbfb3d770613564446a0d425e7b4f",
+    "tools/v13/jan_end.rs": "ae4f419290bf98d74fabe9ffea61722036d084162c56209aba3bd0e3a4aa9086",
+    "tools/v13/jan_fresh.py": "97f8dbf097422e69f3152e887cd1f77b010b6c200a9905370da20fe2c57ff5ce",
+    "tools/v13/jan_frontier.py": "78ce8fe994bf268b137968a42e2fd582d8847886bff3f6a59edf38860dffa7f8",
+    "tools/v13/jan_gain.py": "dad9d8e0e6f79742a3a9cae2a327076f3dcac214b0af8867f79596e5a926d02a",
+    "tools/v13/jan_independent.py": "46ed94d61272b065a9195b913e9c788055f7b80cfb4925e1ed2c2142f78ba5b4",
+    "tools/v13/jan_latency.patch": "8292e4b7a841c18ff2b6850d989db4ce34f2c11a73159bb7fd3215f86d20dd58",
+    "tools/v13/jan_latency.py": "68625bebd8beb1a5549be6f9dc6a658d9647883a543431703d411662a0781e5f",
+    "tools/v13/jan_latency_audit.py": "2c89754f6273807b6f6e23326813061706798a692c5be95c6ab753ac2315a9f3",
+    "tools/v13/jan_latency_gpu.py": "ba94b473a4600b63add15b7247473fc9ebc76aaf324655fb2866a4555f7aeffc",
+    "tools/v13/jan_panel.py": "cffb92a5808aaf8d34edc9a2506c6908fc4b34a474108a6b370025b360b9aad5",
+    "tools/v13/jan_parity.py": "3082a4b0604e2f0903d38be8c9e0ce6cd39fde1c018cbe9d27aea3e320b00cce",
+    "tools/v13/jan_profile.py": "41682b38f6fbc70e5d27197763747f5c502571de7c293a5370bb4c1134877162",
+    "tools/v13/jan_rank.py": "09a127686a5031edbf2d0a88b82cc1be0fbdab03cf8e32d05640d1d38a79ed08",
+    "tools/v13/jan_replica.py": "c27643fc82ba8a62d535dd35523a2dd90a6ba33e2b5b7c3388eeed4eabb1b74a",
+    "tools/v13/jan_stream.py": "9507252a289218e02994517b3bad0a3c04a28ee9961a153f60bac77949029968",
+    "tools/v13/jan_stream_audit.py": "2e9aec3ed5efa864d0f27ae160bd6afd33712f9f02357d09daed65b55741bfe5",
+    "tools/v13/jan_transfer.py": "22b84b9ac62bac9c1a215fbabc5bf9cf3d57423a33e4b672cd6700d4e70457b3",
+    "tools/v13/jan_transfer_audit.py": "aa255616b320d0dfe4754ffdf8be87a7e806242ecc75566d22708bc97712aa9a",
+    "tools/v13/jan_tree.patch": "1c6533b8a1dbfbee295ddfb59663267f319b26ff19c23c05cb14e9b58200b369",
+    "tools/v13/jan_tree.py": "54d65081ab21a1a7f6eeb49edcbd351023ec255a6923bd2f79275b20c6a81b80",
+    "tools/v13/jan_ttt.json": "2c2c23b9bd6d8b2358d5d2847d0950c97391aa5296b907e0aa76cafc3a25ac7d",
+    "tools/v13/jan_verify.py": "e409d6aa861907b4de9c149d9a94f6a3c64d48bfe864dd8030cd5a1ab378ff37",
+    "tools/v13/jan_wall.py": "36e8e9cd508deb23fa069f99e65a012149b06b20f4ff1835e32955eba9194919"
+  },
+  "paid_base": "fc8d5f14ba433e3338bdf1ffcaefcdf148c1c6e4",
+  "paid_bindings": {
+    "docs/research/quartz-paid-20270101/ALLOCATION.md": "76fb619da295b03b0fe26535e7645fa52696b817c4a5127eb2b48ef3e36b56e2",
+    "docs/research/quartz-paid-20270101/BURST.json": "046547d36f5e14c56db7c12abf6829a52cba2aa18a528cc60df72d938e2a273e",
+    "docs/research/quartz-paid-20270101/CONTINUE.json": "15665edefc567f361721a7085ddd42d40841b8cc51679932d63575f16be36d23",
+    "docs/research/quartz-paid-20270101/CONTINUE.md": "f6dbd79dfd38c8b3e57c98555deff21f78dbeaf6eba38411d09e1adfe5c07fef",
+    "docs/research/quartz-paid-20270101/CPU.json": "c469edb24c11a32b1f0ce6bca70c566123aef071f565af99f141eb3b034f4c7d",
+    "docs/research/quartz-paid-20270101/CPU.md": "18b639693d4739464f67b2e3f7e2096042a70098188224d278ad066ea3f22ec3",
+    "docs/research/quartz-paid-20270101/DEADLINE.json": "406c55e64acc2d8f6adf58362bed021992296833fb8a87963e61e72a8dd43854",
+    "docs/research/quartz-paid-20270101/DEADLINE.md": "3c540ea3a54bdf9dd02014e84f7793784f82af2413c285d89cbbe3ea3bbad83b",
+    "docs/research/quartz-paid-20270101/DESIGN.md": "616647b94769de791a5ae2a9c39adbed2b25c1f522a8be75e271a4e6a9f5ac5f",
+    "docs/research/quartz-paid-20270101/EIGHT.json": "176a7a8c9b6eb58945d2852cf0ea69d73f3961f7d5fc49e8d545ee501159c1d8",
+    "docs/research/quartz-paid-20270101/EXTRA.json": "74cda8cf58055643e40e42dc20c4335b8ac3185c504c41dafcdd0fafa41f2c2a",
+    "docs/research/quartz-paid-20270101/FRESH.json": "11e1814e744050c2ed18dacd7beaea691485e1d03959817340f635e002a0da6a",
+    "docs/research/quartz-paid-20270101/INDEPENDENT.json": "c5141fce0abaa1be8951f0291e19e146ca0b508dc4e4ccb4a5151f7fa46d9dae",
+    "docs/research/quartz-paid-20270101/LIVE.json": "7d464a6606d433a238264e8f3df782f9b5da4176810040a863aa6abaf412ea76",
+    "docs/research/quartz-paid-20270101/MATCHED.json": "670caa2f72669ca691d204918e1723c7470427fb37f8f6dd15b8c8a2fa01370e",
+    "docs/research/quartz-paid-20270101/MATH.md": "7521d5e64309defcdfa3ad974f45a07197fa2c358670f168993cc1af007c0a59",
+    "docs/research/quartz-paid-20270101/MEMGPU.json": "bc996adb139c2ab05da4b27452752440125957799583e2edf8afff17d6307a88",
+    "docs/research/quartz-paid-20270101/MEMGPU.md": "a68a658a80f484d6b0db8cb7442ae55d51b4cae0367dd3abfc935b7cb7a48699",
+    "docs/research/quartz-paid-20270101/MEMORY.json": "46cc9c11429aef7026d7fb595fce980baf4b5d7530a781fe8accf7cac14dba6a",
+    "docs/research/quartz-paid-20270101/MEMORY.md": "296547e0d776911e24e4b41c669d4b65f566012f4bb271af83ff6523740016dd",
+    "docs/research/quartz-paid-20270101/MODEL.json": "33fe62eb2d6994320f22a868ba75595ce554a8d8dfed0f064e73561784ac1da9",
+    "docs/research/quartz-paid-20270101/NUMERIC.json": "dbd198782ed426b824501fb528d93f7721ff41b87061dc43c6f4c49dedaa987d",
+    "docs/research/quartz-paid-20270101/PANEL.json": "1a6ffd2acda241b6631d358b4c8ef3485bde3f1c6b04a34a399b0dd169f85dfe",
+    "docs/research/quartz-paid-20270101/PREDICT.md": "73562c468f887f8b5a9e6e4854a4cc26557c1c5496ca688499625b86e683b631",
+    "docs/research/quartz-paid-20270101/PROBE.json": "490629ca3a7ae3fe89c07aafb2bf0ce3c1f9f93fb209c29086e2a5e939a02393",
+    "docs/research/quartz-paid-20270101/PRODUCT.json": "12b806a7072f17f689783865bcfb3e791bc55196f2387dba9067b6b463270ac5",
+    "docs/research/quartz-paid-20270101/PRODUCT.md": "b8a352f5563b6cf250cbbb1d355fa98f475de5e8c66f6052da74b3ee681a6964",
+    "docs/research/quartz-paid-20270101/PRODUCT_AUDIT.json": "8a74f30a4f3bf6c4f730288c8ee5bec8458095b925fc9d3762d5bb808e4784b1",
+    "docs/research/quartz-paid-20270101/README.md": "a1f5c6cff41cd245d579848ff2fa9eb0ecb1f1a133744d1f18a541e6b4a24680",
+    "docs/research/quartz-paid-20270101/SECONDARY.md": "b087c2d1f93266a6d773f5849f5a96707ff9e2232a4ef242f600ac4b99a79a99",
+    "docs/research/quartz-paid-20270101/SIX.json": "6246f9af4fd5d17d1f2339420ad201e7371512b65606a96d4946ee52e498bd5e",
+    "docs/research/quartz-paid-20270101/TRAIN.json": "ba026ccfd7b164481b56185247d4612b88c8c0cc001372acfc164232868371b1",
+    "docs/research/quartz-paid-20270101/TRAIN.md": "5ba61a268929570e4e04d6727a34c582e6aea1f26883aa1a6ef6f14bb340e6b0",
+    "docs/superpowers/plans/quartz-v1.3-production-paid-20270101/PLAN_KO.md": "d5d5c9fed887b5946fab1bb4480c97f2859e9193e82ab1ed7518c12c4c055c17",
+    "tests/test_v13_deadline.py": "3f1fe2f69f5e8ddb227685a4863f601c8e3c4f9b0a5e298054f4d61ec84de3a0",
+    "tests/test_v13_paid_continue.py": "3ba20393953a92429ed2d0e6f2dd14a7d6f3f687dee9d90e8d64ac6f0e5cadd8",
+    "tests/test_v13_paid_cpu.py": "401f64715a7b10dc48b73e859ccb496862324b33cce7a2e21db56d04aabd877b",
+    "tests/test_v13_paid_deadline.py": "e4a60ee9c3b5096333d589d78c2bc1f355bcfeb314405eb6d17f13aea32a671f",
+    "tests/test_v13_paid_extra.py": "79a8b9f05da43506460cc71180469b1ac058187a7c1a4bd41f16a36e43c0b081",
+    "tests/test_v13_paid_independent.py": "e0160f60df87bc1672458316e5193a38f520ec702c7518a8dbd0fd4982ff6637",
+    "tests/test_v13_paid_live.py": "a451f7a471a861b490d2074356a3b873b0b54009917cc178412d3c9882ba82af",
+    "tests/test_v13_paid_memgpu.py": "6b9c7f16d5053f99cac59fa4ba6c4adf9fe2b71281488dd5b71be649a6f614d9",
+    "tests/test_v13_paid_memory.py": "b5c5910189cfed9de8748017b2274b0c4739069e80d4f6022a08c559f328631e",
+    "tests/test_v13_paid_plan.py": "a53145663831167aae8094589b82e3422c775fcfdd6db1d71531f71ceed9f69d",
+    "tests/test_v13_paid_product.py": "990d2c51877ed95c61bb9ee82798dddbc1bcbd22c74a52f1eb513ba2ff122159",
+    "tests/test_v13_paid_train.py": "bd18771a24d1fdcbb1f9e7a1dee927ae96eeb2e225a97ade9384a0c05b1a1c21",
+    "tools/v13/paid_burst.patch": "f11c76f8f98de259fc59e8df3ae8a668eb78ed3b120aedc4c8bd051709f4114c",
+    "tools/v13/paid_burst.py": "0c6bdd732742124ee960d42213e7616fcf5ec1f043521965837af8dc9e0dca36",
+    "tools/v13/paid_continue.patch": "dd7c2da79a2b9cc5669617f1c12fcebddb51bbcf3a24a3010b5254a92029a72c",
+    "tools/v13/paid_continue.py": "597f4c79b97915c0f4a96cce903b6b8110b29a1ca447378d4f04dacb2b6f9729",
+    "tools/v13/paid_cpu.py": "b6c96a454fff1fd4e281b68dcf371ed6e12255aaaf682a6f7348bd7de798bbfc",
+    "tools/v13/paid_deadline.py": "73d9e3958601fb69ba535774304981df5f8d1dc445eb601072170c0d5b059c4c",
+    "tools/v13/paid_deadline.rs.in": "cc8ddbe7cc9ed12174339c0a81b26b6f6cc0aac0cb63677eb8d34a75dad29989",
+    "tools/v13/paid_extra.py": "b041e8aa8601a428a3ae8e41bc05e5f5f7658bdb04041e9b04d5ea7efb765489",
+    "tools/v13/paid_finite.wls": "4591391e5a1079a0f7f43dad1dfbbed2c463245fd696a5bcdc5efbfd79e639cf",
+    "tools/v13/paid_fresh.py": "3392a34ed53f1acaab4dd04deffd30af4122d4dd9464b5304f9d707a04f7622e",
+    "tools/v13/paid_independent.py": "431166e50bb645d85e8c552547cbfc606d7805a1255dea42f401b428ee0dc9bc",
+    "tools/v13/paid_leaf.patch": "0fe7c1f8ef0697cbc140ad7424a59ac3294488232db103c833bede4ff7a5ade9",
+    "tools/v13/paid_leaf.py": "a1badc3ad5fad772f4fb2127e64cde47afadbf4c040829b155bf7913e18acbaa",
+    "tools/v13/paid_live.py": "1541584ddf17fca5f4113b533d818fa7452c16ac426ef372981e67b1099189ae",
+    "tools/v13/paid_matched.py": "fde26db6b8ea54ceaf10e6182fcd7b825b88649eacfc5875d9136a2f6b086ea4",
+    "tools/v13/paid_memgpu.py": "f9b4d648a6cfd47ac1e5bd9b4f54f7da062087bba152060a370e34989fc0c5dd",
+    "tools/v13/paid_memgpu_audit.py": "7e2d2f2e0ea95b9178d900b6e8b416c04ef8adf5651c4421256cd987c0d110eb",
+    "tools/v13/paid_memory.patch": "346f63748433b6f9bfb13fbbce7cd8c986df949e022c502a8ab26b9a8a92126e",
+    "tools/v13/paid_memory.py": "b05e79466e8bd1a1302ea40279ebe9d6252189440e719bf47b816fc4fbacd35f",
+    "tools/v13/paid_memory_order.py": "f1fb31ec30b608e263ef9b641b917770d55d51252d8dee47134e4a8255f2314f",
+    "tools/v13/paid_memory_probe.patch": "f2e182ec8820c65e5337b1f7ce0cc08f7f7ef0092c4dbf3fb6659c8cb280fc47",
+    "tools/v13/paid_model.py": "a41ec0d7347d79b5810b1fe084323afef4a2f6315cd1001e712d326f3f98fe4e",
+    "tools/v13/paid_pairs.py": "1376031f30a0a5e802b2daf490631f97986dee3f3825db433e7885295d9c0b45",
+    "tools/v13/paid_panel.py": "8fe9d21d537da14fb9ff32d361aefe5cac8ade7f9a21270f17e76951c57e2c7f",
+    "tools/v13/paid_panel.rs": "d9029cdea2ee6233e429e7ebc1811ec6a2d0a2c753b36e636bc0c35356a127f7",
+    "tools/v13/paid_panel_check.py": "443f3bc07381aaf3f1fe3457cc91c3e5d74fbeac4c87e8e2953afb22a0996aaa",
+    "tools/v13/paid_product.py": "0b32124943ee249a5af442b2a4e2cfb8c2223e1d521d389029b9adc5e461350f",
+    "tools/v13/paid_product_audit.py": "8936c5d7286b4233dd1a67d93e36b426ac2a929e5b1a80efc1faca32ee68db5d",
+    "tools/v13/paid_retest.py": "b05636b964cdd958d43dd59e7e19146b814110e1a45a84db2fbca1d7bcc09f98",
+    "tools/v13/paid_score.py": "9c5dc0279153d3e9854be92ff2ee655ba00f22addc149c54aa7fd042f250d9c3",
+    "tools/v13/paid_train.py": "e39c924bdd057cc197912a6002ebf49f6fd70e01b274626db950dcaeef88335a",
+    "tools/v13/paid_train_audit.py": "b68df5f86b20cb43b3bc3f7bc6962d0b9a2900a565e645f1d27093f5deb49802"
+  },
+  "online_base": "1491dfb60cd4d8b152d543e4cfff255566da3cc7",
+  "online_bindings": {
+    ".github/workflows/tests-gate.yml": "a70342356b304c794d38fa11d4522592bc454c1554743638f649179f0d7bca24",
+    "docs/research/quartz-online-20270101/ARENA.json": "de6ba0b206893bc86af96eb712a309f57cbc6f6c32d03b70d36cdd5c0cb32405",
+    "docs/research/quartz-online-20270101/ARENA.md": "1b07864b8adece5b6ef1b4d673a081914b6a70e0626d4ae6a45cb7ec831410cc",
+    "docs/research/quartz-online-20270101/AUDIT.json": "f8262a4963cab68ffe5127835c6c6b48816a35fd576ddefb223489825da203e9",
+    "docs/research/quartz-online-20270101/CI.json": "c9f4fcdd144a7c8ada2acc4032110b93c525b0af20b3435936a12e91ad01d927",
+    "docs/research/quartz-online-20270101/CI.md": "ecc01fc1863bf11a665a0ccbca1f97b1f0ab5fda34b90009e94c112b66ed103c",
+    "docs/research/quartz-online-20270101/DELTA.json": "be08f25960908cb793cd0a56ee6629a1c8fd61fdb4ad45ec1e0a608ae391922c",
+    "docs/research/quartz-online-20270101/DESIGN.md": "f7a643abfca533505cfeafb5ee4c495626473b88757dc0a09658696eea1e01ce",
+    "docs/research/quartz-online-20270101/ENDPOINTS.json": "c147ea197626b7f80e08daeb3534f50748d3804b6fdf03a780466ad9dd76e7ed",
+    "docs/research/quartz-online-20270101/FEEDBACK.json": "23e93fa82a40015824cda041b63643b2bd1d53aeb933758866263e8d5a7bcac3",
+    "docs/research/quartz-online-20270101/MATH.md": "da707452bf1c3ff283917f42b648c45822635dd791488a2c876be50e1b9c7e20",
+    "docs/research/quartz-online-20270101/MIDDLE.json": "c9470c85cdfed0307dc67b1d9929d0ccfc57d69d669b4c20073291279b7e29b1",
+    "docs/research/quartz-online-20270101/MIDDLE.md": "437ef125d05ab84c5c417d99290fb87c181094fb0417d5a392b96dd8d958c4e2",
+    "docs/research/quartz-online-20270101/MODEL.json": "d51557bad682714b235e957ff22744c2f48fcacca10c11181867d460b07682fc",
+    "docs/research/quartz-online-20270101/NUMERIC.json": "bcea4a1320f9b978e81db145a544b3ef770e329c6240fa67ebaf7336be457421",
+    "docs/research/quartz-online-20270101/PANEL.json": "3a7979469fa9a9d0ce0bd2108b5fc914f3f882b1b931986e346f7e98bf379372",
+    "docs/research/quartz-online-20270101/README.md": "3aa79fc42dd59f15445dc8f67c6f8b601644740d8efab04f5b61feb3ab163c67",
+    "docs/research/quartz-online-20270101/SCORE.json": "82e518ba1b1d8c04b497c78b99a6d01ad96152da32040e809c40816c3caa596b",
+    "docs/research/quartz-online-20270101/SIGN.md": "88233f22720d0ab41aa16cec9000ccf8958365dc74cf6c998284054f74413b3b",
+    "docs/research/quartz-online-20270101/SLOT.json": "0393e619c6687ea9285702e9f3d2222a6fe3b392b18d05aa534976c0516aae2f",
+    "docs/research/quartz-online-20270101/SLOT.md": "dc22ea23db29614e2711960e5f7b7041a8892433a6ac6f3f92f3fe4a40ede89f",
+    "docs/research/quartz-online-20270101/STREAM.json": "714ee00b139a7d8e8ff6a526083f7564418b7e2e5d5bd1c0ba6944ba73ed70fc",
+    "docs/research/quartz-online-20270101/WALL.json": "b2df3b8e3efc43fb31c5eb852b9e367ac5c34195bf981ede4fb6b05d2cf99a3e",
+    "docs/research/quartz-online-20270101/WALL.md": "f9a7ed2be8bfbc7978cdeec49aae0811b0db98b8c733dbd837afd4c87d3e3e6c",
+    "docs/superpowers/plans/quartz-v1.3-production-online-20270101/PLAN_KO.md": "5d45dc59dcf5810b41faeec5be31a6b466890b38d60ee6a7219a1e1d3ad61b52",
+    "tests/test_v13_online_arena.py": "9384297516f8435b442f38198ecd78d9494deb6a50276844f608b14092bc40b1",
+    "tests/test_v13_online_ci.py": "20263b8fa6df060de2efe7c79009c8f9a7a5de727282dee70a932fbbfbc26fc9",
+    "tests/test_v13_online_delta.py": "9bb8b16393b46997becca5db158980f423c58617ffdbbcc02bd438eac443d1dd",
+    "tests/test_v13_online_feedback.py": "4e470525e46f67ad16259e73e8daf173f5a89d875e2e2f5635bf464ba17d330a",
+    "tests/test_v13_online_middle.py": "44b967736cc07e692f9a1fe9ff12adc1596fd55d40682bb8b6bb448d1ac93a1e",
+    "tests/test_v13_online_model.py": "b16089d1a86c62239aa3eb7ce06429dd6cb4710ac104f596094394fe121c08c6",
+    "tests/test_v13_online_plan.py": "8bf71ed116844f4ef27e5d3952bd808e3cd4fd79d37f4670d6e53715ca2c4497",
+    "tests/test_v13_online_policy.py": "73ba657feb5de74224d119447372ef659863ca1d97f82d91614133563d954910",
+    "tests/test_v13_online_score.py": "603ccf41d3fe0ee9b6e5c3def8e44283842075cac87577096fc68f5ad9b72680",
+    "tests/test_v13_online_slot.py": "3e20ce3cc795e8726daa07a3576c035bfa8be9dc344e3dc1040dc7f4b1b446b9",
+    "tests/test_v13_online_wall.py": "2106a2c6bdad71592953752e99141cfc94c903cf3471c73ba420ecafc849ee26",
+    "tools/v13/online_arena.py": "fbe125b69b4ee607ceb1dfabe42735a0af1bdf4afe5aa055c34ca64032202cce",
+    "tools/v13/online_arena_audit.py": "eb718c3abfc405d9a247601be87a34a7af62bd1b5d10a11f98ae5175f33d0aea",
+    "tools/v13/online_arena_reader.py": "bcc17bcea1f2fa07e6b9c40c1b2a0a89900a67c5ff16a150d5e5e5848abe9e9e",
+    "tools/v13/online_audit.py": "5eb9afc2ca3cee3d74b7f5f34e07b6e687ebcbc68b54d897957c75f5982fb637",
+    "tools/v13/online_ci.py": "dbcb1768560ff9245ca6ba2b1f611c34e5c0dd7d85009902e588bcd80ee5603a",
+    "tools/v13/online_delta.py": "9b8351fb1e0711b122b97037fdb08793314a4f5b60ca47644ce5aec2bfd6b662",
+    "tools/v13/online_endpoints.py": "6583ceb60cfafdcd279231cdd01badbe7c7c7e02f2ff3e25a683879382ab1f30",
+    "tools/v13/online_feedback.py": "e65bfae4bbe8ea68c7e30fcbc5b78c6313212fdcbb4df0073443f06e1bcc7f17",
+    "tools/v13/online_middle.py": "da334f6693c40e40d165550d6d74f937bf8d63f95ffef9a030c3afeb3aacfaf0",
+    "tools/v13/online_middle_audit.py": "6c244ec7674026079eebe6e4d6165565a5f5869932ccfe7b83dd57d24d66c2a1",
+    "tools/v13/online_model.py": "0e1177337a7f33647e9d6d5462cab173c67b0d60020a2ce0b4ea6ad2b16b9524",
+    "tools/v13/online_pair.wls": "fc7e6ecfb168e8e20296be6298accbce26aef7c05ba28ac047425e2a9d7b0f22",
+    "tools/v13/online_panel.py": "19b4d202bdd43ec9707de21f657255332aa14b21ff1e42d9d2f99d44f504ebc3",
+    "tools/v13/online_policy.py": "c4648a305a03346d892351904054546e9467ebcd2767f2ffeb5fd9e700d6f8e4",
+    "tools/v13/online_score.py": "0a53239d85fff9d197016152d788fb5a284edf82f90d596c1ca733f74db1bda4",
+    "tools/v13/online_slot.patch": "b5dffa61efaa8c8ffd572bfc345c611126d5be296e2d7e783c2af07246d9686f",
+    "tools/v13/online_slot.py": "28cef1f5ed0707e0ef38a7033a16aed77b932bf8bacf11badaa13814016cfbe5",
+    "tools/v13/online_slot_audit.py": "2ea3fa2c2f0642b009bfe98698115e9571801be2508285753fbc85562d7ebd7b",
+    "tools/v13/online_stream.py": "72b9f17f9800cc43a4a65fa1c22bd5f49c48128e5e871731688c0fe2293c72ea",
+    "tools/v13/online_verify.py": "78c7fbc66a9b69268e1d5d1a3c2475e13c5652a5eb11824a120e5260ba490d12",
+    "tools/v13/online_wall.patch": "1b8e01a61e4b902df4de8c8aa20733b2a43f94815d4a4e77f9a4003449e6368d",
+    "tools/v13/online_wall.py": "2886376141f9a3e5e80022766eb5e4ee9b90e2a944983062a059cd32637a38ee",
+    "tools/v13/online_wall_audit.py": "2c935d3f34e802fa53495bd72775d632fe02cc0d23bfe74bddf7b0c3f32f2736"
+  },
+  "mid_base": "9881c8b9b38cb7fcd07eac37b0120106131e0f26",
+  "mid_bindings": {
+    ".github/workflows/quartz-mid.yml": "0657bca099fe28b0f8cfb3a504afa1fd515062adfa685183f8a58136727bf552",
+    "docs/research/quartz-mid-20270101/CI.json": "8e88546e70cf329988f35167317087d69f6d67eb3ea65eaa89bfa47996044385",
+    "docs/research/quartz-mid-20270101/CI.md": "0c36e4948c2809ae23a7c8385a1154e29223d4ad24fde3982458b99fc2e41add",
+    "docs/research/quartz-mid-20270101/COST.json": "4338605555c4da84310660eab98d860ba14a801b88d4cb77c00d54e0aa2c07ba",
+    "docs/research/quartz-mid-20270101/COST.md": "3bc17bf7f372f3b7deb87b380ff055ad19df92cf1fe4b0f9a1999cbb14ca1b37",
+    "docs/research/quartz-mid-20270101/COST_MID.json": "9941a03a11131a2f18fdfac900536c064b7db4cae7e36d00c4038ef95aaaebef",
+    "docs/research/quartz-mid-20270101/COST_REPLAY.json": "a613220aba16bb7ffa730b2a7e6221aa14f5bd46e23c1183a66ceda915c30e97",
+    "docs/research/quartz-mid-20270101/CPU_FOLLOW.json": "f938464cdc9271acce17c5fd5fdc76eea9fff5b9a4203a7a8be963f07b8c0002",
+    "docs/research/quartz-mid-20270101/CPU_ROOTS.json": "7a545b79ee40ebeb8d43936d27b0f549eb494ff133a6e0cb029ba4e8a4a66e7f",
+    "docs/research/quartz-mid-20270101/CPU_ROUTED.json": "61c2b88732a5bf0063a3a286af439b670ca728509d79d19448fbc9997179886c",
+    "docs/research/quartz-mid-20270101/CPU_SCORE.json": "cc3bdf9eed56b56e5c2f940a7ace57db70dc0c970cdcc672fa2917b477942182",
+    "docs/research/quartz-mid-20270101/CPU_WALL.json": "8bc04eabc04498780579c24279d2bbb3a68c44bd4509c1dc6079037346937a72",
+    "docs/research/quartz-mid-20270101/DESIGN.md": "5cf5ef4176f181f1ec682fc58281910668d7c07a8404fd8b12d7414ecd304d59",
+    "docs/research/quartz-mid-20270101/HEAD.json": "6bb7f7db6abd472ffe868fdf4093416522fc98de0f966c1aa2449493462046e0",
+    "docs/research/quartz-mid-20270101/HEAD.md": "9bcbe2e5f0b8569741226d8517cd11c017a1305ac86883ad2c991e03bf9d852a",
+    "docs/research/quartz-mid-20270101/HEAD_PROTOCOL.txt": "d0457f32083b46475948d3fe6dbcad73935c85e74cfb8c476aba9cc2b7ebc84d",
+    "docs/research/quartz-mid-20270101/HOST.json": "f5b18abf9039d96111b465ac39fede13eaf2b49885b91268a079fb2a3d2038e1",
+    "docs/research/quartz-mid-20270101/MID.md": "3b86ae687d327320e712af1c177968126c80906a9b86a8ac87a350b2c56a5f37",
+    "docs/research/quartz-mid-20270101/PANEL.json": "9b5fc7f5dc853a9b3db61c7bbf599d74347b8b7b5aa16028fd038b0ee5a7783e",
+    "docs/research/quartz-mid-20270101/README.md": "99831be734c5a73ff8db367d23167185ff8c017bac4a69a9375383bd794498ed",
+    "docs/research/quartz-mid-20270101/ROUTE.md": "fa2f370e79ba1a10858a847cd5c5c54f51cff5d0a975c66652228a2b695c3ea1",
+    "docs/research/quartz-mid-20270101/SIGN.json": "16572d233d71d22a885a5a6b020e377f59423cb8bcee9f033e755f4ae9ea0163",
+    "docs/research/quartz-mid-20270101/SIGN.md": "c9729bf8f5be347b61003582d31c67c2100cb309982045c7bbc1e7188d1736fd",
+    "docs/research/quartz-mid-20270101/SIGN_AUDIT.json": "d08ad3c48370bfe3d48ac4dbf48217248065cbed212bed48a56d94e89e46a33a",
+    "docs/superpowers/plans/quartz-v1.3-production-mid-20270101/PLAN_KO.md": "e408e17206521c5c23ddecdef7ee5f1c6adfa61fb5b2d10ff7b404d8d6b95dbc",
+    "tests/test_v13_future_cost.py": "f9c9b7c167da886709494601d8010e3f3a61d31d577d8bc61ad8e8c6c1f246ad",
+    "tests/test_v13_future_follow.py": "95effa55c86ad5b7bef9c4e50612e27f988d3bea981499d27128f604da519c68",
+    "tests/test_v13_future_head.py": "7067cc8494d78dd9b535f5891c9bf106359844fadcce0fe5f41dc186a499f4fc",
+    "tests/test_v13_future_host.py": "63c34fd12f6eb5e6686a679d9c2e550b1b46dbb574a0d525ce4935ef4b9909c7",
+    "tests/test_v13_future_mid.py": "71b5672ad189f0c0d0d149de278cfc32474188c41d12f435c637a3da693894f4",
+    "tests/test_v13_future_plan.py": "57a934f46b4d76a30948dc9925f10200fbc8e6f458e53241a513d181407794af",
+    "tests/test_v13_future_route.py": "3a8007442274356f7ea61ee4d1753670c88efde2070e6e7d30d3151dd0a671c6",
+    "tests/test_v13_future_score.py": "4e801d432dbe448a8248023f4cf3f22dcb45101ad41450ac90b9a4c9c4c1f0f9",
+    "tests/test_v13_future_search.py": "2e14dafaa403f311391ba7ddd800e4f458a172b4c4059a7b7f196b2e10cf369b",
+    "tests/test_v13_future_sign.py": "ff12e0d58046efaf231c8ff5b8e67dbce01f233287a8c557c5c811d3c87d7cf2",
+    "tools/v13/future_cost.py": "d82e88a9b20a4db29750f219dba844d49d426bc6389cb3f3222e63d7eff7bfea",
+    "tools/v13/future_cost_audit.py": "e28336f0ceb9b29cfaac26ea6b0d311600c118c4b7666cb472bc20d60c8e9a91",
+    "tools/v13/future_cost_gate.py": "531b3103e01f418b3b0e79b4cbf08377a62a666125da415664397a3c346b3e92",
+    "tools/v13/future_cost_gate.rs": "83ed1a3317f124a928712f7ce9f6b78222448daaba397ce2cf0d7c2242028d4c",
+    "tools/v13/future_cost_mid.py": "2ae496eee73542fcc0afbb3486163394dcd63fd220d422f651c65bfa36dbdb26",
+    "tools/v13/future_cost_replay.py": "55f3e126e90fcdab9e3b0d3319fc0b4406bc4aec845cf937a42278c65e8b49d6",
+    "tools/v13/future_follow.py": "7a8047ed4e6ab7e6e101202fd3c72c4cd0672ba1735e83f7c03eaf743ad049a8",
+    "tools/v13/future_head.py": "fff809d2bef7351af27e6837eb8fd58edd61bbf07cf53a3bcd40ab58d1e25955",
+    "tools/v13/future_head_audit.py": "380276402c56307f9d7c20130a16ec4f676de8a822da1676a6443d464faceb54",
+    "tools/v13/future_head_exact.py": "aa3da3c94c35dac27eaf1ec1c5570dfc1a3a2c19a80afd1df330026aa2e5bf0d",
+    "tools/v13/future_host.py": "efab6d68e5a63b8f8bd5a14fc597ecdb27160625a70d74b6770f9f5a8d0c63fb",
+    "tools/v13/future_mid.patch": "88ce55da6f47f4266a95377d8c9a22ac5b4ac0f2aaac437412fc5622bfe1e5d2",
+    "tools/v13/future_mid.py": "d23657ceb7e7b8ba450a63f0e5aa1c7884421d71c91e38d3ce180c482dbf2874",
+    "tools/v13/future_route.py": "4bc82aadfe25f6aad0f312a2dccad944d9c96a0f878acc7564c34b2a9b3f2dbd",
+    "tools/v13/future_score.py": "0603e4f9acc0d6b4df179fce5c09c4e3618273a6efed0acdd715a130b8f8b8f9",
+    "tools/v13/future_search.py": "c58fe9cd17c10210afc637c91b98a7371a244c90611d456f104bf448e6a7c634",
+    "tools/v13/future_sign.py": "5b82fcf3cd327a4690361494ee0edbef5a15dddecb68e6c642cbe2099722de25",
+    "tools/v13/future_sign_audit.py": "b94c62a7299130abfcc2b0a523049964d0c490f01fcd127258c5b8d299924a31",
+    "tools/v13/future_sign_eval.py": "86d87421a2cfcb28ae6fa98211b4c4f0fcbdbefad5c80bf7e03abde8edb828d3"
+  },
+  "joint_base": "56380f222f1d9a7ef212c94c3fe3bd68c565c3b6",
+  "joint_bindings": {
+    ".github/workflows/quartz-joint.yml": "9774d7fa87cbc521b86ac62ed76598bb4ea2b42dc150190f42945a0cdae47f49",
+    "docs/research/quartz-joint-20270101/ARENA.json": "d9201f8c0aff40f80521e37917d31cf7723a632eb677d435a7f490d4abcdbb2c",
+    "docs/research/quartz-joint-20270101/ARENA.md": "6aef0ed9d2515af8b9ff783ec98b698151201b0007f66ef036fc5b5d0578bb7b",
+    "docs/research/quartz-joint-20270101/ARENA_PROTOCOL.md": "eabe62633daaa8f99dc37aa1e7452a4964f1a60c01062f7346aece9b18bab47c",
+    "docs/research/quartz-joint-20270101/CI.json": "7634b336eafe5522172c5da2a45be587bb565aeb3875dba5196631efc9348a0d",
+    "docs/research/quartz-joint-20270101/CI.md": "06d568fe31686dd84e7ce2642accaf3f4ad8f960573ad735eb97bf4735cfa0c0",
+    "docs/research/quartz-joint-20270101/DELTA.json": "9cc58ea1f139a121b6bd0f3264403ef9cb392b1193180a9e763b2954d196af00",
+    "docs/research/quartz-joint-20270101/DESIGN.md": "72f4ec9e0d478d7de81d7a19731db18ad38f1393c26c1670c205d93ec778ce10",
+    "docs/research/quartz-joint-20270101/EXTENSION.json": "c9506803e0cd33c83678d072bd8e44c0ab4845df88ae3fedf2618402716c9995",
+    "docs/research/quartz-joint-20270101/EXTENSION_PROTOCOL.md": "1aea2e53541e794b3c40a00f3c256d5f15f1a8a3e0a3e029d9dacd399ebcb2a6",
+    "docs/research/quartz-joint-20270101/FOLLOW.json": "3061fd292fd9563caadae940a6b79ed1eb5d5fc08881c1cc298bc7dbfa549178",
+    "docs/research/quartz-joint-20270101/FOUR.md": "879fed4fe876613a4b23926738d4c22064d5cdd3c427404e3541925690bb6afb",
+    "docs/research/quartz-joint-20270101/HEADS.md": "c8ee27d88196e9ba94508b55d177e9c4d587492730e7ee9330d50f4222541109",
+    "docs/research/quartz-joint-20270101/HEADS_AUDIT.json": "2e13af0c4028ee85f2ec7e7fa4e071d245a857ee1a5ae73aa0d93274b390b5d8",
+    "docs/research/quartz-joint-20270101/HEADS_PLAY.json": "6d9d9a65341c4aca8f837192906b805f759c3e248ad983f0be91ed09210e0d0d",
+    "docs/research/quartz-joint-20270101/HEADS_PROTOCOL.txt": "d1be53ab62e2f281b96f3aa733ad7ba582fe4d17b31a743f0d9b846f0befca7e",
+    "docs/research/quartz-joint-20270101/HEADS_REPEAT.json": "c05a780709923a455b980b06532728d08620568f6e04ba97f10f5b688ae3ad44",
+    "docs/research/quartz-joint-20270101/HEADS_TRAIN.json": "660b5ece3d5c0f14d07cd2885bb9297d9c50d1d26cfed4d81ecdd3b2ff47845a",
+    "docs/research/quartz-joint-20270101/LIVE.json": "9d17c43c8539eb0f2e05677672d50a80ed9adbdcf0b1c435ecae3bbf26a9d100",
+    "docs/research/quartz-joint-20270101/LIVE_PROTOCOL.txt": "093c7bf569e6466268ef415b7488f26c18626e7583aecbe5b4949e067744140e",
+    "docs/research/quartz-joint-20270101/OBSERVE.json": "871e845c4265f6fe139118d9adfdec032ca9753cc0529b904250f759f4425f10",
+    "docs/research/quartz-joint-20270101/OBSERVE.md": "9e3f1b024b0d9eb17f4db66467ff0056816b45710f7e78e81097fe46920b1b51",
+    "docs/research/quartz-joint-20270101/OBSERVE_AUDIT.json": "7aa4a2da68af8614fc2c6cd77620f8f1c05823c6d957bbdd0192f5d76eabd8df",
+    "docs/research/quartz-joint-20270101/OBSERVE_PROTOCOL.txt": "1f627acea3a59f4a63aaa4e2d53f6f55d09a5ec23898de1bfaa275171ac161a5",
+    "docs/research/quartz-joint-20270101/PANEL.json": "3252f1eae9a615cfc28072c1898e6ac69a39501437c772c206ea085d1c07e173",
+    "docs/research/quartz-joint-20270101/README.md": "cedadffd24cecb88789dc21df333e3824f220c1aa0d6433aa641ccee84145f83",
+    "docs/research/quartz-joint-20270101/REPLICA.json": "790041b80a3cd4c0da0bd34b7e2bcd8fc112c5226da9a7469357253d646ce5d4",
+    "docs/research/quartz-joint-20270101/REPLICA.md": "b4da2a5053f662873efa67881b24f89e8152a8cc744d28f26f6bcba98d8aaa8f",
+    "docs/research/quartz-joint-20270101/REPLICA_PROTOCOL.md": "4dd2cabc9494a37db537ec3f819695254cb8e849a327da6f476dc2f82d684f40",
+    "docs/research/quartz-joint-20270101/SCORE.json": "112f1d63ab5d12235a4f338913780fcdd08d2859fea1cd96e4f01983176c2988",
+    "docs/research/quartz-joint-20270101/STREAM.md": "f5efb12ba0312f1dd2b08aed1ec33295a5885fcd579c8c4dd015dc15ea715722",
+    "docs/research/quartz-joint-20270101/VETO.json": "6ad88a76f61dc0da237f5ceb0f709b6f6bb1a6a598907f4612560ccf27774300",
+    "docs/research/quartz-joint-20270101/VETO.md": "8a9603a05a9a4f52ac4f621b367ff866fa708402a68f4023fb2c0307c6a8eacc",
+    "docs/research/quartz-joint-20270101/VETO_PROTOCOL.md": "4f269bc713c880b3d061fe00da771f082b378313a2c1c2c7cdda240c90f9accb",
+    "docs/research/quartz-joint-20270101/WALL.json": "4f5bd65f2df0d388d24f6f0f71a82bfcd2c80f01fa1deefd8c6eb42c5bf81be3",
+    "docs/research/quartz-joint-20270101/queue.wls": "3ea7406fcdb975b6ea7078ebbd8ae4cb37afc67f11f68ca81e4ccc528b5fd5fe",
+    "docs/superpowers/plans/quartz-v1.3-production-joint-20270101/PLAN_KO.md": "7cd82bd8ab3d27df98ca3ee642a48853679ec87b1f84b52a48c4ce0290e98f94",
+    "tests/test_v13_joint_arena.py": "e1ab822ef2cec2e3038ddab6d477601ac66d674df513534ed9d0afcc50299e2a",
+    "tests/test_v13_joint_ci.py": "5d10297b75ffbd9812fcfe37dde7c08f85bb1d78438ea7f1138d9441c1128abd",
+    "tests/test_v13_joint_extension.py": "ed5a86b74b8e8ade0ec5366ba0513091f74cfa6af13c2d67533cb1e9c039ffcd",
+    "tests/test_v13_joint_follow.py": "420154db64be4f499f2f77bf3ab668f374c1de8e174d6aef93272be0116c814e",
+    "tests/test_v13_joint_heads.py": "ffddc0d3b1dbb66eb2fc3ac7015b79340201665ae9e7df9efcb8bf807ff8273f",
+    "tests/test_v13_joint_live.py": "c2354166f619befe818deea76a9d166b11c7da590e952b5be0638fdef505e404",
+    "tests/test_v13_joint_observe.py": "e98a78253e251a599c70e8ae386b3e4c4300b492c8fa2d67d35f4695c5fb482d",
+    "tests/test_v13_joint_panel.py": "85c0e13705631bad1e832c8872828cb72f60ce0e66ea4ea175586f3c5ef2ffc1",
+    "tests/test_v13_joint_plan.py": "c2a6f8509ac0b6ee2d5306ba6b550926fce47302723d238140b8d081cb03a1a9",
+    "tests/test_v13_joint_replica.py": "7de360be3991565ef0813ce1c28cb8b0ba3dcf6f009502bdcc30562906fcb1c3",
+    "tests/test_v13_joint_score.py": "c2681f99246721d8c2d0aa0fdda55a0f650f627d5f065f42f5ad5ac4bb10ca9a",
+    "tests/test_v13_joint_veto.py": "cf61b88a4a1ba5c34250d40cd09769096e3678075e6cc719bd947783a89fbb78",
+    "tests/test_v13_joint_wall.py": "0452adb457e2edb85fb6f71710cc8ca2d220b42ea7b1881acd4e7f23c17fe556",
+    "tools/v13/joint_arena.py": "d4bf5608f0558b1bac44fedcf16e68dd158862b3668a1ce1331da152388696fb",
+    "tools/v13/joint_arena_audit.py": "b0cc1f925230d308cf6b90e177d039a156bfdcec1823e7edc538596ca08130a5",
+    "tools/v13/joint_ci.py": "43f033eb6d9c0ad3589158bd29ed2f5bb337fcae408fa6e56d8193947f9c8672",
+    "tools/v13/joint_delta.py": "88484b9b87ae555aef92dd9f7eb6c723d3c35dd6b4b4b6ebd63bff97f47277c0",
+    "tools/v13/joint_extension.py": "0fb1807a3b7f7f271fc6b69b0bebd59e82d79c4eb932918f42e20df75d5ba6ce",
+    "tools/v13/joint_follow.py": "e08082f582baf931b3769db5ffd97d78672bf36d2287a135f0b3b56c57b3127d",
+    "tools/v13/joint_heads.py": "12bace5091bb93ce08036406ea59b4669c545bfd4a94bc05372f574e77cfdd6e",
+    "tools/v13/joint_heads_audit.py": "09a01b7d79b382efaa23f9dccd4509fbe26eddf28da029b3f76d305a669b59ca",
+    "tools/v13/joint_heads_play.py": "4c90d752f4625e47e80ac22e0186181de5b18153c0ac94209e352dad12d78b3b",
+    "tools/v13/joint_heads_repeat.py": "ddcac45848f13ce4a4ce0add646fd0732b7760035ea8340692b94a531f0afec8",
+    "tools/v13/joint_heads_replay.py": "0e78359c8853ed893fa8a5213414d18d0aaee885df173ba6e65812bdb8e4fa56",
+    "tools/v13/joint_heads_summary.py": "9183825f6b04a2191e58b632297631528c3e29a162c2191d24c37336259f4250",
+    "tools/v13/joint_live.py": "3a6e9ed8e80b980d22234658e3e165881d026dbac016c78570b1d39485821e59",
+    "tools/v13/joint_live_audit.py": "5d12df9fa1375fa27f5faa154306c58f865c64d18e07af9cc129874e8d01bb65",
+    "tools/v13/joint_observe.py": "1a1803897ed42f5173daa449150e2780d2d80cd52e3584c1c75dacb65e7461ad",
+    "tools/v13/joint_observe_audit.py": "314cef528baf80ce0c21117a734d1d50b9fb8536fd83416748ce00949ce61a6d",
+    "tools/v13/joint_panel.py": "bd948a98189b78ed9635ef886a39522c767e84540b4d13a6f70f0f4e54ce5b35",
+    "tools/v13/joint_power.py": "6e58a87bfbf2bd53c7186fa3a0bb5fa05d5e38568b9cbf4aa143f1e33124014c",
+    "tools/v13/joint_replica.py": "3e40588f531bc519407f6762775939837977d5c9780dfa62c0952bd1a5a62774",
+    "tools/v13/joint_replica_audit.py": "4fdce1fc73a875c818da82f5cb59fda22b67cef4332161fb8ae64453e36e784b",
+    "tools/v13/joint_score.py": "beed34fbaeae8e3bb20932e4173a9e8f13e94d1fe697380b9b186386ee0cb566",
+    "tools/v13/joint_veto.py": "c5a27abc67f282f8d0fe8ccf9d36a064a4982b29702fd2aed7ba29a3c36ed8e5",
+    "tools/v13/joint_veto_audit.py": "d22243bd659069fb88b8d19a1995e507912f02dc58246994c515bcf0a8e6ee1b",
+    "tools/v13/joint_wall.py": "54aebf81a7659998214bacb61714a377aebc28bf488d7ae00177dbcd91598f40"
+  },
+  "prototype_base": "108994f8cc93ea4a69ae0cffda2ed64c8ed63ab7",
+  "prototype_bindings": {
+    ".github/workflows/quartz-proto.yml": "95bd0b8b37caa77d1b0de0241175fb3fa3c0704adf285cb275c27f3d322744da",
+    "docs/research/quartz-proto-20270101/ARENA.json": "1001b1a83433b6a7dac56a6a62ee012bf9c2ab473bad9c6017a1825ecd496286",
+    "docs/research/quartz-proto-20270101/ARENA.md": "51087f6fe76ec5e383ecdb17842a50c8d26ece8e3298f10d079b4de14c22355d",
+    "docs/research/quartz-proto-20270101/ARENA_PLAN.json": "23cfeb8d3849f44dbccf979f4bcf290c1be6396859b3fe26d3480152eb749f3d",
+    "docs/research/quartz-proto-20270101/ARENA_PROTOCOL.txt": "43c6dbc2f34dd9afdb93d68091a645dfe6cef125eafaabbef1dac500b9c32b3c",
+    "docs/research/quartz-proto-20270101/ARENA_TIME.json": "7cf7243583437d32c5b7d40d69025c61b58579bd542279da63ac11c7f69adbbf",
+    "docs/research/quartz-proto-20270101/CONTRACT.md": "faf070d8f97641fdebc0f0e1bd01ca115586233ec1a79723b9a845b3984bab26",
+    "docs/research/quartz-proto-20270101/HEADS.json": "adeb5186c038c457a34fd4235186afad331d7c79187bded8e84541191e33d02a",
+    "docs/research/quartz-proto-20270101/HEADS.md": "e7601fa9d59519264b487e651d15708ab723e140548413d19214182d01512cc6",
+    "docs/research/quartz-proto-20270101/HEADS_PROTOCOL.txt": "598da01fbf15d1f8b630b2249fcbeeb61248f864ad75961b70787eaefd141f96",
+    "docs/research/quartz-proto-20270101/INTEGRATION.json": "ebf4f29f3f598209cd2f4fefde70e2aa5c4fe1a5c46e0dc5431527bac77db807",
+    "docs/research/quartz-proto-20270101/INTEGRATION.md": "2aec7379e52644e5e34c7c835ce0d63259fd19a454d57737e8a9d1a890c08351",
+    "docs/research/quartz-proto-20270101/INTEGRATION_PROTOCOL.txt": "114738dfe9a9ff466b7bdfe7b747a4d54480089b9ac6700d9b9947e01e7c3664",
+    "docs/research/quartz-proto-20270101/LEDGER.json": "7acc663c372b5f516cc688a193c7066f45cc84304cc906a7d1120efa52425490",
+    "docs/research/quartz-proto-20270101/LEDGER.md": "5de83018bfb9266397c6043393427ad2b9f13cd8fc3d36fc127798174973d4ce",
+    "docs/research/quartz-proto-20270101/LEDGER_BOUNDARY.json": "523f521b61912a9ca260bd12271cf281d4c66d87e63496fd122d2bd680d19f4d",
+    "docs/research/quartz-proto-20270101/LEDGER_PROTOCOL.md": "5b71582280bde0b769c512076feb8a261a6768253188767e0bc025e55ea64d18",
+    "docs/research/quartz-proto-20270101/LIVE.json": "5c037800a5443603c359193531433fc6abd88a5c73cfcfa7fb72f5c99607cebb",
+    "docs/research/quartz-proto-20270101/LIVE.md": "cc88c89862388e1fe8e2a9ab2228ba3337c0a5b117035f9e87a93caae5f2508e",
+    "docs/research/quartz-proto-20270101/LIVE_PROTOCOL.txt": "777d56bf47278f236b6ae85eb935e6c0f97ee9952ec0c07cd0358de974747ad4",
+    "docs/research/quartz-proto-20270101/OVERRIDE.json": "359f8a326317d829a97ef37accaba29dbfdbc20a96697aa0f39d81e1b0270787",
+    "docs/research/quartz-proto-20270101/OVERRIDE.md": "466129efa9e6555c9b3794a4b9697ce05cd60f78e7f55808008c810ce5933722",
+    "docs/research/quartz-proto-20270101/README.md": "9c18e7237a7ca333db731204996d6ed953d5c6a44bc3c50e2e2df265db3e97ec",
+    "docs/research/quartz-proto-20270101/REPLAY.json": "3e01b960496bacad9f5c2d5a8ba3ebac9a47d79928aedb6c0c4ed3a919c265d8",
+    "docs/research/quartz-proto-20270101/REPLAY.md": "3b892ee4ff10b4e2025b9aa5dba3542752e38b35d0ed48fad1abd4ea2a62f18a",
+    "docs/research/quartz-proto-20270101/RETEST.json": "0491507102a615f1d2bae43313d0fb5188e998c2c2b912de5e8d7c55bcb10383",
+    "docs/research/quartz-proto-20270101/RETEST.md": "11ccb4b33f7610d076d3b182858b37edde1f4729811435a32c53b18c856b1071",
+    "docs/research/quartz-proto-20270101/RETEST_PROTOCOL.txt": "edd7e2b18afeb1d7031588962d627495cc145eea870c67b9f3d1c1e498e4d4d4",
+    "docs/research/quartz-proto-20270101/fork.wls": "7fee4830ac8d9641838dd312835b9a13c6c4d52e744e764864140f6ce03c545c",
+    "docs/superpowers/plans/quartz-v1.3-production-proto-20270101/PLAN_KO.md": "e274a72232dd6a4933a2d01b1f0617626662adbb76ebd1aa116917d6a541d1d5",
+    "prototype/gq4/Cargo.lock": "04ec0933fb2a800cb0fb9123e706bde1c979e3260e7446c1ce7065a5b931c9ba",
+    "prototype/gq4/Cargo.toml": "06f39c4342c542047213f942812fd1012eceb211598efd60672b20845b04b23b",
+    "prototype/gq4/LICENSE": "b37ac4f692f71f1dafd2dc6650380d2ad5da255c1cef811558dedf03e235f354",
+    "prototype/gq4/README.md": "3638d2a16ddd76a04f1b661f73317b99482507e7aeba3797cc3667eec6fbcb5b",
+    "prototype/gq4/adapter.py": "2a2f7d6fcd21ca372439ee5dbab5fd25e78b7cbcee30840bc19c910831e71133",
+    "prototype/gq4/demo.py": "c466a8aaa2b0d2559882018e870ed4e591eff50507069ad919bc1ea639b5bea1",
+    "prototype/gq4/rust-toolchain.toml": "0084bb90b4b1442aa0a926f0d3e422602cdc6e1a877a161fd4ab9a0b25d6e66b",
+    "prototype/gq4/src/lib.rs": "9467ae7d4abde302c3d8268f6a08c968f5ebafa1464570c6f4314ab5803d70e4",
+    "prototype/gq4/src/main.rs": "f66572edfb26ca475504ebe006ad4e2d47172f29383cadf77aa7ae20eb254e81",
+    "prototype/gq4/tests/contract.rs": "495f3fe25228d18f08082e5e378f4e46d7a24b53afa9f708e0483c14abeae056",
+    "prototype/gq4/tests/test_adapter.py": "fb65b89a09a0024f9de521c23efc5e848082dee90fe7f73aa52560079fb426ee",
+    "prototype/releases/quartz-gq4-1.3.0-alpha.1-linux-x86_64.zip": "7e0e44d2ced975d05aa25164ccad19c52258b9e2bff7a8ae6aa53a2af291b4d0",
+    "prototype/releases/quartz-gq4-1.3.0-alpha.1-linux-x86_64.zip.sha256": "7e72fbf1c87c9758f4427cf53796907230aff3b71ad30c719f3d9472991912de",
+    "tests/test_v13_proto_arena.py": "f5ad3b91be9632831a088af8e0dfdbfdd7112a2a59d864b7b9e75c8558d37ce9",
+    "tests/test_v13_proto_heads.py": "a29715de09dfd2513e512aa9d5bf7f0472cb86b479dfb3a3c157892651a2ee5d",
+    "tests/test_v13_proto_ledger.py": "de83cae5a6d99f57dac9dfb584fb2ab854adb35fb9416a5a07be4eb5cbdd5e92",
+    "tests/test_v13_proto_live.py": "736f2e9977223c2c6cbd7b82602581e3c79ebfc61892ffae9d0febd2f857e334",
+    "tests/test_v13_proto_match.py": "462c98f4891ce4bc934d03172d080ef18fd3a16160fe8864a9278060bb94263a",
+    "tests/test_v13_proto_override.py": "e3ed10ebd4071aecfedf78533a6aa9a39ecf0984e3d79d81cec7647c8f8490d2",
+    "tests/test_v13_proto_package.py": "3dc870a2b1079e350010e24796000c6a0594ac7598a35b097d64bd3308c0b7a4",
+    "tests/test_v13_proto_plan.py": "1267443a44ce5af3b8677910ddc30e19b531d4d27fbdaf94fb3d6d9c829a5201",
+    "tests/test_v13_proto_replay.py": "714e7c8a42115b64853dcab5aace3d466509a7f8565ea5f6cce66fc23689b01d",
+    "tests/test_v13_proto_retest.py": "e8c83756d25ab59f46b1b35893c4770c56f8ef720ffe704aa3c7fdb5cadf0b12",
+    "tools/v13/proto_arena.py": "073d6e44b709f7ac147b66df990c687ce31327c42df9ebcce690fcd8a70b1a7f",
+    "tools/v13/proto_arena_audit.py": "c02f55c300a09859bd133c1b3f3d09bd54c28d910e8b912b3961dd236baeed64",
+    "tools/v13/proto_arena_time.py": "b25f305027dd695015264fd9a488cf55836269a808e67670f07c9b4cfbe1f975",
+    "tools/v13/proto_heads.py": "0404a6d53e04e43045cd0be1412da8d27a8e590498dd74673b9eb5e5f998d574",
+    "tools/v13/proto_heads_audit.py": "a1ab811694157168145d2a3bf8826203e3b2f3fdd21bfe62f114987f2648f293",
+    "tools/v13/proto_ledger.patch": "b598d712efb966d81f1635faf08b9bc2b6703cc0e81c730dc02af4a3f5301d9b",
+    "tools/v13/proto_ledger.py": "d90515e92293ef6165e98a689b21e9bc559bd6f6b3d0cb6672550787acdb02a7",
+    "tools/v13/proto_ledger_audit.py": "93f8074ec44e19d056112d1b224133d76426482379c0dc6e4a427711e563fe14",
+    "tools/v13/proto_ledger_boundary.py": "4c1d580b12d06d64ef5dde8f3896130646c827820befe346dd70c09a00a64448",
+    "tools/v13/proto_live.py": "d81bff3354ab0ddf3d63454882494f30ec68a26bdde8b374f162a0e3b4afe75f",
+    "tools/v13/proto_live_audit.py": "33bafaac19b848a7bc660d90ba4b75cf226f22c6238de370f7e27b408601026a",
+    "tools/v13/proto_match.py": "fb53d9759eb0812c43caa03d916cb09add139754af111d94e4b89d831253c38a",
+    "tools/v13/proto_override.py": "f880ce1aa2e4f9f55c4a2fbcc629f8be8a9535b16dcde3cf3e15065d002ccf1a",
+    "tools/v13/proto_package.py": "7acb11855e9e4472622cb6784ed1fa3226e3a124f542d5402172d73089479de0",
+    "tools/v13/proto_replay.py": "ef47df70a3cbb9f7afb05ddf6cd712e98184ec86910e2e5212c7ac0758a1bfbf",
+    "tools/v13/proto_retest.py": "775de4abc116f3af2dcbd20519b821a38330a47bf4bf6eaaece96104d20fb3e1"
+  },
+  "prototype": {
+    "version": "1.3.0-alpha.3",
+    "state": "DELIVERED",
+    "scope": "opt-in Linux x86-64 bundle, optional CUDA and exact-first",
+    "commit": "072dfa348864c3356fff828ee14f5ae97a6b147a",
+    "default": false,
+    "path": "prototype/releases/quartz-engine-1.3.0-alpha.3-linux-x86_64.zip",
+    "sha256": "3499f84fe6074302956b128baaad69800a8f5e9616b09434f984b89d7663c841"
+  },
+  "alpha2_base": "bfa86215fce01ac91246e6e5c958fed611710d97",
+  "alpha2_bindings": {
+    ".cargo/config.toml": "f39d59babcba60eedb272a43aa15e7fcc5b5484adf8bfc9d15a07b9ee32083e2",
+    ".github/workflows/quartz-alpha2.yml": "49ecaa9955ca00b3278122fd7f16234c053de9a4815b19b3a855543fb612e454",
+    "Cargo.lock": "b2a4329500dbd39d34437ecb433dab3e80546594636f6964fc4f879bae728da3",
+    "Cargo.toml": "ab44c7db9964160aa66ed5a47bef2d5663b8793ec6935afe20d0fcbec6538009",
+    "LICENSE": "b37ac4f692f71f1dafd2dc6650380d2ad5da255c1cef811558dedf03e235f354",
+    "docs/research/quartz-alpha2-20270101/BENCH.json": "52c972e55cfc67f5df2f13a8d062b63a33ab1a06c85ad459979ce812ffa5817f",
+    "docs/research/quartz-alpha2-20270101/BENCH.md": "d137ce6adc64cc05a991bd1eb168ebdcb84700fa13aa97d4135161457468d88d",
+    "docs/research/quartz-alpha2-20270101/CAUSE.json": "4a8daa8b34884144db4e3eacd77c4342f56e4e9c8f64482ac46138c66985a2d1",
+    "docs/research/quartz-alpha2-20270101/CAUSE.md": "9284fb860faab5e75c88883c7f4d402b38a21edc32e4e1959e302c89d285a78b",
+    "docs/research/quartz-alpha2-20270101/CONTRACT.md": "de37609b87a118285eba8125a092a8f291456ef938099f6cb1be4269148cf51e",
+    "docs/research/quartz-alpha2-20270101/DELIVERY.json": "17159f034ea293ba942070591db817b599f98c70821a2a22b6631ad47270a92e",
+    "docs/research/quartz-alpha2-20270101/GPU.json": "f49407d861c8abf029a05e2a5e0e4fb22c2bf322cc65dac7a4e3223d980f3114",
+    "docs/research/quartz-alpha2-20270101/GPU.md": "77a5bba24902c181d7f4ad342f5db12fe6dade4ae853416c08e4f4611e08eea4",
+    "docs/research/quartz-alpha2-20270101/GPU_PROTOCOL.md": "08ca7e335d19968a7060ef78214b5bdce8b1b394d25f57ca4f4de2d9783b815c",
+    "docs/research/quartz-alpha2-20270101/LEARN.json": "922ebba4c035bc045af4341f23ac0248c169bc0cf7a18f82bc3503acf0c88641",
+    "docs/research/quartz-alpha2-20270101/LEARN.md": "8dca625ccd5021b747bc412cae6de73880efcf432fb6ed09d52e5a67b8aac94c",
+    "docs/research/quartz-alpha2-20270101/LEARN_PROTOCOL.md": "0ecf66a3122680c8c92c16d286f44f5ab948ba786f4113e4024b0aa84fc1cca7",
+    "docs/research/quartz-alpha2-20270101/NATIVE.json": "2c70e33e6ad1f277a7c7805fdc06f029e60a3a55af0a6813bafaefb610726116",
+    "docs/research/quartz-alpha2-20270101/NATIVE.md": "f39722a1483be3addc0ce4519d707001eb6ec43db33468d734c2b877778419b6",
+    "docs/research/quartz-alpha2-20270101/PLAY.json": "33c687841c3c542fb40f2259c60faa30dbb4ee399cd34b11b32f2624e5883459",
+    "docs/research/quartz-alpha2-20270101/PLAY.md": "5f541ace0edaeaa699d8dccb847586abbc7c6b21e5925c70e9e67f5e7530732d",
+    "docs/research/quartz-alpha2-20270101/PLAY_COMPARE.json": "5922bce4f3a3c2b954aa086888325a4cba0cf1b35516c33921f982a0eebc89d0",
+    "docs/research/quartz-alpha2-20270101/PLAY_PLAN.json": "2fcab1acbfeffa94498a2006ce7faf8a80b3efbfc22b8bc9cccccef39698c708",
+    "docs/research/quartz-alpha2-20270101/PLAY_PROTOCOL.md": "a81923bbf31dc1d315faee5dbd7612fea90b36fbe92bf1eeec5c466441254012",
+    "docs/research/quartz-alpha2-20270101/README.md": "1d076860090e014d6388eb1dbbacb427cb598a8ea060757e9f2c430072c9d549",
+    "docs/research/quartz-alpha2-20270101/RUNTIME.md": "354882c2aa0730205792628ed390b44a1afbd726fe7b475cc32e5f410d492b8f",
+    "docs/research/quartz-alpha2-20270101/TRANSPORT.json": "bee30b840fd1a17c512a8a6607a57c06f994eee280db1abfb847eb9ed65bd735",
+    "docs/research/quartz-alpha2-20270101/TRANSPORT.md": "b80433eaccf724d1b3fcc29cdd0a10f39f16aff15020e2ef5db2dd1a4655f43b",
+    "docs/research/quartz-alpha2-20270101/WIRE.json": "cccb8faf412dcbe45b5d9ae4c57d082415bf897891137ff523071e139bb684bb",
+    "docs/research/quartz-alpha2-20270101/WIRE.md": "c7fe223d2c40502653b63f10d21fd4888997b31f4934b6dee33642cc30111752",
+    "docs/research/quartz-alpha2-20270101/WIRE_PROTOCOL.md": "4de333ee250d50bdc8adea7bb172fa877b9ab1f865b0f5a9eedf51328f285a41",
+    "docs/research/quartz_origin166_coevol_arch_20261208/qcn_rt166.py": "522b6e74ce3f942a67b899f37b34db42dbc94f6cae15a2e2f0c81aadd10332f8",
+    "docs/research/quartz_origin167_gate_remediation_20261209/qcn_rt167.py": "481c65f6317071e36c236adc69aa5e86430257d431ebbc8bd126c3e6e7e40980",
+    "docs/research/quartz_origin168_switch_20261212/generate168.py": "06374b8a0d1d272af340e48db778ccee338d33788631fbf176772f5548cf9e2f",
+    "docs/research/quartz_origin168_switch_20261212/model168.py": "789ac1892a00f97576a0d879c02304f15ad23b2bb9bb9ca62a531ff4cc487d7e",
+    "docs/research/quartz_origin169_option_20261212/common169.py": "cbfcfc5ce5f632de1b18f4375b8c570b8bf2680599cc841b6a06fcabb2ac2683",
+    "docs/research/quartz_origin169_option_20261212/training169.py": "b2ee2a80f4c74d3ab9603815bd1ca83fb4f8440a0ab5429b02cc23acc566179a",
+    "docs/research/quartz_origin170_latency_20261213/common170.py": "63a9f8a7e7c896fa073389280a9d5da6294f32ea27ad6b73fc3fd235f81d5ebe",
+    "docs/research/quartz_origin170_latency_20261213/worker170.py": "eee946286fc439995b77d0cfb4f3040ae491e3f6b774ceda5056fd7ba45e1416",
+    "docs/research/quartz_origin171_combo_20261213/common171.py": "2eb3fb041b65bb4f133699cdc050ffec9ab127368c4ed3e10e52902946b8f875",
+    "docs/research/quartz_origin171_combo_20261213/worker171.py": "3e90a114db7f51af1d9c55884a68897f888a86153fdc3227457cfbb21d905257",
+    "docs/research/quartz_origin173_prod_release_20261214/common173.py": "f43c2958cc4b7b48c56149fe2c1cf2de129894516cb2a557516caf19824becdd",
+    "docs/research/quartz_origin173_prod_release_20261214/worker173.py": "b891ed20def020d4cccc880c0e806708ca048cb7d3d197a9d1e7853714e4e810",
+    "docs/superpowers/plans/quartz-v1.3-production-alpha2-20270101/PLAN_KO.md": "afa39e1d30af180d7facbb1909210971590284ebc74b3142e93aed260d76ea3d",
+    "prototype/engine/README.md": "90bbd58b768b055c01adb31ee052e96afd9ce5d1b3bcc1aa0a618756573e038c",
+    "prototype/gq4/src/lib.rs": "9467ae7d4abde302c3d8268f6a08c968f5ebafa1464570c6f4314ab5803d70e4",
+    "prototype/releases/quartz-engine-1.3.0-alpha.2-linux-x86_64.zip": "96ce82a26406b72e1eae30f026ec0dd0b4c7549757a3c0c319e131ded2ead540",
+    "prototype/releases/quartz-engine-1.3.0-alpha.2-linux-x86_64.zip.sha256": "bc2858a2cf7f7cf358d4685b9fd1a22b4a97ce49736497c27825871aee1b3c11",
+    "rust-toolchain.toml": "482478687dd020b9c62c692424f87f18e9d2c2f6c4547e1e79c7a919cf1064ed",
+    "src/ablation_h3.rs": "27222bb2c3f3ef24fa59e71c1b3f046fc09e906480959b5c17ffe14c910959e4",
+    "src/ablation_pflip.rs": "4820bcfc7990fc9e4571098f1c136b08e0a296bab61086c5ba91ab0113dc3769",
+    "src/ablation_phase1b.rs": "bd307a95aa79cbdc064a0f6168303e48a9a4f2b92ddd448278cd2c5f7aa2bfe7",
+    "src/ablation_refresh.rs": "132f89e495574f4bbda20f0c87c03be3f06f64ffb69eb1b87be9c25d9cec9159",
+    "src/ablation_refresh_v2.rs": "1ac6a013f3ae509ae8f5a7269e87cd273d13807813cd5a3c8a9653749572b039",
+    "src/ablation_vl.rs": "ef5f24f31b01aa8bddf68364f5d14c405c6bf567326a31a936307b09d0110e13",
+    "src/alpha2/BASE.sha256": "824ad0bdb9662883744b1dade1045a031fe8e9f2241ab3866f6677e26a48a278",
+    "src/alpha2/build.sh": "51f4076ff403e46835c7b13f35cc748a085254818e80aee2439fb147b020c25e",
+    "src/alpha2/checks.rs": "ffd7c5d231e152dfeec7843980fcb801f16094b5407008bbcc0a21e8b4451517",
+    "src/alpha2/engine.patch": "8ed7e8d4d7d905230c1f19061ec8f233c86bb1481d4d3fdbe9dbc4dbaddcd70c",
+    "src/alpha2/gq4.rs": "a1607a4a26cda0cbefca7dff5b885e4c1e8eaa225e568e3e6160941d492aa979",
+    "src/alpha2/kernel.rs": "dceea8fa9fc216072812176066a2b54aca3a2caa4f1062c523fceb9dc96b6229",
+    "src/alpha2/skipped.rs": "388636186b2c66ffbea6097e45bc392fb5895c53ed86309665f69e8eeddd9864",
+    "src/calibration.rs": "8e8ee0ff350433f38c9d7ec278ab84a3c1d5dc3654c9a663df9f1547e121c928",
+    "src/experiment.rs": "73d8cef373850f4ad3ab556f6585b936d7367e1f158b4a666660b1d807132c83",
+    "src/experiment_chess.rs": "c579ac87b606cb2f63ce9521be452307cd0399d7082035cf4684437ee7f03efb",
+    "src/experiment_go.rs": "cebf3e9722c4ed59c64fd5fc5df2a84d5e3e8864cfab05259474a9afd65e64d4",
+    "src/experiment_gomoku15.rs": "5f1e2cc201198ad1658c1a8caa9f033bf94ee7f0e5e0152437ab26a6c176b6b6",
+    "src/experiment_runner.rs": "95d5111264a4546f935c888bfbe80e6b9fb81a6e9aed3b19e575d34128aaabb0",
+    "src/ffi.rs": "c2a2d9115589cb7f7538c624a8ee11a460650bb73b97523dbe936839c738c583",
+    "src/game.rs": "0324cabf8bdbb924274fd9940d7f30b8bb80f040af0f7d8a8d013227f512589c",
+    "src/games/chess.rs": "7312482752826d04286ee2d791a63d7bfa9f89b487dff7f942d8f630f7d14e18",
+    "src/games/go.rs": "b96320069259bedb15831d738c183bd3d65191c70a7184f2dbe92b60f678efdb",
+    "src/games/gomoku.rs": "cd60b8dc5980fe25d3607c4e0719f3221a86193f68a0684fa27a9046f3ebb1b3",
+    "src/games/gomoku15.rs": "d044c49fe106c540da6fc68f949c3a6a08f57edc307d58fb3bed8de9500bd988",
+    "src/games/gomoku_openings.rs": "30dc0adcaa06db7879da86d4169bfd269b5b9101ec3f6b588299a4815b111d72",
+    "src/games/mod.rs": "401b79a8fd610dff436dd7b240328b7348b73151b6058eb5bdd6589318b9a62a",
+    "src/games/othello.rs": "0f02b36bbb35f9d68775b1ee5250032c8e5e470cfa2d2d848439f63f24c85dc2",
+    "src/games/tictactoe.rs": "3654b2115b0213eb3eee72f00c47afc38c9847e2f0e2521e9060c1428e595340",
+    "src/gomocup_brain.rs": "68d5ff11c06b827780d24f3f35a096d8452077f5052c4b34a1731d6e81904ee8",
+    "src/gomocup_bundle.rs": "854a531d37c0b6ca113da9316af2a84b6f792260a3c17de549c88bb90188e2b9",
+    "src/logger.rs": "60c87b3181aeb982b156e6c89c975f226a2471cccd0ca3ebaf20eedd852115e8",
+    "src/main.rs": "48973672045f07fba8857a910ac151935628be509cce5e2536f188d7d4457cb1",
+    "src/mcts/adaptive116.rs": "058e82763d2828da6672b0b249b492a119ebef53cd919eaa2e9bbed707e0041c",
+    "src/mcts/adaptive116_weights.rs": "7413a0ccc9ede35b43fad16c33a64dbccc408be7811c2787c04a650f3a77758b",
+    "src/mcts/adaptive117.rs": "e748f84696ece7707530fe2bb06b5e8dd09b8e2a98c7dfe67d3d42e4f7124ddc",
+    "src/mcts/adaptive117_weights.rs": "2664abfe42bf65d5b16ccbd4b15aa72f0f920fb57118da848f23e50b999979f5",
+    "src/mcts/backup.rs": "bbc4ff31ccb0d36e5803c9fb506d09385643c94db045b81ff74ffbef7246c7f8",
+    "src/mcts/calibration121_table.rs": "b222ccd12a4801a5d80fb0d93f45ec30271813090b6ec459ac6b811e6b950baf",
+    "src/mcts/causal115.rs": "818a794d819047ad4a0de7f69a726ea90345b5d06c8ed4375acf137fd7ebfd64",
+    "src/mcts/coevol166.rs": "59005fcaa907e15b0d8d266042de656418befd6845201e9655060dbb19f65460",
+    "src/mcts/contract129.rs": "4eeaf3b8c4311a317ef12bd3879043003cc497d4bdb6212ad442d8eceeb5aa1e",
+    "src/mcts/controller166.rs": "f53f85f193cf6c64411402f69766c4bfeed5aa927599edc1ab998dddf2e9213e",
+    "src/mcts/dynamic123_table.rs": "df3633c320ffe52d81cc198f90998f044df6a0112132415ca762e14c40013ec1",
+    "src/mcts/eval.rs": "2620b7e929dc390b1a674341b5d0a58f6f392d964480e56fb9ad3044929045f5",
+    "src/mcts/expand.rs": "05f6d75534ff457d3b9b23ceaf538676eb50f45205ac51a18d0e86061305cfc1",
+    "src/mcts/foundry/control.rs": "d669203d6fe9506b5016bfb0eb1c23d7653ac33c797326cfda878eb4baf0172a",
+    "src/mcts/foundry/coordinator.rs": "4cf96910f3f24a6c385aa334f794a721f724eaaee1eb06056c377c3119c4d970",
+    "src/mcts/foundry/legacy_24axis/README.md": "e1649a7dd615a49b36d1de13f181fcdbd94252208a3bb3f2a633a8af1929b221",
+    "src/mcts/foundry/legacy_24axis/foundry_axes.rs": "a32a5a139c74ce20c3f3bb922905b3427ad43b7ff9de0a50db9e807bce622a79",
+    "src/mcts/foundry/legacy_24axis/foundry_contracts.rs": "53af55f85ee83a07d13b43e822b54cfd4d7e7cf4d7f9507ceb4a317003d4f93e",
+    "src/mcts/foundry/mod.rs": "7b22526a84ee9fe539b75a0ac403b601b209c3a59a7975c8e4c397cde828e380",
+    "src/mcts/foundry/policy.rs": "8ae21fb0e732e9dbf0bcdc02e1574f5659a3e7e2e635d63e97dc7b5c84f5d21e",
+    "src/mcts/foundry/search.rs": "4c1adcfdee664adad458a21e62549b0d6deddc03fa1a8591ba9963833fbf92cd",
+    "src/mcts/foundry/systems.rs": "62aed2ec4f5b3213d7589fecf0cd16328466daabf93d33bef04ad07d757bea8f",
+    "src/mcts/foundry/types.rs": "9ca501e7fe239a1f17793dc91b7294d5b2d60f247369beb9ca7ae981c7cf6b8a",
+    "src/mcts/gate142.rs": "65e354449a5f30ce9caa9b4bdbc6a6a93a3baa0d8a2613454e3a50c44a56b005",
+    "src/mcts/gvoc.rs": "0828513f241eb49ba40780a41197d0c568e6140b6c3c5d51734e488e43004d5e",
+    "src/mcts/hetero138.rs": "f03e27f56f912e1fd84eb5667138428e2168b230013ccf6e9fa6abf6c63fd309",
+    "src/mcts/hetero138_gravity.rs": "56d591c449ab2c22df435320dabe2725562951fc60bbc5eb05d03036dec7ce1d",
+    "src/mcts/hetero138_rapfi.rs": "0e54ac507b384e0e2409155dd54855b87f9fbf675949cd5c62794993e59d7636",
+    "src/mcts/hetero139.rs": "3b419043d79bf6c33608a913e940e5bd90d931a62fdd7bf0271ff2452b8d453b",
+    "src/mcts/hetero139_gravity.rs": "c704d5c9d2a3cf3bf0b1dbf4986b71c81d45afc7529b3a299ec86b0d27c87e29",
+    "src/mcts/hetero139_hex.rs": "d3c2216584afe36e6def9ea75fb08e866b63949f331457fa6c7e21191c7bd9c2",
+    "src/mcts/hetero139_nn.rs": "4b008dbac949f596e7a92217aecf496e42a05c90f8a3ba5009ca8321b189490c",
+    "src/mcts/hetero139_rapfi.rs": "fa292211c79bdb61992f8afe9c699c18ca9561a516849eeb12d27b78ee62b918",
+    "src/mcts/hetero140.rs": "e6fff1aa644e5b985d5955aaf2d3eebae146d15e0a547c3bc31337a2873aa47d",
+    "src/mcts/hetero141.rs": "d5d6b9814c2e79ae740a68447779d203e7dd6c65651baedbf19fe3ac0f3692f1",
+    "src/mcts/hetero142.rs": "1f4fe7728d255b8b138463e21519935fc4b0f1a460fc8ddeb0e46b866da43e9c",
+    "src/mcts/hetero143.rs": "cdc25637e2cfcb082261755d3452b6e67cb17134360d6d1ac75b194e78daef97",
+    "src/mcts/hetero144.rs": "ea623634102ebe59f744e9c638ddfe86f108ba6b198cbc31e283278c10d2d178",
+    "src/mcts/hetero145.rs": "5717a8f1c2a91433bb3ea6115cdaf6f457b7972c4eabd0f6c616479fd6f57e8f",
+    "src/mcts/hetero146.rs": "7f435ce9b0e1540a37396320bf525fb844f60eb4c6d936ed6d0931d9875fb03e",
+    "src/mcts/hetero147.rs": "9f250cd2cdc732ebb3b6bea0a3308dbba8f26b467db36af692187e0c51570ab8",
+    "src/mcts/hetero148.rs": "45d1f3b517a9dfa17b547471f011024b8ca8ce68a42daaa4572d999c68f09e09",
+    "src/mcts/hetero149.rs": "7aafc66bc570522ba6b4f55858193a8136c8635f6d99f6213c4efd28e81bf8b6",
+    "src/mcts/identity127.rs": "c11326f1dcbef0e0417b201788290e3ab5f9d672d9eaea2697d7c81782ae46bc",
+    "src/mcts/intervention122_table.rs": "2d7f78c60b8ff8c77f29abd71decb3a1edbbbdaf5aedf4ab29b35b09b3ecd00b",
+    "src/mcts/memory152.rs": "4eb4d21b5dc23cb9f16578191ed09a77719b992c1be9a3fe65e5459e594025e7",
+    "src/mcts/memory153.rs": "55b4939330878c3fe6b49b857b38919d742dec3d9cfe18af8a1679d986ec0ad1",
+    "src/mcts/memory154.rs": "83d48fe31c26a75232391d7a97394e4c90dadc9033b9647bd70fdbbdb86a9f7a",
+    "src/mcts/memory155.rs": "29e79c79f6c67e16ba6322f92d082e86fd2379964a9dc174e077fc775e7a49f0",
+    "src/mcts/memory156.rs": "e38763f75143e7ec612d367622d6bb9ea0855c4e586eb65dceda2bd589f314f8",
+    "src/mcts/meta.rs": "7abe8d9e48c4a392f30356cd9a1695e96e6858f959ad9a3a96b5e129b6aef1c3",
+    "src/mcts/mod.rs": "f3ac2538b970aff38176fb884948944052508cd65e04ead7350b2ab709aabe14",
+    "src/mcts/mod_types.rs": "a8f3459f87c8f8ad23ff20cb5f42312dfbf6f59ba9b6821d7b9e29497ed57f75",
+    "src/mcts/node.rs": "8ef29aa1c9107cb953dc4e897120dfeb83849a6dfeb0e53dad4afd7b379bce1e",
+    "src/mcts/observer166.rs": "99745cb095f69809926e8d64f072709fa21c28d2e03e509813cc5176b115f14b",
+    "src/mcts/parallel.rs": "8b4d5351d652a119f3c21c82f56f71c56ddacd894e49d069a9f5a4a3e9a55ec9",
+    "src/mcts/policy/cache.rs": "445a95a7afcd1ba212223bc3416a4d54424492ac258c0484f6338a6d9585e75e",
+    "src/mcts/policy/gumbel_sh.rs": "7ec6b03878d1912f7a10e81fee3de482ed490e4dc8235bedf05c558cd6ec82f1",
+    "src/mcts/policy/kg_stop.rs": "218e56b8306edee2dea622c96b09220e11bb47341b7a5a5932b3d4c985a7bb04",
+    "src/mcts/policy/kl_helpers.rs": "77a27c553240175b5ee4a6d902a5f02b06d579fbe9674cb3403542585b3921ad",
+    "src/mcts/policy/kl_lucb.rs": "16be5552f7fab91ae7713f5dd04288150ede83275281e129433c3b771f4eebdd",
+    "src/mcts/policy/legacy_az.rs": "352491058a504228fc407ff76c5a92951b886706649d72f8f09f351c578918e3",
+    "src/mcts/policy/legacy_quartz.rs": "a099db6dd8b908c74cdc7830cc0ace70b2dad0d29acda0245c93e6658b65c770",
+    "src/mcts/policy/ments.rs": "1caace36d24c60f9be02f271fb5df483ba49a0c4b4265c00c0974d8eb38f257a",
+    "src/mcts/policy/mod.rs": "c6a69cf305ef9b80bd1982669b4892ab41cf78a2bc9afda0df45b46965d35247",
+    "src/mcts/policy/reservoir.rs": "7fab92e3c31d3b44d8da2c98c7b7df79d3712a895cec47c2d2d7d0cd4f83cdec",
+    "src/mcts/policy/tactical.rs": "57861954cd37766b0b97e0ea87bef6d7e418ca4fb83f01709d79b481d9bf0687",
+    "src/mcts/policy/trait_def.rs": "17904e81685e1e10c07c0482fce6a3cb1a4989f1336d083e60e73cb12a85735e",
+    "src/mcts/prefix125.rs": "800e5abec82e68fa5f719c189cf100f00a2d8ea35101cbd5ec2006a193e099f2",
+    "src/mcts/profiling.rs": "bb907db1b43e04b05f7ab80ed616109360cc0553e16880bfdae37880b823e151",
+    "src/mcts/proof111.rs": "f5aa40f562795672e0693083c346f260e9050ed8767dd658a05c9926708fadf7",
+    "src/mcts/proof130.rs": "c023999243c62c85befbf859185240649958fadcd71b9bac77619560756159f5",
+    "src/mcts/proof130_graph133.rs": "06b0b515b6b0637bc5cb29f00e40ae7a29a33f330dcfa916611ec475708b42f4",
+    "src/mcts/proof132.rs": "4600646fdc64b5155ab905a0eefb2fa74e2e95e0f70baffd127cc3e5a91915b4",
+    "src/mcts/proof132_table.rs": "2ad623e1c825f39a7ae969ad4c563c2244b8aa45460f05f3e60a45d5a4b6eeef",
+    "src/mcts/proof133.rs": "66d3ab09c064faab12feb45c7d836adc0b2cbcf26177d760889cb83650630268",
+    "src/mcts/quartz.rs": "0cd43689b32d5903cd0933bb292dedaf4d4a1d9ff94b748fb06c37b4bc4c1faf",
+    "src/mcts/reinvest114.rs": "f13cc6dd2d0640afd063b654f5792169824c82d98d670838db2c35aba055cdb2",
+    "src/mcts/resident128.rs": "b7c4db80b9e409048f2431029afab48f987203bc60097caded45fd63977eb505",
+    "src/mcts/rng.rs": "a16f0d5e07e291b27ec18a7b7266d3f0ec9a87980f4008260dd4116efd4c81a7",
+    "src/mcts/root.rs": "56c6e5f23a04c57060baa7271ea11fcdf20f7e3e0bcc8d8848b01cf27ac14f16",
+    "src/mcts/search.rs": "20fad7dc16701f398f05dcd0a9f0b98c07a1006497946a3fe9cee2caac3b62b6",
+    "src/mcts/select.rs": "f1e50b52dab08dae64cce67055bee78e0093da6dcba61861bf9aff5bbe1dd456",
+    "src/mcts/state151.rs": "ec9955dfbe0f1bec89a6c0da7b9f27a4a6399e2815a1d198c268da3dff8b7228",
+    "src/mcts/state152.rs": "c981f1c40fa1ffce78dc4f67999da412be4e4da78da29e0c683419aad775a0a0",
+    "src/mcts/tie162.rs": "ad77a9d68a47da21d51d134929be1e647b144f04e0e4a319fb2df00d96135ee6",
+    "src/mcts/tt.rs": "65f7be8425386c307e267f574796f97670e68218c1f1c8a87f9498aecd749037",
+    "src/mcts_server.rs": "5d45544a662523c1a847db6eb1a030a1ff680057085ff36dd3479c6d6ee7e663",
+    "src/mcts_server_parsers.rs": "79e09fac1b522852728017cb2d6c1f577b6a9988e9f3859a81ba88175ed58b89",
+    "src/profile_all_games.rs": "74853044706d2fa350a1386878edde68b43fe93af48c9de9d5111f3c53602569",
+    "src/simd_utils.rs": "4d3d3a36777537f4a871361bb939663ac433b710dd080985bcc897c05779fcd3",
+    "tests/test_v13_alpha_bench.py": "55d7104f84371b552b3f858255261cf4c73d6283abd752e770c5537dc894282e",
+    "tests/test_v13_alpha_cause.py": "7bf58126356e093918617d9701e216f6d0a0afd332e2105b1d7b0c2d4c8b3d78",
+    "tests/test_v13_alpha_learn.py": "3d3ebdf13b25f31dcf53f8caad3df81d5c313c7a0c4da528780236158ea757b5",
+    "tests/test_v13_alpha_package.py": "7798c20ba8152d7741f836044ec696ab703c6a97124d35186a4d209e19d9424e",
+    "tests/test_v13_alpha_plan.py": "351ae6e15fc40ccd19fa8c7213dea2eef50d749a89d4e9ee3b8114ed05321a45",
+    "tests/test_v13_alpha_play.py": "690ec4dcbf050308a4cfc71a9a67ba806866fadc0e2e009c07d64266b8fe6486",
+    "tests/test_v13_alpha_play_audit.py": "9a4392ab106d637a1175586e230af014338a5a9a17e087c4be467ecbf106f45c",
+    "tests/test_v13_alpha_reader.py": "ebd50bfa810b5b0ee85241783be496e4f678ed478921e84579f8cb8cf936ce02",
+    "tests/test_v13_alpha_runtime.py": "939b0558dcb15aaacda2e63027cde161a28e02f60eb4e285cc8853e627ac01f2",
+    "tests/test_v13_alpha_transport.py": "573c5293388c132e5a89dc9a9150db3ca5439d8a750ebfcdd712f267539d604d",
+    "tools/v13/alpha_bench.py": "957d2c681b741223a91ebe0d68e8beaafb4cb87c2b509eae73a3381c5e66c178",
+    "tools/v13/alpha_cause.py": "4201ad412fcfcde03377af2eeecffe8b53b25d34c48769aba9f8ea844c2f3d19",
+    "tools/v13/alpha_edge.py": "47757d505117ae83ff321e8eecc0c725fffb5e95f7b7ec6b27c89859cf9d746e",
+    "tools/v13/alpha_gpu.py": "40852cf4fe9d166b5b4697623b42706580f415c54686687df32f93b5e3d2e500",
+    "tools/v13/alpha_learn.py": "899b110718824aa4d5c2539ed36278af7d6921315b06816eccd9f71829a6179f",
+    "tools/v13/alpha_learn_audit.py": "b754673c34c76cfae094888ba7dd51a5322d8c0c000ce17e92cd9690049b4baa",
+    "tools/v13/alpha_package.py": "db37c8f8964c579fa676f9cabb5c576282fc04148795e05074841651a8e53340",
+    "tools/v13/alpha_play.py": "f482f2dc11cce090ce6b9d30d858a9f8b0fb5859d790f68435b6cbf699380117",
+    "tools/v13/alpha_play_audit.py": "935540b68f51b14396bc04899456be7643966052817fb2ebbcab023836352e54",
+    "tools/v13/alpha_play_compare.py": "57b0c0df95102314672cf20a2148535c949f7d619568cb53ca9fc5e0541a3995",
+    "tools/v13/alpha_play_plan.py": "9f1abdd7d2462e5ee828b65bd506720d6096850087f612a655944755b416d554",
+    "tools/v13/alpha_reader.py": "bf935aa25c2827aad6eb6cd9111760108e3f780dfc131b4caefb6655945215e4",
+    "tools/v13/alpha_runtime.py": "ed557cb20eb37b51bfd1d980d80c80f3ab437b7991a6b3f115ca7745cdd467c0",
+    "tools/v13/alpha_times.py": "f43d98a319d54d4e33fcb8aa91bfbea1c3ea0fb01b5da1907b8ba509a42f1f1c",
+    "tools/v13/alpha_transport.py": "9a1e8903c2f0a3ddbc40da4436e334ed048234ca0cab132f2afe4e94029e7433",
+    "tools/v13/alpha_wire.py": "f0518fa38ca5850a468257f553657f42067f825f912f29c82b00f2d3a1c8cf81",
+    "tools/v13/client_v13.py": "18eda81a699e919fd6f48c2e90b26c6e6be36ad8d89457ab5052afa0ca5d2b8d",
+    "tools/v13/models_v13.py": "0016bc524655b20719f710d8ddeff3b963ce967ed04834cee6b0c59cd95db762",
+    "tools/v13/worker_v13.py": "113e2562b226eef97c0893c084846279bb3e5c22cefa4cb31d1577c9f1b4bb0d"
+  },
+  "followup": [
+    {
+      "id": "A4FAULT",
+      "parents": [
+        "A3LEDGER",
+        "A3CLOCK"
+      ],
+      "task": "Inject timeouts and process restarts, enforce single settlement",
+      "status": "planned"
+    },
+    {
+      "id": "A4VARIETY",
+      "parents": [
+        "A3DATA",
+        "A3EXACT",
+        "A3MODEL"
+      ],
+      "task": "Prospective reversals beyond Othello without outcome mining",
+      "status": "planned"
+    },
+    {
+      "id": "A4SIGNAL",
+      "parents": [
+        "A4VARIETY",
+        "A3MODEL"
+      ],
+      "task": "Separate gradient and observer effects at matched work",
+      "status": "planned"
+    },
+    {
+      "id": "A4COST",
+      "parents": [
+        "A4FAULT",
+        "A3EXACT",
+        "A3BUILD"
+      ],
+      "task": "Test certified reuse and exact-first on fresh histories",
+      "status": "planned"
+    },
+    {
+      "id": "A4REVIEW",
+      "parents": [
+        "A4COST",
+        "A4SIGNAL",
+        "A3REVIEW"
+      ],
+      "task": "Freeze a single candidate before authorized independent review",
+      "status": "planned"
+    }
+  ],
+  "previous_prototypes": [
+    {
+      "state": "DELIVERED",
+      "version": "1.3.0-alpha.1",
+      "scope": "opt-in Linux GQ4 module",
+      "commit": "15c8bdf229b3471474460117326701ece54d17c7",
+      "path": "prototype/releases/quartz-gq4-1.3.0-alpha.1-linux-x86_64.zip",
+      "sha256": "7e0e44d2ced975d05aa25164ccad19c52258b9e2bff7a8ae6aa53a2af291b4d0",
+      "default": false
+    },
+    {
+      "version": "1.3.0-alpha.2",
+      "state": "DELIVERED",
+      "scope": "opt-in Linux native engine with optional CUDA",
+      "commit": "2233ac465b8a2bb92f05357ea2d720c9bca74162",
+      "default": false,
+      "path": "prototype/releases/quartz-engine-1.3.0-alpha.2-linux-x86_64.zip",
+      "sha256": "96ce82a26406b72e1eae30f026ec0dd0b4c7549757a3c0c319e131ded2ead540"
+    }
+  ],
+  "alpha3_base": "2f56a18e9c3d23584c458ba7703f1c51f4944c38",
+  "alpha3_bindings": {
+    ".cargo/config.toml": "f39d59babcba60eedb272a43aa15e7fcc5b5484adf8bfc9d15a07b9ee32083e2",
+    ".github/workflows/quartz-alpha3-global.yml": "22ce507882c798be4bdc1d94528c4a12940c457e0706751247e725a9bee5d046",
+    ".github/workflows/quartz-alpha3.yml": "58f3d2da0debd7f8fe6247d4d46743d663e040c41ffda2059ef7211c7d08e5b4",
+    "Cargo.lock": "b2a4329500dbd39d34437ecb433dab3e80546594636f6964fc4f879bae728da3",
+    "Cargo.toml": "ab44c7db9964160aa66ed5a47bef2d5663b8793ec6935afe20d0fcbec6538009",
+    "LICENSE": "b37ac4f692f71f1dafd2dc6650380d2ad5da255c1cef811558dedf03e235f354",
+    "docs/research/quartz-alpha3-20270101/BUILD.md": "27d7d6c17246c0d5c762407de12baf2052b5d3cf4d689a9773ad1c5d29926363",
+    "docs/research/quartz-alpha3-20270101/CLOCK.json": "5f210ac4e81fa9517b7dda92adbfead5cefce832980f8f23071b8e5d9ef876aa",
+    "docs/research/quartz-alpha3-20270101/CLOCK.md": "7b50bdf5f119e891007f3fae568f0a89bae9d1700eff8683046332e3b2482b7e",
+    "docs/research/quartz-alpha3-20270101/CONFIRM.json": "3d05d6ebc154161d8be9907b822308bd0b775790aecb5ae3baf4beb77fda0f55",
+    "docs/research/quartz-alpha3-20270101/CONFIRM.md": "526d225f3db06508433943ce51dc2a196b617b7bf11379ef9ba8b0a4652c7d84",
+    "docs/research/quartz-alpha3-20270101/DATA.json": "3412d5083f7f15fc2279fc9dfdb3035a66b75162960efaecdd7b9fb311aaa51a",
+    "docs/research/quartz-alpha3-20270101/DATA.md": "1ac023661b546f9f6c738e748cdd9fb72ec822d31819470de15d47179218fea2",
+    "docs/research/quartz-alpha3-20270101/DELIVERY.json": "3ab1806317fd96f2e5b9977a86be95fc5a215f120f2497b78a14450d01c263f9",
+    "docs/research/quartz-alpha3-20270101/EXACT.md": "eb612d56ff4fd128ac4d9c9036ac5d5e38b970f13d0509117a2f6d8e2bb0843e",
+    "docs/research/quartz-alpha3-20270101/GPU.json": "5d7f89d4e586e7a3bfe4f55f91a6cc6fcda4cf7b73c2d1597fb3a61d86cda298",
+    "docs/research/quartz-alpha3-20270101/GPU.md": "6e13fe886871c24ee5af61698f6e9e518901edacdd6a4bde3e194bc1654d5c27",
+    "docs/research/quartz-alpha3-20270101/LEDGER.json": "139c62063efe0bc644d40297e57b4491a4ce9fea9df5f90042c530ea937d98a7",
+    "docs/research/quartz-alpha3-20270101/LEDGER.md": "9ccbb8796fac7244ba1bd647e460027fe11f6868e8d104903f36fbf24552236e",
+    "docs/research/quartz-alpha3-20270101/LIVE.json": "f58088bc7762fcb1468e6c4ec118b0e5ead09e97caf220d33e9d621c86eacee5",
+    "docs/research/quartz-alpha3-20270101/LIVE.md": "9b8719bbe9ef5840f59f6d5a2b287e7031ab5186d3969d2fa5276e9490af01a0",
+    "docs/research/quartz-alpha3-20270101/MODEL.json": "cbdf4f20356554ad1d762ff396ff9bc769f78dba27fdd05d1ae11ea5fc210126",
+    "docs/research/quartz-alpha3-20270101/MODEL.md": "54571600c0536424c87561669c0b98221607868f09bbc8655e62253d3840e99e",
+    "docs/research/quartz-alpha3-20270101/NATIVE.md": "70b5eb8e5f2e85d4880dc6d4f5a2d4d5040775029a089d34a390bddd2fe418d8",
+    "docs/research/quartz-alpha3-20270101/OMIT.json": "ba3a827fcdd19ddfc14de415ae280499e552d331e5078c6967b1d5d5938afc16",
+    "docs/research/quartz-alpha3-20270101/OPTION.md": "96d50b241a7ef9b9e5f990de78941f3a33a87f9d74da8c50505b17d4541f4e20",
+    "docs/research/quartz-alpha3-20270101/PROTOCOL.md": "8dbde5771b4d5b4a0d0802866b6b52eb374da0395792947feb323b806851175a",
+    "docs/research/quartz-alpha3-20270101/README.md": "0c5b7e6e2f6131fedb27c6938db165305377c9dc5cf53980b40ee5747587cda5",
+    "docs/research/quartz-alpha3-20270101/REFINE.md": "db500a96f6899521643554d30b4e0e5d106c98899c428a9aa279d7b71db8ebdd",
+    "docs/research/quartz-alpha3-20270101/RESCORE.json": "bc124e99855c4c1a7d3f7780ecf106068087afcc079cc7f0190715b2a7d1c183",
+    "docs/research/quartz-alpha3-20270101/RESCORE.md": "c45b18ddd4d78694d5b5afe41e52a7ec0d7d494a89b885b7cfef4ce50d1c3794",
+    "docs/research/quartz-alpha3-20270101/REVIEW.json": "15aafb2868986086640a4e3b5e24ebbfa2be9df4d44560f1fb796ca450c5e8dc",
+    "docs/research/quartz-alpha3-20270101/REVIEW.md": "7e475bab13b117638da89054c067261970a005b0aa1e61ac9a89125a6d864303",
+    "docs/research/quartz-alpha3-20270101/SHALLOW.json": "aeb8a0f553d0d9246ba69f93ebd307cc09a3013f0223717254cbb21588a6a67b",
+    "docs/research/quartz-alpha3-20270101/opens.json": "77045c0402dacfdb3f0c47a6f299029eb16e3a2ddc7e7c4982ecc1353dd28a89",
+    "docs/research/quartz-alpha3-20270101/rows.json": "7be7382ca4dc56acc7f764fae01ec3afbe5c31e7439584ed1e49d578389afb15",
+    "docs/research/quartz_origin166_coevol_arch_20261208/qcn_rt166.py": "522b6e74ce3f942a67b899f37b34db42dbc94f6cae15a2e2f0c81aadd10332f8",
+    "docs/research/quartz_origin167_gate_remediation_20261209/qcn_rt167.py": "481c65f6317071e36c236adc69aa5e86430257d431ebbc8bd126c3e6e7e40980",
+    "docs/research/quartz_origin168_switch_20261212/generate168.py": "06374b8a0d1d272af340e48db778ccee338d33788631fbf176772f5548cf9e2f",
+    "docs/research/quartz_origin168_switch_20261212/model168.py": "789ac1892a00f97576a0d879c02304f15ad23b2bb9bb9ca62a531ff4cc487d7e",
+    "docs/research/quartz_origin169_option_20261212/common169.py": "cbfcfc5ce5f632de1b18f4375b8c570b8bf2680599cc841b6a06fcabb2ac2683",
+    "docs/research/quartz_origin169_option_20261212/training169.py": "b2ee2a80f4c74d3ab9603815bd1ca83fb4f8440a0ab5429b02cc23acc566179a",
+    "docs/research/quartz_origin170_latency_20261213/common170.py": "63a9f8a7e7c896fa073389280a9d5da6294f32ea27ad6b73fc3fd235f81d5ebe",
+    "docs/research/quartz_origin170_latency_20261213/worker170.py": "eee946286fc439995b77d0cfb4f3040ae491e3f6b774ceda5056fd7ba45e1416",
+    "docs/research/quartz_origin171_combo_20261213/common171.py": "2eb3fb041b65bb4f133699cdc050ffec9ab127368c4ed3e10e52902946b8f875",
+    "docs/research/quartz_origin171_combo_20261213/worker171.py": "3e90a114db7f51af1d9c55884a68897f888a86153fdc3227457cfbb21d905257",
+    "docs/research/quartz_origin173_prod_release_20261214/common173.py": "f43c2958cc4b7b48c56149fe2c1cf2de129894516cb2a557516caf19824becdd",
+    "docs/research/quartz_origin173_prod_release_20261214/worker173.py": "b891ed20def020d4cccc880c0e806708ca048cb7d3d197a9d1e7853714e4e810",
+    "docs/superpowers/plans/quartz-v1.3-production-alpha3-20270101/PLAN_KO.md": "c3594c0255986814b751cdf90861fe221ffb568452d000b6ee0677c38aac7a90",
+    "prototype/engine3/README.md": "cf58f2c53b8e9e25e935315ffd563532c3c516d6ae7adacf0756acd40edae715",
+    "prototype/engine3/endings.rs": "64dbfcc61a54c5fc0bd01bf2979096104385a50733c7b863378347e0d6395298",
+    "prototype/gq4/src/lib.rs": "9467ae7d4abde302c3d8268f6a08c968f5ebafa1464570c6f4314ab5803d70e4",
+    "prototype/releases/quartz-engine-1.3.0-alpha.3-linux-x86_64.zip": "3499f84fe6074302956b128baaad69800a8f5e9616b09434f984b89d7663c841",
+    "prototype/releases/quartz-engine-1.3.0-alpha.3-linux-x86_64.zip.sha256": "af68988591c0969dd250a69336148c44796d1ecc84fd3f9d3a7f20347298bc44",
+    "rust-toolchain.toml": "482478687dd020b9c62c692424f87f18e9d2c2f6c4547e1e79c7a919cf1064ed",
+    "src/ablation_h3.rs": "27222bb2c3f3ef24fa59e71c1b3f046fc09e906480959b5c17ffe14c910959e4",
+    "src/ablation_pflip.rs": "4820bcfc7990fc9e4571098f1c136b08e0a296bab61086c5ba91ab0113dc3769",
+    "src/ablation_phase1b.rs": "bd307a95aa79cbdc064a0f6168303e48a9a4f2b92ddd448278cd2c5f7aa2bfe7",
+    "src/ablation_refresh.rs": "132f89e495574f4bbda20f0c87c03be3f06f64ffb69eb1b87be9c25d9cec9159",
+    "src/ablation_refresh_v2.rs": "1ac6a013f3ae509ae8f5a7269e87cd273d13807813cd5a3c8a9653749572b039",
+    "src/ablation_vl.rs": "ef5f24f31b01aa8bddf68364f5d14c405c6bf567326a31a936307b09d0110e13",
+    "src/alpha2/BASE.sha256": "824ad0bdb9662883744b1dade1045a031fe8e9f2241ab3866f6677e26a48a278",
+    "src/alpha2/build.sh": "51f4076ff403e46835c7b13f35cc748a085254818e80aee2439fb147b020c25e",
+    "src/alpha2/checks.rs": "ffd7c5d231e152dfeec7843980fcb801f16094b5407008bbcc0a21e8b4451517",
+    "src/alpha2/engine.patch": "8ed7e8d4d7d905230c1f19061ec8f233c86bb1481d4d3fdbe9dbc4dbaddcd70c",
+    "src/alpha2/gq4.rs": "a1607a4a26cda0cbefca7dff5b885e4c1e8eaa225e568e3e6160941d492aa979",
+    "src/alpha2/kernel.rs": "dceea8fa9fc216072812176066a2b54aca3a2caa4f1062c523fceb9dc96b6229",
+    "src/alpha2/skipped.rs": "388636186b2c66ffbea6097e45bc392fb5895c53ed86309665f69e8eeddd9864",
+    "src/calibration.rs": "8e8ee0ff350433f38c9d7ec278ab84a3c1d5dc3654c9a663df9f1547e121c928",
+    "src/experiment.rs": "73d8cef373850f4ad3ab556f6585b936d7367e1f158b4a666660b1d807132c83",
+    "src/experiment_chess.rs": "c579ac87b606cb2f63ce9521be452307cd0399d7082035cf4684437ee7f03efb",
+    "src/experiment_go.rs": "cebf3e9722c4ed59c64fd5fc5df2a84d5e3e8864cfab05259474a9afd65e64d4",
+    "src/experiment_gomoku15.rs": "5f1e2cc201198ad1658c1a8caa9f033bf94ee7f0e5e0152437ab26a6c176b6b6",
+    "src/experiment_runner.rs": "95d5111264a4546f935c888bfbe80e6b9fb81a6e9aed3b19e575d34128aaabb0",
+    "src/ffi.rs": "c2a2d9115589cb7f7538c624a8ee11a460650bb73b97523dbe936839c738c583",
+    "src/game.rs": "0324cabf8bdbb924274fd9940d7f30b8bb80f040af0f7d8a8d013227f512589c",
+    "src/games/chess.rs": "7312482752826d04286ee2d791a63d7bfa9f89b487dff7f942d8f630f7d14e18",
+    "src/games/go.rs": "b96320069259bedb15831d738c183bd3d65191c70a7184f2dbe92b60f678efdb",
+    "src/games/gomoku.rs": "cd60b8dc5980fe25d3607c4e0719f3221a86193f68a0684fa27a9046f3ebb1b3",
+    "src/games/gomoku15.rs": "d044c49fe106c540da6fc68f949c3a6a08f57edc307d58fb3bed8de9500bd988",
+    "src/games/gomoku_openings.rs": "30dc0adcaa06db7879da86d4169bfd269b5b9101ec3f6b588299a4815b111d72",
+    "src/games/mod.rs": "401b79a8fd610dff436dd7b240328b7348b73151b6058eb5bdd6589318b9a62a",
+    "src/games/othello.rs": "0f02b36bbb35f9d68775b1ee5250032c8e5e470cfa2d2d848439f63f24c85dc2",
+    "src/games/tictactoe.rs": "3654b2115b0213eb3eee72f00c47afc38c9847e2f0e2521e9060c1428e595340",
+    "src/gomocup_brain.rs": "68d5ff11c06b827780d24f3f35a096d8452077f5052c4b34a1731d6e81904ee8",
+    "src/gomocup_bundle.rs": "854a531d37c0b6ca113da9316af2a84b6f792260a3c17de549c88bb90188e2b9",
+    "src/logger.rs": "60c87b3181aeb982b156e6c89c975f226a2471cccd0ca3ebaf20eedd852115e8",
+    "src/main.rs": "48973672045f07fba8857a910ac151935628be509cce5e2536f188d7d4457cb1",
+    "src/mcts/adaptive116.rs": "058e82763d2828da6672b0b249b492a119ebef53cd919eaa2e9bbed707e0041c",
+    "src/mcts/adaptive116_weights.rs": "7413a0ccc9ede35b43fad16c33a64dbccc408be7811c2787c04a650f3a77758b",
+    "src/mcts/adaptive117.rs": "e748f84696ece7707530fe2bb06b5e8dd09b8e2a98c7dfe67d3d42e4f7124ddc",
+    "src/mcts/adaptive117_weights.rs": "2664abfe42bf65d5b16ccbd4b15aa72f0f920fb57118da848f23e50b999979f5",
+    "src/mcts/backup.rs": "bbc4ff31ccb0d36e5803c9fb506d09385643c94db045b81ff74ffbef7246c7f8",
+    "src/mcts/calibration121_table.rs": "b222ccd12a4801a5d80fb0d93f45ec30271813090b6ec459ac6b811e6b950baf",
+    "src/mcts/causal115.rs": "818a794d819047ad4a0de7f69a726ea90345b5d06c8ed4375acf137fd7ebfd64",
+    "src/mcts/coevol166.rs": "59005fcaa907e15b0d8d266042de656418befd6845201e9655060dbb19f65460",
+    "src/mcts/contract129.rs": "4eeaf3b8c4311a317ef12bd3879043003cc497d4bdb6212ad442d8eceeb5aa1e",
+    "src/mcts/controller166.rs": "f53f85f193cf6c64411402f69766c4bfeed5aa927599edc1ab998dddf2e9213e",
+    "src/mcts/dynamic123_table.rs": "df3633c320ffe52d81cc198f90998f044df6a0112132415ca762e14c40013ec1",
+    "src/mcts/eval.rs": "2620b7e929dc390b1a674341b5d0a58f6f392d964480e56fb9ad3044929045f5",
+    "src/mcts/expand.rs": "05f6d75534ff457d3b9b23ceaf538676eb50f45205ac51a18d0e86061305cfc1",
+    "src/mcts/foundry/control.rs": "d669203d6fe9506b5016bfb0eb1c23d7653ac33c797326cfda878eb4baf0172a",
+    "src/mcts/foundry/coordinator.rs": "4cf96910f3f24a6c385aa334f794a721f724eaaee1eb06056c377c3119c4d970",
+    "src/mcts/foundry/legacy_24axis/README.md": "e1649a7dd615a49b36d1de13f181fcdbd94252208a3bb3f2a633a8af1929b221",
+    "src/mcts/foundry/legacy_24axis/foundry_axes.rs": "a32a5a139c74ce20c3f3bb922905b3427ad43b7ff9de0a50db9e807bce622a79",
+    "src/mcts/foundry/legacy_24axis/foundry_contracts.rs": "53af55f85ee83a07d13b43e822b54cfd4d7e7cf4d7f9507ceb4a317003d4f93e",
+    "src/mcts/foundry/mod.rs": "7b22526a84ee9fe539b75a0ac403b601b209c3a59a7975c8e4c397cde828e380",
+    "src/mcts/foundry/policy.rs": "8ae21fb0e732e9dbf0bcdc02e1574f5659a3e7e2e635d63e97dc7b5c84f5d21e",
+    "src/mcts/foundry/search.rs": "4c1adcfdee664adad458a21e62549b0d6deddc03fa1a8591ba9963833fbf92cd",
+    "src/mcts/foundry/systems.rs": "62aed2ec4f5b3213d7589fecf0cd16328466daabf93d33bef04ad07d757bea8f",
+    "src/mcts/foundry/types.rs": "9ca501e7fe239a1f17793dc91b7294d5b2d60f247369beb9ca7ae981c7cf6b8a",
+    "src/mcts/gate142.rs": "65e354449a5f30ce9caa9b4bdbc6a6a93a3baa0d8a2613454e3a50c44a56b005",
+    "src/mcts/gvoc.rs": "0828513f241eb49ba40780a41197d0c568e6140b6c3c5d51734e488e43004d5e",
+    "src/mcts/hetero138.rs": "f03e27f56f912e1fd84eb5667138428e2168b230013ccf6e9fa6abf6c63fd309",
+    "src/mcts/hetero138_gravity.rs": "56d591c449ab2c22df435320dabe2725562951fc60bbc5eb05d03036dec7ce1d",
+    "src/mcts/hetero138_rapfi.rs": "0e54ac507b384e0e2409155dd54855b87f9fbf675949cd5c62794993e59d7636",
+    "src/mcts/hetero139.rs": "3b419043d79bf6c33608a913e940e5bd90d931a62fdd7bf0271ff2452b8d453b",
+    "src/mcts/hetero139_gravity.rs": "c704d5c9d2a3cf3bf0b1dbf4986b71c81d45afc7529b3a299ec86b0d27c87e29",
+    "src/mcts/hetero139_hex.rs": "d3c2216584afe36e6def9ea75fb08e866b63949f331457fa6c7e21191c7bd9c2",
+    "src/mcts/hetero139_nn.rs": "4b008dbac949f596e7a92217aecf496e42a05c90f8a3ba5009ca8321b189490c",
+    "src/mcts/hetero139_rapfi.rs": "fa292211c79bdb61992f8afe9c699c18ca9561a516849eeb12d27b78ee62b918",
+    "src/mcts/hetero140.rs": "e6fff1aa644e5b985d5955aaf2d3eebae146d15e0a547c3bc31337a2873aa47d",
+    "src/mcts/hetero141.rs": "d5d6b9814c2e79ae740a68447779d203e7dd6c65651baedbf19fe3ac0f3692f1",
+    "src/mcts/hetero142.rs": "1f4fe7728d255b8b138463e21519935fc4b0f1a460fc8ddeb0e46b866da43e9c",
+    "src/mcts/hetero143.rs": "cdc25637e2cfcb082261755d3452b6e67cb17134360d6d1ac75b194e78daef97",
+    "src/mcts/hetero144.rs": "ea623634102ebe59f744e9c638ddfe86f108ba6b198cbc31e283278c10d2d178",
+    "src/mcts/hetero145.rs": "5717a8f1c2a91433bb3ea6115cdaf6f457b7972c4eabd0f6c616479fd6f57e8f",
+    "src/mcts/hetero146.rs": "7f435ce9b0e1540a37396320bf525fb844f60eb4c6d936ed6d0931d9875fb03e",
+    "src/mcts/hetero147.rs": "9f250cd2cdc732ebb3b6bea0a3308dbba8f26b467db36af692187e0c51570ab8",
+    "src/mcts/hetero148.rs": "45d1f3b517a9dfa17b547471f011024b8ca8ce68a42daaa4572d999c68f09e09",
+    "src/mcts/hetero149.rs": "7aafc66bc570522ba6b4f55858193a8136c8635f6d99f6213c4efd28e81bf8b6",
+    "src/mcts/identity127.rs": "c11326f1dcbef0e0417b201788290e3ab5f9d672d9eaea2697d7c81782ae46bc",
+    "src/mcts/intervention122_table.rs": "2d7f78c60b8ff8c77f29abd71decb3a1edbbbdaf5aedf4ab29b35b09b3ecd00b",
+    "src/mcts/memory152.rs": "4eb4d21b5dc23cb9f16578191ed09a77719b992c1be9a3fe65e5459e594025e7",
+    "src/mcts/memory153.rs": "55b4939330878c3fe6b49b857b38919d742dec3d9cfe18af8a1679d986ec0ad1",
+    "src/mcts/memory154.rs": "83d48fe31c26a75232391d7a97394e4c90dadc9033b9647bd70fdbbdb86a9f7a",
+    "src/mcts/memory155.rs": "29e79c79f6c67e16ba6322f92d082e86fd2379964a9dc174e077fc775e7a49f0",
+    "src/mcts/memory156.rs": "e38763f75143e7ec612d367622d6bb9ea0855c4e586eb65dceda2bd589f314f8",
+    "src/mcts/meta.rs": "7abe8d9e48c4a392f30356cd9a1695e96e6858f959ad9a3a96b5e129b6aef1c3",
+    "src/mcts/mod.rs": "f3ac2538b970aff38176fb884948944052508cd65e04ead7350b2ab709aabe14",
+    "src/mcts/mod_types.rs": "a8f3459f87c8f8ad23ff20cb5f42312dfbf6f59ba9b6821d7b9e29497ed57f75",
+    "src/mcts/node.rs": "8ef29aa1c9107cb953dc4e897120dfeb83849a6dfeb0e53dad4afd7b379bce1e",
+    "src/mcts/observer166.rs": "99745cb095f69809926e8d64f072709fa21c28d2e03e509813cc5176b115f14b",
+    "src/mcts/parallel.rs": "8b4d5351d652a119f3c21c82f56f71c56ddacd894e49d069a9f5a4a3e9a55ec9",
+    "src/mcts/policy/cache.rs": "445a95a7afcd1ba212223bc3416a4d54424492ac258c0484f6338a6d9585e75e",
+    "src/mcts/policy/gumbel_sh.rs": "7ec6b03878d1912f7a10e81fee3de482ed490e4dc8235bedf05c558cd6ec82f1",
+    "src/mcts/policy/kg_stop.rs": "218e56b8306edee2dea622c96b09220e11bb47341b7a5a5932b3d4c985a7bb04",
+    "src/mcts/policy/kl_helpers.rs": "77a27c553240175b5ee4a6d902a5f02b06d579fbe9674cb3403542585b3921ad",
+    "src/mcts/policy/kl_lucb.rs": "16be5552f7fab91ae7713f5dd04288150ede83275281e129433c3b771f4eebdd",
+    "src/mcts/policy/legacy_az.rs": "352491058a504228fc407ff76c5a92951b886706649d72f8f09f351c578918e3",
+    "src/mcts/policy/legacy_quartz.rs": "a099db6dd8b908c74cdc7830cc0ace70b2dad0d29acda0245c93e6658b65c770",
+    "src/mcts/policy/ments.rs": "1caace36d24c60f9be02f271fb5df483ba49a0c4b4265c00c0974d8eb38f257a",
+    "src/mcts/policy/mod.rs": "c6a69cf305ef9b80bd1982669b4892ab41cf78a2bc9afda0df45b46965d35247",
+    "src/mcts/policy/reservoir.rs": "7fab92e3c31d3b44d8da2c98c7b7df79d3712a895cec47c2d2d7d0cd4f83cdec",
+    "src/mcts/policy/tactical.rs": "57861954cd37766b0b97e0ea87bef6d7e418ca4fb83f01709d79b481d9bf0687",
+    "src/mcts/policy/trait_def.rs": "17904e81685e1e10c07c0482fce6a3cb1a4989f1336d083e60e73cb12a85735e",
+    "src/mcts/prefix125.rs": "800e5abec82e68fa5f719c189cf100f00a2d8ea35101cbd5ec2006a193e099f2",
+    "src/mcts/profiling.rs": "bb907db1b43e04b05f7ab80ed616109360cc0553e16880bfdae37880b823e151",
+    "src/mcts/proof111.rs": "f5aa40f562795672e0693083c346f260e9050ed8767dd658a05c9926708fadf7",
+    "src/mcts/proof130.rs": "c023999243c62c85befbf859185240649958fadcd71b9bac77619560756159f5",
+    "src/mcts/proof130_graph133.rs": "06b0b515b6b0637bc5cb29f00e40ae7a29a33f330dcfa916611ec475708b42f4",
+    "src/mcts/proof132.rs": "4600646fdc64b5155ab905a0eefb2fa74e2e95e0f70baffd127cc3e5a91915b4",
+    "src/mcts/proof132_table.rs": "2ad623e1c825f39a7ae969ad4c563c2244b8aa45460f05f3e60a45d5a4b6eeef",
+    "src/mcts/proof133.rs": "66d3ab09c064faab12feb45c7d836adc0b2cbcf26177d760889cb83650630268",
+    "src/mcts/quartz.rs": "0cd43689b32d5903cd0933bb292dedaf4d4a1d9ff94b748fb06c37b4bc4c1faf",
+    "src/mcts/reinvest114.rs": "f13cc6dd2d0640afd063b654f5792169824c82d98d670838db2c35aba055cdb2",
+    "src/mcts/resident128.rs": "b7c4db80b9e409048f2431029afab48f987203bc60097caded45fd63977eb505",
+    "src/mcts/rng.rs": "a16f0d5e07e291b27ec18a7b7266d3f0ec9a87980f4008260dd4116efd4c81a7",
+    "src/mcts/root.rs": "56c6e5f23a04c57060baa7271ea11fcdf20f7e3e0bcc8d8848b01cf27ac14f16",
+    "src/mcts/search.rs": "20fad7dc16701f398f05dcd0a9f0b98c07a1006497946a3fe9cee2caac3b62b6",
+    "src/mcts/select.rs": "f1e50b52dab08dae64cce67055bee78e0093da6dcba61861bf9aff5bbe1dd456",
+    "src/mcts/state151.rs": "ec9955dfbe0f1bec89a6c0da7b9f27a4a6399e2815a1d198c268da3dff8b7228",
+    "src/mcts/state152.rs": "c981f1c40fa1ffce78dc4f67999da412be4e4da78da29e0c683419aad775a0a0",
+    "src/mcts/tie162.rs": "ad77a9d68a47da21d51d134929be1e647b144f04e0e4a319fb2df00d96135ee6",
+    "src/mcts/tt.rs": "65f7be8425386c307e267f574796f97670e68218c1f1c8a87f9498aecd749037",
+    "src/mcts_server.rs": "5d45544a662523c1a847db6eb1a030a1ff680057085ff36dd3479c6d6ee7e663",
+    "src/mcts_server_parsers.rs": "79e09fac1b522852728017cb2d6c1f577b6a9988e9f3859a81ba88175ed58b89",
+    "src/profile_all_games.rs": "74853044706d2fa350a1386878edde68b43fe93af48c9de9d5111f3c53602569",
+    "src/simd_utils.rs": "4d3d3a36777537f4a871361bb939663ac433b710dd080985bcc897c05779fcd3",
+    "tests/test_v13_a3_audit.py": "7275787d000c951b224bf5e294cdd14b1716fc93fc1f9b939a173f0620b4acec",
+    "tests/test_v13_a3_build.py": "1a08662dc5cfd40c34f131d7de5c0af0d11b726d5e9020ffcc4b4c5092a0c2a0",
+    "tests/test_v13_a3_confirm.py": "f865835eb2e794583200449788fc8b02d2d7298cd1d10cd91b4166f7f06d7f5c",
+    "tests/test_v13_a3_data.py": "34432dc7c2a92194335ae9c37424017f3854103488a4d26859060861387c4cf0",
+    "tests/test_v13_a3_exact.py": "40648ce12ce7c426156178eaefb29d82e7474405565fb3d5468f09c927b3bb86",
+    "tests/test_v13_a3_fast.py": "e01f2cbe6b65e4f20823ecb5616a3df1b43f9bd1f96b454f9e1b1f33eb863436",
+    "tests/test_v13_a3_ledger.py": "ebc6cfd0476edce21719c4e8fbadf0607ef83444f15e4ecb794aa174f62eff2f",
+    "tests/test_v13_a3_model.py": "d7ce7ad85b061ccff082e232659f6b044a3b543384e739357a0939b045dae0d9",
+    "tests/test_v13_a3_package.py": "bf571ee9fef16789fb0555b5ce11cdd425542c2a04d1c09f6f2e16b8c753a3de",
+    "tests/test_v13_a3_plan.py": "8757ad0f9b68fdf1d0818e7bfc1a8d1bc63afcfdcc4a55aa88977145b74a01b5",
+    "tests/test_v13_a3_rescore.py": "eef00fba7dc7c0316623ff799578b7681024511b166befef334533daae96f865",
+    "tests/test_v13_a3_review.py": "5469e81b34be56e4d5c77b4bf192f5cf1de7dabb4ff430b7626abd43b4bc7b54",
+    "tools/v13/a3_audit.py": "145bbea3ab4cc597a7b470229b372c280f48b00ef5fb409611f0958c6f5fe03d",
+    "tools/v13/a3_build.py": "b7abfd3add01f584d488592101c0167e6edde5479cdc70abddd8aaa108c5ab35",
+    "tools/v13/a3_clock.py": "59763959807d0e2cd83e87bd52cd6683f60101bea996e2547085b07b6dc70a2a",
+    "tools/v13/a3_confirm.py": "a607cb9c25685d487a91b63a77753c17a13c9a61af8124ad8ad844cfdb0944ef",
+    "tools/v13/a3_data.py": "5fbeab4723fd2c22962ab1bdec037dd79c1e15ff7c589e2b4354636510d63e53",
+    "tools/v13/a3_endings.py": "13432888e1eb92e390f7596e41e8886089865d0fa52eaf1aa3fbc2447de3c245",
+    "tools/v13/a3_exact.py": "96ac31211367b7574a01405b8fabb1ad8adcec06a8258570ac72c58ae386edbf",
+    "tools/v13/a3_gpu.py": "67b2e8843e14a20d49b63a7e8904d8f289a0715170aa334372a06da587e9daf4",
+    "tools/v13/a3_ledger.py": "009f1a55fdbf8a4ba4610ddec07b578320ff20d40d986e8bbed862c38750f183",
+    "tools/v13/a3_ledger_build.py": "4fca9a73aeb5760df3dd51ff85e237575cf312263ca64ff460f571fff2ca9330",
+    "tools/v13/a3_live.py": "040322dec2fbf8707e6b478d7962f5ea22e7f67828663b4c0df1999d88be3759",
+    "tools/v13/a3_model.py": "9186b087a31694d7afe9aaaf80b7c3463103d5df95c3cac1e3acc506e86c899d",
+    "tools/v13/a3_package.py": "823d8afbb9f4901b59c558a8379de4acedd692c972d6e22bd2a4da103f06bfaf",
+    "tools/v13/a3_plan.py": "89db09a5b44e60e7c52f5398f2e1eaeba7c168eba15e0553f20904560ec8d2be",
+    "tools/v13/a3_rescore.py": "f847c385b96329148816de5e4f0e9124a7447989ade48b2e4cde3f48e6715664",
+    "tools/v13/a3_review.py": "0bcccaadd2d51b8aa3f583bdb332e903ab4f41fdc4db93d33f605e7189d0fbd2",
+    "tools/v13/a3_runtime.py": "7462b421abd9c7240eaebe9abf89913bcf38ae90f8440bcb3b41452ff36c4d27",
+    "tools/v13/a3_worker.py": "02a1286bf85e1bb694beb114c6ca6303aeb599ead5ae9c79774d6b9f8400eb22",
+    "tools/v13/alpha_reader.py": "bf935aa25c2827aad6eb6cd9111760108e3f780dfc131b4caefb6655945215e4",
+    "tools/v13/alpha_runtime.py": "ed557cb20eb37b51bfd1d980d80c80f3ab437b7991a6b3f115ca7745cdd467c0",
+    "tools/v13/client_v13.py": "18eda81a699e919fd6f48c2e90b26c6e6be36ad8d89457ab5052afa0ca5d2b8d",
+    "tools/v13/models_v13.py": "0016bc524655b20719f710d8ddeff3b963ce967ed04834cee6b0c59cd95db762",
+    "tools/v13/worker_v13.py": "113e2562b226eef97c0893c084846279bb3e5c22cefa4cb31d1577c9f1b4bb0d"
+  }
+}
