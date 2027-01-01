@@ -1,0 +1,489 @@
+{
+  "scope": "development only",
+  "formal_P2": false,
+  "slower_forced_wins": {
+    "executed": 2,
+    "counterfactual": 18
+  },
+  "log_sha256": "04c2262fd15bb58c0226e16461495a4d7dad64bba65d68dfb76b8b45ea687ec1",
+  "asset": "08e179a2aef68675299498f1bb4a1a81bb400a59a4d490727a818bfc421063f0",
+  "models": {
+    "TR": "f1f75deead2010d4519c2ebd70ce9f412f1908bd350e44923dce1a0dfd9b20d3",
+    "OO": "b01bfe49bb3d77127dca7d67fa023a16660a9dc7ccc8225c38209074439c4e4d"
+  },
+  "stock": "f8efca056bea76f8680b093f3305b964a6a916e7779a3228e01a7dd0a3cabe44",
+  "trace": "8bbdae4ff51c865f87ec7cdd3a8a2e4089aca33878d5c18527210b5834d4a591",
+  "manifest": "d7963b7859d8d84a",
+  "a1_binary": "d46b52639f6ecc89b15cd12a8c7c4fe599c6c06ca5ede8a8d7bab4522a73b2b1",
+  "openings": [
+    [
+      1,
+      21
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      2,
+      23
+    ],
+    [
+      10,
+      17
+    ],
+    [
+      10,
+      44
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      9,
+      2
+    ],
+    [
+      3,
+      15
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      2,
+      24
+    ],
+    [
+      9,
+      15
+    ],
+    [
+      9,
+      35
+    ],
+    [
+      0,
+      32
+    ]
+  ],
+  "legacy": {
+    "wdlc": [
+      11,
+      0,
+      21,
+      0
+    ],
+    "score": [
+      0.34375,
+      0.34375
+    ],
+    "played": {
+      "TR": {
+        "moves": 236,
+        "nn_evals_per_move": 10.805084745762711,
+        "it": 8328,
+        "ec": 2550,
+        "rows": 2550,
+        "nb": 339,
+        "wall_ms": 9695.460416
+      },
+      "A1": {
+        "moves": 241,
+        "nn_evals_per_move": 58.726141078838175,
+        "it": 16101,
+        "ec": 14153,
+        "rows": 14153,
+        "nb": 3827,
+        "wall_ms": 77518.769
+      },
+      "ratio": 0.18399105657661366
+    }
+  },
+  "score_p05_p95": [
+    0.15625,
+    0.53125
+  ],
+  "cost_p05_p95": [
+    0.16746099529209682,
+    0.20183264810207383
+  ],
+  "same_roots": {
+    "all": {
+      "TR": {
+        "moves": 477,
+        "nn_evals_per_move": 10.373165618448636,
+        "it": 17048,
+        "ec": 4948,
+        "rows": 4948,
+        "nb": 669,
+        "wall_ms": 19098.998848
+      },
+      "A1": {
+        "moves": 477,
+        "nn_evals_per_move": 59.36268343815514,
+        "it": 31895,
+        "ec": 28316,
+        "rows": 28316,
+        "nb": 7653,
+        "wall_ms": 153557.042
+      },
+      "ratio": 0.17474219522531428
+    },
+    "search": {
+      "TR": {
+        "moves": 280,
+        "nn_evals_per_move": 17.67142857142857,
+        "it": 17048,
+        "ec": 4948,
+        "rows": 4948,
+        "nb": 669,
+        "wall_ms": 18982.237301
+      },
+      "A1": {
+        "moves": 280,
+        "nn_evals_per_move": 66.875,
+        "it": 18759,
+        "ec": 18725,
+        "rows": 18725,
+        "nb": 5021,
+        "wall_ms": 95679.702
+      },
+      "ratio": 0.2642456608811749
+    },
+    "bypass": {
+      "TR": {
+        "moves": 197,
+        "nn_evals_per_move": 0.0,
+        "it": 0,
+        "ec": 0,
+        "rows": 0,
+        "nb": 0,
+        "wall_ms": 116.76154700000001
+      },
+      "A1": {
+        "moves": 197,
+        "nn_evals_per_move": 48.68527918781726,
+        "it": 13136,
+        "ec": 9591,
+        "rows": 9591,
+        "nb": 2632,
+        "wall_ms": 57877.34
+      },
+      "ratio": 0.0
+    }
+  },
+  "reference": {
+    "chess": {
+      "wdlc": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "score": [
+        0.25,
+        0.25
+      ],
+      "played": {
+        "TR": {
+          "moves": 93,
+          "nn_evals_per_move": 18.838709677419356,
+          "it": 5449,
+          "ec": 1752,
+          "rows": 1752,
+          "nb": 230,
+          "wall_ms": 3268.180499
+        },
+        "OO": {
+          "moves": 93,
+          "nn_evals_per_move": 18.06451612903226,
+          "it": 5512,
+          "ec": 1680,
+          "rows": 1680,
+          "nb": 223,
+          "wall_ms": 3133.118057
+        },
+        "ratio": 1.0428571428571427
+      }
+    },
+    "go9_cn": {
+      "wdlc": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "score": [
+        1.0,
+        1.0
+      ],
+      "played": {
+        "TR": {
+          "moves": 194,
+          "nn_evals_per_move": 12.912371134020619,
+          "it": 12256,
+          "ec": 2505,
+          "rows": 2505,
+          "nb": 374,
+          "wall_ms": 4688.742999
+        },
+        "OO": {
+          "moves": 194,
+          "nn_evals_per_move": 16.278350515463917,
+          "it": 11752,
+          "ec": 3158,
+          "rows": 3158,
+          "nb": 430,
+          "wall_ms": 5646.649529
+        },
+        "ratio": 0.7932235592146929
+      }
+    },
+    "gomoku15_omok": {
+      "wdlc": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "score": [
+        0.0,
+        0.0
+      ],
+      "played": {
+        "TR": {
+          "moves": 28,
+          "nn_evals_per_move": 14.214285714285714,
+          "it": 1627,
+          "ec": 398,
+          "rows": 398,
+          "nb": 59,
+          "wall_ms": 1753.868955
+        },
+        "OO": {
+          "moves": 29,
+          "nn_evals_per_move": 21.620689655172413,
+          "it": 1356,
+          "ec": 627,
+          "rows": 627,
+          "nb": 77,
+          "wall_ms": 2407.600704
+        },
+        "ratio": 0.6574390521758943
+      }
+    },
+    "gomoku7": {
+      "wdlc": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "score": [
+        0.5,
+        0.5
+      ],
+      "played": {
+        "TR": {
+          "moves": 1,
+          "nn_evals_per_move": 0.0,
+          "it": 0,
+          "ec": 0,
+          "rows": 0,
+          "nb": 0,
+          "wall_ms": 0.138743
+        },
+        "OO": {
+          "moves": 1,
+          "nn_evals_per_move": 0.0,
+          "it": 0,
+          "ec": 0,
+          "rows": 0,
+          "nb": 0,
+          "wall_ms": 0.149823
+        },
+        "ratio": null
+      }
+    },
+    "gravity_connect4": {
+      "wdlc": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "score": [
+        0.5,
+        0.5
+      ],
+      "played": {
+        "TR": {
+          "moves": 1,
+          "nn_evals_per_move": 0.0,
+          "it": 0,
+          "ec": 0,
+          "rows": 0,
+          "nb": 0,
+          "wall_ms": 0.146326
+        },
+        "OO": {
+          "moves": 1,
+          "nn_evals_per_move": 0.0,
+          "it": 0,
+          "ec": 0,
+          "rows": 0,
+          "nb": 0,
+          "wall_ms": 0.1115
+        },
+        "ratio": null
+      }
+    },
+    "hex5": {
+      "wdlc": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "score": [
+        0.5,
+        0.5
+      ],
+      "played": {
+        "TR": {
+          "moves": 11,
+          "nn_evals_per_move": 0.0,
+          "it": 0,
+          "ec": 0,
+          "rows": 0,
+          "nb": 0,
+          "wall_ms": 1.181869
+        },
+        "OO": {
+          "moves": 11,
+          "nn_evals_per_move": 0.0,
+          "it": 0,
+          "ec": 0,
+          "rows": 0,
+          "nb": 0,
+          "wall_ms": 3.947775
+        },
+        "ratio": null
+      }
+    },
+    "othello6": {
+      "wdlc": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "score": [
+        0.0,
+        0.0
+      ],
+      "played": {
+        "TR": {
+          "moves": 21,
+          "nn_evals_per_move": 3.5238095238095237,
+          "it": 960,
+          "ec": 74,
+          "rows": 74,
+          "nb": 15,
+          "wall_ms": 127.126215
+        },
+        "OO": {
+          "moves": 21,
+          "nn_evals_per_move": 5.333333333333333,
+          "it": 1152,
+          "ec": 112,
+          "rows": 112,
+          "nb": 18,
+          "wall_ms": 161.352071
+        },
+        "ratio": 0.6607142857142857
+      }
+    },
+    "othello8": {
+      "wdlc": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "score": [
+        1.0,
+        1.0
+      ],
+      "played": {
+        "TR": {
+          "moves": 52,
+          "nn_evals_per_move": 8.192307692307692,
+          "it": 2816,
+          "ec": 426,
+          "rows": 426,
+          "nb": 48,
+          "wall_ms": 663.782364
+        },
+        "OO": {
+          "moves": 52,
+          "nn_evals_per_move": 6.288461538461538,
+          "it": 2944,
+          "ec": 327,
+          "rows": 327,
+          "nb": 48,
+          "wall_ms": 601.782979
+        },
+        "ratio": 1.3027522935779816
+      }
+    },
+    "tictactoe": {
+      "wdlc": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "score": [
+        0.5,
+        0.5
+      ],
+      "played": {
+        "TR": {
+          "moves": 1,
+          "nn_evals_per_move": 0.0,
+          "it": 0,
+          "ec": 0,
+          "rows": 0,
+          "nb": 0,
+          "wall_ms": 0.135827
+        },
+        "OO": {
+          "moves": 1,
+          "nn_evals_per_move": 0.0,
+          "it": 0,
+          "ec": 0,
+          "rows": 0,
+          "nb": 0,
+          "wall_ms": 0.192303
+        },
+        "ratio": null
+      }
+    }
+  }
+}
