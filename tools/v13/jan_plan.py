@@ -11,7 +11,7 @@ from .dev_replay import DEV, require, digest
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "docs/research/quartz-20270101"
 PLAN = h.PLAN.with_name("quartz-v1.3-production-20270101")
-PIN = "a643ed57c56534fc311d0d1d501cb2459415f693b69b3b266b48a72a667d467d"
+PIN = "a4fe8e124c0e518a776b61cce3dcc9a1268bbc283fdfb7cf73a9c38491a2014a"
 BASE = "00237de0c3e155c554a5d9cdf7e913f4d1563ae3"
 DEPS = {
     "Z01": ["Y01", "Y04", "Y11"],
