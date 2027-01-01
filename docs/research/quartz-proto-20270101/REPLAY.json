@@ -1,0 +1,160 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "source": "ef47df70a3cbb9f7afb05ddf6cd712e98184ec86910e2e5212c7ac0758a1bfbf",
+  "gate": "66df71a4e94faf23cda9b9a78151a27586fa3b96a668277cbbd8ade8c20e0c83",
+  "reference": "08a5a8b3b48264764faf5d11a3ae2a244a2661878b9e10644cd9d91928aa5102",
+  "adapter": "2a2f7d6fcd21ca372439ee5dbab5fd25e78b7cbcee30840bc19c910831e71133",
+  "kit": "ec313f06cda808d46309f6c82ef26b20bf83874b939c9ded7776836cec1312af",
+  "veto": {
+    "moves": 271,
+    "roots": 10991,
+    "skips": 139,
+    "probes": 654,
+    "executed": 654,
+    "changes": 31,
+    "intervals": 27079,
+    "passes": [
+      {
+        "old_ns": 1793745159,
+        "old_ipc": 1837762230,
+        "old_nodes": 45355669,
+        "new_ns": 3006738,
+        "new_ipc": 45096250,
+        "new_nodes": 27733
+      },
+      {
+        "old_ns": 1641927684,
+        "old_ipc": 1678530640,
+        "old_nodes": 45355669,
+        "new_ns": 2284418,
+        "new_ipc": 37578463,
+        "new_nodes": 27733
+      }
+    ],
+    "metrics": {
+      "size": 81237,
+      "baseline_mse": 0.0,
+      "candidate_mse": 0.0,
+      "mse_ratio": null,
+      "cross_term": 0.0,
+      "update_energy": 0.0,
+      "delta_rms": 0.0,
+      "identity_error": 0.0,
+      "extra_cost_fraction_at_break_even": null,
+      "sign_reversed_mse": 0.0
+    }
+  },
+  "replica": {
+    "moves": 412,
+    "roots": 16753,
+    "skips": 195,
+    "probes": 1367,
+    "executed": 1367,
+    "changes": 46,
+    "intervals": 55680,
+    "passes": [
+      {
+        "old_ns": 3131842890,
+        "old_ipc": 3204571950,
+        "old_nodes": 89714031,
+        "new_ns": 4750684,
+        "new_ipc": 75856481,
+        "new_nodes": 57047
+      },
+      {
+        "old_ns": 3107952379,
+        "old_ipc": 3177463651,
+        "old_nodes": 89714031,
+        "new_ns": 4517959,
+        "new_ipc": 72819858,
+        "new_nodes": 57047
+      }
+    ],
+    "metrics": {
+      "size": 167040,
+      "baseline_mse": 0.0,
+      "candidate_mse": 0.0,
+      "mse_ratio": null,
+      "cross_term": 0.0,
+      "update_energy": 0.0,
+      "delta_rms": 0.0,
+      "identity_error": 0.0,
+      "extra_cost_fraction_at_break_even": null,
+      "sign_reversed_mse": 0.0
+    }
+  },
+  "k04": {
+    "moves": 505,
+    "roots": 19791,
+    "skips": 267,
+    "probes": 1139,
+    "executed": 1139,
+    "changes": 57,
+    "intervals": 45173,
+    "passes": [
+      {
+        "old_ns": 2397251572,
+        "old_ipc": 2457788032,
+        "old_nodes": 68638172,
+        "new_ns": 4230220,
+        "new_ipc": 63265959,
+        "new_nodes": 46312
+      },
+      {
+        "old_ns": 2499087835,
+        "old_ipc": 2568016979,
+        "old_nodes": 68638172,
+        "new_ns": 5141428,
+        "new_ipc": 71485945,
+        "new_nodes": 46312
+      }
+    ],
+    "metrics": {
+      "size": 135519,
+      "baseline_mse": 0.0,
+      "candidate_mse": 0.0,
+      "mse_ratio": null,
+      "cross_term": 0.0,
+      "update_energy": 0.0,
+      "delta_rms": 0.0,
+      "identity_error": 0.0,
+      "extra_cost_fraction_at_break_even": null,
+      "sign_reversed_mse": 0.0
+    }
+  },
+  "games": {
+    "hex5": {
+      "positions": 432,
+      "bounds": 6284,
+      "passes": 0,
+      "post": 18
+    },
+    "gravity_connect4": {
+      "positions": 391,
+      "bounds": 2666,
+      "passes": 0,
+      "post": 22
+    },
+    "othello6": {
+      "positions": 650,
+      "bounds": 3400,
+      "passes": 10,
+      "post": 49
+    },
+    "othello8": {
+      "positions": 1205,
+      "bounds": 10240,
+      "passes": 6,
+      "post": 95
+    },
+    "gomoku7": {
+      "positions": 574,
+      "bounds": 19510,
+      "passes": 0,
+      "post": 12
+    }
+  },
+  "max_child_rss_kib": 64044
+}
