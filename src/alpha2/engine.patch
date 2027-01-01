@@ -1,0 +1,111 @@
+--- a/src/mcts_server.rs
++++ b/src/mcts_server.rs
+@@ -6,0 +7,2 @@
++#[path = "alpha2/gq4.rs"]
++mod gq4;
+@@ -3188,0 +3191 @@
++    gq4: Option<serde_json::Value>,
+@@ -3227,0 +3231,6 @@
++    }
++    if let Some(meta) = gq4 {
++        if meta["skipped"] == true {
++            j["policy_source"] = serde_json::json!("gq4_interval_dominance");
++        }
++        j["gq4"] = meta;
+@@ -3335,0 +3345,10 @@
++        // Charge the root proof before resolving the request-scoped search budget.
++        let gate = if gq4::requested(obj) {
++            match gq4::Gate::new(lane, obj) {
++                Ok(g) if g.same_actions(legal.iter().map(|&a| state.move_to_idx(a))) => Some(g),
++                Ok(_) => return server_err_json("gq4_error", "engine and proof legal sets disagree"),
++                Err(e) => return server_err_json("gq4_error", e),
++            }
++        } else {
++            None
++        };
+@@ -3346,20 +3365,38 @@
+-        let out = match runtime.run_server_move(
+-            lane,
+-            &state,
+-            ply,
+-            timing.search_budget_us,
+-            ctrl_mode,
+-            hard_budget,
+-            seed,
+-            vclock,
+-            req_eval,
+-            eval_kind.as_deref(),
+-            work_deadline_mono_ns,
+-            // Only the typed move response preserves the development policy
+-            // source. The search alias and non-server paths keep their schema.
+-            obj.get("cmd").and_then(|v| v.as_str()) == Some("move")
+-                && std::env::var_os("QUARTZ_DEV_CERTIFIED_DEFENSE").as_deref()
+-                    == Some(std::ffi::OsStr::new("1")),
+-        ) {
+-            Ok(o) => o,
+-            Err((c, m)) => return server_err_json(c, &m),
++        let mut out = if let Some(a) = gate.as_ref().and_then(|g| g.skip) {
++            match runtime.proof_only_outcome(lane, a, req_eval, eval_kind.as_deref()) {
++                Ok(o) => o,
++                Err((c, m)) => return server_err_json(c, &m),
++            }
++        } else {
++            match runtime.run_server_move(
++                lane,
++                &state,
++                ply,
++                timing.search_budget_us,
++                ctrl_mode,
++                hard_budget,
++                seed,
++                vclock,
++                req_eval,
++                eval_kind.as_deref(),
++                work_deadline_mono_ns,
++                // Only the typed move response preserves the development policy
++                // source. The search alias and non-server paths keep their schema.
++                obj.get("cmd").and_then(|v| v.as_str()) == Some("move")
++                    && std::env::var_os("QUARTZ_DEV_CERTIFIED_DEFENSE").as_deref()
++                        == Some(std::ffi::OsStr::new("1")),
++            ) {
++                Ok(o) => o,
++                Err((c, m)) => return server_err_json(c, &m),
++            }
++        };
++        let gq4_meta = if let Some(gate) = gate {
++            match gate.choose(out.chosen_idx, &out.stats.visit_probs) {
++                Ok((action, meta)) => {
++                    out.chosen_idx = action;
++                    Some(meta)
++                }
++                Err(e) => return server_err_json("gq4_error", e),
++            }
++        } else {
++            None
+@@ -3396,0 +3434 @@
++            gq4_meta,
+@@ -3498,0 +3537,7 @@
++    if gq4::requested(obj) && (!gq4::supported(game)
++        || ctrl_opt != Some(ControllerMode166::QuartzProd)
++        || obj.get("cmd").and_then(|x| x.as_str()) != Some("move")
++        || obj.contains_key("diagnostic_legal_only"))
++    {
++        return server_err_json("gq4_error", "GQ4 requires a supported quartz_prod move");
++    }
+@@ -3777,0 +3823 @@
++                            None,
+@@ -4277,0 +4324,4 @@
++            "gq4_replay" => match gq4::replay(&parsed_obj) {
++                Ok(reply) => reply,
++                Err(e) => server_err_json("gq4_error", e),
++            },
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -3 +3 @@
+-version = "1.3.0"
++version = "1.3.0-alpha.2"
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -294 +294 @@
+-version = "1.3.0"
++version = "1.3.0-alpha.2"

@@ -1,0 +1,89 @@
+{
+  "benchmark": "47757d505117ae83ff321e8eecc0c725fffb5e95f7b7ec6b27c89859cf9d746e",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "engine": "f8efca056bea76f8680b093f3305b964a6a916e7779a3228e01a7dd0a3cabe44",
+  "games": {
+    "gomoku7": {
+      "changed": 17,
+      "intervals": 12524,
+      "pass_move": 0,
+      "positions": 342,
+      "probes": 393,
+      "skip": 206,
+      "terminal": 77
+    },
+    "gravity_connect4": {
+      "changed": 3,
+      "intervals": 2334,
+      "pass_move": 0,
+      "positions": 343,
+      "probes": 166,
+      "skip": 180,
+      "terminal": 66
+    },
+    "hex5": {
+      "changed": 11,
+      "intervals": 4334,
+      "pass_move": 0,
+      "positions": 296,
+      "probes": 471,
+      "skip": 118,
+      "terminal": 40
+    },
+    "othello6": {
+      "changed": 0,
+      "intervals": 2357,
+      "pass_move": 5,
+      "positions": 451,
+      "probes": 405,
+      "skip": 51,
+      "terminal": 14
+    },
+    "othello8": {
+      "changed": 0,
+      "intervals": 7198,
+      "pass_move": 6,
+      "positions": 845,
+      "probes": 798,
+      "skip": 53,
+      "terminal": 14
+    }
+  },
+  "invalid": [
+    "gq4_error",
+    "gq4_error",
+    "gq4_error",
+    "gq4_error",
+    "gq4_error",
+    "gq4_error",
+    "gq4_error",
+    "gq4_error",
+    "gq4_error",
+    "gq4_error",
+    "illegal_move_history",
+    "terminal_state",
+    "evaluator_not_loaded",
+    "gq4_error",
+    "invalid_moves_value",
+    "illegal_move_history",
+    "illegal_move_history",
+    "gq4_error",
+    "gq4_error",
+    "gq4_error"
+  ],
+  "oracle": "d46b52639f6ecc89b15cd12a8c7c4fe599c6c06ca5ede8a8d7bab4522a73b2b1",
+  "reference_adapter": "2a2f7d6fcd21ca372439ee5dbab5fd25e78b7cbcee30840bc19c910831e71133",
+  "reference_proof": "66df71a4e94faf23cda9b9a78151a27586fa3b96a668277cbbd8ade8c20e0c83",
+  "scope": "development_only",
+  "seed": 1502701,
+  "source": {
+    "BASE.sha256": "824ad0bdb9662883744b1dade1045a031fe8e9f2241ab3866f6677e26a48a278",
+    "build.sh": "51f4076ff403e46835c7b13f35cc748a085254818e80aee2439fb147b020c25e",
+    "checks.rs": "ffd7c5d231e152dfeec7843980fcb801f16094b5407008bbcc0a21e8b4451517",
+    "engine.patch": "8ed7e8d4d7d905230c1f19061ec8f233c86bb1481d4d3fdbe9dbc4dbaddcd70c",
+    "gq4.rs": "a1607a4a26cda0cbefca7dff5b885e4c1e8eaa225e568e3e6160941d492aa979",
+    "kernel.rs": "dceea8fa9fc216072812176066a2b54aca3a2caa4f1062c523fceb9dc96b6229",
+    "skipped.rs": "388636186b2c66ffbea6097e45bc392fb5895c53ed86309665f69e8eeddd9864"
+  }
+}
