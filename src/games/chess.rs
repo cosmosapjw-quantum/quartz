@@ -642,6 +642,40 @@ impl Chess {
             ChessMove::new(mv.from_sq(),to,0).to_uci()
         } else { mv.to_uci() }
     }
+    /// Typed session roots. Only a missing index selects the historical default.
+    /// The 960 lane also uses UCI960 for standard e-file KQkq snapshots.
+    pub(crate) fn session_root(
+        lane: &str,
+        options: &serde_json::Value,
+    ) -> Result<(Self, Option<u16>), &'static str> {
+        let o = options.as_object().ok_or("chess initial_options must be an object")?;
+        let use960 = lane == "chess960";
+        if let Some(raw) = o.get("fen") {
+            if o.contains_key("chess960_index") {
+                return Err("conflicting chess roots");
+            }
+            let fen = raw.as_str().ok_or("FEN must be text")?;
+            return Ok((Self::from_lane_fen(fen, use960)?, None));
+        }
+        if !use960 {
+            if o.contains_key("chess960_index") {
+                return Err("chess960_index requires the chess960 lane");
+            }
+            return Ok((Self::standard(), None));
+        }
+        let index = match o.get("chess960_index") {
+            None => 137,
+            Some(value) => value.as_u64().filter(|&v| v < 960).ok_or("bad chess960 index")? as u16,
+        };
+        Ok((Self::from_960(index), Some(index)))
+    }
+
+    pub(crate) fn from_lane_fen(fen: &str, use960: bool) -> Result<Self, &'static str> {
+        let mut state = Self::from_fen(fen)?;
+        state.is_960 |= use960;
+        Ok(state)
+    }
+
     pub fn standard() -> Self {
         Self::from_fen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1").unwrap()
     }
@@ -848,6 +882,19 @@ impl Chess {
         {
             return Err("FEN: invalid kings, pawns or piece counts");
         }
+        // Each extra major/minor needs a different missing pawn. The two
+        // original bishops started on opposite colours, also in Chess960.
+        for base in [0, 6] {
+            let bishops = chess.bb[base + 2];
+            let promotions = chess.bb[base + 1].count_ones().saturating_sub(2)
+                + (bishops & LIGHT_SQUARES).count_ones().saturating_sub(1)
+                + (bishops & DARK_SQUARES).count_ones().saturating_sub(1)
+                + chess.bb[base + 3].count_ones().saturating_sub(2)
+                + chess.bb[base + 4].count_ones().saturating_sub(1);
+            if promotions + chess.bb[base].count_ones() > 8 {
+                return Err("FEN: impossible promotion budget");
+            }
+        }
         // Side to move
         chess.side = if parts[1] == "b" { BLACK } else { WHITE };
 
@@ -954,9 +1001,21 @@ impl Chess {
             if chess.bb[pawn] & bit(dest) == 0 || chess.all_occ() & (bit(ep) | bit(start)) != 0 {
                 return Err("FEN: inconsistent en passant state");
             }
+            // The EP field fixes the previous move exactly. Undo that double
+            // push and check that the waiting king was not already in check.
+            let mut before = chess.bb;
+            let mut occ = chess.occ;
+            before[pawn] ^= bit(start) | bit(dest);
+            occ[1 - chess.side as usize] ^= bit(start) | bit(dest);
+            if is_attacked_on_state(&before, occ, chess.king_sq(chess.side), 1 - chess.side) {
+                return Err("FEN: impossible en passant predecessor");
+            }
             chess.ep_sq = ep;
         }
 
+        if parts[4..].iter().any(|v| !v.bytes().all(|b| b.is_ascii_digit())) {
+            return Err("FEN: counters must contain only decimal digits");
+        }
         if let Some(h) = parts.get(4) {
             chess.half = h.parse().map_err(|_| "FEN: bad halfmove")?;
             if chess.ep_sq < 64 && chess.half != 0 {
@@ -1142,6 +1201,23 @@ impl Chess {
         false
     }
 
+    /// FIDE 9.2 requires the *entitled rook*, not just the wing. Preserve
+    /// existing orthodox hashes and ignore rook files once their right expires.
+    #[inline]
+    fn castling_hash(&self) -> u64 {
+        let h = CZOB.castle[self.castling as usize];
+        if self.castling == 0 || self.rook_files == [7, 0, 7, 0] {
+            return h;
+        }
+        let mut delta = 0u64;
+        for (i, default) in [7, 0, 7, 0].into_iter().enumerate() {
+            if self.castling & (1 << i) != 0 {
+                delta |= u64::from(self.rook_files[i] ^ default) << (3 * i);
+            }
+        }
+        if delta == 0 { h } else { h ^ tt_mix64(0x960c_a571_0000_0000 | delta) }
+    }
+
     fn compute_hash(&self) -> u64 {
         {
             let z = &*CZOB;
@@ -1154,7 +1230,7 @@ impl Chess {
             if self.side == BLACK {
                 h ^= z.side;
             }
-            h ^= z.castle[self.castling as usize];
+            h ^= self.castling_hash();
             if self.ep_sq < 64 && self.has_legal_ep_capture() {
                 h ^= z.ep[file_of(self.ep_sq) as usize];
             }
@@ -1498,7 +1574,7 @@ impl Chess {
             if self.ep_sq < 64 && self.has_legal_ep_capture() {
                 next.hash ^= z.ep[file_of(self.ep_sq) as usize];
             }
-            next.hash ^= z.castle[next.castling as usize];
+            next.hash ^= next.castling_hash();
         }
 
         // Move the piece
@@ -1633,7 +1709,7 @@ impl Chess {
         {
             let z = &*CZOB;
             next.hash ^= z.side;
-            next.hash ^= z.castle[next.castling as usize];
+            next.hash ^= next.castling_hash();
             if next.ep_sq < 64 && next.has_legal_ep_capture() {
                 next.hash ^= z.ep[file_of(next.ep_sq) as usize];
             }
@@ -1654,9 +1730,13 @@ impl Chess {
 
     // ── Terminal conditions ──
 
-    #[cfg(test)]
+    /// FIDE 9.3 includes an intended reversible move at halfmove 99.
+    /// Report eligibility separately from automatic game termination.
     pub fn is_fifty_move_claimable(&self) -> bool {
-        self.half >= 100
+        self.half >= 99 && !self.is_terminal() && (self.half >= 100
+            || self.generate_legal_moves().iter().any(|m| {
+                !m.is_capture() && self.piece_at(m.from_sq(), self.side) % 6 != WP
+            }))
     }
 
     fn repetition_count(&self) -> u32 {
@@ -1667,9 +1747,19 @@ impl Chess {
         self.history.iter().filter(|&&h| h == current).count() as u32
     }
 
-    #[cfg(test)]
+    /// FIDE 9.2 includes a declared legal move producing the third occurrence.
     pub fn is_threefold_claimable(&self) -> bool {
-        self.repetition_count() >= 3
+        if self.history.len() < 3 || self.is_terminal() {
+            return false;
+        }
+        if self.repetition_count() >= 3 {
+            return true;
+        }
+        // No intended move can repeat a position that did not recur yet.
+        self.history.iter().enumerate().any(|(i, h)| self.history[..i].contains(h))
+            && self.generate_legal_moves().iter().any(|m| {
+                self.apply_move_unchecked(*m).repetition_count() >= 3
+            })
     }
 
     fn is_fivefold(&self) -> bool {
@@ -3037,6 +3127,63 @@ mod tests {
         let d = play(&c, "e4g2");
         assert!(d.in_check());
         assert!(d.legal_moves().iter().all(|m| m.from_sq() == 60));
+    }
+
+    #[test]
+    fn a7_960_repetition_right_identifies_the_rook() {
+        let a = Chess::from_fen("k7/8/8/8/8/8/8/4KR1R w F - 0 1").unwrap();
+        let b = Chess::from_fen("k7/8/8/8/8/8/8/4KR1R w H - 0 1").unwrap();
+        assert!(a.legal_moves().iter().any(|m| m.is_castle()));
+        assert!(!b.legal_moves().iter().any(|m| m.is_castle()));
+        assert_ne!(a.hash(), b.hash());
+        // Once the rights are lost, inactive rook-file metadata must disappear.
+        let x = play(&a, "e1e2");
+        let y = play(&b, "e1e2");
+        assert_eq!(x.hash(), y.hash());
+        for c in [&a, &b, &x, &y] {
+            for mv in c.legal_moves() {
+                let next = c.apply_move(mv);
+                assert_eq!(next.hash(), next.compute_hash(), "{}", next.to_fen());
+            }
+        }
+    }
+
+    #[test]
+    fn a7_rejects_impossible_promotion_and_ep_predecessor() {
+        for fen in [
+            "k7/8/8/8/8/8/PPPPPPPP/2Q1KQ2 w - - 0 1",
+            "k7/8/8/8/8/8/PPPPPPPP/2B1K1B1 w - - 0 1",
+            "k3r3/8/8/3p4/8/8/8/4K3 w - d6 0 1",
+            "4k3/8/8/8/8/8/8/4K2R w - - +0 1",
+        ] {
+            assert!(Chess::from_fen(fen).is_err(), "accepted {fen}");
+        }
+        // d7-d5 itself opens a bishop check on the white king.
+        assert!(Chess::from_fen("k1b5/8/8/3p1K2/8/8/8/8 w - d6 0 1").is_ok());
+    }
+
+    #[test]
+    fn a7_draw_claims_by_declared_move_are_not_automatic() {
+        let fifty = Chess::from_fen("4k3/8/8/8/8/8/8/R3K3 w - - 99 50").unwrap();
+        assert!(fifty.is_fifty_move_claimable() && !fifty.is_terminal());
+        let mut rep = Chess::standard();
+        for u in ["g1f3", "g8f6", "f3g1", "f6g8", "g1f3", "g8f6", "f3g1"] {
+            rep = play(&rep, u);
+        }
+        assert!(rep.is_threefold_claimable() && !rep.is_terminal());
+        let mate = Chess::from_fen("7k/6Q1/5K2/8/8/8/8/8 b - - 100 51").unwrap();
+        assert!(mate.is_terminal() && !mate.is_fifty_move_claimable());
+    }
+
+    #[test]
+    fn a7_perft_en_passant_castles_promotions() {
+        for (fen, depth, expect) in [
+            ("8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1", 5, 674_624),
+            ("r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1", 4, 422_333),
+            ("rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ - 1 8", 4, 2_103_487),
+        ] {
+            assert_eq!(Chess::from_fen(fen).unwrap().perft(depth), expect, "{fen}");
+        }
     }
 
     #[test]

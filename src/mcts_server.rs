@@ -2314,8 +2314,20 @@ fn validate_chess_fields(root: &serde_json::Map<String, serde_json::Value>) -> R
     Ok(())
 }
 
+fn validate_chess_replacements(updates: &[serde_json::Value]) -> Result<(), &'static str> {
+    for update in updates {
+        if let Some(replace) = update.get("replace") {
+            validate_chess_fields(replace.as_object().ok_or("expected replacement object")?)?;
+        }
+    }
+    Ok(())
+}
+
 fn validate_chess_request(root: &serde_json::Map<String, serde_json::Value>) -> Result<(), &'static str> {
     validate_chess_fields(root)?;
+    if let Some(updates) = root.get("updates") {
+        validate_chess_replacements(updates.as_array().ok_or("expected updates array")?)?;
+    }
     for key in ["jobs", "sessions"] {
         if let Some(items) = root.get(key).and_then(|v| v.as_array()) {
             for item in items {
@@ -2357,7 +2369,7 @@ fn chess_state_from_json(root: &serde_json::Value, default_960: bool) -> Chess {
         }
     };
     let mut state = if let Some(fen) = root.get("fen").and_then(|v| v.as_str()) {
-        Chess::from_fen(fen).unwrap_or_else(|_| fallback())
+        Chess::from_lane_fen(fen, default_960).unwrap_or_else(|_| fallback())
     } else {
         fallback()
     };
@@ -2562,6 +2574,9 @@ fn search_gomoku15(line: &str, variant: GomokuVariant, iters: u32) -> String {
 
 fn search_chess(line: &str, default_960: bool, iters: u32) -> String {
     let state = chess_state_from_request(line, default_960);
+    if state.is_terminal() {
+        return serde_json::json!({"move":null,"move_str":"0000","terminal":true,"iters":0}).to_string();
+    }
     let overrides = parse_search_overrides(line);
     let profile = parse_search_profile(line);
     let config = apply_search_profile(
@@ -2574,7 +2589,7 @@ fn search_chess(line: &str, default_960: bool, iters: u32) -> String {
         return format!(
             "{{\"move\":{},\"move_str\":\"{}\",\"hbar_eff\":0.0000,\"p_flip\":0.0000,\"iters\":0}}",
             best.0,
-            best.to_uci()
+            state.state151_wire_move(best)
         );
     }
     let eval: Arc<ShortRollout> = Arc::new(ShortRollout::new(12));
@@ -2595,7 +2610,7 @@ fn search_chess(line: &str, default_960: bool, iters: u32) -> String {
     format!(
         "{{\"move\":{},\"move_str\":\"{}\",\"hbar_eff\":{:.4},\"p_flip\":{:.4},\"iters\":{}}}",
         best.0,
-        best.to_uci(),
+        engine.root_state().state151_wire_move(best),
         hbar_eff,
         p_flip,
         it
@@ -3843,7 +3858,7 @@ fn handle_move_request_origin174(
                 let Some(fen) = fen_val.as_str() else {
                     return server_err_json("invalid_fen", "'fen' must be a string");
                 };
-                match Chess::from_fen(fen) {
+                match Chess::from_lane_fen(fen, default_960) {
                     Ok(c) => c,
                     Err(e) => return server_err_json("invalid_fen", &format!("invalid FEN: {}", e)),
                 }
@@ -6680,7 +6695,7 @@ fn enrich_chess_result(state: &Chess, result: &mut serde_json::Value) {
         .unwrap_or_else(|| state.clone());
     obj.insert(
         "best_move_uci".to_string(),
-        serde_json::json!(best_move.map(|mv| mv.to_uci()).unwrap_or_default()),
+        serde_json::json!(best_move.map(|mv| state.state151_wire_move(mv)).unwrap_or_default()),
     );
     obj.insert(
         "result_fen".to_string(),
@@ -6785,6 +6800,7 @@ fn apply_updates_chess(
     session: &mut ChessSession,
     updates: &[serde_json::Value],
 ) -> Result<(), String> {
+    validate_chess_replacements(updates)?;
     for (slot, update) in updates.iter().enumerate() {
         if let Some(replace) = update.get("replace") {
             session
@@ -6934,6 +6950,7 @@ fn apply_updates_engine_chess(
     session: &mut EngineChessSession,
     updates: &[serde_json::Value],
 ) -> Result<(), String> {
+    validate_chess_replacements(updates)?;
     for (slot, update) in updates.iter().enumerate() {
         if let Some(replace) = update.get("replace") {
             let Some(engine) = session.inner.engines.get(slot).and_then(|v| v.as_ref()) else {
@@ -7754,7 +7771,7 @@ fn handle_search_nn_multi(line: &str) -> SearchCommandReply {
                     let qcfg = qcfg.clone();
                     handles.push(scope.spawn(move || {
                         let state = if let Some(fen) = job.get("fen").and_then(|v| v.as_str()) {
-                            let mut parsed = Chess::from_fen(fen).unwrap_or_else(|_| {
+                            let mut parsed = Chess::from_lane_fen(fen, game == "chess960").unwrap_or_else(|_| {
                                 chess_state_from_request(line, game == "chess960")
                             });
                             apply_chess_history_from_json(&mut parsed, &job);
@@ -9832,6 +9849,18 @@ mod tests {
         // FEN plus repetition hashes. Distinct encoder inputs need distinct keys.
         assert_ne!(parsed.encode_planes(), state.encode_planes());
         assert_ne!(parsed.tt_hash(), state.tt_hash());
+    }
+
+    #[test]
+    fn a7_960_best_move_is_round_trippable_and_invalid_replacements_fail() {
+        let root = Chess::from_fen("4k3/8/8/8/8/8/8/6KR w H - 0 1").unwrap();
+        let castle = find_chess_move_by_uci(&root, "g1h1").unwrap();
+        let mut r = serde_json::json!({"best_move":root.move_to_idx(castle)});
+        enrich_chess_result(&root, &mut r);
+        assert_eq!(r["best_move_uci"], "g1h1");
+        assert_eq!(r["result_fen"], "4k3/8/8/8/8/8/8/5RK1 b - - 1 1");
+        let v = serde_json::json!({"updates":[{"replace":{"fen":"bad"}}]});
+        assert!(validate_chess_request(v.as_object().unwrap()).is_err());
     }
 
     #[test]

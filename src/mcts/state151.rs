@@ -62,7 +62,7 @@ impl<G:GameState> Session<G> where usize:From<G::Move> {
         let moves=self.state.legal_moves();
         let found:Vec<_>=moves.into_iter().filter(|&m|{
             if let Some(id)=token.as_u64(){return usize::from(m) as u64==id;}
-            if let Some(text)=token.as_str(){return format!("{m:?}")==text;}
+            if let Some(text)=token.as_str(){return (self.wire)(&self.state,m)==text;}
             let Some(obj)=token.as_object() else{return false};
             if !["move_id","policy_idx","display","wire"].iter().any(|k|obj.contains_key(*k)){return false;}
             obj.get("move_id").map_or(true,|v|v.as_u64()==Some(usize::from(m) as u64))
@@ -274,14 +274,13 @@ fn new_session(v:&Value)->Result<Box<dyn StateApi>,String>{
       "gravity_connect4"=>{cfg["geometry"]=json!([7,6]);boxed(lane,Gravity::initial(),cfg,v,plain_meta,plain_wire)},
       "hex5"=>{cfg["size"]=json!(5);cfg["swap"]=json!(false);boxed(lane,Hex::initial(),cfg,v,plain_meta,plain_wire)},
       "chess"|"chess960"=>{
-        let index=initial.get("chess960_index").and_then(Value::as_u64).unwrap_or(137);
-        if index>959{return Err("chess960_index exceeds959".into());}
-        let state=if let Some(fen)=initial.get("fen").and_then(Value::as_str){
+        let (state,index)=Chess::session_root(lane,&initial).map_err(str::to_owned)?;
+        if initial.get("fen").is_some(){
             cfg["origin"]=json!("explicit_FEN_snapshot_history_starts_here");
-            Chess::from_fen(fen).map_err(str::to_owned)?
-        } else if lane=="chess960"{Chess::from_960(index as u16)}else{Chess::standard()};
-        cfg["chess960_index"]=if lane=="chess960"{json!(index)}else{Value::Null};
-        boxed(lane,state,cfg,v,|s|json!({"fen":s.to_fen(),"history_hashes":s.history_hashes(),"scoring":"native_chess_terminal"}),
+        }
+        cfg["chess960_index"]=json!(index);
+        boxed(lane,state,cfg,v,|s|json!({"fen":s.to_fen(),"history_hashes":s.history_hashes(),"scoring":"native_chess_terminal",
+            "can_claim_threefold":s.is_threefold_claimable(),"can_claim_fifty":s.is_fifty_move_claimable()}),
             |s,m|s.state151_wire_move(m))
       },
       n if n.starts_with("go") && !n.starts_with("gomoku")=>{
@@ -366,6 +365,19 @@ mod tests {
         if let Some(c)=super::super::meta::tactical_certificate(&s,true){
             assert!(!(c.mv==81 && matches!(c.kind,CertKind::Win|CertKind::Win3|CertKind::Block)));
         }
+    }
+    #[test]
+    fn a7_session_snapshot_never_defaults_on_bad_options() {
+        let mut server = Server::new();
+        let fen = "4k3/8/8/8/8/8/8/4K2R w K - 0 1";
+        for opts in [json!(null), json!({"fen":37}), json!({"chess960_index":-1}),
+                     json!({"chess960_index":0,"fen":fen}), json!({"chess960_index":"1"})] {
+            assert!(server.request(&json!({"cmd":"open","lane":"chess960","initial_options":opts})).is_err());
+        }
+        let r = server.request(&json!({"cmd":"open","lane":"chess960",
+            "initial_options":{"fen":fen},"history":["e1h1"]})).unwrap();
+        assert_eq!(r["metadata"]["fen"], "4k3/8/8/8/8/8/8/5RK1 b - - 1 1");
+        assert!(r["config"]["chess960_index"].is_null());
     }
     #[test]
     fn typed_chess960_alias_survives() {
