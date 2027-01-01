@@ -1,0 +1,103 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "source": "a41ec0d7347d79b5810b1fe084323afef4a2f6315cd1001e712d326f3f98fe4e",
+  "device": "NVIDIA GeForce RTX 3070 Ti",
+  "protocol": "76fb619da295b03b0fe26535e7645fa52696b817c4a5127eb2b48ef3e36b56e2",
+  "folds": {
+    "gomoku7": {
+      "seed": 4107001,
+      "steps": 28,
+      "train": [
+        "othello6",
+        "othello8",
+        "gravity_connect4",
+        "hex5"
+      ],
+      "test": [
+        "gomoku7"
+      ],
+      "n": 603,
+      "changes": 42,
+      "delta": -0.001946869553102407,
+      "avg": -0.004975124378109453,
+      "params": 3193,
+      "checkpoint": "840153502e31eb1530f8aeb4a8f956270aaa2ec295a2e8a1177ac6386d2e997e",
+      "nonzero": 3,
+      "feedback_yes": 199,
+      "bank": "04e137d05cb94a352f34e4b49af98250f08a7f059e19de524138c6869bef4966",
+      "reload_max": 1.1102230246251565e-16
+    },
+    "gravity_connect4": {
+      "seed": 4107001,
+      "steps": 28,
+      "train": [
+        "othello6",
+        "othello8",
+        "hex5",
+        "gomoku7"
+      ],
+      "test": [
+        "gravity_connect4"
+      ],
+      "n": 675,
+      "changes": 70,
+      "delta": -0.009017439610652251,
+      "avg": -0.0044444444444444444,
+      "params": 3193,
+      "checkpoint": "86e66e71b0725df19d233f1b5bfa4369a1edcb0494d481154ed0906e449a1ac1",
+      "nonzero": 3,
+      "feedback_yes": 250,
+      "bank": "c549dd6cb40ee41b4e150589f757e00461a9c8e1e551866e88c3fa5960c9db3e",
+      "reload_max": 1.249000902703301e-16
+    },
+    "hex5": {
+      "seed": 4107001,
+      "steps": 28,
+      "train": [
+        "othello6",
+        "othello8",
+        "gravity_connect4",
+        "gomoku7"
+      ],
+      "test": [
+        "hex5"
+      ],
+      "n": 636,
+      "changes": 60,
+      "delta": -0.003445591222419095,
+      "avg": -0.0047169811320754715,
+      "params": 3193,
+      "checkpoint": "826ac1a52705be5d8674b66e026b9fca240cf6ffb11a1898106d38329aaca53f",
+      "nonzero": 3,
+      "feedback_yes": 208,
+      "bank": "1c562fea3afec8f74ea5f8c9c4c417012c9adc058ce7a210f4f05ad417b5a4ea",
+      "reload_max": 1.1102230246251565e-16
+    },
+    "othello": {
+      "seed": 4107001,
+      "steps": 28,
+      "train": [
+        "gravity_connect4",
+        "hex5",
+        "gomoku7"
+      ],
+      "test": [
+        "othello6",
+        "othello8"
+      ],
+      "n": 381,
+      "changes": 59,
+      "delta": -0.011141633462191942,
+      "avg": 0.0,
+      "params": 3193,
+      "checkpoint": "de4ce39420b0d8bdf6888ba5c0a1b70dfd80351e89ef9197313af07f9b339139",
+      "nonzero": 0,
+      "feedback_yes": 168,
+      "bank": "bf09bb2e2485627e80f36a4d2f3b467a9186855e7e337d5a40e79066244b7aa5",
+      "reload_max": 5.551115123125783e-17
+    }
+  },
+  "peak_mib": 24.0
+}
