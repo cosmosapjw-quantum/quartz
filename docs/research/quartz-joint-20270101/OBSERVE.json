@@ -1,0 +1,2765 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "protocol": "1f627acea3a59f4a63aaa4e2d53f6f55d09a5ec23898de1bfaa275171ac161a5",
+  "source": "1a1803897ed42f5173daa449150e2780d2d80cd52e3584c1c75dacb65e7461ad",
+  "inputs": {
+    "SIGN": "16572d233d71d22a885a5a6b020e377f59423cb8bcee9f033e755f4ae9ea0163",
+    "CPU_ROOTS": "7a545b79ee40ebeb8d43936d27b0f549eb494ff133a6e0cb029ba4e8a4a66e7f",
+    "CPU_FOLLOW": "f938464cdc9271acce17c5fd5fdc76eea9fff5b9a4203a7a8be963f07b8c0002",
+    "CPU_SCORE": "cc3bdf9eed56b56e5c2f940a7ace57db70dc0c970cdcc672fa2917b477942182",
+    "COST_MID": "9941a03a11131a2f18fdfac900536c064b7db4cae7e36d00c4038ef95aaaebef",
+    "PANEL": "9b5fc7f5dc853a9b3db61c7bbf599d74347b8b7b5aa16028fd038b0ee5a7783e"
+  },
+  "numpy": "2.4.4",
+  "seed": 560005,
+  "coverage": {
+    "Gen2-174": {
+      "othello6": {
+        "certified": {
+          "n": 0,
+          "plus": 0,
+          "minus": 0,
+          "sum": 0
+        },
+        "residual": {
+          "n": 96,
+          "plus": 2,
+          "minus": 2,
+          "sum": -0.5
+        }
+      },
+      "othello8": {
+        "certified": {
+          "n": 0,
+          "plus": 0,
+          "minus": 0,
+          "sum": 0
+        },
+        "residual": {
+          "n": 92,
+          "plus": 3,
+          "minus": 3,
+          "sum": 0.0
+        }
+      },
+      "gravity_connect4": {
+        "certified": {
+          "n": 29,
+          "plus": 1,
+          "minus": 0,
+          "sum": 1.0
+        },
+        "residual": {
+          "n": 29,
+          "plus": 2,
+          "minus": 3,
+          "sum": -1.0
+        }
+      },
+      "hex5": {
+        "certified": {
+          "n": 14,
+          "plus": 0,
+          "minus": 0,
+          "sum": 0.0
+        },
+        "residual": {
+          "n": 8,
+          "plus": 0,
+          "minus": 0,
+          "sum": 0.0
+        }
+      },
+      "gomoku7": {
+        "certified": {
+          "n": 9,
+          "plus": 1,
+          "minus": 0,
+          "sum": 1.0
+        },
+        "residual": {
+          "n": 1,
+          "plus": 0,
+          "minus": 0,
+          "sum": 0.0
+        }
+      }
+    },
+    "Combo171": {
+      "othello6": {
+        "certified": {
+          "n": 0,
+          "plus": 0,
+          "minus": 0,
+          "sum": 0
+        },
+        "residual": {
+          "n": 95,
+          "plus": 9,
+          "minus": 3,
+          "sum": 5.5
+        }
+      },
+      "othello8": {
+        "certified": {
+          "n": 0,
+          "plus": 0,
+          "minus": 0,
+          "sum": 0
+        },
+        "residual": {
+          "n": 80,
+          "plus": 4,
+          "minus": 5,
+          "sum": -2.0
+        }
+      },
+      "gravity_connect4": {
+        "certified": {
+          "n": 29,
+          "plus": 0,
+          "minus": 0,
+          "sum": 0.0
+        },
+        "residual": {
+          "n": 29,
+          "plus": 2,
+          "minus": 1,
+          "sum": 0.5
+        }
+      },
+      "hex5": {
+        "certified": {
+          "n": 10,
+          "plus": 0,
+          "minus": 0,
+          "sum": 0.0
+        },
+        "residual": {
+          "n": 13,
+          "plus": 0,
+          "minus": 0,
+          "sum": 0.0
+        }
+      },
+      "gomoku7": {
+        "certified": {
+          "n": 6,
+          "plus": 0,
+          "minus": 0,
+          "sum": 0.0
+        },
+        "residual": {
+          "n": 0,
+          "plus": 0,
+          "minus": 0,
+          "sum": 0
+        }
+      }
+    }
+  },
+  "results": {
+    "base": {
+      "folds": {
+        "gomoku7": {
+          "train": [
+            "othello6",
+            "othello8",
+            "gravity_connect4",
+            "hex5"
+          ],
+          "selected_nonzero": 6,
+          "support": {
+            "pairs": 134,
+            "plus": 6,
+            "minus": 10,
+            "nonzero": 16,
+            "expected_observed": 8.0,
+            "zero_probability": "1/65536",
+            "variance_sum": 12.25
+          },
+          "fits": {
+            "u": {
+              "beta": [
+                0.015802684311338012,
+                0.0,
+                0.0
+              ],
+              "rank": 1,
+              "singular": [
+                4.947011363308527,
+                0.0,
+                0.0
+              ],
+              "n": 134,
+              "nonzero": 6,
+              "mse": 0.11189469032702448
+            },
+            "fixed": {
+              "beta": [
+                0.018188041061558937,
+                -0.006701989586808479,
+                0.0
+              ],
+              "rank": 2,
+              "singular": [
+                5.256141005258028,
+                0.64687821267751,
+                0.0
+              ],
+              "n": 134,
+              "nonzero": 6,
+              "mse": 0.11189453198509013
+            },
+            "likelihood": {
+              "beta": [
+                -0.0011516212874582603,
+                -0.04831643818278705,
+                -0.5676142934314812
+              ],
+              "rank": 3,
+              "singular": [
+                5.264742696803507,
+                0.6491552276243125,
+                0.47334500009710784
+              ],
+              "n": 134,
+              "nonzero": 6,
+              "mse": 0.11135024269058251
+            },
+            "reentry": {
+              "beta": [
+                0.0089453929434581,
+                -0.04264675988122178,
+                -0.74467133468735
+              ],
+              "rank": 3,
+              "singular": [
+                5.258222916898504,
+                0.6475653028539018,
+                0.2918737428239899
+              ],
+              "n": 134,
+              "nonzero": 6,
+              "mse": 0.11154095776254018
+            }
+          }
+        },
+        "gravity_connect4": {
+          "train": [
+            "othello6",
+            "othello8",
+            "hex5",
+            "gomoku7"
+          ],
+          "selected_nonzero": 3,
+          "support": {
+            "pairs": 110,
+            "plus": 2,
+            "minus": 9,
+            "nonzero": 11,
+            "expected_observed": 5.5,
+            "zero_probability": "1/2048",
+            "variance_sum": 8.75
+          },
+          "fits": {
+            "u": {
+              "beta": [
+                -0.02083448758382191,
+                0.0,
+                0.0
+              ],
+              "rank": 1,
+              "singular": [
+                4.666913164051819,
+                0.0,
+                0.0
+              ],
+              "n": 110,
+              "nonzero": 3,
+              "mse": 0.08173223448565492
+            },
+            "fixed": {
+              "beta": [
+                0.3241438716000601,
+                -0.9712834892471836,
+                0.0
+              ],
+              "rank": 2,
+              "singular": [
+                4.9569944814863725,
+                0.5867663507002895,
+                0.0
+              ],
+              "n": 110,
+              "nonzero": 3,
+              "mse": 0.07840098500498165
+            },
+            "likelihood": {
+              "beta": [
+                0.3251300503822128,
+                -0.9701950662070007,
+                0.020574916187011766
+              ],
+              "rank": 3,
+              "singular": [
+                4.966916875452316,
+                0.5875573088853583,
+                0.4491621936386783
+              ],
+              "n": 110,
+              "nonzero": 3,
+              "mse": 0.07840020338288065
+            },
+            "reentry": {
+              "beta": [
+                0.32314322826362274,
+                -0.9726804628930271,
+                -0.04536172898681898
+              ],
+              "rank": 3,
+              "singular": [
+                4.959414690704243,
+                0.5869405864765882,
+                0.2777146729753529
+              ],
+              "n": 110,
+              "nonzero": 3,
+              "mse": 0.07839954001103958
+            }
+          }
+        },
+        "hex5": {
+          "train": [
+            "othello6",
+            "othello8",
+            "gravity_connect4",
+            "gomoku7"
+          ],
+          "selected_nonzero": 6,
+          "support": {
+            "pairs": 128,
+            "plus": 6,
+            "minus": 11,
+            "nonzero": 17,
+            "expected_observed": 8.5,
+            "zero_probability": "1/131072",
+            "variance_sum": 13.25
+          },
+          "fits": {
+            "u": {
+              "beta": [
+                0.016314517674179803,
+                0.0,
+                0.0
+              ],
+              "rank": 1,
+              "singular": [
+                4.868791992382373,
+                0.0,
+                0.0
+              ],
+              "n": 128,
+              "nonzero": 6,
+              "mse": 0.11713820748817343
+            },
+            "fixed": {
+              "beta": [
+                0.01858228436808369,
+                -0.0063773449066525795,
+                0.0
+              ],
+              "rank": 2,
+              "singular": [
+                5.172721070939434,
+                0.6500714410022774,
+                0.0
+              ],
+              "n": 128,
+              "nonzero": 6,
+              "mse": 0.1171380559270921
+            },
+            "likelihood": {
+              "beta": [
+                -0.0022499162803784794,
+                -0.047809317381225305,
+                -0.5728876071749402
+              ],
+              "rank": 3,
+              "singular": [
+                5.181734309064531,
+                0.6521663411166749,
+                0.4698690163074717
+              ],
+              "n": 128,
+              "nonzero": 6,
+              "mse": 0.11656632820608825
+            },
+            "reentry": {
+              "beta": [
+                0.00840837067984848,
+                -0.041742659432837184,
+                -0.748241782193143
+              ],
+              "rank": 3,
+              "singular": [
+                5.174883936686871,
+                0.6507142747665225,
+                0.2904506378886728
+              ],
+              "n": 128,
+              "nonzero": 6,
+              "mse": 0.11676802313594548
+            }
+          }
+        },
+        "othello": {
+          "train": [
+            "gravity_connect4",
+            "hex5",
+            "gomoku7"
+          ],
+          "selected_nonzero": 3,
+          "support": {
+            "pairs": 45,
+            "plus": 4,
+            "minus": 3,
+            "nonzero": 7,
+            "expected_observed": 3.5,
+            "zero_probability": "1/128",
+            "variance_sum": 5.5
+          },
+          "fits": {
+            "u": {
+              "beta": [
+                0.13884274115285294,
+                0.0,
+                0.0
+              ],
+              "rank": 1,
+              "singular": [
+                2.4604301938760025,
+                0.0,
+                0.0
+              ],
+              "n": 45,
+              "nonzero": 3,
+              "mse": 0.1307400143404391
+            },
+            "fixed": {
+              "beta": [
+                -1.1245225269335677,
+                3.740352067413105,
+                0.0
+              ],
+              "rank": 2,
+              "singular": [
+                2.5990694394232507,
+                0.305299662753692,
+                0.0
+              ],
+              "n": 45,
+              "nonzero": 3,
+              "mse": 0.0984045746604856
+            },
+            "likelihood": {
+              "beta": [
+                -0.758602313641371,
+                2.532709996942598,
+                -9.725199620965945
+              ],
+              "rank": 3,
+              "singular": [
+                2.5990982632459656,
+                0.3083636085873685,
+                0.12458864147693835
+              ],
+              "n": 45,
+              "nonzero": 3,
+              "mse": 0.0651214066031603
+            },
+            "reentry": {
+              "beta": [
+                -0.8247057977787228,
+                2.7978810023332863,
+                -9.41581863308413
+              ],
+              "rank": 3,
+              "singular": [
+                2.5990766873164852,
+                0.3070940375329535,
+                0.07762861661306043
+              ],
+              "n": 45,
+              "nonzero": 3,
+              "mse": 0.08639189514223546
+            }
+          }
+        }
+      },
+      "models": {
+        "Gen2-174": {
+          "forward": {
+            "all": {
+              "pairs": 139,
+              "plus": 6,
+              "minus": 11,
+              "nonzero": 17,
+              "expected_observed": 8.5,
+              "zero_probability": "1/131072",
+              "variance_sum": 13.25,
+              "calls": 357,
+              "rows": 2628,
+              "slots": 3415,
+              "visits": 28912,
+              "fair": 151.25,
+              "best": 158.5,
+              "arms": {
+                "u": {
+                  "score": 149.5,
+                  "gain": -1.75,
+                  "errors": 11,
+                  "vs_u": 0
+                },
+                "mid_u": {
+                  "score": 149.5,
+                  "gain": -1.75,
+                  "errors": 11,
+                  "vs_u": 29
+                },
+                "old_selected_u": {
+                  "score": 149.5,
+                  "gain": -1.75,
+                  "errors": 11,
+                  "vs_u": 0
+                },
+                "old_both_u": {
+                  "score": 149.5,
+                  "gain": -1.75,
+                  "errors": 11,
+                  "vs_u": 0
+                },
+                "fixed": {
+                  "score": 149.5,
+                  "gain": -1.75,
+                  "errors": 11,
+                  "vs_u": 1
+                },
+                "mid_fixed": {
+                  "score": 149.0,
+                  "gain": -2.25,
+                  "errors": 11,
+                  "vs_u": 53
+                },
+                "old_selected_fixed": {
+                  "score": 149.5,
+                  "gain": -1.75,
+                  "errors": 11,
+                  "vs_u": 0
+                },
+                "old_both_fixed": {
+                  "score": 149.5,
+                  "gain": -1.75,
+                  "errors": 11,
+                  "vs_u": 0
+                },
+                "likelihood": {
+                  "score": 149.5,
+                  "gain": -1.75,
+                  "errors": 11,
+                  "vs_u": 7
+                },
+                "mid_likelihood": {
+                  "score": 148.0,
+                  "gain": -3.25,
+                  "errors": 12,
+                  "vs_u": 68
+                },
+                "old_selected_likelihood": {
+                  "score": 150.0,
+                  "gain": -1.25,
+                  "errors": 10,
+                  "vs_u": 6
+                },
+                "old_both_likelihood": {
+                  "score": 149.5,
+                  "gain": -1.75,
+                  "errors": 11,
+                  "vs_u": 1
+                },
+                "reentry": {
+                  "score": 149.5,
+                  "gain": -1.75,
+                  "errors": 11,
+                  "vs_u": 0
+                },
+                "mid_reentry": {
+                  "score": 148.0,
+                  "gain": -3.25,
+                  "errors": 12,
+                  "vs_u": 68
+                },
+                "old_selected_reentry": {
+                  "score": 149.5,
+                  "gain": -1.75,
+                  "errors": 11,
+                  "vs_u": 3
+                },
+                "old_both_reentry": {
+                  "score": 149.5,
+                  "gain": -1.75,
+                  "errors": 11,
+                  "vs_u": 0
+                }
+              }
+            },
+            "outside": {
+              "pairs": 45,
+              "plus": 4,
+              "minus": 3,
+              "nonzero": 7,
+              "expected_observed": 3.5,
+              "zero_probability": "1/128",
+              "variance_sum": 5.5,
+              "calls": 122,
+              "rows": 844,
+              "slots": 1112,
+              "visits": 9360,
+              "fair": 46.0,
+              "best": 49.0,
+              "arms": {
+                "u": {
+                  "score": 46.5,
+                  "gain": 0.5,
+                  "errors": 3,
+                  "vs_u": 0
+                },
+                "mid_u": {
+                  "score": 46.5,
+                  "gain": 0.5,
+                  "errors": 3,
+                  "vs_u": 29
+                },
+                "old_selected_u": {
+                  "score": 46.5,
+                  "gain": 0.5,
+                  "errors": 3,
+                  "vs_u": 0
+                },
+                "old_both_u": {
+                  "score": 46.5,
+                  "gain": 0.5,
+                  "errors": 3,
+                  "vs_u": 0
+                },
+                "fixed": {
+                  "score": 46.5,
+                  "gain": 0.5,
+                  "errors": 3,
+                  "vs_u": 1
+                },
+                "mid_fixed": {
+                  "score": 46.0,
+                  "gain": 0.0,
+                  "errors": 4,
+                  "vs_u": 13
+                },
+                "old_selected_fixed": {
+                  "score": 46.5,
+                  "gain": 0.5,
+                  "errors": 3,
+                  "vs_u": 0
+                },
+                "old_both_fixed": {
+                  "score": 46.5,
+                  "gain": 0.5,
+                  "errors": 3,
+                  "vs_u": 0
+                },
+                "likelihood": {
+                  "score": 46.5,
+                  "gain": 0.5,
+                  "errors": 3,
+                  "vs_u": 1
+                },
+                "mid_likelihood": {
+                  "score": 45.0,
+                  "gain": -1.0,
+                  "errors": 5,
+                  "vs_u": 28
+                },
+                "old_selected_likelihood": {
+                  "score": 46.5,
+                  "gain": 0.5,
+                  "errors": 3,
+                  "vs_u": 0
+                },
+                "old_both_likelihood": {
+                  "score": 46.5,
+                  "gain": 0.5,
+                  "errors": 3,
+                  "vs_u": 0
+                },
+                "reentry": {
+                  "score": 46.5,
+                  "gain": 0.5,
+                  "errors": 3,
+                  "vs_u": 0
+                },
+                "mid_reentry": {
+                  "score": 45.0,
+                  "gain": -1.0,
+                  "errors": 5,
+                  "vs_u": 27
+                },
+                "old_selected_reentry": {
+                  "score": 46.5,
+                  "gain": 0.5,
+                  "errors": 3,
+                  "vs_u": 0
+                },
+                "old_both_reentry": {
+                  "score": 46.5,
+                  "gain": 0.5,
+                  "errors": 3,
+                  "vs_u": 0
+                }
+              }
+            },
+            "odd": {
+              "othello6": [],
+              "othello8": [],
+              "gravity_connect4": [],
+              "hex5": [],
+              "gomoku7": []
+            }
+          },
+          "reverse": {
+            "all": {
+              "pairs": 139,
+              "plus": 11,
+              "minus": 6,
+              "nonzero": 17,
+              "expected_observed": 8.5,
+              "zero_probability": "1/131072",
+              "variance_sum": 13.25,
+              "calls": 357,
+              "rows": 2628,
+              "slots": 3415,
+              "visits": 28912,
+              "fair": 151.25,
+              "best": 158.5,
+              "arms": {
+                "u": {
+                  "score": 153.5,
+                  "gain": 2.25,
+                  "errors": 6,
+                  "vs_u": 0
+                },
+                "mid_u": {
+                  "score": 154.5,
+                  "gain": 3.25,
+                  "errors": 4,
+                  "vs_u": 29
+                },
+                "old_selected_u": {
+                  "score": 153.5,
+                  "gain": 2.25,
+                  "errors": 6,
+                  "vs_u": 0
+                },
+                "old_both_u": {
+                  "score": 153.5,
+                  "gain": 2.25,
+                  "errors": 6,
+                  "vs_u": 0
+                },
+                "fixed": {
+                  "score": 153.5,
+                  "gain": 2.25,
+                  "errors": 6,
+                  "vs_u": 2
+                },
+                "mid_fixed": {
+                  "score": 153.5,
+                  "gain": 2.25,
+                  "errors": 6,
+                  "vs_u": 48
+                },
+                "old_selected_fixed": {
+                  "score": 153.5,
+                  "gain": 2.25,
+                  "errors": 6,
+                  "vs_u": 1
+                },
+                "old_both_fixed": {
+                  "score": 153.5,
+                  "gain": 2.25,
+                  "errors": 6,
+                  "vs_u": 0
+                },
+                "likelihood": {
+                  "score": 153.5,
+                  "gain": 2.25,
+                  "errors": 6,
+                  "vs_u": 1
+                },
+                "mid_likelihood": {
+                  "score": 152.5,
+                  "gain": 1.25,
+                  "errors": 7,
+                  "vs_u": 58
+                },
+                "old_selected_likelihood": {
+                  "score": 153.5,
+                  "gain": 2.25,
+                  "errors": 6,
+                  "vs_u": 1
+                },
+                "old_both_likelihood": {
+                  "score": 153.5,
+                  "gain": 2.25,
+                  "errors": 6,
+                  "vs_u": 1
+                },
+                "reentry": {
+                  "score": 153.5,
+                  "gain": 2.25,
+                  "errors": 6,
+                  "vs_u": 1
+                },
+                "mid_reentry": {
+                  "score": 152.5,
+                  "gain": 1.25,
+                  "errors": 7,
+                  "vs_u": 63
+                },
+                "old_selected_reentry": {
+                  "score": 153.5,
+                  "gain": 2.25,
+                  "errors": 6,
+                  "vs_u": 1
+                },
+                "old_both_reentry": {
+                  "score": 153.5,
+                  "gain": 2.25,
+                  "errors": 6,
+                  "vs_u": 0
+                }
+              }
+            },
+            "outside": {
+              "pairs": 45,
+              "plus": 3,
+              "minus": 4,
+              "nonzero": 7,
+              "expected_observed": 3.5,
+              "zero_probability": "1/128",
+              "variance_sum": 5.5,
+              "calls": 122,
+              "rows": 844,
+              "slots": 1112,
+              "visits": 9360,
+              "fair": 46.0,
+              "best": 49.0,
+              "arms": {
+                "u": {
+                  "score": 46.0,
+                  "gain": 0.0,
+                  "errors": 4,
+                  "vs_u": 0
+                },
+                "mid_u": {
+                  "score": 47.0,
+                  "gain": 1.0,
+                  "errors": 2,
+                  "vs_u": 29
+                },
+                "old_selected_u": {
+                  "score": 46.0,
+                  "gain": 0.0,
+                  "errors": 4,
+                  "vs_u": 0
+                },
+                "old_both_u": {
+                  "score": 46.0,
+                  "gain": 0.0,
+                  "errors": 4,
+                  "vs_u": 0
+                },
+                "fixed": {
+                  "score": 46.0,
+                  "gain": 0.0,
+                  "errors": 4,
+                  "vs_u": 2
+                },
+                "mid_fixed": {
+                  "score": 46.0,
+                  "gain": 0.0,
+                  "errors": 4,
+                  "vs_u": 5
+                },
+                "old_selected_fixed": {
+                  "score": 46.0,
+                  "gain": 0.0,
+                  "errors": 4,
+                  "vs_u": 1
+                },
+                "old_both_fixed": {
+                  "score": 46.0,
+                  "gain": 0.0,
+                  "errors": 4,
+                  "vs_u": 0
+                },
+                "likelihood": {
+                  "score": 46.0,
+                  "gain": 0.0,
+                  "errors": 4,
+                  "vs_u": 1
+                },
+                "mid_likelihood": {
+                  "score": 45.0,
+                  "gain": -1.0,
+                  "errors": 5,
+                  "vs_u": 20
+                },
+                "old_selected_likelihood": {
+                  "score": 46.0,
+                  "gain": 0.0,
+                  "errors": 4,
+                  "vs_u": 1
+                },
+                "old_both_likelihood": {
+                  "score": 46.0,
+                  "gain": 0.0,
+                  "errors": 4,
+                  "vs_u": 1
+                },
+                "reentry": {
+                  "score": 46.0,
+                  "gain": 0.0,
+                  "errors": 4,
+                  "vs_u": 1
+                },
+                "mid_reentry": {
+                  "score": 45.0,
+                  "gain": -1.0,
+                  "errors": 5,
+                  "vs_u": 20
+                },
+                "old_selected_reentry": {
+                  "score": 46.0,
+                  "gain": 0.0,
+                  "errors": 4,
+                  "vs_u": 1
+                },
+                "old_both_reentry": {
+                  "score": 46.0,
+                  "gain": 0.0,
+                  "errors": 4,
+                  "vs_u": 0
+                }
+              }
+            },
+            "odd": {
+              "othello6": [],
+              "othello8": [],
+              "gravity_connect4": [],
+              "hex5": [],
+              "gomoku7": []
+            }
+          }
+        },
+        "Combo171": {
+          "forward": {
+            "all": {
+              "pairs": 130,
+              "plus": 9,
+              "minus": 11,
+              "nonzero": 20,
+              "expected_observed": 12.0,
+              "zero_probability": "0",
+              "variance_sum": 20.0,
+              "calls": 322,
+              "rows": 2398,
+              "slots": 3182,
+              "visits": 27040,
+              "fair": 114.5,
+              "best": 124.5,
+              "arms": {
+                "u": {
+                  "score": 114.5,
+                  "gain": 0.0,
+                  "errors": 10,
+                  "vs_u": 0
+                },
+                "mid_u": {
+                  "score": 115.0,
+                  "gain": 0.5,
+                  "errors": 9,
+                  "vs_u": 29
+                },
+                "old_selected_u": {
+                  "score": 114.5,
+                  "gain": 0.0,
+                  "errors": 10,
+                  "vs_u": 0
+                },
+                "old_both_u": {
+                  "score": 114.5,
+                  "gain": 0.0,
+                  "errors": 10,
+                  "vs_u": 0
+                },
+                "fixed": {
+                  "score": 114.5,
+                  "gain": 0.0,
+                  "errors": 10,
+                  "vs_u": 1
+                },
+                "mid_fixed": {
+                  "score": 114.5,
+                  "gain": 0.0,
+                  "errors": 10,
+                  "vs_u": 13
+                },
+                "old_selected_fixed": {
+                  "score": 114.5,
+                  "gain": 0.0,
+                  "errors": 10,
+                  "vs_u": 1
+                },
+                "old_both_fixed": {
+                  "score": 114.5,
+                  "gain": 0.0,
+                  "errors": 10,
+                  "vs_u": 0
+                },
+                "likelihood": {
+                  "score": 114.5,
+                  "gain": 0.0,
+                  "errors": 10,
+                  "vs_u": 1
+                },
+                "mid_likelihood": {
+                  "score": 109.0,
+                  "gain": -5.5,
+                  "errors": 16,
+                  "vs_u": 53
+                },
+                "old_selected_likelihood": {
+                  "score": 114.5,
+                  "gain": 0.0,
+                  "errors": 10,
+                  "vs_u": 1
+                },
+                "old_both_likelihood": {
+                  "score": 113.0,
+                  "gain": -1.5,
+                  "errors": 13,
+                  "vs_u": 22
+                },
+                "reentry": {
+                  "score": 114.5,
+                  "gain": 0.0,
+                  "errors": 10,
+                  "vs_u": 1
+                },
+                "mid_reentry": {
+                  "score": 115.0,
+                  "gain": 0.5,
+                  "errors": 10,
+                  "vs_u": 30
+                },
+                "old_selected_reentry": {
+                  "score": 114.5,
+                  "gain": 0.0,
+                  "errors": 10,
+                  "vs_u": 1
+                },
+                "old_both_reentry": {
+                  "score": 115.0,
+                  "gain": 0.5,
+                  "errors": 10,
+                  "vs_u": 5
+                }
+              }
+            },
+            "outside": {
+              "pairs": 43,
+              "plus": 0,
+              "minus": 3,
+              "nonzero": 3,
+              "expected_observed": 1.5,
+              "zero_probability": "1/8",
+              "variance_sum": 2.25,
+              "calls": 114,
+              "rows": 792,
+              "slots": 1060,
+              "visits": 8944,
+              "fair": 38.25,
+              "best": 39.5,
+              "arms": {
+                "u": {
+                  "score": 38.0,
+                  "gain": -0.25,
+                  "errors": 2,
+                  "vs_u": 0
+                },
+                "mid_u": {
+                  "score": 38.5,
+                  "gain": 0.25,
+                  "errors": 1,
+                  "vs_u": 29
+                },
+                "old_selected_u": {
+                  "score": 38.0,
+                  "gain": -0.25,
+                  "errors": 2,
+                  "vs_u": 0
+                },
+                "old_both_u": {
+                  "score": 38.0,
+                  "gain": -0.25,
+                  "errors": 2,
+                  "vs_u": 0
+                },
+                "fixed": {
+                  "score": 38.0,
+                  "gain": -0.25,
+                  "errors": 2,
+                  "vs_u": 1
+                },
+                "mid_fixed": {
+                  "score": 38.0,
+                  "gain": -0.25,
+                  "errors": 2,
+                  "vs_u": 5
+                },
+                "old_selected_fixed": {
+                  "score": 38.0,
+                  "gain": -0.25,
+                  "errors": 2,
+                  "vs_u": 1
+                },
+                "old_both_fixed": {
+                  "score": 38.0,
+                  "gain": -0.25,
+                  "errors": 2,
+                  "vs_u": 0
+                },
+                "likelihood": {
+                  "score": 38.0,
+                  "gain": -0.25,
+                  "errors": 2,
+                  "vs_u": 1
+                },
+                "mid_likelihood": {
+                  "score": 38.0,
+                  "gain": -0.25,
+                  "errors": 2,
+                  "vs_u": 16
+                },
+                "old_selected_likelihood": {
+                  "score": 38.0,
+                  "gain": -0.25,
+                  "errors": 2,
+                  "vs_u": 1
+                },
+                "old_both_likelihood": {
+                  "score": 38.0,
+                  "gain": -0.25,
+                  "errors": 2,
+                  "vs_u": 0
+                },
+                "reentry": {
+                  "score": 38.0,
+                  "gain": -0.25,
+                  "errors": 2,
+                  "vs_u": 1
+                },
+                "mid_reentry": {
+                  "score": 38.0,
+                  "gain": -0.25,
+                  "errors": 2,
+                  "vs_u": 16
+                },
+                "old_selected_reentry": {
+                  "score": 38.0,
+                  "gain": -0.25,
+                  "errors": 2,
+                  "vs_u": 1
+                },
+                "old_both_reentry": {
+                  "score": 38.0,
+                  "gain": -0.25,
+                  "errors": 2,
+                  "vs_u": 0
+                }
+              }
+            },
+            "odd": {
+              "othello6": [
+                95
+              ],
+              "othello8": [],
+              "gravity_connect4": [],
+              "hex5": [
+                95
+              ],
+              "gomoku7": []
+            }
+          },
+          "reverse": {
+            "all": {
+              "pairs": 130,
+              "plus": 15,
+              "minus": 9,
+              "nonzero": 24,
+              "expected_observed": 12.0,
+              "zero_probability": "1/16777216",
+              "variance_sum": 21.0,
+              "calls": 322,
+              "rows": 2398,
+              "slots": 3182,
+              "visits": 27040,
+              "fair": 114.5,
+              "best": 125.5,
+              "arms": {
+                "u": {
+                  "score": 117.0,
+                  "gain": 2.5,
+                  "errors": 10,
+                  "vs_u": 0
+                },
+                "mid_u": {
+                  "score": 116.5,
+                  "gain": 2.0,
+                  "errors": 11,
+                  "vs_u": 29
+                },
+                "old_selected_u": {
+                  "score": 117.0,
+                  "gain": 2.5,
+                  "errors": 10,
+                  "vs_u": 0
+                },
+                "old_both_u": {
+                  "score": 117.0,
+                  "gain": 2.5,
+                  "errors": 10,
+                  "vs_u": 0
+                },
+                "fixed": {
+                  "score": 117.0,
+                  "gain": 2.5,
+                  "errors": 10,
+                  "vs_u": 3
+                },
+                "mid_fixed": {
+                  "score": 118.0,
+                  "gain": 3.5,
+                  "errors": 8,
+                  "vs_u": 20
+                },
+                "old_selected_fixed": {
+                  "score": 117.0,
+                  "gain": 2.5,
+                  "errors": 10,
+                  "vs_u": 1
+                },
+                "old_both_fixed": {
+                  "score": 117.0,
+                  "gain": 2.5,
+                  "errors": 10,
+                  "vs_u": 0
+                },
+                "likelihood": {
+                  "score": 117.0,
+                  "gain": 2.5,
+                  "errors": 10,
+                  "vs_u": 5
+                },
+                "mid_likelihood": {
+                  "score": 114.5,
+                  "gain": 0.0,
+                  "errors": 12,
+                  "vs_u": 42
+                },
+                "old_selected_likelihood": {
+                  "score": 117.0,
+                  "gain": 2.5,
+                  "errors": 10,
+                  "vs_u": 3
+                },
+                "old_both_likelihood": {
+                  "score": 114.0,
+                  "gain": -0.5,
+                  "errors": 13,
+                  "vs_u": 13
+                },
+                "reentry": {
+                  "score": 117.0,
+                  "gain": 2.5,
+                  "errors": 10,
+                  "vs_u": 3
+                },
+                "mid_reentry": {
+                  "score": 114.5,
+                  "gain": 0.0,
+                  "errors": 12,
+                  "vs_u": 39
+                },
+                "old_selected_reentry": {
+                  "score": 117.0,
+                  "gain": 2.5,
+                  "errors": 10,
+                  "vs_u": 3
+                },
+                "old_both_reentry": {
+                  "score": 114.0,
+                  "gain": -0.5,
+                  "errors": 13,
+                  "vs_u": 6
+                }
+              }
+            },
+            "outside": {
+              "pairs": 43,
+              "plus": 3,
+              "minus": 0,
+              "nonzero": 3,
+              "expected_observed": 1.5,
+              "zero_probability": "1/8",
+              "variance_sum": 2.25,
+              "calls": 114,
+              "rows": 792,
+              "slots": 1060,
+              "visits": 8944,
+              "fair": 38.25,
+              "best": 39.5,
+              "arms": {
+                "u": {
+                  "score": 38.5,
+                  "gain": 0.25,
+                  "errors": 1,
+                  "vs_u": 0
+                },
+                "mid_u": {
+                  "score": 38.0,
+                  "gain": -0.25,
+                  "errors": 2,
+                  "vs_u": 29
+                },
+                "old_selected_u": {
+                  "score": 38.5,
+                  "gain": 0.25,
+                  "errors": 1,
+                  "vs_u": 0
+                },
+                "old_both_u": {
+                  "score": 38.5,
+                  "gain": 0.25,
+                  "errors": 1,
+                  "vs_u": 0
+                },
+                "fixed": {
+                  "score": 38.5,
+                  "gain": 0.25,
+                  "errors": 1,
+                  "vs_u": 3
+                },
+                "mid_fixed": {
+                  "score": 38.5,
+                  "gain": 0.25,
+                  "errors": 1,
+                  "vs_u": 3
+                },
+                "old_selected_fixed": {
+                  "score": 38.5,
+                  "gain": 0.25,
+                  "errors": 1,
+                  "vs_u": 1
+                },
+                "old_both_fixed": {
+                  "score": 38.5,
+                  "gain": 0.25,
+                  "errors": 1,
+                  "vs_u": 0
+                },
+                "likelihood": {
+                  "score": 38.5,
+                  "gain": 0.25,
+                  "errors": 1,
+                  "vs_u": 5
+                },
+                "mid_likelihood": {
+                  "score": 38.5,
+                  "gain": 0.25,
+                  "errors": 1,
+                  "vs_u": 15
+                },
+                "old_selected_likelihood": {
+                  "score": 38.5,
+                  "gain": 0.25,
+                  "errors": 1,
+                  "vs_u": 3
+                },
+                "old_both_likelihood": {
+                  "score": 38.5,
+                  "gain": 0.25,
+                  "errors": 1,
+                  "vs_u": 1
+                },
+                "reentry": {
+                  "score": 38.5,
+                  "gain": 0.25,
+                  "errors": 1,
+                  "vs_u": 3
+                },
+                "mid_reentry": {
+                  "score": 38.5,
+                  "gain": 0.25,
+                  "errors": 1,
+                  "vs_u": 15
+                },
+                "old_selected_reentry": {
+                  "score": 38.5,
+                  "gain": 0.25,
+                  "errors": 1,
+                  "vs_u": 3
+                },
+                "old_both_reentry": {
+                  "score": 38.5,
+                  "gain": 0.25,
+                  "errors": 1,
+                  "vs_u": 1
+                }
+              }
+            },
+            "odd": {
+              "othello6": [
+                0
+              ],
+              "othello8": [],
+              "gravity_connect4": [],
+              "hex5": [
+                2
+              ],
+              "gomoku7": []
+            }
+          }
+        }
+      },
+      "trace": "250f7de1e290b85ce171c031a87b2292eafc9ad0f1a4cda66e4be66b6a360610"
+    },
+    "residual": {
+      "folds": {
+        "gomoku7": {
+          "train": [
+            "othello6",
+            "othello8",
+            "gravity_connect4",
+            "hex5"
+          ],
+          "selected_nonzero": 5,
+          "support": {
+            "pairs": 112,
+            "plus": 4,
+            "minus": 10,
+            "nonzero": 14,
+            "expected_observed": 7.5,
+            "zero_probability": "0",
+            "variance_sum": 9.25
+          },
+          "fits": {
+            "u": {
+              "beta": [
+                -0.024339143167369334,
+                0.0,
+                0.0
+              ],
+              "rank": 1,
+              "singular": [
+                4.613061376690142,
+                0.0,
+                0.0
+              ],
+              "n": 112,
+              "nonzero": 5,
+              "mse": 0.12488744338758218
+            },
+            "fixed": {
+              "beta": [
+                0.30360292231080843,
+                -0.918006317737321,
+                0.0
+              ],
+              "rank": 2,
+              "singular": [
+                4.903430171598564,
+                0.6054180587733595,
+                0.0
+              ],
+              "n": 112,
+              "nonzero": 5,
+              "mse": 0.12177138501965894
+            },
+            "likelihood": {
+              "beta": [
+                0.3290700809797887,
+                -0.9139740908848609,
+                0.4022309413868118
+              ],
+              "rank": 3,
+              "singular": [
+                4.913217459537346,
+                0.6055268966818406,
+                0.46391760275669885
+              ],
+              "n": 112,
+              "nonzero": 5,
+              "mse": 0.1214591348024427
+            },
+            "reentry": {
+              "beta": [
+                0.3150963458040357,
+                -0.9126415145929458,
+                0.4045151362313072
+              ],
+              "rank": 3,
+              "singular": [
+                4.9058293354027125,
+                0.6054209949078325,
+                0.28178493867635124
+              ],
+              "n": 112,
+              "nonzero": 5,
+              "mse": 0.12165526257293299
+            }
+          }
+        },
+        "gravity_connect4": {
+          "train": [
+            "othello6",
+            "othello8",
+            "hex5",
+            "gomoku7"
+          ],
+          "selected_nonzero": 3,
+          "support": {
+            "pairs": 98,
+            "plus": 2,
+            "minus": 8,
+            "nonzero": 10,
+            "expected_observed": 5.0,
+            "zero_probability": "1/1024",
+            "variance_sum": 7.75
+          },
+          "fits": {
+            "u": {
+              "beta": [
+                -0.023076906631562182,
+                0.0,
+                0.0
+              ],
+              "rank": 1,
+              "singular": [
+                4.434374166579588,
+                0.0,
+                0.0
+              ],
+              "n": 98,
+              "nonzero": 3,
+              "mse": 0.09172987995652115
+            },
+            "fixed": {
+              "beta": [
+                0.33583670685124434,
+                -0.9975968529923512,
+                0.0
+              ],
+              "rank": 2,
+              "singular": [
+                4.717277175257924,
+                0.576481600831483,
+                0.0
+              ],
+              "n": 98,
+              "nonzero": 3,
+              "mse": 0.08791067394012889
+            },
+            "likelihood": {
+              "beta": [
+                0.337535875312125,
+                -0.9964095142302205,
+                0.028874839362288213
+              ],
+              "rank": 3,
+              "singular": [
+                4.728720104250976,
+                0.5767109588245692,
+                0.4379253032335383
+              ],
+              "n": 98,
+              "nonzero": 3,
+              "mse": 0.08790903311200798
+            },
+            "reentry": {
+              "beta": [
+                0.3348720766468205,
+                -0.9984659217071217,
+                -0.035212550907224055
+              ],
+              "rank": 3,
+              "singular": [
+                4.720045702831533,
+                0.5765519230270385,
+                0.27321123451796053
+              ],
+              "n": 98,
+              "nonzero": 3,
+              "mse": 0.0879097281787539
+            }
+          }
+        },
+        "hex5": {
+          "train": [
+            "othello6",
+            "othello8",
+            "gravity_connect4",
+            "gomoku7"
+          ],
+          "selected_nonzero": 5,
+          "support": {
+            "pairs": 108,
+            "plus": 4,
+            "minus": 10,
+            "nonzero": 14,
+            "expected_observed": 7.5,
+            "zero_probability": "0",
+            "variance_sum": 9.25
+          },
+          "fits": {
+            "u": {
+              "beta": [
+                -0.024781792756812863,
+                0.0,
+                0.0
+              ],
+              "rank": 1,
+              "singular": [
+                4.571676750907444,
+                0.0,
+                0.0
+              ],
+              "n": 108,
+              "nonzero": 5,
+              "mse": 0.1295107814001068
+            },
+            "fixed": {
+              "beta": [
+                0.30379502185175716,
+                -0.9210241330768756,
+                0.0
+              ],
+              "rank": 2,
+              "singular": [
+                4.858765690750612,
+                0.6047075244081112,
+                0.0
+              ],
+              "n": 108,
+              "nonzero": 5,
+              "mse": 0.12626656443211182
+            },
+            "likelihood": {
+              "beta": [
+                0.3293332060532064,
+                -0.9163190892657269,
+                0.39950355193201986
+              ],
+              "rank": 3,
+              "singular": [
+                4.868830114530907,
+                0.6047910474548281,
+                0.46197223887528954
+              ],
+              "n": 108,
+              "nonzero": 5,
+              "mse": 0.12594977799181006
+            },
+            "reentry": {
+              "beta": [
+                0.3152308698117496,
+                -0.9153823306750273,
+                0.3984428419231284
+              ],
+              "rank": 3,
+              "singular": [
+                4.861231650532394,
+                0.6047122801442784,
+                0.28100394365705633
+              ],
+              "n": 108,
+              "nonzero": 5,
+              "mse": 0.1261503712394896
+            }
+          }
+        },
+        "othello": {
+          "train": [
+            "gravity_connect4",
+            "hex5",
+            "gomoku7"
+          ],
+          "selected_nonzero": 2,
+          "support": {
+            "pairs": 18,
+            "plus": 2,
+            "minus": 2,
+            "nonzero": 4,
+            "expected_observed": 2.5,
+            "zero_probability": "0",
+            "variance_sum": 1.5
+          },
+          "fits": {
+            "u": {
+              "beta": [
+                -0.03213610848646074,
+                0.0,
+                0.0
+              ],
+              "rank": 1,
+              "singular": [
+                1.4130704038386153,
+                0.0,
+                0.0
+              ],
+              "n": 18,
+              "nonzero": 2,
+              "mse": 0.2776632154932909
+            },
+            "fixed": {
+              "beta": [
+                0.013038549995277636,
+                -0.13396776861586573,
+                0.0
+              ],
+              "rank": 2,
+              "singular": [
+                1.4925735081670612,
+                0.18501637220590317,
+                0.0
+              ],
+              "n": 18,
+              "nonzero": 2,
+              "mse": 0.2776251358981928
+            },
+            "likelihood": {
+              "beta": [
+                1.9769753735960172,
+                -6.537412600092908,
+                15.754925820191739
+              ],
+              "rank": 3,
+              "singular": [
+                1.492720260598817,
+                0.20298520613257032,
+                0.062405114179594844
+              ],
+              "n": 18,
+              "nonzero": 2,
+              "mse": 0.2129712796214749
+            },
+            "reentry": {
+              "beta": [
+                1.2973866413904929,
+                -4.259107549973934,
+                27.263962079071543
+              ],
+              "rank": 3,
+              "singular": [
+                1.4925889217122914,
+                0.18740311603449653,
+                0.03398133135319042
+              ],
+              "n": 18,
+              "nonzero": 2,
+              "mse": 0.2287004015366876
+            }
+          }
+        }
+      },
+      "models": {
+        "Gen2-174": {
+          "forward": {
+            "all": {
+              "pairs": 112,
+              "plus": 4,
+              "minus": 10,
+              "nonzero": 14,
+              "expected_observed": 7.5,
+              "zero_probability": "0",
+              "variance_sum": 9.25,
+              "calls": 279,
+              "rows": 2093,
+              "slots": 2743,
+              "visits": 23296,
+              "fair": 122.25,
+              "best": 128.5,
+              "arms": {
+                "u": {
+                  "score": 119.0,
+                  "gain": -3.25,
+                  "errors": 10,
+                  "vs_u": 0
+                },
+                "mid_u": {
+                  "score": 125.5,
+                  "gain": 3.25,
+                  "errors": 4,
+                  "vs_u": 112
+                },
+                "old_selected_u": {
+                  "score": 119.0,
+                  "gain": -3.25,
+                  "errors": 10,
+                  "vs_u": 0
+                },
+                "old_both_u": {
+                  "score": 119.0,
+                  "gain": -3.25,
+                  "errors": 10,
+                  "vs_u": 0
+                },
+                "fixed": {
+                  "score": 119.0,
+                  "gain": -3.25,
+                  "errors": 10,
+                  "vs_u": 0
+                },
+                "mid_fixed": {
+                  "score": 124.0,
+                  "gain": 1.75,
+                  "errors": 4,
+                  "vs_u": 106
+                },
+                "old_selected_fixed": {
+                  "score": 119.0,
+                  "gain": -3.25,
+                  "errors": 10,
+                  "vs_u": 1
+                },
+                "old_both_fixed": {
+                  "score": 119.0,
+                  "gain": -3.25,
+                  "errors": 10,
+                  "vs_u": 0
+                },
+                "likelihood": {
+                  "score": 119.0,
+                  "gain": -3.25,
+                  "errors": 10,
+                  "vs_u": 7
+                },
+                "mid_likelihood": {
+                  "score": 124.5,
+                  "gain": 2.25,
+                  "errors": 4,
+                  "vs_u": 85
+                },
+                "old_selected_likelihood": {
+                  "score": 119.5,
+                  "gain": -2.75,
+                  "errors": 9,
+                  "vs_u": 8
+                },
+                "old_both_likelihood": {
+                  "score": 119.0,
+                  "gain": -3.25,
+                  "errors": 10,
+                  "vs_u": 1
+                },
+                "reentry": {
+                  "score": 119.0,
+                  "gain": -3.25,
+                  "errors": 10,
+                  "vs_u": 0
+                },
+                "mid_reentry": {
+                  "score": 124.5,
+                  "gain": 2.25,
+                  "errors": 4,
+                  "vs_u": 84
+                },
+                "old_selected_reentry": {
+                  "score": 119.0,
+                  "gain": -3.25,
+                  "errors": 10,
+                  "vs_u": 4
+                },
+                "old_both_reentry": {
+                  "score": 119.0,
+                  "gain": -3.25,
+                  "errors": 10,
+                  "vs_u": 0
+                }
+              }
+            },
+            "outside": {
+              "pairs": 18,
+              "plus": 2,
+              "minus": 2,
+              "nonzero": 4,
+              "expected_observed": 2.5,
+              "zero_probability": "0",
+              "variance_sum": 1.5,
+              "calls": 44,
+              "rows": 309,
+              "slots": 440,
+              "visits": 3744,
+              "fair": 17.0,
+              "best": 19.0,
+              "arms": {
+                "u": {
+                  "score": 16.0,
+                  "gain": -1.0,
+                  "errors": 2,
+                  "vs_u": 0
+                },
+                "mid_u": {
+                  "score": 18.0,
+                  "gain": 1.0,
+                  "errors": 2,
+                  "vs_u": 18
+                },
+                "old_selected_u": {
+                  "score": 16.0,
+                  "gain": -1.0,
+                  "errors": 2,
+                  "vs_u": 0
+                },
+                "old_both_u": {
+                  "score": 16.0,
+                  "gain": -1.0,
+                  "errors": 2,
+                  "vs_u": 0
+                },
+                "fixed": {
+                  "score": 16.0,
+                  "gain": -1.0,
+                  "errors": 2,
+                  "vs_u": 0
+                },
+                "mid_fixed": {
+                  "score": 16.5,
+                  "gain": -0.5,
+                  "errors": 2,
+                  "vs_u": 12
+                },
+                "old_selected_fixed": {
+                  "score": 16.0,
+                  "gain": -1.0,
+                  "errors": 2,
+                  "vs_u": 1
+                },
+                "old_both_fixed": {
+                  "score": 16.0,
+                  "gain": -1.0,
+                  "errors": 2,
+                  "vs_u": 0
+                },
+                "likelihood": {
+                  "score": 16.0,
+                  "gain": -1.0,
+                  "errors": 2,
+                  "vs_u": 1
+                },
+                "mid_likelihood": {
+                  "score": 16.5,
+                  "gain": -0.5,
+                  "errors": 2,
+                  "vs_u": 11
+                },
+                "old_selected_likelihood": {
+                  "score": 16.0,
+                  "gain": -1.0,
+                  "errors": 2,
+                  "vs_u": 2
+                },
+                "old_both_likelihood": {
+                  "score": 16.0,
+                  "gain": -1.0,
+                  "errors": 2,
+                  "vs_u": 0
+                },
+                "reentry": {
+                  "score": 16.0,
+                  "gain": -1.0,
+                  "errors": 2,
+                  "vs_u": 0
+                },
+                "mid_reentry": {
+                  "score": 16.5,
+                  "gain": -0.5,
+                  "errors": 2,
+                  "vs_u": 11
+                },
+                "old_selected_reentry": {
+                  "score": 16.0,
+                  "gain": -1.0,
+                  "errors": 2,
+                  "vs_u": 1
+                },
+                "old_both_reentry": {
+                  "score": 16.0,
+                  "gain": -1.0,
+                  "errors": 2,
+                  "vs_u": 0
+                }
+              }
+            },
+            "odd": {
+              "othello6": [],
+              "othello8": [],
+              "gravity_connect4": [
+                88
+              ],
+              "hex5": [],
+              "gomoku7": [
+                89
+              ]
+            }
+          },
+          "reverse": {
+            "all": {
+              "pairs": 112,
+              "plus": 10,
+              "minus": 5,
+              "nonzero": 15,
+              "expected_observed": 7.5,
+              "zero_probability": "1/32768",
+              "variance_sum": 11.25,
+              "calls": 279,
+              "rows": 2092,
+              "slots": 2743,
+              "visits": 23296,
+              "fair": 123.25,
+              "best": 129.5,
+              "arms": {
+                "u": {
+                  "score": 124.5,
+                  "gain": 1.25,
+                  "errors": 5,
+                  "vs_u": 0
+                },
+                "mid_u": {
+                  "score": 122.0,
+                  "gain": -1.25,
+                  "errors": 10,
+                  "vs_u": 112
+                },
+                "old_selected_u": {
+                  "score": 124.5,
+                  "gain": 1.25,
+                  "errors": 5,
+                  "vs_u": 0
+                },
+                "old_both_u": {
+                  "score": 124.5,
+                  "gain": 1.25,
+                  "errors": 5,
+                  "vs_u": 0
+                },
+                "fixed": {
+                  "score": 124.5,
+                  "gain": 1.25,
+                  "errors": 5,
+                  "vs_u": 1
+                },
+                "mid_fixed": {
+                  "score": 120.5,
+                  "gain": -2.75,
+                  "errors": 11,
+                  "vs_u": 104
+                },
+                "old_selected_fixed": {
+                  "score": 124.5,
+                  "gain": 1.25,
+                  "errors": 5,
+                  "vs_u": 0
+                },
+                "old_both_fixed": {
+                  "score": 124.5,
+                  "gain": 1.25,
+                  "errors": 5,
+                  "vs_u": 0
+                },
+                "likelihood": {
+                  "score": 124.5,
+                  "gain": 1.25,
+                  "errors": 5,
+                  "vs_u": 1
+                },
+                "mid_likelihood": {
+                  "score": 121.5,
+                  "gain": -1.75,
+                  "errors": 10,
+                  "vs_u": 88
+                },
+                "old_selected_likelihood": {
+                  "score": 124.5,
+                  "gain": 1.25,
+                  "errors": 5,
+                  "vs_u": 0
+                },
+                "old_both_likelihood": {
+                  "score": 124.5,
+                  "gain": 1.25,
+                  "errors": 5,
+                  "vs_u": 0
+                },
+                "reentry": {
+                  "score": 124.5,
+                  "gain": 1.25,
+                  "errors": 5,
+                  "vs_u": 1
+                },
+                "mid_reentry": {
+                  "score": 121.5,
+                  "gain": -1.75,
+                  "errors": 10,
+                  "vs_u": 82
+                },
+                "old_selected_reentry": {
+                  "score": 124.5,
+                  "gain": 1.25,
+                  "errors": 5,
+                  "vs_u": 0
+                },
+                "old_both_reentry": {
+                  "score": 124.5,
+                  "gain": 1.25,
+                  "errors": 5,
+                  "vs_u": 0
+                }
+              }
+            },
+            "outside": {
+              "pairs": 18,
+              "plus": 2,
+              "minus": 3,
+              "nonzero": 5,
+              "expected_observed": 2.5,
+              "zero_probability": "1/32",
+              "variance_sum": 3.5,
+              "calls": 44,
+              "rows": 308,
+              "slots": 440,
+              "visits": 3744,
+              "fair": 18.0,
+              "best": 20.0,
+              "arms": {
+                "u": {
+                  "score": 17.0,
+                  "gain": -1.0,
+                  "errors": 3,
+                  "vs_u": 0
+                },
+                "mid_u": {
+                  "score": 19.0,
+                  "gain": 1.0,
+                  "errors": 2,
+                  "vs_u": 18
+                },
+                "old_selected_u": {
+                  "score": 17.0,
+                  "gain": -1.0,
+                  "errors": 3,
+                  "vs_u": 0
+                },
+                "old_both_u": {
+                  "score": 17.0,
+                  "gain": -1.0,
+                  "errors": 3,
+                  "vs_u": 0
+                },
+                "fixed": {
+                  "score": 17.0,
+                  "gain": -1.0,
+                  "errors": 3,
+                  "vs_u": 1
+                },
+                "mid_fixed": {
+                  "score": 17.5,
+                  "gain": -0.5,
+                  "errors": 3,
+                  "vs_u": 10
+                },
+                "old_selected_fixed": {
+                  "score": 17.0,
+                  "gain": -1.0,
+                  "errors": 3,
+                  "vs_u": 0
+                },
+                "old_both_fixed": {
+                  "score": 17.0,
+                  "gain": -1.0,
+                  "errors": 3,
+                  "vs_u": 0
+                },
+                "likelihood": {
+                  "score": 17.0,
+                  "gain": -1.0,
+                  "errors": 3,
+                  "vs_u": 1
+                },
+                "mid_likelihood": {
+                  "score": 17.5,
+                  "gain": -0.5,
+                  "errors": 3,
+                  "vs_u": 10
+                },
+                "old_selected_likelihood": {
+                  "score": 17.0,
+                  "gain": -1.0,
+                  "errors": 3,
+                  "vs_u": 0
+                },
+                "old_both_likelihood": {
+                  "score": 17.0,
+                  "gain": -1.0,
+                  "errors": 3,
+                  "vs_u": 0
+                },
+                "reentry": {
+                  "score": 17.0,
+                  "gain": -1.0,
+                  "errors": 3,
+                  "vs_u": 1
+                },
+                "mid_reentry": {
+                  "score": 17.5,
+                  "gain": -0.5,
+                  "errors": 3,
+                  "vs_u": 10
+                },
+                "old_selected_reentry": {
+                  "score": 17.0,
+                  "gain": -1.0,
+                  "errors": 3,
+                  "vs_u": 0
+                },
+                "old_both_reentry": {
+                  "score": 17.0,
+                  "gain": -1.0,
+                  "errors": 3,
+                  "vs_u": 0
+                }
+              }
+            },
+            "odd": {
+              "othello6": [],
+              "othello8": [],
+              "gravity_connect4": [
+                3
+              ],
+              "hex5": [],
+              "gomoku7": [
+                89
+              ]
+            }
+          }
+        },
+        "Combo171": {
+          "forward": {
+            "all": {
+              "pairs": 107,
+              "plus": 12,
+              "minus": 8,
+              "nonzero": 20,
+              "expected_observed": 12.0,
+              "zero_probability": "0",
+              "variance_sum": 20.0,
+              "calls": 260,
+              "rows": 1967,
+              "slots": 2614,
+              "visits": 22256,
+              "fair": 95.5,
+              "best": 105.5,
+              "arms": {
+                "u": {
+                  "score": 97.0,
+                  "gain": 1.5,
+                  "errors": 8,
+                  "vs_u": 0
+                },
+                "mid_u": {
+                  "score": 94.0,
+                  "gain": -1.5,
+                  "errors": 12,
+                  "vs_u": 107
+                },
+                "old_selected_u": {
+                  "score": 97.0,
+                  "gain": 1.5,
+                  "errors": 8,
+                  "vs_u": 0
+                },
+                "old_both_u": {
+                  "score": 97.0,
+                  "gain": 1.5,
+                  "errors": 8,
+                  "vs_u": 0
+                },
+                "fixed": {
+                  "score": 97.0,
+                  "gain": 1.5,
+                  "errors": 8,
+                  "vs_u": 1
+                },
+                "mid_fixed": {
+                  "score": 96.5,
+                  "gain": 1.0,
+                  "errors": 9,
+                  "vs_u": 92
+                },
+                "old_selected_fixed": {
+                  "score": 97.0,
+                  "gain": 1.5,
+                  "errors": 8,
+                  "vs_u": 0
+                },
+                "old_both_fixed": {
+                  "score": 97.0,
+                  "gain": 1.5,
+                  "errors": 8,
+                  "vs_u": 0
+                },
+                "likelihood": {
+                  "score": 97.0,
+                  "gain": 1.5,
+                  "errors": 8,
+                  "vs_u": 0
+                },
+                "mid_likelihood": {
+                  "score": 99.5,
+                  "gain": 4.0,
+                  "errors": 6,
+                  "vs_u": 72
+                },
+                "old_selected_likelihood": {
+                  "score": 97.0,
+                  "gain": 1.5,
+                  "errors": 8,
+                  "vs_u": 0
+                },
+                "old_both_likelihood": {
+                  "score": 95.5,
+                  "gain": 0.0,
+                  "errors": 11,
+                  "vs_u": 22
+                },
+                "reentry": {
+                  "score": 97.0,
+                  "gain": 1.5,
+                  "errors": 8,
+                  "vs_u": 0
+                },
+                "mid_reentry": {
+                  "score": 97.5,
+                  "gain": 2.0,
+                  "errors": 8,
+                  "vs_u": 73
+                },
+                "old_selected_reentry": {
+                  "score": 97.0,
+                  "gain": 1.5,
+                  "errors": 8,
+                  "vs_u": 0
+                },
+                "old_both_reentry": {
+                  "score": 97.5,
+                  "gain": 2.0,
+                  "errors": 8,
+                  "vs_u": 5
+                }
+              }
+            },
+            "outside": {
+              "pairs": 20,
+              "plus": 3,
+              "minus": 0,
+              "nonzero": 3,
+              "expected_observed": 1.5,
+              "zero_probability": "1/8",
+              "variance_sum": 2.25,
+              "calls": 52,
+              "rows": 361,
+              "slots": 492,
+              "visits": 4160,
+              "fair": 19.25,
+              "best": 20.5,
+              "arms": {
+                "u": {
+                  "score": 20.5,
+                  "gain": 1.25,
+                  "errors": 0,
+                  "vs_u": 0
+                },
+                "mid_u": {
+                  "score": 18.0,
+                  "gain": -1.25,
+                  "errors": 3,
+                  "vs_u": 20
+                },
+                "old_selected_u": {
+                  "score": 20.5,
+                  "gain": 1.25,
+                  "errors": 0,
+                  "vs_u": 0
+                },
+                "old_both_u": {
+                  "score": 20.5,
+                  "gain": 1.25,
+                  "errors": 0,
+                  "vs_u": 0
+                },
+                "fixed": {
+                  "score": 20.5,
+                  "gain": 1.25,
+                  "errors": 0,
+                  "vs_u": 1
+                },
+                "mid_fixed": {
+                  "score": 20.5,
+                  "gain": 1.25,
+                  "errors": 0,
+                  "vs_u": 5
+                },
+                "old_selected_fixed": {
+                  "score": 20.5,
+                  "gain": 1.25,
+                  "errors": 0,
+                  "vs_u": 0
+                },
+                "old_both_fixed": {
+                  "score": 20.5,
+                  "gain": 1.25,
+                  "errors": 0,
+                  "vs_u": 0
+                },
+                "likelihood": {
+                  "score": 20.5,
+                  "gain": 1.25,
+                  "errors": 0,
+                  "vs_u": 0
+                },
+                "mid_likelihood": {
+                  "score": 20.5,
+                  "gain": 1.25,
+                  "errors": 0,
+                  "vs_u": 4
+                },
+                "old_selected_likelihood": {
+                  "score": 20.5,
+                  "gain": 1.25,
+                  "errors": 0,
+                  "vs_u": 0
+                },
+                "old_both_likelihood": {
+                  "score": 20.5,
+                  "gain": 1.25,
+                  "errors": 0,
+                  "vs_u": 0
+                },
+                "reentry": {
+                  "score": 20.5,
+                  "gain": 1.25,
+                  "errors": 0,
+                  "vs_u": 0
+                },
+                "mid_reentry": {
+                  "score": 20.5,
+                  "gain": 1.25,
+                  "errors": 0,
+                  "vs_u": 4
+                },
+                "old_selected_reentry": {
+                  "score": 20.5,
+                  "gain": 1.25,
+                  "errors": 0,
+                  "vs_u": 0
+                },
+                "old_both_reentry": {
+                  "score": 20.5,
+                  "gain": 1.25,
+                  "errors": 0,
+                  "vs_u": 0
+                }
+              }
+            },
+            "odd": {
+              "othello6": [
+                95
+              ],
+              "othello8": [],
+              "gravity_connect4": [
+                88
+              ],
+              "hex5": [
+                93
+              ],
+              "gomoku7": []
+            }
+          },
+          "reverse": {
+            "all": {
+              "pairs": 107,
+              "plus": 15,
+              "minus": 9,
+              "nonzero": 24,
+              "expected_observed": 12.0,
+              "zero_probability": "1/16777216",
+              "variance_sum": 21.0,
+              "calls": 260,
+              "rows": 1966,
+              "slots": 2614,
+              "visits": 22256,
+              "fair": 95.5,
+              "best": 106.5,
+              "arms": {
+                "u": {
+                  "score": 99.0,
+                  "gain": 3.5,
+                  "errors": 9,
+                  "vs_u": 0
+                },
+                "mid_u": {
+                  "score": 92.0,
+                  "gain": -3.5,
+                  "errors": 15,
+                  "vs_u": 107
+                },
+                "old_selected_u": {
+                  "score": 99.0,
+                  "gain": 3.5,
+                  "errors": 9,
+                  "vs_u": 0
+                },
+                "old_both_u": {
+                  "score": 99.0,
+                  "gain": 3.5,
+                  "errors": 9,
+                  "vs_u": 0
+                },
+                "fixed": {
+                  "score": 99.0,
+                  "gain": 3.5,
+                  "errors": 9,
+                  "vs_u": 1
+                },
+                "mid_fixed": {
+                  "score": 94.5,
+                  "gain": -1.0,
+                  "errors": 12,
+                  "vs_u": 93
+                },
+                "old_selected_fixed": {
+                  "score": 99.0,
+                  "gain": 3.5,
+                  "errors": 9,
+                  "vs_u": 0
+                },
+                "old_both_fixed": {
+                  "score": 99.0,
+                  "gain": 3.5,
+                  "errors": 9,
+                  "vs_u": 0
+                },
+                "likelihood": {
+                  "score": 99.0,
+                  "gain": 3.5,
+                  "errors": 9,
+                  "vs_u": 1
+                },
+                "mid_likelihood": {
+                  "score": 93.5,
+                  "gain": -2.0,
+                  "errors": 14,
+                  "vs_u": 73
+                },
+                "old_selected_likelihood": {
+                  "score": 99.0,
+                  "gain": 3.5,
+                  "errors": 9,
+                  "vs_u": 0
+                },
+                "old_both_likelihood": {
+                  "score": 96.0,
+                  "gain": 0.5,
+                  "errors": 12,
+                  "vs_u": 12
+                },
+                "reentry": {
+                  "score": 99.0,
+                  "gain": 3.5,
+                  "errors": 9,
+                  "vs_u": 1
+                },
+                "mid_reentry": {
+                  "score": 93.5,
+                  "gain": -2.0,
+                  "errors": 14,
+                  "vs_u": 69
+                },
+                "old_selected_reentry": {
+                  "score": 99.0,
+                  "gain": 3.5,
+                  "errors": 9,
+                  "vs_u": 0
+                },
+                "old_both_reentry": {
+                  "score": 96.0,
+                  "gain": 0.5,
+                  "errors": 12,
+                  "vs_u": 5
+                }
+              }
+            },
+            "outside": {
+              "pairs": 20,
+              "plus": 3,
+              "minus": 0,
+              "nonzero": 3,
+              "expected_observed": 1.5,
+              "zero_probability": "1/8",
+              "variance_sum": 2.25,
+              "calls": 52,
+              "rows": 360,
+              "slots": 492,
+              "visits": 4160,
+              "fair": 19.25,
+              "best": 20.5,
+              "arms": {
+                "u": {
+                  "score": 20.5,
+                  "gain": 1.25,
+                  "errors": 0,
+                  "vs_u": 0
+                },
+                "mid_u": {
+                  "score": 18.0,
+                  "gain": -1.25,
+                  "errors": 3,
+                  "vs_u": 20
+                },
+                "old_selected_u": {
+                  "score": 20.5,
+                  "gain": 1.25,
+                  "errors": 0,
+                  "vs_u": 0
+                },
+                "old_both_u": {
+                  "score": 20.5,
+                  "gain": 1.25,
+                  "errors": 0,
+                  "vs_u": 0
+                },
+                "fixed": {
+                  "score": 20.5,
+                  "gain": 1.25,
+                  "errors": 0,
+                  "vs_u": 1
+                },
+                "mid_fixed": {
+                  "score": 20.5,
+                  "gain": 1.25,
+                  "errors": 0,
+                  "vs_u": 6
+                },
+                "old_selected_fixed": {
+                  "score": 20.5,
+                  "gain": 1.25,
+                  "errors": 0,
+                  "vs_u": 0
+                },
+                "old_both_fixed": {
+                  "score": 20.5,
+                  "gain": 1.25,
+                  "errors": 0,
+                  "vs_u": 0
+                },
+                "likelihood": {
+                  "score": 20.5,
+                  "gain": 1.25,
+                  "errors": 0,
+                  "vs_u": 1
+                },
+                "mid_likelihood": {
+                  "score": 20.5,
+                  "gain": 1.25,
+                  "errors": 0,
+                  "vs_u": 5
+                },
+                "old_selected_likelihood": {
+                  "score": 20.5,
+                  "gain": 1.25,
+                  "errors": 0,
+                  "vs_u": 0
+                },
+                "old_both_likelihood": {
+                  "score": 20.5,
+                  "gain": 1.25,
+                  "errors": 0,
+                  "vs_u": 0
+                },
+                "reentry": {
+                  "score": 20.5,
+                  "gain": 1.25,
+                  "errors": 0,
+                  "vs_u": 1
+                },
+                "mid_reentry": {
+                  "score": 20.5,
+                  "gain": 1.25,
+                  "errors": 0,
+                  "vs_u": 5
+                },
+                "old_selected_reentry": {
+                  "score": 20.5,
+                  "gain": 1.25,
+                  "errors": 0,
+                  "vs_u": 0
+                },
+                "old_both_reentry": {
+                  "score": 20.5,
+                  "gain": 1.25,
+                  "errors": 0,
+                  "vs_u": 0
+                }
+              }
+            },
+            "odd": {
+              "othello6": [
+                0
+              ],
+              "othello8": [],
+              "gravity_connect4": [
+                3
+              ],
+              "hex5": [
+                3
+              ],
+              "gomoku7": []
+            }
+          }
+        }
+      },
+      "trace": "4c9605e3d48346d4f181de140699599c4b4ef4b25138318c28c0e4b55f9fa018"
+    }
+  }
+}
