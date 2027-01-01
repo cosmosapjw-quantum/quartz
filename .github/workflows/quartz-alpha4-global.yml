@@ -1,0 +1,66 @@
+name: quartz-alpha4-global
+on:
+  workflow_dispatch:
+  push:
+    paths: &scope
+      - ".github/workflows/quartz-alpha4-global.yml"
+      - "prototype/releases/quartz-engine-1.3.0-alpha.4-*"
+      - "docs/superpowers/plans/quartz-v1.3-production-alpha3-*/DAG.json"
+  pull_request:
+    paths: *scope
+permissions:
+  contents: read
+jobs:
+  format:
+    name: Compile and compare historical copies, check changed files strictly
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m venv venv
+          venv/bin/python -m pip install ruff==0.15.22
+          venv/bin/python -B -m tools.v13.a3_build format
+          venv/bin/python -m ruff check tools/v13/a4_*.py tests/test_v13_a4_*.py
+          venv/bin/python -m ruff format --check tools/v13/a4_*.py tests/test_v13_a4_*.py
+          git diff --exit-code
+  public:
+    name: Public Python suite including origin174 and real loop, M01 requires local data
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      CUDA_VISIBLE_DEVICES: ""
+      PYTHONPATH: ${{ github.workspace }}
+      RAYON_NUM_THREADS: "2"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      NUMEXPR_NUM_THREADS: "1"
+      QUARTZ_FORCE_EAGER_EVAL: "1"
+      QUARTZ_SAFE_RUNTIME: "1"
+      QUARTZ_SAFE_BOOTSTRAP_TARGET_CAP: "2"
+      QUARTZ_SAFE_SELFPLAY_PARALLEL_CAP: "1"
+      QUARTZ_SAFE_SELFPLAY_BATCH_GAMES_CAP: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m venv venv
+          venv/bin/python -m pip install -e '.[dev]' --extra-index-url https://download.pytorch.org/whl/cpu
+          cargo build --release --locked
+      - name: Run original tests using published observer weights
+        run: |
+          venv/bin/python -B -m tools.v13.a3_build public
+          git diff --exit-code
