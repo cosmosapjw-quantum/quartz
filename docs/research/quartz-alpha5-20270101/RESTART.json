@@ -1,0 +1,63 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "first": {
+    "binding": {
+      "pilot": "975473cff6ef9b7ba83794060bec7fb7875a95bffce476ea190adf80a4dea9c2",
+      "source": "24f405a61807356eeea2dd749b27bf083921a6a4ed7dbd8188bbb1a38756bdac",
+      "inputs": "128d4766c191bfd7b53267bf293de6cf9c3b0110dd3bc8942d086b2f9c577d6e",
+      "parent": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df",
+      "order": "e0e781cee7ed2aa047ce6fe9ea6012b50cd3e082d916b44dcd743ffb92593ca2",
+      "rows": 1093,
+      "batch": 64,
+      "lr": 0.001,
+      "gpu": "NVIDIA GeForce RTX 3070 Ti",
+      "torch": "2.11.0+cu128",
+      "cuda": "12.8"
+    },
+    "pid": 3972416,
+    "bytes": "d8b9b8f9bce9ec2c1c4f09cb37cb257e339813ba1849a1a1b56853e1404798dd",
+    "semantic": "a98937c3476b0615623bec3a7a05889b9a412469d6ffd6c16898036a3afe08e8",
+    "components": {
+      "model": "e0508faef7d590f3daa3b3bd9b72a8038766a5cecf28fa6e049a62db0f9531a0",
+      "optimizer": "581e767f6e9e4de7a0950d8eed650002e6cd3eb71aab458adcc8c592788b50ec",
+      "order": "e2190e7b2534ebb2802860a060326991786a1c899e18de30636651874366d56b",
+      "losses": "4a10a0fd71e0d9ac8b49eecf06ff9d2c4fe9f09a2b5758d9ac0375281129587e",
+      "step": "048bd36d0042a0a09e78f7854a9d76f3831f684e2eaa393fde335713f9869206",
+      "cpu": "93d71dc86e44a6d6ada631e2311175cb3278435f14054c58807a22a4bfdd7a99",
+      "cuda": "46586915db3208b3eda95e4914db70a760449909542d3d2209d7cac4ec2b0e0f"
+    },
+    "optimizer_slots": 61
+  },
+  "second_pid": 3972962,
+  "step": 9,
+  "steps": 18,
+  "losses": [
+    3.6546435356140137,
+    3.3010876178741455,
+    3.4236302375793457,
+    3.2277824878692627,
+    3.199580192565918,
+    3.2544171810150146,
+    3.2127819061279297,
+    3.1841821670532227,
+    3.0755228996276855,
+    3.163910150527954,
+    3.28727126121521,
+    3.0856773853302,
+    3.28749418258667,
+    3.0622928142547607,
+    3.109849452972412,
+    3.2423527240753174,
+    3.015866279602051,
+    2.890462636947632
+  ],
+  "original_checkpoint": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2",
+  "restored_state_matches": true,
+  "target_hash": "8f3b8b1c6373538ceb61eed35c5b81b66be676bccb2d143e977ccb177d1887f2",
+  "resumed_hash": "8f3b8b1c6373538ceb61eed35c5b81b66be676bccb2d143e977ccb177d1887f2",
+  "equal_tensors": 67,
+  "elements": 1320292,
+  "optimizer_slots": 61
+}
