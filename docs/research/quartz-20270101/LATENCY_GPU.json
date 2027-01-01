@@ -1,0 +1,122 @@
+{
+  "cpu": "0b844b8b37d8243e3e3e08efd0c53e6c88dc64d05669d567a10fd9180d17fcd3",
+  "crossover": "af23af9404545189d58cfeb38f7449851bc6154d490da85c76466e4b180c9655",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "groups": {
+    "after_fixed": {
+      "above_reserve": 1,
+      "events": [
+        {
+          "lane": "gomoku7",
+          "lower_ns": 1574113,
+          "model": "Combo171",
+          "request_ms": 8.133359,
+          "rtt_ns": 8267002,
+          "search_ms": 6.543247,
+          "upper_ns": 1575112
+        }
+      ],
+      "lower_ns": {
+        "max": 1574113,
+        "n": 576,
+        "p50": 293950,
+        "p95": 809875,
+        "total": 200400752
+      }
+    },
+    "after_quartz_prod": {
+      "above_reserve": 3,
+      "events": [
+        {
+          "lane": "gomoku15_omok",
+          "lower_ns": 1825049,
+          "model": "Combo171",
+          "request_ms": 8.190697,
+          "rtt_ns": 8452101,
+          "search_ms": 6.343649,
+          "upper_ns": 1826048
+        },
+        {
+          "lane": "go9_cn",
+          "lower_ns": 163717,
+          "model": "Combo171",
+          "request_ms": 8.473361,
+          "rtt_ns": 8543293,
+          "search_ms": 8.252645,
+          "upper_ns": 164716
+        }
+      ],
+      "lower_ns": {
+        "max": 1825049,
+        "n": 576,
+        "p50": 345156,
+        "p95": 787102,
+        "total": 219865451
+      }
+    },
+    "before_fixed": {
+      "above_reserve": 1,
+      "events": [
+        {
+          "lane": "gomoku7",
+          "lower_ns": 1446092,
+          "model": "Combo171",
+          "request_ms": 7.992884,
+          "rtt_ns": 8201137,
+          "search_ms": 6.514793,
+          "upper_ns": 1447091
+        },
+        {
+          "lane": "gomoku15_omok",
+          "lower_ns": 343247,
+          "model": "Combo171",
+          "request_ms": 8.994676,
+          "rtt_ns": 9099334,
+          "search_ms": 8.61543,
+          "upper_ns": 344246
+        }
+      ],
+      "lower_ns": {
+        "max": 1446092,
+        "n": 576,
+        "p50": 297829,
+        "p95": 704307,
+        "total": 192083857
+      }
+    },
+    "before_quartz_prod": {
+      "above_reserve": 1,
+      "events": [
+        {
+          "lane": "hex5",
+          "lower_ns": 288965,
+          "model": "Gen2-174",
+          "request_ms": 8.215593,
+          "rtt_ns": 8321383,
+          "search_ms": 7.900629,
+          "upper_ns": 289964
+        },
+        {
+          "lane": "gomoku7",
+          "lower_ns": 1439878,
+          "model": "Gen2-174",
+          "request_ms": 7.808053,
+          "rtt_ns": 8013532,
+          "search_ms": 6.353176,
+          "upper_ns": 1440877
+        }
+      ],
+      "lower_ns": {
+        "max": 1439878,
+        "n": 576,
+        "p50": 355637,
+        "p95": 776488,
+        "total": 219689049
+      }
+    }
+  },
+  "raw": "8d61dd1c7cb66a52691a8539cadc8a0b04263c0cba2dbd90cee05bcc0cb58c33",
+  "scope": "development_only",
+  "source": "ba94b473a4600b63add15b7247473fc9ebc76aaf324655fb2866a4555f7aeffc"
+}

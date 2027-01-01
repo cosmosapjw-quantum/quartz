@@ -1,0 +1,246 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "stage": "Jan01",
+  "source": "36e8e9cd508deb23fa069f99e65a012149b06b20f4ff1835e32955eba9194919",
+  "binaries": [
+    "32242d4bb8fe2999ea631a67bcd1019d4ccc8d926cf2e6c1f1415963596458c2",
+    "d46b52639f6ecc89b15cd12a8c7c4fe599c6c06ca5ede8a8d7bab4522a73b2b1"
+  ],
+  "gpu": "NVIDIA GeForce RTX 3070 Ti",
+  "reference": "2efddbba9f0357d4c60b53a3c6da96de534922e4bd8bcaa943226d97626bd275",
+  "distinct": 66,
+  "joined": "8d61dd1c7cb66a52691a8539cadc8a0b04263c0cba2dbd90cee05bcc0cb58c33",
+  "requests": 2304,
+  "historical_late_requests": 35,
+  "historical_late_keys": 33,
+  "paired_after_minus_before_ns": {
+    "n": 576,
+    "median": -10034.0,
+    "p95": 509882.0,
+    "maximum": 1826558.5
+  },
+  "cells": {
+    "before_on": {
+      "n": 576,
+      "median": 6753528.0,
+      "p95": 7333409,
+      "maximum": 9099334,
+      "late": 2,
+      "earlier_late_keys_overruns": 0
+    },
+    "after_off": {
+      "n": 576,
+      "median": 6739332.0,
+      "p95": 7396417,
+      "maximum": 8543293,
+      "late": 2,
+      "earlier_late_keys_overruns": 0
+    },
+    "before_off": {
+      "n": 576,
+      "median": 6725139.0,
+      "p95": 7320664,
+      "maximum": 8321383,
+      "late": 2,
+      "earlier_late_keys_overruns": 1
+    },
+    "after_on": {
+      "n": 576,
+      "median": 6721774.0,
+      "p95": 7421415,
+      "maximum": 8267002,
+      "late": 1,
+      "earlier_late_keys_overruns": 0
+    }
+  },
+  "events": [
+    {
+      "model": "Combo171",
+      "lane": "gomoku7",
+      "arm": "fixed",
+      "j": 1,
+      "version": "after",
+      "server": 0,
+      "clock_ns": 8267002,
+      "earlier_late": false,
+      "traced": true,
+      "parts": {
+        "input": 12133,
+        "to_formatter": 8115225,
+        "base_json": 18735,
+        "api_and_policy": 18525,
+        "stringify": 19006,
+        "return_path": 8797,
+        "write": 17613,
+        "flush": 30,
+        "client_tail": 56938
+      },
+      "server_ms": 8.133359,
+      "search_ms": 6.543247
+    },
+    {
+      "model": "Combo171",
+      "lane": "gomoku7",
+      "arm": "fixed",
+      "j": 2,
+      "version": "before",
+      "server": 1,
+      "clock_ns": 8201137,
+      "earlier_late": true,
+      "traced": false,
+      "parts": null,
+      "server_ms": 7.992884,
+      "search_ms": 6.514793
+    },
+    {
+      "model": "Combo171",
+      "lane": "gomoku15_omok",
+      "arm": "quartz_prod",
+      "j": 0,
+      "version": "after",
+      "server": 0,
+      "clock_ns": 8452101,
+      "earlier_late": false,
+      "traced": false,
+      "parts": null,
+      "server_ms": 8.190697,
+      "search_ms": 6.343649
+    },
+    {
+      "model": "Combo171",
+      "lane": "gomoku15_omok",
+      "arm": "fixed",
+      "j": 1,
+      "version": "before",
+      "server": 0,
+      "clock_ns": 9099334,
+      "earlier_late": false,
+      "traced": true,
+      "parts": {
+        "input": 15179,
+        "to_formatter": 8982262,
+        "base_json": 12514,
+        "api_and_policy": 8596,
+        "stringify": 15199,
+        "return_path": 5240,
+        "write": 15609,
+        "flush": 441,
+        "client_tail": 44294
+      },
+      "server_ms": 8.994676,
+      "search_ms": 8.61543
+    },
+    {
+      "model": "Combo171",
+      "lane": "go9_cn",
+      "arm": "quartz_prod",
+      "j": 2,
+      "version": "after",
+      "server": 0,
+      "clock_ns": 8543293,
+      "earlier_late": false,
+      "traced": false,
+      "parts": null,
+      "server_ms": 8.473361,
+      "search_ms": 8.252645
+    },
+    {
+      "model": "Gen2-174",
+      "lane": "hex5",
+      "arm": "quartz_prod",
+      "j": 3,
+      "version": "before",
+      "server": 1,
+      "clock_ns": 8321383,
+      "earlier_late": false,
+      "traced": false,
+      "parts": null,
+      "server_ms": 8.215593,
+      "search_ms": 7.900629
+    },
+    {
+      "model": "Gen2-174",
+      "lane": "gomoku7",
+      "arm": "quartz_prod",
+      "j": 3,
+      "version": "before",
+      "server": 1,
+      "clock_ns": 8013532,
+      "earlier_late": false,
+      "traced": true,
+      "parts": {
+        "input": 9729,
+        "to_formatter": 7789168,
+        "base_json": 18936,
+        "api_and_policy": 14106,
+        "stringify": 18134,
+        "return_path": 17944,
+        "write": 19587,
+        "flush": 30,
+        "client_tail": 125898
+      },
+      "server_ms": 7.808053,
+      "search_ms": 6.353176
+    }
+  ],
+  "breakdown": {
+    "before_quartz_prod": {
+      "rtt": {
+        "n": 576,
+        "median": 6718076.5,
+        "p95": 7295686,
+        "maximum": 8321383
+      },
+      "over": 2,
+      "server_over": 1,
+      "search_over": 0,
+      "sims": 643583,
+      "blocks": 40331,
+      "gpu_blocks": 669
+    },
+    "before_fixed": {
+      "rtt": {
+        "n": 576,
+        "median": 6774457.5,
+        "p95": 7356110,
+        "maximum": 9099334
+      },
+      "over": 2,
+      "server_over": 1,
+      "search_over": 1,
+      "sims": 362000,
+      "blocks": 22707,
+      "gpu_blocks": 576
+    },
+    "after_quartz_prod": {
+      "rtt": {
+        "n": 576,
+        "median": 6709840.5,
+        "p95": 7297580,
+        "maximum": 8543293
+      },
+      "over": 2,
+      "server_over": 2,
+      "search_over": 1,
+      "sims": 641886,
+      "blocks": 40237,
+      "gpu_blocks": 670
+    },
+    "after_fixed": {
+      "rtt": {
+        "n": 576,
+        "median": 6766207.5,
+        "p95": 7484163,
+        "maximum": 8267002
+      },
+      "over": 1,
+      "server_over": 1,
+      "search_over": 0,
+      "sims": 366189,
+      "blocks": 22965,
+      "gpu_blocks": 576
+    }
+  }
+}
