@@ -1,0 +1,172 @@
+{
+  "actions": 1874,
+  "archive": "3499f84fe6074302956b128baaad69800a8f5e9616b09434f984b89d7663c841",
+  "benchmark": "783b7e100e176e275e552ecdb3f951ab7aee351f57c6e4f9a35e6df46867e305",
+  "counts": {
+    "per_game": {
+      "calls": 634,
+      "hits": 0,
+      "late": 0,
+      "median_ns": 41087.0,
+      "n": 634,
+      "nodes": 76573,
+      "ns": 28209966,
+      "p99_ns": 116691
+    },
+    "pooled": {
+      "calls": 553,
+      "hits": 81,
+      "late": 0,
+      "median_ns": 39509.5,
+      "n": 634,
+      "nodes": 66541,
+      "ns": 25473267,
+      "p99_ns": 123053
+    },
+    "reference": {
+      "calls": 634,
+      "hits": 0,
+      "late": 0,
+      "median_ns": 55455.0,
+      "n": 634,
+      "nodes": 76573,
+      "ns": 38198157,
+      "p99_ns": 169340
+    },
+    "replay": {
+      "calls": 0,
+      "hits": 634,
+      "late": 0,
+      "median_ns": 7539.0,
+      "n": 634,
+      "nodes": 0,
+      "ns": 5689414,
+      "p99_ns": 16381
+    }
+  },
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "games": 150,
+  "histories": 553,
+  "initial": {
+    "counts": {
+      "per_game": {
+        "calls": 634,
+        "hits": 0,
+        "late": 0,
+        "median_ns": 63129.5,
+        "n": 634,
+        "nodes": 76573,
+        "ns": 44088175,
+        "p99_ns": 147760
+      },
+      "pooled": {
+        "calls": 553,
+        "hits": 81,
+        "late": 0,
+        "median_ns": 60739.5,
+        "n": 634,
+        "nodes": 66541,
+        "ns": 40176961,
+        "p99_ns": 140416
+      },
+      "reference": {
+        "calls": 634,
+        "hits": 0,
+        "late": 0,
+        "median_ns": 53165.5,
+        "n": 634,
+        "nodes": 76573,
+        "ns": 37713550,
+        "p99_ns": 137280
+      },
+      "replay": {
+        "calls": 0,
+        "hits": 634,
+        "late": 0,
+        "median_ns": 7318.5,
+        "n": 634,
+        "nodes": 0,
+        "ns": 5422613,
+        "p99_ns": 14658
+      }
+    },
+    "source": "53cd3acaef4351e7c2551ef075c1dbc5b52f595065cc460123d7b9d838e4b1b7"
+  },
+  "lanes": {
+    "gravity_connect4": 64,
+    "hex5": 71,
+    "othello6": 251,
+    "othello8": 248
+  },
+  "limit": 128,
+  "panel": "5f210ac4e81fa9517b7dda92adbfead5cefce832980f8f23071b8e5d9ef876aa",
+  "positions": 549,
+  "raw": {
+    "gomoku7": "878e6acecba7b91a141b600f73c49aa578812e509d304bb417821a3ce411d614",
+    "gravity_connect4": "f136aefd2117412b8c63c638c0ce60cd220219fdbf362241b5abab9339971a60",
+    "hex5": "f44b4bedd04b964c731823bc4ed7bd5ccf935542ef938bbf28e945bf7f08d7f6",
+    "othello6": "0c6950b9f9d37e6e5475803a788b19d452e85432101871f70d8bdb1bb6ea359c",
+    "othello8": "7f68c1478615d84a8113de344d44a8bde7f386bf81153243e889049aca55ea51"
+  },
+  "records": "01fdfd549adfa9bf86de1000bcaa81310a70773bfe0616102e280046e5eba85a",
+  "repeat": {
+    "median_fraction_saved": 0.2377024766524699,
+    "runs": [
+      {
+        "pass_index": 0,
+        "per_game_ns": 27249656,
+        "reference_ns": 36597729,
+        "saving": 0.25542767967925006
+      },
+      {
+        "pass_index": 1,
+        "per_game_ns": 27584890,
+        "reference_ns": 35705193,
+        "saving": 0.22742638584813135
+      },
+      {
+        "pass_index": 2,
+        "per_game_ns": 28093430,
+        "reference_ns": 39112905,
+        "saving": 0.2817350181481023
+      },
+      {
+        "pass_index": 3,
+        "per_game_ns": 26521103,
+        "reference_ns": 34902984,
+        "saving": 0.24014797703256552
+      },
+      {
+        "pass_index": 4,
+        "per_game_ns": 40816946,
+        "reference_ns": 43287396,
+        "saving": 0.05707088502158919
+      },
+      {
+        "pass_index": 5,
+        "per_game_ns": 28147878,
+        "reference_ns": 35067170,
+        "saving": 0.19731538073930688
+      },
+      {
+        "pass_index": 6,
+        "per_game_ns": 27241371,
+        "reference_ns": 36176094,
+        "saving": 0.2469786539143778
+      },
+      {
+        "pass_index": 7,
+        "per_game_ns": 26536950,
+        "reference_ns": 34700480,
+        "saving": 0.2352569762723743
+      }
+    ],
+    "source": "e3ca2d61ab6c16fa77d2be1ac0c4b1358beaa1a7caaac5c45034562818f9db0d"
+  },
+  "roots": 634,
+  "scope": "development_only",
+  "solver": "bd976b646ead05b7dd00d44a29fdbf183f45d0d307c788df1f6e9808a78afd7a",
+  "source": "739df2e23f40ef368b6eb67eaa9337c1586ab118a45e73626e4a59c4645326a1",
+  "tests": "a9beaa6fa4a3678fdf19cbd796abcbc00b94b31706b2b07534c3da8df7f7a8ed"
+}
