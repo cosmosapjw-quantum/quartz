@@ -1,0 +1,112 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "source": "b25f305027dd695015264fd9a488cf55836269a808e67670f07c9b4cfbe1f975",
+  "games": "d6a5d02274312ebb5fe5b1584c4b9e784552d3621434fa2b583c2e447371b43f",
+  "old_gate": "08a5a8b3b48264764faf5d11a3ae2a244a2661878b9e10644cd9d91928aa5102",
+  "new_gate": "841a25083c3565cc66e064a10b876b31162ed7d358ac6bf4d8ff6977e0b8bb2f",
+  "raw": "00e714b23dc8f6ff4cc699ab8bc64e6e28baa5e3e9c20639e955542708ca38ad",
+  "results": {
+    "GQ-root": {
+      "n": 368,
+      "bounds": 15040,
+      "old": {
+        "ns": 946712989,
+        "wall_ns": 964448917,
+        "nodes": 24111405,
+        "median_wall_ns": 2622159.0,
+        "p95_wall_ns": 4050655.6999999997
+      },
+      "new": {
+        "ns": 1593893,
+        "wall_ns": 15857685,
+        "nodes": 15408,
+        "median_wall_ns": 40430.5,
+        "p95_wall_ns": 63120.5
+      },
+      "wall_speedup": 60.81902352077242,
+      "internal_speedup": 593.9626995036681
+    },
+    "GQ4-root": {
+      "n": 505,
+      "bounds": 19791,
+      "old": {
+        "ns": 1145772572,
+        "wall_ns": 1173126494,
+        "nodes": 29713179,
+        "median_wall_ns": 2300657.0,
+        "p95_wall_ns": 3843760.799999999
+      },
+      "new": {
+        "ns": 2254779,
+        "wall_ns": 21604696,
+        "nodes": 20296,
+        "median_wall_ns": 39844.0,
+        "p95_wall_ns": 61785.79999999997
+      },
+      "wall_speedup": 54.299606622560205,
+      "internal_speedup": 508.15293738322026
+    },
+    "GQ4-post": {
+      "n": 1139,
+      "bounds": 45173,
+      "old": {
+        "ns": 2717811716,
+        "wall_ns": 2781732681,
+        "nodes": 68638172,
+        "median_wall_ns": 2446430.0,
+        "p95_wall_ns": 3566505.1
+      },
+      "new": {
+        "ns": 5232844,
+        "wall_ns": 49653121,
+        "nodes": 46312,
+        "median_wall_ns": 40486.0,
+        "p95_wall_ns": 64374.999999999985
+      },
+      "wall_speedup": 56.023319883557775,
+      "internal_speedup": 519.3756427671071
+    },
+    "GQ4": {
+      "n": 1644,
+      "bounds": 64964,
+      "old": {
+        "ns": 3863584288,
+        "wall_ns": 3954859175,
+        "nodes": 98351351,
+        "median_wall_ns": 2409707.0,
+        "p95_wall_ns": 3614290.9999999995
+      },
+      "new": {
+        "ns": 7487623,
+        "wall_ns": 71257817,
+        "nodes": 66608,
+        "median_wall_ns": 40295.5,
+        "p95_wall_ns": 64149.849999999984
+      },
+      "wall_speedup": 55.50070632952452,
+      "internal_speedup": 515.9961029020825
+    },
+    "all": {
+      "n": 2012,
+      "bounds": 80004,
+      "old": {
+        "ns": 4810297277,
+        "wall_ns": 4919308092,
+        "nodes": 122462756,
+        "median_wall_ns": 2447056.5,
+        "p95_wall_ns": 3710939.9499999997
+      },
+      "new": {
+        "ns": 9081516,
+        "wall_ns": 87115502,
+        "nodes": 82016,
+        "median_wall_ns": 40305.5,
+        "p95_wall_ns": 63913.94999999996
+      },
+      "wall_speedup": 56.46880267073477,
+      "internal_speedup": 529.6799870197883
+    }
+  }
+}
