@@ -1,0 +1,805 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "source": "72501cc5ea021e6ccc609247e09713df121652ab751c9461aa4ccc029470831b",
+  "protocol": "7b8d4f4b8631d361c7c1619e41a7d7ca1df2b88ad4586c2d0e9ccc1959e7e88c",
+  "gpu": "NVIDIA GeForce RTX 3070 Ti",
+  "torch": "2.11.0+cu128",
+  "training": "844a61f180ba5617fe28303ba0ec90f19b4184e724009bc9fa51557b077ad13f",
+  "data": "fbff8e626e6a97af251e6302dbbc3514d898e016c8b8fff6928af985f4e6df0a",
+  "fits": [
+    {
+      "initial": "0acfc503e499a9d6a79bbdd7b5851ab5bc7a997de7e3545070e015ecd293349b",
+      "train_s": 19.71451678100857,
+      "order": "759282d7e5848677b9852ddd13f54e300a891bdf6c68e9aa34a448d2f52d951c",
+      "steps": 385,
+      "checkpoint": "877c1a7bf567006f237dc90752112e0e38c0f71cf60a653d3746b4799643cfb4",
+      "peak_mib": 670.0,
+      "arm": "CC-V0",
+      "seed": 4109201,
+      "verified_reload": true,
+      "old": {
+        "regret": 0.29150390625,
+        "soft": 0.30187451942038024,
+        "mse": 1.7409815560234827
+      },
+      "flat": {
+        "n": 352,
+        "mse": 1.299663150335053,
+        "bias": 0.6281292311604457,
+        "regret": 0,
+        "wrong_sign": 185,
+        "decisive": 348
+      },
+      "vary": {
+        "n": 419,
+        "mse": 0.6385356427751375,
+        "bias": -0.5977805980663471,
+        "regret": 1.0501193317422435,
+        "wrong_sign": 117,
+        "decisive": 400
+      },
+      "whole": {
+        "n": 771,
+        "mse": 0.9403733634769408,
+        "bias": -0.038091545034140764,
+        "regret": 0.5706874189364461,
+        "wrong_sign": 302,
+        "decisive": 748
+      },
+      "hits": 8,
+      "gomoku_sign": 253,
+      "gomoku_mean": 0.8490733391211438,
+      "prediction": "7326ed73a4cb5f9f91d49d777e7f9142d0ec8b2102283ea073a09dcbc4f085cd"
+    },
+    {
+      "initial": "0acfc503e499a9d6a79bbdd7b5851ab5bc7a997de7e3545070e015ecd293349b",
+      "train_s": 9.748010479990626,
+      "order": "759282d7e5848677b9852ddd13f54e300a891bdf6c68e9aa34a448d2f52d951c",
+      "steps": 385,
+      "checkpoint": "2bea47d9201aff49c0bf8b2102e87684e31b9c4d8a081c05832e9811ca05182a",
+      "peak_mib": 1274.0,
+      "arm": "CC-V1",
+      "seed": 4109201,
+      "verified_reload": true,
+      "old": {
+        "regret": 0.2919921875,
+        "soft": 0.3017767400048399,
+        "mse": 1.4451913273668864
+      },
+      "flat": {
+        "n": 352,
+        "mse": 0.9276143915561391,
+        "bias": 0.2466446494191504,
+        "regret": 0,
+        "wrong_sign": 107,
+        "decisive": 348
+      },
+      "vary": {
+        "n": 419,
+        "mse": 0.7138590669525622,
+        "bias": -0.6746156540258091,
+        "regret": 1.0596658711217184,
+        "wrong_sign": 94,
+        "decisive": 400
+      },
+      "whole": {
+        "n": 771,
+        "mse": 0.8114490465381122,
+        "bias": -0.25401432223252024,
+        "regret": 0.5758754863813229,
+        "wrong_sign": 201,
+        "decisive": 748
+      },
+      "hits": 8,
+      "gomoku_sign": 253,
+      "gomoku_mean": 0.6520725756059051,
+      "prediction": "600d979993bde043d718c5d6743ee075c638c43299ca2caeb0549d83474ba661"
+    },
+    {
+      "initial": "0acfc503e499a9d6a79bbdd7b5851ab5bc7a997de7e3545070e015ecd293349b",
+      "train_s": 8.945251694007311,
+      "order": "759282d7e5848677b9852ddd13f54e300a891bdf6c68e9aa34a448d2f52d951c",
+      "steps": 385,
+      "checkpoint": "17a1438bcb0769c52a14d72524e4e2d8b142d52599ae8b1e38d742d84db3633c",
+      "peak_mib": 1274.0,
+      "arm": "PR-V0",
+      "seed": 4109201,
+      "verified_reload": true,
+      "old": {
+        "regret": 0.28857421875,
+        "soft": 0.2989048063309383,
+        "mse": 1.4064848906178937
+      },
+      "flat": {
+        "n": 352,
+        "mse": 0.9266911341153251,
+        "bias": 0.3024686434169284,
+        "regret": 0,
+        "wrong_sign": 115,
+        "decisive": 348
+      },
+      "vary": {
+        "n": 419,
+        "mse": 0.8306731355899205,
+        "bias": -0.797858569094231,
+        "regret": 0.8997613365155132,
+        "wrong_sign": 217,
+        "decisive": 400
+      },
+      "whole": {
+        "n": 771,
+        "mse": 0.8745101465898458,
+        "bias": -0.29550425157940857,
+        "regret": 0.4889753566796368,
+        "wrong_sign": 332,
+        "decisive": 748
+      },
+      "hits": 11,
+      "gomoku_sign": 253,
+      "gomoku_mean": 0.6648527850275454,
+      "prediction": "5ceb86a2060ba011004fbcdbac425cda3eaaff2f16b09d553126af0f545a6cec"
+    },
+    {
+      "initial": "0acfc503e499a9d6a79bbdd7b5851ab5bc7a997de7e3545070e015ecd293349b",
+      "train_s": 9.545066365011735,
+      "order": "759282d7e5848677b9852ddd13f54e300a891bdf6c68e9aa34a448d2f52d951c",
+      "steps": 385,
+      "checkpoint": "0e2d84512389b372c9bd210ec50e03853020c107b01e4562c61adeb0c49d5ad8",
+      "peak_mib": 1274.0,
+      "arm": "PR-V1",
+      "seed": 4109201,
+      "verified_reload": true,
+      "old": {
+        "regret": 0.283203125,
+        "soft": 0.2995261952845567,
+        "mse": 1.4011295458061126
+      },
+      "flat": {
+        "n": 352,
+        "mse": 1.2199843550404932,
+        "bias": -0.34118496867912734,
+        "regret": 0,
+        "wrong_sign": 130,
+        "decisive": 348
+      },
+      "vary": {
+        "n": 419,
+        "mse": 2.282855052994506,
+        "bias": -1.3935155880621908,
+        "regret": 1.071599045346062,
+        "wrong_sign": 287,
+        "decisive": 400
+      },
+      "whole": {
+        "n": 771,
+        "mse": 1.7976015047716623,
+        "bias": -0.913074112027381,
+        "regret": 0.582360570687419,
+        "wrong_sign": 417,
+        "decisive": 748
+      },
+      "hits": 8,
+      "gomoku_sign": 253,
+      "gomoku_mean": 0.2808298160553921,
+      "prediction": "3206ee554742b861efa91f98796c5af6abe652cdd1db3bb51854189fd61a3cf4"
+    },
+    {
+      "initial": "0acfc503e499a9d6a79bbdd7b5851ab5bc7a997de7e3545070e015ecd293349b",
+      "train_s": 8.326008687989088,
+      "order": "759282d7e5848677b9852ddd13f54e300a891bdf6c68e9aa34a448d2f52d951c",
+      "steps": 385,
+      "checkpoint": "6d4ccb216610ff1b91c44f77600b5f9acf48bc661a2565b7fd5b789e00b60577",
+      "peak_mib": 1274.0,
+      "arm": "TR-V0",
+      "seed": 4109201,
+      "verified_reload": true,
+      "old": {
+        "regret": 0.2802734375,
+        "soft": 0.2989904201612035,
+        "mse": 1.1574218254038813
+      },
+      "flat": {
+        "n": 352,
+        "mse": 1.2183559375653483,
+        "bias": 0.4143256079852025,
+        "regret": 0,
+        "wrong_sign": 158,
+        "decisive": 348
+      },
+      "vary": {
+        "n": 419,
+        "mse": 1.5965731380012687,
+        "bias": -1.0128689280523293,
+        "regret": 0.8854415274463007,
+        "wrong_sign": 246,
+        "decisive": 400
+      },
+      "whole": {
+        "n": 771,
+        "mse": 1.4238980996699535,
+        "bias": -0.36128335517916305,
+        "regret": 0.48119325551232167,
+        "wrong_sign": 404,
+        "decisive": 748
+      },
+      "hits": 11,
+      "gomoku_sign": 0,
+      "gomoku_mean": -0.2114781506447924,
+      "prediction": "f3f7f9cd33012875b72520a4882e525b329d93fcb723ec886a9c98e4d8f6d6f0"
+    },
+    {
+      "initial": "0acfc503e499a9d6a79bbdd7b5851ab5bc7a997de7e3545070e015ecd293349b",
+      "train_s": 8.701035796984797,
+      "order": "759282d7e5848677b9852ddd13f54e300a891bdf6c68e9aa34a448d2f52d951c",
+      "steps": 385,
+      "checkpoint": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df",
+      "peak_mib": 1274.0,
+      "arm": "TR-V1",
+      "seed": 4109201,
+      "verified_reload": true,
+      "old": {
+        "regret": 0.26416015625,
+        "soft": 0.302751313882311,
+        "mse": 1.3791312241702094
+      },
+      "flat": {
+        "n": 352,
+        "mse": 0.8455478655645189,
+        "bias": 0.027305756615533028,
+        "regret": 0,
+        "wrong_sign": 114,
+        "decisive": 348
+      },
+      "vary": {
+        "n": 419,
+        "mse": 0.7762486643707948,
+        "bias": -0.7764272135708798,
+        "regret": 1.0477326968973748,
+        "wrong_sign": 165,
+        "decisive": 400
+      },
+      "whole": {
+        "n": 771,
+        "mse": 0.8078872101816779,
+        "bias": -0.40948297815503376,
+        "regret": 0.569390402075227,
+        "wrong_sign": 279,
+        "decisive": 748
+      },
+      "hits": 12,
+      "gomoku_sign": 253,
+      "gomoku_mean": 0.6447959327886227,
+      "prediction": "1e5cede2c0c7266b1845b91fff7a13e7fac8347e7b693bd17d6d57cd0bba5020"
+    },
+    {
+      "initial": "bf31a05534df70b104d2c2807632842c834158e198f146d0f881cdbc33a3406d",
+      "train_s": 9.145320240000729,
+      "order": "b7b1b8898f4c0eb191561277587a114070a26110134c79d4ff9d5f7177202d01",
+      "steps": 385,
+      "checkpoint": "6138057094fb1826c89a19ec7bc22717e90dda8081f47a2ef7e398a026b3b516",
+      "peak_mib": 1276.0,
+      "arm": "PR-V0",
+      "seed": 4109202,
+      "verified_reload": true,
+      "old": {
+        "regret": 0.2841796875,
+        "soft": 0.30077691858406297,
+        "mse": 2.5628593015315886
+      },
+      "flat": {
+        "n": 352,
+        "mse": 2.0870883820841057,
+        "bias": 1.0156035638313121,
+        "regret": 0,
+        "wrong_sign": 191,
+        "decisive": 348
+      },
+      "vary": {
+        "n": 419,
+        "mse": 0.910029482271542,
+        "bias": -0.4434230815539212,
+        "regret": 1.0143198090692125,
+        "wrong_sign": 106,
+        "decisive": 400
+      },
+      "whole": {
+        "n": 771,
+        "mse": 1.447415646647706,
+        "bias": 0.22269543877759906,
+        "regret": 0.5512321660181583,
+        "wrong_sign": 297,
+        "decisive": 748
+      },
+      "hits": 9,
+      "gomoku_sign": 253,
+      "gomoku_mean": 0.9977943023202919,
+      "prediction": "ccbb19caab230c3a5d66c766daf9621746db1ec6b1c9700b6751082a2939ad0f"
+    },
+    {
+      "initial": "bf31a05534df70b104d2c2807632842c834158e198f146d0f881cdbc33a3406d",
+      "train_s": 12.059423316997709,
+      "order": "b7b1b8898f4c0eb191561277587a114070a26110134c79d4ff9d5f7177202d01",
+      "steps": 385,
+      "checkpoint": "a43a8b5cba4e8077cd311d2acc3c1a27874ab7ff58d7e4cbd92312df12448fd2",
+      "peak_mib": 1276.0,
+      "arm": "PR-V1",
+      "seed": 4109202,
+      "verified_reload": true,
+      "old": {
+        "regret": 0.27880859375,
+        "soft": 0.30059394087086133,
+        "mse": 1.5537237247368862
+      },
+      "flat": {
+        "n": 352,
+        "mse": 1.0726364801120338,
+        "bias": -0.31212115036694077,
+        "regret": 0,
+        "wrong_sign": 113,
+        "decisive": 348
+      },
+      "vary": {
+        "n": 419,
+        "mse": 1.9762421255073064,
+        "bias": -1.273408759745429,
+        "regret": 0.9260143198090692,
+        "wrong_sign": 250,
+        "decisive": 400
+      },
+      "whole": {
+        "n": 771,
+        "mse": 1.5637010267016827,
+        "bias": -0.8345329640239921,
+        "regret": 0.503242542153048,
+        "wrong_sign": 363,
+        "decisive": 748
+      },
+      "hits": 8,
+      "gomoku_sign": 218,
+      "gomoku_mean": 0.13695343644100538,
+      "prediction": "b0428dfd7c77fbef23447a906a64cba095325130a3ef2835728a5fbbdc717f8c"
+    },
+    {
+      "initial": "bf31a05534df70b104d2c2807632842c834158e198f146d0f881cdbc33a3406d",
+      "train_s": 12.048681549989851,
+      "order": "b7b1b8898f4c0eb191561277587a114070a26110134c79d4ff9d5f7177202d01",
+      "steps": 385,
+      "checkpoint": "c10fc98576270a16d22f78fa22e918608ca397c58e2fe8d128bb071eb6e751b9",
+      "peak_mib": 1276.0,
+      "arm": "TR-V0",
+      "seed": 4109202,
+      "verified_reload": true,
+      "old": {
+        "regret": 0.2666015625,
+        "soft": 0.29824426102277357,
+        "mse": 1.6766430296524386
+      },
+      "flat": {
+        "n": 352,
+        "mse": 1.4373992531501056,
+        "bias": 0.6663680788849227,
+        "regret": 0,
+        "wrong_sign": 173,
+        "decisive": 348
+      },
+      "vary": {
+        "n": 419,
+        "mse": 1.1768404680599884,
+        "bias": -0.7287490504531541,
+        "regret": 0.964200477326969,
+        "wrong_sign": 121,
+        "decisive": 400
+      },
+      "whole": {
+        "n": 771,
+        "mse": 1.2957985644954246,
+        "bias": -0.09180841552837717,
+        "regret": 0.5239948119325551,
+        "wrong_sign": 294,
+        "decisive": 748
+      },
+      "hits": 9,
+      "gomoku_sign": 253,
+      "gomoku_mean": 0.6919144739510985,
+      "prediction": "5138cdebc3b84e1effdf7fd5b18096ae09306798d62a6098908220bc2633bdc4"
+    },
+    {
+      "initial": "bf31a05534df70b104d2c2807632842c834158e198f146d0f881cdbc33a3406d",
+      "train_s": 12.399661034985911,
+      "order": "b7b1b8898f4c0eb191561277587a114070a26110134c79d4ff9d5f7177202d01",
+      "steps": 385,
+      "checkpoint": "e1a52c556b3007a98ab7976f87a1e5cff78383ce76f0eb17668096b1533ae846",
+      "peak_mib": 1276.0,
+      "arm": "TR-V1",
+      "seed": 4109202,
+      "verified_reload": true,
+      "old": {
+        "regret": 0.3125,
+        "soft": 0.30651113077632197,
+        "mse": 1.1122959921126359
+      },
+      "flat": {
+        "n": 352,
+        "mse": 0.8471123041212466,
+        "bias": 0.1758031205838713,
+        "regret": 0,
+        "wrong_sign": 115,
+        "decisive": 348
+      },
+      "vary": {
+        "n": 419,
+        "mse": 0.5774695385592139,
+        "bias": -0.6838265542197375,
+        "regret": 0.9403341288782816,
+        "wrong_sign": 104,
+        "decisive": 400
+      },
+      "whole": {
+        "n": 771,
+        "mse": 0.7005749256899992,
+        "bias": -0.291362681935859,
+        "regret": 0.5110246433203631,
+        "wrong_sign": 219,
+        "decisive": 748
+      },
+      "hits": 16,
+      "gomoku_sign": 249,
+      "gomoku_mean": 0.21129327501895517,
+      "prediction": "5bd6fc0a76a7cff5e0f3c0cb7425470c80d50eaaf6249cc0510e73dc56846aa9"
+    },
+    {
+      "initial": "bf31a05534df70b104d2c2807632842c834158e198f146d0f881cdbc33a3406d",
+      "train_s": 10.396110847999807,
+      "order": "b7b1b8898f4c0eb191561277587a114070a26110134c79d4ff9d5f7177202d01",
+      "steps": 385,
+      "checkpoint": "a94d4fd1aefa136cbd55af911dcb7fe3e50c537b20d20b94d2095208291ddb28",
+      "peak_mib": 1276.0,
+      "arm": "CC-V0",
+      "seed": 4109202,
+      "verified_reload": true,
+      "old": {
+        "regret": 0.30126953125,
+        "soft": 0.3026316995800524,
+        "mse": 1.3853652093785447
+      },
+      "flat": {
+        "n": 352,
+        "mse": 1.2607851184555317,
+        "bias": 0.5294920545261861,
+        "regret": 0,
+        "wrong_sign": 181,
+        "decisive": 348
+      },
+      "vary": {
+        "n": 419,
+        "mse": 1.2531780889092745,
+        "bias": -0.8516832055159465,
+        "regret": 0.954653937947494,
+        "wrong_sign": 118,
+        "decisive": 400
+      },
+      "whole": {
+        "n": 771,
+        "mse": 1.256651077755296,
+        "bias": -0.22110773011409085,
+        "regret": 0.5188067444876784,
+        "wrong_sign": 299,
+        "decisive": 748
+      },
+      "hits": 8,
+      "gomoku_sign": 243,
+      "gomoku_mean": 0.4371636721927658,
+      "prediction": "c1823120aa8d1bd2b7a17d89ea1203f7f4fa984b787ed01623cff401f72ca2cd"
+    },
+    {
+      "initial": "bf31a05534df70b104d2c2807632842c834158e198f146d0f881cdbc33a3406d",
+      "train_s": 11.999534192000283,
+      "order": "b7b1b8898f4c0eb191561277587a114070a26110134c79d4ff9d5f7177202d01",
+      "steps": 385,
+      "checkpoint": "c44d4aa3181086adb2b6b8832f7755ea99b4c9cca0a47c6a20ea601d5ca05ccf",
+      "peak_mib": 1276.0,
+      "arm": "CC-V1",
+      "seed": 4109202,
+      "verified_reload": true,
+      "old": {
+        "regret": 0.3076171875,
+        "soft": 0.3044208790573748,
+        "mse": 0.9190798072472207
+      },
+      "flat": {
+        "n": 352,
+        "mse": 1.024647762744767,
+        "bias": -0.2967854544351047,
+        "regret": 0,
+        "wrong_sign": 156,
+        "decisive": 348
+      },
+      "vary": {
+        "n": 419,
+        "mse": 1.5823348018348113,
+        "bias": -1.2156440193113607,
+        "regret": 0.9904534606205251,
+        "wrong_sign": 302,
+        "decisive": 400
+      },
+      "whole": {
+        "n": 771,
+        "mse": 1.3277228203047262,
+        "bias": -0.7961392011058586,
+        "regret": 0.5382619974059663,
+        "wrong_sign": 458,
+        "decisive": 748
+      },
+      "hits": 10,
+      "gomoku_sign": 7,
+      "gomoku_mean": -0.5648351422061945,
+      "prediction": "cb74dbb4ad034061416434298d5817b48ccc285ae2e48f5476149244891e5be5"
+    },
+    {
+      "initial": "3cd3b35cc25056cc17ff34e8d0ddca012f5df45dc6d0a48925b02c8a68070bed",
+      "train_s": 13.417225848010276,
+      "order": "61a2403b7897222e7fa57ecf03987e05ceea79ba268dbf92470aeb2183b9ad3a",
+      "steps": 385,
+      "checkpoint": "9d1d282e89d8a7d799475a28ef758e38b96b6d07598e2ffb62db0ee5c957119c",
+      "peak_mib": 1276.0,
+      "arm": "TR-V0",
+      "seed": 4109203,
+      "verified_reload": true,
+      "old": {
+        "regret": 0.30078125,
+        "soft": 0.3010943007398055,
+        "mse": 1.5012723208900864
+      },
+      "flat": {
+        "n": 352,
+        "mse": 2.0050001050061175,
+        "bias": 0.9214604196591112,
+        "regret": 0,
+        "wrong_sign": 195,
+        "decisive": 348
+      },
+      "vary": {
+        "n": 419,
+        "mse": 1.0620088491438553,
+        "bias": -0.6123055088459369,
+        "regret": 0.9809069212410502,
+        "wrong_sign": 116,
+        "decisive": 400
+      },
+      "whole": {
+        "n": 771,
+        "mse": 1.492531445853993,
+        "bias": 0.08793522634702927,
+        "regret": 0.5330739299610895,
+        "wrong_sign": 311,
+        "decisive": 748
+      },
+      "hits": 9,
+      "gomoku_sign": 221,
+      "gomoku_mean": 0.13468966517689926,
+      "prediction": "89e5b244d7316a23f5e2c4481b7e7af82429d4475efd4b9468bba1a926a1bc17"
+    },
+    {
+      "initial": "3cd3b35cc25056cc17ff34e8d0ddca012f5df45dc6d0a48925b02c8a68070bed",
+      "train_s": 14.116624202026287,
+      "order": "61a2403b7897222e7fa57ecf03987e05ceea79ba268dbf92470aeb2183b9ad3a",
+      "steps": 385,
+      "checkpoint": "1a49a52f4b6dc11bfadf3a6c60b7c405b66bbb14c595db624b3a1cb03a1e8f23",
+      "peak_mib": 1276.0,
+      "arm": "TR-V1",
+      "seed": 4109203,
+      "verified_reload": true,
+      "old": {
+        "regret": 0.30029296875,
+        "soft": 0.3021282537411025,
+        "mse": 1.2804384507219413
+      },
+      "flat": {
+        "n": 352,
+        "mse": 1.2643599383694084,
+        "bias": 0.5882530725740996,
+        "regret": 0,
+        "wrong_sign": 180,
+        "decisive": 348
+      },
+      "vary": {
+        "n": 419,
+        "mse": 0.5951351379417463,
+        "bias": -0.6248350964241209,
+        "regret": 1.0167064439140812,
+        "wrong_sign": 121,
+        "decisive": 400
+      },
+      "whole": {
+        "n": 771,
+        "mse": 0.900669677177203,
+        "bias": -0.0709997715377738,
+        "regret": 0.5525291828793775,
+        "wrong_sign": 301,
+        "decisive": 748
+      },
+      "hits": 11,
+      "gomoku_sign": 253,
+      "gomoku_mean": 0.12841867387530362,
+      "prediction": "36bb1f6767ff47b07129ccd83fb1fa66be2df25112559a17ef6c3f4fda208866"
+    },
+    {
+      "initial": "3cd3b35cc25056cc17ff34e8d0ddca012f5df45dc6d0a48925b02c8a68070bed",
+      "train_s": 15.616913241014117,
+      "order": "61a2403b7897222e7fa57ecf03987e05ceea79ba268dbf92470aeb2183b9ad3a",
+      "steps": 385,
+      "checkpoint": "c5b32bb6ba9f555c4d2c429ebe15aa7631b98ffb913d85a82aaba562740b6b7f",
+      "peak_mib": 1276.0,
+      "arm": "CC-V0",
+      "seed": 4109203,
+      "verified_reload": true,
+      "old": {
+        "regret": 0.291015625,
+        "soft": 0.3016052619045695,
+        "mse": 2.300918200496943
+      },
+      "flat": {
+        "n": 352,
+        "mse": 2.030830035278647,
+        "bias": 0.9677399343556978,
+        "regret": 0,
+        "wrong_sign": 191,
+        "decisive": 348
+      },
+      "vary": {
+        "n": 419,
+        "mse": 0.878206207870328,
+        "bias": -0.4898929072450624,
+        "regret": 1.1957040572792363,
+        "wrong_sign": 112,
+        "decisive": 400
+      },
+      "whole": {
+        "n": 771,
+        "mse": 1.404436541524969,
+        "bias": 0.17558927205904604,
+        "regret": 0.6498054474708171,
+        "wrong_sign": 303,
+        "decisive": 748
+      },
+      "hits": 8,
+      "gomoku_sign": 253,
+      "gomoku_mean": 0.6997337159903153,
+      "prediction": "65f2e953ad49ef9b8d734824c67fe7c0e53aa2177414cbaaad1c0f1c95b3a9af"
+    },
+    {
+      "initial": "3cd3b35cc25056cc17ff34e8d0ddca012f5df45dc6d0a48925b02c8a68070bed",
+      "train_s": 12.568696564005222,
+      "order": "61a2403b7897222e7fa57ecf03987e05ceea79ba268dbf92470aeb2183b9ad3a",
+      "steps": 385,
+      "checkpoint": "1abb9b8ba62399a6b35d5f95b4415454df47feef402166365eda9dd2d9a81e00",
+      "peak_mib": 1276.0,
+      "arm": "CC-V1",
+      "seed": 4109203,
+      "verified_reload": true,
+      "old": {
+        "regret": 0.28466796875,
+        "soft": 0.30188798967310504,
+        "mse": 1.0900060424298497
+      },
+      "flat": {
+        "n": 352,
+        "mse": 0.9844612035801666,
+        "bias": 0.3086746461803242,
+        "regret": 0,
+        "wrong_sign": 147,
+        "decisive": 348
+      },
+      "vary": {
+        "n": 419,
+        "mse": 0.9846547373593716,
+        "bias": -0.88408979851428,
+        "regret": 1.0167064439140812,
+        "wrong_sign": 146,
+        "decisive": 400
+      },
+      "whole": {
+        "n": 771,
+        "mse": 0.9845663795250263,
+        "bias": -0.3395332686407383,
+        "regret": 0.5525291828793775,
+        "wrong_sign": 293,
+        "decisive": 748
+      },
+      "hits": 7,
+      "gomoku_sign": 253,
+      "gomoku_mean": 0.2972162339262105,
+      "prediction": "92bf63d737c7accbae4bf5f67cd6302838798eb60d2ea0c0552456fa7eb07186"
+    },
+    {
+      "initial": "3cd3b35cc25056cc17ff34e8d0ddca012f5df45dc6d0a48925b02c8a68070bed",
+      "train_s": 12.653255440003704,
+      "order": "61a2403b7897222e7fa57ecf03987e05ceea79ba268dbf92470aeb2183b9ad3a",
+      "steps": 385,
+      "checkpoint": "c0795c26df0c8786519aa4e30f2b1fd3844c0da95fdb06556484e057b8013813",
+      "peak_mib": 1276.0,
+      "arm": "PR-V0",
+      "seed": 4109203,
+      "verified_reload": true,
+      "old": {
+        "regret": 0.263671875,
+        "soft": 0.2987919774441252,
+        "mse": 1.3531909795723542
+      },
+      "flat": {
+        "n": 352,
+        "mse": 1.2184747068491406,
+        "bias": 0.476553756656358,
+        "regret": 0,
+        "wrong_sign": 154,
+        "decisive": 348
+      },
+      "vary": {
+        "n": 419,
+        "mse": 1.2551584463645662,
+        "bias": -0.8545706883930826,
+        "regret": 0.9713603818615751,
+        "wrong_sign": 121,
+        "decisive": 400
+      },
+      "whole": {
+        "n": 771,
+        "mse": 1.2384104874677702,
+        "bias": -0.24684590933030295,
+        "regret": 0.5278858625162127,
+        "wrong_sign": 275,
+        "decisive": 748
+      },
+      "hits": 9,
+      "gomoku_sign": 253,
+      "gomoku_mean": 0.4267117126657086,
+      "prediction": "fd7638ad7efb7ceaa9f9c94f57a522d9b6cae895f754edfd6cd66dd9167e6156"
+    },
+    {
+      "initial": "3cd3b35cc25056cc17ff34e8d0ddca012f5df45dc6d0a48925b02c8a68070bed",
+      "train_s": 12.72347060899483,
+      "order": "61a2403b7897222e7fa57ecf03987e05ceea79ba268dbf92470aeb2183b9ad3a",
+      "steps": 385,
+      "checkpoint": "470d56687b2c0de639b04b54fe02c0b7b6e94b5f65b0909b17136426cb37cbbe",
+      "peak_mib": 1276.0,
+      "arm": "PR-V1",
+      "seed": 4109203,
+      "verified_reload": true,
+      "old": {
+        "regret": 0.29248046875,
+        "soft": 0.29934748727055194,
+        "mse": 1.052352189934853
+      },
+      "flat": {
+        "n": 352,
+        "mse": 0.8590818961418788,
+        "bias": 0.3763175834316247,
+        "regret": 0,
+        "wrong_sign": 110,
+        "decisive": 348
+      },
+      "vary": {
+        "n": 419,
+        "mse": 0.698807350116908,
+        "bias": -0.691262354701424,
+        "regret": 0.9976133651551312,
+        "wrong_sign": 190,
+        "decisive": 400
+      },
+      "whole": {
+        "n": 771,
+        "mse": 0.771980683710669,
+        "bias": -0.20385880318023966,
+        "regret": 0.5421530479896238,
+        "wrong_sign": 300,
+        "decisive": 748
+      },
+      "hits": 8,
+      "gomoku_sign": 253,
+      "gomoku_mean": 0.17752838025804565,
+      "prediction": "6113b07955c82ca4389f02cb36ad634d11a7e50be8a551dbf2fe54b576833164"
+    }
+  ]
+}
