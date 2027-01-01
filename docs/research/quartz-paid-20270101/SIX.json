@@ -1,0 +1,274 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "manifest": "c1b8ca3a62c275335a25fd12a3edf391adcd0e052b138fdc3ef9e8675842e44d",
+  "source": "1376031f30a0a5e802b2daf490631f97986dee3f3825db433e7885295d9c0b45",
+  "protocol": {
+    "scope": "development_only",
+    "eligible_for_confirmation": false,
+    "eligible_for_release": false,
+    "binary": "171b1b651bbeb0c0b8b3086c7472a9df8b6e41b96e8070e07912349e8ae4521c",
+    "baseline": "d46b52639f6ecc89b15cd12a8c7c4fe599c6c06ca5ede8a8d7bab4522a73b2b1",
+    "device": "NVIDIA GeForce RTX 3070 Ti",
+    "source": "a1badc3ad5fad772f4fb2127e64cde47afadbf4c040829b155bf7913e18acbaa",
+    "panel": "087ccc9efe2aa1425410dfd589f2c99d7051c7cb9f0f9f2efe3e6d7880a138ce",
+    "size": 6,
+    "models": {
+      "Gen2-174": {
+        "checkpoint": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+        "lanes": {
+          "othello6": {
+            "arrivals": 192,
+            "offers": 192,
+            "observer": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+            "raw": "bef2ae8170664fb7bd32b282d7c2cb9a5c1bc96df7922daadd5f8dde8d0b6649"
+          },
+          "othello8": {
+            "arrivals": 192,
+            "offers": 192,
+            "observer": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+            "raw": "fe722ef8a06d699f82cfe83babee089e4ad4ee4e21391b645bf904fc69ab413a"
+          },
+          "gravity_connect4": {
+            "arrivals": 192,
+            "offers": 90,
+            "observer": "df6effff26fb6159207c097d24d8df7b910ba29ccff21d353a377a3d87343901",
+            "raw": "8c9e6a8086ce67883b32bd1868aa38e9ef68a6011b5f1583140e137fda1b21c0"
+          },
+          "hex5": {
+            "arrivals": 192,
+            "offers": 129,
+            "observer": "0bc2a2b433ed588e3549e9c40f7fc78dd66ba7fbe4bdc7f0ac386e6f3dc65855",
+            "raw": "6f385ad8e95623cc25eddce3e4ef4ba77e94eef5333d7d09fa4080f79abbfd71"
+          },
+          "gomoku7": {
+            "arrivals": 192,
+            "offers": 162,
+            "observer": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+            "raw": "dd825078d30bd2919acaa629898748ab4a7e0429645e937ece4d5ada32c550c2"
+          }
+        }
+      }
+    },
+    "peak_mib": 1032.0
+  },
+  "results": {
+    "Gen2-174": {
+      "lanes": {
+        "othello6": {
+          "arrivals": 192,
+          "opportunities": 192,
+          "matched_reference": 9,
+          "changed": 8,
+          "loss_cpu": 4,
+          "loss_gpu": 4,
+          "benefit": 0,
+          "gains": [
+            [
+              0,
+              192
+            ]
+          ],
+          "simulations": 30720,
+          "worker_elapsed": {
+            "n": 192,
+            "median": 545920.0,
+            "p95": 1536064,
+            "total": 132800141
+          },
+          "worker_reported": {
+            "n": 192,
+            "median": 390974.0,
+            "p95": 1446396,
+            "total": 105015776
+          },
+          "paired_rtt_delta": {
+            "n": 192,
+            "median": 801465.0,
+            "p95": 2588761,
+            "total": 165205166
+          }
+        },
+        "othello8": {
+          "arrivals": 192,
+          "opportunities": 192,
+          "matched_reference": 9,
+          "changed": 10,
+          "loss_cpu": 3,
+          "loss_gpu": 6,
+          "benefit": -3,
+          "gains": [
+            [
+              -1,
+              3
+            ],
+            [
+              0,
+              189
+            ]
+          ],
+          "simulations": 30720,
+          "worker_elapsed": {
+            "n": 192,
+            "median": 552382.0,
+            "p95": 2064476,
+            "total": 163446671
+          },
+          "worker_reported": {
+            "n": 192,
+            "median": 393298.5,
+            "p95": 1953738,
+            "total": 137144883
+          },
+          "paired_rtt_delta": {
+            "n": 192,
+            "median": 973672.0,
+            "p95": 4138700,
+            "total": 220974964
+          }
+        },
+        "gravity_connect4": {
+          "arrivals": 192,
+          "opportunities": 90,
+          "matched_reference": 9,
+          "changed": 7,
+          "loss_cpu": 0,
+          "loss_gpu": 0,
+          "benefit": 0,
+          "gains": [
+            [
+              0,
+              90
+            ]
+          ],
+          "simulations": 19488,
+          "worker_elapsed": {
+            "n": 90,
+            "median": 565782.0,
+            "p95": 2175796,
+            "total": 72124496
+          },
+          "worker_reported": {
+            "n": 90,
+            "median": 389927.0,
+            "p95": 2024801,
+            "total": 57235100
+          },
+          "paired_rtt_delta": {
+            "n": 90,
+            "median": 765748.0,
+            "p95": 3138934,
+            "total": 82996473
+          }
+        },
+        "hex5": {
+          "arrivals": 192,
+          "opportunities": 129,
+          "matched_reference": 9,
+          "changed": 17,
+          "loss_cpu": 0,
+          "loss_gpu": 0,
+          "benefit": 0,
+          "gains": [
+            [
+              0,
+              129
+            ]
+          ],
+          "simulations": 21648,
+          "worker_elapsed": {
+            "n": 129,
+            "median": 514556.0,
+            "p95": 1963547,
+            "total": 96193708
+          },
+          "worker_reported": {
+            "n": 129,
+            "median": 403858.0,
+            "p95": 1816020,
+            "total": 80678921
+          },
+          "paired_rtt_delta": {
+            "n": 129,
+            "median": 648999.0,
+            "p95": 2705339,
+            "total": 104095493
+          }
+        },
+        "gomoku7": {
+          "arrivals": 192,
+          "opportunities": 162,
+          "matched_reference": 9,
+          "changed": 35,
+          "loss_cpu": 0,
+          "loss_gpu": 0,
+          "benefit": 0,
+          "gains": [
+            [
+              0,
+              162
+            ]
+          ],
+          "simulations": 30288,
+          "worker_elapsed": {
+            "n": 162,
+            "median": 484259.0,
+            "p95": 1648525,
+            "total": 105146503
+          },
+          "worker_reported": {
+            "n": 162,
+            "median": 395046.5,
+            "p95": 1562404,
+            "total": 90587457
+          },
+          "paired_rtt_delta": {
+            "n": 162,
+            "median": 617841.0,
+            "p95": 2511836,
+            "total": 116333265
+          }
+        }
+      },
+      "total": {
+        "arrivals": 960,
+        "opportunities": 765,
+        "matched_reference": 45,
+        "changed": 77,
+        "loss_cpu": 7,
+        "loss_gpu": 10,
+        "benefit": -3,
+        "gains": [
+          [
+            -1,
+            3
+          ],
+          [
+            0,
+            762
+          ]
+        ],
+        "simulations": 132864,
+        "worker_elapsed": {
+          "n": 765,
+          "median": 527741.0,
+          "p95": 1904396,
+          "total": 569711519
+        },
+        "worker_reported": {
+          "n": 765,
+          "median": 395463.0,
+          "p95": 1772448,
+          "total": 470662137
+        },
+        "paired_rtt_delta": {
+          "n": 765,
+          "median": 743576.0,
+          "p95": 2917298,
+          "total": 689605361
+        }
+      }
+    }
+  }
+}
