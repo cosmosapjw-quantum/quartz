@@ -743,6 +743,7 @@ fn decode_arena_eval_request_payload(payload: &[u8]) -> Result<ArenaEvalFrameReq
         let state = match state_kind {
             ARENA_STATE_CHESS => {
                 let fen = frame_read_string(payload, &mut offset)?;
+                Chess::from_fen(&fen).map_err(str::to_string)?;
                 let history_len = frame_read_u32(payload, &mut offset)? as usize;
                 let mut history_hashes = Vec::with_capacity(history_len);
                 for _ in 0..history_len {
@@ -875,17 +876,17 @@ fn chess_outcome_for_white(state: &Chess) -> f32 {
 
 fn find_chess_move_by_uci(state: &Chess, uci: &str) -> Option<ChessMove> {
     state
-        .generate_legal_moves()
+        .legal_moves()
         .into_iter()
-        .find(|mv| mv.to_uci() == uci)
+        .find(|mv| state.state151_wire_move(*mv) == uci)
 }
 
 fn handle_chess_state(line: &str, default_960: bool) -> String {
     let state = chess_state_from_request(line, default_960);
-    let legal = state.generate_legal_moves();
+    let legal = state.legal_moves();
     let legal_moves = legal
         .iter()
-        .map(|mv| format!("\"{}\"", mv.to_uci()))
+        .map(|mv| format!("\"{}\"", state.state151_wire_move(*mv)))
         .collect::<Vec<_>>()
         .join(",");
     let legal_actions = legal
@@ -934,10 +935,10 @@ fn handle_chess_apply(line: &str, default_960: bool) -> String {
         );
     };
     let next = state.apply_move(mv);
-    let legal = next.generate_legal_moves();
+    let legal = next.legal_moves();
     let legal_moves = legal
         .iter()
-        .map(|m| format!("\"{}\"", m.to_uci()))
+        .map(|m| format!("\"{}\"", next.state151_wire_move(*m)))
         .collect::<Vec<_>>()
         .join(",");
     let legal_actions = legal
@@ -964,7 +965,7 @@ fn handle_chess_apply(line: &str, default_960: bool) -> String {
             "\"legal_actions\":[{}]",
             "}}"
         ),
-        mv.to_uci(),
+        state.state151_wire_move(mv),
         next.to_fen(),
         if next.current_player() > 0 { "w" } else { "b" },
         if terminal { "true" } else { "false" },
@@ -2280,6 +2281,51 @@ fn apply_chess_history_from_json(state: &mut Chess, value: &serde_json::Value) {
             let _ = state.set_history_keys(&keys);
         }
     }
+}
+
+// Reject bad snapshots before legacy handlers can substitute an initial board.
+// History hashes are trusted game metadata, never proof of the preceding moves.
+fn validate_chess_fields(root: &serde_json::Map<String, serde_json::Value>) -> Result<(), &'static str> {
+    if let Some(fen) = root.get("fen") {
+        if root.contains_key("chess960_index") {
+            return Err("conflicting chess roots");
+        }
+        Chess::from_fen(fen.as_str().ok_or("FEN must be text")?)?;
+    }
+    if let Some(idx) = root.get("chess960_index") {
+        if !matches!(idx.as_u64(), Some(0..=959)) {
+            return Err("bad chess960 index");
+        }
+    }
+    if let Some(raw) = root.get("chess_history_hashes") {
+        if root.contains_key("chess_history_keys") {
+            return Err("ambiguous chess history");
+        }
+        if raw.as_array().ok_or("expected history hashes")?.iter().any(|v| json_u64ish(v).is_none()) {
+            return Err("invalid chess history hash");
+        }
+    }
+    if let Some(raw) = root.get("chess_history_keys") {
+        let keys = raw.as_array().ok_or("expected history keys")?.iter()
+            .map(|v| v.as_str().map(str::to_owned).ok_or("invalid chess history key"))
+            .collect::<Result<Vec<_>, _>>()?;
+        Chess::standard().set_history_keys(&keys)?;
+    }
+    Ok(())
+}
+
+fn validate_chess_request(root: &serde_json::Map<String, serde_json::Value>) -> Result<(), &'static str> {
+    validate_chess_fields(root)?;
+    for key in ["jobs", "sessions"] {
+        if let Some(items) = root.get(key).and_then(|v| v.as_array()) {
+            for item in items {
+                if let Some(fields) = item.as_object() {
+                    validate_chess_fields(fields)?;
+                }
+            }
+        }
+    }
+    Ok(())
 }
 
 fn chess_state_from_json(root: &serde_json::Value, default_960: bool) -> Chess {
@@ -3840,9 +3886,11 @@ fn handle_move_request_origin174(
             if let Err((c, m)) = check_player_matches_state110(obj, game, state.current_player() as i64) {
                 return server_err_json(c, &m);
             }
+            let wire = (default_960 || obj.contains_key("fen") || obj.contains_key("chess960_index"))
+                .then(|| state.clone());
             dispatch_lane_move174(
                 runtime, "chess", state, chess_quartz(), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns,
-                |best| (best.0 as u64, best.to_uci()),
+                |best| (best.0 as u64, wire.as_ref().map_or_else(|| best.to_uci(), |s| s.state151_wire_move(best))),
             )
         }
         _ if parse_go_game(game).is_some() => {
@@ -4107,6 +4155,21 @@ pub fn serve() {
         };
         if cmd == "quit" {
             break;
+        }
+
+        // The primary move path validates its own FEN and full move list.
+        if cmd != "move" && (matches!(cmd, "chess_state" | "chess_apply")
+            || parsed_obj.get("game").and_then(|g| g.as_str()).is_some_and(is_chess_game_name))
+        {
+            if let Err(message) = validate_chess_request(&parsed_obj) {
+                emit_stdout_json_value(&serde_json::json!({
+                    "status": "error", "error": message, "error_code": "invalid_chess_state"
+                }));
+                if let Some(ring) = global_ring_buffer() {
+                    ring.set_cmd_done(true);
+                }
+                continue;
+            }
         }
 
         if cmd == "foundry_capabilities" {
@@ -9738,7 +9801,7 @@ mod tests {
     }
 
     #[test]
-    fn test_parse_chess_job_preserves_history_hashes_for_exact_tt() {
+    fn test_parse_chess_job_preserves_repetition_not_occupancy_history() {
         let state = Chess::standard()
             .apply_move(
                 Chess::standard()
@@ -9763,7 +9826,41 @@ mod tests {
             false,
         );
 
-        assert_eq!(parsed.tt_hash(), state.tt_hash());
+        assert_eq!(parsed.hash(), state.hash());
+        assert_eq!(parsed.history_hashes(), state.history_hashes());
+        // Two reversible moves cannot be recovered as ordered occupancies from
+        // FEN plus repetition hashes. Distinct encoder inputs need distinct keys.
+        assert_ne!(parsed.encode_planes(), state.encode_planes());
+        assert_ne!(parsed.tt_hash(), state.tt_hash());
+    }
+
+    #[test]
+    fn a6_wire_rejects_invalid_legacy_chess_input() {
+        for raw in [
+            r#"{"fen":"invalid"}"#,
+            r#"{"jobs":[{"fen":"invalid"}]}"#,
+            r#"{"sessions":[{"fen":"invalid"}]}"#,
+            r#"{"chess960_index":960}"#,
+            r#"{"chess_history_hashes":["bad"]}"#,
+            r#"{"chess_history_keys":["bad"]}"#,
+        ] {
+            let v: serde_json::Value = serde_json::from_str(raw).unwrap();
+            assert!(validate_chess_request(v.as_object().unwrap()).is_err());
+        }
+    }
+
+    #[test]
+    fn a6_wire_terminal_is_immutable_and_960_actions_are_distinct() {
+        let dead = r#"{"fen":"4k3/8/8/8/8/8/8/4K3 w - - 0 1","move_uci":"e1e2"}"#;
+        let state: serde_json::Value = serde_json::from_str(&handle_chess_state(dead,false)).unwrap();
+        assert_eq!(state["terminal"],true);
+        assert!(state["legal_moves"].as_array().unwrap().is_empty());
+        assert!(state["legal_actions"].as_array().unwrap().is_empty());
+        let result: serde_json::Value = serde_json::from_str(&handle_chess_apply(dead,false)).unwrap();
+        assert_eq!(result["status"],"error");
+        let root = Chess::from_fen("4k3/8/8/8/8/8/8/5K1R w H - 0 1").unwrap();
+        assert!(find_chess_move_by_uci(&root,"f1h1").unwrap().is_castle());
+        assert!(!find_chess_move_by_uci(&root,"f1g1").unwrap().is_castle());
     }
 
     #[test]
