@@ -1,0 +1,98 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "inputs": {
+    "PANEL": "9b5fc7f5dc853a9b3db61c7bbf599d74347b8b7b5aa16028fd038b0ee5a7783e",
+    "ROOTS": "7a545b79ee40ebeb8d43936d27b0f549eb494ff133a6e0cb029ba4e8a4a66e7f",
+    "WALL": "8bc04eabc04498780579c24279d2bbb3a68c44bd4509c1dc6079037346937a72",
+    "COST_MID": "9941a03a11131a2f18fdfac900536c064b7db4cae7e36d00c4038ef95aaaebef"
+  },
+  "source": "7a8047ed4e6ab7e6e101202fd3c72c4cd0672ba1735e83f7c03eaf743ad049a8",
+  "binary": "d46b52639f6ecc89b15cd12a8c7c4fe599c6c06ca5ede8a8d7bab4522a73b2b1",
+  "device": "cpu-fp32",
+  "count": 4,
+  "peak_mib": null,
+  "logs": {
+    "Gen2-174-othello6.jsonl.gz": {
+      "model": "Combo171",
+      "sha": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "observer": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+      "games": 131,
+      "turns": 2054,
+      "raw": "fc01e705754e19d2bdca4f48a74d7ac768f352b5d27ecffd46e4054f156cac94"
+    },
+    "Gen2-174-othello8.jsonl.gz": {
+      "model": "Combo171",
+      "sha": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "observer": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+      "games": 153,
+      "turns": 4536,
+      "raw": "374a275323715d7cfca506c14c77255ca578ac052533241c8fe6f524b63cb617"
+    },
+    "Gen2-174-gravity_connect4.jsonl.gz": {
+      "model": "Combo171",
+      "sha": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "observer": "df6effff26fb6159207c097d24d8df7b910ba29ccff21d353a377a3d87343901",
+      "games": 186,
+      "turns": 1184,
+      "raw": "53c03bf1a75f6b150e4fd351c0f28a16912c10645fe1ac2e1176475ced69b99c"
+    },
+    "Gen2-174-hex5.jsonl.gz": {
+      "model": "Combo171",
+      "sha": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "observer": "0bc2a2b433ed588e3549e9c40f7fc78dd66ba7fbe4bdc7f0ac386e6f3dc65855",
+      "games": 238,
+      "turns": 1016,
+      "raw": "97ffd1dd92b57255734f5ed5742cdee8cf9ef55c65d0e9879450441efc1d1dce"
+    },
+    "Gen2-174-gomoku7.jsonl.gz": {
+      "model": "Combo171",
+      "sha": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+      "observer": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+      "games": 283,
+      "turns": 695,
+      "raw": "1e9d69de563726764107f116268e5939a53adf02c52c44b736429e70d3c19a0e"
+    },
+    "Combo171-othello6.jsonl.gz": {
+      "model": "Gen2-174",
+      "sha": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+      "observer": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+      "games": 194,
+      "turns": 3052,
+      "raw": "b04db47613dfcdd4c5f6ce1142b35115417386faa42b3975ed9bd19978db4d76"
+    },
+    "Combo171-othello8.jsonl.gz": {
+      "model": "Gen2-174",
+      "sha": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+      "observer": "c2526becfcc36c1ba67a2eb41dc58a1e63afafc9db02d66abf68b09ac47d3b76",
+      "games": 210,
+      "turns": 6207,
+      "raw": "a4d3883df064cbf8eadaa61d42898b809ba49cc17cf577e94d9ea12c247f1770"
+    },
+    "Combo171-gravity_connect4.jsonl.gz": {
+      "model": "Gen2-174",
+      "sha": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+      "observer": "df6effff26fb6159207c097d24d8df7b910ba29ccff21d353a377a3d87343901",
+      "games": 187,
+      "turns": 1166,
+      "raw": "57e3b62cf594a3851aebdc873b89168960865987d0da586137e19b3b5ce3f90d"
+    },
+    "Combo171-hex5.jsonl.gz": {
+      "model": "Gen2-174",
+      "sha": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+      "observer": "0bc2a2b433ed588e3549e9c40f7fc78dd66ba7fbe4bdc7f0ac386e6f3dc65855",
+      "games": 276,
+      "turns": 1175,
+      "raw": "8027d433c9c3617bbebea67ca5c958b7590c39b32056c51c881615f0bb120d13"
+    },
+    "Combo171-gomoku7.jsonl.gz": {
+      "model": "Gen2-174",
+      "sha": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+      "observer": "1b35c518739533c755c24a41924a21f22a21eaeeeadb34fa4925fc688e578cdf",
+      "games": 266,
+      "turns": 581,
+      "raw": "a7c90196790b45c2e09dde2134c1e6885e842fc6e10adcbea87d5339eb6ec4db"
+    }
+  }
+}
