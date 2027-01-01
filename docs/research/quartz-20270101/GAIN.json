@@ -1,0 +1,779 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "post_hoc": true,
+  "plan": "23250c5401fab40bf5996de7d6ed7eb3e362e1bd5e8bfe7500694e7bd86930fa",
+  "source": "dad9d8e0e6f79742a3a9cae2a327076f3dcac214b0af8867f79596e5a926d02a",
+  "extractor": "46ed94d61272b065a9195b913e9c788055f7b80cfb4925e1ed2c2142f78ba5b4",
+  "inputs": {
+    "tree/tmpr85d62b8": "fb01626a75ac3ed297f81226d127e2ca66519f2a7f56bd280e36826d39c861e2",
+    "stream/Gen2-174-8gngwovu": "2bea455a24241c85924494dcb86bd5bb9ae95590cdf3725e04fcac889e1ab350",
+    "stream/Combo171-ahchi968": "1536c9c7f6bdcca18e1066c386266df9d5361795f676e1ba19bd49c410c2f509"
+  },
+  "device": "NVIDIA GeForce RTX 3070 Ti",
+  "torch": "2.11.0+cu128",
+  "folds": {
+    "gomoku7": {
+      "seed": 4107001,
+      "steps": 28,
+      "train": [
+        "othello6",
+        "othello8",
+        "gravity_connect4",
+        "hex5"
+      ],
+      "test": [
+        "gomoku7"
+      ],
+      "n": 1268,
+      "changes": 353,
+      "delta": -0.006982022345397805,
+      "avg": 0.05914826498422713,
+      "params": 3193,
+      "checkpoint": "4e166290a6feeebd02f6661dfa39c9182e9b9123bc2b1d268a71d784ecee41a8"
+    },
+    "gravity_connect4": {
+      "seed": 4107001,
+      "steps": 28,
+      "train": [
+        "othello6",
+        "othello8",
+        "hex5",
+        "gomoku7"
+      ],
+      "test": [
+        "gravity_connect4"
+      ],
+      "n": 1398,
+      "changes": 448,
+      "delta": -0.026210914874115775,
+      "avg": 0.0536480686695279,
+      "params": 3193,
+      "checkpoint": "21fc509899d6474a0e25571d7c7b6b76d7c10cda6d561f35b9664d9f54e5419b"
+    },
+    "hex5": {
+      "seed": 4107001,
+      "steps": 28,
+      "train": [
+        "othello6",
+        "othello8",
+        "gravity_connect4",
+        "gomoku7"
+      ],
+      "test": [
+        "hex5"
+      ],
+      "n": 1366,
+      "changes": 385,
+      "delta": -0.019910807851539637,
+      "avg": 0.04904831625183016,
+      "params": 3193,
+      "checkpoint": "d9771c4cde56aa62b7cf47727248a8159051eed4d333b549fe4b39fe56c3f975"
+    },
+    "othello": {
+      "seed": 4107001,
+      "steps": 28,
+      "train": [
+        "gravity_connect4",
+        "hex5",
+        "gomoku7"
+      ],
+      "test": [
+        "othello6",
+        "othello8"
+      ],
+      "n": 864,
+      "changes": 311,
+      "delta": 0.01918409204482152,
+      "avg": 0.009259259259259259,
+      "params": 3193,
+      "checkpoint": "8d6af10caf1b881753f59e27f6147e467d627124ff1e64f8d38e52f02ad614ad"
+    }
+  },
+  "runs": {
+    "Gen2-174": {
+      "lanes": {
+        "othello6": {
+          "arrivals": 128,
+          "eligible": 128,
+          "gain": 11,
+          "max_abs": 1.1102230246251565e-16,
+          "results": {
+            "short": {
+              "bought": 0,
+              "regret": 18,
+              "sims": 4096
+            },
+            "long": {
+              "bought": 128,
+              "regret": 7,
+              "sims": 20480
+            },
+            "mean": {
+              "bought": 128,
+              "regret": 7,
+              "sims": 20480,
+              "mse": 0.16255679869684497,
+              "bias": -0.07667824074074074,
+              "outside": 0
+            },
+            "kt": {
+              "bought": 128,
+              "regret": 7,
+              "sims": 20480,
+              "mse": 0.1613221079089038,
+              "bias": -0.06601209220623229,
+              "outside": 0
+            },
+            "raw": {
+              "bought": 80,
+              "regret": 9,
+              "sims": 14336,
+              "mse": 0.16266708265320973,
+              "bias": -0.03647694048900985,
+              "outside": 0
+            },
+            "centered": {
+              "bought": 80,
+              "regret": 9,
+              "sims": 14336,
+              "mse": 0.16214981576717907,
+              "bias": -0.03187250269143266,
+              "outside": 0
+            }
+          }
+        },
+        "othello8": {
+          "arrivals": 128,
+          "eligible": 128,
+          "gain": 10,
+          "max_abs": 1.1102230246251565e-16,
+          "results": {
+            "short": {
+              "bought": 0,
+              "regret": 15,
+              "sims": 4096
+            },
+            "long": {
+              "bought": 128,
+              "regret": 5,
+              "sims": 20480
+            },
+            "mean": {
+              "bought": 128,
+              "regret": 5,
+              "sims": 20480,
+              "mse": 0.2173889746227709,
+              "bias": -0.06886574074074071,
+              "outside": 0
+            },
+            "kt": {
+              "bought": 128,
+              "regret": 5,
+              "sims": 20480,
+              "mse": 0.21666615892076438,
+              "bias": -0.056136676199555736,
+              "outside": 0
+            },
+            "raw": {
+              "bought": 92,
+              "regret": 7,
+              "sims": 15872,
+              "mse": 0.21974918546599348,
+              "bias": -0.017188807881350906,
+              "outside": 0
+            },
+            "centered": {
+              "bought": 92,
+              "regret": 7,
+              "sims": 15872,
+              "mse": 0.21956040180698144,
+              "bias": -0.012605913150038194,
+              "outside": 0
+            }
+          }
+        },
+        "gravity_connect4": {
+          "arrivals": 171,
+          "eligible": 128,
+          "gain": 1,
+          "max_abs": 1.1102230246251565e-16,
+          "results": {
+            "short": {
+              "bought": 0,
+              "regret": 1,
+              "sims": 4784
+            },
+            "long": {
+              "bought": 128,
+              "regret": 0,
+              "sims": 21168
+            },
+            "mean": {
+              "bought": 128,
+              "regret": 0,
+              "sims": 21168,
+              "mse": 0.009852364199009006,
+              "bias": 0.04583556866952788,
+              "outside": 0
+            },
+            "kt": {
+              "bought": 128,
+              "regret": 0,
+              "sims": 21168,
+              "mse": 0.010874426820544254,
+              "bias": 0.05572276046870656,
+              "outside": 0
+            },
+            "raw": {
+              "bought": 128,
+              "regret": 0,
+              "sims": 21168,
+              "mse": 0.017951005872933815,
+              "bias": 0.09731829124457682,
+              "outside": 0
+            },
+            "centered": {
+              "bought": 128,
+              "regret": 0,
+              "sims": 21168,
+              "mse": 0.016347602788939448,
+              "bias": 0.08871449346479793,
+              "outside": 0
+            }
+          }
+        },
+        "hex5": {
+          "arrivals": 187,
+          "eligible": 128,
+          "gain": 14,
+          "max_abs": 1.1102230246251565e-16,
+          "results": {
+            "short": {
+              "bought": 0,
+              "regret": 18,
+              "sims": 5040
+            },
+            "long": {
+              "bought": 128,
+              "regret": 4,
+              "sims": 21424
+            },
+            "mean": {
+              "bought": 128,
+              "regret": 4,
+              "sims": 21424,
+              "mse": 0.2729264181470516,
+              "bias": -0.06032668374816984,
+              "outside": 0
+            },
+            "kt": {
+              "bought": 128,
+              "regret": 4,
+              "sims": 21424,
+              "mse": 0.27244449548353555,
+              "bias": -0.07184253194589901,
+              "outside": 0
+            },
+            "raw": {
+              "bought": 128,
+              "regret": 4,
+              "sims": 21424,
+              "mse": 0.26974574157116693,
+              "bias": -0.06861442694622209,
+              "outside": 0
+            },
+            "centered": {
+              "bought": 128,
+              "regret": 4,
+              "sims": 21424,
+              "mse": 0.270501434914391,
+              "bias": -0.07461628127186327,
+              "outside": 0
+            }
+          }
+        },
+        "gomoku7": {
+          "arrivals": 130,
+          "eligible": 128,
+          "gain": 0,
+          "max_abs": 1.1102230246251565e-16,
+          "results": {
+            "short": {
+              "bought": 0,
+              "regret": 0,
+              "sims": 4128
+            },
+            "long": {
+              "bought": 128,
+              "regret": 0,
+              "sims": 20512
+            },
+            "mean": {
+              "bought": 128,
+              "regret": 0,
+              "sims": 20512,
+              "mse": 0.0034985172506443504,
+              "bias": 0.059148264984227115,
+              "outside": 0
+            },
+            "kt": {
+              "bought": 128,
+              "regret": 0,
+              "sims": 20512,
+              "mse": 0.0017214384776373269,
+              "bias": 0.04071107068755937,
+              "outside": 0
+            },
+            "raw": {
+              "bought": 67,
+              "regret": 0,
+              "sims": 12704,
+              "mse": 0.0013936902777455483,
+              "bias": 0.020116922211067426,
+              "outside": 0
+            },
+            "centered": {
+              "bought": 67,
+              "regret": 0,
+              "sims": 12704,
+              "mse": 0.0013087155206308798,
+              "bias": 0.017404952560036664,
+              "outside": 0
+            }
+          }
+        }
+      },
+      "totals": {
+        "short": {
+          "sims": 22144,
+          "bought": 0,
+          "regret": 52,
+          "family": {
+            "gomoku7": 0.0,
+            "gravity_connect4": 0.005847953216374269,
+            "hex5": 0.0962566844919786,
+            "othello": 0.12890625
+          },
+          "macro": 0.05775272192708822
+        },
+        "long": {
+          "sims": 104064,
+          "bought": 640,
+          "regret": 16,
+          "family": {
+            "gomoku7": 0.0,
+            "gravity_connect4": 0.0,
+            "hex5": 0.0213903743315508,
+            "othello": 0.046875
+          },
+          "macro": 0.0170663435828877
+        },
+        "mean": {
+          "sims": 104064,
+          "bought": 640,
+          "regret": 16,
+          "mse": 0.13324461458326417,
+          "bias": -0.02017736631517926,
+          "outside": 0,
+          "family": {
+            "gomoku7": 0.0,
+            "gravity_connect4": 0.0,
+            "hex5": 0.0213903743315508,
+            "othello": 0.046875
+          },
+          "macro": 0.0170663435828877
+        },
+        "kt": {
+          "sims": 104064,
+          "bought": 640,
+          "regret": 16,
+          "mse": 0.13260572552227706,
+          "bias": -0.01951149383908422,
+          "outside": 0,
+          "family": {
+            "gomoku7": 0.0,
+            "gravity_connect4": 0.0,
+            "hex5": 0.0213903743315508,
+            "othello": 0.046875
+          },
+          "macro": 0.0170663435828877
+        },
+        "raw": {
+          "sims": 85504,
+          "bought": 495,
+          "regret": 20,
+          "mse": 0.1343013411682099,
+          "bias": -0.0009689923721877214,
+          "outside": 0,
+          "family": {
+            "gomoku7": 0.0,
+            "gravity_connect4": 0.0,
+            "hex5": 0.0213903743315508,
+            "othello": 0.0625
+          },
+          "macro": 0.0209725935828877
+        },
+        "centered": {
+          "sims": 85504,
+          "bought": 495,
+          "regret": 20,
+          "mse": 0.13397359415962437,
+          "bias": -0.002595050217699907,
+          "outside": 0,
+          "family": {
+            "gomoku7": 0.0,
+            "gravity_connect4": 0.0,
+            "hex5": 0.0213903743315508,
+            "othello": 0.0625
+          },
+          "macro": 0.0209725935828877
+        }
+      },
+      "vectors": "45a2a569bc3ab46123995c51874004022cacbe04dc8562d6f2cb349ac89b49b0"
+    },
+    "Combo171": {
+      "lanes": {
+        "othello6": {
+          "arrivals": 128,
+          "eligible": 128,
+          "gain": 9,
+          "max_abs": 1.1102230246251565e-16,
+          "results": {
+            "short": {
+              "bought": 0,
+              "regret": 17,
+              "sims": 4096
+            },
+            "long": {
+              "bought": 128,
+              "regret": 8,
+              "sims": 20480
+            },
+            "mean": {
+              "bought": 128,
+              "regret": 8,
+              "sims": 20480,
+              "mse": 0.14722115054869683,
+              "bias": -0.06105324074074072,
+              "outside": 0
+            },
+            "kt": {
+              "bought": 128,
+              "regret": 8,
+              "sims": 20480,
+              "mse": 0.1462913422538545,
+              "bias": -0.050330308545935606,
+              "outside": 0
+            },
+            "raw": {
+              "bought": 83,
+              "regret": 10,
+              "sims": 14720,
+              "mse": 0.1492228661801136,
+              "bias": -0.02049730011623774,
+              "outside": 0
+            },
+            "centered": {
+              "bought": 83,
+              "regret": 10,
+              "sims": 14720,
+              "mse": 0.14885099933398488,
+              "bias": -0.0157570278471381,
+              "outside": 0
+            }
+          }
+        },
+        "othello8": {
+          "arrivals": 128,
+          "eligible": 128,
+          "gain": 14,
+          "max_abs": 1.1102230246251565e-16,
+          "results": {
+            "short": {
+              "bought": 0,
+              "regret": 17,
+              "sims": 4096
+            },
+            "long": {
+              "bought": 128,
+              "regret": 3,
+              "sims": 20480
+            },
+            "mean": {
+              "bought": 128,
+              "regret": 3,
+              "sims": 20480,
+              "mse": 0.2324352709190672,
+              "bias": -0.10011574074074073,
+              "outside": 0
+            },
+            "kt": {
+              "bought": 128,
+              "regret": 3,
+              "sims": 20480,
+              "mse": 0.2301004566220777,
+              "bias": -0.08752766454472141,
+              "outside": 0
+            },
+            "raw": {
+              "bought": 88,
+              "regret": 7,
+              "sims": 15360,
+              "mse": 0.23015579247194862,
+              "bias": -0.04976436387871186,
+              "outside": 0
+            },
+            "centered": {
+              "bought": 88,
+              "regret": 7,
+              "sims": 15360,
+              "mse": 0.22957298613664676,
+              "bias": -0.04506126864027045,
+              "outside": 0
+            }
+          }
+        },
+        "gravity_connect4": {
+          "arrivals": 171,
+          "eligible": 128,
+          "gain": 0,
+          "max_abs": 1.1102230246251565e-16,
+          "results": {
+            "short": {
+              "bought": 0,
+              "regret": 0,
+              "sims": 4784
+            },
+            "long": {
+              "bought": 128,
+              "regret": 0,
+              "sims": 21168
+            },
+            "mean": {
+              "bought": 128,
+              "regret": 0,
+              "sims": 21168,
+              "mse": 0.00287811527197038,
+              "bias": 0.05364806866952788,
+              "outside": 0
+            },
+            "kt": {
+              "bought": 128,
+              "regret": 0,
+              "sims": 21168,
+              "mse": 0.004297513860784502,
+              "bias": 0.06482362168672176,
+              "outside": 0
+            },
+            "raw": {
+              "bought": 128,
+              "regret": 0,
+              "sims": 21168,
+              "mse": 0.012049377754378171,
+              "bias": 0.10690223276656241,
+              "outside": 0
+            },
+            "centered": {
+              "bought": 128,
+              "regret": 0,
+              "sims": 21168,
+              "mse": 0.010343013847652507,
+              "bias": 0.09844878464996427,
+              "outside": 0
+            }
+          }
+        },
+        "hex5": {
+          "arrivals": 187,
+          "eligible": 128,
+          "gain": 22,
+          "max_abs": 1.1102230246251565e-16,
+          "results": {
+            "short": {
+              "bought": 0,
+              "regret": 24,
+              "sims": 5040
+            },
+            "long": {
+              "bought": 128,
+              "regret": 2,
+              "sims": 21424
+            },
+            "mean": {
+              "bought": 128,
+              "regret": 2,
+              "sims": 21424,
+              "mse": 0.32929537861557273,
+              "bias": -0.1228266837481698,
+              "outside": 0
+            },
+            "kt": {
+              "bought": 128,
+              "regret": 2,
+              "sims": 21424,
+              "mse": 0.32885259957920654,
+              "bias": -0.13301824457616915,
+              "outside": 0
+            },
+            "raw": {
+              "bought": 127,
+              "regret": 2,
+              "sims": 21296,
+              "mse": 0.31823239146952975,
+              "bias": -0.1262984471813477,
+              "outside": 0
+            },
+            "centered": {
+              "bought": 127,
+              "regret": 2,
+              "sims": 21296,
+              "mse": 0.3196412396784425,
+              "bias": -0.1322270267059839,
+              "outside": 0
+            }
+          }
+        },
+        "gomoku7": {
+          "arrivals": 130,
+          "eligible": 128,
+          "gain": 0,
+          "max_abs": 1.1102230246251565e-16,
+          "results": {
+            "short": {
+              "bought": 0,
+              "regret": 2,
+              "sims": 4128
+            },
+            "long": {
+              "bought": 128,
+              "regret": 2,
+              "sims": 20512
+            },
+            "mean": {
+              "bought": 128,
+              "regret": 2,
+              "sims": 20512,
+              "mse": 0.0034985172506443504,
+              "bias": 0.059148264984227115,
+              "outside": 0
+            },
+            "kt": {
+              "bought": 128,
+              "regret": 2,
+              "sims": 20512,
+              "mse": 0.0023691371263536523,
+              "bias": 0.04737996391840899,
+              "outside": 0
+            },
+            "raw": {
+              "bought": 93,
+              "regret": 2,
+              "sims": 16032,
+              "mse": 0.0061134693017778526,
+              "bias": 0.05409738953290744,
+              "outside": 0
+            },
+            "centered": {
+              "bought": 93,
+              "regret": 2,
+              "sims": 16032,
+              "mse": 0.005873082580272514,
+              "bias": 0.05154105395426301,
+              "outside": 0
+            }
+          }
+        }
+      },
+      "totals": {
+        "short": {
+          "sims": 22144,
+          "bought": 0,
+          "regret": 60,
+          "family": {
+            "gomoku7": 0.015384615384615385,
+            "gravity_connect4": 0.0,
+            "hex5": 0.12834224598930483,
+            "othello": 0.1328125
+          },
+          "macro": 0.06913484034348005
+        },
+        "long": {
+          "sims": 104064,
+          "bought": 640,
+          "regret": 15,
+          "family": {
+            "gomoku7": 0.015384615384615385,
+            "gravity_connect4": 0.0,
+            "hex5": 0.0106951871657754,
+            "othello": 0.04296875
+          },
+          "macro": 0.017262138137597697
+        },
+        "mean": {
+          "sims": 104064,
+          "bought": 640,
+          "regret": 15,
+          "mse": 0.14306568652119028,
+          "bias": -0.03423986631517925,
+          "outside": 0,
+          "family": {
+            "gomoku7": 0.015384615384615385,
+            "gravity_connect4": 0.0,
+            "hex5": 0.0106951871657754,
+            "othello": 0.04296875
+          },
+          "macro": 0.017262138137597697
+        },
+        "kt": {
+          "sims": 104064,
+          "bought": 640,
+          "regret": 15,
+          "mse": 0.14238220988845537,
+          "bias": -0.03173452641233908,
+          "outside": 0,
+          "family": {
+            "gomoku7": 0.015384615384615385,
+            "gravity_connect4": 0.0,
+            "hex5": 0.0106951871657754,
+            "othello": 0.04296875
+          },
+          "macro": 0.017262138137597697
+        },
+        "raw": {
+          "sims": 88576,
+          "bought": 519,
+          "regret": 21,
+          "mse": 0.1431547794355496,
+          "bias": -0.007112097775365489,
+          "outside": 0,
+          "family": {
+            "gomoku7": 0.015384615384615385,
+            "gravity_connect4": 0.0,
+            "hex5": 0.0106951871657754,
+            "othello": 0.06640625
+          },
+          "macro": 0.023121513137597697
+        },
+        "centered": {
+          "sims": 88576,
+          "bought": 519,
+          "regret": 21,
+          "mse": 0.14285626431539983,
+          "bias": -0.008611096917833034,
+          "outside": 0,
+          "family": {
+            "gomoku7": 0.015384615384615385,
+            "gravity_connect4": 0.0,
+            "hex5": 0.0106951871657754,
+            "othello": 0.06640625
+          },
+          "macro": 0.023121513137597697
+        }
+      },
+      "vectors": "a76d8f821a6b273bd79a23febb06bac8676be5808e42479002bc9063b7548766"
+    }
+  },
+  "peak_reserved_mib": 66.0
+}
