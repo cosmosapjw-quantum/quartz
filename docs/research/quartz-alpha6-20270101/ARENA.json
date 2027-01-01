@@ -1,0 +1,639 @@
+{
+  "panel": {
+    "schema": "quartz-panel-v1",
+    "game": "chess",
+    "protocol": "3ac8668090dc8ca3cdab0d85de26e0e78a4d3354e18b99575e98d5af77e3f1a9",
+    "candidate": "89fc516c7169041d30c8200c14feefedb8c622d7806b1e83b703f70d1e655246",
+    "panel_id": "d418b69ef9650b7c43137ddba55fb78d67d75ebbf2fac3e9cbad927194d33766",
+    "anchors": {
+      "random": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce",
+      "initial": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df",
+      "incumbent": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2"
+    },
+    "checkpoint": 1,
+    "panel": {
+      "blocks": 8,
+      "games": 48,
+      "wins": 9,
+      "draws": 30,
+      "losses": 9,
+      "histogram": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "score": 0.5,
+      "lower_score": 0.19719758867101267,
+      "upper_score": 0.8028024113289873,
+      "elo": 0.0,
+      "lower_elo": -243.882827275928,
+      "upper_elo": 243.882827275928,
+      "elo_boundary": null,
+      "saturated": false,
+      "risk": 0.002272727272727273
+    },
+    "by_anchor": {
+      "random": {
+        "blocks": 8,
+        "games": 16,
+        "wins": 9,
+        "draws": 7,
+        "losses": 0,
+        "histogram": [
+          0,
+          0,
+          2,
+          3,
+          3
+        ],
+        "score": 0.78125,
+        "lower_score": 0.29779792107217773,
+        "upper_score": 0.9766935083783628,
+        "elo": 221.1367874631123,
+        "lower_elo": -149.01617971203635,
+        "upper_elo": 648.9125592230318,
+        "elo_boundary": null,
+        "saturated": false,
+        "risk": 0.002272727272727273
+      },
+      "initial": {
+        "blocks": 8,
+        "games": 16,
+        "wins": 0,
+        "draws": 11,
+        "losses": 5,
+        "histogram": [
+          0,
+          5,
+          3,
+          0,
+          0
+        ],
+        "score": 0.34375,
+        "lower_score": 0.1279115937089197,
+        "upper_score": 0.7458962627697105,
+        "elo": -112.3306438302777,
+        "lower_elo": -333.4602411570546,
+        "upper_elo": 187.06695147618487,
+        "elo_boundary": null,
+        "saturated": false,
+        "risk": 0.002272727272727273
+      },
+      "incumbent": {
+        "blocks": 8,
+        "games": 16,
+        "wins": 0,
+        "draws": 12,
+        "losses": 4,
+        "histogram": [
+          0,
+          4,
+          4,
+          0,
+          0
+        ],
+        "score": 0.375,
+        "lower_score": 0.13949324030311616,
+        "upper_score": 0.7584525343943677,
+        "elo": -88.73949984654254,
+        "lower_elo": -316.08044944327236,
+        "upper_elo": 198.77036871764767,
+        "elo_boundary": null,
+        "saturated": false,
+        "risk": 0.002272727272727273
+      }
+    },
+    "rolling": null,
+    "human_elo": null,
+    "human_1000": false,
+    "crossed": false,
+    "diagnostic": true
+  },
+  "comparisons": {
+    "G1/clone/virtual": {
+      "W": 3,
+      "D": 2,
+      "L": 3,
+      "score": 0.5,
+      "games": 8,
+      "end": {
+        "CHECKMATE": 6,
+        "FIVEFOLD_REPETITION": 2
+      },
+      "seats": {
+        "black/W": 1,
+        "white/L": 1,
+        "white/D": 1,
+        "black/L": 2,
+        "white/W": 2,
+        "black/D": 1
+      },
+      "plies": 1006,
+      "time": {
+        "clone": {
+          "n": 471,
+          "seconds": 2.2544976770000003,
+          "over8": 17,
+          "zero": 6,
+          "blocks": 1860
+        },
+        "G1": {
+          "n": 471,
+          "seconds": 2.322267124,
+          "over8": 14,
+          "zero": 6,
+          "blocks": 1860
+        }
+      }
+    },
+    "G1/sf/virtual": {
+      "W": 0,
+      "D": 0,
+      "L": 8,
+      "score": 0.0,
+      "games": 8,
+      "end": {
+        "CHECKMATE": 8
+      },
+      "seats": {
+        "black/L": 4,
+        "white/L": 4
+      },
+      "plies": 286,
+      "time": {
+        "sf": {
+          "n": 113,
+          "seconds": 0.958228528,
+          "over8": 94,
+          "zero": 113,
+          "blocks": 0
+        },
+        "G1": {
+          "n": 109,
+          "seconds": 0.47922587200000005,
+          "over8": 1,
+          "zero": 13,
+          "blocks": 372
+        }
+      }
+    },
+    "G1/G0/wall": {
+      "W": 6,
+      "D": 3,
+      "L": 7,
+      "score": 0.46875,
+      "games": 16,
+      "end": {
+        "FIVEFOLD_REPETITION": 3,
+        "CHECKMATE": 13
+      },
+      "seats": {
+        "black/D": 2,
+        "white/W": 4,
+        "white/L": 3,
+        "black/W": 2,
+        "black/L": 4,
+        "white/D": 1
+      },
+      "plies": 1489,
+      "time": {
+        "G0": {
+          "n": 681,
+          "seconds": 4.3177046390000005,
+          "over8": 0,
+          "zero": 17,
+          "blocks": 11472
+        },
+        "G1": {
+          "n": 680,
+          "seconds": 4.3602979600000005,
+          "over8": 0,
+          "zero": 16,
+          "blocks": 11737
+        }
+      },
+      "direct": {
+        "game": "chess",
+        "protocol": "1200dd7b3032f28949d9bc9a382ec6ba047be1499b2d12bed66d744e94aa6d3e",
+        "anchor": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df",
+        "candidate": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2",
+        "diagnostic": true,
+        "checkpoint": 1,
+        "pairs": 8,
+        "score": 0.46875,
+        "elo": -21.743064929037082,
+        "elo_boundary": null,
+        "histogram": [
+          2,
+          0,
+          3,
+          3,
+          0
+        ],
+        "risk": 0.025,
+        "lower_score": 0.11200852127155747,
+        "upper_score": 0.7541626391185612,
+        "lower_elo": -359.6630938046716,
+        "upper_elo": 194.72685152854677,
+        "threshold_score": 0.9968476908167399,
+        "target": 1000,
+        "crossed": false
+      }
+    },
+    "M/G1/wall": {
+      "W": 5,
+      "D": 8,
+      "L": 3,
+      "score": 0.5625,
+      "games": 16,
+      "end": {
+        "FIVEFOLD_REPETITION": 5,
+        "CHECKMATE": 8,
+        "INSUFFICIENT_MATERIAL": 2,
+        "STALEMATE": 1
+      },
+      "seats": {
+        "black/D": 3,
+        "white/D": 5,
+        "white/W": 3,
+        "black/W": 2,
+        "black/L": 3
+      },
+      "plies": 1607,
+      "time": {
+        "G1": {
+          "n": 739,
+          "seconds": 4.7567931,
+          "over8": 0,
+          "zero": 16,
+          "blocks": 14840
+        },
+        "M": {
+          "n": 740,
+          "seconds": 4.793385623000001,
+          "over8": 0,
+          "zero": 9,
+          "blocks": 15117
+        }
+      },
+      "direct": {
+        "game": "chess",
+        "protocol": "1200dd7b3032f28949d9bc9a382ec6ba047be1499b2d12bed66d744e94aa6d3e",
+        "anchor": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2",
+        "candidate": "89fc516c7169041d30c8200c14feefedb8c622d7806b1e83b703f70d1e655246",
+        "diagnostic": true,
+        "checkpoint": 1,
+        "pairs": 8,
+        "score": 0.5625,
+        "elo": 43.65778777002725,
+        "elo_boundary": null,
+        "histogram": [
+          0,
+          2,
+          3,
+          2,
+          1
+        ],
+        "risk": 0.025,
+        "lower_score": 0.271892207061983,
+        "upper_score": 0.8821357599919756,
+        "lower_elo": -171.1195677019506,
+        "upper_elo": 349.66134705958575,
+        "threshold_score": 0.9968476908167399,
+        "target": 1000,
+        "crossed": false
+      }
+    },
+    "G1/G0/virtual": {
+      "W": 3,
+      "D": 6,
+      "L": 7,
+      "score": 0.375,
+      "games": 16,
+      "end": {
+        "CHECKMATE": 10,
+        "FIVEFOLD_REPETITION": 4,
+        "INSUFFICIENT_MATERIAL": 2
+      },
+      "seats": {
+        "black/L": 5,
+        "white/L": 2,
+        "white/W": 3,
+        "black/D": 3,
+        "white/D": 3
+      },
+      "plies": 2377,
+      "time": {
+        "G0": {
+          "n": 1125,
+          "seconds": 4.725637103,
+          "over8": 0,
+          "zero": 15,
+          "blocks": 4431
+        },
+        "G1": {
+          "n": 1124,
+          "seconds": 4.625087499,
+          "over8": 4,
+          "zero": 15,
+          "blocks": 4403
+        }
+      },
+      "direct": {
+        "game": "chess",
+        "protocol": "78e5d0b0ed027ca92efc4741640c0524e3a28871220822559b478bf5fb22542f",
+        "anchor": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df",
+        "candidate": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2",
+        "diagnostic": true,
+        "checkpoint": 1,
+        "pairs": 8,
+        "score": 0.375,
+        "elo": -88.73949984654254,
+        "elo_boundary": null,
+        "histogram": [
+          1,
+          4,
+          1,
+          2,
+          0
+        ],
+        "risk": 0.025,
+        "lower_score": 0.09722259684527945,
+        "upper_score": 0.6990132491349874,
+        "lower_elo": -387.1253851847314,
+        "upper_elo": 146.3752114631533,
+        "threshold_score": 0.9968476908167399,
+        "target": 1000,
+        "crossed": false
+      }
+    },
+    "M/S/virtual": {
+      "W": 0,
+      "D": 16,
+      "L": 0,
+      "score": 0.5,
+      "games": 16,
+      "end": {
+        "FIVEFOLD_REPETITION": 14,
+        "STALEMATE": 1,
+        "INSUFFICIENT_MATERIAL": 1
+      },
+      "seats": {
+        "black/D": 8,
+        "white/D": 8
+      },
+      "plies": 1038,
+      "time": {
+        "S": {
+          "n": 455,
+          "seconds": 1.878976138,
+          "over8": 4,
+          "zero": 3,
+          "blocks": 1805
+        },
+        "M": {
+          "n": 455,
+          "seconds": 1.6641030410000002,
+          "over8": 0,
+          "zero": 1,
+          "blocks": 1813
+        }
+      },
+      "direct": {
+        "game": "chess",
+        "protocol": "78e5d0b0ed027ca92efc4741640c0524e3a28871220822559b478bf5fb22542f",
+        "anchor": "b3ce1f7fa95adf9c62084876bb4824eb75e7dee641e168f9d82565ddf35fe81c",
+        "candidate": "89fc516c7169041d30c8200c14feefedb8c622d7806b1e83b703f70d1e655246",
+        "diagnostic": true,
+        "checkpoint": 1,
+        "pairs": 8,
+        "score": 0.5,
+        "elo": 0.0,
+        "elo_boundary": null,
+        "histogram": [
+          0,
+          0,
+          8,
+          0,
+          0
+        ],
+        "risk": 0.025,
+        "lower_score": 0.26741878611501213,
+        "upper_score": 0.7325812138849879,
+        "lower_elo": -175.06554577785855,
+        "upper_elo": 175.06554577785855,
+        "threshold_score": 0.9968476908167399,
+        "target": 1000,
+        "crossed": false
+      }
+    },
+    "M/G1/virtual": {
+      "W": 0,
+      "D": 12,
+      "L": 4,
+      "score": 0.375,
+      "games": 16,
+      "end": {
+        "INSUFFICIENT_MATERIAL": 3,
+        "STALEMATE": 1,
+        "CHECKMATE": 4,
+        "FIVEFOLD_REPETITION": 8
+      },
+      "seats": {
+        "black/D": 4,
+        "white/D": 8,
+        "black/L": 4
+      },
+      "plies": 2021,
+      "time": {
+        "G1": {
+          "n": 947,
+          "seconds": 3.6639229650000003,
+          "over8": 0,
+          "zero": 8,
+          "blocks": 3756
+        },
+        "M": {
+          "n": 946,
+          "seconds": 3.6027696380000003,
+          "over8": 1,
+          "zero": 7,
+          "blocks": 3738
+        }
+      },
+      "direct": {
+        "game": "chess",
+        "protocol": "78e5d0b0ed027ca92efc4741640c0524e3a28871220822559b478bf5fb22542f",
+        "anchor": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2",
+        "candidate": "89fc516c7169041d30c8200c14feefedb8c622d7806b1e83b703f70d1e655246",
+        "diagnostic": true,
+        "checkpoint": 1,
+        "pairs": 8,
+        "score": 0.375,
+        "elo": -88.73949984654254,
+        "elo_boundary": null,
+        "histogram": [
+          0,
+          4,
+          4,
+          0,
+          0
+        ],
+        "risk": 0.025,
+        "lower_score": 0.18927658831050043,
+        "upper_score": 0.6723753595266189,
+        "lower_elo": -252.71032612226048,
+        "upper_elo": 124.89409285617646,
+        "threshold_score": 0.9968476908167399,
+        "target": 1000,
+        "crossed": false
+      }
+    },
+    "M/G0/virtual": {
+      "W": 0,
+      "D": 11,
+      "L": 5,
+      "score": 0.34375,
+      "games": 16,
+      "end": {
+        "FIVEFOLD_REPETITION": 11,
+        "CHECKMATE": 5
+      },
+      "seats": {
+        "black/D": 3,
+        "white/D": 8,
+        "black/L": 5
+      },
+      "plies": 2586,
+      "time": {
+        "G0": {
+          "n": 1229,
+          "seconds": 4.395850292,
+          "over8": 0,
+          "zero": 26,
+          "blocks": 4812
+        },
+        "M": {
+          "n": 1229,
+          "seconds": 4.484256418,
+          "over8": 0,
+          "zero": 5,
+          "blocks": 4848
+        }
+      },
+      "direct": {
+        "game": "chess",
+        "protocol": "78e5d0b0ed027ca92efc4741640c0524e3a28871220822559b478bf5fb22542f",
+        "anchor": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df",
+        "candidate": "89fc516c7169041d30c8200c14feefedb8c622d7806b1e83b703f70d1e655246",
+        "diagnostic": true,
+        "checkpoint": 1,
+        "pairs": 8,
+        "score": 0.34375,
+        "elo": -112.3306438302777,
+        "elo_boundary": null,
+        "histogram": [
+          0,
+          5,
+          3,
+          0,
+          0
+        ],
+        "risk": 0.025,
+        "lower_score": 0.1735542494638972,
+        "upper_score": 0.6553485932730607,
+        "lower_elo": -271.11163964910065,
+        "upper_elo": 111.63692643670066,
+        "threshold_score": 0.9968476908167399,
+        "target": 1000,
+        "crossed": false
+      }
+    },
+    "M/random/virtual": {
+      "W": 9,
+      "D": 7,
+      "L": 0,
+      "score": 0.78125,
+      "games": 16,
+      "end": {
+        "STALEMATE": 3,
+        "FIVEFOLD_REPETITION": 3,
+        "CHECKMATE": 9,
+        "SEVENTYFIVE_MOVES": 1
+      },
+      "seats": {
+        "black/D": 4,
+        "white/D": 3,
+        "white/W": 5,
+        "black/W": 4
+      },
+      "plies": 2738,
+      "time": {
+        "random": {
+          "n": 1302,
+          "seconds": 0.010871423,
+          "over8": 0,
+          "zero": 1302,
+          "blocks": 0
+        },
+        "M": {
+          "n": 1308,
+          "seconds": 5.8245293810000005,
+          "over8": 1,
+          "zero": 10,
+          "blocks": 5192
+        }
+      },
+      "direct": {
+        "game": "chess",
+        "protocol": "78e5d0b0ed027ca92efc4741640c0524e3a28871220822559b478bf5fb22542f",
+        "anchor": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce",
+        "candidate": "89fc516c7169041d30c8200c14feefedb8c622d7806b1e83b703f70d1e655246",
+        "diagnostic": true,
+        "checkpoint": 1,
+        "pairs": 8,
+        "score": 0.78125,
+        "elo": 221.1367874631123,
+        "elo_boundary": null,
+        "histogram": [
+          0,
+          0,
+          2,
+          3,
+          3
+        ],
+        "risk": 0.025,
+        "lower_score": 0.4039812827062753,
+        "upper_score": 0.9601180344327451,
+        "lower_elo": -67.5594618688088,
+        "upper_elo": 552.6192292646105,
+        "threshold_score": 0.9968476908167399,
+        "target": 1000,
+        "crossed": false
+      }
+    }
+  },
+  "weights": {
+    "G0": "c1ca4ee4612f919e6c2d42226d9a1e7b666ddcd1add3dd1e0e525242759d15df",
+    "G1": "f5c62c5db6b8a8828763666757ffb2777d1db32749a306f29d5ddb4f9366b7c2",
+    "M": "89fc516c7169041d30c8200c14feefedb8c622d7806b1e83b703f70d1e655246",
+    "S": "b3ce1f7fa95adf9c62084876bb4824eb75e7dee641e168f9d82565ddf35fe81c",
+    "random": "7356a7d30455822a601ee1502948d0b2fe97b0a9246d0eef948f6f834f42f6ce"
+  },
+  "prior": 1231,
+  "seen": 2647,
+  "evaluated": 12590,
+  "overlap": 0,
+  "manifest": "9e6ee03dd1e2f65070fc38382e6a5f6b26bd325ef7033bd7908a32f8c458e5a9",
+  "ledger": "7026e0a0b6812334794690c5b5197eb5aed768ec09847beeabc7d65bb9193f84"
+}
