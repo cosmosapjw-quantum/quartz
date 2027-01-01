@@ -1,0 +1,265 @@
+{
+  "scope": "development_only",
+  "eligible_for_confirmation": false,
+  "eligible_for_release": false,
+  "device": "cpu-fp32",
+  "source": "efab6d68e5a63b8f8bd5a14fc597ecdb27160625a70d74b6770f9f5a8d0c63fb",
+  "binary": "d46b52639f6ecc89b15cd12a8c7c4fe599c6c06ca5ede8a8d7bab4522a73b2b1",
+  "torch": "2.11.0+cu128",
+  "runs": {
+    "Gen2-174": {
+      "othello6": {
+        "checkpoint": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+        "tier_disagreement": 2.980232238769531e-07,
+        "chosen": 5,
+        "work": {
+          "real_rows": 9,
+          "slots": 12,
+          "uniform_rows": 0,
+          "requests": [
+            9
+          ],
+          "graphs": [
+            [
+              9,
+              12
+            ]
+          ]
+        },
+        "sims": 48,
+        "rtt_ns": 21355666
+      },
+      "othello8": {
+        "checkpoint": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+        "tier_disagreement": 4.172325134277344e-07,
+        "chosen": 42,
+        "work": {
+          "real_rows": 12,
+          "slots": 12,
+          "uniform_rows": 0,
+          "requests": [
+            12
+          ],
+          "graphs": [
+            [
+              12,
+              12
+            ]
+          ]
+        },
+        "sims": 48,
+        "rtt_ns": 29593133
+      },
+      "gravity_connect4": {
+        "checkpoint": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+        "tier_disagreement": 2.905726432800293e-07,
+        "chosen": 0,
+        "work": {
+          "real_rows": 8,
+          "slots": 12,
+          "uniform_rows": 0,
+          "requests": [
+            8
+          ],
+          "graphs": [
+            [
+              8,
+              12
+            ]
+          ]
+        },
+        "sims": 16,
+        "rtt_ns": 16962154
+      },
+      "hex5": {
+        "checkpoint": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+        "tier_disagreement": 1.043081283569336e-07,
+        "chosen": 21,
+        "work": {
+          "real_rows": 25,
+          "slots": 25,
+          "uniform_rows": 0,
+          "requests": [
+            1,
+            12,
+            12
+          ],
+          "graphs": [
+            [
+              1,
+              1
+            ],
+            [
+              12,
+              12
+            ],
+            [
+              12,
+              12
+            ]
+          ]
+        },
+        "sims": 40,
+        "rtt_ns": 29494427
+      },
+      "gomoku7": {
+        "checkpoint": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca",
+        "tier_disagreement": 1.6391277313232422e-07,
+        "chosen": 24,
+        "work": {
+          "real_rows": 24,
+          "slots": 25,
+          "uniform_rows": 0,
+          "requests": [
+            1,
+            12,
+            11
+          ],
+          "graphs": [
+            [
+              1,
+              1
+            ],
+            [
+              12,
+              12
+            ],
+            [
+              11,
+              12
+            ]
+          ]
+        },
+        "sims": 40,
+        "rtt_ns": 41002514
+      }
+    },
+    "Combo171": {
+      "othello6": {
+        "checkpoint": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+        "tier_disagreement": 5.960464477539063e-08,
+        "chosen": 12,
+        "work": {
+          "real_rows": 9,
+          "slots": 12,
+          "uniform_rows": 0,
+          "requests": [
+            9
+          ],
+          "graphs": [
+            [
+              9,
+              12
+            ]
+          ]
+        },
+        "sims": 48,
+        "rtt_ns": 16389301
+      },
+      "othello8": {
+        "checkpoint": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+        "tier_disagreement": 1.1920928955078125e-07,
+        "chosen": 50,
+        "work": {
+          "real_rows": 12,
+          "slots": 12,
+          "uniform_rows": 0,
+          "requests": [
+            12
+          ],
+          "graphs": [
+            [
+              12,
+              12
+            ]
+          ]
+        },
+        "sims": 48,
+        "rtt_ns": 24749549
+      },
+      "gravity_connect4": {
+        "checkpoint": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+        "tier_disagreement": 7.450580596923828e-08,
+        "chosen": 0,
+        "work": {
+          "real_rows": 8,
+          "slots": 12,
+          "uniform_rows": 0,
+          "requests": [
+            8
+          ],
+          "graphs": [
+            [
+              8,
+              12
+            ]
+          ]
+        },
+        "sims": 16,
+        "rtt_ns": 17662147
+      },
+      "hex5": {
+        "checkpoint": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+        "tier_disagreement": 1.1920928955078125e-07,
+        "chosen": 23,
+        "work": {
+          "real_rows": 25,
+          "slots": 25,
+          "uniform_rows": 0,
+          "requests": [
+            1,
+            12,
+            12
+          ],
+          "graphs": [
+            [
+              1,
+              1
+            ],
+            [
+              12,
+              12
+            ],
+            [
+              12,
+              12
+            ]
+          ]
+        },
+        "sims": 40,
+        "rtt_ns": 39985351
+      },
+      "gomoku7": {
+        "checkpoint": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+        "tier_disagreement": 5.960464477539063e-08,
+        "chosen": 4,
+        "work": {
+          "real_rows": 25,
+          "slots": 25,
+          "uniform_rows": 0,
+          "requests": [
+            1,
+            12,
+            12
+          ],
+          "graphs": [
+            [
+              1,
+              1
+            ],
+            [
+              12,
+              12
+            ],
+            [
+              12,
+              12
+            ]
+          ]
+        },
+        "sims": 40,
+        "rtt_ns": 42276570
+      }
+    }
+  }
+}
