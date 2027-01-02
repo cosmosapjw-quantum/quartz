@@ -205,6 +205,10 @@ def main() -> int:
         import site
 
         parent_sites = [p for p in site.getsitepackages() if Path(p).is_dir()]
+        extra_py = [
+            p for p in os.environ.get("PYTHONPATH", "").split(os.pathsep)
+            if p and Path(p).is_dir() and Path(p).resolve() != ROOT.resolve() and not Path(p).resolve().is_relative_to(ROOT.resolve())
+        ]
         sp.run([sys.executable, "-m", "venv", str(venv_dir)], check=True)
         vpy = venv_dir / "bin/python"
         # Expose pre-installed runtime deps (torch, numpy, chess) offline via .pth while
@@ -212,7 +216,7 @@ def main() -> int:
         vsites = sp.check_output(
             [str(vpy), "-c", "import site; print(site.getsitepackages()[0])"], text=True
         ).strip()
-        (Path(vsites) / "z_parent_deps.pth").write_text("\n".join(parent_sites) + "\n", encoding="utf-8")
+        (Path(vsites) / "z_parent_deps.pth").write_text("\n".join(parent_sites + extra_py) + "\n", encoding="utf-8")
         sp.run([str(vpy), "-m", "pip", "install", "--no-deps", "--force-reinstall", str(whl_path)], check=True)
         clean_env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
         clean_env["CUDA_VISIBLE_DEVICES"] = ""
