@@ -356,7 +356,14 @@ def _parallel_play_jobs(
 
         def _run_one(item):
             job_i, (gidx, op, seat, pair, eps) = item
-            out_file = out_dir / f"{job_i:03d}.gz"
+            cache_key = fingerprint([
+                digest(exe),
+                str(vblocks),
+                str(seed_base),
+                str(job_i),
+                [model_shas.get(x, x) for x in pair],
+            ])[:16]
+            out_file = out_dir / f"{job_i:03d}_{cache_key}.gz"
             if out_file.is_file():
                 return json.loads(gzip.decompress(out_file.read_bytes()))
             srvs, sf_eng = _get_worker_ctx()
@@ -562,8 +569,8 @@ def _train_on_pool(
             idxs = perm[off : off + batch_size]
             sub = [pool[i] for i in idxs]
             require(
-                all(float(r.get("policy_weight", 1.0)) == 0.0 for r in sub if r.get("source_actor") not in ("G1", "clone", None)),
-                "I9 violation: nonzero policy_weight on non-self actor row",
+                all(float(r.get("policy_weight", 1.0)) == 0.0 for r in sub if r.get("source_actor") not in ("G1", "clone", "seed_a9")),
+                "I9 violation: nonzero policy_weight on non-self or untagged actor row",
             )
             b = learn.build_batch(sub)
             pw = torch.tensor([float(r.get("policy_weight", 1.0)) for r in sub], device="cuda", dtype=torch.float32)
@@ -805,7 +812,10 @@ def run_generation(
             pool: list[dict] = []
             seed_rep = run_dir / "seed-n3/seed_replay.gz"
             if seed_rep.is_file():
-                pool.extend(json.loads(gzip.decompress(seed_rep.read_bytes())))
+                seed_rows = json.loads(gzip.decompress(seed_rep.read_bytes()))
+                for sr in seed_rows:
+                    sr.setdefault("source_actor", "seed_a9")
+                pool.extend(seed_rows)
             for r_prev in range(1, k):
                 rp = run_dir / f"round-{r_prev:05d}/new_rows.gz"
                 if rp.is_file():
@@ -867,6 +877,7 @@ def run_generation(
         probe_orbits = _game_orbits(probe_games, enc, learn)
         new_train_orbits = old_train | pool_orbits
         new_eval_orbits = old_eval | eval_orbits | probe_orbits
+        require(new_train_orbits.isdisjoint(new_eval_orbits), "train/eval cumulative orbit overlap")
         (folder / "exposure.gz").write_bytes(
             gzip.compress(encode([sorted(new_train_orbits), sorted(new_eval_orbits)]).encode("utf-8"), mtime=0)
         )

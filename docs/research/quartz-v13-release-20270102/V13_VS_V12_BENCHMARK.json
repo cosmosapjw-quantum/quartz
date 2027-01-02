@@ -1,6 +1,6 @@
 {
   "checkpoint_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
-  "elapsed_s": 109.97,
+  "elapsed_s": 117.65,
   "gomoku7_prod_vs_fixed": {
     "archived_p2_exit1_vs_a1_legacy_base": {
       "complete_sample": true,
@@ -35,35 +35,35 @@
         "d7963b7859d8d84a"
       ]
     },
-    "dispatched_rows_per_move_ratio": 0.755530091429484,
+    "dispatched_rows_per_move_ratio": 0.5371045341158035,
     "games": 128,
     "gpu_blocks_mean_fixed": 1.0,
-    "gpu_blocks_mean_prod": 1.5429638854296388,
+    "gpu_blocks_mean_prod": 1.3057065217391304,
     "note": "Fixed anchor does not substitute for locked NN7 A1_legacy_base; archived held-out P2 EXIT1 (C3LI@64 vs A1@64) cited separately.",
     "pairs": 64,
     "score_ci95": [
-      0.828125,
-      0.9296875
+      0.8828125,
+      0.96875
     ],
-    "score_mean": 0.8828125,
-    "sims_mean_fixed": 803.9960212201592,
-    "sims_mean_prod": 606.5429638854297,
+    "score_mean": 0.9296875,
+    "sims_mean_fixed": 766.1101321585903,
+    "sims_mean_prod": 605.3002717391304,
     "worker_counts": {
       "fixed": {
-        "batches": 754,
+        "batches": 681,
         "batches_per_move": 1.0,
         "empty_dispatches": 0,
-        "moves": 754,
-        "rows": 9029,
-        "rows_per_move": 11.974801061007957
+        "moves": 681,
+        "rows": 8157,
+        "rows_per_move": 11.977973568281937
       },
       "prod": {
-        "batches": 1230,
-        "batches_per_move": 1.531755915317559,
+        "batches": 954,
+        "batches_per_move": 1.296195652173913,
         "empty_dispatches": 0,
-        "moves": 803,
-        "rows": 7265,
-        "rows_per_move": 9.047322540473225
+        "moves": 736,
+        "rows": 4735,
+        "rows_per_move": 6.4334239130434785
       }
     }
   },
@@ -74,45 +74,45 @@
     "observers": {
       "cmm_koopman": {
         "checksum": 1660.4578857421875,
-        "ns_per_tick": 2069.7835,
+        "ns_per_tick": 1838.155,
         "params": 1418,
-        "us_per_tick": 2.0697835
+        "us_per_tick": 1.838155
       },
       "ctm": {
         "checksum": 405.0972595214844,
-        "ns_per_tick": 1107.427,
+        "ns_per_tick": 956.045,
         "params": 2154,
-        "us_per_tick": 1.107427
+        "us_per_tick": 0.9560449999999999
       },
       "lstm": {
         "checksum": 1966.962646484375,
-        "ns_per_tick": 2508.539,
+        "ns_per_tick": 2326.963,
         "params": 6986,
-        "us_per_tick": 2.5085390000000003
+        "us_per_tick": 2.326963
       },
       "lstm_res": {
         "checksum": 1939.3116455078125,
-        "ns_per_tick": 2614.76,
+        "ns_per_tick": 2743.239,
         "params": 6986,
-        "us_per_tick": 2.6147600000000004
+        "us_per_tick": 2.743239
       },
       "mlp": {
         "checksum": 1656.0159912109375,
-        "ns_per_tick": 658.943,
+        "ns_per_tick": 654.9615,
         "params": 970,
-        "us_per_tick": 0.658943
+        "us_per_tick": 0.6549615
       },
       "plastic_ctm": {
         "checksum": 454.56158447265625,
-        "ns_per_tick": 1106.1085,
+        "ns_per_tick": 1057.371,
         "params": 2154,
-        "us_per_tick": 1.1061085
+        "us_per_tick": 1.057371
       },
       "stat": {
         "checksum": 0.009877940639853477,
-        "ns_per_tick": 56.527,
+        "ns_per_tick": 57.1375,
         "params": 0,
-        "us_per_tick": 0.056527
+        "us_per_tick": 0.0571375
       }
     },
     "schema": "origin166_observer_bench/v1"
@@ -120,259 +120,387 @@
   "p8_9lane_vs_v12": {
     "lanes": {
       "chess": {
-        "D": 1,
-        "L": 13,
-        "W": 18,
+        "D": 2,
+        "L": 17,
+        "W": 13,
         "games": 32,
         "pairs": 16,
+        "rc_compute": {
+          "early_stopped_rate": 0.024285714285714285,
+          "mean_blocks": 14.441428571428572,
+          "mean_gpu_blocks": 1.1964285714285714,
+          "mean_request_wall_ms": 6.3604363600000005,
+          "mean_sims_total": 225.43214285714285,
+          "optional_skipped_mean": 0.6657142857142857
+        },
         "rc_rtt_ms": {
           "gt100": 0,
           "gt12": 0,
           "gt8": 0,
-          "max": 6.90555,
-          "n": 1156,
-          "p50": 6.566248,
-          "p95": 6.660384,
-          "p99": 6.73140485
+          "max": 6.984726,
+          "n": 1400,
+          "p50": 6.5628945000000005,
+          "p95": 6.699902499999999,
+          "p99": 6.79427927
         },
         "score_ci95": [
-          0.453125,
-          0.71875
+          0.296875,
+          0.578125
         ],
-        "score_mean": 0.578125,
+        "score_mean": 0.4375,
+        "v12_compute": {
+          "early_stopped_rate": 0.034236804564907276,
+          "mean_blocks": 13.875178316690443,
+          "mean_gpu_blocks": 1.2917261055634808,
+          "mean_request_wall_ms": 6.2997679978602,
+          "mean_sims_total": 216.5049928673324,
+          "optional_skipped_mean": 0.0
+        },
         "v12_rtt_ms": {
           "gt100": 0,
           "gt12": 0,
-          "gt8": 1,
-          "max": 9.800639,
-          "n": 1154,
-          "p50": 6.570366,
-          "p95": 6.67265735,
-          "p99": 6.76441337
+          "gt8": 0,
+          "max": 7.684095,
+          "n": 1402,
+          "p50": 6.562263,
+          "p95": 6.6902274,
+          "p99": 6.84916747
         }
       },
       "go9_cn": {
         "D": 0,
-        "L": 17,
-        "W": 15,
+        "L": 12,
+        "W": 20,
         "games": 32,
         "pairs": 16,
+        "rc_compute": {
+          "early_stopped_rate": 0.007477243172951885,
+          "mean_blocks": 9.317945383615085,
+          "mean_gpu_blocks": 1.2184655396618986,
+          "mean_request_wall_ms": 6.482329975292587,
+          "mean_sims_total": 142.94993498049413,
+          "optional_skipped_mean": 0.6700260078023407
+        },
         "rc_rtt_ms": {
           "gt100": 0,
           "gt12": 0,
-          "gt8": 0,
-          "max": 7.487808,
-          "n": 2898,
-          "p50": 6.5542315,
-          "p95": 6.75215935,
-          "p99": 6.961043890000002
+          "gt8": 1,
+          "max": 8.909739,
+          "n": 3076,
+          "p50": 6.5724920000000004,
+          "p95": 6.77531425,
+          "p99": 6.94919775
         },
         "score_ci95": [
-          0.28125,
-          0.65625
+          0.5,
+          0.75
         ],
-        "score_mean": 0.46875,
+        "score_mean": 0.625,
+        "v12_compute": {
+          "early_stopped_rate": 0.008444300097434233,
+          "mean_blocks": 10.749918804806756,
+          "mean_gpu_blocks": 1.2078596947060734,
+          "mean_request_wall_ms": 6.478417262747644,
+          "mean_sims_total": 165.89509581032803,
+          "optional_skipped_mean": 0.0
+        },
         "v12_rtt_ms": {
           "gt100": 0,
           "gt12": 0,
           "gt8": 0,
-          "max": 7.384043,
-          "n": 2899,
-          "p50": 6.567466,
-          "p95": 6.7818094,
-          "p99": 6.94900516
+          "max": 7.462447,
+          "n": 3079,
+          "p50": 6.583558,
+          "p95": 6.7723580000000005,
+          "p99": 6.92267542
         }
       },
       "gomoku15_omok": {
-        "D": 0,
-        "L": 18,
-        "W": 14,
+        "D": 2,
+        "L": 10,
+        "W": 20,
         "games": 32,
         "pairs": 16,
+        "rc_compute": {
+          "early_stopped_rate": 0.21680790960451976,
+          "mean_blocks": 9.411016949152541,
+          "mean_gpu_blocks": 0.9887005649717514,
+          "mean_request_wall_ms": 5.456913598870056,
+          "mean_sims_total": 145.94915254237287,
+          "optional_skipped_mean": 0.9745762711864406
+        },
         "rc_rtt_ms": {
           "gt100": 0,
           "gt12": 0,
           "gt8": 0,
-          "max": 7.198473,
-          "n": 1228,
-          "p50": 6.541930000000001,
-          "p95": 6.781132749999999,
-          "p99": 6.979694800000001
+          "max": 7.210271,
+          "n": 1416,
+          "p50": 6.5659600000000005,
+          "p95": 6.7804969999999996,
+          "p99": 6.967998799999999
         },
         "score_ci95": [
-          0.3125,
-          0.5625
+          0.515625,
+          0.78125
         ],
-        "score_mean": 0.4375,
+        "score_mean": 0.65625,
+        "v12_compute": {
+          "early_stopped_rate": 0.19290780141843972,
+          "mean_blocks": 9.749645390070922,
+          "mean_gpu_blocks": 0.999290780141844,
+          "mean_request_wall_ms": 5.629705058865248,
+          "mean_sims_total": 151.2872340425532,
+          "optional_skipped_mean": 0.0
+        },
         "v12_rtt_ms": {
           "gt100": 0,
           "gt12": 0,
-          "gt8": 0,
-          "max": 7.519269,
-          "n": 1230,
-          "p50": 6.5532115,
-          "p95": 6.81165225,
-          "p99": 6.94934576
+          "gt8": 1,
+          "max": 8.054765,
+          "n": 1410,
+          "p50": 6.563195,
+          "p95": 6.82359515,
+          "p99": 7.0328415
         }
       },
       "gomoku7": {
-        "D": 2,
-        "L": 14,
-        "W": 16,
+        "D": 3,
+        "L": 17,
+        "W": 12,
         "games": 32,
         "pairs": 16,
+        "rc_compute": {
+          "early_stopped_rate": 0.2961783439490446,
+          "mean_blocks": 53.37898089171974,
+          "mean_gpu_blocks": 2.0414012738853504,
+          "mean_request_wall_ms": 4.910451229299364,
+          "mean_sims_total": 851.0095541401274,
+          "optional_skipped_mean": 0.08917197452229299
+        },
         "rc_rtt_ms": {
           "gt100": 0,
           "gt12": 0,
           "gt8": 0,
-          "max": 7.442586,
-          "n": 275,
-          "p50": 6.363454,
-          "p95": 6.8861702000000005,
-          "p99": 7.0951177
+          "max": 7.133316,
+          "n": 314,
+          "p50": 6.382979499999999,
+          "p95": 6.848484099999999,
+          "p99": 7.00520582
         },
         "score_ci95": [
-          0.390625,
-          0.671875
+          0.25,
+          0.59375
         ],
-        "score_mean": 0.53125,
+        "score_mean": 0.421875,
+        "v12_compute": {
+          "early_stopped_rate": 0.2555205047318612,
+          "mean_blocks": 40.277602523659304,
+          "mean_gpu_blocks": 2.056782334384858,
+          "mean_request_wall_ms": 4.7428061514195585,
+          "mean_sims_total": 641.02523659306,
+          "optional_skipped_mean": 0.0
+        },
         "v12_rtt_ms": {
           "gt100": 0,
           "gt12": 0,
           "gt8": 0,
-          "max": 7.636964,
-          "n": 274,
-          "p50": 6.190516000000001,
-          "p95": 6.858431249999999,
-          "p99": 7.218746399999998
+          "max": 7.174543,
+          "n": 317,
+          "p50": 5.905589,
+          "p95": 6.8501032,
+          "p99": 6.98100588
         }
       },
       "gravity_connect4": {
-        "D": 2,
-        "L": 15,
+        "D": 1,
+        "L": 16,
         "W": 15,
         "games": 32,
         "pairs": 16,
-        "rc_rtt_ms": {
-          "gt100": 0,
-          "gt12": 0,
-          "gt8": 0,
-          "max": 6.678291,
-          "n": 525,
-          "p50": 6.280247,
-          "p95": 6.4210322,
-          "p99": 6.52019564
+        "rc_compute": {
+          "early_stopped_rate": 0.14857142857142858,
+          "mean_blocks": 132.7104761904762,
+          "mean_gpu_blocks": 0.9580952380952381,
+          "mean_request_wall_ms": 4.9305979961904765,
+          "mean_sims_total": 2123.3409523809523,
+          "optional_skipped_mean": 0.0
         },
-        "score_ci95": [
-          0.34375,
-          0.65625
-        ],
-        "score_mean": 0.5,
-        "v12_rtt_ms": {
-          "gt100": 0,
-          "gt12": 0,
-          "gt8": 0,
-          "max": 6.810241,
-          "n": 525,
-          "p50": 3.604814,
-          "p95": 4.749135599999999,
-          "p99": 5.809394599999999
-        }
-      },
-      "hex5": {
-        "D": 0,
-        "L": 17,
-        "W": 15,
-        "games": 32,
-        "pairs": 16,
         "rc_rtt_ms": {
           "gt100": 0,
           "gt12": 0,
           "gt8": 0,
-          "max": 6.801223,
-          "n": 182,
-          "p50": 6.538246,
-          "p95": 6.67511445,
-          "p99": 6.75365444
+          "max": 7.187288,
+          "n": 525,
+          "p50": 6.301606,
+          "p95": 6.5092604,
+          "p99": 6.7227208
         },
         "score_ci95": [
           0.3125,
-          0.625
+          0.65625
         ],
-        "score_mean": 0.46875,
+        "score_mean": 0.484375,
+        "v12_compute": {
+          "early_stopped_rate": 0.14638783269961977,
+          "mean_blocks": 54.73384030418251,
+          "mean_gpu_blocks": 0.9562737642585551,
+          "mean_request_wall_ms": 3.214111245247148,
+          "mean_sims_total": 875.7414448669201,
+          "optional_skipped_mean": 0.0
+        },
         "v12_rtt_ms": {
           "gt100": 0,
           "gt12": 0,
           "gt8": 0,
-          "max": 6.990902,
-          "n": 183,
-          "p50": 6.512557,
-          "p95": 6.7075398,
-          "p99": 6.823045220000001
+          "max": 6.646798,
+          "n": 526,
+          "p50": 3.754638,
+          "p95": 5.28293625,
+          "p99": 6.30536575
         }
       },
-      "othello6": {
+      "hex5": {
         "D": 0,
         "L": 13,
         "W": 19,
         "games": 32,
         "pairs": 16,
+        "rc_compute": {
+          "early_stopped_rate": 0.1414141414141414,
+          "mean_blocks": 55.82828282828283,
+          "mean_gpu_blocks": 1.8535353535353536,
+          "mean_request_wall_ms": 5.5763324191919175,
+          "mean_sims_total": 890.6666666666666,
+          "optional_skipped_mean": 0.0
+        },
         "rc_rtt_ms": {
           "gt100": 0,
           "gt12": 0,
           "gt8": 0,
-          "max": 7.319987,
-          "n": 487,
-          "p50": 6.388364,
-          "p95": 6.6337367,
-          "p99": 6.849323839999999
+          "max": 6.820065,
+          "n": 198,
+          "p50": 6.5704085,
+          "p95": 6.7535788000000005,
+          "p99": 6.793530189999999
         },
         "score_ci95": [
-          0.5,
-          0.6875
+          0.4375,
+          0.75
         ],
         "score_mean": 0.59375,
+        "v12_compute": {
+          "early_stopped_rate": 0.1282051282051282,
+          "mean_blocks": 42.758974358974356,
+          "mean_gpu_blocks": 1.882051282051282,
+          "mean_request_wall_ms": 5.349184728205128,
+          "mean_sims_total": 681.651282051282,
+          "optional_skipped_mean": 0.0
+        },
         "v12_rtt_ms": {
           "gt100": 0,
           "gt12": 0,
           "gt8": 0,
-          "max": 6.504644,
-          "n": 486,
-          "p50": 3.336571,
-          "p95": 4.9082235,
-          "p99": 5.514443949999999
+          "max": 6.944921,
+          "n": 195,
+          "p50": 6.578438,
+          "p95": 6.7519588,
+          "p99": 6.82937066
+        }
+      },
+      "othello6": {
+        "D": 0,
+        "L": 12,
+        "W": 20,
+        "games": 32,
+        "pairs": 16,
+        "rc_compute": {
+          "early_stopped_rate": 0.1120162932790224,
+          "mean_blocks": 150.47657841140528,
+          "mean_gpu_blocks": 0.8879837067209776,
+          "mean_request_wall_ms": 5.017255513238289,
+          "mean_sims_total": 2407.6089613034624,
+          "optional_skipped_mean": 0.0
+        },
+        "rc_rtt_ms": {
+          "gt100": 0,
+          "gt12": 0,
+          "gt8": 0,
+          "max": 7.384611,
+          "n": 491,
+          "p50": 6.362912,
+          "p95": 6.7601565,
+          "p99": 7.133969800000001
+        },
+        "score_ci95": [
+          0.5,
+          0.75
+        ],
+        "score_mean": 0.625,
+        "v12_compute": {
+          "early_stopped_rate": 0.15510204081632653,
+          "mean_blocks": 54.077551020408166,
+          "mean_gpu_blocks": 0.8489795918367347,
+          "mean_request_wall_ms": 2.793528475510204,
+          "mean_sims_total": 865.2408163265306,
+          "optional_skipped_mean": 0.0
+        },
+        "v12_rtt_ms": {
+          "gt100": 0,
+          "gt12": 0,
+          "gt8": 0,
+          "max": 6.431872,
+          "n": 490,
+          "p50": 3.2563275,
+          "p95": 4.882456899999999,
+          "p99": 5.700439950000001
         }
       },
       "othello8": {
         "D": 1,
-        "L": 13,
-        "W": 18,
+        "L": 16,
+        "W": 15,
         "games": 32,
         "pairs": 16,
+        "rc_compute": {
+          "early_stopped_rate": 0.07659574468085106,
+          "mean_blocks": 114.06063829787234,
+          "mean_gpu_blocks": 1.0308510638297872,
+          "mean_request_wall_ms": 5.602785197872341,
+          "mean_sims_total": 1824.6787234042554,
+          "optional_skipped_mean": 0.0
+        },
         "rc_rtt_ms": {
           "gt100": 0,
           "gt12": 0,
           "gt8": 0,
-          "max": 7.290861,
-          "n": 935,
-          "p50": 6.406097,
-          "p95": 6.7134414,
-          "p99": 6.9462968
+          "max": 7.476394,
+          "n": 940,
+          "p50": 6.393109,
+          "p95": 6.76926985,
+          "p99": 7.05293899
         },
         "score_ci95": [
-          0.40625,
-          0.75
+          0.328125,
+          0.640625
         ],
-        "score_mean": 0.578125,
+        "score_mean": 0.484375,
+        "v12_compute": {
+          "early_stopped_rate": 0.09946524064171124,
+          "mean_blocks": 57.462032085561496,
+          "mean_gpu_blocks": 1.0245989304812835,
+          "mean_request_wall_ms": 3.961060706951872,
+          "mean_sims_total": 918.9251336898395,
+          "optional_skipped_mean": 0.0
+        },
         "v12_rtt_ms": {
           "gt100": 0,
           "gt12": 0,
           "gt8": 1,
-          "max": 8.741377,
-          "n": 933,
-          "p50": 4.397875,
-          "p95": 6.210503599999999,
-          "p99": 6.7833734399999965
+          "max": 9.093797,
+          "n": 935,
+          "p50": 4.364088,
+          "p95": 6.4649109,
+          "p99": 7.07420884
         }
       },
       "tictactoe": {
@@ -381,34 +509,50 @@
         "W": 1,
         "games": 32,
         "pairs": 16,
+        "rc_compute": {
+          "early_stopped_rate": 0.5590551181102362,
+          "mean_blocks": 113.31496062992126,
+          "mean_gpu_blocks": 0.8740157480314961,
+          "mean_request_wall_ms": 1.7527534173228347,
+          "mean_sims_total": 1813.0393700787401,
+          "optional_skipped_mean": 0.0
+        },
         "rc_rtt_ms": {
           "gt100": 0,
           "gt12": 0,
           "gt8": 0,
-          "max": 6.316368,
+          "max": 4.309506,
           "n": 127,
-          "p50": 1.016314,
-          "p95": 5.2661492,
-          "p99": 6.221230499999999
+          "p50": 0.81602,
+          "p95": 3.9950010999999996,
+          "p99": 4.130376539999999
         },
         "score_ci95": [
           0.5,
           0.546875
         ],
         "score_mean": 0.515625,
+        "v12_compute": {
+          "early_stopped_rate": 0.5433070866141733,
+          "mean_blocks": 29.64566929133858,
+          "mean_gpu_blocks": 0.8740157480314961,
+          "mean_request_wall_ms": 1.0338749921259844,
+          "mean_sims_total": 474.3307086614173,
+          "optional_skipped_mean": 0.0
+        },
         "v12_rtt_ms": {
           "gt100": 0,
           "gt12": 0,
           "gt8": 0,
-          "max": 3.358828,
+          "max": 2.538553,
           "n": 127,
-          "p50": 1.050298,
-          "p95": 2.4388322999999996,
-          "p99": 3.0319710199999985
+          "p50": 0.886113,
+          "p95": 2.1374324999999987,
+          "p99": 2.3145302399999994
         }
       }
     },
-    "macro_score_9lane": 0.5190972222222222,
+    "macro_score_9lane": 0.5381944444444444,
     "same_evaluator_verified_100pct": true,
     "total_games": 288,
     "total_rc_gt100": 0,

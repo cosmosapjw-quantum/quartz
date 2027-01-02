@@ -5,6 +5,7 @@
   "engine_sha256": "1f3229dbcfa1080f984b1373f4266e87bd6eaa284f64417b3668e13a03c37ef0",
   "human_elo": null,
   "multiparty_fit": {
+    "all_sccs_converged": true,
     "component_count": 1,
     "components": [
       [
@@ -296,6 +297,7 @@
         "v": "sf19_eps45"
       }
     ],
+    "effective_scale_type": "partially_anchored",
     "fixed_elo_scale": 400.0,
     "game": "chess",
     "human_elo": null,
@@ -310,6 +312,7 @@
         "is_anchor": false,
         "pairs": 56,
         "role": "intermediate",
+        "scale_type": "internal_panel",
         "scc_id": 0,
         "se": 39.51789055901113,
         "se_fisher_internal": 39.51789055901113,
@@ -325,6 +328,7 @@
         "is_anchor": false,
         "pairs": 24,
         "role": "initial",
+        "scale_type": "internal_panel",
         "scc_id": 0,
         "se": 64.13867702819408,
         "se_fisher_internal": 64.13867702819408,
@@ -340,6 +344,7 @@
         "is_anchor": false,
         "pairs": 24,
         "role": "incumbent",
+        "scale_type": "internal_panel",
         "scc_id": 0,
         "se": 51.46116446487571,
         "se_fisher_internal": 51.46116446487571,
@@ -355,6 +360,7 @@
         "is_anchor": false,
         "pairs": 32,
         "role": "intermediate",
+        "scale_type": "internal_panel",
         "scc_id": 0,
         "se": 50.52448078245534,
         "se_fisher_internal": 50.52448078245534,
@@ -370,6 +376,7 @@
         "is_anchor": false,
         "pairs": 16,
         "role": "random",
+        "scale_type": "internal_panel",
         "scc_id": 1,
         "se": null,
         "se_fisher_internal": null,
@@ -385,6 +392,7 @@
         "is_anchor": true,
         "pairs": 16,
         "role": "external_anchor",
+        "scale_type": "external_calibrated",
         "scc_id": 2,
         "se": 49.36001859545491,
         "se_fisher_internal": 0.0,
@@ -400,6 +408,7 @@
         "is_anchor": false,
         "pairs": 8,
         "role": "external_anchor",
+        "scale_type": "internal_panel",
         "scc_id": 0,
         "se": 114.27158738093821,
         "se_fisher_internal": 114.27158738093821,
@@ -415,6 +424,7 @@
         "is_anchor": false,
         "pairs": 16,
         "role": "external_anchor",
+        "scale_type": "internal_panel",
         "scc_id": 0,
         "se": 62.25984182255373,
         "se_fisher_internal": 62.25984182255373,
@@ -422,12 +432,14 @@
       }
     },
     "protocol": "4cbfd4b2e148cc96bd717831f5d010316d1ac66a8c29eb4a454b0f86f4dd9f2f",
-    "scale_type": "external_calibrated",
+    "requested_scale_type": "external_calibrated",
+    "scale_type": "partially_anchored",
     "scales": {
-      "external_calibrated_elo": true,
+      "external_calibrated_elo": false,
       "human_1000": false,
       "human_elo": null,
-      "internal_panel_elo": false
+      "internal_panel_elo": true,
+      "partially_anchored": true
     },
     "scc_count": 3,
     "sccs": [
@@ -456,6 +468,7 @@
           "sf19_eps25",
           "sf19_eps45"
         ],
+        "scale_type": "internal_panel",
         "scc_id": 0
       },
       {
@@ -478,6 +491,7 @@
         "players": [
           "random"
         ],
+        "scale_type": "internal_panel",
         "scc_id": 1
       },
       {
@@ -506,6 +520,7 @@
         "players": [
           "sf19_1320"
         ],
+        "scale_type": "external_calibrated",
         "scc_id": 2
       }
     ],

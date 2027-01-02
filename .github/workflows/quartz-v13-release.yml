@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@1.100.1
       - uses: actions/cache@v4
         with:
           path: |
@@ -44,21 +44,25 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install CPU torch & build wheel
+      - name: Build wheel and verify isolated core install
         run: |
           python -m pip install --upgrade pip build wheel
-          python -m pip install -e ".[dev]" --extra-index-url https://download.pytorch.org/whl/cpu
-          python -m build --wheel --outdir dist/
-      - name: Verify console entry points
+          python -m pip wheel --no-deps --no-build-isolation . -w dist/
+          python -m venv /tmp/quartz_whl_venv
+          /tmp/quartz_whl_venv/bin/python -m pip install --upgrade pip
+          /tmp/quartz_whl_venv/bin/python -m pip install dist/quartz_mcts-*.whl --extra-index-url https://download.pytorch.org/whl/cpu
+          /tmp/quartz_whl_venv/bin/python -c "import quartz, quartz.multiparty_elo, quartz.migration"
+          /tmp/quartz_whl_venv/bin/quartz-migrate --help
+          /tmp/quartz_whl_venv/bin/quartz-uci --help
+      - name: Install dev + optional uci extra and verify CLI
         run: |
-          quartz-uci --help
-          quartz-migrate --help
-          quartz-eval --help
+          /tmp/quartz_whl_venv/bin/python -m pip install ".[uci,dev]" --extra-index-url https://download.pytorch.org/whl/cpu
+          /tmp/quartz_whl_venv/bin/quartz-eval --help
       - name: Run P0-P4 & Elo suites
         env:
           CUDA_VISIBLE_DEVICES: ""
           OMP_NUM_THREADS: "1"
           OPENBLAS_NUM_THREADS: "1"
         run: |
-          python -B -m pytest -q tests/test_multiparty_elo_p1.py tests/test_v13_p0_sf19_migration.py tests/test_p4_packaging_and_migration.py tests/test_v13_a8_tactical.py tests/test_v13_a9.py
-          python -B -m pytest -q tests/ --ignore=tests/test_play_gui.py
+          /tmp/quartz_whl_venv/bin/python -B -m pytest -q tests/test_multiparty_elo_p1.py tests/test_v13_p0_sf19_migration.py tests/test_p4_packaging_and_migration.py tests/test_v13_a8_tactical.py tests/test_v13_a9.py
+          /tmp/quartz_whl_venv/bin/python -B -m pytest -q tests/ --ignore=tests/test_play_gui.py

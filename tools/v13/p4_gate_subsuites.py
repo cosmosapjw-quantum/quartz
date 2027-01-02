@@ -283,9 +283,11 @@ os._exit(0)
         text=True, capture_output=True,
     )
     (raw / "d03_deadline.log").write_text(d03_proc.stdout + "\n" + d03_proc.stderr, encoding="utf-8")
+    require(d03_proc.returncode == 0, f"D03 deadline suite failed (rc={d03_proc.returncode}):\n{d03_proc.stdout[-800:]}\n{d03_proc.stderr[-800:]}")
     d03_tail = d03_proc.stdout.strip().splitlines()[-1] if d03_proc.stdout.strip() else ""
     d03_passed = sum(map(int, re.findall(r"(\d+) passed", d03_tail)))
     d03_failed = sum(map(int, re.findall(r"(\d+) failed", d03_tail)))
+    require(d03_failed == 0 and d03_passed > 0, f"unexpected D03 counts: {d03_tail}")
     print("SUBSUITE D03_DEADLINE", d03_tail, flush=True)
 
     # 5. G_PROD_07 external rule oracles & 8 engines
@@ -348,14 +350,29 @@ os._exit(0)
         text=True, capture_output=True,
     )
     (raw / "audit14.log").write_text(adv_proc.stdout + "\n" + adv_proc.stderr, encoding="utf-8")
+    require(adv_proc.returncode == 0, f"adversarial_audit_14 failed (rc={adv_proc.returncode}):\n{adv_proc.stdout[-800:]}\n{adv_proc.stderr[-800:]}")
     adv_passed = len(re.findall(r" PASSED", adv_proc.stdout))
     adv_skipped = len(re.findall(r" SKIPPED", adv_proc.stdout))
+    require(adv_passed == 14 and adv_skipped == 0, f"unexpected audit14 counts: passed={adv_passed} skipped={adv_skipped}")
 
     gp01_02 = json.loads((raw / "verify_g_prod_01_and_02_live.json").read_text(encoding="utf-8"))
+    gp01_02["G_PROD_02"]["metric_aggregation_note"] = (
+        "Top-level exact_regret_*_quartz_prod scalars from tools.quartz174.parity are replicate medians (0.0); "
+        "replicate means live in exact_regret_*_detail (othello6 mean 0.003125 vs fixed 0.015625; tictactoe mean 0.0 vs fixed 0.0625). "
+        "diagnostic_512pos_sweep uses controller/fixed budget rather than matched sims."
+    )
+    gp04_search["scope_caveat"] = (
+        "Measures budget_scope='search' from root (moves=[], n=16/lane) on shared workstation; "
+        "see V13_VS_V12_BENCHMARK.json for 7,814 request-scope P8 move RTTs across game trajectories (0 moves > 8ms)."
+    )
+    gp05["tt_profile_note"] = (
+        "rollback_tt_profile.missing_dump=true and server_tt_profile_prod.live_bytes=0 reflect stderr dump timing on process exit; "
+        "live snapshot values are reported in server_tt_stats_live_prod."
+    )
     pers = json.loads((raw / "verify_9lane_perspective_and_key169_v174.json").read_text(encoding="utf-8"))
 
     out = dict(
-        schema="quartz-v13-gate-subsuites-v1",
+        schema="quartz-v13-gate-subsuites-v2",
         binary_path=str(bin_path),
         binary_sha256=bin_sha,
         elapsed_s=round(time.monotonic() - t0, 2),
@@ -363,6 +380,11 @@ os._exit(0)
             summary=dp["summary"],
             unmodified_lanes_mismatches=unmod_mism,
             by_lane=dp_by_lane,
+            opening_hash_note=(
+                "On chess, gomoku7, and gomoku15_omok, sample_openings returned identical moves (0 move/eval mismatches across 1,279 requests) "
+                "while opening_hash (tt_hash()) changed between v1.2 and v1.3 due to A7-P3 rule/hash updates; "
+                "training/eval deduplication keys on canonical move-sequence SHA-256 (csf.opening_id)."
+            ),
         ),
         g_prod_01=gp01_02["G_PROD_01"],
         g_prod_02=gp01_02["G_PROD_02"],

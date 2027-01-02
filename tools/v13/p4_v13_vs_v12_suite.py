@@ -94,6 +94,8 @@ def _run_9lane_p8(rc_bin: Path, v12_bin: Path, ckpt: Path, pairs_per_lane: int) 
         pair_scores = []
         rc_rtts_ms = []
         ref_rtts_ms = []
+        rc_telem: dict[str, list[float]] = {k: [] for k in ("sims_total", "blocks", "gpu_blocks", "early_stopped", "optional_skipped", "request_wall_ms")}
+        ref_telem: dict[str, list[float]] = {k: [] for k in ("sims_total", "blocks", "gpu_blocks", "early_stopped", "optional_skipped", "request_wall_ms")}
         wins = draws = losses = 0
         try:
             for pi, op in enumerate(ops):
@@ -121,6 +123,14 @@ def _run_9lane_p8(rc_bin: Path, v12_bin: Path, ckpt: Path, pairs_per_lane: int) 
                         losses += 1
                     for m in mvlogs:
                         rtt_ms = float(m["rtt_ns"]) / 1e6
+                        resp = m["response"]
+                        tgt = rc_telem if m["side"] == "rc" else ref_telem
+                        tgt["sims_total"].append(float(resp.get("sims_total", 0)))
+                        tgt["blocks"].append(float(resp.get("blocks", 0)))
+                        tgt["gpu_blocks"].append(float(resp.get("gpu_blocks", 0)))
+                        tgt["early_stopped"].append(1.0 if resp.get("early_stopped") else 0.0)
+                        tgt["optional_skipped"].append(float(resp.get("optional_skipped", 0)))
+                        tgt["request_wall_ms"].append(float(resp.get("request_wall_ms", rtt_ms)))
                         if m["side"] == "rc":
                             rc_rtts_ms.append(rtt_ms)
                         else:
@@ -128,6 +138,16 @@ def _run_9lane_p8(rc_bin: Path, v12_bin: Path, ckpt: Path, pairs_per_lane: int) 
                 pair_scores.append(sum(p_sc) / 2.0)
         finally:
             sess.close()
+
+        def _summ_telem(t: dict[str, list[float]]) -> dict[str, float]:
+            return dict(
+                mean_sims_total=float(np.mean(t["sims_total"])) if t["sims_total"] else 0.0,
+                mean_blocks=float(np.mean(t["blocks"])) if t["blocks"] else 0.0,
+                mean_gpu_blocks=float(np.mean(t["gpu_blocks"])) if t["gpu_blocks"] else 0.0,
+                early_stopped_rate=float(np.mean(t["early_stopped"])) if t["early_stopped"] else 0.0,
+                optional_skipped_mean=float(np.mean(t["optional_skipped"])) if t["optional_skipped"] else 0.0,
+                mean_request_wall_ms=float(np.mean(t["request_wall_ms"])) if t["request_wall_ms"] else 0.0,
+            )
 
         rc_arr = np.asarray(rc_rtts_ms, dtype=np.float64)
         ref_arr = np.asarray(ref_rtts_ms, dtype=np.float64)
@@ -149,6 +169,8 @@ def _run_9lane_p8(rc_bin: Path, v12_bin: Path, ckpt: Path, pairs_per_lane: int) 
             L=losses,
             score_mean=mean_sc,
             score_ci95=_bootstrap_ci(pair_scores, seed=20270300 + li),
+            rc_compute=_summ_telem(rc_telem),
+            v12_compute=_summ_telem(ref_telem),
             rc_rtt_ms=dict(
                 n=len(rc_rtts_ms),
                 p50=float(np.percentile(rc_arr, 50)),

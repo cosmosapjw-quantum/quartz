@@ -533,6 +533,7 @@ def fit_multiparty_elo(
                 anc_cov_full[idx_k, idx_k] = float(var_k)
         else:
             _require(anchor_order is not None and set(anchor_order) == set(anc_keys) and len(anchor_order) == len(anc_keys), "anchor_order must match anchors")
+            _require(not any(isinstance(x, bool) for row in anchor_cov for x in row), "anchor covariance cannot contain booleans")
             mat = np.asarray(anchor_cov, dtype=np.float64)
             _require(mat.shape == (len(anc_keys), len(anc_keys)) and np.all(np.isfinite(mat)), "invalid anchor covariance matrix shape")
             _require(np.allclose(mat, mat.T, atol=1e-10), "anchor covariance must be symmetric")
@@ -648,12 +649,14 @@ def fit_multiparty_elo(
                 anc_res = {}
 
             scc_cov_cal[sid] = (scc, cov_vec)
+            scc_scale_type = "external_calibrated" if anchored else "internal_panel"
             scc_summaries.append(
                 dict(
                     scc_id=sid,
                     component_id=comp_id,
                     players=scc,
                     anchored=anchored,
+                    scale_type=scc_scale_type,
                     anchors=scc_anchors,
                     anchor_shift=anc_shift,
                     anchor_weights=anc_weights,
@@ -665,15 +668,22 @@ def fit_multiparty_elo(
                     **intrans,
                 )
             )
+            max_pairs_by_player: dict[str, int] = {p: 0 for p in scc}
+            for (eu, ev), ed in edges.items():
+                if eu in local and ev in local:
+                    max_pairs_by_player[eu] = max(max_pairs_by_player[eu], int(ed["pairs"]))
+                    max_pairs_by_player[ev] = max(max_pairs_by_player[ev], int(ed["pairs"]))
             for i, p in enumerate(scc):
                 se_cal = math.sqrt(max(float(cov_vec[i, i]), 0.0))
                 se_int = math.sqrt(max(float(sigma_int[i, i]), 0.0))
                 se_sand = math.sqrt(max(float(sigma_sand[i, i]), 0.0))
                 elo_val = float(ratings_vec[i]) if (len(scc) >= 2 or anchored) else None
+                has_multi_pair = max_pairs_by_player[p] >= 2
                 player_out[p] = dict(
                     role=role_map.get(p, "intermediate"),
                     component_id=comp_id,
                     scc_id=sid,
+                    scale_type=scc_scale_type,
                     games=games_by_player[p],
                     pairs=pairs_by_player[p],
                     anchored=anchored,
@@ -682,7 +692,7 @@ def fit_multiparty_elo(
                     elo=elo_val,
                     se=se_cal if elo_val is not None else None,
                     se_fisher_internal=se_int if elo_val is not None else None,
-                    se_paired_sandwich=se_sand if len(scc) >= 2 else None,
+                    se_paired_sandwich=se_sand if (len(scc) >= 2 and has_multi_pair) else None,
                     elo_boundary=("separated_singleton" if (len(scc) == 1 and not anchored) else None),
                 )
 
@@ -740,11 +750,25 @@ def fit_multiparty_elo(
             se=math.sqrt(max(var, 0.0)),
         )
 
+    non_singleton_sccs = [s for s in scc_summaries if len(s["players"]) >= 2]
+    any_anchored = any(s["anchored"] for s in scc_summaries)
+    any_nonsingleton_unanchored = any(not s["anchored"] for s in non_singleton_sccs)
+    any_nonsingleton_anchored = any(s["anchored"] for s in non_singleton_sccs)
+    partially_anchored = (
+        anchor_scale == "external_calibrated"
+        and any_anchored
+        and any_nonsingleton_unanchored
+    )
+    effective_scale_type = "partially_anchored" if partially_anchored else anchor_scale
+
     return dict(
         schema=SCHEMA,
         game=game,
         protocol=protocol,
-        scale_type=anchor_scale,
+        requested_scale_type=anchor_scale,
+        effective_scale_type=effective_scale_type,
+        scale_type=effective_scale_type,
+        all_sccs_converged=all(s["converged"] for s in scc_summaries),
         fixed_elo_scale=ELO_SCALE,
         tunable_hyperparameters=dict(
             k_factor=None,
@@ -763,8 +787,9 @@ def fit_multiparty_elo(
         players=player_out,
         edges=edge_reports,
         scales=dict(
-            internal_panel_elo=(anchor_scale == "internal_panel"),
-            external_calibrated_elo=(anchor_scale == "external_calibrated"),
+            internal_panel_elo=(anchor_scale == "internal_panel" or partially_anchored),
+            external_calibrated_elo=(anchor_scale == "external_calibrated" and not partially_anchored and any_nonsingleton_anchored),
+            partially_anchored=partially_anchored,
             human_elo=None,
             human_1000=False,
         ),

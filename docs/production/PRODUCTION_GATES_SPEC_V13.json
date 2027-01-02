@@ -1,0 +1,50 @@
+{
+  "schema": "quartz_production_gates_spec/v1.3",
+  "legacy_spec_path": "docs/production/PRODUCTION_GATES_SPEC.json",
+  "legacy_spec_sha256": "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c",
+  "policy": "Companion v1.3.0 specification preserving the legacy 5-invariant / 8-gate / 51-clause spec byte-untouched. Public v1.3.0 release requires ALL legacy clauses (or explicit operator sign-off on audited src/games amendment) AND ALL v1.3 mandatory gates below to PASS.",
+  "src_games_amendment": {
+    "legacy_invariant": "no_src_games_edits (frozen at aa2e1332ad672907ab765244f3516be2a561b5a1)",
+    "legacy_status": "FAIL (5 files modified by user-ordered A7-P3 rule bugfixes: chess.rs, go.rs, gomoku.rs, gomoku15.rs, tictactoe.rs)",
+    "v13_amended_requirement": "All modifications to src/games/ verified by external oracles (OpenSpiel Othello6/8, Chess codec 500, Rapfi 305-board Renju, 8 engines 0 illegal, P3 UCI soak) and approved by explicit operator sign-off.",
+    "operator_signoff_required": true
+  },
+  "zero_tunable_scope": {
+    "quartz.multiparty_elo": "Strictly zero tunable hyperparameters (ELO_SCALE=400, k_factor=None, edge_prior=0, ridge=0, draw_parameter=None, arbitrary_anchor_weights=False).",
+    "src/mcts/controller166.rs": "Shared fixed analytical thresholds across all 7/8 game families (zero per-game Optuna tuning; not claimed literally parameter-free)."
+  },
+  "v13_gates": {
+    "V13_P0_SF19_MIGRATION": {
+      "requirement": "Explicit SF16 -> SF19 migration preserving sealed a9_engine01 N3 weights, optimizer, RNG, replay, and receipts without source mutation.",
+      "receipt": "docs/research/quartz-v13-release-20270102/P0_SF19_MIGRATION.json"
+    },
+    "V13_P1_ZERO_HYPERPARAM_ELO": {
+      "requirement": "Zero-hyperparameter game-agnostic multi-party Elo with Ford Tarjan-SCC separation, Gauss-Markov anchor covariance, partially_anchored reporting, and human_elo=null.",
+      "receipt": "docs/research/quartz-v13-release-20270102/acks/WAVE2_P1.json"
+    },
+    "V13_P2_TEACHER_FREE_AND_SF1000": {
+      "requirement": "I9_teacher_free GPU retraining (zero Stockfish distillation), orbit-disjoint replay, value-vs-certified separation, and single pre-registered >=64-pair sealed SF19 SF1000 evaluation with lower > p*(1000 | 1249.92) = 0.191754.",
+      "receipt": "docs/research/quartz-v13-release-20270102/SF1000_AUDIT.json"
+    },
+    "V13_P3_ALL8_GAME_AUDIT_AND_UCI": {
+      "requirement": "All-8-game adversarial rule audit fixes, losing 50-move claimable draw fix, raw board rejection on chess/chess960, standalone CPU-fallback UCI, and 40-game UCI soak.",
+      "receipt": "docs/research/quartz-v13-release-20270102/P3_UCI_SOAK.json"
+    },
+    "V13_P4_REPRODUCIBLE_PACKAGE_AND_LICENSE": {
+      "requirement": "Bit-identical 2-directory clean rebuild (0 host paths, no target-cpu=native), isolated MIT core wheel (GPL-3.0+ python-chess isolated in [uci]), deterministic shipping-only tarball, offline Cargo + Python dependency license audit, and rollback drill (1.3.0 -> 1.2.0 -> 1.3.0).",
+      "receipt": "docs/research/quartz-v13-release-20270102/PACKAGE_BUNDLE_V13.json"
+    },
+    "V13_G01_JOINT_P8_IDLE_HOST": {
+      "requirement": "Idle exclusive host (<=5% CPU/GPU) B=1800 4-stratum P8 joint strength & RTT confirmation at live exposure counter k>=17.",
+      "receipt": "docs/research/quartz-v13-release-20270102/R_C_RELEASE_BLOCKER_MAP.json"
+    },
+    "V13_L03_POWERED_RERUN": {
+      "requirement": "Powered L03 rerun with go9_cn self-play max_plies=360 at live learning exposure counter k=11.",
+      "receipt": "docs/research/quartz-v13-release-20270102/R_C_RELEASE_BLOCKER_MAP.json"
+    },
+    "V13_C09_INDEPENDENT_ADVERSARIAL_REVIEW": {
+      "requirement": "Independent adversarial diff & pre-submission review reaching code_math_test_packaging P0==0 and P1==0.",
+      "receipt": "docs/research/quartz-v13-release-20270102/INDEPENDENT_REVIEW_V13.json"
+    }
+  }
+}

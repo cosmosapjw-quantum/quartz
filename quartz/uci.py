@@ -15,7 +15,7 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack, redirect_stdout
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import json
 import os
 from pathlib import Path
@@ -23,11 +23,9 @@ import re
 import select
 import subprocess
 import sys
-from threading import RLock, Timer
+from threading import Event, RLock, Timer
 from time import monotonic_ns
 from typing import Any
-
-from quartz.dead import Board as DeadChessBoard
 
 BUDGET_NS = 8_000_000
 RESERVE_NS = 1_250_000
@@ -41,22 +39,31 @@ def _check(ok: bool, msg: str) -> None:
 
 
 def parse_position(words: list[str], *, chess960: bool = False):
-    import chess
+    try:
+        import chess
+        from quartz.dead import Board as DeadChessBoard
+    except ModuleNotFoundError as exc:
+        raise RuntimeError(
+            "quartz-uci requires optional extra 'quartz-mcts[uci]' (python-chess, GPL-3.0+)"
+        ) from exc
 
     _check(bool(words), "missing position specifier")
     idx = 0
     if words[0] == "startpos":
         board = DeadChessBoard(chess960=chess960)
+        root_fen: str | None = None
         idx = 1
     elif words[0] == "fen":
         _check(len(words) >= 7, "incomplete FEN")
         fen = " ".join(words[1:7])
         board = DeadChessBoard(fen, chess960=chess960)
         _check(board.is_valid(), f"invalid FEN: {fen}")
+        root_fen = board.fen(shredder=chess960)
         idx = 7
     else:
         raise ValueError(f"unsupported position kind: {words[0]}")
 
+    board.root_fen = root_fen
     if idx < len(words):
         _check(words[idx] == "moves", f"expected 'moves', got '{words[idx]}'")
         moves = words[idx + 1 :]
@@ -121,57 +128,118 @@ class _Turn:
     share: int | None
     board: Any
     fallback: str
+    chess960: bool = False
+    infinite: bool = False
+    stop_event: Event = field(default_factory=Event)
+    computed_move: str | None = None
+    computed_info: str | None = None
     timer: Timer | None = None
 
 
 class _LocalJsonServer:
-    """Minimal self-contained JSON-line client for ``mcts_demo --server``."""
+    """Minimal self-contained unbuffered JSON-line client for ``mcts_demo --server``."""
 
     def __init__(self, binary_path: Path, *, env: dict[str, str] | None = None):
-        merged = dict(os.environ)
+        self.binary_path = binary_path
+        self.env = dict(os.environ)
         if env:
-            merged.update(env)
+            self.env.update(env)
+        self.proc: subprocess.Popen[bytes] | None = None
+        self._buf = bytearray()
+        self._spawn()
+
+    def _spawn(self) -> None:
         self.proc = subprocess.Popen(
-            [str(binary_path), "--server"],
+            [str(self.binary_path), "--server"],
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=subprocess.DEVNULL,
-            text=True,
-            bufsize=1,
-            env=merged,
+            text=False,
+            bufsize=0,
+            env=self.env,
         )
+        self._buf.clear()
 
-    def send(self, req: dict[str, Any], *, timeout_ms: float = 5000.0) -> dict[str, Any]:
-        if self.proc.stdin is None or self.proc.stdout is None:
-            raise RuntimeError("server pipes closed")
-        self.proc.stdin.write(json.dumps(req) + "\n")
-        self.proc.stdin.flush()
-        ready, _, _ = select.select([self.proc.stdout], [], [], max(0.1, timeout_ms / 1000.0))
-        if not ready:
-            raise RuntimeError(f"server timed out after {timeout_ms}ms")
-        line = self.proc.stdout.readline()
-        if not line:
-            raise RuntimeError("server closed unexpectedly (EOF)")
-        return {"response": json.loads(line)}
-
-    def close(self) -> None:
-        if self.proc.poll() is not None:
+    def _dispose(self) -> None:
+        proc = self.proc
+        self.proc = None
+        self._buf.clear()
+        if proc is None:
             return
         try:
-            if self.proc.stdin is not None:
-                self.proc.stdin.write('{"cmd":"quit"}\n')
-                self.proc.stdin.flush()
+            if proc.poll() is None:
+                proc.kill()
+            proc.wait(timeout=5)
+        except Exception:
+            pass
+
+    def send(self, req: dict[str, Any], *, timeout_ms: float = 5000.0) -> dict[str, Any]:
+        if self.proc is None or self.proc.poll() is not None:
+            self._dispose()
+            self._spawn()
+        assert self.proc is not None
+        if self.proc.stdin is None or self.proc.stdout is None:
+            self._dispose()
+            raise RuntimeError("server pipes closed")
+        payload = (json.dumps(req) + "\n").encode("utf-8")
+        try:
+            self.proc.stdin.write(payload)
+            self.proc.stdin.flush()
+        except OSError as exc:
+            self._dispose()
+            raise RuntimeError(f"server write failed: {exc}") from exc
+
+        fd = self.proc.stdout.fileno()
+        deadline_ns = monotonic_ns() + int(max(100.0, timeout_ms) * 1_000_000)
+        while True:
+            nl = self._buf.find(b"\n")
+            if nl >= 0:
+                raw_line = bytes(self._buf[:nl])
+                del self._buf[: nl + 1]
+                try:
+                    return {"response": json.loads(raw_line.decode("utf-8"))}
+                except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+                    self._dispose()
+                    raise RuntimeError(f"invalid server JSON line: {exc}") from exc
+            rem_ns = deadline_ns - monotonic_ns()
+            if rem_ns <= 0:
+                self._dispose()
+                raise RuntimeError(f"server timed out after {timeout_ms}ms")
+            ready, _, _ = select.select([fd], [], [], rem_ns / 1e9)
+            if not ready:
+                self._dispose()
+                raise RuntimeError(f"server timed out after {timeout_ms}ms")
+            try:
+                chunk = os.read(fd, 65536)
+            except OSError as exc:
+                self._dispose()
+                raise RuntimeError(f"server read failed: {exc}") from exc
+            if not chunk:
+                self._dispose()
+                raise RuntimeError("server closed unexpectedly (EOF)")
+            self._buf.extend(chunk)
+
+    def close(self) -> None:
+        proc = self.proc
+        self.proc = None
+        self._buf.clear()
+        if proc is None or proc.poll() is not None:
+            return
+        try:
+            if proc.stdin is not None:
+                proc.stdin.write(b'{"cmd":"quit"}\n')
+                proc.stdin.flush()
         except OSError:
             pass
         try:
-            self.proc.wait(timeout=5)
+            proc.wait(timeout=5)
         except subprocess.TimeoutExpired:
-            self.proc.terminate()
+            proc.terminate()
             try:
-                self.proc.wait(timeout=5)
+                proc.wait(timeout=5)
             except subprocess.TimeoutExpired:
-                self.proc.kill()
-                self.proc.wait(timeout=5)
+                proc.kill()
+                proc.wait(timeout=5)
 
 
 class CpuFallbackBackend:
@@ -187,13 +255,15 @@ class CpuFallbackBackend:
         self.identity = f"backend CPU_FALLBACK binary {binary_path.name}"
 
     def reset(self) -> None:
-        self.srv.send(dict(cmd="configure_prod", clear_cache=True))
+        reply = self.srv.send(dict(cmd="configure_prod", clear_cache=True))["response"]
+        if "error" in reply:
+            raise RuntimeError(f"CPU fallback reset failed: {reply['error']}")
 
     def search(self, board: Any, clock: str, *, chess960: bool = False) -> tuple[str, str]:
         req: dict[str, Any] = dict(
             cmd="move",
             game="chess960" if chess960 else "chess",
-            fen=board.fen(shredder=chess960),
+            moves=[m.uci() for m in board.move_stack],
             controller_mode="quartz_prod",
             require_evaluator=False,
             include_visit_probs=True,
@@ -202,6 +272,9 @@ class CpuFallbackBackend:
             claim_draw_policy=True,
             certify_tactical_facts=True,
         )
+        root_fen = getattr(board, "root_fen", None)
+        if root_fen:
+            req["fen"] = root_fen
         if clock == "virtual":
             req.update(budget_scope="search", virtual_clock_blocks=4, virtual_clock_step_ns=500_000)
         else:
@@ -251,7 +324,7 @@ class GpuNativeBackend:
             req: dict[str, Any] = dict(
                 cmd="move",
                 game=lane,
-                fen=board.fen(shredder=chess960),
+                moves=[m.uci() for m in board.move_stack],
                 controller_mode=play.d.A,
                 budget_us=BUDGET_NS // 1000,
                 seed=9300000 + board.ply(),
@@ -260,6 +333,9 @@ class GpuNativeBackend:
                 claim_draw_policy=True,
                 certify_tactical_facts=True,
             )
+            root_fen = getattr(board, "root_fen", None)
+            if root_fen:
+                req["fen"] = root_fen
             if clock == "virtual":
                 req.update(budget_scope="search", virtual_clock_blocks=4, virtual_clock_step_ns=500_000)
             else:
@@ -338,13 +414,18 @@ class UciSession:
             if turn is None or turn is not self.active:
                 return
             self.active = None
+            turn.stop_event.set()
             if turn.timer is not None:
                 turn.timer.cancel()
             elapsed = monotonic_ns() - turn.start
             late = turn.hard is not None and elapsed >= turn.hard
             if late:
                 reason = "flag_fall " + reason
-            if move is None:
+            if move is None and turn.computed_move is not None:
+                move = turn.computed_move
+                if turn.computed_info:
+                    reason = f"{reason} {turn.computed_info}"
+            elif move is None:
                 reason = "emergency " + reason
                 move = turn.fallback
             self.send(
@@ -357,7 +438,7 @@ class UciSession:
             with self.lock:
                 if self.active is not turn:
                     return
-                is960 = self.chess960
+                is960 = turn.chess960
             engine = self.ensure()
             with self.lock:
                 if self.active is not turn:
@@ -372,6 +453,14 @@ class UciSession:
                 turn.board, "virtual" if turn.share is None else "wall", chess960=is960
             )
             _check(move in {m.uci() for m in turn.board.legal_moves}, f"illegal reply: {move}")
+            if turn.infinite:
+                with self.lock:
+                    if self.active is not turn:
+                        return
+                    turn.computed_move = move
+                    turn.computed_info = info
+                turn.stop_event.wait()
+                return
             self.finish(turn, info, move)
         except Exception as exc:
             self.failure = exc
@@ -412,7 +501,7 @@ class UciSession:
             return
         hard, share = parse_go_clock(params, b.turn, move_overhead_ms=self.move_overhead_ms)
         fallback = min(m.uci() for m in b.legal_moves)
-        turn = _Turn(start, hard, share, b, fallback)
+        turn = _Turn(start, hard, share, b, fallback, chess960=self.chess960, infinite=("infinite" in params))
         with self.lock:
             self.active = turn
             if self.failure is not None:
@@ -447,8 +536,6 @@ class UciSession:
         elif cmd == "position":
             self.board = None
             b = parse_position(params, chess960=self.chess960)
-            if params and params[0] == "fen":
-                b.root_fen = " ".join(params[1:7])
             self.board = b
         elif cmd == "go":
             self._go(params)
@@ -525,17 +612,23 @@ def main(argv: list[str] | None = None) -> int:
             except Exception:
                 cuda_ok = False
 
-            if cuda_ok and args.weights is not None:
-                from tools.v13.dev_replay import digest
+            if cuda_ok:
+                try:
+                    if args.weights is not None:
+                        from tools.v13.dev_replay import digest
 
-                w_sha = args.weights_sha256 or digest(args.weights)
-                _check(digest(args.weights) == w_sha, "weights SHA-256 mismatch")
-                return GpuNativeBackend(stack, bin_path, args.weights, w_sha)
-            if cuda_ok and args.weights is None:
-                from tools.v13 import a6_field
+                        w_sha = args.weights_sha256 or digest(args.weights)
+                        _check(digest(args.weights) == w_sha, "weights SHA-256 mismatch")
+                        return GpuNativeBackend(stack, bin_path, args.weights, w_sha)
+                    from tools.v13 import a6_field
 
-                w_path, w_sha = a6_field.latest()[1]["child"]
-                return GpuNativeBackend(stack, bin_path, Path(w_path), w_sha)
+                    w_path, w_sha = a6_field.latest()[1]["child"]
+                    return GpuNativeBackend(stack, bin_path, Path(w_path), w_sha)
+                except (ModuleNotFoundError, RuntimeError) as exc:
+                    if allow_cpu:
+                        print(f"info string gpu_backend_unavailable_falling_back_to_cpu: {exc}", file=sys.__stdout__, flush=True)
+                        return CpuFallbackBackend(stack, bin_path)
+                    raise
             if allow_cpu:
                 return CpuFallbackBackend(stack, bin_path)
             raise RuntimeError("CUDA unavailable and --allow-cpu-fallback not enabled")

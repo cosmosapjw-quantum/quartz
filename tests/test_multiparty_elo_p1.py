@@ -220,3 +220,38 @@ def test_paired_variance_distinguishes_draws_from_splits():
     assert rd["players"]["A"]["se_paired_sandwich"] == 0.0
     assert rc["players"]["A"]["se_paired_sandwich"] == 0.0
     assert rs["players"]["A"]["se_paired_sandwich"] > 0.0
+
+
+def test_partially_anchored_scale_and_bool_anchor_cov_rejected():
+    # SCC 0: A vs B split across 2 pairs
+    rows = _pair("ab0", "A", "B", 1, 0) + _pair("ab1", "A", "B", 0, 1)
+    # Separated external anchor S beats A 2-0 (1 pair -> sandwich SE None; SCC 0 remains unanchored!)
+    rows.extend(_pair("sa0", "S", "A", 1, 0))
+    rep = mpe.evaluate_multiparty(
+        rows=rows,
+        game="chess",
+        protocol="p1",
+        roles={"A": "intermediate", "B": "intermediate", "S": "external_anchor"},
+        anchors={"S": 1249.92},
+        anchor_cov={"S": 49.36 ** 2},
+        anchor_scale="external_calibrated",
+    )
+    assert rep["scale_type"] == "partially_anchored"
+    assert rep["requested_scale_type"] == "external_calibrated"
+    assert rep["scales"]["partially_anchored"] is True
+    assert rep["scales"]["external_calibrated_elo"] is False
+    assert rep["players"]["A"]["scale_type"] == "internal_panel"
+    assert rep["players"]["S"]["scale_type"] == "external_calibrated"
+    assert rep["players"]["S"]["se_paired_sandwich"] is None
+    assert rep["all_sccs_converged"] is True
+
+    with pytest.raises(ValueError, match="booleans"):
+        mpe.evaluate_multiparty(
+            rows=rows,
+            game="chess",
+            protocol="p1",
+            anchors={"S": 1249.92},
+            anchor_cov=[[True]],
+            anchor_order=["S"],
+            anchor_scale="external_calibrated",
+        )

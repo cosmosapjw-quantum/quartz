@@ -21,7 +21,6 @@ classifiers = [
 ]
 
 dependencies = [
-    "chess>=1.10,<2",
     "numpy>=2,<3",
     "tqdm",
     "matplotlib>=3.8",
@@ -43,6 +42,8 @@ dev = [
 onnx = ["onnxruntime>=1.16", "onnx>=1.14"]
 onnx-gpu = ["onnxruntime-gpu>=1.16", "onnx>=1.14"]
 search = ["optuna>=3.6"]
+# Note: python-chess is GPL-3.0+; isolated as an optional extra for UCI/Chess adapters.
+uci = ["chess>=1.10,<2"]
 
 [[tool.uv.index]]
 name = "pytorch-cu128"

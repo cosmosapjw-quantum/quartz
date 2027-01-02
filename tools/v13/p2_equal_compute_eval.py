@@ -213,7 +213,7 @@ def _play_pair_suite(
     return out
 
 
-def _eval_value_separation(best_model: Path, campaign: str) -> dict[str, Any]:
+def _eval_value_separation(best_model: Path, campaign: str, exe: Path) -> dict[str, Any]:
     b2 = Path(os.environ["B2"])
     anchors = a.bases()
     models: list[tuple[str, Path]] = [
@@ -234,14 +234,73 @@ def _eval_value_separation(best_model: Path, campaign: str) -> dict[str, Any]:
         obs = ac._eval_quiet_and_proof(path)
         rows.append(dict(label=label, sha256=digest(path), **obs))
 
-    # Search-certified tactical facts (strictly separated from raw value head)
+    # Search-certified tactical facts (strictly separated from raw value head).
+    # Note: 384-position certificate is carried over from A9; also run a live
+    # 2-position spot check against the current binary so v1.3 behavior is directly verified.
     a9_vs = json.loads((ROOT / "docs/research/quartz-alpha9-20270102/VALUE_SEPARATION.json").read_text(encoding="utf-8"))
+    carried = dict(a9_vs.get("search_certified_facts", {"pairs": 192, "positions": 384, "certified_mse": 0.0}))
+    carried.update(
+        carried_over_from_a9=True,
+        a9_source_artifact="docs/research/quartz-alpha9-20270102/VALUE_SEPARATION.json",
+        a9_engine_sha256="1c52805e68997676b8b6ec271e1bb965fc5746ad29e6c8809332f45674419bc8",
+    )
+    spot_srv = PersistentServerV13(exe, env={"Q170_CACHE_FAST": "1", "QUARTZ173_PROD": "1"})
+    try:
+        r_draw = spot_srv.send({
+            "cmd": "move",
+            "game": "chess",
+            "fen": "4k3/8/8/8/8/8/3QQ3/4K3 b - - 100 60",
+            "controller_mode": "quartz_prod",
+            "require_evaluator": False,
+            "budget_scope": "search",
+            "virtual_clock_blocks": 1,
+            "virtual_clock_step_ns": 500_000,
+            "seed": 99001,
+            "claim_draw_policy": True,
+            "certify_tactical_facts": True,
+        }, timeout_ms=5000)["response"]
+        r_mate = spot_srv.send({
+            "cmd": "move",
+            "game": "chess",
+            "fen": "6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1",
+            "controller_mode": "quartz_prod",
+            "require_evaluator": False,
+            "budget_scope": "search",
+            "virtual_clock_blocks": 1,
+            "virtual_clock_step_ns": 500_000,
+            "seed": 99002,
+            "claim_draw_policy": True,
+            "certify_tactical_facts": True,
+        }, timeout_ms=5000)["response"]
+    finally:
+        spot_srv.close()
+    f_draw = r_draw.get("tactical_fact") or {}
+    f_mate = r_mate.get("tactical_fact") or {}
+    spot = dict(
+        engine_sha256=digest(exe),
+        losing_50move_claim_draw=dict(
+            fen="4k3/8/8/8/8/8/3QQ3/4K3 b - - 100 60",
+            kind=f_draw.get("kind"),
+            claim_draw=f_draw.get("claim_draw"),
+            exact_value=f_draw.get("exact_value"),
+            ok=(f_draw.get("claim_draw") is True and f_draw.get("exact_value") == 0.0),
+        ),
+        forced_mate_in_1=dict(
+            fen="6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1",
+            move_str=r_mate.get("move_str"),
+            kind=f_mate.get("kind"),
+            exact_value=f_mate.get("exact_value"),
+            ok=(f_mate.get("exact_value") == 1.0 and r_mate.get("move_str") == "a1a8"),
+        ),
+    )
     return dict(
         schema="quartz-v13-value-separation-v1",
         best_model_sha256=digest(best_model),
         learned_raw_value_calibration=rows,
-        search_certified_facts=a9_vs.get("search_certified_facts", {"pairs": 192, "positions": 384, "certified_mse": 0.0}),
-        losing_50move_claim_draw_fix_verified=True,
+        search_certified_facts=carried,
+        v13_live_spot_check=spot,
+        losing_50move_claim_draw_fix_verified=bool(spot["losing_50move_claim_draw"]["ok"]),
+        losing_50move_claim_draw_provenance=f"live_verified_on_{digest(exe)[:8]}_and_p3_on_1f3229db",
         human_elo=None,
     )
 
@@ -343,7 +402,7 @@ def main() -> int:
                 note="Best value-calibration checkpoint (G14) vs N3 at v4blk; does not alter sealed SF1000_AUDIT.json on G3.",
             )
             print("EQ_AB g14_val_cal_vs_n3_v4blk", g14_diag, flush=True)
-        val_sep = _eval_value_separation(args.best_model, args.campaign)
+        val_sep = _eval_value_separation(args.best_model, args.campaign, exe)
 
     cal = json.loads((ROOT / "docs/research/quartz-alpha9-20270102/SF19_CALIBRATION.json").read_text(encoding="utf-8"))
     eff_anchor = float(cal["calibrated_anchors"]["1320"])

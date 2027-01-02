@@ -277,13 +277,34 @@
     }
   ],
   "losing_50move_claim_draw_fix_verified": true,
+  "losing_50move_claim_draw_provenance": "live_verified_on_1f3229db_and_p3_on_1f3229db",
   "schema": "quartz-v13-value-separation-v1",
   "search_certified_facts": {
+    "a9_engine_sha256": "1c52805e68997676b8b6ec271e1bb965fc5746ad29e6c8809332f45674419bc8",
+    "a9_source_artifact": "docs/research/quartz-alpha9-20270102/VALUE_SEPARATION.json",
+    "carried_over_from_a9": true,
     "certified_mse": 0.0,
     "loss2_certified": 192,
     "mate_certified": 192,
     "mate_top1": 192,
     "pairs": 192,
     "positions": 384
+  },
+  "v13_live_spot_check": {
+    "engine_sha256": "1f3229dbcfa1080f984b1373f4266e87bd6eaa284f64417b3668e13a03c37ef0",
+    "forced_mate_in_1": {
+      "exact_value": 1.0,
+      "fen": "6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1",
+      "kind": "mate_in_1",
+      "move_str": "a1a8",
+      "ok": true
+    },
+    "losing_50move_claim_draw": {
+      "claim_draw": true,
+      "exact_value": 0.0,
+      "fen": "4k3/8/8/8/8/8/3QQ3/4K3 b - - 100 60",
+      "kind": "claimable_draw",
+      "ok": true
+    }
   }
 }

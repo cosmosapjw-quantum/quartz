@@ -3,6 +3,7 @@
   "bundle_commit": "07c10e4a309a5cde432a277305d320e40e7429cb",
   "clean_release_binary_sha256": "ce98d69411faa58caceaca31e88445a7171ac48c598fe690f82bab4af0eb3421",
   "clean_release_commit": "796fc497a97ad4fa4cd62defad2c2d56a53495f4",
+  "provenance_note": "1f3229db... is the local non-remapped cargo build --release binary (35 embedded host-path strings) used for P2/A10/P3 suites. ce98d694... is the path-independent clean rebuild produced by tools/release/build_release.sh (0 embedded host-path strings, bit-identical across 2 directories). Zero Rust diff exists between the two commits (src/, Cargo.toml, Cargo.lock, rust-toolchain.toml identical).",
   "schema": "quartz-v13-engine-pin-v1",
   "sha256": "1f3229dbcfa1080f984b1373f4266e87bd6eaa284f64417b3668e13a03c37ef0"
 }

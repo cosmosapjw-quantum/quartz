@@ -1198,12 +1198,10 @@ class Connect4GameAdapter:
 
     def apply_move(self, action):
         if isinstance(action, bool) or not isinstance(action, (int, np.integer)):
-            raise ValueError(f"Gomoku move must be int, got {type(action).__name__}")
+            raise ValueError(f"Connect4 move must be int, got {type(action).__name__}")
         action = int(action)
         if self._terminal:
             raise ValueError("cannot apply move to terminal Connect4 state")
-        if isinstance(action, bool) or not isinstance(action, (int, np.integer)):
-            raise ValueError(f"invalid Connect4 move type: {action!r}")
         col = int(action)
         if col < 0 or col >= 7 or self._height[col] >= 6:
             raise ValueError(f"illegal Connect4 move: {col}")
@@ -1292,12 +1290,10 @@ class HexGameAdapter:
 
     def apply_move(self, action):
         if isinstance(action, bool) or not isinstance(action, (int, np.integer)):
-            raise ValueError(f"Gomoku move must be int, got {type(action).__name__}")
+            raise ValueError(f"Hex move must be int, got {type(action).__name__}")
         action = int(action)
         if self._terminal:
             raise ValueError("cannot apply move to terminal Hex state")
-        if isinstance(action, bool) or not isinstance(action, (int, np.integer)):
-            raise ValueError(f"invalid Hex move type: {action!r}")
         idx = int(action)
         n2 = self._bs * self._bs
         if idx < 0 or idx >= n2 or self._board[idx] != 0:
