@@ -298,6 +298,139 @@ def run_claim_draw_integration(model_path: Path, out_path: Path) -> dict:
     return payload
 
 
+def run_sf19_calibration(out_path: Path, n_pairs: int = 16) -> dict:
+    """Empirically calibrate Stockfish 19 UCI_Elo tiers onto legacy CCRL Elo."""
+    import chess
+    import chess.engine
+    import math
+    from quartz.dead import Board
+
+    sf19_path = Path(os.environ["SF"])
+    sf19_sha = digest(sf19_path)
+    require(sf19_sha == csf.STOCKFISH_19_SHA256, f"unexpected SF19 SHA: {sf19_sha}")
+    sf16_path = sf19_path.parent / "stockfish-16-00628bd9c9855c1b"
+    sf16_sha = digest(sf16_path)
+    require(sf16_sha == csf.STOCKFISH_16_LEGACY_SHA256, f"unexpected SF16 SHA: {sf16_sha}")
+
+    exe = c9.binary()
+    used = set(_collect_exclusions())
+    with (
+        patch.object(chess, "Board", Board),
+        closing(learn.PlanesEncoder(exe)) as enc,
+    ):
+        ops = _draw_openings(enc, exe, "sf19_calibration", n_pairs, used)
+
+    def _play_edge(eng_a, eng_b, max_plies: int = 240) -> tuple[int, int, int]:
+        lim = chess.engine.Limit(time=0.008)
+        w = d = lo = 0
+        for op in ops:
+            for seat in (True, False):
+                b = chess.Board()
+                for m in op["moves"]:
+                    b.push_uci(m)
+                while not b.is_game_over(claim_draw=True) and b.ply() < max_plies:
+                    eng = eng_a if (b.turn == seat) else eng_b
+                    b.push(eng.play(b, lim).move)
+                oc = b.outcome(claim_draw=True)
+                if oc is None or oc.winner is None:
+                    d += 1
+                elif oc.winner == seat:
+                    w += 1
+                else:
+                    lo += 1
+        return w, d, lo
+
+    limited_edges = [
+        ("sf19_1320", "sf16_1320"),
+        ("sf19_1530", "sf16_1320"),
+        ("sf19_1530", "sf16_1450"),
+        ("sf19_1600", "sf16_1450"),
+        ("sf19_1600", "sf16_1600"),
+        ("sf19_1320", "sf19_1530"),
+        ("sf19_1530", "sf19_1600"),
+    ]
+    limited_matches = []
+    with ExitStack() as st:
+        engines = {}
+        for key, path, elo_val in [
+            ("sf19_1320", sf19_path, 1320),
+            ("sf19_1530", sf19_path, 1530),
+            ("sf19_1600", sf19_path, 1600),
+            ("sf16_1320", sf16_path, 1320),
+            ("sf16_1450", sf16_path, 1450),
+            ("sf16_1600", sf16_path, 1600),
+        ]:
+            eng = chess.engine.SimpleEngine.popen_uci(path)
+            st.callback(eng.quit)
+            eng.configure(
+                {"Threads": 1, "Hash": 16, "UCI_LimitStrength": True, "UCI_Elo": elo_val}
+            )
+            engines[key] = eng
+        for a_, b_ in limited_edges:
+            w, d, lo = _play_edge(engines[a_], engines[b_])
+            limited_matches.append((a_, b_, w, d, lo))
+            print(f"SF19_CAL {a_} vs {b_}: W={w} D={d} L={lo}", flush=True)
+
+        sf19_full = chess.engine.SimpleEngine.popen_uci(sf19_path)
+        st.callback(sf19_full.quit)
+        sf19_full.configure({"Threads": 1, "Hash": 16, "UCI_LimitStrength": False})
+        sf16_full = chess.engine.SimpleEngine.popen_uci(sf16_path)
+        st.callback(sf16_full.quit)
+        sf16_full.configure({"Threads": 1, "Hash": 16, "UCI_LimitStrength": False})
+        fw, fd, fl = _play_edge(sf19_full, sf16_full)
+        fp = (fw + 0.5 * fd) / (fw + fd + fl)
+        f_delta = 400.0 * math.log10(fp / (1.0 - fp)) if 0.0 < fp < 1.0 else None
+        print(
+            f"SF19_CAL_FULL sf19_full vs sf16_full: W={fw} D={fd} L={fl} score={fp:.4f} delta={f_delta}",
+            flush=True,
+        )
+
+    fit = csf.calibrate_ladder(
+        matches=limited_matches,
+        anchors=[
+            dict(id="sf16_1320", engine_hash=sf16_sha, target_elo=1320.0),
+            dict(id="sf16_1450", engine_hash=sf16_sha, target_elo=1450.0),
+            dict(id="sf16_1600", engine_hash=sf16_sha, target_elo=1600.0),
+        ],
+    )
+    players = fit["players"]
+    cal_anchors = {
+        "1320": round(float(players["sf19_1320"]["calibrated_sf_elo"]), 2),
+        "1530": round(float(players["sf19_1530"]["calibrated_sf_elo"]), 2),
+        "1600": round(float(players["sf19_1600"]["calibrated_sf_elo"]), 2),
+    }
+    payload = dict(
+        schema="quartz-sf19-calibration-v1",
+        stockfish_19_sha256=sf19_sha,
+        stockfish_16_sha256=sf16_sha,
+        stockfish_19_version=csf.STOCKFISH_19_VERSION,
+        sf19_ccrl_full_elo=csf.STOCKFISH_19_CCRL_FULL_ELO,
+        sf16_ccrl_full_elo=csf.STOCKFISH_16_CCRL_FULL_ELO,
+        n_pairs=n_pairs,
+        calibration_openings=[csf.opening_id(op["moves"]) for op in ops],
+        limited_matches=[dict(a=a_, b=b_, W=w, D=d, L=lo) for a_, b_, w, d, lo in limited_matches],
+        limited_fit=fit,
+        calibrated_anchors=cal_anchors,
+        full_strength_h2h=dict(
+            W=fw,
+            D=fd,
+            L=fl,
+            score=fp,
+            delta_elo=f_delta,
+            sf19_ccrl_full_elo=csf.STOCKFISH_19_CCRL_FULL_ELO,
+            sf16_ccrl_full_elo=csf.STOCKFISH_16_CCRL_FULL_ELO,
+        ),
+        note=(
+            "Stockfish 19 changed PawnValue from 126 (SF16) to 208 without rescaling "
+            "Skill::pick_best's /128 noise divisor; UCI_Elo tiers are empirically mapped "
+            "onto the CCRL Elo scale anchored at Stockfish 16 {1320, 1450, 1600}."
+        ),
+    )
+    _write_atomic(out_path, payload)
+    print(f"SF19_CALIBRATED_ANCHORS={cal_anchors}", flush=True)
+    return payload
+
+
 def run_sf1000_64pairs(model_path: Path, label: str, out_dir: Path, n_pairs: int = 64) -> dict:
     import chess
     import chess.engine
@@ -318,6 +451,7 @@ def run_sf1000_64pairs(model_path: Path, label: str, out_dir: Path, n_pairs: int
     pgn_path = out_dir / "SF1000.pgn"
 
     exclusions = _collect_exclusions()
+    cal_path = out_dir / "SF19_CALIBRATION.json"
     spec = dict(
         game="chess",
         pool=csf.TARGET_POOL,
@@ -334,6 +468,15 @@ def run_sf1000_64pairs(model_path: Path, label: str, out_dir: Path, n_pairs: int
         clock="v4blk+sf8ms",
         sampling=f"L04_alpha09_sf1000_eval_{n_pairs}pairs_emt_disjoint",
     )
+    if sf_sha == csf.STOCKFISH_19_SHA256:
+        require(cal_path.is_file(), f"missing Stockfish 19 calibration: {cal_path}")
+        cal_doc = json.loads(cal_path.read_text(encoding="utf-8"))
+        require(cal_doc["stockfish_19_sha256"] == sf_sha, "SF19 calibration SHA mismatch")
+        exclusions = sorted(set(exclusions) | set(cal_doc.get("calibration_openings", [])))
+        spec["stockfish_version"] = csf.STOCKFISH_19_VERSION
+        spec["stockfish_full_elo"] = csf.STOCKFISH_19_CCRL_FULL_ELO
+        spec["effective_anchor_elo"] = float(cal_doc["calibrated_anchors"]["1320"])
+        spec["sampling"] = f"L04_alpha09_sf19_sf1000_eval_{n_pairs}pairs_emt_disjoint"
     opp = csf.opponent_id(spec)
     campaign = dict(spec=spec, exclusions=exclusions, attempts=[])
     used = set(exclusions)
@@ -345,7 +488,8 @@ def run_sf1000_64pairs(model_path: Path, label: str, out_dir: Path, n_pairs: int
         closing(learn.PlanesEncoder(exe)) as enc,
         a.c.LegalProbe(exe) as rules,
     ):
-        ops = _draw_openings(enc, exe, f"sf1000_{label}", n_pairs, used)
+        draw_tag = f"sf19_sf1000_{label}" if sf_sha == csf.STOCKFISH_19_SHA256 else f"sf1000_{label}"
+        ops = _draw_openings(enc, exe, draw_tag, n_pairs, used)
         roster = [
             dict(unit_id=f"k1-u{i:02d}-{label}", moves=list(op["moves"]))
             for i, op in enumerate(ops)
@@ -457,7 +601,7 @@ def run_sf1000_64pairs(model_path: Path, label: str, out_dir: Path, n_pairs: int
 
 
 def run_ladder(n3_path: Path, out_path: Path, n_pairs: int = 8) -> dict:
-    """Calibrated multi-rung ladder bridging [random .. sf1320_eps55 .. sf1320_eps30 .. sf_1320 .. sf_1450]."""
+    """Calibrated multi-rung Stockfish 19 ladder bridging [random .. sf1320_eps55 .. sf_1320 .. sf_1530 .. sf_1600]."""
     import chess
     import chess.engine
     import torch
@@ -470,6 +614,11 @@ def run_ladder(n3_path: Path, out_path: Path, n_pairs: int = 8) -> dict:
     a7_exe = c7.binary()
     sf_path = Path(os.environ["SF"])
     sf_sha = digest(sf_path)
+    cal_path = DOC / "SF19_CALIBRATION.json"
+    require(cal_path.is_file(), f"missing Stockfish 19 calibration: {cal_path}")
+    cal_doc = json.loads(cal_path.read_text(encoding="utf-8"))
+    require(cal_doc["stockfish_19_sha256"] == sf_sha, "SF19 calibration SHA mismatch")
+    cal_anchors = cal_doc["calibrated_anchors"]
     b2 = Path(os.environ["B2"]) / "alpha06-sessions"
     f2_path = b2 / "a7_engine01/round-00002/model.pt"
     e2_path = b2 / "a8_engine01/round-00002/model.pt"
@@ -479,14 +628,16 @@ def run_ladder(n3_path: Path, out_path: Path, n_pairs: int = 8) -> dict:
         N3=(n3_path, digest(n3_path)),
     )
     bin_for = dict(F2=c7.binary, E2=c8.binary, N3=c9.binary)
-    used = set(_collect_exclusions())
+    used = set(_collect_exclusions()) | set(cal_doc.get("calibration_openings", []))
     match_pairs = [
-        ("sf_1320", "sf_1450"),
+        ("sf_1530", "sf_1600"),
+        ("sf_1320", "sf_1530"),
         ("sf1320_eps30", "sf_1320"),
         ("sf1320_eps55", "sf1320_eps30"),
         ("sf1320_eps55", "random"),
         ("N3", "sf1320_eps55"),
         ("N3", "sf1320_eps30"),
+        ("N3", "sf_1320"),
         ("N3", "E2"),
         ("N3", "F2"),
         ("N3", "random"),
@@ -500,7 +651,7 @@ def run_ladder(n3_path: Path, out_path: Path, n_pairs: int = 8) -> dict:
         a.c.LegalProbe(a9_exe) as rules,
         ExitStack() as st,
     ):
-        ops = _draw_openings(enc, a9_exe, "sf_ladder_diag", n_pairs, used)
+        ops = _draw_openings(enc, a9_exe, "sf19_ladder_diag", n_pairs, used)
         srv = {}
         for label, (mpath, msha) in models.items():
             with patch.object(a, "binary", bin_for[label]):
@@ -509,7 +660,8 @@ def run_ladder(n3_path: Path, out_path: Path, n_pairs: int = 8) -> dict:
         sfs = {}
         for key, opts in [
             ("sf_1320", {"Threads": 1, "Hash": 16, "UCI_LimitStrength": True, "UCI_Elo": 1320}),
-            ("sf_1450", {"Threads": 1, "Hash": 16, "UCI_LimitStrength": True, "UCI_Elo": 1450}),
+            ("sf_1530", {"Threads": 1, "Hash": 16, "UCI_LimitStrength": True, "UCI_Elo": 1530}),
+            ("sf_1600", {"Threads": 1, "Hash": 16, "UCI_LimitStrength": True, "UCI_Elo": 1600}),
             ("sf_base", {"Threads": 1, "Hash": 16, "UCI_LimitStrength": True, "UCI_Elo": 1320}),
         ]:
             eng = chess.engine.SimpleEngine.popen_uci(sf_path)
@@ -541,7 +693,7 @@ def run_ladder(n3_path: Path, out_path: Path, n_pairs: int = 8) -> dict:
                         side = 1 if b.turn else -1
                         who = p_a if side == seat else p_b
                         table = rules.read("chess", moves)
-                        if who in ("sf_1320", "sf_1450"):
+                        if who in ("sf_1320", "sf_1530", "sf_1600"):
                             mv = sfs[who].play(b, lim8).move.uci()
                             idx = {v: k for k, v in table.items()}[mv]
                         elif who in dil:
@@ -577,15 +729,18 @@ def run_ladder(n3_path: Path, out_path: Path, n_pairs: int = 8) -> dict:
     fit = csf.calibrate_ladder(
         matches=results,
         anchors=[
-            dict(id="sf_1320", engine_hash=sf_sha, target_elo=1320.0),
-            dict(id="sf_1450", engine_hash=sf_sha, target_elo=1450.0),
+            dict(id="sf_1320", engine_hash=sf_sha, target_elo=float(cal_anchors["1320"])),
+            dict(id="sf_1530", engine_hash=sf_sha, target_elo=float(cal_anchors["1530"])),
+            dict(id="sf_1600", engine_hash=sf_sha, target_elo=float(cal_anchors["1600"])),
         ],
     )
     payload = dict(
         engine=digest(a9_exe),
         a8_engine=digest(a8_exe),
         a7_engine=digest(a7_exe),
+        stockfish_version=csf.STOCKFISH_19_VERSION,
         stockfish_sha256=sf_sha,
+        calibrated_anchors=cal_anchors,
         n_pairs=n_pairs,
         matches=[dict(a=a_, b=b_, W=w, D=d, L=lo) for a_, b_, w, d, lo in results],
         fit=fit,
@@ -605,6 +760,9 @@ def main():
     require(n_paths, "no trained a9_engine01 checkpoints found")
     latest = sorted(n_paths.keys())[-1]
     latest_path = n_paths[latest]
+    if mode in ("all", "calibrate_sf19"):
+        cpairs = int(os.environ.get("A9_CAL_PAIRS", "16"))
+        run_sf19_calibration(DOC / "SF19_CALIBRATION.json", n_pairs=cpairs)
     if mode in ("all", "valsep"):
         run_value_separation(n_paths, DOC / "VALUE_SEPARATION.json")
     if mode in ("all", "claim_draw"):

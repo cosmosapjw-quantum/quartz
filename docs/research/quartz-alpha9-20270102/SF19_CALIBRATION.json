@@ -1,0 +1,167 @@
+{
+  "calibrated_anchors": {
+    "1320": 1249.92,
+    "1530": 1433.97,
+    "1600": 1562.17
+  },
+  "calibration_openings": [
+    "5900692dacd846d46c9428002caf360f07636dd77dff8c1ce9200613a22a73a4",
+    "8f0505e220f9b6900c34e54d560e8eb7b9d492530617c043ce346524f34e4383",
+    "dcd449958e9b606880de3a2614cabc070affcde20baf7742debfd72df4fb32f7",
+    "319b2657f1b34daf4fbb0b2aeefad70aa21ac86cfeb38118ccbabd1a9dff4708",
+    "e295cbee2dda0afbd89835834da3beee50278ced535ed21650b9d91e89c1b894",
+    "5fc1544b1a8f7965935e4886add7943b958aa4dd5b573453ffb347d750620bb1",
+    "a367454d7d8f52782be65225482b145136f9c86daa861a32b4513aec254e848f",
+    "0aa85582e12a6fe69344fb37bbb1c0666f4a940b3c0b63369a642828644b3cd6",
+    "e51e7a5ed004cabee18c47021b8c6a0b53a9d6c33dcfacd35dd91ea2edfeb666",
+    "9a4a2be8e9f41020c91b534d43b1b3d8fa926c7a18572008bd9ef6d486a634ff",
+    "e33144e536e313e33fd239059d708faad2a8461bb709a7a45376d5bf4cfff63f",
+    "6564281e2f501e7a5cc84cce6678167400b2fa124e3465ab7d7797d6680c7be0",
+    "073babc736eb2b7f9b80f5d7ca98f4095aea75c4dc0e52d4ed796c42c2a8faad",
+    "fe8b1b327861d3b194d66c614a4caf06e1687b3514a85918278da7d72546716e",
+    "fd4d0c5fff9051ee3e9c1330f899353cf41c6bf41d7bea96e9b7c94be595fc6f",
+    "b90c3122c03818c8a117fa3a07bcaf35acdaf6e1de2ee008f59de55ce0c87e45"
+  ],
+  "full_strength_h2h": {
+    "D": 9,
+    "L": 6,
+    "W": 17,
+    "delta_elo": 124.4996643382669,
+    "score": 0.671875,
+    "sf16_ccrl_full_elo": 3540,
+    "sf19_ccrl_full_elo": 3650
+  },
+  "limited_fit": {
+    "diagnostic_only": true,
+    "diagnostics": {
+      "anchor_free": true,
+      "chunk_invariant": true,
+      "component_count": 1,
+      "direct_confirmation": false,
+      "edge_count": 7,
+      "edge_prior": 0.5,
+      "fixed_elo_scale": 400.0,
+      "max_edge_prob_residual": 0.085537,
+      "max_triad_elo_curl": 196.368,
+      "model": "bradley_terry_logistic_mle_v1",
+      "order_invariant": true,
+      "reference_connected": false,
+      "ridge_theta": 1e-06,
+      "rms_edge_prob_residual": 0.05127,
+      "triad_count": 2,
+      "uncertainty": "data_curvature_local_normal"
+    },
+    "human_elo": null,
+    "offset_b": 1436.0096825288094,
+    "players": {
+      "sf16_1320": {
+        "calibrated_sf_elo": 1370.205253173337,
+        "component_id": 0,
+        "games": 64,
+        "internal_elo": -65.8044293554725,
+        "se": 47.04265837736823
+      },
+      "sf16_1450": {
+        "calibrated_sf_elo": 1437.6258036044387,
+        "component_id": 0,
+        "games": 64,
+        "internal_elo": 1.6161210756293505,
+        "se": 41.82437012587434
+      },
+      "sf16_1600": {
+        "calibrated_sf_elo": 1562.1689432222245,
+        "component_id": 0,
+        "games": 32,
+        "internal_elo": 126.15926069341506,
+        "se": 62.376202965540635
+      },
+      "sf19_1320": {
+        "calibrated_sf_elo": 1249.9209385537156,
+        "component_id": 0,
+        "games": 64,
+        "internal_elo": -186.08874397509373,
+        "se": 49.36001859545491
+      },
+      "sf19_1530": {
+        "calibrated_sf_elo": 1433.9681981048846,
+        "component_id": 0,
+        "games": 128,
+        "internal_elo": -2.041484423924896,
+        "se": 29.643993658797754
+      },
+      "sf19_1600": {
+        "calibrated_sf_elo": 1562.1689585142562,
+        "component_id": 0,
+        "games": 96,
+        "internal_elo": 126.15927598544673,
+        "se": 37.094043586225524
+      }
+    },
+    "residuals": {
+      "sf16_1320": 50.2,
+      "sf16_1450": -12.4,
+      "sf16_1600": -37.8
+    },
+    "scale": "stockfish-bt-ladder-diagnostic-v1",
+    "slope_a": 1.0
+  },
+  "limited_matches": [
+    {
+      "D": 2,
+      "L": 18,
+      "W": 12,
+      "a": "sf19_1320",
+      "b": "sf16_1320"
+    },
+    {
+      "D": 3,
+      "L": 14,
+      "W": 15,
+      "a": "sf19_1530",
+      "b": "sf16_1320"
+    },
+    {
+      "D": 2,
+      "L": 15,
+      "W": 15,
+      "a": "sf19_1530",
+      "b": "sf16_1450"
+    },
+    {
+      "D": 1,
+      "L": 10,
+      "W": 21,
+      "a": "sf19_1600",
+      "b": "sf16_1450"
+    },
+    {
+      "D": 2,
+      "L": 15,
+      "W": 15,
+      "a": "sf19_1600",
+      "b": "sf16_1600"
+    },
+    {
+      "D": 3,
+      "L": 25,
+      "W": 4,
+      "a": "sf19_1320",
+      "b": "sf19_1530"
+    },
+    {
+      "D": 4,
+      "L": 20,
+      "W": 8,
+      "a": "sf19_1530",
+      "b": "sf19_1600"
+    }
+  ],
+  "n_pairs": 16,
+  "note": "Stockfish 19 changed PawnValue from 126 (SF16) to 208 without rescaling Skill::pick_best's /128 noise divisor; UCI_Elo tiers are empirically mapped onto the CCRL Elo scale anchored at Stockfish 16 {1320, 1450, 1600}.",
+  "schema": "quartz-sf19-calibration-v1",
+  "sf16_ccrl_full_elo": 3540,
+  "sf19_ccrl_full_elo": 3650,
+  "stockfish_16_sha256": "00628bd9c9855c1b7ff93d7f8d51b413586cdc6336fe637f9a14a61531a05aca",
+  "stockfish_19_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+  "stockfish_19_version": "Stockfish-19"
+}

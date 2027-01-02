@@ -155,3 +155,72 @@ def test_a7_clock_mock_records_launcher():
     out = a7_clock.run(gpu=False)
     assert out["launcher"] == "mock"
     assert len(out["rows"]) == 8
+
+
+def test_calibrated_stockfish19_target_score_and_audit():
+    import math
+
+    p_nom = csf.target_score(1000, 1320)
+    p_eff = csf.calibrated_target_score(1000, 1120.0)
+    assert p_eff > p_nom
+    assert math.isclose(csf.calibrated_sf_elo_from_score(p_eff, 1120.0), 1000.0, abs_tol=1e-12)
+    assert csf.calibrated_sf_elo_from_score(0.0, 1120.0) is None
+    assert csf.calibrated_sf_elo_from_score(1.0, 1120.0) is None
+
+    pw = csf.power_summary(64, attempt=1, target=1000, anchor_uci_elo=1320, effective_anchor_elo=1120.0)
+    assert pw["effective_anchor_elo"] == 1120.0
+    assert math.isclose(pw["target_score"], p_eff, rel_tol=1e-15)
+    assert pw["can_certify_below_on_sweep_loss"] is True
+
+    spec = dict(
+        game="chess",
+        pool=csf.TARGET_POOL,
+        target=1000,
+        anchor_uci_elo=1320,
+        effective_anchor_elo=1120.0,
+        stockfish_version=csf.STOCKFISH_19_VERSION,
+        stockfish_full_elo=csf.STOCKFISH_19_CCRL_FULL_ELO,
+        stockfish_sha256=csf.STOCKFISH_19_SHA256,
+        uci_options=dict(Threads=1, Hash=16, UCI_LimitStrength=True, UCI_Elo=1320),
+        rules=csf.RULES,
+        clock="v4blk+sf8ms",
+        sampling="unit-sf19",
+    )
+    unit = dict(
+        unit_id="u0",
+        moves=["g1f3", "g8f6", "f3g1", "f6g8", "g1f3", "g8f6", "f3g1", "f6g8"],
+    )
+    cand = "c" * 64
+    opp = csf.opponent_id(spec)
+    def _pgn(seat):
+        w, bk = (cand, opp) if seat == 1 else (opp, cand)
+        return "\n".join([
+            '[Event "Quartz stockfish"]',
+            '[Site "Local"]',
+            '[Date "2027.01.02"]',
+            '[Round "1"]',
+            f'[White "{w}"]',
+            f'[Black "{bk}"]',
+            '[Result "1/2-1/2"]',
+            '[TimeControl "v4blk+sf8ms"]',
+            '[Termination "claim draw"]',
+            '',
+            '1. Nf3 Nf6 2. Ng1 Ng8 3. Nf3 Nf6 4. Ng1 Ng8 5. Nf3 {[%emt 0:00:00.005]} Nf6 {[%emt 0:00:00.004]} 6. Ng1 {[%emt 0:00:00.005]} Ng8 {[%emt 0:00:00.004]} 1/2-1/2',
+            '',
+        ])
+    campaign = dict(
+        spec=spec,
+        exclusions=[],
+        attempts=[dict(candidate=cand, roster=[unit], results=[[_pgn(1), _pgn(-1)]])],
+    )
+    seals = csf.stamps(campaign)
+    from quartz import panel_elo as pe
+    rep = csf.audit(campaign, seals, candidate=cand, spec=pe._digest(spec), receipt=seals[-1]["receipt"])
+    assert rep["effective_anchor_elo"] == 1120.0
+    assert math.isclose(rep["sf_elo"], 1120.0, abs_tol=1e-12)
+    assert rep["nominal_sf_elo_interval"] != rep["sf_elo_interval"]
+    assert rep["human_elo"] is None
+
+    bad = dict(campaign, spec=dict(spec, effective_anchor_elo=float("nan")))
+    with pytest.raises(ValueError, match="effective_anchor_elo"):
+        csf.stamps(bad)

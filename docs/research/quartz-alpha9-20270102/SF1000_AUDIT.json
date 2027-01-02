@@ -6,54 +6,64 @@
     "below_target": true,
     "candidate": "ae12565f9d9e5d1181473bb10dffcfbadb374eb5c9215c68810295f96d7393b3",
     "draws": 0,
-    "elo_boundary": "negative",
+    "effective_anchor_elo": 1249.92,
+    "elo_boundary": null,
     "first_crossing": null,
     "games": 128,
     "histogram": [
-      64,
+      61,
       0,
-      0,
+      3,
       0,
       0
     ],
     "human_1000": false,
     "human_elo": null,
-    "losses": 128,
-    "lower": 0.0,
+    "losses": 125,
+    "lower": 0.0007702108063585289,
     "min_cutoff_pairs": 64,
+    "nominal_sf_elo_interval": [
+      74.77769393484209,
+      947.6563214812857
+    ],
+    "nominal_target_score": 0.13680688860321,
     "pairs": 64,
     "power": {
       "all_loss_upper": 0.0755163448378513,
       "attempt": 1,
       "can_certify_below_on_sweep_loss": true,
+      "effective_anchor_elo": 1249.92,
       "games": 128,
       "min_cutoff_pairs": 64,
-      "min_passing_score_tight": 0.19140625,
-      "min_passing_sf_elo": 1069.6902938286382,
+      "min_passing_score_tight": 0.23828125,
+      "min_passing_sf_elo": 1048.0380894592997,
       "pairs": 64,
       "risk": 0.025,
       "sufficient_cutoff_power": true,
-      "target_score": 0.13680688860321
+      "target_score": 0.19175369018661326
     },
-    "receipt": "4c52eee8f810f33527753a70d84630c25493fc76f26101125fe94b78ae241f92",
+    "receipt": "921715acc5c0cfb7360026a5e6388067272ca1b84081605dbd2b8f66bec9469d",
     "risk": 0.025,
     "scale": "stockfish-uci-elo-logistic-v1",
     "schema": "quartz-chess-stockfish-v1",
-    "score": 0.0,
+    "score": 0.0234375,
     "sf_1000": false,
-    "sf_elo": null,
+    "sf_elo": 602.0044966846424,
     "sf_elo_interval": [
-      null,
-      884.8566894839328
+      4.697693934842164,
+      877.5763214812857
     ],
     "spec": {
       "anchor_uci_elo": 1320,
       "clock": "v4blk+sf8ms",
+      "effective_anchor_elo": 1249.92,
       "game": "chess",
       "pool": "stockfish/uci_elo",
       "rules": "fide-standard-8ply-v1",
-      "sampling": "L04_alpha09_sf1000_eval_64pairs_emt_disjoint",
-      "stockfish_sha256": "00628bd9c9855c1b7ff93d7f8d51b413586cdc6336fe637f9a14a61531a05aca",
+      "sampling": "L04_alpha09_sf19_sf1000_eval_64pairs_emt_disjoint",
+      "stockfish_full_elo": 3650,
+      "stockfish_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+      "stockfish_version": "Stockfish-19",
       "target": 1000,
       "uci_options": {
         "Hash": 16,
@@ -63,14 +73,14 @@
       }
     },
     "sufficient_cutoff_power": true,
-    "target_score": 0.13680688860321,
-    "upper": 0.0755163448378513,
+    "target_score": 0.19175369018661326,
+    "upper": 0.10495122373221955,
     "void": false,
-    "wins": 0
+    "wins": 3
   },
   "claim_draw_fires": 0,
   "engine": "1c52805e68997676b8b6ec271e1bb965fc5746ad29e6c8809332f45674419bc8",
-  "final_receipt": "4c52eee8f810f33527753a70d84630c25493fc76f26101125fe94b78ae241f92",
+  "final_receipt": "921715acc5c0cfb7360026a5e6388067272ca1b84081605dbd2b8f66bec9469d",
   "label": "N3",
-  "spec_sha": "a684b68a693776b133f4deb3905e7d0505adb2340dbfb5e34f2ae0c5b41a62a2"
+  "spec_sha": "88fb22f4d8e147aca49554494a804c98f4cd88664792962c215f82bb137d3536"
 }

@@ -38,8 +38,16 @@ def verify() -> dict:
     campaign = _read("SF1000_CAMPAIGN.json")
     witness = _read("SF1000_WITNESS.json")
     audit_doc = _read("SF1000_AUDIT.json")
+    cal_doc = _read("SF19_CALIBRATION.json")
     seals = csf.stamps(campaign)
     require(seals == witness, "A9 SF1000 witness mismatch")
+    require(
+        cal_doc["stockfish_19_sha256"] == csf.STOCKFISH_19_SHA256
+        and campaign["spec"]["stockfish_sha256"] == csf.STOCKFISH_19_SHA256
+        and campaign["spec"]["stockfish_version"] == csf.STOCKFISH_19_VERSION
+        and campaign["spec"]["effective_anchor_elo"] == float(cal_doc["calibrated_anchors"]["1320"]),
+        "A9 Stockfish 19 calibration mismatch",
+    )
     require(
         audit_doc["spec_sha"] == pe._digest(campaign["spec"])
         and audit_doc["final_receipt"] == seals[-1]["receipt"],
@@ -62,6 +70,9 @@ def verify() -> dict:
         human_elo=None,
         lineage_files=len(lineage),
         candidate_sha=rep_latest["candidate"],
+        stockfish_version=campaign["spec"]["stockfish_version"],
+        stockfish_sha256=campaign["spec"]["stockfish_sha256"],
+        effective_anchor_elo=campaign["spec"]["effective_anchor_elo"],
         sf1000_pairs=rep_latest["pairs"],
         sf1000_score=rep_latest["score"],
         sf1000_elo=rep_latest["sf_elo"],

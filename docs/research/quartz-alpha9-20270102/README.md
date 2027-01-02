@@ -42,18 +42,25 @@
   - `winning_two_queens_up_3fold`: `claim_draw=false`
   - `opening_cycle_equal_3fold`: `claim_draw=false`
   - `losing_two_queens_down_50m` (`half=100`, 3-piece `K+QQ vs k`): `claim_draw=false` (`pre_search_eval_value=+0.1418`, honest out-of-distribution limitation of middlegame 8-ply raw value head when no non-draw search sibling exists)
-- **Sealed 64-Pair `SF1000` Campaign (`SF1000_AUDIT.json`, `SF1000.pgn`)**:
-  - `128` games (`64` pairs) vs `Stockfish UCI_Elo=1320`, `5376` `{[%emt H:MM:SS.mmm]}` PGN timestamps, `void=false`, `sufficient_cutoff_power=true`
-  - `score=0.0000` (`0W/0D/128L`), `sf_elo=null`, `sf_elo_interval=[null, 884.86]`, `below_target=true`, `sf_1000=false`, `claim_draw_fires=0`
-- **Calibrated Multi-Rung `SF_LADDER.json` (`diagnostic_only=true`, `1` connected component, `11` edges, `rms_edge_prob_residual=0.04688`, `max_triad_elo_curl=368.636`, `human_elo=null`)**:
-  - `random`: `-38.99 ± 135.43`
-  - `F2 (A7)`: `396.62 ± 91.65`
-  - `sf1320_eps55`: `398.20 ± 79.37`
-  - `N3 (A9)`: `500.20 ± 78.82` (`+103.58` above `F2`, direct `N3 vs F2 = 6W/8D/2L`, `N3 vs E2 = 2W/12D/2L`, `N3 vs sf1320_eps55 = 8W/7D/1L`, `N3 vs sf1320_eps30 = 3W/2D/11L`, `N3 vs random = 14W/2D/0L`)
-  - `E2 (A8)`: `534.28 ± 92.20`
-  - `sf1320_eps30`: `643.80 ± 82.05`
-  - `sf_1320`: `1251.20 ± 199.42` (anchor `1320`, residual `-68.8`)
-  - `sf_1450`: `1518.80 ± 222.49` (anchor `1450`, residual `+68.8`)
+- **Stockfish 19 Calibration (`SF19_CALIBRATION.json`, `0f83d24cc46d2c66...` vs preserved SF16 `00628bd9c9855c1b...`)**:
+  - Upstream Stockfish 19 (`SFNNv16` QAT `nn-1a298aa575a0.nnue`, `~3650` CCRL full Elo; locally `17W/9D/6L`, `score=0.6719`, `ΔElo=+124.50` at `8ms/move`) changed `PawnValue` from `126` (SF16) to `208` without rescaling `Skill::pick_best`'s `/128` noise divisor.
+  - Empirically calibrated onto legacy Stockfish 16 `{1320, 1450, 1600}` (`7` edges × `16` pairs, `1` component, `rms_edge_prob_residual=0.05127`, `max_triad_elo_curl=196.368`):
+    - `sf19_1320` → **`effective_anchor_elo = 1249.92`** (`se=49.36`, `p*(1000 | 1249.92) = 0.191754` vs nominal `0.136807`)
+    - `sf19_1530` → **`1433.97`** (`se=29.64`)
+    - `sf19_1600` → **`1562.17`** (`se=37.09`)
+- **Sealed 64-Pair `SF1000` Campaign on Stockfish 19 (`SF1000_AUDIT.json`, `SF1000.pgn`)**:
+  - `128` games (`64` pairs) vs `Stockfish 19 UCI_Elo=1320` (`effective_anchor_elo=1249.92`, `stockfish_full_elo=3650`), `6,907` `{[%emt H:MM:SS.mmm]}` PGN timestamps, `void=false`, `sufficient_cutoff_power=true`
+  - `score=0.0234` (`3W/0D/125L`), calibrated `sf_elo=602.00`, **`sf_elo_interval=[4.70, 877.58]`** (nominal `[74.78, 947.66]`), `below_target=true`, `sf_1000=false`, `claim_draw_fires=0`
+- **Calibrated Multi-Rung Stockfish 19 `SF_LADDER.json` (`diagnostic_only=true`, `1` connected component, `13` edges, `rms_edge_prob_residual=0.054842`, `max_triad_elo_curl=254.729`, `human_elo=null`)**:
+  - `random`: `46.52 ± 133.96`
+  - `sf1320_eps55`: `451.10 ± 73.69`
+  - `F2 (A7)`: `621.59 ± 85.49`
+  - `N3 (A9)`: `657.09 ± 67.90` (direct `N3 vs F2 = 3W/9D/4L`, `N3 vs E2 = 4W/10D/2L`, `N3 vs sf1320_eps55 = 10W/6D/0L`, `N3 vs sf1320_eps30 = 3W/3D/10L`, `N3 vs sf_1320 = 0W/1D/15L`, `N3 vs random = 15W/1D/0L`)
+  - `E2 (A8)`: `668.56 ± 86.48`
+  - `sf1320_eps30`: `790.03 ± 76.50`
+  - `sf_1320`: `1269.26 ± 107.87` (anchor `1249.92`, residual `+19.3`)
+  - `sf_1530`: `1446.74 ± 130.46` (anchor `1433.97`, residual `+12.8`)
+  - `sf_1600`: `1530.05 ± 152.42` (anchor `1562.17`, residual `-32.1`)
 - **Real-Clock GPU UCI Probe (`UCI_CLOCK_A9.json`)**:
   - Launcher: `tools/v13/a9_uci.sh` (`171ee772...`), `backend=CUDA`, `deadline_miss=False` across searched moves (`normal`: `6.52ms`, `black`: `6.55ms`, `claimable`: `6.55ms`, `mate`: `0.076ms` `mate_in_1`), clean `stop`/`short`/`automatic`/`expired` handling.
 

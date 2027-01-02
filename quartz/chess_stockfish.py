@@ -1,20 +1,25 @@
 """Stockfish-anchored Elo 1000 evaluator for paired two-seat chess matches.
 
-Stockfish 16 restricts UCI_Elo to [1320, 3190]. Under the fixed-slope
-400 * log10 logistic Bradley-Terry / Elo law anchored at UCI_Elo = R_anchor
-(default 1320), a target rating R_target (default 1000) maps to the exact
-expected score rate:
+Stockfish 19 (full-strength ~3650 CCRL Elo, SFNNv16 QAT nn-1a298aa575a0.nnue)
+and legacy Stockfish 16 (~3540 CCRL Elo) restrict UCI_Elo to [1320, 3190].
+Under the fixed-slope 400 * log10 logistic Bradley-Terry / Elo law anchored at
+effective CCRL Elo R_eff (equal to UCI_Elo on Stockfish 16, or empirically
+calibrated via `SF19_CALIBRATION.json` on Stockfish 19 where PawnValue changed
+from 126 to 208 without rescaling Skill::pick_best's /128 noise divisor), a
+target rating R_target (default 1000) maps to the exact expected score rate:
 
-    p*(R_target | R_anchor) = 1 / (1 + 10^((R_anchor - R_target) / 400))
+    p*(R_target | R_eff) = 1 / (1 + 10^((R_eff - R_target) / 400))
 
-At (R_target=1000, R_anchor=1320), p* = 1 / (1 + 10^0.8) ~= 0.136807.
+At Stockfish 16 (R_target=1000, R_eff=1320), p* = 1 / (1 + 10^0.8) ~= 0.136807.
+At calibrated Stockfish 19 UCI_Elo=1320, R_eff is pinned inside the sealed spec
+as `effective_anchor_elo`, preserving the true 1000-Elo bar across versions.
 
 Each statistical unit is an unseen 8-ply legal opening played on both seats
 (candidate White, candidate Black) against the pinned Stockfish binary. Pair
 scores X_i in {0, 1/4, 1/2, 3/4, 1} feed Quartz's exact anytime-valid bounded
 mixture e-process across consecutive registered attempts.
 
-This measures strength strictly against the pinned Stockfish UCI_Elo scale,
+This measures strength strictly against the pinned Stockfish CCRL/UCI_Elo scale,
 never human Lichess/FIDE Elo (`human_elo` is always None).
 """
 
@@ -41,6 +46,11 @@ UCI_ELO_MAX = 3190
 UCI_REQUIRED_THREADS = 1
 UCI_REQUIRED_HASH = 16
 MIN_CUTOFF_PAIRS = 64
+STOCKFISH_19_SHA256 = "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19"
+STOCKFISH_19_VERSION = "Stockfish-19"
+STOCKFISH_19_CCRL_FULL_ELO = 3650
+STOCKFISH_16_LEGACY_SHA256 = "00628bd9c9855c1b7ff93d7f8d51b413586cdc6336fe637f9a14a61531a05aca"
+STOCKFISH_16_CCRL_FULL_ELO = 3540
 
 _TAG = re.compile(r'\[([A-Za-z]+) "([^"\n]*)"\]')
 _EMT_RE = re.compile(r"\{\[%emt\s+(\d+):([0-5]\d):([0-5]\d)\.(\d{3})\]\}")
@@ -55,6 +65,11 @@ _SPEC_KEYS = {
     "rules",
     "clock",
     "sampling",
+}
+_OPTIONAL_SPEC_KEYS = {
+    "effective_anchor_elo",
+    "stockfish_version",
+    "stockfish_full_elo",
 }
 _UCI_OPT_KEYS = {"Threads", "Hash", "UCI_LimitStrength", "UCI_Elo"}
 _PGN_TAGS = {
@@ -95,16 +110,58 @@ def sf_elo_from_score(p: float, anchor_uci_elo: int = UCI_ELO_MIN) -> float | No
     return anchor_uci_elo + 400.0 * (math.log10(p) - math.log10(1.0 - p))
 
 
+def calibrated_target_score(
+    target: int = 1000, effective_anchor_elo: float = float(UCI_ELO_MIN)
+) -> float:
+    """Expected score rate for `target` Elo vs calibrated `effective_anchor_elo`."""
+    check(
+        type(target) is int and 0 <= target <= 4000,
+        "target must be an integer in [0, 4000]",
+    )
+    check(
+        type(effective_anchor_elo) in (int, float)
+        and not isinstance(effective_anchor_elo, bool)
+        and math.isfinite(effective_anchor_elo)
+        and 500.0 <= float(effective_anchor_elo) <= 4000.0,
+        "effective_anchor_elo must be finite in [500.0, 4000.0]",
+    )
+    return 1.0 / (1.0 + 10.0 ** ((float(effective_anchor_elo) - target) / 400.0))
+
+
+def calibrated_sf_elo_from_score(
+    p: float, effective_anchor_elo: float = float(UCI_ELO_MIN)
+) -> float | None:
+    """Logistic Elo coordinate anchored at calibrated `effective_anchor_elo`, or None at 0/1."""
+    check(
+        type(effective_anchor_elo) in (int, float)
+        and not isinstance(effective_anchor_elo, bool)
+        and math.isfinite(effective_anchor_elo)
+        and 500.0 <= float(effective_anchor_elo) <= 4000.0,
+        "effective_anchor_elo must be finite in [500.0, 4000.0]",
+    )
+    check(type(p) in (int, float) and math.isfinite(p) and 0.0 <= p <= 1.0, "score range")
+    if p <= 0.0 or p >= 1.0:
+        return None
+    return float(effective_anchor_elo) + 400.0 * (math.log10(p) - math.log10(1.0 - p))
+
+
 def power_summary(
     pairs: int,
     attempt: int = 1,
     target: int = 1000,
     anchor_uci_elo: int = UCI_ELO_MIN,
+    *,
+    effective_anchor_elo: float | None = None,
 ) -> dict:
     """Compute exact minimum passing score & Elo power metrics for `pairs` two-seat pairs."""
     check(type(pairs) is int and pairs > 0, "pairs must be positive int")
     check(type(attempt) is int and attempt >= 1, "attempt must be >= 1")
-    p_star = target_score(target, anchor_uci_elo)
+    eff = float(anchor_uci_elo) if effective_anchor_elo is None else float(effective_anchor_elo)
+    p_star = (
+        calibrated_target_score(target, eff)
+        if effective_anchor_elo is not None
+        else target_score(target, anchor_uci_elo)
+    )
     risk = pe.RISK / (attempt * (attempt + 1))
     barrier = math.log(2.0 / risk)
     min_quarter_sum = None
@@ -122,23 +179,29 @@ def power_summary(
             break
     min_score = (min_quarter_sum / (4.0 * pairs)) if min_quarter_sum is not None else None
     max_zero_hi = 1.0 - pe._lower([pairs, 0, 0, 0, 0][::-1], barrier)
-    return dict(
+    min_passing_elo = None
+    if min_score is not None and 0.0 < min_score < 1.0:
+        min_passing_elo = (
+            calibrated_sf_elo_from_score(min_score, eff)
+            if effective_anchor_elo is not None
+            else sf_elo_from_score(min_score, anchor_uci_elo)
+        )
+    out = dict(
         pairs=pairs,
         games=2 * pairs,
         attempt=attempt,
         risk=risk,
         target_score=p_star,
         min_passing_score_tight=min_score,
-        min_passing_sf_elo=(
-            sf_elo_from_score(min_score, anchor_uci_elo)
-            if min_score is not None and 0.0 < min_score < 1.0
-            else None
-        ),
+        min_passing_sf_elo=min_passing_elo,
         can_certify_below_on_sweep_loss=bool(max_zero_hi < p_star),
         all_loss_upper=max_zero_hi,
         min_cutoff_pairs=MIN_CUTOFF_PAIRS,
         sufficient_cutoff_power=(pairs >= MIN_CUTOFF_PAIRS),
     )
+    if effective_anchor_elo is not None:
+        out["effective_anchor_elo"] = eff
+    return out
 
 
 class DilutedStockfishOpponent:
@@ -206,7 +269,11 @@ def opponent_id(spec: dict) -> str:
 
 
 def _validate_spec(spec) -> dict:
-    check(type(spec) is dict and set(spec) == _SPEC_KEYS, "invalid stockfish spec")
+    check(
+        type(spec) is dict
+        and _SPEC_KEYS <= set(spec) <= (_SPEC_KEYS | _OPTIONAL_SPEC_KEYS),
+        "invalid stockfish spec",
+    )
     check(spec["game"] == "chess", "wrong game")
     check(spec["pool"] == TARGET_POOL, "wrong stockfish pool")
     check(spec["rules"] == RULES, "wrong rules")
@@ -214,6 +281,26 @@ def _validate_spec(spec) -> dict:
     pe._id(spec["clock"])
     pe._id(spec["sampling"])
     target_score(spec["target"], spec["anchor_uci_elo"])
+    if "effective_anchor_elo" in spec:
+        eff = spec["effective_anchor_elo"]
+        check(
+            type(eff) in (int, float)
+            and not isinstance(eff, bool)
+            and math.isfinite(eff)
+            and 500.0 <= float(eff) <= 4000.0,
+            "invalid effective_anchor_elo",
+        )
+    if "stockfish_version" in spec:
+        pe._id(spec["stockfish_version"])
+    if "stockfish_full_elo" in spec:
+        full = spec["stockfish_full_elo"]
+        check(
+            type(full) in (int, float)
+            and not isinstance(full, bool)
+            and math.isfinite(full)
+            and 2000.0 <= float(full) <= 4500.0,
+            "invalid stockfish_full_elo",
+        )
     opts = spec["uci_options"]
     check(type(opts) is dict and set(opts) == _UCI_OPT_KEYS, "invalid uci_options")
     check(
@@ -396,8 +483,14 @@ def _replay(campaign):
     reports = []
     previous = prior = None
     first_crossing = None
-    p_star = target_score(spec["target"], spec["anchor_uci_elo"])
     anchor_elo = spec["anchor_uci_elo"]
+    has_eff = "effective_anchor_elo" in spec
+    eff_anchor = float(spec["effective_anchor_elo"]) if has_eff else float(anchor_elo)
+    p_star = (
+        calibrated_target_score(spec["target"], eff_anchor)
+        if has_eff
+        else target_score(spec["target"], anchor_elo)
+    )
 
     for k, run in enumerate(attempts, 1):
         check(
@@ -455,39 +548,63 @@ def _replay(campaign):
             passed = lo > p_star
             if passed and first_crossing is None:
                 first_crossing = dict(attempt=k, candidate=candidate)
-            reports.append(
-                dict(
-                    attempt=k,
-                    candidate=candidate,
-                    pairs=n_pairs,
-                    games=2 * n_pairs,
-                    wins=wins,
-                    draws=draws,
-                    losses=losses,
-                    histogram=hist,
-                    score=score,
-                    lower=lo,
-                    upper=hi,
-                    risk=risk,
-                    target_score=p_star,
-                    anchor_uci_elo=anchor_elo,
-                    sf_elo=sf_elo_from_score(score, anchor_elo),
-                    sf_elo_interval=[
-                        sf_elo_from_score(lo, anchor_elo),
-                        sf_elo_from_score(hi, anchor_elo),
-                    ],
-                    elo_boundary=(
-                        "negative" if score == 0.0 else "positive" if score == 1.0 else None
+            rep_entry = dict(
+                attempt=k,
+                candidate=candidate,
+                pairs=n_pairs,
+                games=2 * n_pairs,
+                wins=wins,
+                draws=draws,
+                losses=losses,
+                histogram=hist,
+                score=score,
+                lower=lo,
+                upper=hi,
+                risk=risk,
+                target_score=p_star,
+                anchor_uci_elo=anchor_elo,
+                sf_elo=(
+                    calibrated_sf_elo_from_score(score, eff_anchor)
+                    if has_eff
+                    else sf_elo_from_score(score, anchor_elo)
+                ),
+                sf_elo_interval=[
+                    (
+                        calibrated_sf_elo_from_score(lo, eff_anchor)
+                        if has_eff
+                        else sf_elo_from_score(lo, anchor_elo)
                     ),
-                    above_target=passed,
-                    below_target=hi < p_star,
-                    sf_1000=(spec["target"] == 1000 and passed),
-                    min_cutoff_pairs=MIN_CUTOFF_PAIRS,
-                    sufficient_cutoff_power=(n_pairs >= MIN_CUTOFF_PAIRS),
-                    power=power_summary(n_pairs, k, spec["target"], anchor_elo),
-                    void=False,
-                )
+                    (
+                        calibrated_sf_elo_from_score(hi, eff_anchor)
+                        if has_eff
+                        else sf_elo_from_score(hi, anchor_elo)
+                    ),
+                ],
+                elo_boundary=(
+                    "negative" if score == 0.0 else "positive" if score == 1.0 else None
+                ),
+                above_target=passed,
+                below_target=hi < p_star,
+                sf_1000=(spec["target"] == 1000 and passed),
+                min_cutoff_pairs=MIN_CUTOFF_PAIRS,
+                sufficient_cutoff_power=(n_pairs >= MIN_CUTOFF_PAIRS),
+                power=power_summary(
+                    n_pairs,
+                    k,
+                    spec["target"],
+                    anchor_elo,
+                    effective_anchor_elo=(eff_anchor if has_eff else None),
+                ),
+                void=False,
             )
+            if has_eff:
+                rep_entry["effective_anchor_elo"] = eff_anchor
+                rep_entry["nominal_target_score"] = target_score(spec["target"], anchor_elo)
+                rep_entry["nominal_sf_elo_interval"] = [
+                    sf_elo_from_score(lo, anchor_elo),
+                    sf_elo_from_score(hi, anchor_elo),
+                ]
+            reports.append(rep_entry)
         else:
             reports.append(
                 dict(
