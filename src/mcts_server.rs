@@ -2531,6 +2531,9 @@ fn search_gomoku15(line: &str, variant: GomokuVariant, iters: u32) -> String {
     } else {
         Gomoku15::new(variant)
     };
+    if state.is_terminal() || state.legal_move_count() == 0 {
+        return serde_json::json!({"move":null,"move_str":"none","terminal":true,"iters":0}).to_string();
+    }
     // Honor search_profile / controller_mode / penalty_mode / vl_mode overrides so the
     // server supports both QUARTZ production mode and baseline fallback without panicking.
     let overrides = parse_search_overrides(line);
@@ -9779,6 +9782,15 @@ mod tests {
     fn test_gomoku15() {
         let r = search_gomoku15(r#"{}"#, GomokuVariant::Standard, 30);
         assert!(r.contains("move"));
+        let mut b_win = vec![0i8; 225];
+        for c in 5..10 {
+            b_win[7 * 15 + c] = 1;
+        }
+        let req = serde_json::json!({"board": b_win, "player": -1, "iters": 8}).to_string();
+        let rt: serde_json::Value =
+            serde_json::from_str(&search_gomoku15(&req, GomokuVariant::Standard, 8)).unwrap();
+        assert_eq!(rt["terminal"], true, "terminal board must short-circuit: {rt}");
+        assert!(rt["move"].is_null(), "terminal board must return null move: {rt}");
     }
     #[test]
     fn test_tictactoe() {

@@ -596,7 +596,6 @@ fn runtime_for(size: usize, rule: BrainRule) -> Result<RuntimeKind, String> {
         (15, BrainRule::Caro) => Ok(RuntimeKind::Gomoku15(GomokuVariant::Caro)),
         (15, BrainRule::Omok) => Ok(RuntimeKind::Gomoku15(GomokuVariant::Omok)),
         (20, BrainRule::Freestyle) => Ok(RuntimeKind::Freestyle { size: 20 }),
-        (size, BrainRule::Freestyle) if size == 15 => Ok(RuntimeKind::Freestyle { size }),
         (20, _) => Err("board size 20 only supports freestyle".to_string()),
         _ => Err(format!(
             "unsupported Gomocup board size/rule combination: {size}"
@@ -807,5 +806,36 @@ mod tests {
         assert!(resp.contains("name="));
         assert!(resp.contains("version="));
         assert!(resp.contains("author="));
+    }
+
+    #[test]
+    fn test_gomocup_brain_start20_and_renju_omok_rules() {
+        let mut b20 = GomocupBrain::default();
+        assert_eq!(b20.handle_line("INFO rule 0"), HandleResult::NoResponse);
+        assert_eq!(response_of(&mut b20, "START 20"), "OK");
+        assert_eq!(response_of(&mut b20, "BEGIN"), "10,10");
+        assert_eq!(b20.handle_line("INFO timeout_turn 50"), HandleResult::NoResponse);
+        let reply = response_of(&mut b20, "TURN 9,9");
+        let parts: Vec<_> = reply.split(',').collect();
+        assert_eq!(parts.len(), 2);
+        let x: usize = parts[0].parse().unwrap();
+        let y: usize = parts[1].parse().unwrap();
+        assert!(x < 20 && y < 20);
+        assert_ne!((x, y), (10, 10));
+        assert_ne!((x, y), (9, 9));
+
+        // Renju & Omok double-three setup at (7,7): engine must never choose (7,7)
+        for rule_code in [4, 104] {
+            let mut brain = GomocupBrain::default();
+            assert_eq!(brain.handle_line(&format!("INFO rule {rule_code}")), HandleResult::NoResponse);
+            assert_eq!(brain.handle_line("INFO timeout_turn 50"), HandleResult::NoResponse);
+            assert_eq!(response_of(&mut brain, "START 15"), "OK");
+            assert_eq!(brain.handle_line("BOARD"), HandleResult::NoResponse);
+            for mv in ["6,7,1", "0,0,2", "8,7,1", "0,1,2", "7,6,1", "0,2,2", "7,8,1", "0,3,2"] {
+                assert_eq!(brain.handle_line(mv), HandleResult::NoResponse);
+            }
+            let r = response_of(&mut brain, "DONE");
+            assert_ne!(r, "7,7", "rule {rule_code} must never play forbidden 3-3 at 7,7");
+        }
     }
 }

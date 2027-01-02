@@ -244,9 +244,36 @@ class TreeMCTS:
         self.c_puct = cfg.get("c_puct", 2.0)
         self._win_len = cfg.get("win", 0)
         self._encoder = cfg.get("_encoder")
+        self._variant = str(
+            cfg.get("_name")
+            or cfg.get("game")
+            or getattr(self._encoder, "_variant", "")
+            or ""
+        )
         self._has_heuristic = (
             hasattr(self._encoder, "heuristic_prior") if self._encoder else False
         )
+
+    def _legal_indices(self, board, player, legal_mask=None):
+        n2 = min(self.board_size ** 2, self.n_actions)
+        empties = [
+            i
+            for i in range(n2)
+            if board[i] == 0 and (legal_mask is None or legal_mask[i] > 0.5)
+        ]
+        if player == 1 and self._variant in ("gomoku15_omok", "gomoku15_renju") and empties:
+            from quartz.game_adapters import GomokuGameAdapter
+
+            adapter = GomokuGameAdapter(
+                board_size=self.board_size,
+                win_len=self._win_len or 5,
+                variant=self._variant,
+            )
+            bs2 = self.board_size ** 2
+            adapter._board = [int(board[i]) for i in range(bs2)]
+            adapter._player = 1
+            return [i for i in empties if not adapter.is_forbidden(i)]
+        return empties
 
     def _gomoku_heuristic_prior(self, board, player):
         if self._encoder is not None:
@@ -272,6 +299,9 @@ class TreeMCTS:
         return runtime_support.encode_board(self.cfg, board, player)
 
     def _evaluate_leaf(self, board, player):
+        legal_idx = self._legal_indices(board, player)
+        if not legal_idx:
+            return np.zeros(self.n_actions, dtype=np.float32), 0.0
         if self.model is not None:
             torch_module = runtime_support.torch
             encode = self._encode(board, player)
@@ -283,33 +313,19 @@ class TreeMCTS:
                 )
                 logits, val = self.model(x)
                 logits_np = logits.squeeze(0).cpu().numpy().astype(np.float64, copy=False)
-                n2 = min(self.board_size**2, self.n_actions)
-                legal_idx = [i for i in range(n2) if board[i] == 0]
-                if legal_idx:
-                    legal_logits = logits_np[legal_idx]
-                    shifted = legal_logits - np.max(legal_logits)
-                    exp_l = np.exp(shifted)
-                    probs = np.zeros(self.n_actions, dtype=np.float32)
-                    probs[legal_idx] = (exp_l / np.sum(exp_l)).astype(np.float32)
-                else:
-                    probs = torch_module.softmax(logits, dim=-1).squeeze(0).cpu().numpy()
+                legal_logits = logits_np[legal_idx]
+                shifted = legal_logits - np.max(legal_logits)
+                exp_l = np.exp(shifted)
+                probs = np.zeros(self.n_actions, dtype=np.float32)
+                probs[legal_idx] = (exp_l / np.sum(exp_l)).astype(np.float32)
                 return probs, val.item()
-        probs = np.ones(self.n_actions, dtype=np.float32)
-        n2 = self.board_size**2
-        for i in range(min(n2, self.n_actions)):
-            if board[i] != 0:
-                probs[i] = 0
-        s = probs.sum()
-        if s > 0:
-            probs /= s
+        probs = np.zeros(self.n_actions, dtype=np.float32)
+        probs[legal_idx] = 1.0 / len(legal_idx)
         return probs, 0.0
 
     def search(self, board_enc, player, legal_mask, n_iters):
         board = runtime_support.decode_board(self.cfg, board_enc, player)
-        bs = self.board_size
-        legal_indices = [
-            i for i in range(min(self.n_actions, bs * bs)) if board[i] == 0
-        ]
+        legal_indices = self._legal_indices(board, player, legal_mask=legal_mask)
         if not legal_indices:
             return np.zeros(self.n_actions, dtype=np.float32)
 
@@ -415,8 +431,14 @@ class _SearchState:
             won = False
             if wl > 0:
                 r0, c0 = move // bs, move % bs
+                variant = self.cfg._variant
+                exact_req = variant in ("gomoku15_std", "gomoku15_caro") or (
+                    variant in ("gomoku15_omok", "gomoku15_renju") and cur_player == 1
+                )
                 for dr, dc in ((0, 1), (1, 0), (1, 1), (1, -1)):
                     cnt = 1
+                    fwd_blocked = False
+                    bwd_blocked = False
                     for sign in (1, -1):
                         nr, nc = r0 + sign * dr, c0 + sign * dc
                         while (
@@ -427,7 +449,23 @@ class _SearchState:
                             cnt += 1
                             nr += sign * dr
                             nc += sign * dc
-                    if cnt >= wl:
+                        blocked = (
+                            not (0 <= nr < bs and 0 <= nc < bs)
+                            or cur_board[nr * bs + nc] != 0
+                        )
+                        if sign == 1:
+                            fwd_blocked = blocked
+                        else:
+                            bwd_blocked = blocked
+                    if variant == "gomoku15_caro":
+                        if cnt == wl and not (fwd_blocked and bwd_blocked):
+                            won = True
+                            break
+                    elif exact_req:
+                        if cnt == wl:
+                            won = True
+                            break
+                    elif cnt >= wl:
                         won = True
                         break
                 if won:
@@ -440,6 +478,17 @@ class _SearchState:
                         last_move=last_move,
                         is_terminal=True,
                         terminal_value=-1.0,
+                    )
+                if variant == "gomoku15_renju" and int(np.count_nonzero(cur_board[: bs * bs])) >= 200:
+                    return _LeafInfo(
+                        node=node,
+                        ci=ci,
+                        path=path,
+                        board=cur_board,
+                        player=cur_player,
+                        last_move=last_move,
+                        is_terminal=True,
+                        terminal_value=0.0,
                     )
 
             cur_player = -cur_player
@@ -458,9 +507,7 @@ class _SearchState:
         )
 
     def expand_and_backup(self, leaf, priors, leaf_val):
-        bs = self._bs
-        na = self.cfg.n_actions
-        child_legal = [i for i in range(min(na, bs * bs)) if leaf.board[i] == 0]
+        child_legal = self.cfg._legal_indices(leaf.board, leaf.player)
         if child_legal:
             new_node = MCTSNode()
             new_node.expand(child_legal, priors)

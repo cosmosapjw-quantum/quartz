@@ -35,6 +35,176 @@ const N2: usize = N * N; // 225
 /// 4 directions: horizontal, vertical, diagonal-DR, diagonal-UR
 const DIRS: [(i32, i32); 4] = [(0, 1), (1, 0), (1, 1), (1, -1)];
 
+/// Total 1D lines on a 15x15 board: 15 rows + 15 cols + 29 diag-DR + 29 diag-UR.
+const NUM_LINES15: usize = 15 + 15 + 29 + 29; // 88
+const EMPTY_BITS_LAST_MASK: u64 = (1u64 << (N2 - 192)) - 1; // 33 cells in word 3
+
+#[derive(Clone, Copy)]
+struct LineCoord15 {
+    line_idx: u8,
+    bit: u8,
+    valid: u16,
+}
+
+const fn build_cell_geom15() -> [[LineCoord15; 4]; N2] {
+    let mut table = [[LineCoord15 {
+        line_idx: 0,
+        bit: 0,
+        valid: 0,
+    }; 4]; N2];
+    let mut r = 0usize;
+    while r < N {
+        let mut c = 0usize;
+        while c < N {
+            let pos = r * N + c;
+            // dir 0: horizontal (0, 1), line = r, bit = c
+            table[pos][0] = LineCoord15 {
+                line_idx: r as u8,
+                bit: c as u8,
+                valid: 0x7FFF,
+            };
+            // dir 1: vertical (1, 0), line = 15 + c, bit = r
+            table[pos][1] = LineCoord15 {
+                line_idx: (15 + c) as u8,
+                bit: r as u8,
+                valid: 0x7FFF,
+            };
+            // dir 2: diag-DR (1, 1), d = r + 14 - c, line = 30 + d, bit = c
+            let d = r + (N - 1) - c;
+            let mut valid_dr = 0u16;
+            let mut col = 0usize;
+            while col < N {
+                let row_i = col as isize + d as isize - (N as isize - 1);
+                if row_i >= 0 && row_i < N as isize {
+                    valid_dr |= 1u16 << col;
+                }
+                col += 1;
+            }
+            table[pos][2] = LineCoord15 {
+                line_idx: (30 + d) as u8,
+                bit: c as u8,
+                valid: valid_dr,
+            };
+            // dir 3: diag-UR (1, -1), d2 = r + c, line = 59 + d2, bit = r
+            let d2 = r + c;
+            let mut valid_ur = 0u16;
+            let mut row = 0usize;
+            while row < N {
+                let col_i = d2 as isize - row as isize;
+                if col_i >= 0 && col_i < N as isize {
+                    valid_ur |= 1u16 << row;
+                }
+                row += 1;
+            }
+            table[pos][3] = LineCoord15 {
+                line_idx: (59 + d2) as u8,
+                bit: r as u8,
+                valid: valid_ur,
+            };
+            c += 1;
+        }
+        r += 1;
+    }
+    table
+}
+
+const CELL_GEOM15: [[LineCoord15; 4]; N2] = build_cell_geom15();
+
+#[inline(always)]
+fn run_extents_u16(own: u16, k: u8) -> (u32, u32) {
+    let m32 = ((own | (1u16 << k)) as u32) << 1;
+    let inv = !m32;
+    let fwd = (inv >> (k as u32 + 2)).trailing_zeros();
+    let bwd = (inv << (31 - k as u32)).leading_zeros();
+    (bwd, fwd)
+}
+
+#[inline(always)]
+fn extract_window11(b_mask: u16, w_mask: u16, valid: u16, k: u8) -> (u32, u32) {
+    let b_with = (b_mask | (1u16 << k)) as u32;
+    let emp = valid & !(b_mask | w_mask | (1u16 << k));
+    let b11 = ((b_with << 5) >> k) & 0x7FF;
+    let e11 = (((emp as u32) << 5) >> k) & 0x7FF;
+    (b11, e11)
+}
+
+#[inline(always)]
+fn check_omok_open_three_bits(b11: u32, e11: u32) -> bool {
+    // Consecutive `_BBB_` (5-cell window [s..=s+4] containing bit 5, s in 2..=4)
+    for s in 2..=4u32 {
+        let e_req = 0b10001u32 << s;
+        if (e11 & e_req) == e_req
+            && (b11 & (0b1011101u32 << (s - 1))) == (0b0011100u32 << (s - 1))
+        {
+            return true;
+        }
+    }
+    // Gap `_BB_B_` (s in [1, 3, 4] so 5 in {s+1, s+2, s+4})
+    for s in [1u32, 3, 4] {
+        let e_req = 0b101001u32 << s;
+        if (e11 & e_req) == e_req
+            && (b11 & (0b10101101u32 << (s - 1))) == (0b00101100u32 << (s - 1))
+        {
+            return true;
+        }
+    }
+    // Gap `_B_BB_` (s in [1, 2, 4] so 5 in {s+1, s+3, s+4})
+    for s in [1u32, 2, 4] {
+        let e_req = 0b100101u32 << s;
+        if (e11 & e_req) == e_req
+            && (b11 & (0b10110101u32 << (s - 1))) == (0b00110100u32 << (s - 1))
+        {
+            return true;
+        }
+    }
+    false
+}
+
+#[inline(always)]
+fn renju_line_fours_bits(b11: u32, e11: u32) -> u32 {
+    let mut ep_mask = 0u32;
+    for s in 1..=5u32 {
+        if (b11 & ((1u32 << (s - 1)) | (1u32 << (s + 5)))) == 0 {
+            let w5 = (b11 >> s) & 0x1F;
+            if w5.count_ones() == 4 {
+                let miss = (!w5) & 0x1F;
+                if ((e11 >> s) & miss) != 0 {
+                    ep_mask |= miss << s;
+                }
+            }
+        }
+    }
+    let cnt = ep_mask.count_ones();
+    if cnt == 0 {
+        0
+    } else if cnt == 1 {
+        1
+    } else if cnt == 2 && (ep_mask >> ep_mask.trailing_zeros()) == 0b100001 {
+        1
+    } else {
+        2
+    }
+}
+
+#[inline(always)]
+fn renju_line_s4_promos_bits(b11: u32, e11: u32) -> u32 {
+    let mut qp_mask = 0u32;
+    for s in 2..=5u32 {
+        let ends = (1u32 << (s - 1)) | (1u32 << (s + 4));
+        let guards = (1u32 << (s - 2)) | (1u32 << (s + 5));
+        if (e11 & ends) == ends && (b11 & guards) == 0 {
+            let w4 = (b11 >> s) & 0xF;
+            if w4.count_ones() == 3 {
+                let miss = (!w4) & 0xF;
+                if ((e11 >> s) & miss) != 0 {
+                    qp_mask |= miss << s;
+                }
+            }
+        }
+    }
+    qp_mask
+}
+
 // ─────────────────────────────────────────────
 // § Zobrist 테이블
 // ─────────────────────────────────────────────
@@ -158,6 +328,11 @@ pub struct Gomoku15 {
     /// Bitmask: bit i set ⇔ cell i is within distance 4 (in any direction)
     /// of at least one black stone. Used to skip forbidden checks for far cells.
     near_black: [u64; 4], // ceil(225/64) = 4
+    /// Bitmask of empty squares (`1` = empty, `0` = occupied).
+    empty_bits: [u64; 4],
+    /// Incremental 15-bit occupancy masks along all 88 lines (rows, cols, diags).
+    lines_b: [u16; NUM_LINES15],
+    lines_w: [u16; NUM_LINES15],
     /// Recent move history for AlphaZero-style feature reconstruction.
     recent_moves: [u16; GOMOKU15_HISTORY_MOVES],
     recent_move_len: u8,
@@ -188,6 +363,9 @@ impl Gomoku15 {
             last_mv: 0xFFFF,
             rules: variant,
             near_black: [0u64; 4],
+            empty_bits: [u64::MAX, u64::MAX, u64::MAX, EMPTY_BITS_LAST_MASK],
+            lines_b: [0u16; NUM_LINES15],
+            lines_w: [0u16; NUM_LINES15],
             recent_moves: [0; GOMOKU15_HISTORY_MOVES],
             recent_move_len: 0,
         }
@@ -226,9 +404,19 @@ impl Gomoku15 {
 
         self.board[pos] = val;
         self.occupied[self.moves as usize] = mv;
-
+        self.empty_bits[pos >> 6] &= !(1u64 << (pos & 63));
+        let geom = &CELL_GEOM15[pos];
         if val == 1 {
-            self.nb_mark_around(pos);
+            for lc in geom {
+                self.lines_b[lc.line_idx as usize] |= 1u16 << lc.bit;
+            }
+            if matches!(self.rules, GomokuVariant::Omok | GomokuVariant::Renju) {
+                self.nb_mark_around(pos);
+            }
+        } else {
+            for lc in geom {
+                self.lines_w[lc.line_idx as usize] |= 1u16 << lc.bit;
+            }
         }
 
         {
@@ -311,12 +499,22 @@ impl Gomoku15 {
             if board[i] == 1 {
                 g.board[i] = 1;
                 g.occupied[move_count as usize] = i as u16;
+                g.empty_bits[i >> 6] &= !(1u64 << (i & 63));
+                for lc in &CELL_GEOM15[i] {
+                    g.lines_b[lc.line_idx as usize] |= 1u16 << lc.bit;
+                }
                 move_count += 1;
                 last = i as u16;
-                g.nb_mark_around(i);
+                if matches!(variant, GomokuVariant::Omok | GomokuVariant::Renju) {
+                    g.nb_mark_around(i);
+                }
             } else if board[i] == -1 || board[i] == 2 {
                 g.board[i] = 2;
                 g.occupied[move_count as usize] = i as u16;
+                g.empty_bits[i >> 6] &= !(1u64 << (i & 63));
+                for lc in &CELL_GEOM15[i] {
+                    g.lines_w[lc.line_idx as usize] |= 1u16 << lc.bit;
+                }
                 move_count += 1;
                 last = i as u16;
             }
@@ -422,140 +620,102 @@ impl Gomoku15 {
         }
     }
 
-    // ── Win detection ──
-
-    /// Count consecutive stones of `val` from (r,c) in direction (dr,dc), NOT including (r,c).
-    #[inline]
-    fn count_dir(&self, r: i32, c: i32, dr: i32, dc: i32, val: u8) -> i32 {
-        let mut cnt = 0;
-        let (mut nr, mut nc) = (r + dr, c + dc);
-        while Self::in_bounds(nr, nc) && self.board[Self::to_pos(nr, nc)] == val {
-            cnt += 1;
-            nr += dr;
-            nc += dc;
+    #[inline(always)]
+    fn for_each_empty(&self, mut f: impl FnMut(usize)) {
+        for (wi, &word) in self.empty_bits.iter().enumerate() {
+            let mut w = word;
+            let base = wi << 6;
+            while w != 0 {
+                let bit = w.trailing_zeros() as usize;
+                f(base + bit);
+                w &= w - 1;
+            }
         }
-        cnt
     }
 
-    /// Total line length through pos in direction dir (including pos)
-    fn line_len_at(&self, pos: usize, dir: usize, val: u8) -> i32 {
-        let r = Self::row(pos);
-        let c = Self::col(pos);
-        let (dr, dc) = DIRS[dir];
-        1 + self.count_dir(r, c, dr, dc, val) + self.count_dir(r, c, -dr, -dc, val)
+    // ── Win detection (O(1) bitboard kernels) ──
+
+    /// Check if stone at `pos` (with `val` = 1 or 2) forms a winning line.
+    #[inline]
+    fn check_win_with_val(&self, pos: usize, val: u8) -> bool {
+        let is_black = val == 1;
+        let own_lines = if is_black { &self.lines_b } else { &self.lines_w };
+        let geom = &CELL_GEOM15[pos];
+
+        match self.rules {
+            GomokuVariant::Freestyle => {
+                for lc in geom {
+                    let (bwd, fwd) = run_extents_u16(own_lines[lc.line_idx as usize], lc.bit);
+                    if 1 + bwd + fwd >= 5 {
+                        return true;
+                    }
+                }
+                false
+            }
+            GomokuVariant::Standard => {
+                for lc in geom {
+                    let (bwd, fwd) = run_extents_u16(own_lines[lc.line_idx as usize], lc.bit);
+                    if 1 + bwd + fwd == 5 {
+                        return true;
+                    }
+                }
+                false
+            }
+            GomokuVariant::Omok | GomokuVariant::Renju => {
+                if is_black {
+                    for lc in geom {
+                        let (bwd, fwd) = run_extents_u16(own_lines[lc.line_idx as usize], lc.bit);
+                        if 1 + bwd + fwd == 5 {
+                            return true;
+                        }
+                    }
+                } else {
+                    for lc in geom {
+                        let (bwd, fwd) = run_extents_u16(own_lines[lc.line_idx as usize], lc.bit);
+                        if 1 + bwd + fwd >= 5 {
+                            return true;
+                        }
+                    }
+                }
+                false
+            }
+            GomokuVariant::Caro => {
+                for lc in geom {
+                    let li = lc.line_idx as usize;
+                    let (bwd, fwd) = run_extents_u16(own_lines[li], lc.bit);
+                    if 1 + bwd + fwd == 5 {
+                        let emp = lc.valid & !(self.lines_b[li] | self.lines_w[li]);
+                        let k = lc.bit as u32;
+                        let before_open = k >= bwd + 1 && ((emp >> (k - bwd - 1)) & 1 != 0);
+                        let after_open = k + fwd + 1 < N as u32 && ((emp >> (k + fwd + 1)) & 1 != 0);
+                        if before_open || after_open {
+                            return true;
+                        }
+                    }
+                }
+                false
+            }
+        }
     }
 
     /// Check if stone at pos (already placed) creates a winning line.
+    #[inline]
     fn check_win_at(&self, pos: usize) -> bool {
         let val = self.board[pos];
         if val == 0 {
             return false;
         }
-        let is_black = val == 1;
-
-        for dir in 0..4 {
-            let len = self.line_len_at(pos, dir, val);
-            match self.rules {
-                GomokuVariant::Freestyle => {
-                    if len >= 5 {
-                        return true;
-                    }
-                }
-                GomokuVariant::Standard => {
-                    if len == 5 {
-                        return true;
-                    }
-                }
-                GomokuVariant::Omok | GomokuVariant::Renju => {
-                    if is_black {
-                        // Black wins with EXACTLY 5 (overline does NOT win)
-                        if len == 5 {
-                            return true;
-                        }
-                    } else {
-                        // White wins with 5 or more
-                        if len >= 5 {
-                            return true;
-                        }
-                    }
-                }
-                GomokuVariant::Caro => {
-                    if self.caro_line_wins(pos, dir, val, len) {
-                        return true;
-                    }
-                }
-            }
-        }
-        false
+        self.check_win_with_val(pos, val)
     }
 
     /// Hypothetical: would placing `val` at `pos` form a winning line?
     /// Does NOT require the stone to be placed on the board.
+    #[inline]
     fn would_win(&self, pos: usize, val: u8) -> bool {
         if pos >= N2 || self.board[pos] != 0 || self.is_terminal() {
             return false;
         }
-        let r = Self::row(pos);
-        let c = Self::col(pos);
-        let is_black = val == 1;
-
-        for dir in 0..4 {
-            let (dr, dc) = DIRS[dir];
-            let len = 1 + self.count_dir(r, c, dr, dc, val) + self.count_dir(r, c, -dr, -dc, val);
-            match self.rules {
-                GomokuVariant::Freestyle => {
-                    if len >= 5 {
-                        return true;
-                    }
-                }
-                GomokuVariant::Standard => {
-                    if len == 5 {
-                        return true;
-                    }
-                }
-                GomokuVariant::Omok | GomokuVariant::Renju => {
-                    if is_black {
-                        if len == 5 {
-                            return true;
-                        }
-                    } else {
-                        if len >= 5 {
-                            return true;
-                        }
-                    }
-                }
-                GomokuVariant::Caro => {
-                    if self.caro_line_wins(pos, dir, val, len) {
-                        return true;
-                    }
-                }
-            }
-        }
-        false
-    }
-
-    fn caro_line_wins(&self, pos: usize, dir: usize, val: u8, len: i32) -> bool {
-        if len != 5 {
-            return false;
-        }
-
-        let r = Self::row(pos);
-        let c = Self::col(pos);
-        let (dr, dc) = DIRS[dir];
-        let forward = self.count_dir(r, c, dr, dc, val);
-        let backward = self.count_dir(r, c, -dr, -dc, val);
-
-        let before_r = r - (backward + 1) * dr;
-        let before_c = c - (backward + 1) * dc;
-        let after_r = r + (forward + 1) * dr;
-        let after_c = c + (forward + 1) * dc;
-
-        let before_blocked = !Self::in_bounds(before_r, before_c)
-            || self.board[Self::to_pos(before_r, before_c)] != 0;
-        let after_blocked =
-            !Self::in_bounds(after_r, after_c) || self.board[Self::to_pos(after_r, after_c)] != 0;
-
-        !(before_blocked && after_blocked)
+        self.check_win_with_val(pos, val)
     }
 
     // ── Forbidden move detection ──
@@ -570,11 +730,12 @@ impl Gomoku15 {
 
     /// Compute whether placing BLACK at `pos` would be forbidden.
     ///
-    /// - `Renju`: Full-board RIF Rules 9.2 & 9.3 recursive solver (exact-5 win
-    ///   override, overline >=6, single/multi-line double-four, and recursive
-    ///   active open-three requiring a non-forbidden Straight-Four promotion).
+    /// - `Renju`: Full-board RIF Rules 9.2 & 9.3 recursive bitboard solver
+    ///   (exact-5 win override, overline >=6, single/multi-line double-four,
+    ///   and recursive active open-three requiring a non-forbidden Straight-Four promotion).
     /// - `Omok`: Full-board (no radius-4 clipping) overline + syntactic open-three
     ///   double-three check preserving Korean Omok `W _ B B B _ W` rules.
+    #[inline]
     fn compute_black_forbidden(&self, pos: usize) -> bool {
         match self.rules {
             GomokuVariant::Freestyle | GomokuVariant::Standard | GomokuVariant::Caro => {
@@ -590,15 +751,244 @@ impl Gomoku15 {
         }
 
         match self.rules {
-            GomokuVariant::Renju => {
-                let mut board = self.board;
-                Self::is_renju_forbidden_on_board(&mut board, pos, 0)
-            }
+            GomokuVariant::Renju => self.compute_renju_black_forbidden(pos),
             GomokuVariant::Omok => self.compute_omok_black_forbidden(pos),
             _ => false,
         }
     }
 
+    #[inline]
+    fn compute_renju_black_forbidden(&self, pos: usize) -> bool {
+        let geom = &CELL_GEOM15[pos];
+        let mut wins11 = [(0u32, 0u32); 4];
+        let mut has_overline = false;
+        for dir in 0..4 {
+            let lc = geom[dir];
+            let li = lc.line_idx as usize;
+            let (bwd, fwd) = run_extents_u16(self.lines_b[li], lc.bit);
+            let len = 1 + bwd + fwd;
+            if len == 5 {
+                return false;
+            }
+            if len >= 6 {
+                has_overline = true;
+            }
+            wins11[dir] = extract_window11(self.lines_b[li], self.lines_w[li], lc.valid, lc.bit);
+        }
+        if has_overline {
+            return true;
+        }
+
+        let mut has_four = [false; 4];
+        let mut total_fours = 0u32;
+        for dir in 0..4 {
+            let (b11, e11) = wins11[dir];
+            let df = renju_line_fours_bits(b11, e11);
+            if df > 0 {
+                has_four[dir] = true;
+                total_fours += df;
+                if total_fours >= 2 {
+                    return true;
+                }
+            }
+        }
+
+        // Pre-screen Straight-Four promotion candidates across all 4 directions
+        // before copying lines_b or entering recursion.
+        let mut qp_masks = [0u32; 4];
+        let mut remaining_cand = 0u32;
+        for dir in 0..4 {
+            if !has_four[dir] {
+                let (b11, e11) = wins11[dir];
+                let qm = renju_line_s4_promos_bits(b11, e11);
+                if qm != 0 {
+                    qp_masks[dir] = qm;
+                    remaining_cand += 1;
+                }
+            }
+        }
+        if remaining_cand < 2 {
+            return false;
+        }
+
+        let mut lb = self.lines_b;
+        for lc in geom {
+            lb[lc.line_idx as usize] |= 1u16 << lc.bit;
+        }
+        let r = Self::row(pos);
+        let c = Self::col(pos);
+        let mut active_threes = 0u32;
+        for dir in 0..4 {
+            let mut qm = qp_masks[dir];
+            if qm == 0 {
+                continue;
+            }
+            remaining_cand -= 1;
+            let (dr, dc) = DIRS[dir];
+            let mut dir_active = false;
+            while qm != 0 {
+                let bit = qm.trailing_zeros() as i32;
+                qm &= qm - 1;
+                let step = bit - 5;
+                let qr = r + step * dr;
+                let qc = c + step * dc;
+                let qp = Self::to_pos(qr, qc);
+                let qgeom = &CELL_GEOM15[qp];
+                let mut wins_five_other = false;
+                for odir in 0..4 {
+                    if odir == dir {
+                        continue;
+                    }
+                    let qlc = qgeom[odir];
+                    let (obwd, ofwd) = run_extents_u16(lb[qlc.line_idx as usize], qlc.bit);
+                    if 1 + obwd + ofwd == 5 {
+                        wins_five_other = true;
+                        break;
+                    }
+                }
+                if !wins_five_other && !Self::is_renju_forbidden_on_lines(&mut lb, &self.lines_w, qp, 1) {
+                    dir_active = true;
+                    break;
+                }
+            }
+            if dir_active {
+                active_threes += 1;
+                if active_threes >= 2 {
+                    return true;
+                }
+            }
+            if active_threes + remaining_cand < 2 {
+                return false;
+            }
+        }
+        false
+    }
+
+    fn is_renju_forbidden_on_lines(
+        lb: &mut [u16; NUM_LINES15],
+        lw: &[u16; NUM_LINES15],
+        pos: usize,
+        depth: u8,
+    ) -> bool {
+        if depth as usize >= N2 || pos >= N2 {
+            return false;
+        }
+        let geom = &CELL_GEOM15[pos];
+        if (lb[geom[0].line_idx as usize] | lw[geom[0].line_idx as usize]) & (1u16 << geom[0].bit) != 0 {
+            return false;
+        }
+
+        // Set `pos` in all 4 Black line bitmasks; clear on single exit.
+        for lc in geom {
+            lb[lc.line_idx as usize] |= 1u16 << lc.bit;
+        }
+
+        let result = (|| {
+            let mut wins11 = [(0u32, 0u32); 4];
+            let mut has_overline = false;
+            for dir in 0..4 {
+                let lc = geom[dir];
+                let li = lc.line_idx as usize;
+                let (bwd, fwd) = run_extents_u16(lb[li], lc.bit);
+                let len = 1 + bwd + fwd;
+                if len == 5 {
+                    return false;
+                }
+                if len >= 6 {
+                    has_overline = true;
+                }
+                wins11[dir] = extract_window11(lb[li], lw[li], lc.valid, lc.bit);
+            }
+            if has_overline {
+                return true;
+            }
+
+            let mut has_four = [false; 4];
+            let mut total_fours = 0u32;
+            for dir in 0..4 {
+                let (b11, e11) = wins11[dir];
+                let df = renju_line_fours_bits(b11, e11);
+                if df > 0 {
+                    has_four[dir] = true;
+                    total_fours += df;
+                    if total_fours >= 2 {
+                        return true;
+                    }
+                }
+            }
+
+            let mut qp_masks = [0u32; 4];
+            let mut remaining_cand = 0u32;
+            for dir in 0..4 {
+                if !has_four[dir] {
+                    let (b11, e11) = wins11[dir];
+                    let qm = renju_line_s4_promos_bits(b11, e11);
+                    if qm != 0 {
+                        qp_masks[dir] = qm;
+                        remaining_cand += 1;
+                    }
+                }
+            }
+            if remaining_cand < 2 {
+                return false;
+            }
+
+            let r = Self::row(pos);
+            let c = Self::col(pos);
+            let mut active_threes = 0u32;
+            for dir in 0..4 {
+                let mut qm = qp_masks[dir];
+                if qm == 0 {
+                    continue;
+                }
+                remaining_cand -= 1;
+                let (dr, dc) = DIRS[dir];
+                let mut dir_active = false;
+                while qm != 0 {
+                    let bit = qm.trailing_zeros() as i32;
+                    qm &= qm - 1;
+                    let step = bit - 5;
+                    let qr = r + step * dr;
+                    let qc = c + step * dc;
+                    let qp = Self::to_pos(qr, qc);
+                    let qgeom = &CELL_GEOM15[qp];
+                    let mut wins_five_other = false;
+                    for odir in 0..4 {
+                        if odir == dir {
+                            continue;
+                        }
+                        let qlc = qgeom[odir];
+                        let (obwd, ofwd) = run_extents_u16(lb[qlc.line_idx as usize], qlc.bit);
+                        if 1 + obwd + ofwd == 5 {
+                            wins_five_other = true;
+                            break;
+                        }
+                    }
+                    if !wins_five_other && !Self::is_renju_forbidden_on_lines(lb, lw, qp, depth + 1) {
+                        dir_active = true;
+                        break;
+                    }
+                }
+                if dir_active {
+                    active_threes += 1;
+                    if active_threes >= 2 {
+                        return true;
+                    }
+                }
+                if active_threes + remaining_cand < 2 {
+                    return false;
+                }
+            }
+            false
+        })();
+
+        for lc in geom {
+            lb[lc.line_idx as usize] &= !(1u16 << lc.bit);
+        }
+        result
+    }
+
+    #[cfg(test)]
     #[inline]
     fn cell_at_board(board: &[u8; N2], r: i32, c: i32) -> u8 {
         if Self::in_bounds(r, c) {
@@ -610,6 +1000,7 @@ impl Gomoku15 {
 
     /// Measure contiguous Black (`1`) run length through `(r, c)` along `(dr, dc)`.
     /// Returns `(bwd, fwd)` counts excluding `(r, c)` itself; total length is `1 + bwd + fwd`.
+    #[cfg(test)]
     #[inline]
     fn black_run_extents(board: &[u8; N2], r: i32, c: i32, dr: i32, dc: i32) -> (i32, i32) {
         let mut fwd = 0i32;
@@ -631,10 +1022,11 @@ impl Gomoku15 {
         (bwd, fwd)
     }
 
-    /// Full-board RIF Rules 9.2 & 9.3 recursive Renju forbidden-point check.
+    /// Reference array-based RIF Rules 9.2 & 9.3 recursive Renju forbidden-point check.
     /// Precondition: `board[pos] == 0`. Always restores `board[pos] = 0` on return.
+    #[cfg(test)]
     fn is_renju_forbidden_on_board(board: &mut [u8; N2], pos: usize, depth: u8) -> bool {
-        if depth > 8 || pos >= N2 || board[pos] != 0 {
+        if depth as usize >= N2 || pos >= N2 || board[pos] != 0 {
             return false;
         }
         let r = Self::row(pos);
@@ -716,11 +1108,6 @@ impl Gomoku15 {
         }
 
         // 4. Recursive double-open-three (RIF Rule 9.3):
-        //    A direction forms an active three iff it does not already contain a four
-        //    and there exists an empty promotion square `q` along the line that:
-        //      (a) creates a true Straight Four containing `pos` (two distinct exact-5
-        //          completions on both ends without overline), AND
-        //      (b) is NOT itself a Renju forbidden point for Black on `board`.
         let mut active_threes = 0u32;
         for dir in 0..4 {
             if has_four[dir] {
@@ -788,63 +1175,33 @@ impl Gomoku15 {
     }
 
     /// Korean Omok Black forbidden check (exact-5 override, overline >=6,
-    /// double-three with 11-cell window `-5..=+5` so outer overline guards are never clipped).
+    /// double-three with unclipped 11-cell window `-5..=+5`).
+    #[inline]
     fn compute_omok_black_forbidden(&self, pos: usize) -> bool {
-        let r = Self::row(pos);
-        let c = Self::col(pos);
-
-        // Read 4 x 11-cell arrays: v[dir][0..=10], pos at index 5 (hypothetical black), OOB=3.
-        let mut v = [[3u8; 11]; 4];
+        let geom = &CELL_GEOM15[pos];
+        let mut has_overline = false;
+        let mut wins11 = [(0u32, 0u32); 4];
         for dir in 0..4 {
-            let (dr, dc) = DIRS[dir];
-            for i in 0..11usize {
-                let off = i as i32 - 5;
-                let nr = r + off * dr;
-                let nc = c + off * dc;
-                if Self::in_bounds(nr, nc) {
-                    let p = Self::to_pos(nr, nc);
-                    v[dir][i] = if p == pos { 1 } else { self.board[p] };
-                }
-            }
-        }
-
-        let mut line_len = [1i32; 4];
-        for dir in 0..4 {
-            let mut fwd = 0i32;
-            for i in 6..11 {
-                if v[dir][i] == 1 {
-                    fwd += 1;
-                } else {
-                    break;
-                }
-            }
-            let mut bwd = 0i32;
-            for i in (0..5).rev() {
-                if v[dir][i] == 1 {
-                    bwd += 1;
-                } else {
-                    break;
-                }
-            }
-            line_len[dir] = 1 + fwd + bwd;
-        }
-
-        // Exact 5 overrides forbidden.
-        for &len in &line_len {
+            let lc = geom[dir];
+            let li = lc.line_idx as usize;
+            let (bwd, fwd) = run_extents_u16(self.lines_b[li], lc.bit);
+            let len = 1 + bwd + fwd;
             if len == 5 {
                 return false;
             }
-        }
-        // Overline (>= 6) forbidden.
-        for &len in &line_len {
             if len >= 6 {
-                return true;
+                has_overline = true;
             }
+            wins11[dir] = extract_window11(self.lines_b[li], self.lines_w[li], lc.valid, lc.bit);
+        }
+        if has_overline {
+            return true;
         }
 
         let mut three_count = 0u32;
         for dir in 0..4 {
-            if Self::check_omok_open_three(&v[dir]) {
+            let (b11, e11) = wins11[dir];
+            if check_omok_open_three_bits(b11, e11) {
                 three_count += 1;
                 if three_count >= 2 {
                     return true;
@@ -854,8 +1211,8 @@ impl Gomoku15 {
         false
     }
 
-    /// Omok 활삼 check on 11-cell array (pos at index 5, covering off = -5..=+5).
-    /// Patterns: _BBB_ (5-cell) or _BB_B_ / _B_BB_ (6-cell), with unclipped outer overline guards.
+    /// Reference Omok 활삼 check on 11-cell array (pos at index 5, covering off = -5..=+5).
+    #[cfg(test)]
     #[inline]
     fn check_omok_open_three(v: &[u8; 11]) -> bool {
         // Consecutive: _BBB_ → v[s]=0, v[s+1..=s+3]=1, v[s+4]=0, containing index 5
@@ -946,7 +1303,13 @@ impl GameState for Gomoku15 {
             return None;
         }
         let other = Self::side_to_val(-self.side);
-        Some((0..N2).filter(|&i| self.would_win(i, other)).map(|i| i as u16).collect())
+        let mut wins = Vec::new();
+        self.for_each_empty(|i| {
+            if self.check_win_with_val(i, other) {
+                wins.push(i as u16);
+            }
+        });
+        Some(wins)
     }
 
     fn fast_legal_membership(&self, mv: u16) -> Option<bool> {
@@ -963,17 +1326,15 @@ impl GameState for Gomoku15 {
         let mut moves = Vec::with_capacity(N2 - self.moves as usize);
 
         if need_filter {
-            for (i, &v) in self.board.iter().enumerate() {
-                if v == 0 && self.filtered_black_move_is_legal(i) {
+            self.for_each_empty(|i| {
+                if self.filtered_black_move_is_legal(i) {
                     moves.push(i as u16);
                 }
-            }
+            });
         } else {
-            for (i, &v) in self.board.iter().enumerate() {
-                if v == 0 {
-                    moves.push(i as u16);
-                }
-            }
+            self.for_each_empty(|i| {
+                moves.push(i as u16);
+            });
         }
         moves
     }
@@ -985,22 +1346,30 @@ impl GameState for Gomoku15 {
                 value,
             };
         }
-        let count = self.legal_move_count();
-        let prior = if count > 0 { 1.0 / count as f32 } else { 0.0 };
         let need_filter = self.needs_forbidden_filter();
-        let mut policy = Vec::with_capacity(count);
+        let n_empty = N2 - self.moves as usize;
+        let mut policy = Vec::with_capacity(n_empty);
         if need_filter {
-            for (i, &v) in self.board.iter().enumerate() {
-                if v == 0 && self.filtered_black_move_is_legal(i) {
-                    policy.push((i as u16, prior));
+            self.for_each_empty(|i| {
+                if self.filtered_black_move_is_legal(i) {
+                    policy.push((i as u16, 0.0));
+                }
+            });
+            if !policy.is_empty() {
+                let prior = 1.0 / policy.len() as f32;
+                for entry in &mut policy {
+                    entry.1 = prior;
                 }
             }
         } else {
-            for (i, &v) in self.board.iter().enumerate() {
-                if v == 0 {
-                    policy.push((i as u16, prior));
-                }
-            }
+            let prior = if n_empty > 0 {
+                1.0 / n_empty as f32
+            } else {
+                0.0
+            };
+            self.for_each_empty(|i| {
+                policy.push((i as u16, prior));
+            });
         }
         EvalResult { policy, value }
     }
@@ -1031,6 +1400,17 @@ impl GameState for Gomoku15 {
         self.moves = self.moves.saturating_sub(1);
         self.board[pos] = 0;
         self.occupied[self.moves as usize] = 0;
+        self.empty_bits[pos >> 6] |= 1u64 << (pos & 63);
+        let geom = &CELL_GEOM15[pos];
+        if moved_side > 0 {
+            for lc in geom {
+                self.lines_b[lc.line_idx as usize] &= !(1u16 << lc.bit);
+            }
+        } else {
+            for lc in geom {
+                self.lines_w[lc.line_idx as usize] &= !(1u16 << lc.bit);
+            }
+        }
         self.winner = undo.prev_winner;
         self.last_mv = undo.prev_last_mv;
         self.recent_move_len = undo.prev_recent_move_len;
@@ -1172,7 +1552,7 @@ impl GameState for Gomoku15 {
         self.would_win(mv as usize, val)
     }
 
-    /// [OPT] Random legal move without Vec allocation
+    /// [OPT] Random legal move without Vec allocation, preserving exact ascending-order indexing.
     fn random_legal_move(&self, rand_idx: usize) -> Option<u16> {
         if self.is_terminal() {
             return None;
@@ -1185,41 +1565,35 @@ impl GameState for Gomoku15 {
         }
 
         if !need_filter {
-            // Standard or white's turn: just pick nth empty cell
-            let target = rand_idx % n_empty;
-            let mut count = 0usize;
-            for (i, &v) in self.board.iter().enumerate() {
-                if v == 0 {
-                    if count == target {
-                        return Some(i as u16);
+            let mut target = rand_idx % n_empty;
+            for (wi, &word) in self.empty_bits.iter().enumerate() {
+                let cnt = word.count_ones() as usize;
+                if target < cnt {
+                    let mut w = word;
+                    for _ in 0..target {
+                        w &= w - 1;
                     }
-                    count += 1;
+                    return Some(((wi << 6) + w.trailing_zeros() as usize) as u16);
                 }
+                target -= cnt;
             }
+            None
         } else {
-            // Omok/Renju black: need forbidden check. Two-pass:
-            // First count legal, then pick.
-            let legal_count = self
-                .board
-                .iter()
-                .enumerate()
-                .filter(|(i, &v)| v == 0 && self.filtered_black_move_is_legal(*i))
-                .count();
-            if legal_count == 0 {
-                return None;
-            }
-            let target = rand_idx % legal_count;
-            let mut count = 0usize;
-            for (i, &v) in self.board.iter().enumerate() {
-                if v == 0 && self.filtered_black_move_is_legal(i) {
-                    if count == target {
-                        return Some(i as u16);
-                    }
-                    count += 1;
+            // Single pass into stack array cuts forbidden checks in half.
+            let mut leg = [0u16; N2];
+            let mut n = 0usize;
+            self.for_each_empty(|i| {
+                if self.filtered_black_move_is_legal(i) {
+                    leg[n] = i as u16;
+                    n += 1;
                 }
+            });
+            if n == 0 {
+                None
+            } else {
+                Some(leg[rand_idx % n])
             }
         }
-        None
     }
 
     fn legal_move_count(&self) -> usize {
@@ -1232,11 +1606,11 @@ impl GameState for Gomoku15 {
             N2 - self.moves as usize
         } else {
             let mut count = 0usize;
-            for (i, &v) in self.board.iter().enumerate() {
-                if v == 0 && self.filtered_black_move_is_legal(i) {
+            self.for_each_empty(|i| {
+                if self.filtered_black_move_is_legal(i) {
                     count += 1;
                 }
-            }
+            });
             count
         }
     }
@@ -3106,6 +3480,453 @@ mod tests {
         eprintln!(
                 "[bench] {label}: clone={clone_ms:.2}ms apply={apply_ms:.2}ms encode={encode_ms:.2}ms encode_reuse={encode_reuse_ms:.2}ms loops={loops}"
             );
+    }
+
+    #[test]
+    fn test_exhaustive_59049_1d_patterns_omok_and_renju() {
+        fn ref_renju_fours(v: &[u8; 11]) -> u32 {
+            let mut tmp = *v;
+            let mut five_steps = [0i32; 4];
+            let mut five_count = 0usize;
+            for step in -4..=4i32 {
+                if step == 0 {
+                    continue;
+                }
+                let idx = (5 + step) as usize;
+                if tmp[idx] != 0 {
+                    continue;
+                }
+                tmp[idx] = 1;
+                let mut fwd = 0i32;
+                let mut j = 6;
+                while j < 11 && tmp[j] == 1 {
+                    fwd += 1;
+                    j += 1;
+                }
+                let mut bwd = 0i32;
+                let mut j = 4isize;
+                while j >= 0 && tmp[j as usize] == 1 {
+                    bwd += 1;
+                    j -= 1;
+                }
+                tmp[idx] = 0;
+                if 1 + bwd + fwd == 5 && five_count < five_steps.len() {
+                    five_steps[five_count] = step;
+                    five_count += 1;
+                }
+            }
+            if five_count == 0 {
+                0
+            } else if five_count == 1 {
+                1
+            } else if five_count == 2 && (five_steps[1] - five_steps[0]).abs() == 5 {
+                1
+            } else {
+                2
+            }
+        }
+
+        fn ref_renju_s4_promos(v: &[u8; 11]) -> u32 {
+            let mut tmp = *v;
+            let mut mask = 0u32;
+            for step in -4..=4i32 {
+                if step == 0 {
+                    continue;
+                }
+                let idx = (5 + step) as usize;
+                if tmp[idx] != 0 {
+                    continue;
+                }
+                tmp[idx] = 1;
+                let mut fwd = 0i32;
+                let mut j = 6;
+                while j < 11 && tmp[j] == 1 {
+                    fwd += 1;
+                    j += 1;
+                }
+                let mut bwd = 0i32;
+                let mut j = 4isize;
+                while j >= 0 && tmp[j as usize] == 1 {
+                    bwd += 1;
+                    j -= 1;
+                }
+                let ok = if 1 + bwd + fwd == 4 && step >= -bwd && step <= fwd {
+                    let l1 = tmp[(5 - (bwd + 1)) as usize];
+                    let l2 = tmp[(5 - (bwd + 2)) as usize];
+                    let r1 = tmp[(5 + (fwd + 1)) as usize];
+                    let r2 = tmp[(5 + (fwd + 2)) as usize];
+                    l1 == 0 && l2 != 1 && r1 == 0 && r2 != 1
+                } else {
+                    false
+                };
+                tmp[idx] = 0;
+                if ok {
+                    mask |= 1u32 << idx;
+                }
+            }
+            mask
+        }
+
+        let mut total = 0usize;
+        for code in 0..59_049u32 {
+            let mut x = code;
+            let mut v = [0u8; 11];
+            let mut b11 = 0u32;
+            let mut e11 = 0u32;
+            for i in 0..11usize {
+                if i == 5 {
+                    v[i] = 1;
+                    b11 |= 1u32 << 5;
+                    continue;
+                }
+                let cell = (x % 3) as u8;
+                x /= 3;
+                v[i] = cell;
+                if cell == 1 {
+                    b11 |= 1u32 << i;
+                } else if cell == 0 {
+                    e11 |= 1u32 << i;
+                }
+            }
+            // Test run_extents_u16 centered at bit 5 (k = 5)
+            let mut ref_fwd = 0u32;
+            for i in 6..11 {
+                if v[i] == 1 {
+                    ref_fwd += 1;
+                } else {
+                    break;
+                }
+            }
+            let mut ref_bwd = 0u32;
+            for i in (0..5).rev() {
+                if v[i] == 1 {
+                    ref_bwd += 1;
+                } else {
+                    break;
+                }
+            }
+            assert_eq!(
+                run_extents_u16(b11 as u16, 5),
+                (ref_bwd, ref_fwd),
+                "run_extents_u16 mismatch on v={v:?}"
+            );
+            assert_eq!(
+                check_omok_open_three_bits(b11, e11),
+                Gomoku15::check_omok_open_three(&v),
+                "Omok open-three mismatch on v={v:?}"
+            );
+            // Steps 3 (fours) and 4 (Straight-Four promotion) are only invoked
+            // when the contiguous run through pos has length <= 4 (5 wins, >=6 overline).
+            if 1 + ref_bwd + ref_fwd <= 4 {
+                assert_eq!(
+                    renju_line_fours_bits(b11, e11),
+                    ref_renju_fours(&v),
+                    "Renju fours mismatch on v={v:?}"
+                );
+                assert_eq!(
+                    renju_line_s4_promos_bits(b11, e11),
+                    ref_renju_s4_promos(&v),
+                    "Renju S4 promo mask mismatch on v={v:?}"
+                );
+            }
+            total += 1;
+        }
+        assert_eq!(total, 59_049);
+    }
+
+    #[test]
+    fn test_renju_bitboard_vs_reference_dense_and_multi_promo_and_undo() {
+        let mut rng = StdRng::seed_from_u64(0x5EED_1515_BEEF_9393);
+
+        // 1. Multi-promotion open three: `_ _ B(7,6) [7,7] B(7,8) _ _`
+        //    q1=(7,5) is forbidden 4-4 (vertical 4 + diag-DR 4), q2=(7,9) is legal -> ACTIVE three!
+        let mut mp = vec![0i8; N2];
+        mp[7 * N + 6] = 1;
+        mp[7 * N + 8] = 1;
+        mp[6 * N + 7] = 1; // vertical genuine open three through (7,7)
+        mp[8 * N + 7] = 1;
+        // Make q1=(7,5) a 4-4 forbidden move (vertical 4 + diag 4) without touching (7,9)
+        for r in [4usize, 5, 6] {
+            mp[r * N + 5] = 1;
+        }
+        for (r, c) in [(4usize, 2usize), (5, 3), (6, 4)] {
+            mp[r * N + c] = 1;
+        }
+        let s_mp = Gomoku15::from_board(&mp, 1, GomokuVariant::Renju);
+        let mut mp_with_77 = mp.clone();
+        mp_with_77[7 * N + 7] = 1;
+        let s_mp77 = Gomoku15::from_board(&mp_with_77, 1, GomokuVariant::Renju);
+        assert!(
+            s_mp77.is_forbidden(7 * N + 5),
+            "sanity: q1=(7,5) must be 4-4 forbidden after placing (7,7)"
+        );
+        assert!(
+            !s_mp77.is_forbidden(7 * N + 9),
+            "sanity: q2=(7,9) must be legal after placing (7,7)"
+        );
+        assert!(
+            s_mp.is_forbidden(7 * N + 7),
+            "multi-promo open three where q1=(7,5) is forbidden 4-4 but q2=(7,9) is legal must stay ACTIVE (3-3 forbidden)"
+        );
+        let mut b_mp = s_mp.board;
+        assert_eq!(
+            s_mp.is_forbidden(7 * N + 7),
+            Gomoku15::is_renju_forbidden_on_board(&mut b_mp, 7 * N + 7, 0)
+        );
+
+        // 2. 4-3-3 is forbidden in Renju (one Straight Four + two active threes).
+        let mut b433 = vec![0i8; N2];
+        for (r, c) in [(7, 4), (7, 5), (7, 6), (6, 7), (8, 7), (6, 6), (8, 8)] {
+            b433[r * N + c] = 1;
+        }
+        let s_433 = Gomoku15::from_board(&b433, 1, GomokuVariant::Renju);
+        assert!(s_433.is_forbidden(7 * N + 7), "4-3-3 must be forbidden in Renju");
+
+        // 2b. Exact-5 in dir=1 (vertical) MUST override overline-6 in dir=0 (horizontal) (RIF 9.2).
+        for variant in [GomokuVariant::Renju, GomokuVariant::Omok] {
+            let mut b56 = vec![0i8; N2];
+            for c in [4usize, 5, 6, 8, 9] {
+                b56[7 * N + c] = 1; // horizontal overline-6 through (7,7)
+            }
+            for r in [3usize, 4, 5, 6] {
+                b56[r * N + 7] = 1; // vertical exact-5 through (7,7)
+            }
+            let s56 = Gomoku15::from_board(&b56, 1, variant);
+            assert!(
+                !s56.is_forbidden(7 * N + 7),
+                "RIF 9.2: vertical exact-5 must override horizontal overline-6 under {variant:?}"
+            );
+            let w56 = s56.apply_move(a(7, 7));
+            assert!(w56.is_terminal() && w56.winner == 1);
+        }
+
+        // 3. 500 dense random boards comparing bitboard Renju solver vs array reference
+        //    AND verifying Omok, Freestyle, Standard, Caro win/legality parity.
+        let center7: Vec<usize> = (4..11).flat_map(|r| (4..11).map(move |c| r * N + c)).collect();
+        let center9: Vec<usize> = (3..12).flat_map(|r| (3..12).map(move |c| r * N + c)).collect();
+        let corner7: Vec<usize> = (0..7).flat_map(|r| (0..7).map(move |c| r * N + c)).collect();
+        for bi in 0..500usize {
+            let pool = match bi % 3 {
+                0 => &center7,
+                1 => &center9,
+                _ => &corner7,
+            };
+            let mut board = vec![0i8; N2];
+            let nb = rng.gen_range(8..=20);
+            let nw = rng.gen_range(3..=12);
+            let mut used = [false; N2];
+            let mut placed_b = 0;
+            while placed_b < nb {
+                let p = pool[rng.gen_range(0..pool.len())];
+                if !used[p] {
+                    used[p] = true;
+                    board[p] = 1;
+                    placed_b += 1;
+                }
+            }
+            let mut placed_w = 0;
+            while placed_w < nw {
+                let p = pool[rng.gen_range(0..pool.len())];
+                if !used[p] {
+                    used[p] = true;
+                    board[p] = -1;
+                    placed_w += 1;
+                }
+            }
+            let s_r = Gomoku15::from_board(&board, 1, GomokuVariant::Renju);
+            if s_r.is_terminal() {
+                continue;
+            }
+            let mut ref_board = s_r.board;
+            for pos in 0..N2 {
+                if s_r.board[pos] == 0 {
+                    assert_eq!(
+                        s_r.compute_renju_black_forbidden(pos),
+                        Gomoku15::is_renju_forbidden_on_board(&mut ref_board, pos, 0),
+                        "Renju bitboard vs reference mismatch on board {bi} pos {pos}"
+                    );
+                }
+            }
+            // random_legal_move ascending-order parity
+            let legal = s_r.legal_moves();
+            assert_eq!(legal.len(), s_r.legal_move_count());
+            if !legal.is_empty() {
+                for k in [0usize, 1, 7, 19, 123, 9999] {
+                    assert_eq!(s_r.random_legal_move(k), Some(legal[k % legal.len()]));
+                }
+            }
+        }
+
+        // 4. apply_move_in_place / undo_move exact bitboard restoration across all 5 variants.
+        for variant in [
+            GomokuVariant::Freestyle,
+            GomokuVariant::Standard,
+            GomokuVariant::Omok,
+            GomokuVariant::Renju,
+            GomokuVariant::Caro,
+        ] {
+            let mut s = Gomoku15::new(variant);
+            let mut undos = Vec::new();
+            let mut snaps = Vec::new();
+            for ply in 0..24 {
+                if s.is_terminal() {
+                    break;
+                }
+                let legal = s.legal_moves();
+                if legal.is_empty() {
+                    break;
+                }
+                let mv = legal[(ply * 37 + 112) % legal.len()];
+                snaps.push((
+                    s.board,
+                    s.empty_bits,
+                    s.lines_b,
+                    s.lines_w,
+                    s.near_black,
+                    s.hash,
+                    s.winner,
+                    s.moves,
+                    s.side,
+                ));
+                let pure = s.apply_move(mv);
+                let u = s.apply_move_in_place(mv);
+                assert_eq!(s.board, pure.board);
+                assert_eq!(s.empty_bits, pure.empty_bits);
+                assert_eq!(s.lines_b, pure.lines_b);
+                assert_eq!(s.lines_w, pure.lines_w);
+                assert_eq!(s.hash, pure.hash);
+                assert_eq!(s.winner, pure.winner);
+                undos.push(u);
+            }
+            while let Some(u) = undos.pop() {
+                s.undo_move(u);
+                let snap = snaps.pop().unwrap();
+                assert_eq!(s.board, snap.0);
+                assert_eq!(s.empty_bits, snap.1);
+                assert_eq!(s.lines_b, snap.2);
+                assert_eq!(s.lines_w, snap.3);
+                assert_eq!(s.near_black, snap.4);
+                assert_eq!(s.hash, snap.5);
+                assert_eq!(s.winner, snap.6);
+                assert_eq!(s.moves, snap.7);
+                assert_eq!(s.side, snap.8);
+            }
+        }
+    }
+
+    #[test]
+    fn test_d4_8fold_symmetry_invariance_all_5_variants() {
+        fn d4_pos(pos: usize, sym: u8) -> usize {
+            let r = pos / N;
+            let c = pos % N;
+            let last = N - 1;
+            let (tr, tc) = match sym & 7 {
+                0 => (r, c),
+                1 => (c, last - r),
+                2 => (last - r, last - c),
+                3 => (last - c, r),
+                4 => (r, last - c),
+                5 => (c, r),
+                6 => (last - r, c),
+                _ => (last - c, last - r),
+            };
+            tr * N + tc
+        }
+
+        let mut rng = StdRng::seed_from_u64(0xD4_5144_2027_0102);
+        let center: Vec<usize> = (3..12).flat_map(|r| (3..12).map(move |c| r * N + c)).collect();
+        for variant in [
+            GomokuVariant::Freestyle,
+            GomokuVariant::Standard,
+            GomokuVariant::Omok,
+            GomokuVariant::Renju,
+            GomokuVariant::Caro,
+        ] {
+            for _ in 0..8 {
+                let mut board = vec![0i8; N2];
+                for _ in 0..24 {
+                    let p = center[rng.gen_range(0..center.len())];
+                    if board[p] == 0 {
+                        board[p] = if rng.gen_bool(0.6) { 1 } else { -1 };
+                    }
+                }
+                let base = Gomoku15::from_board(&board, 1, variant);
+                let mut base_legal = base.legal_moves();
+                base_legal.sort_unstable();
+                let base_planes = base.encode_planes();
+                for sym in 1..8u8 {
+                    let mut tb = vec![0i8; N2];
+                    for p in 0..N2 {
+                        tb[d4_pos(p, sym)] = board[p];
+                    }
+                    let ts = Gomoku15::from_board(&tb, 1, variant);
+                    assert_eq!(base.is_terminal(), ts.is_terminal());
+                    assert_eq!(base.outcome(), ts.outcome());
+                    let mut mapped: Vec<u16> =
+                        base_legal.iter().map(|&m| d4_pos(m as usize, sym) as u16).collect();
+                    mapped.sort_unstable();
+                    let mut got = ts.legal_moves();
+                    got.sort_unstable();
+                    assert_eq!(mapped, got, "D4 legal_moves mismatch variant={variant:?} sym={sym}");
+                    let tplanes = ts.encode_planes();
+                    for ch in 0..(GOMOKU15_HISTORY_LEN * 2 + 1) {
+                        for p in 0..N2 {
+                            assert_eq!(
+                                base_planes[ch * N2 + p],
+                                tplanes[ch * N2 + d4_pos(p, sym)],
+                                "D4 plane mismatch variant={variant:?} sym={sym} ch={ch} p={p}"
+                            );
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    #[ignore]
+    fn bench_gomoku15_omok_hotpaths() {
+        bench_gomoku15_state(Gomoku15::omok(), "gomoku15-omok");
+    }
+
+    #[test]
+    #[ignore]
+    fn bench_gomoku15_dense_forbidden() {
+        let mut rng = StdRng::seed_from_u64(0xBADC_0DE1_5150_2027);
+        let pool: Vec<usize> = (3..12).flat_map(|r| (3..12).map(move |c| r * N + c)).collect();
+        let mut renju_states = Vec::new();
+        let mut omok_states = Vec::new();
+        for _ in 0..40 {
+            let mut b = vec![0i8; N2];
+            let mut placed = 0;
+            while placed < 30 {
+                let p = pool[rng.gen_range(0..pool.len())];
+                if b[p] == 0 {
+                    b[p] = if placed < 15 { 1 } else { -1 };
+                    placed += 1;
+                }
+            }
+            renju_states.push(Gomoku15::from_board(&b, 1, GomokuVariant::Renju));
+            omok_states.push(Gomoku15::from_board(&b, 1, GomokuVariant::Omok));
+        }
+        let loops = bench_loops(200);
+        let t0 = Instant::now();
+        let mut sum_o = 0usize;
+        for _ in 0..loops {
+            for s in &omok_states {
+                sum_o += black_box(s.legal_moves().len());
+            }
+        }
+        let omok_ms = t0.elapsed().as_secs_f64() * 1000.0;
+        let t1 = Instant::now();
+        let mut sum_r = 0usize;
+        for _ in 0..loops {
+            for s in &renju_states {
+                sum_r += black_box(s.legal_moves().len());
+            }
+        }
+        let renju_ms = t1.elapsed().as_secs_f64() * 1000.0;
+        eprintln!("[bench] dense_legal_moves: omok={omok_ms:.2}ms (sum={sum_o}) renju={renju_ms:.2}ms (sum={sum_r}) loops={loops}");
     }
 
     #[test]

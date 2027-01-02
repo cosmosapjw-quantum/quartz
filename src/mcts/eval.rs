@@ -125,7 +125,7 @@ fn short_playout<G: GameState>(
             Some(m) => m,
             None => break,
         };
-        state = state.apply_move(mv);
+        state.apply_move_in_place_no_undo(mv);
     }
 
     if state.is_terminal() {
@@ -177,7 +177,7 @@ fn full_playout<G: GameState>(start: &G) -> f32 {
         } else {
             *legal.choose(&mut rng).unwrap()
         };
-        state = state.apply_move(mv);
+        state.apply_move_in_place_no_undo(mv);
     }
 }
 

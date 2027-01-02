@@ -191,13 +191,20 @@ def historical_a9(path: Path) -> str:
 
 
 def alpha2_package_path(name: str, path: Path) -> Path:
-    """Return verified alpha.2 blob path for package members modified in A9."""
+    """Return verified alpha.2 blob path for package members modified in A9 or v1.3."""
     files = _load_lineage()
-    if name not in files or files[name].get("alpha2") is None:
-        return path
-    entry = files[name]
-    expected = entry["alpha2"]
-    _check_entry(name, entry)
+    if name in files and files[name].get("alpha2") is not None:
+        entry = files[name]
+        expected = entry["alpha2"]
+        _check_entry(name, entry)
+    else:
+        v13_files = _load_v13_lineage()
+        if name not in v13_files or v13_files[name].get("alpha2") is None:
+            return path
+        v13_entry = v13_files[name]
+        expected = v13_entry["alpha2"]
+        _check_real(ROOT / name, v13_entry["current"], "live-v13")
+        _verify_git_pin("alpha9", name, v13_entry["alpha9"])
     blob = _git_blob(COMMITS["alpha2"], name)
     require(_sha256_bytes(blob) == expected, f"alpha.2 git blob mismatch: {name}")
     out = ALPHA2_CACHE / name
@@ -284,7 +291,13 @@ def refresh_v13_lineage(rel_paths: list[str]) -> dict[str, Any]:
             continue
         a9_sha = _sha256_bytes(proc.stdout)
         if a9_sha != current_sha:
-            files[rel] = {"alpha9": a9_sha, "current": current_sha}
+            proc_a2 = subprocess.run(
+                ["git", "-C", str(ROOT), "cat-file", "blob", f"{COMMITS['alpha2']}:{rel}"],
+                check=False,
+                capture_output=True,
+            )
+            a2_sha = _sha256_bytes(proc_a2.stdout) if proc_a2.returncode == 0 else None
+            files[rel] = {"alpha2": a2_sha, "alpha9": a9_sha, "current": current_sha}
     doc = {
         "schema": "quartz-v13-source-lineage-v1",
         "base_commit": ALPHA9_COMMIT,

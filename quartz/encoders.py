@@ -90,9 +90,49 @@ class GomokuEncoder(GameEncoder):
       2: color indicator (1.0 if current player is black)
     """
 
-    def __init__(self, board_size: int = 15, win_len: int = 5):
+    def __init__(self, board_size: int = 15, win_len: int = 5, variant: str | None = None):
         self._board_size = board_size
         self._win_len = win_len
+        if variant is None:
+            if board_size == 3 and win_len == 3:
+                variant = "tictactoe"
+            elif board_size == 7 and win_len == 4:
+                variant = "gomoku7"
+            else:
+                variant = "gomoku15_free"
+        self._variant = str(variant)
+
+    def _requires_exact_win(self, side: int) -> bool:
+        if self._variant in ("gomoku15_std", "gomoku15_caro"):
+            return True
+        if self._variant in ("gomoku15_omok", "gomoku15_renju") and side == 1:
+            return True
+        return False
+
+    def legal_mask(self, board_flat: np.ndarray, player: int = 1) -> np.ndarray:
+        """Binary mask of legal actions, excluding Black forbidden moves in Omok/Renju."""
+        bs2 = self._board_size ** 2
+        limit = min(bs2, self.n_actions)
+        mask = np.zeros(self.n_actions, dtype=np.float32)
+        flat = np.asarray(board_flat).ravel()
+        for i in range(limit):
+            if flat[i] == 0:
+                mask[i] = 1.0
+        if player == 1 and self._variant in ("gomoku15_omok", "gomoku15_renju"):
+            from quartz.game_adapters import GomokuGameAdapter
+
+            adapter = GomokuGameAdapter(
+                board_size=self._board_size,
+                win_len=self._win_len,
+                variant=self._variant,
+            )
+            board_list = [int(flat[i]) for i in range(bs2)]
+            adapter._board = board_list
+            adapter._player = 1
+            for i in range(limit):
+                if mask[i] > 0.5 and adapter.is_forbidden(i):
+                    mask[i] = 0.0
+        return mask
 
     @property
     def n_channels(self) -> int:
@@ -167,10 +207,10 @@ class GomokuEncoder(GameEncoder):
         )
         scores += bias.reshape(n2)
 
-        # Mask out occupied cells from the contributions above (they
-        # would have been skipped in the original loop).
-        empty_mask = arr.reshape(n2) == 0
-        scores = np.where(empty_mask, scores, 0.0).astype(np.float32)
+        # Mask out occupied (and forbidden for Black in Omok/Renju) cells.
+        lmask = self.legal_mask(arr.reshape(n2), player=player)
+        legal_bool = lmask > 0.5
+        scores = np.where(legal_bool, scores, 0.0).astype(np.float32)
 
         # Vectorized threat-pattern scan. For each (direction, side),
         # compute per-cell run-length and open-end counts as 2D arrays
@@ -193,6 +233,7 @@ class GomokuEncoder(GameEncoder):
         for dr, dc in ((0, 1), (1, 0), (1, 1), (1, -1)):
             for side in (player, opp):
                 mult = 1.0 if side == player else 0.8
+                exact_req = self._requires_exact_win(side)
                 is_side = arr == side
 
                 cnt = np.zeros((bs, bs), dtype=np.int32)
@@ -212,37 +253,46 @@ class GomokuEncoder(GameEncoder):
                         if not alive.any():
                             break
 
-                # Replicate original threshold ladder per cell:
-                # cnt >= wl-1   → 100 * mult
-                # cnt == wl-2 & oe >= 1 → 15 * mult
-                # cnt >= 1      → cnt * mult
+                # Replicate threshold ladder per cell while excluding overlines
+                # (cnt >= wl => placing creates >= wl+1) when exact win length is required.
                 t = np.zeros((bs, bs), dtype=np.float32)
-                big = cnt >= (wl - 1)
+                if exact_req:
+                    overline = cnt >= wl
+                    big = cnt == (wl - 1)
+                    semi = (cnt == (wl - 2)) & (oe >= 1) & ~big
+                    small = (cnt >= 1) & ~overline & ~big & ~semi
+                else:
+                    big = cnt >= (wl - 1)
+                    semi = (cnt == (wl - 2)) & (oe >= 1) & ~big
+                    small = (cnt >= 1) & ~big & ~semi
                 t = np.where(big, 100.0 * mult, t)
-                semi = (cnt == (wl - 2)) & (oe >= 1) & ~big
                 t = np.where(semi, 15.0 * mult, t)
-                small = (cnt >= 1) & ~big & ~semi
                 t = np.where(small, cnt.astype(np.float32) * mult, t)
                 threat_2d += t
 
-        scores += np.where(empty_mask, threat_2d.reshape(n2), 0.0)
+        scores += np.where(legal_bool, threat_2d.reshape(n2), 0.0)
 
         s = scores.sum()
         if s > 0:
             scores /= s
+        elif lmask.sum() > 0:
+            scores = lmask / lmask.sum()
         return scores
 
     def fast_leaf_value(self, board_flat, last_move, mover):
-        """O(4 directions) leaf evaluation from last move."""
+        """O(4 directions) leaf evaluation from last move (variant-aware)."""
         if last_move < 0:
             return 0.0
         bs = self._board_size
         wl = self._win_len
+        exact_req = self._requires_exact_win(mover)
         r0, c0 = last_move // bs, last_move % bs
         threat = 0
         for dr, dc in ((0, 1), (1, 0), (1, 1), (1, -1)):
             cnt = 1
             open_ends = 0
+            fwd_blocked = False
+            bwd_blocked = False
             for sign in (1, -1):
                 nr, nc = r0 + sign * dr, c0 + sign * dc
                 while (
@@ -253,8 +303,21 @@ class GomokuEncoder(GameEncoder):
                     nc += sign * dc
                 if 0 <= nr < bs and 0 <= nc < bs and board_flat[nr * bs + nc] == 0:
                     open_ends += 1
-            if cnt >= wl:
+                else:
+                    if sign == 1:
+                        fwd_blocked = True
+                    else:
+                        bwd_blocked = True
+            if self._variant == "gomoku15_caro":
+                won = cnt == wl and not (fwd_blocked and bwd_blocked)
+            elif exact_req:
+                won = cnt == wl
+            else:
+                won = cnt >= wl
+            if won:
                 return 1.0
+            if exact_req and cnt >= wl:
+                continue
             if cnt == wl - 1 and open_ends >= 1:
                 threat += 50
             elif cnt == wl - 2 and open_ends >= 2:
@@ -549,14 +612,14 @@ class HexEncoder(GameEncoder):
 # ════════════════════════════════════════════
 
 ENCODERS = {
-    "gomoku7": lambda: GomokuEncoder(board_size=7, win_len=4),
-    "gomoku15": lambda: GomokuEncoder(board_size=15, win_len=5),
-    "gomoku15_free": lambda: GomokuEncoder(board_size=15, win_len=5),
-    "gomoku15_free_fair": lambda: GomokuEncoder(board_size=15, win_len=5),
-    "gomoku15_std": lambda: GomokuEncoder(board_size=15, win_len=5),
-    "gomoku15_omok": lambda: GomokuEncoder(board_size=15, win_len=5),
-    "gomoku15_renju": lambda: GomokuEncoder(board_size=15, win_len=5),
-    "gomoku15_caro": lambda: GomokuEncoder(board_size=15, win_len=5),
+    "gomoku7": lambda: GomokuEncoder(board_size=7, win_len=4, variant="gomoku7"),
+    "gomoku15": lambda: GomokuEncoder(board_size=15, win_len=5, variant="gomoku15_free"),
+    "gomoku15_free": lambda: GomokuEncoder(board_size=15, win_len=5, variant="gomoku15_free"),
+    "gomoku15_free_fair": lambda: GomokuEncoder(board_size=15, win_len=5, variant="gomoku15_free"),
+    "gomoku15_std": lambda: GomokuEncoder(board_size=15, win_len=5, variant="gomoku15_std"),
+    "gomoku15_omok": lambda: GomokuEncoder(board_size=15, win_len=5, variant="gomoku15_omok"),
+    "gomoku15_renju": lambda: GomokuEncoder(board_size=15, win_len=5, variant="gomoku15_renju"),
+    "gomoku15_caro": lambda: GomokuEncoder(board_size=15, win_len=5, variant="gomoku15_caro"),
     "go9": lambda: GoEncoder(board_size=9),
     "go9_cn": lambda: GoEncoder(board_size=9),
     "go9_jp": lambda: GoEncoder(board_size=9),
@@ -571,7 +634,7 @@ ENCODERS = {
     "go19_kr": lambda: GoEncoder(board_size=19),
     "chess": lambda: ChessEncoder(),
     "chess960": lambda: ChessEncoder(),
-    "tictactoe": lambda: GomokuEncoder(board_size=3, win_len=3),
+    "tictactoe": lambda: GomokuEncoder(board_size=3, win_len=3, variant="tictactoe"),
     "othello6": lambda: OthelloEncoder(board_size=6),
     "othello8": lambda: OthelloEncoder(board_size=8),
     "gravity_connect4": lambda: Connect4Encoder(),

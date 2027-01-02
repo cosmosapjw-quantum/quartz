@@ -182,7 +182,7 @@ class GomokuGameAdapter:
         return bwd, fwd
 
     def _is_renju_forbidden_on_board(self, board, pos, depth=0):
-        if depth > 8 or pos < 0 or pos >= self._bs * self._bs or board[pos] != 0:
+        if depth >= self._bs * self._bs or pos < 0 or pos >= self._bs * self._bs or board[pos] != 0:
             return False
         r, c = divmod(pos, self._bs)
         dirs = ((0, 1), (1, 0), (1, 1), (1, -1))
@@ -335,14 +335,33 @@ class GomokuGameAdapter:
                     return True
         return False
 
+    @staticmethod
+    def _has_black_within_4(board, bs, pos):
+        r, c = divmod(pos, bs)
+        for dr, dc in ((0, 1), (1, 0), (1, 1), (1, -1)):
+            for sign in (-1, 1):
+                nr, nc = r + sign * dr, c + sign * dc
+                for _ in range(4):
+                    if not (0 <= nr < bs and 0 <= nc < bs):
+                        break
+                    if board[nr * bs + nc] == 1:
+                        return True
+                    nr += sign * dr
+                    nc += sign * dc
+        return False
+
     def is_forbidden(self, action):
         if self._player != 1 or action < 0 or action >= self._bs * self._bs:
             return False
         if self._board[action] != 0:
             return False
         if self._variant == "gomoku15_renju":
+            if not self._has_black_within_4(self._board, self._bs, action):
+                return False
             return self._is_renju_forbidden_on_board(self._board[:], action, 0)
         if self._variant == "gomoku15_omok":
+            if not self._has_black_within_4(self._board, self._bs, action):
+                return False
             return self._is_omok_black_forbidden(action)
         return False
 
@@ -382,7 +401,18 @@ class GomokuGameAdapter:
         if self._terminal:
             return []
         empties = [i for i, value in enumerate(self._board) if value == 0]
-        if self._player == 1 and self._variant in {"gomoku15_omok", "gomoku15_renju"}:
+        if self._player == 1 and self._variant == "gomoku15_renju":
+            work = self._board[:]
+            bs = self._bs
+            return [
+                i
+                for i in empties
+                if not (
+                    self._has_black_within_4(work, bs, i)
+                    and self._is_renju_forbidden_on_board(work, i, 0)
+                )
+            ]
+        if self._player == 1 and self._variant == "gomoku15_omok":
             return [i for i in empties if not self.is_forbidden(i)]
         return empties
 

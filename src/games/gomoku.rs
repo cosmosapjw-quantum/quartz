@@ -26,7 +26,8 @@ use crate::game::{EvalResult, GameState};
 // § Zobrist 테이블 (최대 19×19)
 // ─────────────────────────────────────────────
 
-const MAX_SQ: usize = 19 * 19; // 361
+const ZOB_LEGACY_SQ: usize = 19 * 19; // 361 (preserve legacy RNG order for sizes <= 19)
+const MAX_SQ: usize = 20 * 20; // 400 (supports 20x20 Gomocup freestyle)
 
 struct GomokuZob {
     piece: [[u64; MAX_SQ]; 2], // [player_idx 0=black(+1) 1=white(-1)][square]
@@ -38,14 +39,17 @@ impl GomokuZob {
         let mut rng = StdRng::seed_from_u64(seed);
         let mut piece = [[0u64; MAX_SQ]; 2];
         for p in 0..2 {
-            for sq in 0..MAX_SQ {
+            for sq in 0..ZOB_LEGACY_SQ {
                 piece[p][sq] = rng.gen();
             }
         }
-        GomokuZob {
-            piece,
-            side: rng.gen(),
+        let side = rng.gen();
+        for p in 0..2 {
+            for sq in ZOB_LEGACY_SQ..MAX_SQ {
+                piece[p][sq] = rng.gen();
+            }
         }
+        GomokuZob { piece, side }
     }
     fn piece_hash(&self, player: i8, sq: usize) -> u64 {
         let pi = if player > 0 { 0 } else { 1 };
@@ -134,6 +138,9 @@ pub struct Gomoku {
     // invariant.
     board: [i8; MAX_SQ], // +1=black, -1=white, 0=empty  (row-major)
     occupied: [u16; MAX_SQ],
+    empty_bits: [u64; 7], // ceil(400/64) = 7; bits >= size*size remain 0
+    black_bits_64: u64,   // exact bitboard for boards with size*size <= 64 (e.g. 7x7)
+    white_bits_64: u64,
     current_player: i8, // +1=black, -1=white
     hash: u64,          // Zobrist 증분 해시
     move_count: u32,
@@ -155,16 +162,29 @@ impl Gomoku {
     /// 보드 크기와 승리 조건을 지정하여 생성
     /// e.g. Gomoku::new_with_win(7, 4) — 7×7 board, 4-in-a-row
     pub fn new_with_win(size: usize, win_len: usize) -> Self {
-        assert!(size <= 19, "board size > 19 not supported");
+        assert!(size <= 20, "board size > 20 not supported");
         assert!(
             win_len >= 3 && win_len <= size,
             "win_len must be in [3, size]"
         );
+        let mut empty_bits = [0u64; 7];
+        let cells = size * size;
+        let full_words = cells >> 6;
+        for w in empty_bits.iter_mut().take(full_words) {
+            *w = u64::MAX;
+        }
+        let rem = cells & 63;
+        if rem > 0 {
+            empty_bits[full_words] = (1u64 << rem) - 1;
+        }
         Gomoku {
             size,
             win_len,
             board: [0; MAX_SQ],
             occupied: [0; MAX_SQ],
+            empty_bits,
+            black_bits_64: 0,
+            white_bits_64: 0,
             current_player: 1, // black 선수
             hash: 0,
             move_count: 0,
@@ -220,18 +240,27 @@ impl Gomoku {
     /// mcts_server용: 외부 프로토콜과 내부 엔진 사이의 변환
     pub fn from_board_12(size: usize, win_len: usize, board_12: &[i64], player_12: u8) -> Self {
         let mut g = Self::new_with_win(size, win_len);
+        let cells = g.size * g.size;
         let mut mc = 0u32;
-        for (i, &v) in board_12.iter().enumerate() {
+        for (i, &v) in board_12.iter().take(cells).enumerate() {
             match v {
                 1 => {
                     g.board[i] = 1;
                     g.occupied[mc as usize] = i as u16;
+                    g.empty_bits[i >> 6] &= !(1u64 << (i & 63));
+                    if i < 64 {
+                        g.black_bits_64 |= 1u64 << i;
+                    }
                     mc += 1;
                     g.hash ^= GOB.piece_hash(1, i);
                 }
                 2 => {
                     g.board[i] = -1;
                     g.occupied[mc as usize] = i as u16;
+                    g.empty_bits[i >> 6] &= !(1u64 << (i & 63));
+                    if i < 64 {
+                        g.white_bits_64 |= 1u64 << i;
+                    }
                     mc += 1;
                     g.hash ^= GOB.piece_hash(-1, i);
                 }
@@ -246,7 +275,6 @@ impl Gomoku {
         }
         // Check if already terminal (winner from last move). Bounded to
         // size*size — cells beyond that index are storage padding.
-        let cells = g.size * g.size;
         for i in 0..cells {
             let v = g.board[i];
             if v != 0 && g.check_win_at(i, v) {
@@ -274,7 +302,7 @@ impl Gomoku {
 
     /// 현재 보드 상태에서 pos에 player를 놓으면 승리하는지 체크 (착수 전 검사)
     pub fn wins_if(&self, pos: usize, player: i8) -> bool {
-        if self.board[pos] != 0 {
+        if pos >= self.size * self.size || self.board[pos] != 0 || self.is_terminal() {
             return false;
         }
         // [OPT] No clone — check_win_at only reads neighbors, and we count
@@ -324,6 +352,14 @@ impl Gomoku {
 
         self.board[mv] = player;
         self.occupied[self.move_count as usize] = mv as u16;
+        self.empty_bits[mv >> 6] &= !(1u64 << (mv & 63));
+        if mv < 64 {
+            if player > 0 {
+                self.black_bits_64 |= 1u64 << mv;
+            } else {
+                self.white_bits_64 |= 1u64 << mv;
+            }
+        }
         self.move_count += 1;
         self.last_move = Some(mv);
         self.push_recent_move(mv);
@@ -357,6 +393,51 @@ impl Gomoku {
     /// total per profiling (artifacts/profiling_20260428).
     #[inline]
     fn check_win_lines(&self, pos: usize, player: i8) -> bool {
+        if self.size == 7 && self.win_len == 4 {
+            let bb = (if player > 0 {
+                self.black_bits_64
+            } else {
+                self.white_bits_64
+            }) | (1u64 << pos);
+            return Self::check_win_7x4_bitboard(bb);
+        }
+        self.check_win_lines_generic(pos, player)
+    }
+
+    #[inline(always)]
+    fn check_win_7x4_bitboard(bb: u64) -> bool {
+        const COL_0_3_7X7: u64 = 0x0F
+            | (0x0F << 7)
+            | (0x0F << 14)
+            | (0x0F << 21)
+            | (0x0F << 28)
+            | (0x0F << 35)
+            | (0x0F << 42);
+        const COL_3_6_7X7: u64 = 0x78
+            | (0x78 << 7)
+            | (0x78 << 14)
+            | (0x78 << 21)
+            | (0x78 << 28)
+            | (0x78 << 35)
+            | (0x78 << 42);
+        let v = bb & (bb >> 7);
+        if (v & (v >> 14)) != 0 {
+            return true;
+        }
+        let h = bb & (bb >> 1);
+        if (h & (h >> 2) & COL_0_3_7X7) != 0 {
+            return true;
+        }
+        let d1 = bb & (bb >> 8);
+        if (d1 & (d1 >> 16) & COL_0_3_7X7) != 0 {
+            return true;
+        }
+        let d2 = bb & (bb >> 6);
+        (d2 & (d2 >> 12) & COL_3_6_7X7) != 0
+    }
+
+    #[inline]
+    fn check_win_lines_generic(&self, pos: usize, player: i8) -> bool {
         let sz = self.size;
         let row = pos / sz;
         let col = pos % sz;
@@ -459,13 +540,11 @@ impl Gomoku {
     /// Returns the board size (e.g. 7 for 7×7, 15 for 15×15).
     pub(crate) fn proof111_masks(&self) -> Option<(u64,u64)> {
         if self.size != 7 || self.win_len != 4 { return None; }
-        let mut a=0u64; let mut b=0u64;
-        for &m in &self.occupied[..self.move_count as usize] {
-            let i=m as usize;
-            if self.board[i]==self.current_player { a|=1u64<<i; }
-            else { debug_assert_eq!(self.board[i],-self.current_player); b|=1u64<<i; }
-        }
-        Some((a,b))
+        Some(if self.current_player == 1 {
+            (self.black_bits_64, self.white_bits_64)
+        } else {
+            (self.white_bits_64, self.black_bits_64)
+        })
     }
     pub fn size_dim(&self) -> usize {
         self.size
@@ -529,9 +608,13 @@ impl GameState for Gomoku {
         }
         let cells = self.size * self.size;
         let mut moves = Vec::with_capacity(cells - self.move_count as usize);
-        for (i, &v) in self.board[..cells].iter().enumerate() {
-            if v == 0 {
-                moves.push(i);
+        let words = (cells + 63) >> 6;
+        for (wi, &word) in self.empty_bits[..words].iter().enumerate() {
+            let mut w = word;
+            let base = wi << 6;
+            while w != 0 {
+                moves.push(base + w.trailing_zeros() as usize);
+                w &= w - 1;
             }
         }
         moves
@@ -548,9 +631,13 @@ impl GameState for Gomoku {
         let prior = if count > 0 { 1.0 / count as f32 } else { 0.0 };
         let cells = self.size * self.size;
         let mut policy = Vec::with_capacity(count);
-        for (i, &v) in self.board[..cells].iter().enumerate() {
-            if v == 0 {
-                policy.push((i, prior));
+        let words = (cells + 63) >> 6;
+        for (wi, &word) in self.empty_bits[..words].iter().enumerate() {
+            let mut w = word;
+            let base = wi << 6;
+            while w != 0 {
+                policy.push((base + w.trailing_zeros() as usize, prior));
+                w &= w - 1;
             }
         }
         EvalResult { policy, value }
@@ -582,6 +669,14 @@ impl GameState for Gomoku {
         // Reverse the cell write and decrement move_count. occupied[move_count-1]
         // becomes garbage by convention (only [..move_count] is valid).
         self.board[pos] = 0;
+        self.empty_bits[pos >> 6] |= 1u64 << (pos & 63);
+        if pos < 64 {
+            if player > 0 {
+                self.black_bits_64 &= !(1u64 << pos);
+            } else {
+                self.white_bits_64 &= !(1u64 << pos);
+            }
+        }
         self.move_count -= 1;
 
         // Reverse Zobrist (XOR is involutive).
@@ -748,28 +843,30 @@ impl GameState for Gomoku {
         self.wins_if(mv, self.current_player)
     }
 
-    /// [OPT] Random legal move without Vec allocation.
-    /// Scans board for the (rand_idx % n_empty)-th empty cell.
+    /// [OPT] Random legal move without Vec allocation, O(words) via empty_bits.
     fn random_legal_move(&self, rand_idx: usize) -> Option<usize> {
         if self.is_terminal() {
             return None;
         }
-        let n_empty = self.size * self.size - self.move_count as usize;
+        let cells = self.size * self.size;
+        let n_empty = cells - self.move_count as usize;
         if n_empty == 0 {
             return None;
         }
-        let target = rand_idx % n_empty;
-        let mut count = 0usize;
-        let cells = self.size * self.size;
-        for (i, &v) in self.board[..cells].iter().enumerate() {
-            if v == 0 {
-                if count == target {
-                    return Some(i);
+        let mut target = rand_idx % n_empty;
+        let words = (cells + 63) >> 6;
+        for (wi, &word) in self.empty_bits[..words].iter().enumerate() {
+            let cnt = word.count_ones() as usize;
+            if target < cnt {
+                let mut w = word;
+                for _ in 0..target {
+                    w &= w - 1;
                 }
-                count += 1;
+                return Some((wi << 6) + w.trailing_zeros() as usize);
             }
+            target -= cnt;
         }
-        None // unreachable if n_empty > 0
+        None
     }
 
     /// [OPT] Count empty cells without Vec.
@@ -1331,5 +1428,135 @@ mod tests {
         assert_eq!(s.winner, 0);
         assert!(!s.is_terminal());
         assert_eq!(s.move_count, 1);
+    }
+
+    #[test]
+    fn test_gomoku7_bitboard_win_and_zobrist_legacy_preservation() {
+        // 1. Verify legacy RNG order for sizes 7, 9, 15 is 100% preserved.
+        let mut legacy_rng = StdRng::seed_from_u64(0xFEED_FACE_CAFE_BABE);
+        let mut legacy_piece = vec![vec![0u64; ZOB_LEGACY_SQ]; 2];
+        for p in 0..2 {
+            for sq in 0..ZOB_LEGACY_SQ {
+                legacy_piece[p][sq] = legacy_rng.gen();
+            }
+        }
+        let legacy_side: u64 = legacy_rng.gen();
+        for (sz, wl, mvs) in [
+            (7usize, 4usize, vec![24usize, 0, 25, 1, 26]),
+            (9usize, 5usize, vec![40usize, 0, 41, 1]),
+            (15usize, 5usize, vec![112usize, 0, 113, 1, 127]),
+        ] {
+            let mut s = Gomoku::new_with_win(sz, wl);
+            let mut expected = 0u64;
+            for (ply, mv) in mvs.into_iter().enumerate() {
+                let pi = ply % 2;
+                expected ^= legacy_piece[pi][mv] ^ legacy_side;
+                s = s.apply_move(mv);
+            }
+            assert_eq!(s.hash(), expected, "legacy Zobrist hash changed for {sz}x{sz}");
+        }
+
+        // 2. Wrap-around traps must NOT register as 4-in-a-row on 7x7.
+        for trap in [
+            &[(0usize, 5usize), (0, 6), (1, 0), (1, 1)][..], // horizontal wrap
+            &[(0, 6), (1, 0), (1, 1), (1, 2)][..],
+            &[(2, 5), (3, 6), (4, 0), (5, 1)][..], // diag DR wrap
+            &[(0, 1), (1, 0), (1, 6), (2, 5)][..], // diag DL wrap
+        ] {
+            let mut bb = 0u64;
+            for &(r, c) in trap {
+                bb |= 1u64 << (r * 7 + c);
+            }
+            assert!(!Gomoku::check_win_7x4_bitboard(bb), "wrap-around false win: {trap:?}");
+        }
+
+        // 3. Fuzz 10,000 random 7x7 boards verifying bitboard == generic ray walk.
+        let mut rng = StdRng::seed_from_u64(0x7404_B17B_0A4D_0001);
+        for _ in 0..10_000 {
+            let mut g = Gomoku::new_with_win(7, 4);
+            let n_stones = rng.gen_range(1..=32);
+            for _ in 0..n_stones {
+                let pos = rng.gen_range(0..49);
+                if g.board[pos] == 0 {
+                    let p = if rng.gen_bool(0.5) { 1 } else { -1 };
+                    g.board[pos] = p;
+                    if p > 0 {
+                        g.black_bits_64 |= 1u64 << pos;
+                    } else {
+                        g.white_bits_64 |= 1u64 << pos;
+                    }
+                    g.empty_bits[0] &= !(1u64 << pos);
+                    g.move_count += 1;
+                }
+            }
+            let pos = rng.gen_range(0..49);
+            let p = if rng.gen_bool(0.5) { 1 } else { -1 };
+            // check_win_7x4_bitboard detects any 4-in-a-row on the board (matching
+            // check_win_lines_generic(pos, p) on all non-terminal boards, where no
+            // pre-existing 4-in-a-row exists before placing `pos`).
+            let pre_has_four = (0..49).any(|i| g.board[i] == p && g.check_win_lines_generic(i, p));
+            let bb = (if p > 0 { g.black_bits_64 } else { g.white_bits_64 }) | (1u64 << pos);
+            let any_after = pre_has_four || g.check_win_lines_generic(pos, p);
+            assert_eq!(
+                Gomoku::check_win_7x4_bitboard(bb),
+                any_after,
+                "7x4 bitboard vs full-board generic mismatch"
+            );
+            if !pre_has_four {
+                assert_eq!(
+                    g.check_win_lines(pos, p),
+                    g.check_win_lines_generic(pos, p),
+                    "7x4 bitboard vs generic mismatch on non-terminal board"
+                );
+            }
+            // Verify proof111_masks matches full scan
+            let (ma, mb) = g.proof111_masks().unwrap();
+            let mut sa = 0u64;
+            let mut sb = 0u64;
+            for i in 0..49 {
+                if g.board[i] == g.current_player {
+                    sa |= 1u64 << i;
+                } else if g.board[i] == -g.current_player {
+                    sb |= 1u64 << i;
+                }
+            }
+            assert_eq!((ma, mb), (sa, sb));
+        }
+
+        // 4. 20x20 Gomocup freestyle works without panic + undo restores empty_bits + random_legal_move parity.
+        let mut g20 = Gomoku::new_with_win(20, 5);
+        assert_eq!(g20.legal_moves().len(), 400);
+        for seed in 0..100usize {
+            assert_eq!(
+                g20.random_legal_move(seed * 997),
+                Some(g20.legal_moves()[(seed * 997) % 400])
+            );
+        }
+        let prev_eb = g20.empty_bits;
+        let u = g20.apply_move_in_place(399);
+        assert_eq!(g20.legal_moves().len(), 399);
+        g20.undo_move(u);
+        assert_eq!(g20.empty_bits, prev_eb);
+        assert_eq!(g20.legal_moves().len(), 400);
+        for mv in [19 * 20 + 15, 0, 19 * 20 + 16, 1, 19 * 20 + 17, 2, 19 * 20 + 18, 3, 19 * 20 + 19] {
+            g20 = g20.apply_move(mv);
+        }
+        assert!(g20.is_terminal() && g20.winner == 1);
+        // 5. Oversized board_12 slice must ignore trailing padding >= size*size, and wins_if rejects OOB.
+        let mut padded = vec![0i64; 64];
+        padded[28] = 1;
+        padded[35] = 1;
+        padded[42] = 1;
+        for p in 49..64 {
+            padded[p] = 1;
+        }
+        let g_pad = Gomoku::from_board_12(7, 4, &padded, 1);
+        assert_eq!(g_pad.move_count, 3);
+        assert_eq!(g_pad.winner, 0);
+        assert!(!g_pad.is_terminal());
+        let (ma, mb) = g_pad.proof111_masks().unwrap();
+        assert_eq!(ma >> 49, 0);
+        assert_eq!(mb, 0);
+        assert!(!g_pad.wins_if(99, 1));
     }
 }
