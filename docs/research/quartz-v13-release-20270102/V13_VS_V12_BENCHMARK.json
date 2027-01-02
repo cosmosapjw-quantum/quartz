@@ -1,0 +1,422 @@
+{
+  "checkpoint_sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8",
+  "elapsed_s": 109.97,
+  "gomoku7_prod_vs_fixed": {
+    "archived_p2_exit1_vs_a1_legacy_base": {
+      "complete_sample": true,
+      "cost_success": true,
+      "games": 600,
+      "noninferior_at_0_05": true,
+      "openings": 300,
+      "quality_success": true,
+      "ratio_ec": 0.48427984347297204,
+      "ratio_ec_ci95": [
+        0.4655034292447508,
+        0.5027501199481119
+      ],
+      "ratio_ec_ub95_one_sided": 0.4999108108009442,
+      "score_x": 0.5533333333333333,
+      "score_x_ci95": [
+        0.5216666666666666,
+        0.5833333333333334
+      ],
+      "score_x_lb95_one_sided": 0.5266666666666666,
+      "verdict": "P2 achieved on held-out openings (EXIT1)",
+      "x": "C3LI@64",
+      "x_manifest": [
+        "7cfc5ae4a527bfc0"
+      ],
+      "x_wld": {
+        "loss": 268,
+        "win": 332
+      },
+      "y": "A1@64",
+      "y_manifest": [
+        "d7963b7859d8d84a"
+      ]
+    },
+    "dispatched_rows_per_move_ratio": 0.755530091429484,
+    "games": 128,
+    "gpu_blocks_mean_fixed": 1.0,
+    "gpu_blocks_mean_prod": 1.5429638854296388,
+    "note": "Fixed anchor does not substitute for locked NN7 A1_legacy_base; archived held-out P2 EXIT1 (C3LI@64 vs A1@64) cited separately.",
+    "pairs": 64,
+    "score_ci95": [
+      0.828125,
+      0.9296875
+    ],
+    "score_mean": 0.8828125,
+    "sims_mean_fixed": 803.9960212201592,
+    "sims_mean_prod": 606.5429638854297,
+    "worker_counts": {
+      "fixed": {
+        "batches": 754,
+        "batches_per_move": 1.0,
+        "empty_dispatches": 0,
+        "moves": 754,
+        "rows": 9029,
+        "rows_per_move": 11.974801061007957
+      },
+      "prod": {
+        "batches": 1230,
+        "batches_per_move": 1.531755915317559,
+        "empty_dispatches": 0,
+        "moves": 803,
+        "rows": 7265,
+        "rows_per_move": 9.047322540473225
+      }
+    }
+  },
+  "host_note": "Shared workstation (not <=5% idle G01 confirmation).",
+  "observer_bench_2000": {
+    "avx2_fma": true,
+    "iters": 2000,
+    "observers": {
+      "cmm_koopman": {
+        "checksum": 1660.4578857421875,
+        "ns_per_tick": 2069.7835,
+        "params": 1418,
+        "us_per_tick": 2.0697835
+      },
+      "ctm": {
+        "checksum": 405.0972595214844,
+        "ns_per_tick": 1107.427,
+        "params": 2154,
+        "us_per_tick": 1.107427
+      },
+      "lstm": {
+        "checksum": 1966.962646484375,
+        "ns_per_tick": 2508.539,
+        "params": 6986,
+        "us_per_tick": 2.5085390000000003
+      },
+      "lstm_res": {
+        "checksum": 1939.3116455078125,
+        "ns_per_tick": 2614.76,
+        "params": 6986,
+        "us_per_tick": 2.6147600000000004
+      },
+      "mlp": {
+        "checksum": 1656.0159912109375,
+        "ns_per_tick": 658.943,
+        "params": 970,
+        "us_per_tick": 0.658943
+      },
+      "plastic_ctm": {
+        "checksum": 454.56158447265625,
+        "ns_per_tick": 1106.1085,
+        "params": 2154,
+        "us_per_tick": 1.1061085
+      },
+      "stat": {
+        "checksum": 0.009877940639853477,
+        "ns_per_tick": 56.527,
+        "params": 0,
+        "us_per_tick": 0.056527
+      }
+    },
+    "schema": "origin166_observer_bench/v1"
+  },
+  "p8_9lane_vs_v12": {
+    "lanes": {
+      "chess": {
+        "D": 1,
+        "L": 13,
+        "W": 18,
+        "games": 32,
+        "pairs": 16,
+        "rc_rtt_ms": {
+          "gt100": 0,
+          "gt12": 0,
+          "gt8": 0,
+          "max": 6.90555,
+          "n": 1156,
+          "p50": 6.566248,
+          "p95": 6.660384,
+          "p99": 6.73140485
+        },
+        "score_ci95": [
+          0.453125,
+          0.71875
+        ],
+        "score_mean": 0.578125,
+        "v12_rtt_ms": {
+          "gt100": 0,
+          "gt12": 0,
+          "gt8": 1,
+          "max": 9.800639,
+          "n": 1154,
+          "p50": 6.570366,
+          "p95": 6.67265735,
+          "p99": 6.76441337
+        }
+      },
+      "go9_cn": {
+        "D": 0,
+        "L": 17,
+        "W": 15,
+        "games": 32,
+        "pairs": 16,
+        "rc_rtt_ms": {
+          "gt100": 0,
+          "gt12": 0,
+          "gt8": 0,
+          "max": 7.487808,
+          "n": 2898,
+          "p50": 6.5542315,
+          "p95": 6.75215935,
+          "p99": 6.961043890000002
+        },
+        "score_ci95": [
+          0.28125,
+          0.65625
+        ],
+        "score_mean": 0.46875,
+        "v12_rtt_ms": {
+          "gt100": 0,
+          "gt12": 0,
+          "gt8": 0,
+          "max": 7.384043,
+          "n": 2899,
+          "p50": 6.567466,
+          "p95": 6.7818094,
+          "p99": 6.94900516
+        }
+      },
+      "gomoku15_omok": {
+        "D": 0,
+        "L": 18,
+        "W": 14,
+        "games": 32,
+        "pairs": 16,
+        "rc_rtt_ms": {
+          "gt100": 0,
+          "gt12": 0,
+          "gt8": 0,
+          "max": 7.198473,
+          "n": 1228,
+          "p50": 6.541930000000001,
+          "p95": 6.781132749999999,
+          "p99": 6.979694800000001
+        },
+        "score_ci95": [
+          0.3125,
+          0.5625
+        ],
+        "score_mean": 0.4375,
+        "v12_rtt_ms": {
+          "gt100": 0,
+          "gt12": 0,
+          "gt8": 0,
+          "max": 7.519269,
+          "n": 1230,
+          "p50": 6.5532115,
+          "p95": 6.81165225,
+          "p99": 6.94934576
+        }
+      },
+      "gomoku7": {
+        "D": 2,
+        "L": 14,
+        "W": 16,
+        "games": 32,
+        "pairs": 16,
+        "rc_rtt_ms": {
+          "gt100": 0,
+          "gt12": 0,
+          "gt8": 0,
+          "max": 7.442586,
+          "n": 275,
+          "p50": 6.363454,
+          "p95": 6.8861702000000005,
+          "p99": 7.0951177
+        },
+        "score_ci95": [
+          0.390625,
+          0.671875
+        ],
+        "score_mean": 0.53125,
+        "v12_rtt_ms": {
+          "gt100": 0,
+          "gt12": 0,
+          "gt8": 0,
+          "max": 7.636964,
+          "n": 274,
+          "p50": 6.190516000000001,
+          "p95": 6.858431249999999,
+          "p99": 7.218746399999998
+        }
+      },
+      "gravity_connect4": {
+        "D": 2,
+        "L": 15,
+        "W": 15,
+        "games": 32,
+        "pairs": 16,
+        "rc_rtt_ms": {
+          "gt100": 0,
+          "gt12": 0,
+          "gt8": 0,
+          "max": 6.678291,
+          "n": 525,
+          "p50": 6.280247,
+          "p95": 6.4210322,
+          "p99": 6.52019564
+        },
+        "score_ci95": [
+          0.34375,
+          0.65625
+        ],
+        "score_mean": 0.5,
+        "v12_rtt_ms": {
+          "gt100": 0,
+          "gt12": 0,
+          "gt8": 0,
+          "max": 6.810241,
+          "n": 525,
+          "p50": 3.604814,
+          "p95": 4.749135599999999,
+          "p99": 5.809394599999999
+        }
+      },
+      "hex5": {
+        "D": 0,
+        "L": 17,
+        "W": 15,
+        "games": 32,
+        "pairs": 16,
+        "rc_rtt_ms": {
+          "gt100": 0,
+          "gt12": 0,
+          "gt8": 0,
+          "max": 6.801223,
+          "n": 182,
+          "p50": 6.538246,
+          "p95": 6.67511445,
+          "p99": 6.75365444
+        },
+        "score_ci95": [
+          0.3125,
+          0.625
+        ],
+        "score_mean": 0.46875,
+        "v12_rtt_ms": {
+          "gt100": 0,
+          "gt12": 0,
+          "gt8": 0,
+          "max": 6.990902,
+          "n": 183,
+          "p50": 6.512557,
+          "p95": 6.7075398,
+          "p99": 6.823045220000001
+        }
+      },
+      "othello6": {
+        "D": 0,
+        "L": 13,
+        "W": 19,
+        "games": 32,
+        "pairs": 16,
+        "rc_rtt_ms": {
+          "gt100": 0,
+          "gt12": 0,
+          "gt8": 0,
+          "max": 7.319987,
+          "n": 487,
+          "p50": 6.388364,
+          "p95": 6.6337367,
+          "p99": 6.849323839999999
+        },
+        "score_ci95": [
+          0.5,
+          0.6875
+        ],
+        "score_mean": 0.59375,
+        "v12_rtt_ms": {
+          "gt100": 0,
+          "gt12": 0,
+          "gt8": 0,
+          "max": 6.504644,
+          "n": 486,
+          "p50": 3.336571,
+          "p95": 4.9082235,
+          "p99": 5.514443949999999
+        }
+      },
+      "othello8": {
+        "D": 1,
+        "L": 13,
+        "W": 18,
+        "games": 32,
+        "pairs": 16,
+        "rc_rtt_ms": {
+          "gt100": 0,
+          "gt12": 0,
+          "gt8": 0,
+          "max": 7.290861,
+          "n": 935,
+          "p50": 6.406097,
+          "p95": 6.7134414,
+          "p99": 6.9462968
+        },
+        "score_ci95": [
+          0.40625,
+          0.75
+        ],
+        "score_mean": 0.578125,
+        "v12_rtt_ms": {
+          "gt100": 0,
+          "gt12": 0,
+          "gt8": 1,
+          "max": 8.741377,
+          "n": 933,
+          "p50": 4.397875,
+          "p95": 6.210503599999999,
+          "p99": 6.7833734399999965
+        }
+      },
+      "tictactoe": {
+        "D": 31,
+        "L": 0,
+        "W": 1,
+        "games": 32,
+        "pairs": 16,
+        "rc_rtt_ms": {
+          "gt100": 0,
+          "gt12": 0,
+          "gt8": 0,
+          "max": 6.316368,
+          "n": 127,
+          "p50": 1.016314,
+          "p95": 5.2661492,
+          "p99": 6.221230499999999
+        },
+        "score_ci95": [
+          0.5,
+          0.546875
+        ],
+        "score_mean": 0.515625,
+        "v12_rtt_ms": {
+          "gt100": 0,
+          "gt12": 0,
+          "gt8": 0,
+          "max": 3.358828,
+          "n": 127,
+          "p50": 1.050298,
+          "p95": 2.4388322999999996,
+          "p99": 3.0319710199999985
+        }
+      }
+    },
+    "macro_score_9lane": 0.5190972222222222,
+    "same_evaluator_verified_100pct": true,
+    "total_games": 288,
+    "total_rc_gt100": 0,
+    "total_rc_gt12": 0,
+    "total_v12_gt100": 0,
+    "total_v12_gt12": 0
+  },
+  "rc_binary_sha256": "ce98d69411faa58caceaca31e88445a7171ac48c598fe690f82bab4af0eb3421",
+  "schema": "quartz-v13-vs-v12-benchmark-v1",
+  "v12_binary_sha256": "d39ed07be322b1e9259f9124e55086f6769605db40041ced6024ea705325f42e"
+}
