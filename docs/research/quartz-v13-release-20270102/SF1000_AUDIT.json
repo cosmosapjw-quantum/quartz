@@ -1,0 +1,86 @@
+{
+  "audit": {
+    "above_target": false,
+    "anchor_uci_elo": 1320,
+    "attempt": 1,
+    "below_target": true,
+    "candidate": "7079d13c2bc52037f284b9158179004ef2fc28358309aa5bf64a0f3c270defc4",
+    "draws": 0,
+    "effective_anchor_elo": 1249.92,
+    "elo_boundary": null,
+    "first_crossing": null,
+    "games": 192,
+    "histogram": [
+      94,
+      0,
+      2,
+      0,
+      0
+    ],
+    "human_1000": false,
+    "human_elo": null,
+    "losses": 190,
+    "lower": 7.18706340734343e-05,
+    "min_cutoff_pairs": 64,
+    "nominal_sf_elo_interval": [
+      -337.3669237813692,
+      855.5748884117747
+    ],
+    "nominal_target_score": 0.13680688860321,
+    "pairs": 96,
+    "power": {
+      "all_loss_upper": 0.051007684177096224,
+      "attempt": 1,
+      "can_certify_below_on_sweep_loss": true,
+      "effective_anchor_elo": 1249.92,
+      "games": 192,
+      "min_cutoff_pairs": 64,
+      "min_passing_score_tight": 0.2265625,
+      "min_passing_sf_elo": 1036.6251213205626,
+      "pairs": 96,
+      "risk": 0.025,
+      "sufficient_cutoff_power": true,
+      "target_score": 0.19175369018661326
+    },
+    "receipt": "cfadeb0aef3cdc451c2e54e463d75046f64d64890211598c64f976caa1595e63",
+    "risk": 0.025,
+    "scale": "stockfish-uci-elo-logistic-v1",
+    "schema": "quartz-chess-stockfish-v1",
+    "score": 0.010416666666666666,
+    "sf_1000": false,
+    "sf_elo": 458.830557884461,
+    "sf_elo_interval": [
+      -407.44692378136915,
+      785.4948884117748
+    ],
+    "spec": {
+      "anchor_uci_elo": 1320,
+      "clock": "v16blk+sf8ms",
+      "effective_anchor_elo": 1249.92,
+      "game": "chess",
+      "pool": "stockfish/uci_elo",
+      "rules": "fide-standard-8ply-v1",
+      "sampling": "L04_alpha10_sf19_sf1000_eval_96pairs_emt_disjoint",
+      "stockfish_full_elo": 3650,
+      "stockfish_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+      "stockfish_version": "Stockfish-19",
+      "target": 1000,
+      "uci_options": {
+        "Hash": 16,
+        "Threads": 1,
+        "UCI_Elo": 1320,
+        "UCI_LimitStrength": true
+      }
+    },
+    "sufficient_cutoff_power": true,
+    "target_score": 0.19175369018661326,
+    "upper": 0.0645585588190789,
+    "void": false,
+    "wins": 2
+  },
+  "claim_draw_fires": 0,
+  "engine_sha256": "1f3229dbcfa1080f984b1373f4266e87bd6eaa284f64417b3668e13a03c37ef0",
+  "final_receipt": "cfadeb0aef3cdc451c2e54e463d75046f64d64890211598c64f976caa1595e63",
+  "schema": "quartz-v13-sf1000-audit",
+  "spec_sha": "ffd7894849e51f0e29ac1a5a4c2df552c3de5cf482def390c424056bd4d3170a"
+}

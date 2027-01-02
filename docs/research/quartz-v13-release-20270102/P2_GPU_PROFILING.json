@@ -1,0 +1,251 @@
+{
+  "binary": "/media/cosmosapjw/backup/research-backups/cosmosapjw/current/build/quartz-jan01-00237de0/paid01/v13_rc/release/mcts_demo",
+  "binary_sha256": "1f3229dbcfa1080f984b1373f4266e87bd6eaa284f64417b3668e13a03c37ef0",
+  "concurrent_actor_profiles": [
+    {
+      "elapsed_s": 0.0492,
+      "est_games_per_min_80ply": 365.95,
+      "mean_actor_ms_per_move": 4.07,
+      "mean_sims_per_move": 63.3,
+      "moves_per_s": 243.97,
+      "n_actors": 1,
+      "sims_per_s": 15451.2,
+      "total_moves": 12,
+      "virtual_clock_blocks": 4
+    },
+    {
+      "elapsed_s": 0.0659,
+      "est_games_per_min_80ply": 273.21,
+      "mean_actor_ms_per_move": 5.47,
+      "mean_sims_per_move": 159.3,
+      "moves_per_s": 182.14,
+      "n_actors": 1,
+      "sims_per_s": 29020.6,
+      "total_moves": 12,
+      "virtual_clock_blocks": 10
+    },
+    {
+      "elapsed_s": 0.0929,
+      "est_games_per_min_80ply": 193.7,
+      "mean_actor_ms_per_move": 7.72,
+      "mean_sims_per_move": 255.3,
+      "moves_per_s": 129.13,
+      "n_actors": 1,
+      "sims_per_s": 32971.4,
+      "total_moves": 12,
+      "virtual_clock_blocks": 16
+    },
+    {
+      "elapsed_s": 0.0721,
+      "est_games_per_min_80ply": 499.42,
+      "mean_actor_ms_per_move": 5.86,
+      "mean_sims_per_move": 159.3,
+      "moves_per_s": 332.95,
+      "n_actors": 2,
+      "sims_per_s": 53049.9,
+      "total_moves": 24,
+      "virtual_clock_blocks": 10
+    },
+    {
+      "elapsed_s": 0.1118,
+      "est_games_per_min_80ply": 643.78,
+      "mean_actor_ms_per_move": 9.06,
+      "mean_sims_per_move": 159.5,
+      "moves_per_s": 429.18,
+      "n_actors": 4,
+      "sims_per_s": 68454.9,
+      "total_moves": 48,
+      "virtual_clock_blocks": 10
+    },
+    {
+      "elapsed_s": 0.1303,
+      "est_games_per_min_80ply": 552.6,
+      "mean_actor_ms_per_move": 9.97,
+      "mean_sims_per_move": 255.5,
+      "moves_per_s": 368.4,
+      "n_actors": 4,
+      "sims_per_s": 94126.7,
+      "total_moves": 48,
+      "virtual_clock_blocks": 16
+    },
+    {
+      "elapsed_s": 0.177,
+      "est_games_per_min_80ply": 610.16,
+      "mean_actor_ms_per_move": 13.63,
+      "mean_sims_per_move": 159.6,
+      "moves_per_s": 406.78,
+      "n_actors": 6,
+      "sims_per_s": 64903.5,
+      "total_moves": 72,
+      "virtual_clock_blocks": 10
+    },
+    {
+      "elapsed_s": 0.1654,
+      "est_games_per_min_80ply": 652.82,
+      "mean_actor_ms_per_move": 12.98,
+      "mean_sims_per_move": 255.6,
+      "moves_per_s": 435.21,
+      "n_actors": 6,
+      "sims_per_s": 111220.9,
+      "total_moves": 72,
+      "virtual_clock_blocks": 16
+    },
+    {
+      "elapsed_s": 0.196,
+      "est_games_per_min_80ply": 734.77,
+      "mean_actor_ms_per_move": 15.46,
+      "mean_sims_per_move": 159.7,
+      "moves_per_s": 489.85,
+      "n_actors": 8,
+      "sims_per_s": 78212.6,
+      "total_moves": 96,
+      "virtual_clock_blocks": 10
+    }
+  ],
+  "hardware": {
+    "cuda": "12.8",
+    "free_b": "total        used        free      shared  buff/cache   available\nMem:     33546924032 17386635264 10990592000   266182656  5812940800 16160288768\nSwap:    77309403136 23072083968 54237319168",
+    "nvidia_smi": "NVIDIA GeForce RTX 3070 Ti, 8192 MiB, 88 MiB, 0 %, 620.73.04",
+    "torch": "2.11.0+cu128"
+  },
+  "model_sha256": "ae12565f9d9e5d1181473bb10dffcfbadb374eb5c9215c68810295f96d7393b3",
+  "recommended": {
+    "amp_bf16": false,
+    "n_actors": 8,
+    "train_batch_size": 128,
+    "virtual_clock_blocks": 10
+  },
+  "schema": "quartz-p2-gpu-profiling-v1",
+  "training_profiles": [
+    {
+      "amp_bf16": false,
+      "batch_size": 64,
+      "elapsed_s": 1.6779,
+      "grad_finite": true,
+      "mode": "matched_mean",
+      "params": 1320292,
+      "peak_alloc_mib": 208.09,
+      "peak_reserved_mib": 232.0,
+      "rows_processed": 4096,
+      "samples_per_s": 2441.1,
+      "steps": 64
+    },
+    {
+      "amp_bf16": true,
+      "batch_size": 64,
+      "elapsed_s": 1.9892,
+      "grad_finite": true,
+      "mode": "matched_mean",
+      "params": 1320292,
+      "peak_alloc_mib": 191.92,
+      "peak_reserved_mib": 208.0,
+      "rows_processed": 4096,
+      "samples_per_s": 2059.2,
+      "steps": 64
+    },
+    {
+      "amp_bf16": false,
+      "batch_size": 128,
+      "elapsed_s": 0.724,
+      "grad_finite": true,
+      "mode": "matched_mean",
+      "params": 1320292,
+      "peak_alloc_mib": 308.96,
+      "peak_reserved_mib": 358.0,
+      "rows_processed": 4096,
+      "samples_per_s": 5657.4,
+      "steps": 32
+    },
+    {
+      "amp_bf16": true,
+      "batch_size": 128,
+      "elapsed_s": 1.3572,
+      "grad_finite": true,
+      "mode": "matched_mean",
+      "params": 1320292,
+      "peak_alloc_mib": 280.92,
+      "peak_reserved_mib": 312.0,
+      "rows_processed": 4096,
+      "samples_per_s": 3017.9,
+      "steps": 32
+    },
+    {
+      "amp_bf16": false,
+      "batch_size": 256,
+      "elapsed_s": 0.5862,
+      "grad_finite": true,
+      "mode": "matched_mean",
+      "params": 1320292,
+      "peak_alloc_mib": 512.96,
+      "peak_reserved_mib": 626.0,
+      "rows_processed": 4096,
+      "samples_per_s": 6987.0,
+      "steps": 16
+    },
+    {
+      "amp_bf16": true,
+      "batch_size": 256,
+      "elapsed_s": 1.1186,
+      "grad_finite": true,
+      "mode": "matched_mean",
+      "params": 1320292,
+      "peak_alloc_mib": 449.82,
+      "peak_reserved_mib": 470.0,
+      "rows_processed": 4096,
+      "samples_per_s": 3661.6,
+      "steps": 16
+    },
+    {
+      "amp_bf16": false,
+      "batch_size": 128,
+      "elapsed_s": 0.4193,
+      "grad_finite": true,
+      "mode": "covdir",
+      "params": 1320292,
+      "peak_alloc_mib": 308.21,
+      "peak_reserved_mib": 348.0,
+      "rows_processed": 4096,
+      "samples_per_s": 9769.7,
+      "steps": 32
+    },
+    {
+      "amp_bf16": true,
+      "batch_size": 128,
+      "elapsed_s": 0.4867,
+      "grad_finite": true,
+      "mode": "covdir",
+      "params": 1320292,
+      "peak_alloc_mib": 280.92,
+      "peak_reserved_mib": 314.0,
+      "rows_processed": 4096,
+      "samples_per_s": 8415.3,
+      "steps": 32
+    },
+    {
+      "amp_bf16": false,
+      "batch_size": 128,
+      "elapsed_s": 0.4311,
+      "grad_finite": true,
+      "mode": "orth_covdir",
+      "params": 1320292,
+      "peak_alloc_mib": 308.18,
+      "peak_reserved_mib": 344.0,
+      "rows_processed": 4096,
+      "samples_per_s": 9502.0,
+      "steps": 32
+    },
+    {
+      "amp_bf16": true,
+      "batch_size": 128,
+      "elapsed_s": 0.5107,
+      "grad_finite": true,
+      "mode": "orth_covdir",
+      "params": 1320292,
+      "peak_alloc_mib": 280.76,
+      "peak_reserved_mib": 306.0,
+      "rows_processed": 4096,
+      "samples_per_s": 8020.4,
+      "steps": 32
+    }
+  ]
+}

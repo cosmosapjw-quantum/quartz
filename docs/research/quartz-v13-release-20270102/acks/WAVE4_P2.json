@@ -1,0 +1,66 @@
+{
+  "schema": "quartz-v13-wave-ack-v1",
+  "wave": "WAVE4_P2",
+  "status": "DONE_TARGET_UNMET",
+  "timestamp": "2027-01-02T15:38:00+09:00",
+  "engine_sha256": "1f3229dbcfa1080f984b1373f4266e87bd6eaa284f64417b3668e13a03c37ef0",
+  "campaign": "a10_sf19_engine01",
+  "total_generations": 16,
+  "total_games_I9_teacher_free": 3072,
+  "best_by_prereg": {
+    "generation": 3,
+    "model_sha256": "7079d13c2bc52037f284b9158179004ef2fc28358309aa5bf64a0f3c270defc4",
+    "quiet_mse": 0.07554386772820787,
+    "quiet_corr": 0.2417704214910997,
+    "quiet_ce": 1.5915461059307818,
+    "proof3_raw_mse": 0.6849869683942369
+  },
+  "best_by_val_cal": {
+    "generation": 14,
+    "model_sha256": "66218a2ae77f25be8c2cdcb1d32f665014db3d3fedd7bf8a4052fa3fcc6702e0",
+    "quiet_mse": 0.04442936530959669,
+    "quiet_corr": 0.5365578652121288,
+    "quiet_ce": 1.631908859463002,
+    "proof3_raw_mse": 0.45416531006419847,
+    "diag_vs_n3_v4blk": "10W/20D/2L (0.625)"
+  },
+  "ablation_delta_gen2_a10_minus_a9": {
+    "quiet_mse": -0.033742,
+    "quiet_corr": 0.082665,
+    "proof3_raw_mse": -0.076127,
+    "quiet_ce": 0.002048
+  },
+  "sf1000_sealed_eval": {
+    "candidate": "7079d13c2bc52037f284b9158179004ef2fc28358309aa5bf64a0f3c270defc4",
+    "pairs": 96,
+    "games": 192,
+    "score": 0.010416666666666666,
+    "lower": 7.18706340734343e-05,
+    "target_score": 0.19175369018661326,
+    "sf_elo": 458.830557884461,
+    "sf_elo_interval": [-407.44692378136915, 785.4948884117748],
+    "sf_1000": false,
+    "receipt": "cfadeb0aef3cdc451c2e54e463d75046f64d64890211598c64f976caa1595e63"
+  },
+  "search_certified_facts": {
+    "pairs": 192,
+    "positions": 384,
+    "certified_mse": 0.0
+  },
+  "human_elo": null,
+  "teacher_free_I9": true,
+  "heldout_orbit_overlap_all_gens": 0,
+  "artifacts": [
+    "P2_A10_ENGINE01_MIGRATION.json",
+    "P2_GPU_PROFILING.json",
+    "P2_A10_ABLATION.json",
+    "P2_VALUE_ANALYSIS.md",
+    "EQUAL_COMPUTE_AB.json",
+    "SF_LADDER_V13.json",
+    "VALUE_SEPARATION_V13.json",
+    "SF1000_AUDIT.json",
+    "SF1000_CAMPAIGN.json",
+    "SF1000.pgn",
+    "SF1000_WITNESS.json"
+  ]
+}
