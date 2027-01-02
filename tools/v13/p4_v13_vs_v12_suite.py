@@ -120,7 +120,7 @@ def _run_9lane_p8(rc_bin: Path, v12_bin: Path, ckpt: Path, pairs_per_lane: int) 
                     else:
                         losses += 1
                     for m in mvlogs:
-                        rtt_ms = float(m["client_rtt_ns"]) / 1e6
+                        rtt_ms = float(m["rtt_ns"]) / 1e6
                         if m["side"] == "rc":
                             rc_rtts_ms.append(rtt_ms)
                         else:

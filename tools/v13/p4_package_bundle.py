@@ -202,20 +202,39 @@ def main() -> int:
     if venv_dir.exists():
         shutil.rmtree(venv_dir)
     try:
-        sp.run([sys.executable, "-m", "venv", "--system-site-packages", str(venv_dir)], check=True)
+        import site
+
+        parent_sites = [p for p in site.getsitepackages() if Path(p).is_dir()]
+        sp.run([sys.executable, "-m", "venv", str(venv_dir)], check=True)
         vpy = venv_dir / "bin/python"
+        # Expose pre-installed runtime deps (torch, numpy, chess) offline via .pth while
+        # ensuring `quartz` itself resolves strictly from the newly installed wheel.
+        vsites = sp.check_output(
+            [str(vpy), "-c", "import site; print(site.getsitepackages()[0])"], text=True
+        ).strip()
+        (Path(vsites) / "z_parent_deps.pth").write_text("\n".join(parent_sites) + "\n", encoding="utf-8")
         sp.run([str(vpy), "-m", "pip", "install", "--no-deps", "--force-reinstall", str(whl_path)], check=True)
-        uci_help = sp.check_output([str(venv_dir / "bin/quartz-uci"), "--help"], text=True)
-        eval_help = sp.check_output([str(venv_dir / "bin/quartz-eval"), "--help"], text=True)
-        mig_help = sp.check_output([str(venv_dir / "bin/quartz-migrate"), "--help"], text=True)
-        ckpt_chk = json.loads(sp.check_output([str(venv_dir / "bin/quartz-migrate"), "--check-checkpoint", str(ASSETS / "models/fit171_p0_s1711_alloc_spread.pt")], text=True))
+        clean_env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
+        clean_env["CUDA_VISIBLE_DEVICES"] = ""
+        clean_env["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
+        # Verify quartz resolves strictly inside the clean venv (not the git checkout)
+        qfile = sp.check_output([str(vpy), "-c", "import quartz; print(quartz.__file__)"], cwd=str(venv_dir), env=clean_env, text=True).strip()
+        require(Path(qfile).resolve().is_relative_to(venv_dir.resolve()), f"wheel not isolated: {qfile}")
+        uci_help = sp.check_output([str(venv_dir / "bin/quartz-uci"), "--help"], cwd=str(venv_dir), env=clean_env, text=True)
+        eval_help = sp.check_output([str(venv_dir / "bin/quartz-eval"), "--help"], cwd=str(venv_dir), env=clean_env, text=True)
+        mig_help = sp.check_output([str(venv_dir / "bin/quartz-migrate"), "--help"], cwd=str(venv_dir), env=clean_env, text=True)
+        ckpt_chk = json.loads(
+            sp.check_output(
+                [str(venv_dir / "bin/quartz-migrate"), "--check-checkpoint", str(ASSETS / "models/fit171_p0_s1711_alloc_spread.pt")],
+                cwd=str(venv_dir), env=clean_env, text=True,
+            )
+        )
         require(ckpt_chk.get("ok") is True and ckpt_chk.get("all_finite") is True, ckpt_chk)
         # 1-move CPU-fallback UCI roundtrip
         uci_in = "uci\nisready\nposition startpos\ngo movetime 50\nquit\n"
         uci_out = sp.check_output(
             [str(venv_dir / "bin/quartz-uci"), "--binary", str(bin_path), "--allow-cpu-fallback"],
-            input=uci_in, text=True,
-            env=dict(os.environ, CUDA_VISIBLE_DEVICES="", CUBLAS_WORKSPACE_CONFIG=":4096:8"),
+            input=uci_in, cwd=str(venv_dir), env=clean_env, text=True,
             timeout=60,
         )
         require("uciok" in uci_out and "readyok" in uci_out and "bestmove " in uci_out, uci_out[-500:])
@@ -225,6 +244,7 @@ def main() -> int:
             wheel=whl_path.name,
             wheel_sha256=_sha(whl_path),
             wheel_bytes=whl_path.stat().st_size,
+            isolated_quartz_file=qfile,
             quartz_uci_help_ok=("--allow-cpu-fallback" in uci_help),
             quartz_eval_help_ok=("--multiparty" in eval_help or "evaluation" in eval_help.lower()),
             quartz_migrate_help_ok=("--check-checkpoint" in mig_help),
