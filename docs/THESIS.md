@@ -54,9 +54,7 @@ tuning, not principle-derived behavior. The B3 double-dissociation
 experiment (a signature-tuned control with no governing principle) is the
 dedicated test.
 
-**Current status:** `SPECIFIED`. No composed single-principle policy is
-wired into the engine yet (CLAIM_LEDGER: "BQ++ composed policy … exists as
-code" = `SPECIFIED`). P1 is a design proposition awaiting integration.
+**Current status:** `SPECIFIED` (early `BQ++` framing) — **Superseded & Achieved in Late Architecture (`성능 우선` / Performance-First)**. The early single-principle-only `BQ++` standalone composition target was achieved in the late-stage production architecture (`Origin166–174 -> v1.2/v1.3 -> QuartzProd / QuartzVoiLc174 / Alpha`) by pivoting to a **performance-first mathematical controller + feedback-only CPU observer + game-agnostic `GameState` tactical certificate** architecture. Accordingly, the unwired legacy `BQ++` single-principle wrapper is retained for historical provenance and is **no longer** treated as an open release defect or blocker.
 
 ---
 

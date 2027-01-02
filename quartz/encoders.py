@@ -334,6 +334,12 @@ class GoEncoder(GameEncoder):
         view[enc[1] > 0.5] = -player
         return board
 
+    def legal_mask(self, board_flat: np.ndarray) -> np.ndarray:
+        """Binary mask of empty board intersections plus pass action (N*N)."""
+        mask = super().legal_mask(board_flat)
+        mask[self._board_size ** 2] = 1.0
+        return mask
+
 
 # ════════════════════════════════════════════
 # § Chess Encoder (8×8)
@@ -396,6 +402,144 @@ class ChessEncoder(GameEncoder):
         return board
 
 
+class OthelloEncoder(GameEncoder):
+    """2-plane current/opponent encoder for Othello (6x6, 8x8) with pass action."""
+
+    def __init__(self, board_size: int = 8):
+        self._board_size = board_size
+
+    @property
+    def n_channels(self) -> int:
+        return 2
+
+    @property
+    def board_size(self) -> int:
+        return self._board_size
+
+    @property
+    def n_actions(self) -> int:
+        return self._board_size**2 + 1
+
+    def encode(self, board_flat, player):
+        bs = self._board_size
+        enc = np.zeros((2, bs, bs), dtype=np.float32)
+        arr = np.asarray(board_flat).reshape(bs, bs)
+        enc[0] = arr == player
+        enc[1] = arr == -player
+        return enc
+
+    def decode(self, enc, player):
+        bs = self._board_size
+        board = np.zeros(bs * bs, dtype=np.int8)
+        view = board.reshape(bs, bs)
+        view[enc[0] > 0.5] = player
+        view[enc[1] > 0.5] = -player
+        return board
+
+    def legal_mask(self, board_flat: np.ndarray) -> np.ndarray:
+        bs = self._board_size
+        arr = np.asarray(board_flat).reshape(bs, bs)
+        mask = np.zeros(self.n_actions, dtype=np.float32)
+        for r in range(bs):
+            for c in range(bs):
+                if arr[r, c] != 0:
+                    continue
+                ok = False
+                for dr in (-1, 0, 1):
+                    for dc in (-1, 0, 1):
+                        if dr == 0 and dc == 0:
+                            continue
+                        nr, nc = r + dr, c + dc
+                        seen_opp = False
+                        while 0 <= nr < bs and 0 <= nc < bs and arr[nr, nc] == -1:
+                            seen_opp = True
+                            nr += dr
+                            nc += dc
+                        if seen_opp and 0 <= nr < bs and 0 <= nc < bs and arr[nr, nc] == 1:
+                            ok = True
+                            break
+                    if ok:
+                        break
+                if ok:
+                    mask[r * bs + c] = 1.0
+        if mask[: bs * bs].sum() == 0.0:
+            mask[bs * bs] = 1.0
+        return mask
+
+
+class Connect4Encoder(GameEncoder):
+    """2-plane encoder matching Rust `Gravity::encode_planes_into` (6x7, 7 column actions)."""
+
+    @property
+    def n_channels(self) -> int:
+        return 2
+
+    @property
+    def board_size(self) -> int:
+        return 7
+
+    @property
+    def n_actions(self) -> int:
+        return 7
+
+    def encode(self, board_flat, player):
+        arr = np.asarray(board_flat).reshape(6, 7)
+        enc = np.zeros((2, 6, 7), dtype=np.float32)
+        enc[0] = arr == player
+        enc[1] = arr == -player
+        return enc
+
+    def decode(self, enc, player):
+        board = np.zeros(42, dtype=np.int8)
+        view = board.reshape(6, 7)
+        view[enc[0] > 0.5] = player
+        view[enc[1] > 0.5] = -player
+        return board
+
+    def legal_mask(self, board_flat: np.ndarray) -> np.ndarray:
+        arr = np.asarray(board_flat).reshape(6, 7)
+        mask = np.zeros(7, dtype=np.float32)
+        for col in range(7):
+            if arr[5, col] == 0:
+                mask[col] = 1.0
+        return mask
+
+
+class HexEncoder(GameEncoder):
+    """2-plane encoder matching Rust `Hex::encode_planes_into` (5x5, 25 actions)."""
+
+    def __init__(self, board_size: int = 5):
+        self._board_size = board_size
+
+    @property
+    def n_channels(self) -> int:
+        return 2
+
+    @property
+    def board_size(self) -> int:
+        return self._board_size
+
+    @property
+    def n_actions(self) -> int:
+        return self._board_size**2
+
+    def encode(self, board_flat, player):
+        bs = self._board_size
+        arr = np.asarray(board_flat).reshape(bs, bs)
+        enc = np.zeros((2, bs, bs), dtype=np.float32)
+        enc[0] = arr == player
+        enc[1] = arr == -player
+        return enc
+
+    def decode(self, enc, player):
+        bs = self._board_size
+        board = np.zeros(bs * bs, dtype=np.int8)
+        view = board.reshape(bs, bs)
+        view[enc[0] > 0.5] = player
+        view[enc[1] > 0.5] = -player
+        return board
+
+
 # ════════════════════════════════════════════
 # § Encoder Registry
 # ════════════════════════════════════════════
@@ -424,6 +568,10 @@ ENCODERS = {
     "chess": lambda: ChessEncoder(),
     "chess960": lambda: ChessEncoder(),
     "tictactoe": lambda: GomokuEncoder(board_size=3, win_len=3),
+    "othello6": lambda: OthelloEncoder(board_size=6),
+    "othello8": lambda: OthelloEncoder(board_size=8),
+    "gravity_connect4": lambda: Connect4Encoder(),
+    "hex5": lambda: HexEncoder(board_size=5),
 }
 
 

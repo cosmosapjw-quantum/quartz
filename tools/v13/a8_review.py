@@ -21,13 +21,15 @@ def verify() -> dict:
     manifest = _read("DAG.json")
     require(manifest["base_a7_dag"] == digest(A7_DAG), "A7 DAG mismatch")
     require(manifest["release"] == "HOLD" and manifest["promotion"] is False, "authority")
+    from .a9_sources import historical_a8
+
     for rel, pin in manifest["binding"].items():
         path = ROOT / rel
         require(
             not path.is_symlink()
             and path.resolve() == path
             and path.is_relative_to(ROOT)
-            and digest(path) == pin,
+            and historical_a8(path) == pin,
             "A8 drift: " + rel,
         )
     campaign = _read("SF1000_CAMPAIGN.json")

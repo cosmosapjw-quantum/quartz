@@ -1,0 +1,173 @@
+{
+  "a7_engine": "3383acfaf486072a3d9253414b2a6841c87ef61ca58a9b7c1a415ce918b49946",
+  "a8_engine": "4fd993674ce5b6f05184a67632b2d00cdea9def180bccadd02f3619c477f5099",
+  "engine": "1c52805e68997676b8b6ec271e1bb965fc5746ad29e6c8809332f45674419bc8",
+  "fit": {
+    "diagnostic_only": true,
+    "diagnostics": {
+      "anchor_free": true,
+      "chunk_invariant": true,
+      "component_count": 1,
+      "direct_confirmation": false,
+      "edge_count": 11,
+      "edge_prior": 0.5,
+      "fixed_elo_scale": 400.0,
+      "max_edge_prob_residual": 0.076047,
+      "max_triad_elo_curl": 368.636,
+      "model": "bradley_terry_logistic_mle_v1",
+      "order_invariant": true,
+      "reference_connected": false,
+      "ridge_theta": 1e-06,
+      "rms_edge_prob_residual": 0.04688,
+      "triad_count": 4,
+      "uncertainty": "data_curvature_local_normal"
+    },
+    "human_elo": null,
+    "offset_b": 650.5136254160784,
+    "players": {
+      "E2": {
+        "calibrated_sf_elo": 534.2811149314383,
+        "component_id": 0,
+        "games": 32,
+        "internal_elo": -116.23251048464009,
+        "se": 92.20098299286417
+      },
+      "F2": {
+        "calibrated_sf_elo": 396.62420247665045,
+        "component_id": 0,
+        "games": 32,
+        "internal_elo": -253.88942293942796,
+        "se": 91.6537154419233
+      },
+      "N3": {
+        "calibrated_sf_elo": 500.1952265490821,
+        "component_id": 0,
+        "games": 80,
+        "internal_elo": -150.31839886699632,
+        "se": 78.82240864873523
+      },
+      "random": {
+        "calibrated_sf_elo": -38.9905384931418,
+        "component_id": 0,
+        "games": 32,
+        "internal_elo": -689.5041639092202,
+        "se": 135.43012504132753
+      },
+      "sf1320_eps30": {
+        "calibrated_sf_elo": 643.7962705312067,
+        "component_id": 0,
+        "games": 48,
+        "internal_elo": -6.717354884871771,
+        "se": 82.05303177634026
+      },
+      "sf1320_eps55": {
+        "calibrated_sf_elo": 398.2027273333914,
+        "component_id": 0,
+        "games": 80,
+        "internal_elo": -252.31089808268698,
+        "se": 79.37152292232288
+      },
+      "sf_1320": {
+        "calibrated_sf_elo": 1251.1988195330323,
+        "component_id": 0,
+        "games": 32,
+        "internal_elo": 600.6851941169538,
+        "se": 199.41861188452665
+      },
+      "sf_1450": {
+        "calibrated_sf_elo": 1518.801180466968,
+        "component_id": 0,
+        "games": 16,
+        "internal_elo": 868.2875550508895,
+        "se": 222.48928247463417
+      }
+    },
+    "residuals": {
+      "sf_1320": -68.8,
+      "sf_1450": 68.8
+    },
+    "scale": "stockfish-bt-ladder-diagnostic-v1",
+    "slope_a": 1.0
+  },
+  "matches": [
+    {
+      "D": 1,
+      "L": 13,
+      "W": 2,
+      "a": "sf_1320",
+      "b": "sf_1450"
+    },
+    {
+      "D": 0,
+      "L": 16,
+      "W": 0,
+      "a": "sf1320_eps30",
+      "b": "sf_1320"
+    },
+    {
+      "D": 1,
+      "L": 12,
+      "W": 3,
+      "a": "sf1320_eps55",
+      "b": "sf1320_eps30"
+    },
+    {
+      "D": 0,
+      "L": 0,
+      "W": 16,
+      "a": "sf1320_eps55",
+      "b": "random"
+    },
+    {
+      "D": 7,
+      "L": 1,
+      "W": 8,
+      "a": "N3",
+      "b": "sf1320_eps55"
+    },
+    {
+      "D": 2,
+      "L": 11,
+      "W": 3,
+      "a": "N3",
+      "b": "sf1320_eps30"
+    },
+    {
+      "D": 12,
+      "L": 2,
+      "W": 2,
+      "a": "N3",
+      "b": "E2"
+    },
+    {
+      "D": 8,
+      "L": 2,
+      "W": 6,
+      "a": "N3",
+      "b": "F2"
+    },
+    {
+      "D": 2,
+      "L": 0,
+      "W": 14,
+      "a": "N3",
+      "b": "random"
+    },
+    {
+      "D": 6,
+      "L": 1,
+      "W": 9,
+      "a": "E2",
+      "b": "sf1320_eps55"
+    },
+    {
+      "D": 7,
+      "L": 5,
+      "W": 4,
+      "a": "F2",
+      "b": "sf1320_eps55"
+    }
+  ],
+  "n_pairs": 8,
+  "stockfish_sha256": "00628bd9c9855c1b7ff93d7f8d51b413586cdc6336fe637f9a14a61531a05aca"
+}

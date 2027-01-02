@@ -147,6 +147,18 @@ pub trait GameState: Clone + Send + Sync + 'static {
         1
     }
 
+    /// True iff the game defines a claimable draw rule (e.g. FIDE threefold
+    /// repetition or fifty-move rule) that is currently claimable on `self`.
+    fn is_claimable_draw_state(&self) -> bool {
+        false
+    }
+
+    /// Optional exact defense count when every legal move allows an immediate
+    /// winning reply by the opponent (forced loss in 2 plies).
+    fn certify_forced_loss_in_two_defenses(&self) -> Option<usize> {
+        None
+    }
+
     /// [OPT] Check if move wins for current player without full apply_move.
     /// Default: apply_move + check terminal (expensive).
     /// Override for O(1) win check (e.g., Gomoku line scan).

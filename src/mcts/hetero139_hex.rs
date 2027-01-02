@@ -25,11 +25,15 @@ impl Hex {
             }
             s.board[i] = v;
         }
-        if s.connected(1) {
-            s.won = 1;
-        } else if s.connected(-1) {
-            s.won = -1;
+        let won_pos = s.connected(1);
+        let won_neg = s.connected(-1);
+        if won_pos && won_neg {
+            return Err("hex5 simultaneous winning connections for both players".to_string());
         }
+        if (won_pos && player == 1) || (won_neg && player == -1) {
+            return Err("hex5 side to move already has a winning connection".to_string());
+        }
+        s.won = if won_pos { 1 } else if won_neg { -1 } else { 0 };
         Ok(s)
     }
 
@@ -109,9 +113,6 @@ impl GameState for Hex {
         self.won != 0 || self.board.iter().all(|&v| v != 0)
     }
     fn outcome(&self) -> f32 {
-        if self.is_terminal() {
-            assert!(self.won != 0);
-        }
         f32::from(self.won * self.side)
     }
     fn hash(&self) -> u64 {
@@ -136,6 +137,16 @@ impl GameState for Hex {
         out.clear();
         out.extend(self.board.iter().map(|&v| f32::from(v == self.side)));
         out.extend(self.board.iter().map(|&v| f32::from(v == -self.side)));
+    }
+    fn board_state_record(&self) -> Vec<i64> {
+        self.board
+            .iter()
+            .map(|&v| match v {
+                1 => 1,
+                -1 => 2,
+                _ => 0,
+            })
+            .collect()
     }
 }
 #[cfg(test)]

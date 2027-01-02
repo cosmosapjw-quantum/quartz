@@ -37,6 +37,8 @@ impl ServerProdRuntime174 {
             conformal_fallback: false,
             visit_probs: Vec::new(),
             action_qs: Vec::new(),
+            visited_action_qs: Vec::new(),
+            pre_search_eval_value: None,
             root_value: None,
         };
         Ok(ServerSearchOutcome174 {

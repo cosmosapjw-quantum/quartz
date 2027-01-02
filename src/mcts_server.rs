@@ -3237,6 +3237,162 @@ fn dev_response_stamp(slot: usize) {
     });
 }
 
+fn board_has_line_win(board: &[i8], size: usize, win_len: usize, player: i8, exact: bool, caro: bool) -> bool {
+    let dirs = [(0isize, 1isize), (1, 0), (1, 1), (1, -1)];
+    for r in 0..size {
+        for c in 0..size {
+            if board[r * size + c] != player {
+                continue;
+            }
+            for &(dr, dc) in &dirs {
+                let pr = r as isize - dr;
+                let pc = c as isize - dc;
+                if pr >= 0 && pr < size as isize && pc >= 0 && pc < size as isize
+                    && board[pr as usize * size + pc as usize] == player
+                {
+                    continue;
+                }
+                let mut len = 0usize;
+                let mut nr = r as isize;
+                let mut nc = c as isize;
+                while nr >= 0 && nr < size as isize && nc >= 0 && nc < size as isize
+                    && board[nr as usize * size + nc as usize] == player
+                {
+                    len += 1;
+                    nr += dr;
+                    nc += dc;
+                }
+                if caro {
+                    if len == win_len {
+                        let before_blocked = !(pr >= 0 && pr < size as isize && pc >= 0 && pc < size as isize)
+                            || board[pr as usize * size + pc as usize] != 0;
+                        let after_blocked = !(nr >= 0 && nr < size as isize && nc >= 0 && nc < size as isize)
+                            || board[nr as usize * size + nc as usize] != 0;
+                        if !(before_blocked && after_blocked) {
+                            return true;
+                        }
+                    }
+                } else if exact {
+                    if len == win_len {
+                        return true;
+                    }
+                } else if len >= win_len {
+                    return true;
+                }
+            }
+        }
+    }
+    false
+}
+
+fn check_raw_board_winners(
+    board: &[i8],
+    size: usize,
+    win_len: usize,
+    player_to_move: i8,
+    exact_black: bool,
+    exact_white: bool,
+    caro: bool,
+    game_label: &str,
+) -> Result<(), (&'static str, String)> {
+    let b_won = board_has_line_win(board, size, win_len, 1, exact_black, caro);
+    let w_won = board_has_line_win(board, size, win_len, -1, exact_white, caro);
+    if b_won && w_won {
+        return Err((
+            "invalid_board_state",
+            format!("{game_label}: simultaneous winning lines for both players"),
+        ));
+    }
+    if (b_won && player_to_move == 1) || (w_won && player_to_move == -1) {
+        return Err((
+            "invalid_board_state",
+            format!("{game_label}: side to move already has a winning line"),
+        ));
+    }
+    Ok(())
+}
+
+fn compute_tactical_fact174<G: GameState>(
+    root: &G,
+    mv: G::Move,
+    out: &ServerSearchOutcome174,
+    claim_draw_policy: bool,
+    certify_tactical_facts: bool,
+    work_deadline_mono_ns: Option<u64>,
+) -> serde_json::Value {
+    let root_claimable = root.is_claimable_draw_state();
+    let after = root.apply_move(mv);
+    let mut kind: Option<&'static str> = None;
+    let mut exact_value: Option<f64> = None;
+    let mut claim_draw = false;
+    let mut forced_defenses: Option<usize> = None;
+    let mut counterfactual_alt_v: Option<f64> = None;
+    let mut counterfactual_source: Option<&'static str> = None;
+
+    if root.is_winning_move(mv) {
+        kind = Some("mate_in_1");
+        exact_value = Some(1.0);
+    } else if certify_tactical_facts
+        && work_deadline_mono_ns.map_or(true, |dl| {
+            crate::mcts::coevol166::mono_now_ns173().saturating_add(150_000) < dl
+        })
+    {
+        if let Some(defenses) = root.certify_forced_loss_in_two_defenses() {
+            kind = Some("forced_loss_in_2");
+            exact_value = Some(-1.0);
+            forced_defenses = Some(defenses);
+        }
+    }
+
+    if kind.is_none() && (root_claimable || after.is_claimable_draw_state()) {
+        // Decision-theoretic claim condition (zero magic constant):
+        // compare the guaranteed 0.0 draw claim against the best *visited* non-draw
+        // continuation sibling Q(s, a), falling back to the pre-search root NN eval
+        // `gpu_root_v` rather than the self-canceled 0.0 draw-leaf `top1_q`.
+        let cont_indices: std::collections::HashSet<usize> = root
+            .legal_moves()
+            .into_iter()
+            .filter(|&m| !root.apply_move(m).is_claimable_draw_state())
+            .map(|m| root.move_to_idx(m))
+            .collect();
+        let best_cont_q = out
+            .stats
+            .visited_action_qs
+            .iter()
+            .filter(|&&(idx, visits, _)| visits > 0 && cont_indices.contains(&idx))
+            .map(|&(_, _, q)| q as f64)
+            .reduce(f64::max);
+        let alt_v = if let Some(q) = best_cont_q {
+            counterfactual_source = Some("best_visited_non_draw_sibling_q");
+            Some(q)
+        } else if let Some(rv) = out.stats.pre_search_eval_value {
+            counterfactual_source = Some("pre_search_eval_value");
+            Some(rv as f64)
+        } else if cont_indices.is_empty() {
+            counterfactual_source = Some("no_non_draw_continuation");
+            out.stats.root_value.map(|v| v as f64)
+        } else {
+            None
+        };
+        counterfactual_alt_v = alt_v;
+        let should_claim = claim_draw_policy && alt_v.map_or(false, |v| v < 0.0);
+        kind = Some("claimable_draw");
+        claim_draw = should_claim;
+        if should_claim {
+            exact_value = Some(0.0);
+        }
+    }
+
+    serde_json::json!({
+        "kind": kind,
+        "exact_value": exact_value,
+        "claim_draw": claim_draw,
+        "forced_defenses": forced_defenses,
+        "counterfactual_alt_value": counterfactual_alt_v,
+        "counterfactual_source": counterfactual_source,
+    })
+}
+
 fn format_shared_move_response174(
     move_val: u64,
     move_str: &str,
@@ -3246,6 +3402,7 @@ fn format_shared_move_response174(
     next_outcome_p1: f32,
     next_player: i8,
     next_legal_count: usize,
+    tactical_fact: Option<serde_json::Value>,
     timing: &RequestTiming110,
 ) -> String {
     dev_response_stamp(0);
@@ -3286,6 +3443,9 @@ fn format_shared_move_response174(
     if out.stats.root_value.is_none() {
         j["policy_source"] = serde_json::json!("certified_unique_defense");
         j["value_available"] = serde_json::json!(false);
+    }
+    if let Some(tf) = tactical_fact {
+        j["tactical_fact"] = tf;
     }
     let request_wall_ns = timing.t_recv.elapsed().as_nanos() as u64;
     dev_response_stamp(1);
@@ -3370,6 +3530,7 @@ fn dispatch_lane_move174<G: GameState>(
     ctrl_opt: Option<ControllerMode166>,
     t_recv: Instant,
     t_recv_mono_ns: u64,
+    tactical_opts: Option<(&G, bool, bool)>,
     format_mv: impl Fn(G::Move) -> (u64, String),
 ) -> String {
     if state.is_terminal() {
@@ -3445,6 +3606,16 @@ fn dispatch_lane_move174<G: GameState>(
         } else {
             0.0
         };
+        let tactical_fact = tactical_opts.map(|(root, claim_draw_policy, certify_tactical_facts)| {
+            compute_tactical_fact174(
+                root,
+                mv,
+                &out,
+                claim_draw_policy,
+                certify_tactical_facts,
+                work_deadline_mono_ns,
+            )
+        });
         return format_shared_move_response174(
             mv_u64,
             &mv_str,
@@ -3454,6 +3625,7 @@ fn dispatch_lane_move174<G: GameState>(
             next_out_p1,
             next_st.current_player(),
             next_st.legal_move_count(),
+            tactical_fact,
             &timing,
         );
     }
@@ -3577,6 +3749,9 @@ fn handle_move_request_origin174(
                     if let Err((c, m)) = check_board_parity_unless_setup110(obj, &b, player, game) {
                         return server_err_json(c, &m);
                     }
+                    if let Err((c, m)) = check_raw_board_winners(&b, 3, 3, player, false, false, false, "tictactoe") {
+                        return server_err_json(c, &m);
+                    }
                     TicTacToe::from_board(&b, player)
                 }
                 Ok(None) => TicTacToe::initial(),
@@ -3590,7 +3765,7 @@ fn handle_move_request_origin174(
                 return server_err_json(c, &m);
             }
             dispatch_lane_move174(
-                runtime, "tictactoe", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns,
+                runtime, "tictactoe", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns, None,
                 |best| (best as u64, format!("({},{})", best / 3, best % 3)),
             )
         }
@@ -3609,7 +3784,7 @@ fn handle_move_request_origin174(
                 return server_err_json(c, &m);
             }
             dispatch_lane_move174(
-                runtime, "othello6", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns,
+                runtime, "othello6", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns, None,
                 |best| (best as u64, if best == 36 { "pass".to_string() } else { format!("({},{})", best / 6, best % 6) }),
             )
         }
@@ -3628,7 +3803,7 @@ fn handle_move_request_origin174(
                 return server_err_json(c, &m);
             }
             dispatch_lane_move174(
-                runtime, "othello8", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns,
+                runtime, "othello8", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns, None,
                 |best| (best as u64, if best == 64 { "pass".to_string() } else { format!("({},{})", best / 8, best % 8) }),
             )
         }
@@ -3667,7 +3842,7 @@ fn handle_move_request_origin174(
                 return server_err_json(c, &m);
             }
             dispatch_lane_move174(
-                runtime, "gravity_connect4", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns,
+                runtime, "gravity_connect4", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns, None,
                 |best| (best as u64, format!("col {}", best)),
             )
         }
@@ -3706,7 +3881,7 @@ fn handle_move_request_origin174(
                 return server_err_json(c, &m);
             }
             dispatch_lane_move174(
-                runtime, "hex5", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns,
+                runtime, "hex5", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns, None,
                 |best| (best as u64, format!("({},{})", best / 5, best % 5)),
             )
         }
@@ -3729,6 +3904,9 @@ fn handle_move_request_origin174(
                     if let Err((c, m)) = check_board_parity_unless_setup110(obj, &b, player, game) {
                         return server_err_json(c, &m);
                     }
+                    if let Err((c, m)) = check_raw_board_winners(&b, 7, 4, player, false, false, false, "gomoku7") {
+                        return server_err_json(c, &m);
+                    }
                     let b12: Vec<i64> = b.iter().map(|&v| if v == 1 { 1 } else if v == -1 { 2 } else { 0 }).collect();
                     let p12 = if player == 1 { 1u8 } else { 2u8 };
                     Gomoku::from_board_12(7, 4, &b12, p12)
@@ -3744,7 +3922,7 @@ fn handle_move_request_origin174(
                 return server_err_json(c, &m);
             }
             dispatch_lane_move174(
-                runtime, "gomoku7", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns,
+                runtime, "gomoku7", state, MctsConfig::evaluation(1.4), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns, None,
                 |best| (best as u64, format!("({},{})", best / 7, best % 7)),
             )
         }
@@ -3778,6 +3956,15 @@ fn handle_move_request_origin174(
             let base = match parse_strict_board_i8(obj, 225, &[-1, 0, 1], game) {
                 Ok(Some(b)) => {
                     if let Err((c, m)) = check_board_parity_unless_setup110(obj, &b, player, game) {
+                        return server_err_json(c, &m);
+                    }
+                    let (eb, ew, caro) = match variant {
+                        GomokuVariant::Freestyle => (false, false, false),
+                        GomokuVariant::Standard => (true, true, false),
+                        GomokuVariant::Omok | GomokuVariant::Renju => (true, false, false),
+                        GomokuVariant::Caro => (false, false, true),
+                    };
+                    if let Err((c, m)) = check_raw_board_winners(&b, 15, 5, player, eb, ew, caro, game) {
                         return server_err_json(c, &m);
                     }
                     Gomoku15::from_board(&b, player, variant)
@@ -3835,6 +4022,7 @@ fn handle_move_request_origin174(
                             next_out_p1,
                             next_st.current_player(),
                             next_st.legal_move_count(),
+                            None,
                             &timing,
                         )
                     }
@@ -3842,7 +4030,7 @@ fn handle_move_request_origin174(
                 };
             }
             dispatch_lane_move174(
-                runtime, "gomoku15_omok", state, gomoku15_quartz(variant), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns,
+                runtime, "gomoku15_omok", state, gomoku15_quartz(variant), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns, None,
                 |best| (best as u64, format!("({},{})", best as usize / 15, best as usize % 15)),
             )
         }
@@ -3927,15 +4115,13 @@ fn handle_move_request_origin174(
             }
             let wire = (default_960 || obj.contains_key("fen") || obj.contains_key("chess960_index"))
                 .then(|| state.clone());
-            let raw_resp = dispatch_lane_move174(
-                runtime, "chess", state, chess_quartz(), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns,
+            let tactical_opts = root_snapshot
+                .as_ref()
+                .map(|r| (r, claim_draw_policy, certify_tactical_facts));
+            dispatch_lane_move174(
+                runtime, "chess", state, chess_quartz(), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns, tactical_opts,
                 |best| (best.0 as u64, wire.as_ref().map_or_else(|| best.to_uci(), |s| s.state151_wire_move(best))),
-            );
-            if let Some(root) = root_snapshot {
-                annotate_chess_tactical_fact(&root, raw_resp, claim_draw_policy, certify_tactical_facts)
-            } else {
-                raw_resp
-            }
+            )
         }
         _ if parse_go_game(game).is_some() => {
             let (size, default_ruleset) = parse_go_game(game).unwrap();
@@ -4015,7 +4201,7 @@ fn handle_move_request_origin174(
             }
             let lane_key = if size == 9 { "go9_cn" } else { game };
             dispatch_lane_move174(
-                runtime, lane_key, state, go_quartz(size), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns,
+                runtime, lane_key, state, go_quartz(size), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns, None,
                 |best| {
                     let ms = if best as usize == size * size {
                         "pass".to_string()
@@ -9412,66 +9598,6 @@ fn handle_selfplay_nn_run(line: &str) -> String {
     }
 }
 
-fn annotate_chess_tactical_fact(
-    root: &Chess,
-    raw_resp: String,
-    claim_draw_policy: bool,
-    certify_tactical_facts: bool,
-) -> String {
-    let Ok(mut val) = serde_json::from_str::<serde_json::Value>(&raw_resp) else {
-        return raw_resp;
-    };
-    let Some(obj) = val.as_object_mut() else {
-        return raw_resp;
-    };
-    if obj.contains_key("error") {
-        return raw_resp;
-    }
-    let chosen_idx = obj
-        .get("chosen_idx")
-        .or_else(|| obj.get("move"))
-        .and_then(|v| v.as_u64())
-        .map(|v| v as usize);
-    let chosen_mv = chosen_idx.and_then(|idx| root.idx_to_move(idx));
-    let root_claimable = root.is_claimable_draw_now();
-    let mut kind: Option<&'static str> = None;
-    let mut exact_value: Option<f64> = None;
-    let mut claim_draw = false;
-    let mut forced_defenses: Option<usize> = None;
-    if let Some(mv) = chosen_mv {
-        let after = root.apply_move(mv);
-        if root.is_winning_move(mv) {
-            kind = Some("mate_in_1");
-            exact_value = Some(1.0);
-        } else if certify_tactical_facts {
-            if let Some(witness) = root.forced_loss_in_two_witness() {
-                kind = Some("forced_loss_in_2");
-                exact_value = Some(-1.0);
-                forced_defenses = Some(witness.len());
-            }
-        }
-        if kind.is_none() && (root_claimable || after.is_claimable_draw_now()) {
-            let rv = obj.get("root_value").and_then(|v| v.as_f64());
-            let should_claim = claim_draw_policy && rv.map_or(false, |v| v < -0.05);
-            kind = Some("claimable_draw");
-            claim_draw = should_claim;
-            if should_claim {
-                exact_value = Some(0.0);
-            }
-        }
-    }
-    obj.insert(
-        "tactical_fact".to_string(),
-        serde_json::json!({
-            "kind": kind,
-            "exact_value": exact_value,
-            "claim_draw": claim_draw,
-            "forced_defenses": forced_defenses,
-        }),
-    );
-    serde_json::to_string(&val).unwrap_or(raw_resp)
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -9941,44 +10067,167 @@ mod tests {
     }
 
     #[test]
-    fn a8_annotate_tactical_fact_separates_mate_loss_and_claim_draw() {
+    fn a9_compute_tactical_fact_uses_counterfactual_continuation_and_real_mcts() {
+        let make_outcome = |chosen_idx: usize, root_value: Option<f32>, pre_v: Option<f32>, visited: Vec<(usize, u32, f32)>| {
+            ServerSearchOutcome174 {
+                chosen_idx,
+                stats: crate::mcts::coevol166::SearchRunStats166 {
+                    chosen_idx,
+                    total_wall_ns: 0,
+                    prefetch0_ns: 0,
+                    block0_ns: 0,
+                    mandatory_block0_overrun: false,
+                    deadline_miss: false,
+                    observer_ns: 0,
+                    blocks: 1,
+                    sims_total: 16,
+                    focus_blocks: 0,
+                    gpu_blocks: 0,
+                    optional_skipped: 0,
+                    late_dropped: 0,
+                    early_stopped: false,
+                    conformal_fallback: false,
+                    visit_probs: vec![(chosen_idx, 1.0)],
+                    action_qs: visited.iter().map(|&(i, _, q)| (i, q)).collect(),
+                    visited_action_qs: visited,
+                    pre_search_eval_value: pre_v,
+                    root_value,
+                },
+                search_path: "test",
+                controller_mode: "quartz_prod",
+                evaluator_loaded: false,
+                evaluator_kind: "test".to_string(),
+                evaluator_sha256: None,
+                weights_digest: 0,
+                observer_kind: "test",
+                observer_sha256: None,
+                fpu_reduction: 0.0,
+            }
+        };
+
         let mate_root = Chess::from_fen("k7/2Q5/1K6/8/8/8/8/8 w - - 0 1").unwrap();
         let q_b7 = find_chess_move_by_uci(&mate_root, "c7b7").unwrap();
-        let resp = serde_json::json!({"chosen_idx": mate_root.move_to_idx(q_b7), "root_value": 0.2}).to_string();
-        let out: serde_json::Value =
-            serde_json::from_str(&annotate_chess_tactical_fact(&mate_root, resp, true, true)).unwrap();
-        assert_eq!(out["tactical_fact"]["kind"], "mate_in_1");
-        assert_eq!(out["tactical_fact"]["exact_value"], 1.0);
-        assert_eq!(out["tactical_fact"]["claim_draw"], false);
+        let out_m = compute_tactical_fact174(
+            &mate_root,
+            q_b7,
+            &make_outcome(mate_root.move_to_idx(q_b7), Some(0.2), None, vec![]),
+            true,
+            true,
+            None,
+        );
+        assert_eq!(out_m["kind"], "mate_in_1");
+        assert_eq!(out_m["exact_value"], 1.0);
+        assert_eq!(out_m["claim_draw"], false);
 
         let loss_root = Chess::from_fen("7k/p7/5K2/8/8/8/6Q1/8 b - - 0 1").unwrap();
         let a6 = find_chess_move_by_uci(&loss_root, "a7a6").unwrap();
-        let lresp = serde_json::json!({"chosen_idx": loss_root.move_to_idx(a6), "root_value": 0.1}).to_string();
-        let lout: serde_json::Value =
-            serde_json::from_str(&annotate_chess_tactical_fact(&loss_root, lresp, true, true)).unwrap();
-        assert_eq!(lout["tactical_fact"]["kind"], "forced_loss_in_2");
-        assert_eq!(lout["tactical_fact"]["exact_value"], -1.0);
-        assert_eq!(lout["tactical_fact"]["forced_defenses"], 3);
+        let out_l = compute_tactical_fact174(
+            &loss_root,
+            a6,
+            &make_outcome(loss_root.move_to_idx(a6), Some(0.1), None, vec![]),
+            true,
+            true,
+            None,
+        );
+        assert_eq!(out_l["kind"], "forced_loss_in_2");
+        assert_eq!(out_l["exact_value"], -1.0);
+        assert_eq!(out_l["forced_defenses"], 3);
 
+        // Self-canceling regression: chosen draw move has root_value == 0.0, while the best
+        // visited non-draw continuation sibling is negative -> MUST claim draw!
         let mut rep = Chess::standard();
         for u in ["g1f3", "g8f6", "f3g1", "f6g8", "g1f3", "g8f6", "f3g1"] {
             let mv = find_chess_move_by_uci(&rep, u).unwrap();
             rep = rep.apply_move(mv);
         }
         let f6g8 = find_chess_move_by_uci(&rep, "f6g8").unwrap();
-        let lose_draw = serde_json::json!({"chosen_idx": rep.move_to_idx(f6g8), "root_value": -0.3}).to_string();
-        let d_yes: serde_json::Value =
-            serde_json::from_str(&annotate_chess_tactical_fact(&rep, lose_draw, true, true)).unwrap();
-        assert_eq!(d_yes["tactical_fact"]["kind"], "claimable_draw");
-        assert_eq!(d_yes["tactical_fact"]["claim_draw"], true);
-        assert_eq!(d_yes["tactical_fact"]["exact_value"], 0.0);
+        let e7e5 = find_chess_move_by_uci(&rep, "e7e5").unwrap();
+        let draw_idx = rep.move_to_idx(f6g8);
+        let cont_idx = rep.move_to_idx(e7e5);
+        let d_yes = compute_tactical_fact174(
+            &rep,
+            f6g8,
+            &make_outcome(draw_idx, Some(0.0), None, vec![(draw_idx, 12, 0.0), (cont_idx, 4, -0.25)]),
+            true,
+            true,
+            None,
+        );
+        assert_eq!(d_yes["kind"], "claimable_draw");
+        assert_eq!(d_yes["claim_draw"], true);
+        assert_eq!(d_yes["exact_value"], 0.0);
+        assert_eq!(d_yes["counterfactual_source"], "best_visited_non_draw_sibling_q");
 
-        let win_draw = serde_json::json!({"chosen_idx": rep.move_to_idx(f6g8), "root_value": 0.4}).to_string();
-        let d_no: serde_json::Value =
-            serde_json::from_str(&annotate_chess_tactical_fact(&rep, win_draw, true, true)).unwrap();
-        assert_eq!(d_no["tactical_fact"]["kind"], "claimable_draw");
-        assert_eq!(d_no["tactical_fact"]["claim_draw"], false);
-        assert!(d_no["tactical_fact"]["exact_value"].is_null());
+        // Winning continuation sibling (+0.4) -> MUST NOT claim draw!
+        let d_no = compute_tactical_fact174(
+            &rep,
+            f6g8,
+            &make_outcome(draw_idx, Some(0.0), None, vec![(draw_idx, 12, 0.0), (cont_idx, 4, 0.4)]),
+            true,
+            true,
+            None,
+        );
+        assert_eq!(d_no["kind"], "claimable_draw");
+        assert_eq!(d_no["claim_draw"], false);
+        assert!(d_no["exact_value"].is_null());
+
+        // Fallback to pre_search_eval_value when no non-draw sibling was visited.
+        let d_pre = compute_tactical_fact174(
+            &rep,
+            f6g8,
+            &make_outcome(draw_idx, Some(0.0), Some(-0.4), vec![(draw_idx, 16, 0.0)]),
+            true,
+            true,
+            None,
+        );
+        assert_eq!(d_pre["claim_draw"], true);
+        assert_eq!(d_pre["counterfactual_source"], "pre_search_eval_value");
+
+        // Real end-to-end MCTS server call:
+        // 1) White winning up two queens (Q on a4 & d2): must NOT claim draw!
+        let raw_req = serde_json::json!({
+            "cmd": "move",
+            "game": "chess",
+            "fen": "7k/8/8/8/Q7/8/3Q4/4K3 b - - 0 40",
+            "moves": ["h8g8", "a4b4", "g8h8", "b4a4", "h8g8", "a4b4", "g8h8"],
+            "controller_mode": "quartz_prod",
+            "budget_us": 8000,
+            "seed": 99,
+            "claim_draw_policy": true,
+            "certify_tactical_facts": true
+        })
+        .to_string();
+        let mut rt = ServerProdRuntime174::new();
+        let parsed_obj: serde_json::Map<String, serde_json::Value> =
+            serde_json::from_str(&raw_req).unwrap();
+        let resp_str = handle_move_request_origin174(&mut rt, &parsed_obj, &raw_req, Instant::now(), crate::mcts::coevol166::mono_now_ns173());
+        let resp_val: serde_json::Value = serde_json::from_str(&resp_str).unwrap();
+        assert!(resp_val.get("error").is_none(), "unexpected error: {resp_val}");
+        assert_eq!(resp_val["tactical_fact"]["claim_draw"], false, "{resp_val}");
+
+        // 2) Black losing down two queens on a 2-fold-about-to-3-fold repetition (`half = 7 < 100`):
+        //    `g8h8` claims the saving 3-fold draw (`0.0`), while non-draw continuations leave Black down two queens -> MUST fire `claim_draw: true`!
+        let lose_req = serde_json::json!({
+            "cmd": "move",
+            "game": "chess",
+            "fen": "7k/8/8/8/Q7/8/3Q4/4K3 w - - 0 40",
+            "moves": ["a4b4", "h8g8", "b4a4", "g8h8", "a4b4", "h8g8", "b4a4"],
+            "controller_mode": "quartz_prod",
+            "budget_us": 20000,
+            "seed": 99,
+            "claim_draw_policy": true,
+            "certify_tactical_facts": true
+        })
+        .to_string();
+        let parsed_lose: serde_json::Map<String, serde_json::Value> =
+            serde_json::from_str(&lose_req).unwrap();
+        let lose_str = handle_move_request_origin174(&mut rt, &parsed_lose, &lose_req, Instant::now(), crate::mcts::coevol166::mono_now_ns173());
+        let lose_val: serde_json::Value = serde_json::from_str(&lose_str).unwrap();
+        assert!(lose_val.get("error").is_none(), "unexpected error: {lose_val}");
+        assert_eq!(lose_val["move_str"], "g8h8", "losing Black must pick the saving 3-fold draw move: {lose_val}");
+        assert_eq!(lose_val["tactical_fact"]["kind"], "claimable_draw", "{lose_val}");
+        assert_eq!(lose_val["tactical_fact"]["claim_draw"], true, "{lose_val}");
+        assert_eq!(lose_val["tactical_fact"]["exact_value"], 0.0, "{lose_val}");
+        assert!(lose_val["request_wall_ms"].is_number());
     }
 
     #[test]

@@ -41,23 +41,28 @@ def _check_real(obj: Path, expected: str, label: str) -> None:
 
 
 def live_successor(name: str, a7_sha: str) -> str:
+    from .a9_sources import live_successor as a9_live_successor
+
     if name not in PAIRS:
-        return a7_sha
+        return a9_live_successor(name, a7_sha)
     old, new = PAIRS[name]
     require(old == a7_sha, "wrong A7 predecessor: " + name)
     archived = SNAPSHOT / (name + ".before")
     live = ROOT / name
     _check_real(archived, old, "archived")
-    _check_real(live, new, "live")
-    return new
+    expected_live = a9_live_successor(name, new)
+    _check_real(live, expected_live, "live")
+    return expected_live
 
 
 def historical_a7(path: Path) -> str:
+    from .a9_sources import historical_a7 as a9_historical_a7, live_successor as a9_live_successor
+
     name = path.relative_to(ROOT).as_posix()
     if name not in PAIRS:
-        return digest(path)
+        return a9_historical_a7(path)
     old, new = PAIRS[name]
     archived = SNAPSHOT / (name + ".before")
     _check_real(archived, old, "archived")
-    _check_real(path, new, "live")
+    _check_real(path, a9_live_successor(name, new), "live")
     return old

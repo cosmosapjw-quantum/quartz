@@ -42,14 +42,25 @@ impl Gravity {
                 }
             }
         }
+        let mut won_pos = false;
+        let mut won_neg = false;
         for row in 0..6 {
             for col in 0..7 {
                 let c = s.board[row * 7 + col];
-                if c != 0 && s.four(col, row, c) {
-                    s.won = c;
+                if c == 1 && s.four(col, row, 1) {
+                    won_pos = true;
+                } else if c == -1 && s.four(col, row, -1) {
+                    won_neg = true;
                 }
             }
         }
+        if won_pos && won_neg {
+            return Err("gravity_connect4 simultaneous winning lines for both players".to_string());
+        }
+        if (won_pos && player == 1) || (won_neg && player == -1) {
+            return Err("gravity_connect4 side to move already has a winning line".to_string());
+        }
+        s.won = if won_pos { 1 } else if won_neg { -1 } else { 0 };
         Ok(s)
     }
 
@@ -142,6 +153,16 @@ impl GameState for Gravity {
         out.clear();
         out.extend(self.board.iter().map(|&v| f32::from(v == self.side)));
         out.extend(self.board.iter().map(|&v| f32::from(v == -self.side)));
+    }
+    fn board_state_record(&self) -> Vec<i64> {
+        self.board
+            .iter()
+            .map(|&v| match v {
+                1 => 1,
+                -1 => 2,
+                _ => 0,
+            })
+            .collect()
     }
     fn num_actions(&self) -> usize {
         7

@@ -302,6 +302,10 @@ impl Gomoku {
     /// the `GomokuUndo` blob needed to reverse the mutation.
     #[inline]
     fn apply_move_mut_internal(&mut self, mv: usize) -> GomokuUndo {
+        assert!(
+            !self.is_terminal() && mv < self.size * self.size && self.board[mv] == 0,
+            "illegal Gomoku move {mv}"
+        );
         let player = self.current_player;
         let undo = GomokuUndo {
             pos: mv as u16,
@@ -618,6 +622,9 @@ impl GameState for Gomoku {
     fn hash(&self) -> u64 {
         self.hash
     }
+    fn tt_hash(&self) -> u64 {
+        crate::game::tt_combine(self.hash, ((self.size as u64) << 8) | (self.win_len as u64))
+    }
     fn identity127(&self)->Option<(u8,[u64;3])>{
         if self.identity127_mode==0{return None;}
         let (a,b)=self.proof111_masks().expect("scoped Gomoku7 identity");
@@ -638,11 +645,7 @@ impl GameState for Gomoku {
     }
 
     fn idx_to_move(&self, idx: usize) -> Option<usize> {
-        if idx < self.size * self.size {
-            Some(idx)
-        } else {
-            None
-        }
+        (idx < self.size * self.size && !self.is_terminal() && self.board[idx] == 0).then_some(idx)
     }
 
     /// NN 입력 feature planes (AlphaZero-style: [17, H, W])

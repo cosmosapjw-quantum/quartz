@@ -40,8 +40,10 @@ UCI_ELO_MIN = 1320
 UCI_ELO_MAX = 3190
 UCI_REQUIRED_THREADS = 1
 UCI_REQUIRED_HASH = 16
+MIN_CUTOFF_PAIRS = 64
 
 _TAG = re.compile(r'\[([A-Za-z]+) "([^"\n]*)"\]')
+_EMT_RE = re.compile(r"\{\[%emt\s+(\d+):([0-5]\d):([0-5]\d)\.(\d{3})\]\}")
 _SCORE = {"1-0": 1.0, "0-1": 0.0, "1/2-1/2": 0.5}
 _SPEC_KEYS = {
     "game",
@@ -91,6 +93,104 @@ def sf_elo_from_score(p: float, anchor_uci_elo: int = UCI_ELO_MIN) -> float | No
     if p <= 0.0 or p >= 1.0:
         return None
     return anchor_uci_elo + 400.0 * (math.log10(p) - math.log10(1.0 - p))
+
+
+def power_summary(
+    pairs: int,
+    attempt: int = 1,
+    target: int = 1000,
+    anchor_uci_elo: int = UCI_ELO_MIN,
+) -> dict:
+    """Compute exact minimum passing score & Elo power metrics for `pairs` two-seat pairs."""
+    check(type(pairs) is int and pairs > 0, "pairs must be positive int")
+    check(type(attempt) is int and attempt >= 1, "attempt must be >= 1")
+    p_star = target_score(target, anchor_uci_elo)
+    risk = pe.RISK / (attempt * (attempt + 1))
+    barrier = math.log(2.0 / risk)
+    min_quarter_sum = None
+    for total_q in range(0, 4 * pairs + 1):
+        # Tightest variance distribution for given sum (concentrated near mean) gives
+        # the earliest crossing threshold:
+        lo_val = total_q // pairs
+        hi_cnt = total_q - lo_val * pairs
+        tight = [0, 0, 0, 0, 0]
+        tight[lo_val] = pairs - hi_cnt
+        if hi_cnt > 0:
+            tight[lo_val + 1] = hi_cnt
+        if pe._lower(tight, barrier) > p_star:
+            min_quarter_sum = total_q
+            break
+    min_score = (min_quarter_sum / (4.0 * pairs)) if min_quarter_sum is not None else None
+    max_zero_hi = 1.0 - pe._lower([pairs, 0, 0, 0, 0][::-1], barrier)
+    return dict(
+        pairs=pairs,
+        games=2 * pairs,
+        attempt=attempt,
+        risk=risk,
+        target_score=p_star,
+        min_passing_score_tight=min_score,
+        min_passing_sf_elo=(
+            sf_elo_from_score(min_score, anchor_uci_elo)
+            if min_score is not None and 0.0 < min_score < 1.0
+            else None
+        ),
+        can_certify_below_on_sweep_loss=bool(max_zero_hi < p_star),
+        all_loss_upper=max_zero_hi,
+        min_cutoff_pairs=MIN_CUTOFF_PAIRS,
+        sufficient_cutoff_power=(pairs >= MIN_CUTOFF_PAIRS),
+    )
+
+
+class DilutedStockfishOpponent:
+    """Deterministic fixed-seed epsilon-random diluted Stockfish UCI_Elo=1320 rung.
+
+    Bridges the [240..1320] Elo ladder gap without modifying Stockfish binaries
+    or distilling Stockfish evaluations into any neural network.
+    """
+
+    def __init__(self, sf_engine, *, eps: float, seed: int = 20270102, move_time_s: float = 0.008):
+        check(0.0 <= eps <= 1.0, "eps must be in [0, 1]")
+        self.sf_engine = sf_engine
+        self.eps = float(eps)
+        self.seed = int(seed)
+        self.move_time_s = float(move_time_s)
+
+    def play(self, board, *, opening_hash: str, seat: int, game_id=None) -> str:
+        import chess.engine
+
+        legal = sorted(m.uci() for m in board.legal_moves)
+        check(bool(legal), "no legal moves for diluted stockfish")
+        h = hashlib.sha256(
+            f"{self.seed}:{opening_hash}:{seat}:{board.ply()}".encode()
+        ).digest()
+        u_draw = int.from_bytes(h[:8], "big") / float(1 << 64)
+        if u_draw < self.eps:
+            idx = int.from_bytes(h[8:16], "big") % len(legal)
+            return legal[idx]
+        mv = self.sf_engine.play(
+            board,
+            chess.engine.Limit(time=self.move_time_s),
+            game=game_id,
+        ).move
+        return mv.uci()
+
+
+def format_emt_comment(elapsed_ns: int) -> str:
+    """Format non-negative nanoseconds as canonical PGN `{[%emt H:MM:SS.mmm]}`."""
+    check(type(elapsed_ns) is int and elapsed_ns >= 0, "emt ns must be non-negative int")
+    total_ms = elapsed_ns // 1_000_000
+    hours, rem = divmod(total_ms, 3_600_000)
+    minutes, rem = divmod(rem, 60_000)
+    seconds, ms = divmod(rem, 1_000)
+    return f"{{[%emt {hours}:{minutes:02d}:{seconds:02d}.{ms:03d}]}}"
+
+
+def _parse_emt_ms(token: str) -> int | None:
+    m = _EMT_RE.fullmatch(token)
+    if m is None:
+        return None
+    h, mn, sc, ms = (int(g) for g in m.groups())
+    return ((h * 60 + mn) * 60 + sc) * 1000 + ms
 
 
 def opening_id(moves: list[str]) -> str:
@@ -193,25 +293,61 @@ def _game(pgn, seat, candidate, unit, spec, k):
     result = tags["Result"]
     term = tags["Termination"]
     check(result in _SCORE and term in ("normal", "claim draw"), "unfinished game")
-    check("{" not in body and "}" not in body and "(" not in body and ")" not in body, "unexpected PGN comment or variation")
-    words = body.split()
-    check(words and words.pop() == result, "missing or mismatched result")
+    check("(" not in body and ")" not in body, "unexpected PGN variation")
+    has_comment = "{" in body or "}" in body
+    # Tokenize keeping `{[%emt ...]}` comments intact as single tokens.
+    tokens = []
+    pos = 0
+    while pos < len(body):
+        while pos < len(body) and body[pos].isspace():
+            pos += 1
+        if pos >= len(body):
+            break
+        if body[pos] == "{":
+            end_brace = body.find("}", pos)
+            check(end_brace != -1, "unterminated PGN comment")
+            tok = body[pos : end_brace + 1]
+            check(_parse_emt_ms(tok) is not None, "unexpected PGN comment")
+            tokens.append(tok)
+            pos = end_brace + 1
+        else:
+            start = pos
+            while pos < len(body) and not body[pos].isspace() and body[pos] not in "{}":
+                pos += 1
+            check(pos > start, "invalid PGN token")
+            tokens.append(body[start:pos])
+    check(tokens and tokens.pop() == result, "missing or mismatched result")
     board = Board()
     i = 0
-    while i < len(words):
+    cand_emt_ms = []
+    post_open_moves = 0
+    while i < len(tokens):
         check(not board.is_game_over(claim_draw=False), "continued after terminal")
         if board.turn:
-            check(words[i] == f"{board.fullmove_number}.", "move number")
+            check(tokens[i] == f"{board.fullmove_number}.", "move number")
             i += 1
-        check(i < len(words), "missing move")
-        move = board.parse_san(words[i])
+        check(i < len(tokens), "missing move")
+        move = board.parse_san(tokens[i])
         check(
-            move in board.legal_moves and board.san(move) == words[i],
+            move in board.legal_moves and board.san(move) == tokens[i],
             "not canonical SAN",
         )
+        mover_is_white = board.turn
+        ply_now = board.ply()
         i += 1
-        if board.ply() < 8:
-            check(move.uci() == unit["moves"][board.ply()], "opening mismatch")
+        emt_ms = None
+        if i < len(tokens) and tokens[i].startswith("{"):
+            emt_ms = _parse_emt_ms(tokens[i])
+            check(emt_ms is not None and emt_ms >= 0, "invalid emt comment")
+            i += 1
+        if ply_now < 8:
+            check(move.uci() == unit["moves"][ply_now], "opening mismatch")
+        else:
+            post_open_moves += 1
+            if has_comment:
+                check(emt_ms is not None, "missing emt comment on post-opening move")
+                if (seat == 1 and mover_is_white) or (seat == -1 and not mover_is_white):
+                    cand_emt_ms.append(emt_ms)
         board.push(move)
     check(board.ply() >= 8, "truncated opening")
     end = board.outcome(claim_draw=False)
@@ -223,7 +359,7 @@ def _game(pgn, seat, candidate, unit, spec, k):
             "invalid claim draw",
         )
     raw_score = _SCORE[result]
-    return dict(
+    out = dict(
         seat=seat,
         opponent=opp,
         unit_id=unit["unit_id"],
@@ -233,6 +369,10 @@ def _game(pgn, seat, candidate, unit, spec, k):
         candidate=candidate,
         spec=pe._digest(spec),
     )
+    if has_comment:
+        out["emt_checked"] = bool(post_open_moves > 0)
+        out["max_candidate_emt_ms"] = max(cand_emt_ms) if cand_emt_ms else None
+    return out
 
 
 def _replay(campaign):
@@ -342,6 +482,9 @@ def _replay(campaign):
                     above_target=passed,
                     below_target=hi < p_star,
                     sf_1000=(spec["target"] == 1000 and passed),
+                    min_cutoff_pairs=MIN_CUTOFF_PAIRS,
+                    sufficient_cutoff_power=(n_pairs >= MIN_CUTOFF_PAIRS),
+                    power=power_summary(n_pairs, k, spec["target"], anchor_elo),
                     void=False,
                 )
             )
@@ -375,7 +518,16 @@ def stamps(campaign: dict) -> list[dict]:
     return _replay(campaign)[0]
 
 
-def audit(campaign: dict, witness: list[dict], *, candidate: str, spec: str, receipt: str, excluded=()) -> dict:
+def audit(
+    campaign: dict,
+    witness: list[dict],
+    *,
+    candidate: str,
+    spec: str,
+    receipt: str,
+    excluded=(),
+    require_cutoff_power: bool = False,
+) -> dict:
     """Verify seals, pins, exposure exclusions, and return audited Stockfish Elo."""
     seals, report = _replay(campaign)
     check(
@@ -396,6 +548,11 @@ def audit(campaign: dict, witness: list[dict], *, candidate: str, spec: str, rec
     )
     latest = report["reports"][-1]
     check(not latest["void"], "latest attempt void")
+    if require_cutoff_power:
+        check(
+            latest["pairs"] >= MIN_CUTOFF_PAIRS,
+            f"insufficient cutoff power: {latest['pairs']} < {MIN_CUTOFF_PAIRS} pairs",
+        )
     return dict(
         schema=SCHEMA,
         scale=SCALE,

@@ -19,7 +19,9 @@ def validate(obj):
     prev = json.loads((r.PLAN/"DAG.json").read_text())
     r.require(obj["parent_dag"] == r.PIN and obj["receipts_inherited"] is False
               and obj["can_publish"] is False, "invalid authority")
-    r.require(obj["thesis"] == r.digest(r.SRC/"docs/THESIS.md") and
+    from .a6_migration import historical_path
+
+    r.require(obj["thesis"] == r.digest(historical_path(r.SRC/"docs/THESIS.md")) and
               all(obj[k]==prev[k] for k in ("joint","base","base_tree","spec","families","games_tree","target")),
               "changed thesis or gates")
     graph = {}

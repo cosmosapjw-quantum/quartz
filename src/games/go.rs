@@ -966,6 +966,10 @@ impl Go {
     }
 
     fn apply_move_mut_internal(&mut self, mv: u16) -> GoUndo {
+        assert!(
+            !self.is_terminal() && (mv == self.pass_action() || self.is_legal(mv as usize)),
+            "illegal Go move {mv}"
+        );
         let n2 = self.n2();
         let prev_hash_history = Arc::clone(&self.hash_history);
         let prev_history_digest = self.history_digest;
@@ -1164,79 +1168,224 @@ impl Go {
         if !matches!(self.ruleset, GoRuleset::Japanese | GoRuleset::Korean) {
             return (board, black, white);
         }
+        let n2 = self.n2();
 
         loop {
-            let (region_ids, region_owners, region_count) = self.classify_empty_regions(&board);
-            let mut visited = [false; MAX_N2];
-            let mut removed_any = false;
-            let mut group = [0usize; MAX_N2];
+            // 1. Identify all connected stone groups and their liberties.
+            let mut group_id = [usize::MAX; MAX_N2];
+            let mut group_color = [0u8; MAX_N2];
+            let mut group_size = [0usize; MAX_N2];
+            let mut group_libs = [0usize; MAX_N2];
+            let mut group_count = 0usize;
             let mut stack = [0usize; MAX_N2];
-            let mut adj_regions = [false; MAX_N2];
+            let mut lib_stamp = [0usize; MAX_N2];
 
-            for pos in 0..self.n2() {
-                let color = board[pos];
-                if color == 0 || visited[pos] {
+            for pos in 0..n2 {
+                let c = board[pos];
+                if c == 0 || group_id[pos] != usize::MAX {
                     continue;
                 }
-                let mut touches_opponent = false;
-                let mut touches_edge = false;
-                let mut group_count = 0usize;
+                let gid = group_count;
+                let stamp = gid + 1;
+                group_color[gid] = c;
+                let mut sz = 0usize;
+                let mut libs = 0usize;
                 let mut top = 0usize;
-                for rid in 0..region_count {
-                    adj_regions[rid] = false;
-                }
                 stack[top] = pos;
                 top += 1;
-                visited[pos] = true;
+                group_id[pos] = gid;
                 while top > 0 {
                     top -= 1;
                     let cur = stack[top];
-                    group[group_count] = cur;
-                    group_count += 1;
-                    let row = self.row(cur);
-                    let col = self.col(cur);
-                    if row == 0 || row + 1 == self.size || col == 0 || col + 1 == self.size {
-                        touches_edge = true;
-                    }
+                    sz += 1;
                     for nb in self.neighbors(cur) {
-                        if board[nb] == color && !visited[nb] {
-                            visited[nb] = true;
+                        if board[nb] == c && group_id[nb] == usize::MAX {
+                            group_id[nb] = gid;
                             stack[top] = nb;
                             top += 1;
-                        } else if board[nb] == 0 {
-                            let rid = region_ids[nb];
-                            if rid != usize::MAX {
-                                adj_regions[rid] = true;
-                            }
-                        } else if board[nb] == Self::opp(color) {
-                            touches_opponent = true;
+                        } else if board[nb] == 0 && lib_stamp[nb] != stamp {
+                            lib_stamp[nb] = stamp;
+                            libs += 1;
                         }
                     }
                 }
+                group_size[gid] = sz;
+                group_libs[gid] = libs;
+                group_count += 1;
+            }
 
-                let mut eye_count = 0usize;
-                let mut touches_neutral = false;
-                for (rid, present) in adj_regions.iter().enumerate() {
-                    if !present {
+            // 2. Classify empty regions and compute private eyes per stone group.
+            let (region_ids, region_owners, _region_count) = self.classify_empty_regions(&board);
+            let mut region_size = [0usize; MAX_N2];
+            for pos in 0..n2 {
+                let rid = region_ids[pos];
+                if rid != usize::MAX {
+                    region_size[rid] += 1;
+                }
+            }
+            let mut group_private_eyes = [0usize; MAX_N2];
+            let mut group_reg_stamp = [0usize; MAX_N2];
+            let mut reg_seen_group = [0usize; MAX_N2];
+            let mut cur_reg = 0usize;
+            for pos in 0..n2 {
+                let rid = region_ids[pos];
+                if rid == usize::MAX || reg_seen_group[rid] != 0 {
+                    continue;
+                }
+                reg_seen_group[rid] = 1;
+                let owner = region_owners[rid];
+                if owner != 1 && owner != 2 {
+                    continue;
+                }
+                cur_reg += 1;
+                let pts = if region_size[rid] >= 4 { 2 } else { 1 };
+                for cell in 0..n2 {
+                    if region_ids[cell] != rid {
                         continue;
                     }
-                    match region_owners[rid] {
-                        owner if owner == color => eye_count += 1,
-                        3 => touches_neutral = true,
-                        _ => {}
+                    for nb in self.neighbors(cell) {
+                        let gid = group_id[nb];
+                        if gid != usize::MAX
+                            && group_color[gid] == owner
+                            && group_reg_stamp[gid] != cur_reg
+                        {
+                            group_reg_stamp[gid] = cur_reg;
+                            group_private_eyes[gid] += pts;
+                        }
                     }
                 }
+            }
 
-                if eye_count < 2 && !touches_neutral && touches_opponent && !touches_edge {
-                    let removed = group_count as f32;
-                    removed_any = true;
-                    for &stone in &group[..group_count] {
-                        board[stone] = 0;
+            // 3. Pocket-enclosure & seki-safe dead-group cleanup.
+            let mut removed_any = false;
+            for color in [1u8, 2u8] {
+                let opp = Self::opp(color);
+                let mut p_vis = [false; MAX_N2];
+                for start in 0..n2 {
+                    if board[start] == opp || p_vis[start] {
+                        continue;
                     }
-                    if color == 1 {
-                        white += removed;
-                    } else {
-                        black += removed;
+                    // BFS pocket of cells != opp
+                    let mut top = 0usize;
+                    let mut pocket = [0usize; MAX_N2];
+                    let mut p_len = 0usize;
+                    let mut stones = [0usize; MAX_N2];
+                    let mut s_len = 0usize;
+                    let mut max_c_libs = 0usize;
+                    let mut opp_gids = [0usize; MAX_N2];
+                    let mut opp_g_len = 0usize;
+                    let mut opp_g_seen = [false; MAX_N2];
+                    let mut total_opp_stones = 0usize;
+                    let mut c_group_seen = [false; MAX_N2];
+
+                    stack[top] = start;
+                    top += 1;
+                    p_vis[start] = true;
+                    while top > 0 {
+                        top -= 1;
+                        let cur = stack[top];
+                        pocket[p_len] = cur;
+                        p_len += 1;
+                        if board[cur] == color {
+                            stones[s_len] = cur;
+                            s_len += 1;
+                            let gid = group_id[cur];
+                            if !c_group_seen[gid] {
+                                c_group_seen[gid] = true;
+                                if group_libs[gid] > max_c_libs {
+                                    max_c_libs = group_libs[gid];
+                                }
+                            }
+                        }
+                        for nb in self.neighbors(cur) {
+                            if board[nb] == opp {
+                                let og = group_id[nb];
+                                if !opp_g_seen[og] {
+                                    opp_g_seen[og] = true;
+                                    opp_gids[opp_g_len] = og;
+                                    opp_g_len += 1;
+                                    total_opp_stones += group_size[og];
+                                }
+                            } else if !p_vis[nb] {
+                                p_vis[nb] = true;
+                                stack[top] = nb;
+                                top += 1;
+                            }
+                        }
+                    }
+
+                    if s_len == 0 || opp_g_len == 0 {
+                        continue;
+                    }
+
+                    // Partition empty cells inside this pocket into connected sub-regions.
+                    let mut e_vis = [false; MAX_N2];
+                    let mut private_eyes = 0usize;
+                    let mut contested_empty = 0usize;
+                    for &cell in &pocket[..p_len] {
+                        if board[cell] != 0 || e_vis[cell] {
+                            continue;
+                        }
+                        let mut etop = 0usize;
+                        let mut e_sz = 0usize;
+                        let mut touches_opp = false;
+                        stack[etop] = cell;
+                        etop += 1;
+                        e_vis[cell] = true;
+                        while etop > 0 {
+                            etop -= 1;
+                            let ec = stack[etop];
+                            e_sz += 1;
+                            for nb in self.neighbors(ec) {
+                                if board[nb] == opp {
+                                    touches_opp = true;
+                                } else if board[nb] == 0 && !e_vis[nb] {
+                                    e_vis[nb] = true;
+                                    stack[etop] = nb;
+                                    etop += 1;
+                                }
+                            }
+                        }
+                        if touches_opp {
+                            contested_empty += e_sz;
+                        } else {
+                            private_eyes += if e_sz >= 4 { 2 } else { 1 };
+                        }
+                    }
+
+                    if private_eyes >= 2 {
+                        continue;
+                    }
+
+                    // Seki guard: do not kill if an adjacent opponent group is also short on eyes & liberties.
+                    let is_seki_risk = (contested_empty > 0 || private_eyes == 0)
+                        && opp_gids[..opp_g_len].iter().any(|&og| {
+                            group_private_eyes[og] < 2 && group_libs[og] <= max_c_libs.max(2)
+                        });
+                    if is_seki_risk {
+                        continue;
+                    }
+
+                    let all_opp_strong = opp_gids[..opp_g_len]
+                        .iter()
+                        .all(|&og| group_libs[og] >= 3 || group_private_eyes[og] >= 2);
+                    let sealed_dead = contested_empty == 0;
+                    let hopeless_throwin = private_eyes < 2
+                        && all_opp_strong
+                        && s_len <= 4
+                        && s_len < total_opp_stones
+                        && (private_eyes == 0 || s_len + contested_empty <= 4);
+
+                    if sealed_dead || hopeless_throwin {
+                        removed_any = true;
+                        for &st in &stones[..s_len] {
+                            board[st] = 0;
+                        }
+                        if color == 1 {
+                            white += s_len as f32;
+                        } else {
+                            black += s_len as f32;
+                        }
                     }
                 }
             }
@@ -1402,6 +1551,10 @@ impl GameState for Go {
 
     fn apply_move(&self, mv: u16) -> Self {
         let n2 = self.n2() as u16;
+        assert!(
+            !self.is_terminal() && (mv == n2 || self.is_legal(mv as usize)),
+            "illegal Go move {mv}"
+        );
         let z = &*GZOB;
 
         // Prepare board ring: push current board snapshot (zero-alloc)
@@ -1518,7 +1671,12 @@ impl GameState for Go {
     }
 
     fn idx_to_move(&self, idx: usize) -> Option<u16> {
-        if idx <= self.n2() {
+        if self.is_terminal() {
+            return None;
+        }
+        if idx == self.n2() {
+            Some(self.pass_action())
+        } else if idx < self.n2() && self.is_legal(idx) {
             Some(idx as u16)
         } else {
             None

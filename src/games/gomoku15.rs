@@ -205,6 +205,11 @@ impl Gomoku15 {
 
     #[inline]
     fn apply_move_mut_internal(&mut self, mv: u16) -> Gomoku15Undo {
+        assert!(
+            self.fast_legal_membership(mv) == Some(true),
+            "illegal Gomoku15 move {mv} under {:?}",
+            self.rules
+        );
         let pos = mv as usize;
         let side = self.side;
         let val = Self::side_to_val(side);
@@ -1058,6 +1063,12 @@ impl GameState for Gomoku15 {
         self.hash
     }
 
+    fn tt_hash(&self) -> u64 {
+        let tag = ((self.rules as u64) << 1)
+            | u64::from(self.rules == GomokuVariant::Renju && self.moves >= 200);
+        crate::game::tt_combine(self.hash, tag)
+    }
+
     fn num_actions(&self) -> usize {
         N2
     }
@@ -1067,11 +1078,9 @@ impl GameState for Gomoku15 {
     }
 
     fn idx_to_move(&self, idx: usize) -> Option<u16> {
-        if idx < N2 {
-            Some(idx as u16)
-        } else {
-            None
-        }
+        u16::try_from(idx)
+            .ok()
+            .filter(|&mv| self.fast_legal_membership(mv) == Some(true))
     }
 
     /// NN 입력 feature planes (AlphaZero-style: [17, 15, 15])
@@ -1754,15 +1763,15 @@ mod tests {
         let s = omok(&[
             (14, 0),
             (8, 0),
-            (14, 1),
-            (8, 1),
             (14, 2),
-            (8, 2),
-            (14, 3),
-            (8, 3),
+            (8, 1),
             (14, 4),
+            (8, 2),
+            (14, 6),
+            (8, 3),
+            (12, 0),
             (8, 5),
-            (14, 5),
+            (12, 2),
             (8, 4),
         ]);
         assert!(s.is_terminal());
@@ -1890,13 +1899,13 @@ mod tests {
         let s = omok(&[
             (14, 0),
             (8, 0),
-            (14, 1),
-            (8, 1),
             (14, 2),
-            (8, 2),
-            (14, 3),
-            (8, 3),
+            (8, 1),
             (14, 4),
+            (8, 2),
+            (14, 6),
+            (8, 3),
+            (12, 0),
             (8, 5),
         ]);
         // White to play at (8,4) would make 6-in-a-row — should be legal
@@ -2056,13 +2065,13 @@ mod tests {
         let s = renju(&[
             (14, 0),
             (8, 0),
-            (14, 1),
-            (8, 1),
             (14, 2),
-            (8, 2),
-            (14, 3),
-            (8, 3),
+            (8, 1),
             (14, 4),
+            (8, 2),
+            (14, 6),
+            (8, 3),
+            (12, 0),
             (8, 5),
         ]);
         // White to play, (8,4) makes 6-in-a-row — should be legal
@@ -2110,15 +2119,15 @@ mod tests {
             (7, 4),
             (0, 0),
             (7, 5),
-            (0, 1),
+            (0, 2),
             (7, 6),
-            (0, 2), // horizontal: 3 in a row
+            (0, 4), // horizontal: 3 in a row
             (4, 7),
-            (0, 3),
+            (0, 6),
             (5, 7),
-            (0, 4),
+            (0, 8),
             (6, 7),
-            (0, 5), // vertical: 3 in a row
+            (0, 10), // vertical: 3 in a row
         ]);
         assert!(
             s.is_forbidden(7 * N + 7),
@@ -2148,15 +2157,15 @@ mod tests {
             (7, 4),
             (0, 0),
             (7, 5),
-            (0, 1),
+            (0, 2),
             (7, 8),
-            (0, 2), // horizontal broken
+            (0, 4), // horizontal broken
             (4, 7),
-            (0, 3),
+            (0, 6),
             (5, 7),
-            (0, 4),
+            (0, 8),
             (8, 7),
-            (0, 5), // vertical broken
+            (0, 10), // vertical broken
         ]);
         assert!(
             s.is_forbidden(7 * N + 7),
@@ -2176,15 +2185,15 @@ mod tests {
             (7, 4),
             (0, 0),
             (7, 5),
-            (0, 1),
+            (0, 2),
             (7, 6),
-            (0, 2), // horizontal straight
+            (0, 4), // horizontal straight
             (4, 7),
-            (0, 3),
+            (0, 6),
             (5, 7),
-            (0, 4),
+            (0, 8),
             (8, 7),
-            (0, 5), // vertical broken four
+            (0, 10), // vertical broken four
         ]);
         assert!(
             s.is_forbidden(7 * N + 7),
@@ -2221,15 +2230,15 @@ mod tests {
             (7, 3),
             (0, 0),
             (7, 4),
-            (0, 1),
-            (7, 5),
             (0, 2),
-            (7, 6),
-            (0, 3),
-            (5, 7),
+            (7, 5),
             (0, 4),
+            (7, 6),
+            (0, 6),
+            (5, 7),
+            (0, 8),
             (6, 7),
-            (0, 5), // vertical partial → (7,7) also makes vertical four
+            (0, 10), // vertical partial → (7,7) also makes vertical four
         ]);
         assert!(
             !s.is_forbidden(7 * N + 7),
@@ -2245,15 +2254,15 @@ mod tests {
             (7, 3),
             (0, 0),
             (7, 4),
-            (0, 1),
-            (7, 5),
             (0, 2),
-            (7, 6),
-            (0, 3),
-            (6, 7),
+            (7, 5),
             (0, 4),
+            (7, 6),
+            (0, 6),
+            (6, 7),
+            (0, 8),
             (8, 7),
-            (0, 5), // vertical three setup
+            (0, 10), // vertical three setup
         ]);
         assert!(!s.is_forbidden(7 * N + 7));
     }
@@ -2288,15 +2297,15 @@ mod tests {
         let s = renju(&[
             (14, 0),
             (8, 0),
-            (14, 1),
-            (8, 1),
             (14, 2),
-            (8, 2),
-            (14, 3),
-            (8, 3),
+            (8, 1),
             (14, 4),
+            (8, 2),
+            (14, 6),
+            (8, 3),
+            (14, 8),
             (8, 5),
-            (14, 5),
+            (14, 10),
             (8, 4),
         ]);
         assert!(s.is_terminal());
@@ -2310,15 +2319,15 @@ mod tests {
         let s = renju(&[
             (0, 0),
             (7, 4),
-            (0, 1),
-            (7, 5),
             (0, 2),
-            (7, 6), // W horizontal 3
-            (0, 3),
-            (4, 7),
+            (7, 5),
             (0, 4),
+            (7, 6), // W horizontal 3
+            (0, 6),
+            (4, 7),
+            (0, 8),
             (5, 7),
-            (0, 5),
+            (0, 10),
             (6, 7),   // W vertical 3
             (14, 14), // B plays somewhere far
         ]);
@@ -2417,15 +2426,15 @@ mod tests {
             (7, 4),
             (0, 0),
             (7, 5),
-            (0, 1),
-            (7, 6),
             (0, 2),
-            (4, 7),
-            (0, 3),
-            (5, 7),
+            (7, 6),
             (0, 4),
+            (4, 7),
+            (0, 6),
+            (5, 7),
+            (0, 8),
             (6, 7),
-            (0, 5),
+            (0, 10),
         ];
         let s_renju = make(GomokuVariant::Renju, moves);
         let s_omok = make(GomokuVariant::Omok, moves);
@@ -2479,19 +2488,19 @@ mod tests {
             (7, 3),
             (0, 0),
             (7, 4),
-            (0, 1),
-            (7, 5),
             (0, 2),
-            (7, 6),
-            (0, 3),
-            (7, 8),
+            (7, 5),
             (0, 4),
-            (4, 7),
-            (0, 5),
-            (5, 7),
+            (7, 6),
             (0, 6),
+            (7, 8),
+            (0, 8),
+            (4, 7),
+            (0, 10),
+            (5, 7),
+            (0, 12),
             (6, 7),
-            (0, 7), // vertical four setup
+            (0, 14), // vertical four setup
         ]);
         // (7,7) makes overline in horizontal → that horizontal "four" shouldn't count
         // Vertical makes BBBB → one four
@@ -2507,17 +2516,17 @@ mod tests {
         // Diagonal UR: B at (10,4),(9,5),(8,6) → (7,7) makes BBBB
         let s = renju(&[
             (4, 4),
-            (0, 0),
-            (5, 5),
             (0, 1),
-            (6, 6),
-            (0, 2), // diag DR
-            (10, 4),
+            (5, 5),
             (0, 3),
+            (6, 6),
+            (0, 5), // diag DR
+            (10, 4),
+            (0, 9),
             (9, 5),
-            (0, 4),
+            (0, 11),
             (8, 6),
-            (0, 5), // diag UR
+            (0, 13), // diag UR
         ]);
         assert!(
             s.is_forbidden(7 * N + 7),
@@ -2624,14 +2633,14 @@ mod tests {
                 (7, 0),
                 (0, 0),
                 (7, 1),
-                (0, 1),
-                (7, 2),
                 (0, 2),
-                (7, 3),
-                (0, 3),
-                (7, 4),
+                (7, 2),
                 (0, 4),
+                (7, 3),
+                (0, 6),
                 (7, 5),
+                (0, 8),
+                (7, 4),
             ],
         );
         assert!(s.is_terminal(), "freestyle overline should win");

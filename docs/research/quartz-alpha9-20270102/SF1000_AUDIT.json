@@ -1,0 +1,76 @@
+{
+  "audit": {
+    "above_target": false,
+    "anchor_uci_elo": 1320,
+    "attempt": 1,
+    "below_target": true,
+    "candidate": "ae12565f9d9e5d1181473bb10dffcfbadb374eb5c9215c68810295f96d7393b3",
+    "draws": 0,
+    "elo_boundary": "negative",
+    "first_crossing": null,
+    "games": 128,
+    "histogram": [
+      64,
+      0,
+      0,
+      0,
+      0
+    ],
+    "human_1000": false,
+    "human_elo": null,
+    "losses": 128,
+    "lower": 0.0,
+    "min_cutoff_pairs": 64,
+    "pairs": 64,
+    "power": {
+      "all_loss_upper": 0.0755163448378513,
+      "attempt": 1,
+      "can_certify_below_on_sweep_loss": true,
+      "games": 128,
+      "min_cutoff_pairs": 64,
+      "min_passing_score_tight": 0.19140625,
+      "min_passing_sf_elo": 1069.6902938286382,
+      "pairs": 64,
+      "risk": 0.025,
+      "sufficient_cutoff_power": true,
+      "target_score": 0.13680688860321
+    },
+    "receipt": "4c52eee8f810f33527753a70d84630c25493fc76f26101125fe94b78ae241f92",
+    "risk": 0.025,
+    "scale": "stockfish-uci-elo-logistic-v1",
+    "schema": "quartz-chess-stockfish-v1",
+    "score": 0.0,
+    "sf_1000": false,
+    "sf_elo": null,
+    "sf_elo_interval": [
+      null,
+      884.8566894839328
+    ],
+    "spec": {
+      "anchor_uci_elo": 1320,
+      "clock": "v4blk+sf8ms",
+      "game": "chess",
+      "pool": "stockfish/uci_elo",
+      "rules": "fide-standard-8ply-v1",
+      "sampling": "L04_alpha09_sf1000_eval_64pairs_emt_disjoint",
+      "stockfish_sha256": "00628bd9c9855c1b7ff93d7f8d51b413586cdc6336fe637f9a14a61531a05aca",
+      "target": 1000,
+      "uci_options": {
+        "Hash": 16,
+        "Threads": 1,
+        "UCI_Elo": 1320,
+        "UCI_LimitStrength": true
+      }
+    },
+    "sufficient_cutoff_power": true,
+    "target_score": 0.13680688860321,
+    "upper": 0.0755163448378513,
+    "void": false,
+    "wins": 0
+  },
+  "claim_draw_fires": 0,
+  "engine": "1c52805e68997676b8b6ec271e1bb965fc5746ad29e6c8809332f45674419bc8",
+  "final_receipt": "4c52eee8f810f33527753a70d84630c25493fc76f26101125fe94b78ae241f92",
+  "label": "N3",
+  "spec_sha": "a684b68a693776b133f4deb3905e7d0505adb2340dbfb5e34f2ae0c5b41a62a2"
+}

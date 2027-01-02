@@ -1,0 +1,66 @@
+{
+  "cases": [
+    {
+      "label": "losing_two_queens_down_3fold",
+      "move_str": "g8h8",
+      "request_deadline_miss": null,
+      "request_wall_ms": 7.771523,
+      "root_value": 0.0,
+      "tactical_fact": {
+        "claim_draw": true,
+        "counterfactual_alt_value": -0.020408835262060165,
+        "counterfactual_source": "best_visited_non_draw_sibling_q",
+        "exact_value": 0.0,
+        "forced_defenses": null,
+        "kind": "claimable_draw"
+      }
+    },
+    {
+      "label": "winning_two_queens_up_3fold",
+      "move_str": "e1d1",
+      "request_deadline_miss": null,
+      "request_wall_ms": 7.748599,
+      "root_value": 0.04477611929178238,
+      "tactical_fact": {
+        "claim_draw": false,
+        "counterfactual_alt_value": null,
+        "counterfactual_source": null,
+        "exact_value": null,
+        "forced_defenses": null,
+        "kind": null
+      }
+    },
+    {
+      "label": "losing_two_queens_down_50m",
+      "move_str": "e8f7",
+      "request_deadline_miss": null,
+      "request_wall_ms": 1.64554,
+      "root_value": 0.0,
+      "tactical_fact": {
+        "claim_draw": false,
+        "counterfactual_alt_value": 0.1417812705039978,
+        "counterfactual_source": "pre_search_eval_value",
+        "exact_value": null,
+        "forced_defenses": null,
+        "kind": "claimable_draw"
+      }
+    },
+    {
+      "label": "opening_cycle_equal_3fold",
+      "move_str": "g7g6",
+      "request_deadline_miss": null,
+      "request_wall_ms": 7.741616,
+      "root_value": 0.0018596543231979012,
+      "tactical_fact": {
+        "claim_draw": false,
+        "counterfactual_alt_value": null,
+        "counterfactual_source": null,
+        "exact_value": null,
+        "forced_defenses": null,
+        "kind": null
+      }
+    }
+  ],
+  "engine": "1c52805e68997676b8b6ec271e1bb965fc5746ad29e6c8809332f45674419bc8",
+  "model_sha": "ae12565f9d9e5d1181473bb10dffcfbadb374eb5c9215c68810295f96d7393b3"
+}

@@ -418,7 +418,14 @@ class TicTacToeGameAdapter:
         return g
 
     def apply_move(self, action):
-        self._board[action] = self._player
+        if self._terminal:
+            raise ValueError("cannot apply move to terminal TicTacToe state")
+        if isinstance(action, bool) or not isinstance(action, (int, np.integer)):
+            raise ValueError(f"invalid TicTacToe move type: {action!r}")
+        idx = int(action)
+        if idx < 0 or idx >= 9 or self._board[idx] != 0:
+            raise ValueError(f"illegal TicTacToe move: {idx}")
+        self._board[idx] = self._player
         lines = (
             (0, 1, 2),
             (3, 4, 5),
@@ -660,60 +667,145 @@ class GoGameAdapter:
             return region_ids, owners
 
         if self._ruleset in {"japanese", "korean"}:
+            n2 = self._bs * self._bs
             while True:
-                region_ids, owners = classify_empty_regions(board)
-                visited = set()
-                removed_any = False
+                # 1. Connected stone groups and liberty counts.
+                group_id = [-1] * n2
+                group_color = []
+                group_size = []
+                group_libs = []
                 for pos, color in enumerate(board):
-                    if color == 0 or pos in visited:
+                    if color == 0 or group_id[pos] != -1:
                         continue
+                    gid = len(group_color)
+                    group_color.append(color)
                     stack = [pos]
-                    group = []
-                    adj_regions = set()
-                    touches_opponent = False
-                    touches_edge = False
+                    group_id[pos] = gid
+                    sz = 0
+                    libs = set()
                     while stack:
                         cur = stack.pop()
-                        if cur in visited:
-                            continue
-                        visited.add(cur)
-                        group.append(cur)
-                        row, col = divmod(cur, self._bs)
-                        if (
-                            row == 0
-                            or row + 1 == self._bs
-                            or col == 0
-                            or col + 1 == self._bs
-                        ):
-                            touches_edge = True
+                        sz += 1
                         for nb in self._neighbors(cur):
-                            if board[nb] == color:
+                            if board[nb] == color and group_id[nb] == -1:
+                                group_id[nb] = gid
                                 stack.append(nb)
-                            elif board[nb] == 0 and nb in region_ids:
-                                adj_regions.add(region_ids[nb])
-                            elif board[nb] == -color:
-                                touches_opponent = True
-                    eye_count = 0
-                    touches_neutral = False
-                    for rid in adj_regions:
-                        owner = owners[rid]
-                        if owner == color:
-                            eye_count += 1
-                        elif owner == 0:
-                            touches_neutral = True
-                    if (
-                        eye_count < 2
-                        and not touches_neutral
-                        and touches_opponent
-                        and not touches_edge
-                    ):
-                        removed_any = True
-                        for stone in group:
-                            board[stone] = 0
-                        if color == 1:
-                            white += float(len(group))
-                        else:
-                            black += float(len(group))
+                            elif board[nb] == 0:
+                                libs.add(nb)
+                    group_size.append(sz)
+                    group_libs.append(len(libs))
+
+                # 2. Empty regions and private eyes per stone group.
+                region_ids, owners = classify_empty_regions(board)
+                region_size = [0] * len(owners)
+                for pos, rid in region_ids.items():
+                    region_size[rid] += 1
+                group_private_eyes = [0] * len(group_color)
+                region_cells = [[] for _ in range(len(owners))]
+                for pos, rid in region_ids.items():
+                    region_cells[rid].append(pos)
+                for rid, cells in enumerate(region_cells):
+                    owner = owners[rid]
+                    if owner not in (1, -1):
+                        continue
+                    pts = 2 if region_size[rid] >= 4 else 1
+                    adj_groups = set()
+                    for cell in cells:
+                        for nb in self._neighbors(cell):
+                            gid = group_id[nb]
+                            if gid != -1 and group_color[gid] == owner:
+                                adj_groups.add(gid)
+                    for gid in adj_groups:
+                        group_private_eyes[gid] += pts
+
+                # 3. Pocket-enclosure & seki-safe dead-group cleanup.
+                removed_any = False
+                for color in (1, -1):
+                    opp = -color
+                    p_vis = set()
+                    for start in range(n2):
+                        if board[start] == opp or start in p_vis:
+                            continue
+                        stack = [start]
+                        p_vis.add(start)
+                        pocket = []
+                        stones = []
+                        c_groups = set()
+                        opp_groups = set()
+                        while stack:
+                            cur = stack.pop()
+                            pocket.append(cur)
+                            if board[cur] == color:
+                                stones.append(cur)
+                                c_groups.add(group_id[cur])
+                            for nb in self._neighbors(cur):
+                                if board[nb] == opp:
+                                    opp_groups.add(group_id[nb])
+                                elif nb not in p_vis:
+                                    p_vis.add(nb)
+                                    stack.append(nb)
+                        if not stones or not opp_groups:
+                            continue
+                        max_c_libs = max(group_libs[g] for g in c_groups)
+                        total_opp_stones = sum(group_size[g] for g in opp_groups)
+
+                        e_vis = set()
+                        private_eyes = 0
+                        contested_empty = 0
+                        for cell in pocket:
+                            if board[cell] != 0 or cell in e_vis:
+                                continue
+                            stack = [cell]
+                            e_vis.add(cell)
+                            e_sz = 0
+                            touches_opp = False
+                            while stack:
+                                ec = stack.pop()
+                                e_sz += 1
+                                for nb in self._neighbors(ec):
+                                    if board[nb] == opp:
+                                        touches_opp = True
+                                    elif board[nb] == 0 and nb not in e_vis:
+                                        e_vis.add(nb)
+                                        stack.append(nb)
+                            if touches_opp:
+                                contested_empty += e_sz
+                            else:
+                                private_eyes += 2 if e_sz >= 4 else 1
+
+                        if private_eyes >= 2:
+                            continue
+
+                        is_seki_risk = (
+                            contested_empty > 0 or private_eyes == 0
+                        ) and any(
+                            group_private_eyes[og] < 2
+                            and group_libs[og] <= max(max_c_libs, 2)
+                            for og in opp_groups
+                        )
+                        if is_seki_risk:
+                            continue
+
+                        all_opp_strong = all(
+                            group_libs[og] >= 3 or group_private_eyes[og] >= 2
+                            for og in opp_groups
+                        )
+                        sealed_dead = contested_empty == 0
+                        hopeless_throwin = (
+                            private_eyes < 2
+                            and all_opp_strong
+                            and len(stones) <= 4
+                            and len(stones) < total_opp_stones
+                            and (private_eyes == 0 or len(stones) + contested_empty <= 4)
+                        )
+                        if sealed_dead or hopeless_throwin:
+                            removed_any = True
+                            for stone in stones:
+                                board[stone] = 0
+                            if color == 1:
+                                white += float(len(stones))
+                            else:
+                                black += float(len(stones))
                 if not removed_any:
                     break
 
@@ -742,7 +834,16 @@ class GoGameAdapter:
         return black, white
 
     def apply_move(self, action):
+        if self._terminal:
+            raise ValueError("cannot apply move to terminal Go state")
+        if isinstance(action, bool) or not isinstance(action, (int, np.integer)):
+            raise ValueError(f"invalid Go move type: {action!r}")
+        action = int(action)
         pass_action = self._bs * self._bs
+        if action < 0 or action > pass_action:
+            raise ValueError(f"Go move out of range: {action}")
+        if action != pass_action and not self._is_legal(action):
+            raise ValueError(f"illegal Go move: {action}")
         if action == pass_action:
             self._passes += 1
             self._ko_point = None
@@ -915,6 +1016,286 @@ class ChessEvaluationAdapter:
         return self._encode_chess_fen_fn(self._fen)
 
 
+class OthelloGameAdapter:
+    """Exact Othello/Reversi adapter (6x6 or 8x8) matching Rust `Othello<N>`."""
+
+    def __init__(self, board_size=8, encoder=None):
+        if board_size not in (6, 8):
+            raise ValueError(f"Othello board_size must be 6 or 8, got {board_size}")
+        self._bs = board_size
+        self._board = [0] * (board_size * board_size)
+        mid = board_size // 2
+        self._board[(mid - 1) * board_size + (mid - 1)] = -1
+        self._board[mid * board_size + mid] = -1
+        self._board[(mid - 1) * board_size + mid] = 1
+        self._board[mid * board_size + (mid - 1)] = 1
+        self._player = 1
+        self._passes = 0
+        self._terminal = False
+        self._outcome = None
+        self._encoder = encoder
+
+    def clone(self):
+        g = OthelloGameAdapter(self._bs, encoder=self._encoder)
+        g._board = self._board[:]
+        g._player = self._player
+        g._passes = self._passes
+        g._terminal = self._terminal
+        g._outcome = self._outcome
+        return g
+
+    def _flips_for(self, side, idx):
+        n = self._bs
+        if idx < 0 or idx >= n * n or self._board[idx] != 0:
+            return []
+        r, c = divmod(idx, n)
+        flips = []
+        for dr in (-1, 0, 1):
+            for dc in (-1, 0, 1):
+                if dr == 0 and dc == 0:
+                    continue
+                line = []
+                nr, nc = r + dr, c + dc
+                while 0 <= nr < n and 0 <= nc < n and self._board[nr * n + nc] == -side:
+                    line.append(nr * n + nc)
+                    nr += dr
+                    nc += dc
+                if line and 0 <= nr < n and 0 <= nc < n and self._board[nr * n + nc] == side:
+                    flips.extend(line)
+        return flips
+
+    def _has_any_move(self, side):
+        n2 = self._bs * self._bs
+        return any(bool(self._flips_for(side, i)) for i in range(n2))
+
+    def legal_moves(self):
+        if self._terminal:
+            return []
+        n2 = self._bs * self._bs
+        moves = [i for i in range(n2) if self._flips_for(self._player, i)]
+        return moves if moves else [n2]
+
+    def apply_move(self, action):
+        if self._terminal:
+            raise ValueError("cannot apply move to terminal Othello state")
+        if isinstance(action, bool) or not isinstance(action, (int, np.integer)):
+            raise ValueError(f"invalid Othello move type: {action!r}")
+        mv = int(action)
+        n2 = self._bs * self._bs
+        if mv == n2:
+            if self._has_any_move(self._player):
+                raise ValueError("illegal Othello pass when legal placement exists")
+            self._passes += 1
+            self._player = -self._player
+        else:
+            flips = self._flips_for(self._player, mv)
+            if not flips:
+                raise ValueError(f"illegal Othello move: {mv}")
+            self._board[mv] = self._player
+            for f in flips:
+                self._board[f] = self._player
+            self._passes = 0
+            self._player = -self._player
+        if self._passes >= 2 or (not self._has_any_move(1) and not self._has_any_move(-1)):
+            self._terminal = True
+            diff = sum(self._board)
+            self._outcome = 1.0 if diff > 0 else (-1.0 if diff < 0 else 0.0)
+
+    def is_terminal(self):
+        return self._terminal
+
+    def outcome_for_black(self):
+        return self._outcome
+
+    def current_player(self):
+        return 0 if self._player == 1 else 1
+
+    def _encode(self):
+        if self._encoder is not None:
+            return self._encoder.encode(
+                np.array(self._board, dtype=np.int8), self._player
+            )
+        arr = np.asarray(self._board, dtype=np.int8).reshape(self._bs, self._bs)
+        enc = np.zeros((2, self._bs, self._bs), dtype=np.float32)
+        enc[0] = arr == self._player
+        enc[1] = arr == -self._player
+        return enc
+
+
+class Connect4GameAdapter:
+    """Standard 7x6 gravity Connect4 adapter matching Rust `Gravity`."""
+
+    def __init__(self, encoder=None):
+        self._board = [0] * 42
+        self._height = [0] * 7
+        self._player = 1
+        self._ply = 0
+        self._won = 0
+        self._terminal = False
+        self._outcome = None
+        self._encoder = encoder
+
+    def clone(self):
+        g = Connect4GameAdapter(encoder=self._encoder)
+        g._board = self._board[:]
+        g._height = self._height[:]
+        g._player = self._player
+        g._ply = self._ply
+        g._won = self._won
+        g._terminal = self._terminal
+        g._outcome = self._outcome
+        return g
+
+    def _four(self, x, y, c):
+        for dx, dy in ((1, 0), (0, 1), (1, 1), (1, -1)):
+            n = 1
+            for sign in (-1, 1):
+                for k in range(1, 4):
+                    a = x + sign * k * dx
+                    b = y + sign * k * dy
+                    if not (0 <= a < 7 and 0 <= b < 6) or self._board[b * 7 + a] != c:
+                        break
+                    n += 1
+            if n >= 4:
+                return True
+        return False
+
+    def legal_moves(self):
+        if self._terminal:
+            return []
+        return [c for c in range(7) if self._height[c] < 6]
+
+    def apply_move(self, action):
+        if self._terminal:
+            raise ValueError("cannot apply move to terminal Connect4 state")
+        if isinstance(action, bool) or not isinstance(action, (int, np.integer)):
+            raise ValueError(f"invalid Connect4 move type: {action!r}")
+        col = int(action)
+        if col < 0 or col >= 7 or self._height[col] >= 6:
+            raise ValueError(f"illegal Connect4 move: {col}")
+        row = self._height[col]
+        self._board[row * 7 + col] = self._player
+        self._height[col] += 1
+        self._ply += 1
+        if self._four(col, row, self._player):
+            self._won = self._player
+            self._terminal = True
+            self._outcome = 1.0 if self._player == 1 else -1.0
+        elif self._ply == 42:
+            self._terminal = True
+            self._outcome = 0.0
+        self._player = -self._player
+
+    def is_terminal(self):
+        return self._terminal
+
+    def outcome_for_black(self):
+        return self._outcome
+
+    def current_player(self):
+        return 0 if self._player == 1 else 1
+
+    def _encode(self):
+        if self._encoder is not None:
+            return self._encoder.encode(
+                np.array(self._board, dtype=np.int8), self._player
+            )
+        arr = np.asarray(self._board, dtype=np.int8).reshape(6, 7)
+        enc = np.zeros((2, 6, 7), dtype=np.float32)
+        enc[0] = arr == self._player
+        enc[1] = arr == -self._player
+        return enc
+
+
+class HexGameAdapter:
+    """5x5 Hex adapter (no swap; Black top-bottom, White left-right) matching Rust `Hex`."""
+
+    def __init__(self, board_size=5, encoder=None):
+        self._bs = board_size
+        self._board = [0] * (board_size * board_size)
+        self._player = 1
+        self._won = 0
+        self._terminal = False
+        self._outcome = None
+        self._encoder = encoder
+
+    def clone(self):
+        g = HexGameAdapter(self._bs, encoder=self._encoder)
+        g._board = self._board[:]
+        g._player = self._player
+        g._won = self._won
+        g._terminal = self._terminal
+        g._outcome = self._outcome
+        return g
+
+    def _connected(self, c):
+        n = self._bs
+        seen = [False] * (n * n)
+        stack = []
+        for i in range(n):
+            k = i if c == 1 else n * i
+            if self._board[k] == c:
+                seen[k] = True
+                stack.append(k)
+        while stack:
+            k = stack.pop()
+            x, y = k % n, k // n
+            if (c == 1 and y == n - 1) or (c == -1 and x == n - 1):
+                return True
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, -1), (-1, 1)):
+                a, b = x + dx, y + dy
+                if 0 <= a < n and 0 <= b < n:
+                    j = b * n + a
+                    if not seen[j] and self._board[j] == c:
+                        seen[j] = True
+                        stack.append(j)
+        return False
+
+    def legal_moves(self):
+        if self._terminal:
+            return []
+        return [i for i, v in enumerate(self._board) if v == 0]
+
+    def apply_move(self, action):
+        if self._terminal:
+            raise ValueError("cannot apply move to terminal Hex state")
+        if isinstance(action, bool) or not isinstance(action, (int, np.integer)):
+            raise ValueError(f"invalid Hex move type: {action!r}")
+        idx = int(action)
+        n2 = self._bs * self._bs
+        if idx < 0 or idx >= n2 or self._board[idx] != 0:
+            raise ValueError(f"illegal Hex move: {idx}")
+        self._board[idx] = self._player
+        if self._connected(self._player):
+            self._won = self._player
+            self._terminal = True
+            self._outcome = 1.0 if self._player == 1 else -1.0
+        elif all(v != 0 for v in self._board):
+            self._terminal = True
+            self._outcome = 0.0
+        self._player = -self._player
+
+    def is_terminal(self):
+        return self._terminal
+
+    def outcome_for_black(self):
+        return self._outcome
+
+    def current_player(self):
+        return 0 if self._player == 1 else 1
+
+    def _encode(self):
+        if self._encoder is not None:
+            return self._encoder.encode(
+                np.array(self._board, dtype=np.int8), self._player
+            )
+        arr = np.asarray(self._board, dtype=np.int8).reshape(self._bs, self._bs)
+        enc = np.zeros((2, self._bs, self._bs), dtype=np.float32)
+        enc[0] = arr == self._player
+        enc[1] = arr == -self._player
+        return enc
+
+
 def build_training_game_adapter(cfg, runtime_hooks=None):
     hooks = runtime_hooks or GameAdapterRuntimeHooks(
         is_chess_game=_default_is_chess_game,
@@ -933,6 +1314,14 @@ def build_training_game_adapter(cfg, runtime_hooks=None):
     encoder = cfg.get("_encoder")
     if game_name == "tictactoe":
         return tictactoe_adapter_cls(encoder=encoder)
+    if game_name == "othello6":
+        return OthelloGameAdapter(board_size=6, encoder=encoder)
+    if game_name == "othello8":
+        return OthelloGameAdapter(board_size=8, encoder=encoder)
+    if game_name == "gravity_connect4":
+        return Connect4GameAdapter(encoder=encoder)
+    if game_name == "hex5":
+        return HexGameAdapter(board_size=5, encoder=encoder)
     if hooks.is_chess_game(game_name):
         return chess_adapter_cls(
             actions=cfg.get("actions", hooks.chess_policy_actions),

@@ -1936,10 +1936,12 @@ impl Chess {
             return TerminalStatus::Draw;
         }
         if let Some(root_len) = self.search_claim_root_ply {
-            if self.history.len() > usize::from(root_len)
-                && (self.repetition_count() >= 3 || self.half >= 100)
-            {
-                return TerminalStatus::Draw;
+            let root_idx = usize::from(root_len);
+            if self.history.len() > root_idx {
+                let repeats_game_history = self.history[..root_idx].contains(&self.hash);
+                if self.repetition_count() >= 3 || self.half >= 100 || repeats_game_history {
+                    return TerminalStatus::Draw;
+                }
             }
         }
         TerminalStatus::Ongoing
@@ -2105,6 +2107,14 @@ impl GameState for Chess {
     fn eval_encoder_revision(&self) -> u32 {
         // v2 uses current-player ownership for all seven snapshots.
         2
+    }
+
+    fn is_claimable_draw_state(&self) -> bool {
+        self.is_claimable_draw_now()
+    }
+
+    fn certify_forced_loss_in_two_defenses(&self) -> Option<usize> {
+        self.forced_loss_in_two_witness().map(|w| w.len())
     }
 
     fn encode_planes_into(&self, out: &mut Vec<f32>) {

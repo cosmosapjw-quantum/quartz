@@ -2340,6 +2340,8 @@ pub(crate) struct SearchRunStats166 {
     pub(crate) conformal_fallback: bool,
     pub(crate) visit_probs: Vec<(usize, f32)>,
     pub(crate) action_qs: Vec<(usize, f32)>,
+    pub(crate) visited_action_qs: Vec<(usize, u32, f32)>,
+    pub(crate) pre_search_eval_value: Option<f32>,
     pub(crate) root_value: Option<f32>,
 }
 
@@ -2491,7 +2493,8 @@ fn run_coevol_search_ex_vclock_deadline<G: GameState>(
             observer_ns: 0, blocks: 0, sims_total: 0, focus_blocks: 0, gpu_blocks: 0,
             optional_skipped: 0, late_dropped: 0,
             early_stopped: true, conformal_fallback: false, visit_probs,
-            action_qs: vec![], root_value: Some(if chosen.is_none() { root_state.outcome() } else { 0.0 }),
+            action_qs: vec![], visited_action_qs: vec![], pre_search_eval_value: None,
+            root_value: Some(if chosen.is_none() { root_state.outcome() } else { 0.0 }),
         });
     }
     let budget_ns = budget_us.saturating_mul(1000).max(50_000);
@@ -2519,6 +2522,8 @@ fn run_coevol_search_ex_vclock_deadline<G: GameState>(
                 conformal_fallback: false,
                 visit_probs: vec![(idx, 1.0)],
                 action_qs: vec![(idx, 1.0)],
+                visited_action_qs: vec![(idx, 1, 1.0)],
+                pre_search_eval_value: None,
                 root_value: Some(1.0),
             });
         }
@@ -3060,8 +3065,13 @@ fn run_coevol_search_ex_vclock_deadline<G: GameState>(
         (fin.best_move_id, fin.visit_shares)
     };
     let mut action_qs = Vec::with_capacity(edges.len());
+    let mut visited_action_qs = Vec::with_capacity(edges.len());
     for e in edges {
-        action_qs.push((root_state.move_to_idx(e.mv), e.q()));
+        let idx = root_state.move_to_idx(e.mv);
+        let n = e.n.load(Ordering::Relaxed);
+        let q = e.q();
+        action_qs.push((idx, q));
+        visited_action_qs.push((idx, n, q));
     }
     let total_wall_ns = t_start.elapsed().as_nanos() as u64;
     Ok(SearchRunStats166 {
@@ -3082,6 +3092,8 @@ fn run_coevol_search_ex_vclock_deadline<G: GameState>(
         conformal_fallback: ctrl.conformal_fallback_active,
         visit_probs: visit_probs_out,
         action_qs,
+        visited_action_qs,
+        pre_search_eval_value: (gpu_avail && gpu_blocks > 0).then_some(gpu_root_v),
         root_value: Some(fin.top1_q),
     })
 }
@@ -3110,7 +3122,8 @@ fn certified_defense<G: GameState>(root: &G, clock: TacticalClock) -> Option<Sea
         observer_ns: 0, blocks: 0, sims_total: 0, focus_blocks: 0,
         gpu_blocks: 0, optional_skipped: 0, late_dropped: 0, early_stopped: true,
         conformal_fallback: false, visit_probs: vec![(idx, 1.0)],
-        action_qs: vec![], root_value: None,
+        action_qs: vec![], visited_action_qs: vec![], pre_search_eval_value: None,
+        root_value: None,
     })
 }
 
@@ -4543,7 +4556,8 @@ fn run_rapfi_search170(
             optional_skipped: 0, late_dropped: 0,
             early_stopped: true, conformal_fallback: false,
             visit_probs: chosen.into_iter().map(|i| (i, 1.0)).collect(),
-            action_qs: vec![], root_value: Some(0.0),
+            action_qs: vec![], visited_action_qs: vec![], pre_search_eval_value: None,
+            root_value: Some(0.0),
         };
     }
     let budget_ns = budget_us.saturating_mul(1000).max(50_000);
@@ -4570,6 +4584,8 @@ fn run_rapfi_search170(
                 conformal_fallback: false,
                 visit_probs: vec![(idx, 1.0)],
                 action_qs: vec![(idx, 1.0)],
+                visited_action_qs: vec![(idx, 1, 1.0)],
+                pre_search_eval_value: None,
                 root_value: Some(1.0),
             };
         }
@@ -4778,6 +4794,8 @@ fn run_rapfi_search170(
         conformal_fallback: ctrl.conformal_fallback_active,
         visit_probs: visit_probs_out,
         action_qs: vec![],
+        visited_action_qs: vec![],
+        pre_search_eval_value: None,
         root_value: Some(fin.top1_q),
     }
 }

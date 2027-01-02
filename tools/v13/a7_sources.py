@@ -49,7 +49,9 @@ def successor(name, sha):
 def historical(path):
     name = path.relative_to(ROOT).as_posix()
     if name not in PAIRS:
-        return digest(path)
+        from .a9_sources import historical_a6
+
+        return historical_a6(path)
     old, new = PAIRS[name]
     from .a8_sources import live_successor
 

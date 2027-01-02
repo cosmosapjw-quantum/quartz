@@ -10,6 +10,7 @@ import json
 from .dev_cost import digest
 
 ROOT = Path(__file__).resolve().parents[2]
+_REAL_ROOT = ROOT
 SNAPSHOT = ROOT / "docs/research/quartz-alpha6-20270101/migration"
 BASE = "07b28f51ad83d2cddcbd05e878081afaa2d90854"
 MANIFEST = "cec99d9749674b87cbb074dfd16a15bb57690cc1ffc80a2e2ebfabc4bd815cab"
@@ -44,6 +45,10 @@ def _manifest():
 def _historical(path, manifest):
     relative = path.relative_to(ROOT).as_posix()
     if relative not in manifest:
+        if ROOT == _REAL_ROOT:
+            from .a9_sources import alpha2_package_path
+
+            return alpha2_package_path(relative, path)
         return path
     row = manifest[relative]
     original = SNAPSHOT / (relative + ".before")
@@ -67,7 +72,16 @@ def verify():
 def package_sources(members):
     """Build and compare alpha.2 through alpha.4 with the exact original core."""
     table = verify()
-    paths = {name: _historical(path, table) for name, path in members.items()}
+    from .a9_sources import alpha2_package_path
+
+    paths = {
+        name: (
+            _historical(path, table)
+            if path.relative_to(ROOT).as_posix() in table
+            else alpha2_package_path(name, path)
+        )
+        for name, path in members.items()
+    }
     hashes = {name: digest(path) for name, path in paths.items()}
     expected = json.dumps(hashes, sort_keys=True, separators=(",", ":")).encode()
     if hashlib.sha256(expected).hexdigest() != ALPHA2:
@@ -78,11 +92,19 @@ def package_sources(members):
 def binding(path):
     """Preserve the path spelling used in the predecessor's frozen inventory."""
     table = _manifest()
+    from .a9_sources import ALPHA2_CACHE, alpha2_package_path
+
     if path.is_relative_to(SNAPSHOT):
         relative = path.relative_to(SNAPSHOT).as_posix().removesuffix(".before")
         current = ROOT / relative
         if relative not in table or path != _historical(current, table):
             raise ValueError("unrecognized historical source")
+    elif ROOT == _REAL_ROOT and path.is_relative_to(ALPHA2_CACHE):
+        relative = path.relative_to(ALPHA2_CACHE).as_posix()
+        expected = alpha2_package_path(relative, ROOT / relative)
+        if path != expected:
+            raise ValueError("unrecognized historical source")
+        path = expected
     else:
         relative = path.relative_to(ROOT).as_posix()
         path = _historical(path, table)

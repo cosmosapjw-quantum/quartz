@@ -182,6 +182,10 @@ impl GameState for TicTacToe {
     }
 
     fn apply_move(&self, mv: usize) -> Self {
+        assert!(
+            !self.is_terminal() && mv < 9 && self.board[mv] == 0,
+            "illegal TicTacToe move {mv}"
+        );
         let mut next = self.clone();
 
         // 보드 갱신
@@ -242,11 +246,7 @@ impl GameState for TicTacToe {
     }
 
     fn idx_to_move(&self, idx: usize) -> Option<usize> {
-        if idx < 9 {
-            Some(idx)
-        } else {
-            None
-        }
+        (idx < 9 && !self.is_terminal() && self.board[idx] == 0).then_some(idx)
     }
 
     /// NN 입력 feature planes (AlphaZero-style: [17, 3, 3])

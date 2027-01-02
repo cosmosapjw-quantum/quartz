@@ -43,12 +43,13 @@ def adjudicate(board, hard, elapsed, mate_line=()):
     return "FLAG_LOSS"
 
 
-def run(gpu=False):
-    command = (
-        ["bash", str(Path(__file__).with_name("a7_uci.sh"))]
-        if gpu
-        else [sys.executable, "-B", "-u", "-m", "tools.v13.a7_clock", "--mock-worker"]
-    )
+def run(gpu=False, launcher: str | None = None):
+    if gpu:
+        launcher_path = Path(launcher) if launcher else Path(__file__).with_name("a7_uci.sh")
+        command = ["bash", str(launcher_path)]
+    else:
+        launcher_path = None
+        command = [sys.executable, "-B", "-u", "-m", "tools.v13.a7_clock", "--mock-worker"]
     cycle = "g1f3 g8f6 f3g1 f6g8 "
     probes = [
         (
@@ -156,6 +157,8 @@ def run(gpu=False):
     )
     return dict(
         backend="CUDA" if gpu else "mock",
+        launcher=str(launcher_path) if launcher_path else "mock",
+        launcher_sha256=digest(launcher_path) if launcher_path else None,
         warmup_ns=warmup,
         source=digest(Path(__file__).with_name("a7_uci.py")),
         rows=rows,
@@ -168,6 +171,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--gpu", action="store_true")
     mode.add_argument("--mock-worker", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument("--launcher", type=str, default=None)
     args = parser.parse_args()
     if args.mock_worker:
         from .a7_uci import serve
@@ -184,7 +188,7 @@ def main():
 
         serve(sys.stdin, sys.stdout, Mock)
     else:
-        print(json.dumps(run(args.gpu), indent=2, allow_nan=False))
+        print(json.dumps(run(args.gpu, launcher=args.launcher), indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":
