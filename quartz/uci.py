@@ -58,7 +58,7 @@ def parse_position(words: list[str], *, chess960: bool = False):
         fen = " ".join(words[1:7])
         board = DeadChessBoard(fen, chess960=chess960)
         _check(board.is_valid(), f"invalid FEN: {fen}")
-        root_fen = board.fen(shredder=chess960)
+        root_fen = board.fen(shredder=chess960, en_passant="fen")
         idx = 7
     else:
         raise ValueError(f"unsupported position kind: {words[0]}")

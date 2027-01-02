@@ -26,6 +26,7 @@ use crate::game::{tt_combine, tt_mix64, GameState};
 
 const WHITE: u8 = 0;
 const BLACK: u8 = 1;
+const EMPTY_PIECE: u8 = u8::MAX;
 
 // Piece indices in the bitboard array
 const WP: usize = 0;
@@ -258,6 +259,7 @@ struct AttackTables {
     // Pawn attacks [side][sq]
     pawn_atk: [[u64; 64]; 2],
     ray_masks: [[u64; 64]; 8],
+    between_mask: [[u64; 64]; 64],
 }
 
 const DIR_N: usize = 0;
@@ -286,6 +288,7 @@ impl AttackTables {
             king: [0; 64],
             pawn_atk: [[0; 64]; 2],
             ray_masks: [[0; 64]; 8],
+            between_mask: [[0; 64]; 64],
         };
         for s in 0..64u8 {
             let r = rank_of(s) as i8;
@@ -351,6 +354,15 @@ impl AttackTables {
                 }
             }
         }
+        for a in 0..64usize {
+            for dir_idx in 0..8 {
+                let ray = t.ray_masks[dir_idx][a];
+                for b in bits(ray) {
+                    let b_idx = b as usize;
+                    t.between_mask[a][b_idx] = ray & !t.ray_masks[dir_idx][b_idx] & !bit(b);
+                }
+            }
+        }
         t
     }
 }
@@ -382,6 +394,18 @@ fn ray_attacks_reference(sq: u8, occ: u64, dirs: &[(i8, i8)]) -> u64 {
 
 const BISHOP_DIRS: [(i8, i8); 4] = [(1, 1), (1, -1), (-1, 1), (-1, -1)];
 const ROOK_DIRS: [(i8, i8); 4] = [(1, 0), (-1, 0), (0, 1), (0, -1)];
+
+#[inline]
+fn first_blocker_sq(sq: u8, occ: u64, dir: usize) -> Option<u8> {
+    let blockers = ATK.ray_masks[dir][sq as usize] & occ;
+    if blockers == 0 {
+        None
+    } else if matches!(dir, DIR_N | DIR_E | DIR_NE | DIR_NW) {
+        Some(blockers.trailing_zeros() as u8)
+    } else {
+        Some((63 - blockers.leading_zeros()) as u8)
+    }
+}
 
 #[inline]
 fn directional_attacks(sq: u8, occ: u64, dir: usize) -> u64 {
@@ -551,17 +575,28 @@ impl Default for ChessBoardHistory {
 
 impl ChessBoardHistory {
     #[inline]
-    fn push(&mut self, snapshot: ChessBoardSnapshot) {
+    fn push(&mut self, snapshot: ChessBoardSnapshot) -> (u8, ChessBoardSnapshot) {
         let len = self.len as usize;
         if len < CHESS_BOARD_HISTORY_CAP {
             let idx = (self.head as usize + len) % CHESS_BOARD_HISTORY_CAP;
+            let prev = self.entries[idx];
             self.entries[idx] = snapshot;
             self.len += 1;
+            (idx as u8, prev)
         } else {
             let idx = self.head as usize;
+            let prev = self.entries[idx];
             self.entries[idx] = snapshot;
             self.head = ((self.head as usize + 1) % CHESS_BOARD_HISTORY_CAP) as u8;
+            (idx as u8, prev)
         }
+    }
+
+    #[inline]
+    fn undo_push(&mut self, prev_len: u8, prev_head: u8, idx: u8, prev_entry: ChessBoardSnapshot) {
+        self.entries[idx as usize] = prev_entry;
+        self.len = prev_len;
+        self.head = prev_head;
     }
 
     #[inline]
@@ -580,19 +615,40 @@ impl ChessBoardHistory {
     }
 }
 
+#[derive(Clone, Copy)]
+pub struct ChessUndo {
+    mv: ChessMove,
+    moved_piece: u8,
+    captured_piece: u8,
+    prev_castling: u8,
+    prev_ep_sq: u8,
+    prev_half: u8,
+    prev_full: u16,
+    prev_hash: u64,
+    prev_history_digest: u64,
+    prev_rep_start: u32,
+    prev_claim_ply: Option<u16>,
+    prev_bh_len: u8,
+    prev_bh_head: u8,
+    prev_bh_idx: u8,
+    prev_bh_entry: ChessBoardSnapshot,
+}
+
 #[derive(Clone)]
 pub struct Chess {
-    bb: [u64; 12], // piece bitboards
-    occ: [u64; 2], // occupancy [white, black]
-    side: u8,      // WHITE=0, BLACK=1
-    castling: u8,  // 4-bit: WKS|WQS|BKS|BQS
-    ep_sq: u8,     // en passant target square (64 = none)
-    half: u8,      // halfmove clock (50-move rule)
-    full: u16,     // fullmove counter
+    bb: [u64; 12],      // piece bitboards
+    occ: [u64; 2],      // occupancy [white, black]
+    mailbox: [u8; 64],  // O(1) square -> piece index (EMPTY_PIECE if vacant)
+    side: u8,           // WHITE=0, BLACK=1
+    castling: u8,       // 4-bit: WKS|WQS|BKS|BQS
+    ep_sq: u8,          // en passant target square (64 = none)
+    half: u8,           // halfmove clock (50-move rule)
+    full: u16,          // fullmove counter
     hash: u64,
     /// Position hashes for 3-fold repetition detection.
-    /// Truncated on irreversible moves (pawn/capture → half=0).
+    /// Active reversible window is `&history[rep_start as usize..]`.
     history: Vec<u64>,
+    rep_start: u32,
     history_digest: u64,
     // Chess960
     rook_files: [u8; 4], // original rook positions [WKS, WQS, BKS, BQS]
@@ -604,6 +660,438 @@ pub struct Chess {
     /// treat FIDE 9.2/9.3 claimable draws (3-fold or 50-move) as terminal 0.0.
     /// Remains `None` by default so legacy root/rule semantics are unchanged.
     pub(crate) search_claim_root_ply: Option<u16>,
+}
+
+struct LegalityCtx {
+    ksq: u8,
+    in_check: bool,
+    double_check: bool,
+    evasion_mask: u64,
+    pinned: u64,
+    pin_rays: [u64; 64],
+}
+
+impl LegalityCtx {
+    #[inline]
+    fn compute_on_state(bb: &[u64; 12], occ: [u64; 2], side: u8) -> Self {
+        let opp = 1 - side;
+        let opp_base = if opp == WHITE { 0 } else { 6 };
+        let my_occ = occ[side as usize];
+        let occ_all = occ[0] | occ[1];
+        let ksq = king_sq_from_bb(bb, side);
+        let t = &*ATK;
+
+        let mut checkers = (t.pawn_atk[side as usize][ksq as usize] & bb[opp_base])
+            | (t.knight[ksq as usize] & bb[opp_base + 1]);
+        let mut pinned = 0u64;
+        let mut pin_rays = [0u64; 64];
+
+        let enemy_diag = bb[opp_base + 2] | bb[opp_base + 4];
+        for dir in [DIR_NE, DIR_NW, DIR_SE, DIR_SW] {
+            if (t.ray_masks[dir][ksq as usize] & enemy_diag) == 0 {
+                continue;
+            }
+            if let Some(b_sq) = first_blocker_sq(ksq, occ_all, dir) {
+                let b_bit = bit(b_sq);
+                if (enemy_diag & b_bit) != 0 {
+                    checkers |= b_bit;
+                } else if (my_occ & b_bit) != 0 {
+                    if let Some(pinner_sq) = first_blocker_sq(b_sq, occ_all, dir) {
+                        let p_bit = bit(pinner_sq);
+                        if (enemy_diag & p_bit) != 0 {
+                            pinned |= b_bit;
+                            pin_rays[b_sq as usize] =
+                                t.between_mask[ksq as usize][pinner_sq as usize] | p_bit;
+                        }
+                    }
+                }
+            }
+        }
+
+        let enemy_ortho = bb[opp_base + 3] | bb[opp_base + 4];
+        for dir in [DIR_N, DIR_S, DIR_E, DIR_W] {
+            if (t.ray_masks[dir][ksq as usize] & enemy_ortho) == 0 {
+                continue;
+            }
+            if let Some(b_sq) = first_blocker_sq(ksq, occ_all, dir) {
+                let b_bit = bit(b_sq);
+                if (enemy_ortho & b_bit) != 0 {
+                    checkers |= b_bit;
+                } else if (my_occ & b_bit) != 0 {
+                    if let Some(pinner_sq) = first_blocker_sq(b_sq, occ_all, dir) {
+                        let p_bit = bit(pinner_sq);
+                        if (enemy_ortho & p_bit) != 0 {
+                            pinned |= b_bit;
+                            pin_rays[b_sq as usize] =
+                                t.between_mask[ksq as usize][pinner_sq as usize] | p_bit;
+                        }
+                    }
+                }
+            }
+        }
+
+        let n_checkers = checkers.count_ones();
+        let in_check = n_checkers > 0;
+        let double_check = n_checkers >= 2;
+        let evasion_mask = if n_checkers == 1 {
+            let checker_sq = checkers.trailing_zeros() as usize;
+            checkers | t.between_mask[ksq as usize][checker_sq]
+        } else {
+            !0u64
+        };
+
+        Self {
+            ksq,
+            in_check,
+            double_check,
+            evasion_mask,
+            pinned,
+            pin_rays,
+        }
+    }
+
+    #[inline]
+    fn is_pseudo_legal_on_state(
+        &self,
+        bb: &[u64; 12],
+        occ: [u64; 2],
+        mailbox: &[u8; 64],
+        side: u8,
+        rook_files: &[u8; 4],
+        mv: ChessMove,
+    ) -> bool {
+        let from = mv.from_sq();
+        let res = if from == self.ksq || mv.is_ep() {
+            move_preserves_king_safety_on_state(bb, occ, mailbox, side, rook_files, mv)
+        } else if self.double_check {
+            false
+        } else if !self.in_check {
+            let from_bit = bit(from);
+            if (self.pinned & from_bit) == 0 {
+                true
+            } else {
+                (self.pin_rays[from as usize] & bit(mv.to_sq())) != 0
+            }
+        } else {
+            let from_bit = bit(from);
+            if (self.pinned & from_bit) != 0 {
+                false
+            } else {
+                (self.evasion_mask & bit(mv.to_sq())) != 0
+            }
+        };
+        debug_assert_eq!(
+            res,
+            move_preserves_king_safety_on_state(bb, occ, mailbox, side, rook_files, mv),
+            "LegalityCtx mismatch for mv={mv:?} from={from}"
+        );
+        res
+    }
+}
+
+#[inline]
+fn move_preserves_king_safety_on_state(
+    bb_in: &[u64; 12],
+    occ_in: [u64; 2],
+    mailbox: &[u8; 64],
+    side: u8,
+    rook_files: &[u8; 4],
+    mv: ChessMove,
+) -> bool {
+    let mut bb = *bb_in;
+    let mut occ = occ_in;
+    let opp = 1 - side;
+    let from = mv.from_sq();
+    let to = mv.to_sq();
+    let flags = mv.flags();
+    let base = if side == WHITE { 0usize } else { 6 };
+    let king_idx = base + 5;
+    let current_king_sq = king_sq_from_bb(bb_in, side);
+    let piece_idx = mailbox[from as usize] as usize;
+    debug_assert!(piece_idx < 12, "no piece at from sq {}", from);
+
+    if from != to {
+        bb[piece_idx] ^= bit(from) | bit(to);
+        occ[side as usize] ^= bit(from) | bit(to);
+    }
+
+    if flags & 4 != 0 && !mv.is_ep() {
+        let cap_idx = mailbox[to as usize];
+        if cap_idx != EMPTY_PIECE {
+            bb[cap_idx as usize] ^= bit(to);
+            occ[opp as usize] ^= bit(to);
+        }
+    }
+
+    if mv.is_ep() {
+        let cap_sq = if side == WHITE { to - 8 } else { to + 8 };
+        let cap_idx = if side == WHITE { BP } else { WP };
+        bb[cap_idx] ^= bit(cap_sq);
+        occ[opp as usize] ^= bit(cap_sq);
+    }
+
+    if mv.is_promotion() {
+        let promo_piece = base + mv.promo_piece();
+        bb[piece_idx] ^= bit(to);
+        bb[promo_piece] |= bit(to);
+    }
+
+    if mv.is_castle() {
+        let (rook_from, rook_to) = if flags == 2 {
+            let rf = if side == WHITE {
+                make_sq(0, rook_files[0])
+            } else {
+                make_sq(7, rook_files[2])
+            };
+            let rt = if side == WHITE { F1 } else { F8 };
+            (rf, rt)
+        } else {
+            let rf = if side == WHITE {
+                make_sq(0, rook_files[1])
+            } else {
+                make_sq(7, rook_files[3])
+            };
+            let rt = if side == WHITE { D1 } else { D8 };
+            (rf, rt)
+        };
+        let rook_idx = base + 3;
+        if rook_from != rook_to {
+            bb[rook_idx] ^= bit(rook_from) | bit(rook_to);
+            occ[side as usize] ^= bit(rook_from) | bit(rook_to);
+        }
+    }
+
+    let check_sq = if piece_idx == king_idx {
+        to
+    } else {
+        current_king_sq
+    };
+    !is_attacked_on_state(&bb, occ, check_sq, opp)
+}
+
+#[inline]
+fn castle_path_clear_on_occ(king_from: u8, king_to: u8, rook_from: u8, occ: u64) -> bool {
+    let occ_no_kr = occ & !bit(king_from) & !bit(rook_from);
+    let (kmin, kmax) = (king_from.min(king_to), king_from.max(king_to));
+    for s in kmin..=kmax {
+        if s != king_from && s != rook_from && occ_no_kr & bit(s) != 0 {
+            return false;
+        }
+    }
+    let rook_to = if king_to == G1 || king_to == G8 {
+        king_to - 1
+    } else {
+        king_to + 1
+    };
+    let (rmin, rmax) = (rook_from.min(rook_to), rook_from.max(rook_to));
+    for s in rmin..=rmax {
+        if s != king_from && s != rook_from && occ_no_kr & bit(s) != 0 {
+            return false;
+        }
+    }
+    true
+}
+
+#[inline]
+fn castle_king_path_safe_on_state(
+    bb: &[u64; 12],
+    occ: [u64; 2],
+    from: u8,
+    to: u8,
+    attacker: u8,
+) -> bool {
+    let (lo, hi) = (from.min(to), from.max(to));
+    for sq in lo..=hi {
+        if is_attacked_on_state(bb, occ, sq, attacker) {
+            return false;
+        }
+    }
+    true
+}
+
+#[inline]
+fn gen_castling_on_state(
+    bb: &[u64; 12],
+    occ: [u64; 2],
+    side: u8,
+    castling: u8,
+    rook_files: &[u8; 4],
+    in_check: bool,
+    moves: &mut ChessMoveBuf,
+) {
+    if in_check || castling == 0 {
+        return;
+    }
+    let ksq = king_sq_from_bb(bb, side);
+    let opp = 1 - side;
+    let rank = if side == WHITE { 0u8 } else { 7 };
+    let occ_all = occ[0] | occ[1];
+    let king_to_ks = make_sq(rank, 6);
+    let king_to_qs = make_sq(rank, 2);
+    let (ks_right, qs_right, ks_rf_idx, qs_rf_idx) = if side == WHITE {
+        (WKS, WQS, 0usize, 1usize)
+    } else {
+        (BKS, BQS, 2usize, 3usize)
+    };
+    if castling & ks_right != 0 {
+        let rook_from = make_sq(rank, rook_files[ks_rf_idx]);
+        if castle_path_clear_on_occ(ksq, king_to_ks, rook_from, occ_all)
+            && castle_king_path_safe_on_state(bb, occ, ksq, king_to_ks, opp)
+        {
+            moves.push(ChessMove::new(ksq, king_to_ks, 2));
+        }
+    }
+    if castling & qs_right != 0 {
+        let rook_from = make_sq(rank, rook_files[qs_rf_idx]);
+        if castle_path_clear_on_occ(ksq, king_to_qs, rook_from, occ_all)
+            && castle_king_path_safe_on_state(bb, occ, ksq, king_to_qs, opp)
+        {
+            moves.push(ChessMove::new(ksq, king_to_qs, 3));
+        }
+    }
+}
+
+#[inline]
+fn castle_rook_squares(side: u8, flags: u8, rook_files: &[u8; 4]) -> (u8, u8) {
+    if flags == 2 {
+        let rf = if side == WHITE {
+            make_sq(0, rook_files[0])
+        } else {
+            make_sq(7, rook_files[2])
+        };
+        let rt = if side == WHITE { F1 } else { F8 };
+        (rf, rt)
+    } else {
+        let rf = if side == WHITE {
+            make_sq(0, rook_files[1])
+        } else {
+            make_sq(7, rook_files[3])
+        };
+        let rt = if side == WHITE { D1 } else { D8 };
+        (rf, rt)
+    }
+}
+
+#[inline]
+fn has_any_legal_move_on_state(
+    bb: &[u64; 12],
+    occ: [u64; 2],
+    mailbox: &[u8; 64],
+    side: u8,
+    castling: u8,
+    ep_sq: u8,
+    rook_files: &[u8; 4],
+) -> bool {
+    let ctx = LegalityCtx::compute_on_state(bb, occ, side);
+    let my = occ[side as usize];
+    let their = occ[1 - side as usize];
+    let occ_all = my | their;
+    let base = if side == WHITE { 0 } else { 6 };
+    let t = &*ATK;
+
+    // 1. King non-castle moves (only way out of double check; fast early exit)
+    for to in bits(t.king[ctx.ksq as usize] & !my) {
+        let fl = if their & bit(to) != 0 { 4 } else { 0 };
+        if ctx.is_pseudo_legal_on_state(bb, occ, mailbox, side, rook_files, ChessMove::new(ctx.ksq, to, fl)) {
+            return true;
+        }
+    }
+    if ctx.double_check {
+        return false;
+    }
+
+    // 2. Knights
+    for from in bits(bb[base + 1]) {
+        if ctx.pinned & bit(from) != 0 {
+            continue;
+        }
+        let mut targets = t.knight[from as usize] & !my;
+        if ctx.in_check {
+            targets &= ctx.evasion_mask;
+        }
+        if targets != 0 {
+            return true;
+        }
+    }
+
+    // 3. Pawns
+    let (fwd, start_rank, promo_rank) = if side == WHITE {
+        (8i8, RANK_2, RANK_8)
+    } else {
+        (-8i8, RANK_7, RANK_1)
+    };
+    let ep_mask = if ep_sq < 64 { bit(ep_sq) } else { 0 };
+    for from in bits(bb[base]) {
+        let to_sq = (from as i8 + fwd) as u8;
+        if occ_all & bit(to_sq) == 0 {
+            let fl = if bit(to_sq) & promo_rank != 0 { 11u8 } else { 0 };
+            if ctx.is_pseudo_legal_on_state(bb, occ, mailbox, side, rook_files, ChessMove::new(from, to_sq, fl)) {
+                return true;
+            }
+            if bit(to_sq) & promo_rank == 0 && (bit(from) & start_rank) != 0 {
+                let dbl = (from as i8 + fwd * 2) as u8;
+                if occ_all & bit(dbl) == 0
+                    && ctx.is_pseudo_legal_on_state(bb, occ, mailbox, side, rook_files, ChessMove::new(from, dbl, 1))
+                {
+                    return true;
+                }
+            }
+        }
+        let cap_targets = t.pawn_atk[side as usize][from as usize] & (their | ep_mask);
+        for to in bits(cap_targets) {
+            let fl = if to == ep_sq {
+                5
+            } else if bit(to) & promo_rank != 0 {
+                15
+            } else {
+                4
+            };
+            if ctx.is_pseudo_legal_on_state(bb, occ, mailbox, side, rook_files, ChessMove::new(from, to, fl)) {
+                return true;
+            }
+        }
+    }
+
+    // 4. Bishops / Queens (diagonal)
+    for from in bits(bb[base + 2] | bb[base + 4]) {
+        let mut targets = bishop_attacks(from, occ_all) & !my;
+        if ctx.in_check {
+            targets &= ctx.evasion_mask;
+        }
+        if ctx.pinned & bit(from) != 0 {
+            targets &= ctx.pin_rays[from as usize];
+        }
+        if targets != 0 {
+            return true;
+        }
+    }
+
+    // 5. Rooks / Queens (orthogonal)
+    for from in bits(bb[base + 3] | bb[base + 4]) {
+        let mut targets = rook_attacks(from, occ_all) & !my;
+        if ctx.in_check {
+            targets &= ctx.evasion_mask;
+        }
+        if ctx.pinned & bit(from) != 0 {
+            targets &= ctx.pin_rays[from as usize];
+        }
+        if targets != 0 {
+            return true;
+        }
+    }
+
+    // 6. Castling
+    if !ctx.in_check && castling != 0 {
+        let mut cbuf = ChessMoveBuf::new();
+        gen_castling_on_state(bb, occ, side, castling, rook_files, false, &mut cbuf);
+        for mv in cbuf.iter() {
+            if move_preserves_king_safety_on_state(bb, occ, mailbox, side, rook_files, mv) {
+                return true;
+            }
+        }
+    }
+
+    false
 }
 
 #[inline]
@@ -675,9 +1163,7 @@ impl Chess {
     }
 
     pub(crate) fn from_lane_fen(fen: &str, use960: bool) -> Result<Self, &'static str> {
-        let mut state = Self::from_fen(fen)?;
-        state.is_960 |= use960;
-        Ok(state)
+        Self::from_fen_mode(fen, use960)
     }
 
     pub fn standard() -> Self {
@@ -767,6 +1253,7 @@ impl Chess {
         let mut chess = Chess {
             bb: [0; 12],
             occ: [0; 2],
+            mailbox: [EMPTY_PIECE; 64],
             side: WHITE,
             castling: WKS | WQS | BKS | BQS,
             ep_sq: 64,
@@ -774,6 +1261,7 @@ impl Chess {
             full: 1,
             hash: 0,
             history: Vec::with_capacity(100),
+            rep_start: 0,
             history_digest: 0,
             rook_files: [
                 remaining[2] as u8,
@@ -792,10 +1280,14 @@ impl Chess {
             let sq = make_sq(0, file as u8);
             chess.bb[pi] |= bit(sq);
             chess.occ[WHITE as usize] |= bit(sq);
+            chess.mailbox[sq as usize] = pi as u8;
         }
         // White pawns on rank 2
         chess.bb[WP] = RANK_2;
         chess.occ[WHITE as usize] |= RANK_2;
+        for file in 0..8u8 {
+            chess.mailbox[make_sq(1, file) as usize] = WP as u8;
+        }
 
         // Black mirrors white
         for (file, &piece) in back.iter().enumerate() {
@@ -803,9 +1295,13 @@ impl Chess {
             let sq = make_sq(7, file as u8);
             chess.bb[pi] |= bit(sq);
             chess.occ[BLACK as usize] |= bit(sq);
+            chess.mailbox[sq as usize] = pi as u8;
         }
         chess.bb[BP] = RANK_7;
         chess.occ[BLACK as usize] |= RANK_7;
+        for file in 0..8u8 {
+            chess.mailbox[make_sq(6, file) as usize] = BP as u8;
+        }
 
         chess.hash = chess.compute_hash();
         chess.history.push(chess.hash);
@@ -814,6 +1310,10 @@ impl Chess {
     }
 
     pub fn from_fen(fen: &str) -> Result<Self, &'static str> {
+        Self::from_fen_mode(fen, false)
+    }
+
+    fn from_fen_mode(fen: &str, use960: bool) -> Result<Self, &'static str> {
         let parts: Vec<&str> = fen.split_whitespace().collect();
         if !(4..=6).contains(&parts.len()) || !matches!(parts[1], "w" | "b") {
             return Err("FEN: expected 4-6 fields and a valid side");
@@ -822,6 +1322,7 @@ impl Chess {
         let mut chess = Chess {
             bb: [0; 12],
             occ: [0; 2],
+            mailbox: [EMPTY_PIECE; 64],
             side: WHITE,
             castling: 0,
             ep_sq: 64,
@@ -829,9 +1330,10 @@ impl Chess {
             full: 1,
             hash: 0,
             history: Vec::with_capacity(100),
+            rep_start: 0,
             history_digest: 0,
             rook_files: [7, 0, 7, 0], // default: h1, a1, h8, a8
-            is_960: false,
+            is_960: use960,
             board_history: ChessBoardHistory::default(),
             search_claim_root_ply: None,
         };
@@ -876,6 +1378,7 @@ impl Chess {
                     };
                     chess.bb[pi] |= bit(s);
                     chess.occ[if pi < 6 { 0 } else { 1 }] |= bit(s);
+                    chess.mailbox[s as usize] = pi as u8;
                     file += 1;
                 }
             }
@@ -918,41 +1421,98 @@ impl Chess {
             4
         };
 
-        // Castling
-        if parts[2].len() > 4 || (parts[2].contains('-') && parts[2] != "-")
-            || (parts[2].contains(['K', 'Q']) && white_king_file != 4)
-            || (parts[2].contains(['k', 'q']) && black_king_file != 4)
+        // Castling (orthodox KQkq when !use960, exact X-FEN + Shredder-FEN when use960)
+        if parts[2].len() > 4
+            || (parts[2].contains('-') && parts[2] != "-")
+            || (!use960 && parts[2].contains(['K', 'Q']) && white_king_file != 4)
+            || (!use960 && parts[2].contains(['k', 'q']) && black_king_file != 4)
         {
             return Err("FEN: invalid castling field");
         }
+        let white_king_on_r1 = (chess.bb[WK] & RANK_1) != 0;
+        let black_king_on_r8 = (chess.bb[BK] & RANK_8) != 0;
         for ch in parts[2].chars() {
             let prior = chess.castling;
             match ch {
-                'K' => chess.castling |= WKS,
-                'Q' => chess.castling |= WQS,
-                'k' => chess.castling |= BKS,
-                'q' => chess.castling |= BQS,
+                'K' => {
+                    chess.castling |= WKS;
+                    if use960 && white_king_on_r1 {
+                        if let Some(rf) = ((white_king_file + 1)..8)
+                            .rev()
+                            .find(|&f| (chess.bb[WR] & bit(make_sq(0, f))) != 0)
+                        {
+                            chess.rook_files[0] = rf;
+                        }
+                    }
+                }
+                'Q' => {
+                    chess.castling |= WQS;
+                    if use960 && white_king_on_r1 {
+                        if let Some(rf) = (0..white_king_file)
+                            .find(|&f| (chess.bb[WR] & bit(make_sq(0, f))) != 0)
+                        {
+                            chess.rook_files[1] = rf;
+                        }
+                    }
+                }
+                'k' => {
+                    chess.castling |= BKS;
+                    if use960 && black_king_on_r8 {
+                        if let Some(rf) = ((black_king_file + 1)..8)
+                            .rev()
+                            .find(|&f| (chess.bb[BR] & bit(make_sq(7, f))) != 0)
+                        {
+                            chess.rook_files[2] = rf;
+                        }
+                    }
+                }
+                'q' => {
+                    chess.castling |= BQS;
+                    if use960 && black_king_on_r8 {
+                        if let Some(rf) = (0..black_king_file)
+                            .find(|&f| (chess.bb[BR] & bit(make_sq(7, f))) != 0)
+                        {
+                            chess.rook_files[3] = rf;
+                        }
+                    }
+                }
                 '-' => {}
                 'A'..='H' => {
                     let rook_file = (ch as u8) - b'A';
-                    chess.is_960 = true;
+                    if white_king_on_r1 && rook_file == white_king_file {
+                        return Err("FEN: invalid castling symbol");
+                    }
                     if rook_file > white_king_file {
                         chess.castling |= WKS;
-                        chess.rook_files[0] = rook_file;
+                        if white_king_on_r1 && (chess.bb[WR] & bit(make_sq(0, rook_file))) != 0 {
+                            chess.rook_files[0] = rook_file;
+                            chess.is_960 = true;
+                        }
                     } else {
                         chess.castling |= WQS;
-                        chess.rook_files[1] = rook_file;
+                        if white_king_on_r1 && (chess.bb[WR] & bit(make_sq(0, rook_file))) != 0 {
+                            chess.rook_files[1] = rook_file;
+                            chess.is_960 = true;
+                        }
                     }
                 }
                 'a'..='h' => {
                     let rook_file = (ch as u8) - b'a';
-                    chess.is_960 = true;
+                    if black_king_on_r8 && rook_file == black_king_file {
+                        return Err("FEN: invalid castling symbol");
+                    }
                     if rook_file > black_king_file {
                         chess.castling |= BKS;
-                        chess.rook_files[2] = rook_file;
+                        if black_king_on_r8 && (chess.bb[BR] & bit(make_sq(7, rook_file))) != 0 {
+                            chess.rook_files[2] = rook_file;
+                            chess.is_960 = true;
+                        }
                     } else {
                         chess.castling |= BQS;
-                        chess.rook_files[3] = rook_file;
+                        if black_king_on_r8 && (chess.bb[BR] & bit(make_sq(7, rook_file))) != 0 {
+                            chess.rook_files[3] = rook_file;
+                            chess.is_960 = true;
+                        }
                     }
                 }
                 _ => return Err("FEN: invalid castling symbol"),
@@ -1044,7 +1604,7 @@ impl Chess {
     }
 
     pub fn history_hashes(&self) -> &[u64] {
-        &self.history
+        &self.history[self.rep_start as usize..]
     }
 
     pub fn set_history_hashes(&mut self, history_hashes: &[u64]) {
@@ -1060,6 +1620,7 @@ impl Chess {
             history.drain(0..history.len() - max_len);
         }
         self.history = history;
+        self.rep_start = 0;
         self.history_digest = chess_history_digest_from_hashes(&self.history);
     }
 
@@ -1071,7 +1632,7 @@ impl Chess {
                 return Err("history key must contain at least 4 FEN fields");
             }
             let fen = format!("{} {} {} {} 0 1", parts[0], parts[1], parts[2], parts[3]);
-            let parsed = Chess::from_fen(&fen)?;
+            let parsed = Chess::from_lane_fen(&fen, self.is_960)?;
             hashes.push(parsed.hash());
         }
         self.set_history_hashes(&hashes);
@@ -1088,21 +1649,15 @@ impl Chess {
             let mut empty = 0u8;
             for file in 0u8..8 {
                 let sq = make_sq(rank, file);
-                let b = bit(sq);
-                let mut found = false;
-                for pi in 0..12 {
-                    if self.bb[pi] & b != 0 {
-                        if empty > 0 {
-                            fen.push((b'0' + empty) as char);
-                            empty = 0;
-                        }
-                        fen.push(PIECES[pi]);
-                        found = true;
-                        break;
-                    }
-                }
-                if !found {
+                let pi = self.mailbox[sq as usize];
+                if pi == EMPTY_PIECE {
                     empty += 1;
+                } else {
+                    if empty > 0 {
+                        fen.push((b'0' + empty) as char);
+                        empty = 0;
+                    }
+                    fen.push(PIECES[pi as usize]);
                 }
             }
             if empty > 0 {
@@ -1264,15 +1819,27 @@ impl Chess {
     }
 
     /// Find which piece type is at `sq` for `side`. Returns piece index or usize::MAX.
+    #[inline]
     fn piece_at(&self, sq: u8, side: u8) -> usize {
-        let b = bit(sq);
+        let p = self.mailbox[sq as usize];
         let base = if side == WHITE { 0 } else { 6 };
-        for i in 0..6 {
-            if self.bb[base + i] & b != 0 {
-                return base + i;
+        let res = if p != EMPTY_PIECE && (p as usize) >= base && (p as usize) < base + 6 {
+            p as usize
+        } else {
+            usize::MAX
+        };
+        if cfg!(debug_assertions) {
+            let b = bit(sq);
+            let mut bb_res = usize::MAX;
+            for i in 0..6 {
+                if self.bb[base + i] & b != 0 {
+                    bb_res = base + i;
+                    break;
+                }
             }
+            debug_assert_eq!(res, bb_res, "mailbox drift at sq={sq} side={side}");
         }
-        usize::MAX
+        res
     }
 
     /// Is `sq` attacked by `attacker_side`?
@@ -1287,18 +1854,151 @@ impl Chess {
     // ── Move generation ──
 
     pub fn generate_legal_moves(&self) -> Vec<ChessMove> {
+        let mut buf = ChessMoveBuf::new();
+        self.generate_legal_moves_into(&mut buf);
+        buf.data[..buf.len].to_vec()
+    }
+
+    #[inline]
+    fn generate_legal_moves_into(&self, legal: &mut ChessMoveBuf) {
+        let ctx = LegalityCtx::compute_on_state(&self.bb, self.occ, self.side);
         let mut pseudo = ChessMoveBuf::new();
-        self.generate_pseudo_legal(&mut pseudo);
-        let mut legal = Vec::with_capacity(pseudo.len());
+        self.generate_pseudo_legal_with_check(&mut pseudo, ctx.in_check);
         for mv in pseudo.iter() {
-            if self.move_preserves_king_safety(mv) {
+            if ctx.is_pseudo_legal_on_state(
+                &self.bb,
+                self.occ,
+                &self.mailbox,
+                self.side,
+                &self.rook_files,
+                mv,
+            ) {
                 legal.push(mv);
             }
         }
-        legal
     }
 
+    #[inline]
+    fn generate_legal_from_sq(&self, from: u8, legal: &mut ChessMoveBuf) {
+        if self.is_dead_position()
+            || self.is_fivefold()
+            || self.is_seventy_five_move()
+            || (self.search_claim_root_ply.is_some_and(|p| p > 0)
+                && (self.repetition_count() >= 3 || self.half >= 100))
+        {
+            return;
+        }
+        let side = self.side;
+        let base = if side == WHITE { 0 } else { 6 };
+        let piece = self.mailbox[from as usize];
+        if piece == EMPTY_PIECE || (piece as usize) < base || (piece as usize) >= base + 6 {
+            return;
+        }
+        let ctx = LegalityCtx::compute_on_state(&self.bb, self.occ, side);
+        let my = self.my_occ();
+        let their = self.their_occ();
+        let occ = my | their;
+        let ptype = (piece as usize) - base;
+        let mut pseudo = ChessMoveBuf::new();
+        let t = &*ATK;
+        match ptype {
+            0 => {
+                let (fwd, start_rank, promo_rank) = if side == WHITE {
+                    (8i8, RANK_2, RANK_8)
+                } else {
+                    (-8i8, RANK_7, RANK_1)
+                };
+                let to_sq = (from as i8 + fwd) as u8;
+                if occ & bit(to_sq) == 0 {
+                    if bit(to_sq) & promo_rank != 0 {
+                        for fl in [11u8, 10, 9, 8] {
+                            pseudo.push(ChessMove::new(from, to_sq, fl));
+                        }
+                    } else {
+                        pseudo.push(ChessMove::new(from, to_sq, 0));
+                        if bit(from) & start_rank != 0 {
+                            let dbl = (from as i8 + fwd * 2) as u8;
+                            if occ & bit(dbl) == 0 {
+                                pseudo.push(ChessMove::new(from, dbl, 1));
+                            }
+                        }
+                    }
+                }
+                let ep_mask = if self.ep_sq < 64 { bit(self.ep_sq) } else { 0 };
+                let cap_targets = t.pawn_atk[side as usize][from as usize] & (their | ep_mask);
+                for to in bits(cap_targets) {
+                    if to == self.ep_sq {
+                        pseudo.push(ChessMove::new(from, to, 5));
+                    } else if bit(to) & promo_rank != 0 {
+                        for fl in [15u8, 14, 13, 12] {
+                            pseudo.push(ChessMove::new(from, to, fl));
+                        }
+                    } else {
+                        pseudo.push(ChessMove::new(from, to, 4));
+                    }
+                }
+            }
+            1 => {
+                for to in bits(t.knight[from as usize] & !my) {
+                    let fl = if their & bit(to) != 0 { 4 } else { 0 };
+                    pseudo.push(ChessMove::new(from, to, fl));
+                }
+            }
+            2 => {
+                for to in bits(bishop_attacks(from, occ) & !my) {
+                    let fl = if their & bit(to) != 0 { 4 } else { 0 };
+                    pseudo.push(ChessMove::new(from, to, fl));
+                }
+            }
+            3 => {
+                for to in bits(rook_attacks(from, occ) & !my) {
+                    let fl = if their & bit(to) != 0 { 4 } else { 0 };
+                    pseudo.push(ChessMove::new(from, to, fl));
+                }
+            }
+            4 => {
+                for to in bits(queen_attacks(from, occ) & !my) {
+                    let fl = if their & bit(to) != 0 { 4 } else { 0 };
+                    pseudo.push(ChessMove::new(from, to, fl));
+                }
+            }
+            5 => {
+                for to in bits(t.king[from as usize] & !my) {
+                    let fl = if their & bit(to) != 0 { 4 } else { 0 };
+                    pseudo.push(ChessMove::new(from, to, fl));
+                }
+                gen_castling_on_state(
+                    &self.bb,
+                    self.occ,
+                    side,
+                    self.castling,
+                    &self.rook_files,
+                    ctx.in_check,
+                    &mut pseudo,
+                );
+            }
+            _ => unreachable!(),
+        }
+        for mv in pseudo.iter() {
+            if ctx.is_pseudo_legal_on_state(
+                &self.bb,
+                self.occ,
+                &self.mailbox,
+                side,
+                &self.rook_files,
+                mv,
+            ) {
+                legal.push(mv);
+            }
+        }
+    }
+
+    #[cfg(test)]
     fn generate_pseudo_legal(&self, moves: &mut ChessMoveBuf) {
+        self.generate_pseudo_legal_with_check(moves, self.in_check());
+    }
+
+    fn generate_pseudo_legal_with_check(&self, moves: &mut ChessMoveBuf, in_check: bool) {
         let side = self.side;
         let my = self.my_occ();
         let their = self.their_occ();
@@ -1354,7 +2054,15 @@ impl Chess {
         }
 
         // Castling
-        self.gen_castling(side, occ, moves);
+        gen_castling_on_state(
+            &self.bb,
+            self.occ,
+            side,
+            self.castling,
+            &self.rook_files,
+            in_check,
+            moves,
+        );
     }
 
     fn gen_pawns(&self, side: u8, _my: u64, their: u64, occ: u64, moves: &mut ChessMoveBuf) {
@@ -1405,165 +2113,35 @@ impl Chess {
                 }
             }
         }
+        // Check pawns/capturing done above; remove dead helper methods below.
     }
 
-    fn gen_castling(&self, side: u8, occ: u64, moves: &mut ChessMoveBuf) {
-        let ksq = self.king_sq(side);
-        let opp = 1 - side;
-        let rank = if side == WHITE { 0u8 } else { 7 };
-
-        // Can't castle out of check
-        if self.is_attacked(ksq, opp) {
-            return;
-        }
-
-        let king_to_ks = make_sq(rank, 6); // g1/g8
-        let king_to_qs = make_sq(rank, 2); // c1/c8
-
-        let (ks_right, qs_right, ks_rf_idx, qs_rf_idx) = if side == WHITE {
-            (WKS, WQS, 0usize, 1usize)
-        } else {
-            (BKS, BQS, 2usize, 3usize)
-        };
-
-        // Kingside
-        if self.castling & ks_right != 0 {
-            let rook_from = make_sq(rank, self.rook_files[ks_rf_idx]);
-            if self.castle_path_clear(ksq, king_to_ks, rook_from, occ)
-                && self.castle_king_path_safe(ksq, king_to_ks, opp)
-            {
-                moves.push(ChessMove::new(ksq, king_to_ks, 2));
-            }
-        }
-
-        // Queenside
-        if self.castling & qs_right != 0 {
-            let rook_from = make_sq(rank, self.rook_files[qs_rf_idx]);
-            if self.castle_path_clear(ksq, king_to_qs, rook_from, occ)
-                && self.castle_king_path_safe(ksq, king_to_qs, opp)
-            {
-                moves.push(ChessMove::new(ksq, king_to_qs, 3));
-            }
-        }
-    }
-
-    /// Check that no square on the king's path (from→to inclusive) is attacked.
-    fn castle_king_path_safe(&self, from: u8, to: u8, attacker: u8) -> bool {
-        let (lo, hi) = (from.min(to), from.max(to));
-        for sq in lo..=hi {
-            if self.is_attacked(sq, attacker) {
-                return false;
-            }
-        }
-        true
-    }
-
-    /// Check that all squares between king_from→king_to and rook_from→rook_to are clear.
-    /// Excludes the king and rook themselves from the occupancy check.
-    fn castle_path_clear(&self, king_from: u8, king_to: u8, rook_from: u8, occ: u64) -> bool {
-        let occ_no_kr = occ & !bit(king_from) & !bit(rook_from);
-        // Squares the king passes through
-        let (kmin, kmax) = (king_from.min(king_to), king_from.max(king_to));
-        for s in kmin..=kmax {
-            if s != king_from && s != rook_from && occ_no_kr & bit(s) != 0 {
-                return false;
-            }
-        }
-        // Squares the rook passes through
-        let rook_to = if king_to == G1 || king_to == G8 {
-            king_to - 1
-        } else {
-            king_to + 1
-        };
-        let (rmin, rmax) = (rook_from.min(rook_to), rook_from.max(rook_to));
-        for s in rmin..=rmax {
-            if s != king_from && s != rook_from && occ_no_kr & bit(s) != 0 {
-                return false;
-            }
-        }
-        true
-    }
-
+    #[inline]
     fn move_preserves_king_safety(&self, mv: ChessMove) -> bool {
-        let mut bb = self.bb;
-        let mut occ = self.occ;
-        let side = self.side;
-        let opp = 1 - side;
-        let from = mv.from_sq();
-        let to = mv.to_sq();
-        let flags = mv.flags();
-        let base = if side == WHITE { 0usize } else { 6 };
-        let king_idx = base + 5;
-        let current_king_sq = king_sq_from_bb(&self.bb, side);
-        let piece_idx = self.piece_at(from, side);
-        debug_assert!(piece_idx != usize::MAX, "no piece at from sq {}", from);
-
-        if from != to {
-            bb[piece_idx] ^= bit(from) | bit(to);
-            occ[side as usize] ^= bit(from) | bit(to);
-        }
-
-        if flags & 4 != 0 && !mv.is_ep() {
-            let cap_idx = self.piece_at(to, opp);
-            if cap_idx != usize::MAX {
-                bb[cap_idx] ^= bit(to);
-                occ[opp as usize] ^= bit(to);
-            }
-        }
-
-        if mv.is_ep() {
-            let cap_sq = if side == WHITE { to - 8 } else { to + 8 };
-            let cap_idx = if side == WHITE { BP } else { WP };
-            bb[cap_idx] ^= bit(cap_sq);
-            occ[opp as usize] ^= bit(cap_sq);
-        }
-
-        if mv.is_promotion() {
-            let promo_piece = base + mv.promo_piece();
-            bb[piece_idx] ^= bit(to);
-            bb[promo_piece] |= bit(to);
-        }
-
-        if mv.is_castle() {
-            let (rook_from, rook_to) = if flags == 2 {
-                let rf = if side == WHITE {
-                    make_sq(0, self.rook_files[0])
-                } else {
-                    make_sq(7, self.rook_files[2])
-                };
-                let rt = if side == WHITE { F1 } else { F8 };
-                (rf, rt)
-            } else {
-                let rf = if side == WHITE {
-                    make_sq(0, self.rook_files[1])
-                } else {
-                    make_sq(7, self.rook_files[3])
-                };
-                let rt = if side == WHITE { D1 } else { D8 };
-                (rf, rt)
-            };
-            let rook_idx = base + 3;
-            if rook_from != rook_to {
-                bb[rook_idx] ^= bit(rook_from) | bit(rook_to);
-                occ[side as usize] ^= bit(rook_from) | bit(rook_to);
-            }
-        }
-
-        let check_sq = if piece_idx == king_idx {
-            to
-        } else {
-            current_king_sq
-        };
-        !is_attacked_on_state(&bb, occ, check_sq, opp)
+        move_preserves_king_safety_on_state(
+            &self.bb,
+            self.occ,
+            &self.mailbox,
+            self.side,
+            &self.rook_files,
+            mv,
+        )
     }
 
-    // ── Apply move (pure function) ──
+    // ── Apply move (pure function & zero-heap make/unmake) ──
 
-    fn apply_move_unchecked(&self, mv: ChessMove) -> Self {
-        let mut next = self.clone();
-        next.search_claim_root_ply = self.search_claim_root_ply.map(|p| p.saturating_add(1));
-        // Save current board to history for AlphaZero-style encoding
-        next.board_history.push((self.occ, self.side));
+    #[inline]
+    fn apply_move_core(&mut self, mv: ChessMove) -> (u8, u8, u8, u8, u8, u8, u16, u64, u64, u32, Option<u16>) {
+        let prev_castling = self.castling;
+        let prev_ep_sq = self.ep_sq;
+        let prev_half = self.half;
+        let prev_full = self.full;
+        let prev_hash = self.hash;
+        let prev_history_digest = self.history_digest;
+        let prev_rep_start = self.rep_start;
+        let prev_claim_ply = self.search_claim_root_ply;
+        let prev_ep_hashed = prev_ep_sq < 64 && self.has_legal_ep_capture();
+
         let side = self.side;
         let opp = 1 - side;
         let from = mv.from_sq();
@@ -1571,202 +2149,517 @@ impl Chess {
         let flags = mv.flags();
         let base = if side == WHITE { 0usize } else { 6 };
 
-        // Find moving piece
-        let piece_idx = self.piece_at(from, side);
-        debug_assert!(piece_idx != usize::MAX, "no piece at from sq {}", from);
+        let moved_piece = self.mailbox[from as usize];
+        debug_assert!(moved_piece != EMPTY_PIECE && (moved_piece as usize) >= base && (moved_piece as usize) < base + 6, "no own piece at from sq {}", from);
+        let piece_idx = moved_piece as usize;
+        let mut captured_piece = EMPTY_PIECE;
 
-        // Clear EP from hash (only if it was actually hashed under FIDE 9.2.2)
-        {
-            let z = &*CZOB;
-            if self.ep_sq < 64 && self.has_legal_ep_capture() {
-                next.hash ^= z.ep[file_of(self.ep_sq) as usize];
-            }
-            next.hash ^= next.castling_hash();
+        let z = &*CZOB;
+        if prev_ep_hashed {
+            self.hash ^= z.ep[file_of(prev_ep_sq) as usize];
         }
+        self.hash ^= self.castling_hash();
 
-        // Move the piece
-        if from != to {
-            next.bb[piece_idx] ^= bit(from) | bit(to);
-            next.occ[side as usize] ^= bit(from) | bit(to);
-
-            {
-                let z = &*CZOB;
-                next.hash ^= z.piece[piece_idx][from as usize];
-                next.hash ^= z.piece[piece_idx][to as usize];
-            }
-        }
-
-        // Handle capture
-        if flags & 4 != 0 && !mv.is_ep() {
-            let cap_idx = self.piece_at(to, opp);
-            if cap_idx != usize::MAX {
-                next.bb[cap_idx] ^= bit(to);
-                next.occ[opp as usize] ^= bit(to);
-                {
-                    let z = &*CZOB;
-                    next.hash ^= z.piece[cap_idx][to as usize];
-                }
-            }
-        }
-
-        // EP capture
-        if mv.is_ep() {
-            let cap_sq = if side == WHITE { to - 8 } else { to + 8 };
-            let cap_idx = if side == WHITE { BP } else { WP };
-            next.bb[cap_idx] ^= bit(cap_sq);
-            next.occ[opp as usize] ^= bit(cap_sq);
-            {
-                let z = &*CZOB;
-                next.hash ^= z.piece[cap_idx][cap_sq as usize];
-            }
-        }
-
-        // Promotion
-        if mv.is_promotion() {
-            let promo_piece = base + mv.promo_piece(); // actual piece index
-                                                       // Remove pawn at `to`, add promoted piece
-            next.bb[piece_idx] ^= bit(to); // remove pawn (was just placed)
-            next.bb[promo_piece] |= bit(to);
-            {
-                let z = &*CZOB;
-                next.hash ^= z.piece[piece_idx][to as usize];
-                next.hash ^= z.piece[promo_piece][to as usize];
-            }
-        }
-
-        // Castling move
         if mv.is_castle() {
-            let (rook_from, rook_to) = if flags == 2 {
-                // Kingside
-                let rf = if side == WHITE {
-                    make_sq(0, self.rook_files[0])
-                } else {
-                    make_sq(7, self.rook_files[2])
-                };
-                let rt = if side == WHITE { F1 } else { F8 };
-                (rf, rt)
-            } else {
-                // Queenside
-                let rf = if side == WHITE {
-                    make_sq(0, self.rook_files[1])
-                } else {
-                    make_sq(7, self.rook_files[3])
-                };
-                let rt = if side == WHITE { D1 } else { D8 };
-                (rf, rt)
-            };
-            let rook_idx = base + 3; // rook
-            if rook_from != rook_to {
-                next.bb[rook_idx] ^= bit(rook_from) | bit(rook_to);
-                next.occ[side as usize] ^= bit(rook_from) | bit(rook_to);
-                {
-                    let z = &*CZOB;
-                    next.hash ^= z.piece[rook_idx][rook_from as usize];
-                    next.hash ^= z.piece[rook_idx][rook_to as usize];
+            let (rook_from, rook_to) = castle_rook_squares(side, flags, &self.rook_files);
+            let king_idx = base + 5;
+            let rook_idx = base + 3;
+            // Remove both king and rook before placing both (handles all 5 Chess960 overlaps).
+            self.bb[king_idx] ^= bit(from);
+            self.occ[side as usize] ^= bit(from);
+            self.mailbox[from as usize] = EMPTY_PIECE;
+            self.hash ^= z.piece[king_idx][from as usize];
+
+            self.bb[rook_idx] ^= bit(rook_from);
+            self.occ[side as usize] ^= bit(rook_from);
+            self.mailbox[rook_from as usize] = EMPTY_PIECE;
+            self.hash ^= z.piece[rook_idx][rook_from as usize];
+
+            self.bb[king_idx] ^= bit(to);
+            self.occ[side as usize] ^= bit(to);
+            self.mailbox[to as usize] = king_idx as u8;
+            self.hash ^= z.piece[king_idx][to as usize];
+
+            self.bb[rook_idx] ^= bit(rook_to);
+            self.occ[side as usize] ^= bit(rook_to);
+            self.mailbox[rook_to as usize] = rook_idx as u8;
+            self.hash ^= z.piece[rook_idx][rook_to as usize];
+        } else {
+            if from != to {
+                self.bb[piece_idx] ^= bit(from) | bit(to);
+                self.occ[side as usize] ^= bit(from) | bit(to);
+                self.mailbox[from as usize] = EMPTY_PIECE;
+                self.hash ^= z.piece[piece_idx][from as usize];
+                self.hash ^= z.piece[piece_idx][to as usize];
+            }
+
+            if flags & 4 != 0 && !mv.is_ep() {
+                let cap_idx = self.mailbox[to as usize];
+                if cap_idx != EMPTY_PIECE {
+                    captured_piece = cap_idx;
+                    self.bb[cap_idx as usize] ^= bit(to);
+                    self.occ[opp as usize] ^= bit(to);
+                    self.hash ^= z.piece[cap_idx as usize][to as usize];
                 }
+            }
+
+            if mv.is_ep() {
+                let cap_sq = if side == WHITE { to - 8 } else { to + 8 };
+                let cap_idx = if side == WHITE { BP } else { WP };
+                captured_piece = cap_idx as u8;
+                self.bb[cap_idx] ^= bit(cap_sq);
+                self.occ[opp as usize] ^= bit(cap_sq);
+                self.mailbox[cap_sq as usize] = EMPTY_PIECE;
+                self.hash ^= z.piece[cap_idx][cap_sq as usize];
+            }
+
+            if mv.is_promotion() {
+                let promo_piece = base + mv.promo_piece();
+                self.bb[piece_idx] ^= bit(to);
+                self.bb[promo_piece] |= bit(to);
+                self.mailbox[to as usize] = promo_piece as u8;
+                self.hash ^= z.piece[piece_idx][to as usize];
+                self.hash ^= z.piece[promo_piece][to as usize];
+            } else {
+                self.mailbox[to as usize] = moved_piece;
             }
         }
 
-        // Update castling rights
-        // King move removes both rights
         if piece_idx == base + 5 {
             if side == WHITE {
-                next.castling &= !(WKS | WQS);
+                self.castling &= !(WKS | WQS);
             } else {
-                next.castling &= !(BKS | BQS);
+                self.castling &= !(BKS | BQS);
             }
         }
-        // Rook move/capture removes specific right
-        if from == make_sq(0, self.rook_files[0]) || to == make_sq(0, self.rook_files[0]) {
-            next.castling &= !WKS;
-        }
-        if from == make_sq(0, self.rook_files[1]) || to == make_sq(0, self.rook_files[1]) {
-            next.castling &= !WQS;
-        }
-        if from == make_sq(7, self.rook_files[2]) || to == make_sq(7, self.rook_files[2]) {
-            next.castling &= !BKS;
-        }
-        if from == make_sq(7, self.rook_files[3]) || to == make_sq(7, self.rook_files[3]) {
-            next.castling &= !BQS;
-        }
-
-        // EP square
-        next.ep_sq = 64;
-        if flags == 1 {
-            // double pawn push
-            next.ep_sq = if side == WHITE { from + 8 } else { from - 8 };
+        if self.castling != 0 {
+            if from == make_sq(0, self.rook_files[0]) || to == make_sq(0, self.rook_files[0]) {
+                self.castling &= !WKS;
+            }
+            if from == make_sq(0, self.rook_files[1]) || to == make_sq(0, self.rook_files[1]) {
+                self.castling &= !WQS;
+            }
+            if from == make_sq(7, self.rook_files[2]) || to == make_sq(7, self.rook_files[2]) {
+                self.castling &= !BKS;
+            }
+            if from == make_sq(7, self.rook_files[3]) || to == make_sq(7, self.rook_files[3]) {
+                self.castling &= !BQS;
+            }
         }
 
-        // Halfmove clock
+        self.ep_sq = if flags == 1 {
+            if side == WHITE { from + 8 } else { from - 8 }
+        } else {
+            64
+        };
+
         if piece_idx == base || flags & 4 != 0 {
-            next.half = 0;
-        }
-        // pawn move or capture
-        else {
-            next.half = self.half.saturating_add(1);
+            self.half = 0;
+        } else {
+            self.half = prev_half.saturating_add(1);
         }
 
-        // Fullmove
         if side == BLACK {
-            next.full = self.full.saturating_add(1);
+            self.full = prev_full.saturating_add(1);
         }
 
-        // Side
-        next.side = opp;
-        {
-            let z = &*CZOB;
-            next.hash ^= z.side;
-            next.hash ^= next.castling_hash();
-            if next.ep_sq < 64 && next.has_legal_ep_capture() {
-                next.hash ^= z.ep[file_of(next.ep_sq) as usize];
+        self.side = opp;
+        self.hash ^= z.side;
+        self.hash ^= self.castling_hash();
+        if self.ep_sq < 64 && self.has_legal_ep_capture() {
+            self.hash ^= z.ep[file_of(self.ep_sq) as usize];
+        }
+
+        self.search_claim_root_ply = prev_claim_ply.map(|p| p.saturating_add(1));
+
+        (
+            moved_piece,
+            captured_piece,
+            prev_castling,
+            prev_ep_sq,
+            prev_half,
+            self.half,
+            prev_full,
+            prev_hash,
+            prev_history_digest,
+            prev_rep_start,
+            prev_claim_ply,
+        )
+    }
+
+    #[inline]
+    fn apply_move_in_place_tracked(&mut self, mv: ChessMove) -> ChessUndo {
+        let prev_bh_len = self.board_history.len;
+        let prev_bh_head = self.board_history.head;
+        let (prev_bh_idx, prev_bh_entry) = self.board_history.push((self.occ, self.side));
+        let (
+            moved_piece,
+            captured_piece,
+            prev_castling,
+            prev_ep_sq,
+            prev_half,
+            new_half,
+            prev_full,
+            prev_hash,
+            prev_history_digest,
+            prev_rep_start,
+            prev_claim_ply,
+        ) = self.apply_move_core(mv);
+
+        self.history.push(self.hash);
+        if new_half == 0 {
+            self.rep_start = (self.history.len() - 1) as u32;
+            self.history_digest = chess_history_digest_init(self.hash);
+        } else {
+            self.history_digest = chess_history_digest_push(prev_history_digest, self.hash);
+        }
+
+        ChessUndo {
+            mv,
+            moved_piece,
+            captured_piece,
+            prev_castling,
+            prev_ep_sq,
+            prev_half,
+            prev_full,
+            prev_hash,
+            prev_history_digest,
+            prev_rep_start,
+            prev_claim_ply,
+            prev_bh_len,
+            prev_bh_head,
+            prev_bh_idx,
+            prev_bh_entry,
+        }
+    }
+
+    #[inline]
+    fn undo_move_tracked(&mut self, undo: ChessUndo) {
+        let mv = undo.mv;
+        let from = mv.from_sq();
+        let to = mv.to_sq();
+        let flags = mv.flags();
+        let side = 1 - self.side;
+        let opp = self.side;
+        let base = if side == WHITE { 0usize } else { 6 };
+
+        if mv.is_castle() {
+            let (rook_from, rook_to) = castle_rook_squares(side, flags, &self.rook_files);
+            let king_idx = base + 5;
+            let rook_idx = base + 3;
+            self.bb[king_idx] ^= bit(to);
+            self.occ[side as usize] ^= bit(to);
+            self.mailbox[to as usize] = EMPTY_PIECE;
+
+            self.bb[rook_idx] ^= bit(rook_to);
+            self.occ[side as usize] ^= bit(rook_to);
+            self.mailbox[rook_to as usize] = EMPTY_PIECE;
+
+            self.bb[king_idx] ^= bit(from);
+            self.occ[side as usize] ^= bit(from);
+            self.mailbox[from as usize] = king_idx as u8;
+
+            self.bb[rook_idx] ^= bit(rook_from);
+            self.occ[side as usize] ^= bit(rook_from);
+            self.mailbox[rook_from as usize] = rook_idx as u8;
+        } else {
+            let piece_idx = undo.moved_piece as usize;
+            if mv.is_promotion() {
+                let promo_piece = base + mv.promo_piece();
+                self.bb[promo_piece] ^= bit(to);
+                self.bb[piece_idx] |= bit(to);
+            }
+            if from != to {
+                self.bb[piece_idx] ^= bit(from) | bit(to);
+                self.occ[side as usize] ^= bit(from) | bit(to);
+            }
+            self.mailbox[from as usize] = undo.moved_piece;
+            if mv.is_ep() {
+                self.mailbox[to as usize] = EMPTY_PIECE;
+                let cap_sq = if side == WHITE { to - 8 } else { to + 8 };
+                let cap_idx = undo.captured_piece as usize;
+                self.bb[cap_idx] |= bit(cap_sq);
+                self.occ[opp as usize] |= bit(cap_sq);
+                self.mailbox[cap_sq as usize] = undo.captured_piece;
+            } else if undo.captured_piece != EMPTY_PIECE {
+                let cap_idx = undo.captured_piece as usize;
+                self.bb[cap_idx] |= bit(to);
+                self.occ[opp as usize] |= bit(to);
+                self.mailbox[to as usize] = undo.captured_piece;
+            } else if from != to {
+                self.mailbox[to as usize] = EMPTY_PIECE;
             }
         }
 
-        // Record hash for 3-fold.
-        // On irreversible moves (half reset), truncate history — old positions unreachable.
-        if next.half == 0 {
+        self.side = side;
+        self.castling = undo.prev_castling;
+        self.ep_sq = undo.prev_ep_sq;
+        self.half = undo.prev_half;
+        self.full = undo.prev_full;
+        self.hash = undo.prev_hash;
+        self.history_digest = undo.prev_history_digest;
+        self.rep_start = undo.prev_rep_start;
+        self.search_claim_root_ply = undo.prev_claim_ply;
+        self.history.pop();
+        self.board_history.undo_push(
+            undo.prev_bh_len,
+            undo.prev_bh_head,
+            undo.prev_bh_idx,
+            undo.prev_bh_entry,
+        );
+    }
+
+    #[inline]
+    fn apply_move_unchecked(&self, mv: ChessMove) -> Self {
+        let side = self.side;
+        let base = if side == WHITE { 0usize } else { 6 };
+        let piece_idx = self.mailbox[mv.from_sq() as usize] as usize;
+        let resets_half = piece_idx == base || (mv.flags() & 4 != 0);
+        let history = if resets_half {
+            Vec::with_capacity(8)
+        } else {
+            let active = self.history_hashes();
+            let mut h = Vec::with_capacity(active.len() + 1);
+            h.extend_from_slice(active);
+            h
+        };
+        let mut next = Chess {
+            bb: self.bb,
+            occ: self.occ,
+            mailbox: self.mailbox,
+            side: self.side,
+            castling: self.castling,
+            ep_sq: self.ep_sq,
+            half: self.half,
+            full: self.full,
+            hash: self.hash,
+            history,
+            rep_start: 0,
+            history_digest: self.history_digest,
+            rook_files: self.rook_files,
+            is_960: self.is_960,
+            board_history: self.board_history,
+            search_claim_root_ply: self.search_claim_root_ply,
+        };
+        let _ = next.board_history.push((self.occ, self.side));
+        let (_, _, _, _, _, new_half, _, _, prev_history_digest, _, _) = next.apply_move_core(mv);
+        if new_half == 0 {
             next.history.clear();
             next.history_digest = chess_history_digest_init(next.hash);
         } else {
-            next.history_digest = chess_history_digest_push(self.history_digest, next.hash);
+            next.history_digest = chess_history_digest_push(prev_history_digest, next.hash);
         }
         next.history.push(next.hash);
-
         next
+    }
+
+    #[inline]
+    fn apply_move_probe_status(
+        &self,
+        mv: ChessMove,
+        early_exit_if_not_check: bool,
+    ) -> Option<(bool, bool)> {
+        let mut bb = self.bb;
+        let mut occ = self.occ;
+        let mut mailbox = self.mailbox;
+        let side = self.side;
+        let opp = 1 - side;
+        let from = mv.from_sq();
+        let to = mv.to_sq();
+        let flags = mv.flags();
+        let base = if side == WHITE { 0usize } else { 6 };
+        let piece_idx = mailbox[from as usize] as usize;
+        if piece_idx < base || piece_idx >= base + 6 {
+            return None;
+        }
+        if flags == 1 && (piece_idx != base || !(8..56).contains(&from)) {
+            return None;
+        }
+        if mv.is_castle() {
+            let right_bit = match (side == WHITE, flags == 2) {
+                (true, true) => WKS,
+                (true, false) => WQS,
+                (false, true) => BKS,
+                (false, false) => BQS,
+            };
+            if piece_idx != base + 5 || (self.castling & right_bit) == 0 {
+                return None;
+            }
+            let (rook_from, rook_to) = castle_rook_squares(side, flags, &self.rook_files);
+            let king_idx = base + 5;
+            let rook_idx = base + 3;
+            if mailbox[rook_from as usize] as usize != rook_idx {
+                return None;
+            }
+            bb[king_idx] ^= bit(from);
+            occ[side as usize] ^= bit(from);
+            mailbox[from as usize] = EMPTY_PIECE;
+            bb[rook_idx] ^= bit(rook_from);
+            occ[side as usize] ^= bit(rook_from);
+            mailbox[rook_from as usize] = EMPTY_PIECE;
+            bb[king_idx] ^= bit(to);
+            occ[side as usize] ^= bit(to);
+            mailbox[to as usize] = king_idx as u8;
+            bb[rook_idx] ^= bit(rook_to);
+            occ[side as usize] ^= bit(rook_to);
+            mailbox[rook_to as usize] = rook_idx as u8;
+        } else {
+            if flags & 4 == 0 && from != to && mailbox[to as usize] != EMPTY_PIECE {
+                return None;
+            }
+            if from != to {
+                bb[piece_idx] ^= bit(from) | bit(to);
+                occ[side as usize] ^= bit(from) | bit(to);
+                mailbox[from as usize] = EMPTY_PIECE;
+            }
+            if mv.is_ep() {
+                if to != self.ep_sq
+                    || self.ep_sq >= 64
+                    || piece_idx != base
+                    || (side == WHITE && to < 8)
+                    || (side == BLACK && to >= 56)
+                {
+                    return None;
+                }
+                let cap_sq = if side == WHITE { to - 8 } else { to + 8 };
+                let cap_idx = if side == WHITE { BP } else { WP };
+                if mailbox[cap_sq as usize] as usize != cap_idx {
+                    return None;
+                }
+                bb[cap_idx] ^= bit(cap_sq);
+                occ[opp as usize] ^= bit(cap_sq);
+                mailbox[cap_sq as usize] = EMPTY_PIECE;
+            } else if flags & 4 != 0 {
+                let cap_idx = mailbox[to as usize];
+                let opp_base = if opp == WHITE { 0usize } else { 6 };
+                // Never permit capturing the opponent king (opp_base + 5).
+                if cap_idx == EMPTY_PIECE
+                    || (cap_idx as usize) < opp_base
+                    || (cap_idx as usize) >= opp_base + 5
+                {
+                    return None;
+                }
+                bb[cap_idx as usize] ^= bit(to);
+                occ[opp as usize] ^= bit(to);
+            }
+            if mv.is_promotion() {
+                if piece_idx != base {
+                    return None;
+                }
+                let promo_piece = base + mv.promo_piece();
+                bb[piece_idx] ^= bit(to);
+                bb[promo_piece] |= bit(to);
+                mailbox[to as usize] = promo_piece as u8;
+            } else {
+                mailbox[to as usize] = piece_idx as u8;
+            }
+        }
+        let opp_ksq = king_sq_from_bb(&bb, opp);
+        let gives_check = is_attacked_on_state(&bb, occ, opp_ksq, side);
+        if early_exit_if_not_check && !gives_check {
+            return Some((false, true));
+        }
+        let mut next_castling = self.castling;
+        if piece_idx == base + 5 {
+            if side == WHITE {
+                next_castling &= !(WKS | WQS);
+            } else {
+                next_castling &= !(BKS | BQS);
+            }
+        }
+        if next_castling != 0 {
+            if from == make_sq(0, self.rook_files[0]) || to == make_sq(0, self.rook_files[0]) {
+                next_castling &= !WKS;
+            }
+            if from == make_sq(0, self.rook_files[1]) || to == make_sq(0, self.rook_files[1]) {
+                next_castling &= !WQS;
+            }
+            if from == make_sq(7, self.rook_files[2]) || to == make_sq(7, self.rook_files[2]) {
+                next_castling &= !BKS;
+            }
+            if from == make_sq(7, self.rook_files[3]) || to == make_sq(7, self.rook_files[3]) {
+                next_castling &= !BQS;
+            }
+        }
+        let next_ep = if flags == 1 {
+            if side == WHITE { from + 8 } else { from - 8 }
+        } else {
+            64
+        };
+        let has_reply = has_any_legal_move_on_state(
+            &bb,
+            occ,
+            &mailbox,
+            opp,
+            next_castling,
+            next_ep,
+            &self.rook_files,
+        );
+        Some((gives_check, has_reply))
+    }
+
+    #[inline]
+    fn gives_mate_after(&self, mv: ChessMove) -> bool {
+        matches!(self.apply_move_probe_status(mv, true), Some((true, false)))
     }
 
     // ── Terminal conditions ──
 
-    /// FIDE 9.3 includes an intended reversible move at halfmove 99.
+    /// FIDE 9.3 includes an intended reversible move at halfmove 99 that leaves
+    /// the opponent with at least one legal move (neither checkmate nor stalemate,
+    /// matching FIDE 5.1.1 / 5.2.1 and `python-chess`).
     /// Report eligibility separately from automatic game termination.
     pub fn is_fifty_move_claimable(&self) -> bool {
-        self.half >= 99 && !self.is_terminal() && (self.half >= 100
-            || self.generate_legal_moves().iter().any(|m| {
-                !m.is_capture() && self.piece_at(m.from_sq(), self.side) % 6 != WP
-            }))
+        if self.half < 99 || self.is_terminal() {
+            return false;
+        }
+        if self.half >= 100 {
+            return true;
+        }
+        let mut legal = ChessMoveBuf::new();
+        self.generate_legal_moves_into(&mut legal);
+        let res = legal.iter().any(|m| {
+            !m.is_capture()
+                && (self.piece_at(m.from_sq(), self.side) % 6 != WP)
+                && matches!(self.apply_move_probe_status(m, false), Some((_, true)))
+        });
+        res
     }
 
     fn repetition_count(&self) -> u32 {
-        if self.history.is_empty() {
+        let active = self.history_hashes();
+        if active.is_empty() {
             return 0;
         }
         let current = self.hash;
-        self.history.iter().filter(|&&h| h == current).count() as u32
+        active.iter().filter(|&&h| h == current).count() as u32
     }
 
     /// FIDE 9.2 includes a declared legal move producing the third occurrence.
     pub fn is_threefold_claimable(&self) -> bool {
-        if self.history.len() < 3 || self.is_terminal() {
+        let active = self.history_hashes();
+        if active.len() < 3 || self.is_terminal() {
             return false;
         }
         if self.repetition_count() >= 3 {
             return true;
         }
         // No intended move can repeat a position that did not recur yet.
-        self.history.iter().enumerate().any(|(i, h)| self.history[..i].contains(h))
-            && self.generate_legal_moves().iter().any(|m| {
-                self.apply_move_unchecked(*m).repetition_count() >= 3
-            })
+        if !active.iter().enumerate().any(|(i, h)| active[..i].contains(h)) {
+            return false;
+        }
+        let mut legal = ChessMoveBuf::new();
+        self.generate_legal_moves_into(&mut legal);
+        let mut probe = self.clone();
+        for m in legal.iter() {
+            let undo = probe.apply_move_in_place_tracked(m);
+            let hit = probe.repetition_count() >= 3;
+            probe.undo_move_tracked(undo);
+            if hit {
+                return true;
+            }
+        }
+        false
     }
 
     fn is_fivefold(&self) -> bool {
@@ -1851,15 +2744,17 @@ impl Chess {
         false
     }
 
+    #[inline]
     fn has_any_legal_move(&self) -> bool {
-        let mut pseudo = ChessMoveBuf::new();
-        self.generate_pseudo_legal(&mut pseudo);
-        for mv in pseudo.iter() {
-            if self.move_preserves_king_safety(mv) {
-                return true;
-            }
-        }
-        false
+        has_any_legal_move_on_state(
+            &self.bb,
+            self.occ,
+            &self.mailbox,
+            self.side,
+            self.castling,
+            self.ep_sq,
+            &self.rook_files,
+        )
     }
 
     /// Enable exact 0.0 draw evaluation at descendant 3-fold / 50-move nodes
@@ -1887,18 +2782,22 @@ impl Chess {
         if self.is_terminal() {
             return None;
         }
-        let legal = self.generate_legal_moves();
-        if legal.is_empty() {
+        let mut legal = ChessMoveBuf::new();
+        self.generate_legal_moves_into(&mut legal);
+        if legal.len == 0 {
             return None;
         }
-        if legal.iter().any(|&m| self.is_winning_move(m)) {
+        if legal.iter().any(|m| self.is_winning_move(m)) {
             return None;
         }
         let mut killer: Option<ChessMove> = None;
-        let mut out = Vec::with_capacity(legal.len());
-        for mv in legal {
-            let child = self.apply_move_unchecked(mv);
+        let mut out = Vec::with_capacity(legal.len);
+        let mut child = self.clone();
+        let mut replies = ChessMoveBuf::new();
+        for mv in legal.iter() {
+            let undo = child.apply_move_in_place_tracked(mv);
             if child.terminal_status() != TerminalStatus::Ongoing {
+                child.undo_move_tracked(undo);
                 return None;
             }
             let mut found = None;
@@ -1908,7 +2807,9 @@ impl Chess {
                 }
             }
             if found.is_none() {
-                for reply in child.generate_legal_moves() {
+                replies.len = 0;
+                child.generate_legal_moves_into(&mut replies);
+                for reply in replies.iter() {
                     if child.is_winning_move(reply) {
                         found = Some(reply);
                         killer = Some(reply);
@@ -1916,8 +2817,13 @@ impl Chess {
                     }
                 }
             }
-            let r = found?;
-            out.push((self.state151_wire_move(mv), child.state151_wire_move(r)));
+            let Some(r) = found else {
+                child.undo_move_tracked(undo);
+                return None;
+            };
+            let reply_wire = child.state151_wire_move(r);
+            child.undo_move_tracked(undo);
+            out.push((self.state151_wire_move(mv), reply_wire));
         }
         Some(out)
     }
@@ -1957,7 +2863,7 @@ enum TerminalStatus {
 
 impl GameState for Chess {
     type Move = ChessMove;
-    type Undo = Self;
+    type Undo = ChessUndo;
 
     fn initial() -> Self {
         Chess::standard()
@@ -1987,25 +2893,82 @@ impl GameState for Chess {
         self.generate_legal_moves()
     }
 
+    #[inline]
+    fn fast_legal_membership(&self, mv: ChessMove) -> Option<bool> {
+        let mut buf = ChessMoveBuf::new();
+        self.generate_legal_from_sq(mv.from_sq(), &mut buf);
+        Some(buf.data[..buf.len].contains(&mv))
+    }
+
+    #[inline]
+    fn random_legal_move(&self, rand_idx: usize) -> Option<ChessMove> {
+        if self.is_dead_position()
+            || self.is_fivefold()
+            || self.is_seventy_five_move()
+            || (self.search_claim_root_ply.is_some_and(|p| p > 0)
+                && (self.repetition_count() >= 3 || self.half >= 100))
+        {
+            return None;
+        }
+        let mut buf = ChessMoveBuf::new();
+        self.generate_legal_moves_into(&mut buf);
+        if buf.len == 0 {
+            None
+        } else {
+            Some(buf.data[rand_idx % buf.len])
+        }
+    }
+
+    #[inline]
+    fn legal_move_count(&self) -> usize {
+        if self.is_dead_position()
+            || self.is_fivefold()
+            || self.is_seventy_five_move()
+            || (self.search_claim_root_ply.is_some_and(|p| p > 0)
+                && (self.repetition_count() >= 3 || self.half >= 100))
+        {
+            return 0;
+        }
+        let mut buf = ChessMoveBuf::new();
+        self.generate_legal_moves_into(&mut buf);
+        buf.len
+    }
+
+    #[inline]
+    fn is_winning_move(&self, mv: ChessMove) -> bool {
+        self.gives_mate_after(mv)
+    }
+
     fn apply_move(&self, mv: ChessMove) -> Self {
         self.apply_move_unchecked(mv)
     }
 
-    /// Phase 6.1: clone-based fallback. Chess uses Copy bitboards (~344 B
-    /// state) so the clone is already cheap; chess is not the scenario-A
-    /// hot path, so make-unmake specialization isn't worth the surgery.
-    fn apply_move_in_place(&mut self, mv: ChessMove) -> Self {
-        let next = self.apply_move(mv);
-        std::mem::replace(self, next)
+    #[inline]
+    fn apply_move_in_place(&mut self, mv: ChessMove) -> ChessUndo {
+        self.apply_move_in_place_tracked(mv)
     }
 
+    #[inline]
     fn apply_move_in_place_no_undo(&mut self, mv: ChessMove) {
-        let next = self.apply_move(mv);
-        *self = next;
+        let _ = self.board_history.push((self.occ, self.side));
+        let (_, _, _, _, _, new_half, _, _, prev_history_digest, _, _) = self.apply_move_core(mv);
+        if new_half == 0 {
+            self.history.clear();
+            self.rep_start = 0;
+            self.history_digest = chess_history_digest_init(self.hash);
+        } else {
+            self.history_digest = chess_history_digest_push(prev_history_digest, self.hash);
+        }
+        self.history.push(self.hash);
     }
 
-    fn undo_move(&mut self, undo: Self) {
-        *self = undo;
+    #[inline]
+    fn undo_move(&mut self, undo: ChessUndo) {
+        self.undo_move_tracked(undo);
+    }
+
+    fn uses_reusable_select_scratch() -> bool {
+        true
     }
 
     fn is_terminal(&self) -> bool {
@@ -2097,12 +3060,17 @@ impl GameState for Chess {
     }
 
     fn idx_to_move(&self, idx: usize) -> Option<ChessMove> {
-        if idx >= CHESS_POLICY_ACTIONS || self.is_terminal() {
+        if idx >= CHESS_POLICY_ACTIONS {
             return None;
         }
-        self.generate_legal_moves()
-            .into_iter()
-            .find(|mv| self.move_to_idx(*mv) == idx)
+        let from_sq = (idx / CHESS_POLICY_PLANES_PER_SQUARE) as u8;
+        if (self.my_occ() & bit(from_sq)) == 0 {
+            return None;
+        }
+        let mut buf = ChessMoveBuf::new();
+        self.generate_legal_from_sq(from_sq, &mut buf);
+        let res = buf.iter().find(|mv| self.move_to_idx(*mv) == idx);
+        res
     }
 
     fn eval_encoder_revision(&self) -> u32 {
@@ -2119,7 +3087,11 @@ impl GameState for Chess {
     }
 
     fn counterfactual_unclaimed_continuation(&self) -> Option<Self> {
-        if !self.is_claimable_draw_now() && self.search_claim_root_ply.is_none() {
+        if !self.is_claimable_draw_now()
+            && !self.is_fifty_move_claimable()
+            && !self.is_threefold_claimable()
+            && self.search_claim_root_ply.is_none()
+        {
             return None;
         }
         let mut cf = self.clone();
@@ -2170,7 +3142,7 @@ impl GameState for Chess {
         // Planes 12-13: repetition count
         let current_hash = self.hash;
         let mut rep_count = 0u32;
-        for &h in self.history.iter().rev() {
+        for &h in self.history_hashes().iter().rev() {
             if h == current_hash {
                 rep_count += 1;
             }
@@ -2251,18 +3223,17 @@ impl fmt::Debug for Chess {
 
 impl fmt::Display for Chess {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let pieces = " PNBRQKpnbrqk";
+        const PIECES: [u8; 12] = *b"PNBRQKpnbrqk";
         for rank in (0..8).rev() {
             write!(f, "{} ", rank + 1)?;
             for file in 0..8 {
                 let s = make_sq(rank, file);
-                let mut ch = '.';
-                for pi in 0..12 {
-                    if self.bb[pi] & bit(s) != 0 {
-                        ch = pieces.chars().nth(pi + 1).unwrap();
-                        break;
-                    }
-                }
+                let pi = self.mailbox[s as usize];
+                let ch = if pi == EMPTY_PIECE {
+                    '.'
+                } else {
+                    PIECES[pi as usize] as char
+                };
                 write!(f, "{} ", ch)?;
             }
             writeln!(f)?;
@@ -2278,16 +3249,25 @@ impl fmt::Display for Chess {
 impl Chess {
     #[cfg(test)]
     pub fn perft(&self, depth: u32) -> u64 {
+        let mut scratch = self.clone();
+        scratch.perft_mut(depth)
+    }
+
+    #[cfg(test)]
+    fn perft_mut(&mut self, depth: u32) -> u64 {
         if depth == 0 {
             return 1;
         }
-        let moves = self.generate_legal_moves();
+        let mut moves = ChessMoveBuf::new();
+        self.generate_legal_moves_into(&mut moves);
         if depth == 1 {
-            return moves.len() as u64;
+            return moves.len as u64;
         }
         let mut count = 0u64;
-        for mv in &moves {
-            count += self.apply_move(*mv).perft(depth - 1);
+        for mv in moves.iter() {
+            let undo = self.apply_move_in_place_tracked(mv);
+            count += self.perft_mut(depth - 1);
+            self.undo_move_tracked(undo);
         }
         count
     }
@@ -3801,6 +4781,179 @@ mod tests {
     }
 
     #[test]
+    fn test_make_unmake_bit_exact_and_legality_ctx_equivalence() {
+        let mut rng = StdRng::seed_from_u64(0x960C_4E55_2027_0102);
+        let assert_eq_state = |a: &Chess, b: &Chess, ctx: &str| {
+            assert_eq!(a.bb, b.bb, "bb {ctx}");
+            assert_eq!(a.occ, b.occ, "occ {ctx}");
+            assert_eq!(a.mailbox, b.mailbox, "mailbox {ctx}");
+            assert_eq!(a.side, b.side, "side {ctx}");
+            assert_eq!(a.castling, b.castling, "castling {ctx}");
+            assert_eq!(a.ep_sq, b.ep_sq, "ep_sq {ctx}");
+            assert_eq!(a.half, b.half, "half {ctx}");
+            assert_eq!(a.full, b.full, "full {ctx}");
+            assert_eq!(a.hash, b.hash, "hash {ctx}");
+            assert_eq!(a.compute_hash(), a.hash, "compute_hash {ctx}");
+            assert_eq!(a.tt_hash(), b.tt_hash(), "tt_hash {ctx}");
+            assert_eq!(a.history_hashes(), b.history_hashes(), "history {ctx}");
+            assert_eq!(a.encode_planes(), b.encode_planes(), "planes {ctx}");
+            assert_eq!(a.history_digest, b.history_digest, "digest {ctx}");
+        };
+
+        let mut roots = vec![
+            Chess::standard(),
+            Chess::from_fen("r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1").unwrap(),
+            Chess::from_fen("8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1").unwrap(),
+            Chess::from_fen("r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1").unwrap(),
+            Chess::from_fen("4k3/8/8/8/8/8/8/qRK5 w B - 0 1").unwrap(),
+            Chess::from_fen("8/7b/8/P7/pp6/k1b4R/6Q1/K7 w - - 99 60").unwrap(),
+            Chess::from_fen("8/8/8/KPp4r/8/8/8/7k w - c6 0 1").unwrap(),
+            Chess::from_fen("4k3/8/8/8/8/8/8/R3K1RN w KQ - 0 1").unwrap(),
+            Chess::from_lane_fen("4k3/8/8/8/8/8/8/R3K1RN w KQ - 0 1", true).unwrap(),
+        ];
+        for i in (0u16..960).step_by(37) {
+            roots.push(Chess::from_960(i));
+        }
+
+        let mut fuzzed = 0usize;
+        for root in roots {
+            let mut cur = root.clone();
+            let mut undo_stack = Vec::new();
+            let mut snap_stack = Vec::new();
+            for ply in 0..80 {
+                // Verify LegalityCtx vs full-apply reference & fast_legal_membership & idx_to_move.
+                let legal = cur.legal_moves();
+                let ctx = LegalityCtx::compute_on_state(&cur.bb, cur.occ, cur.side);
+                let mut pseudo = ChessMoveBuf::new();
+                cur.generate_pseudo_legal(&mut pseudo);
+                let mut ref_legal = Vec::new();
+                for mv in pseudo.iter() {
+                    let next = cur.apply_move_unchecked(mv);
+                    let ok = !next.is_attacked(next.king_sq(cur.side), 1 - cur.side);
+                    assert_eq!(
+                        ctx.is_pseudo_legal_on_state(&cur.bb, cur.occ, &cur.mailbox, cur.side, &cur.rook_files, mv),
+                        ok,
+                        "LegalityCtx vs full-apply drift on {}",
+                        cur.to_fen()
+                    );
+                    assert_eq!(
+                        cur.fast_legal_membership(mv),
+                        Some(legal.contains(&mv)),
+                        "fast_legal_membership drift on {}",
+                        cur.to_fen()
+                    );
+                    if ok {
+                        ref_legal.push(mv);
+                    }
+                }
+                if !cur.is_terminal() {
+                    assert_eq!(legal, ref_legal, "move order drift on {}", cur.to_fen());
+                    assert_eq!(cur.legal_move_count(), legal.len());
+                    for &mv in &legal {
+                        let idx = cur.move_to_idx(mv);
+                        assert_eq!(cur.idx_to_move(idx), Some(mv));
+                        assert_eq!(cur.is_winning_move(mv), {
+                            let n = cur.apply_move(mv);
+                            n.is_terminal() && n.outcome() < 0.0
+                        });
+                    }
+                    // Random invalid probes
+                    for _ in 0..8 {
+                        let probe = ChessMove(rng.gen());
+                        assert_eq!(cur.fast_legal_membership(probe), Some(legal.contains(&probe)));
+                    }
+                    let rand_idx: usize = rng.gen();
+                    assert_eq!(cur.random_legal_move(rand_idx), Some(legal[rand_idx % legal.len()]));
+                } else {
+                    assert!(legal.is_empty());
+                    assert_eq!(cur.legal_move_count(), 0);
+                    assert!(cur.random_legal_move(0).is_none());
+                    break;
+                }
+                fuzzed += 1;
+                snap_stack.push(cur.clone());
+                let mv = legal[rng.gen_range(0..legal.len())];
+                let undo = cur.apply_move_in_place_tracked(mv);
+                undo_stack.push(undo);
+                let _ = ply;
+                // Verify pure apply_move matches in-place step.
+                let pure_next = snap_stack.last().unwrap().apply_move(mv);
+                assert_eq_state(&cur, &pure_next, "in-place vs pure");
+            }
+            while let Some(undo) = undo_stack.pop() {
+                cur.undo_move_tracked(undo);
+                let expected = snap_stack.pop().unwrap();
+                assert_eq_state(&cur, &expected, "after undo");
+            }
+        }
+        assert!(fuzzed > 500, "expected >500 fuzzed positions, got {fuzzed}");
+    }
+
+    #[test]
+    fn test_chess960_xfen_inner_rook_and_half99_mate_precedence() {
+        // Inner rook X-FEN in chess960 mode binds KS rook to g1 (not h1!).
+        let inner = Chess::from_lane_fen("4k3/8/8/8/8/8/8/R3K1RN w KQ - 0 1", true).unwrap();
+        assert!(inner.is_960);
+        assert_eq!(inner.rook_files[0], 6); // g-file
+        assert_eq!(inner.rook_files[1], 0); // a-file
+        assert_eq!(inner.to_fen(), "4k3/8/8/8/8/8/8/R3K1RN w GA - 0 1");
+        let castles: Vec<_> = inner
+            .legal_moves()
+            .into_iter()
+            .filter(|m| m.is_castle())
+            .map(|m| inner.state151_wire_move(m))
+            .collect();
+        assert!(castles.contains(&"e1g1".to_string()) && castles.contains(&"e1a1".to_string()), "{castles:?}");
+
+        // Orthodox mode still rejects KQ when king is off e-file.
+        assert!(Chess::from_fen("bbqnnrkr/pppppppp/8/8/8/8/PPPPPPPP/BBQNNRKR w KQkq - 0 1").is_err());
+        // Chess960 lane accepts all 960 X-FENs and binds rook files identically to from_960(i).
+        for i in 0u16..960 {
+            let s = Chess::from_960(i);
+            let sfen = s.to_fen();
+            let xfen = sfen.split(' ').enumerate().map(|(idx, tok)| if idx == 2 { "KQkq" } else { tok }).collect::<Vec<_>>().join(" ");
+            let parsed = Chess::from_lane_fen(&xfen, true).unwrap();
+            assert_eq!(parsed.rook_files, s.rook_files, "960#{i} rook_files");
+            assert_eq!(parsed.hash(), s.hash(), "960#{i} hash");
+            assert_eq!(parsed.to_fen(), sfen, "960#{i} shredder roundtrip");
+        }
+
+        // Shredder-FEN with rook_file == king_file on rank 1/8 is rejected.
+        assert!(Chess::from_lane_fen("4k3/8/8/8/8/8/8/4K2R w E - 0 1", true).is_err());
+        assert!(Chess::from_lane_fen("4k2r/8/8/8/8/8/8/4K3 b e - 0 1", true).is_err());
+
+        // Losing K vs KQQ at half==99 supplies counterfactual continuation.
+        let half99_lose = Chess::from_fen("4k3/8/8/8/8/8/3QQ3/4K3 b - - 99 60").unwrap();
+        assert!(half99_lose.is_fifty_move_claimable());
+        assert!(half99_lose.counterfactual_unclaimed_continuation().is_some());
+
+        // At half==99 when the sole legal quiet move delivers checkmate (`g2b2#`),
+        // FIDE 5.1.1/9.3.1 forbids claiming a 50-move draw (matches python-chess).
+        let sole_mate = Chess::from_fen("8/7b/8/P7/pp6/k1b4R/6Q1/K7 w - - 99 60").unwrap();
+        assert!(!sole_mate.is_fifty_move_claimable());
+        // At half==99 when the sole legal quiet move delivers stalemate (`g2b2`),
+        // FIDE 5.2.1/9.3.1 forbids claiming a 50-move draw (matches python-chess).
+        let sole_stale = Chess::from_fen("8/8/8/8/p7/k1b4R/p5R1/K7 w - - 99 60").unwrap();
+        assert!(!sole_stale.is_fifty_move_claimable());
+        // Black inner-rook X-FEN binds KS rook to g8.
+        let black_inner = Chess::from_lane_fen("r3k1rn/8/8/8/8/8/8/4K3 b kq - 0 1", true).unwrap();
+        assert_eq!(black_inner.rook_files[2], 6);
+        assert_eq!(black_inner.rook_files[3], 0);
+        // Dangling Shredder castling symbol with king off home rank must not flip is_960.
+        let dangling = Chess::from_fen("4k3/8/8/8/8/8/4K3/7R w H - 0 1").unwrap();
+        assert!(!dangling.is_960 && dangling.castling == 0);
+        // Malformed move probes on is_winning_move must never panic or corrupt.
+        let std_pos = Chess::standard();
+        assert!(!std_pos.is_winning_move(ChessMove::new(0, 1, 5))); // EP underflow/invalid
+        assert!(!std_pos.is_winning_move(ChessMove::new(0, 2, 2))); // non-king castle
+        assert!(!std_pos.is_winning_move(ChessMove::new(0, 8, 4))); // capture own piece
+        assert!(!std_pos.is_winning_move(ChessMove::new(16, 24, 0))); // empty from square
+        assert!(!std_pos.is_winning_move(ChessMove::new(4, 60, 4))); // capture opponent king
+        assert!(!std_pos.is_winning_move(ChessMove::new(0, 60, 0))); // quiet move onto occupied square
+        assert!(!std_pos.is_winning_move(ChessMove::new(0, 16, 1))); // non-pawn double push
+    }
+
+    #[test]
     #[ignore]
     fn bench_chess_hotpaths() {
         let mut state = Chess::standard();
@@ -3834,22 +4987,44 @@ mod tests {
         }
         let apply_ms = start.elapsed().as_secs_f64() * 1000.0;
 
+        let mut scratch = state.clone();
+        let start = Instant::now();
+        for _ in 0..loops {
+            let u = scratch.apply_move_in_place(mv);
+            black_box(&scratch);
+            scratch.undo_move(u);
+        }
+        let make_unmake_ms = start.elapsed().as_secs_f64() * 1000.0;
+
         let start = Instant::now();
         for _ in 0..loops {
             black_box(state.encode_planes());
         }
         let encode_ms = start.elapsed().as_secs_f64() * 1000.0;
 
-        let mut scratch = Vec::new();
+        let mut enc_scratch = Vec::new();
         let start = Instant::now();
         for _ in 0..loops {
-            state.encode_planes_into(&mut scratch);
-            black_box(&scratch);
+            state.encode_planes_into(&mut enc_scratch);
+            black_box(&enc_scratch);
         }
         let encode_reuse_ms = start.elapsed().as_secs_f64() * 1000.0;
 
+        let start = Instant::now();
+        let p5 = Chess::standard().perft(5);
+        let p5_ms = start.elapsed().as_secs_f64() * 1000.0;
+        assert_eq!(p5, 4_865_609);
+
+        let kiwi = Chess::from_fen("r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1").unwrap();
+        let start = Instant::now();
+        let kp4 = kiwi.perft(4);
+        let kp4_ms = start.elapsed().as_secs_f64() * 1000.0;
+        assert_eq!(kp4, 4_085_603);
+
         eprintln!(
-            "[bench] chess: clone={clone_ms:.2}ms legal={legal_ms:.2}ms apply={apply_ms:.2}ms encode={encode_ms:.2}ms encode_reuse={encode_reuse_ms:.2}ms loops={loops}"
+            "[bench] chess: clone={clone_ms:.2}ms legal={legal_ms:.2}ms apply={apply_ms:.2}ms make_unmake={make_unmake_ms:.2}ms encode={encode_ms:.2}ms encode_reuse={encode_reuse_ms:.2}ms perft5={p5_ms:.2}ms ({:.2}M nps) kiwi_p4={kp4_ms:.2}ms ({:.2}M nps) loops={loops}",
+            p5 as f64 / (p5_ms * 1000.0),
+            kp4 as f64 / (kp4_ms * 1000.0),
         );
     }
 }

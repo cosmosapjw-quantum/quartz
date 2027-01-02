@@ -6,7 +6,10 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from quartz.selfplay_runtime import encode_chess_fen as _encode_chess_fen_impl
+from quartz.selfplay_runtime import (
+    _invoke_encode_chess_fen as _invoke_encode_chess_fen_impl,
+    encode_chess_fen as _encode_chess_fen_impl,
+)
 from quartz.selfplay_runtime import initial_chess_fen as _initial_chess_fen_impl
 from quartz.selfplay_runtime import is_chess_game as _is_chess_game_impl
 from quartz.selfplay_runtime import is_go_game as _is_go_game_impl
@@ -29,8 +32,13 @@ def _default_initial_chess_fen(cfg):
     return _initial_chess_fen_impl(cfg, standard_chess_fen=DEFAULT_STANDARD_CHESS_FEN)
 
 
-def _default_encode_chess_fen(fen):
-    return _encode_chess_fen_impl(fen)
+def _default_encode_chess_fen(fen, *, history_hashes=None, board_history=None, chess960=True):
+    return _encode_chess_fen_impl(
+        fen,
+        history_hashes=history_hashes,
+        board_history=board_history,
+        chess960=chess960,
+    )
 
 
 def _default_gomoku15_variants():
@@ -1011,6 +1019,7 @@ class ChessEvaluationAdapter:
         self._encoder = encoder
         self._fen = start_fen
         self._chess_history_hashes = None
+        self._chess_board_history = []
         self._terminal = False
         self._outcome = None
         self._encode_chess_fen_fn = _encode_chess_fen_fn or _default_encode_chess_fen
@@ -1027,6 +1036,7 @@ class ChessEvaluationAdapter:
             if self._chess_history_hashes is not None
             else None
         )
+        g._chess_board_history = list(self._chess_board_history)
         g._terminal = self._terminal
         g._outcome = self._outcome
         return g
@@ -1051,10 +1061,15 @@ class ChessEvaluationAdapter:
         new_fen = meta.get("result_fen", "")
         if not new_fen or new_fen == self._fen:
             return False
+        self._chess_board_history.append(self._fen)
+        if len(self._chess_board_history) > 7:
+            del self._chess_board_history[:-7]
         self._fen = new_fen
         history_hashes = meta.get("result_history_hashes")
         if history_hashes is not None:
             self._chess_history_hashes = [int(v) for v in history_hashes]
+        else:
+            self._chess_history_hashes = None
         return True
 
     def apply_move(self, action):
@@ -1067,7 +1082,19 @@ class ChessEvaluationAdapter:
         return self._outcome
 
     def _encode(self):
-        return self._encode_chess_fen_fn(self._fen)
+        fn = self._encode_chess_fen_fn
+        if fn is _default_encode_chess_fen or fn is _encode_chess_fen_impl:
+            return fn(
+                self._fen,
+                history_hashes=self._chess_history_hashes,
+                board_history=self._chess_board_history,
+            )
+        return _invoke_encode_chess_fen_impl(
+            fn,
+            self._fen,
+            history_hashes=self._chess_history_hashes,
+            board_history=self._chess_board_history,
+        )
 
 
 class OthelloGameAdapter:

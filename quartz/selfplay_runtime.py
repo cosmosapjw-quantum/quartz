@@ -1346,6 +1346,7 @@ def selfplay_rust_nn(
             if is_chess:
                 current_fen = runtime_hooks.initial_chess_fen(cfg)
                 current_chess_meta = {}
+                current_chess_board_history = []
                 player = 1
                 chess_outcome = 0.0
             else:
@@ -1353,7 +1354,12 @@ def selfplay_rust_nn(
 
             while move_count < max_moves:
                 if is_chess:
-                    enc = runtime_hooks.encode_chess_fen(current_fen)
+                    enc = _invoke_encode_chess_fen(
+                        runtime_hooks.encode_chess_fen,
+                        current_fen,
+                        history_hashes=current_chess_meta.get("chess_history_hashes"),
+                        board_history=current_chess_board_history,
+                    )
                 else:
                     legal = game.legal_moves()
                     if not legal:
@@ -1401,6 +1407,9 @@ def selfplay_rust_nn(
                     new_fen = result.get("result_fen", "")
                     if not new_fen or new_fen == current_fen:
                         break
+                    current_chess_board_history.append(current_fen)
+                    if len(current_chess_board_history) > 7:
+                        del current_chess_board_history[:-7]
                     current_fen = new_fen
                     current_chess_meta = runtime_hooks.chess_state_meta_from_hashes(
                         result.get("result_history_hashes", [])
@@ -1851,6 +1860,7 @@ def selfplay_rust_nn_batched(
         if is_chess:
             gd["fen"] = runtime_hooks.initial_chess_fen(cfg)
             gd["chess_history_hashes"] = []
+            gd["chess_board_history"] = []
         else:
             gd["state"] = runtime_hooks.build_training_game_adapter(cfg)
         return gd
@@ -1891,7 +1901,12 @@ def selfplay_rust_nn_batched(
         policy = sparse_policy_from_entries(pol_entries, n_actions)
 
         enc = (
-            runtime_hooks.encode_chess_fen(gd["fen"])
+            _invoke_encode_chess_fen(
+                runtime_hooks.encode_chess_fen,
+                gd["fen"],
+                history_hashes=gd.get("chess_history_hashes"),
+                board_history=gd.get("chess_board_history"),
+            )
             if is_chess
             else gd["state"]._encode()
         )
@@ -1921,6 +1936,10 @@ def selfplay_rust_nn_batched(
                 gd["finished"] = True
                 gd["winner"] = result.get("value", 0.0) * gd["player"]
             else:
+                hist_fens = gd.setdefault("chess_board_history", [])
+                hist_fens.append(gd["fen"])
+                if len(hist_fens) > 7:
+                    del hist_fens[:-7]
                 gd["fen"] = new_fen
                 gd["chess_history_hashes"] = [
                     int(v) for v in result.get("result_history_hashes", [])
@@ -3240,7 +3259,65 @@ def initial_chess_fen(
     return chess960_start_fen(int(index))
 
 
-def encode_chess_fen(fen):
+def _parse_fen_occ_planes(board_part):
+    white_occ = np.zeros((8, 8), dtype=np.float32)
+    black_occ = np.zeros((8, 8), dtype=np.float32)
+    rank = 7
+    file = 0
+    for ch in board_part:
+        if ch == "/":
+            rank -= 1
+            file = 0
+        elif ch.isdigit():
+            file += int(ch)
+        elif ch in "PNBRQK":
+            white_occ[rank, file] = 1.0
+            file += 1
+        elif ch in "pnbrqk":
+            black_occ[rank, file] = 1.0
+            file += 1
+    return white_occ, black_occ
+
+
+def _accepts_history_kwargs(fn):
+    import inspect
+
+    cached = getattr(fn, "_quartz_accepts_history_kwargs", None)
+    if cached is not None:
+        return cached
+    try:
+        params = inspect.signature(fn).parameters
+        accepts = (
+            "history_hashes" in params
+            and "board_history" in params
+        ) or any(p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values())
+    except (TypeError, ValueError):
+        accepts = False
+    try:
+        fn._quartz_accepts_history_kwargs = accepts
+    except AttributeError:
+        pass
+    return accepts
+
+
+def _invoke_encode_chess_fen(fn, fen, *, history_hashes=None, board_history=None, chess960=True):
+    if fn is encode_chess_fen:
+        return fn(
+            fen,
+            history_hashes=history_hashes,
+            board_history=board_history,
+            chess960=chess960,
+        )
+    if _accepts_history_kwargs(fn):
+        return fn(
+            fen,
+            history_hashes=history_hashes,
+            board_history=board_history,
+        )
+    return fn(fen)
+
+
+def encode_chess_fen(fen, *, history_hashes=None, board_history=None, chess960=True):
     enc = np.zeros((36, 8, 8), dtype=np.float32)
     parts = fen.split()
     if len(parts) < 4:
@@ -3251,8 +3328,10 @@ def encode_chess_fen(fen):
     black_map = {"p": 0, "n": 1, "b": 2, "r": 3, "q": 4, "k": 5}
     rank = 7
     file = 0
-    white_king_file = 4
-    black_king_file = 4
+    white_king_pos = None
+    black_king_pos = None
+    white_rank1_rooks = set()
+    black_rank8_rooks = set()
     for ch in board_part:
         if ch == "/":
             rank -= 1
@@ -3263,14 +3342,48 @@ def encode_chess_fen(fen):
             plane = white_map[ch] if is_white else (white_map[ch] + 6)
             enc[plane, rank, file] = 1.0
             if ch == "K":
-                white_king_file = file
+                white_king_pos = (rank, file)
+            elif ch == "R" and rank == 0:
+                white_rank1_rooks.add(file)
             file += 1
         elif ch in black_map:
             if ch == "k":
-                black_king_file = file
+                black_king_pos = (rank, file)
+            elif ch == "r" and rank == 7:
+                black_rank8_rooks.add(file)
             plane = (black_map[ch] + 6) if is_white else black_map[ch]
             enc[plane, rank, file] = 1.0
             file += 1
+    # Planes 12-13 match Rust encoder revision v2:
+    #   13: 1-fold repetition flag (current occurrence always present)
+    #   12: 2-fold repetition flag (current hash appeared >= 2 times)
+    enc[13] = 1.0
+    if history_hashes:
+        cur_hash = int(history_hashes[-1])
+        rep_count = sum(1 for h in history_hashes if int(h) == cur_hash)
+        if rep_count >= 2:
+            enc[12] = 1.0
+    # Planes 14-27: up to 7 prior board occupancy snapshots (newest first),
+    # expressed relative to current side-to-move (encoder revision v2).
+    if board_history:
+        recent = list(board_history)[-7:]
+        for k, entry in enumerate(reversed(recent)):
+            if isinstance(entry, str):
+                eparts = entry.split()
+                if not eparts:
+                    continue
+                w_occ, b_occ = _parse_fen_occ_planes(eparts[0])
+            else:
+                w_occ, b_occ = entry
+                w_occ = np.asarray(w_occ, dtype=np.float32).reshape(8, 8)
+                b_occ = np.asarray(b_occ, dtype=np.float32).reshape(8, 8)
+            base = 14 + 2 * k
+            if is_white:
+                enc[base] = w_occ
+                enc[base + 1] = b_occ
+            else:
+                enc[base] = b_occ
+                enc[base + 1] = w_occ
     if is_white:
         enc[28] = 1.0
     if len(parts) >= 6:
@@ -3279,21 +3392,63 @@ def encode_chess_fen(fen):
             enc[29] = min(fullmove / 200.0, 1.0)
         except ValueError:
             pass
+    white_king_file = white_king_pos[1] if white_king_pos is not None else 4
+    black_king_file = black_king_pos[1] if black_king_pos is not None else 4
+    white_king_on_r1 = white_king_pos is not None and white_king_pos[0] == 0
+    black_king_on_r8 = black_king_pos is not None and black_king_pos[0] == 7
     for ch in castling_part:
         if ch == "K":
-            enc[30] = 1.0
+            ok = (
+                white_king_on_r1
+                and (
+                    any(rf > white_king_file for rf in white_rank1_rooks)
+                    if chess960
+                    else (white_king_file == 4 and 7 in white_rank1_rooks)
+                )
+            )
+            if ok:
+                enc[30] = 1.0
         elif ch == "Q":
-            enc[31] = 1.0
+            ok = (
+                white_king_on_r1
+                and (
+                    any(rf < white_king_file for rf in white_rank1_rooks)
+                    if chess960
+                    else (white_king_file == 4 and 0 in white_rank1_rooks)
+                )
+            )
+            if ok:
+                enc[31] = 1.0
         elif ch == "k":
-            enc[32] = 1.0
+            ok = (
+                black_king_on_r8
+                and (
+                    any(rf > black_king_file for rf in black_rank8_rooks)
+                    if chess960
+                    else (black_king_file == 4 and 7 in black_rank8_rooks)
+                )
+            )
+            if ok:
+                enc[32] = 1.0
         elif ch == "q":
-            enc[33] = 1.0
+            ok = (
+                black_king_on_r8
+                and (
+                    any(rf < black_king_file for rf in black_rank8_rooks)
+                    if chess960
+                    else (black_king_file == 4 and 0 in black_rank8_rooks)
+                )
+            )
+            if ok:
+                enc[33] = 1.0
         elif "A" <= ch <= "H":
             rook_file = ord(ch) - ord("A")
-            enc[30 if rook_file > white_king_file else 31] = 1.0
+            if white_king_on_r1 and rook_file in white_rank1_rooks and rook_file != white_king_file:
+                enc[30 if rook_file > white_king_file else 31] = 1.0
         elif "a" <= ch <= "h":
             rook_file = ord(ch) - ord("a")
-            enc[32 if rook_file > black_king_file else 33] = 1.0
+            if black_king_on_r8 and rook_file in black_rank8_rooks and rook_file != black_king_file:
+                enc[32 if rook_file > black_king_file else 33] = 1.0
     if len(parts) >= 5:
         try:
             half = int(parts[4])

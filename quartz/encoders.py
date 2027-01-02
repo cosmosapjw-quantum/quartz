@@ -446,7 +446,19 @@ class ChessEncoder(GameEncoder):
                     enc[plane, r, c] = 1.0
         if is_white:
             enc[28] = 1.0
+        # Plane 13 mirrors Rust encoder revision v2: current occurrence always present (rep_count >= 1).
+        enc[13] = 1.0
         return enc
+
+    def encode_fen(self, fen, *, history_hashes=None, board_history=None):
+        """Encode full 36-plane AlphaZero v2 tensor directly from FEN + optional history."""
+        from quartz.selfplay_runtime import encode_chess_fen
+
+        return encode_chess_fen(
+            fen,
+            history_hashes=history_hashes,
+            board_history=board_history,
+        )
 
     def decode(self, enc, player):
         board = np.zeros(64, dtype=np.int8)

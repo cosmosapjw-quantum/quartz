@@ -2286,12 +2286,36 @@ fn apply_chess_history_from_json(state: &mut Chess, value: &serde_json::Value) {
 
 // Reject bad snapshots before legacy handlers can substitute an initial board.
 // History hashes are trusted game metadata, never proof of the preceding moves.
-fn validate_chess_fields(root: &serde_json::Map<String, serde_json::Value>) -> Result<(), &'static str> {
+fn effective_chess960(
+    root: &serde_json::Map<String, serde_json::Value>,
+    default_960: bool,
+) -> bool {
+    match root.get("game").and_then(|v| v.as_str()) {
+        Some("chess960") => true,
+        Some("chess") => root
+            .get("chess960")
+            .and_then(|v| v.as_bool())
+            .unwrap_or(false),
+        _ => {
+            default_960
+                || root
+                    .get("chess960")
+                    .and_then(|v| v.as_bool())
+                    .unwrap_or(false)
+        }
+    }
+}
+
+fn validate_chess_fields_for_lane(
+    root: &serde_json::Map<String, serde_json::Value>,
+    default_960: bool,
+) -> Result<(), &'static str> {
+    let use960 = effective_chess960(root, default_960);
     if let Some(fen) = root.get("fen") {
         if root.contains_key("chess960_index") {
             return Err("conflicting chess roots");
         }
-        Chess::from_fen(fen.as_str().ok_or("FEN must be text")?)?;
+        Chess::from_lane_fen(fen.as_str().ok_or("FEN must be text")?, use960)?;
     }
     if let Some(idx) = root.get("chess960_index") {
         if !matches!(idx.as_u64(), Some(0..=959)) {
@@ -2310,30 +2334,41 @@ fn validate_chess_fields(root: &serde_json::Map<String, serde_json::Value>) -> R
         let keys = raw.as_array().ok_or("expected history keys")?.iter()
             .map(|v| v.as_str().map(str::to_owned).ok_or("invalid chess history key"))
             .collect::<Result<Vec<_>, _>>()?;
-        Chess::standard().set_history_keys(&keys)?;
+        let mut base = if use960 { Chess::from_960(518) } else { Chess::standard() };
+        base.set_history_keys(&keys)?;
     }
     Ok(())
 }
 
-fn validate_chess_replacements(updates: &[serde_json::Value]) -> Result<(), &'static str> {
+fn validate_chess_replacements_for_lane(
+    updates: &[serde_json::Value],
+    default_960: bool,
+) -> Result<(), &'static str> {
     for update in updates {
         if let Some(replace) = update.get("replace") {
-            validate_chess_fields(replace.as_object().ok_or("expected replacement object")?)?;
+            validate_chess_fields_for_lane(
+                replace.as_object().ok_or("expected replacement object")?,
+                default_960,
+            )?;
         }
     }
     Ok(())
 }
 
-fn validate_chess_request(root: &serde_json::Map<String, serde_json::Value>) -> Result<(), &'static str> {
-    validate_chess_fields(root)?;
+fn validate_chess_request_for_default(
+    root: &serde_json::Map<String, serde_json::Value>,
+    default_960: bool,
+) -> Result<(), &'static str> {
+    let use960 = effective_chess960(root, default_960);
+    validate_chess_fields_for_lane(root, use960)?;
     if let Some(updates) = root.get("updates") {
-        validate_chess_replacements(updates.as_array().ok_or("expected updates array")?)?;
+        validate_chess_replacements_for_lane(updates.as_array().ok_or("expected updates array")?, use960)?;
     }
     for key in ["jobs", "sessions"] {
         if let Some(items) = root.get(key).and_then(|v| v.as_array()) {
             for item in items {
                 if let Some(fields) = item.as_object() {
-                    validate_chess_fields(fields)?;
+                    validate_chess_fields_for_lane(fields, use960)?;
                 }
             }
         }
@@ -2341,9 +2376,16 @@ fn validate_chess_request(root: &serde_json::Map<String, serde_json::Value>) -> 
     Ok(())
 }
 
+fn validate_chess_request(root: &serde_json::Map<String, serde_json::Value>) -> Result<(), &'static str> {
+    validate_chess_request_for_default(root, false)
+}
+
 fn chess_state_from_json(root: &serde_json::Value, default_960: bool) -> Chess {
+    let use960 = root
+        .as_object()
+        .map_or(default_960, |o| effective_chess960(o, default_960));
     let fallback = || {
-        if default_960 {
+        if use960 {
             if let Some(idx) = root
                 .get("chess960_index")
                 .and_then(json_u64ish)
@@ -2370,7 +2412,7 @@ fn chess_state_from_json(root: &serde_json::Value, default_960: bool) -> Chess {
         }
     };
     let mut state = if let Some(fen) = root.get("fen").and_then(|v| v.as_str()) {
-        Chess::from_lane_fen(fen, default_960).unwrap_or_else(|_| fallback())
+        Chess::from_lane_fen(fen, use960).unwrap_or_else(|_| fallback())
     } else {
         fallback()
     };
@@ -4072,7 +4114,7 @@ fn handle_move_request_origin174(
             )
         }
         _ if is_chess_game_name(game) => {
-            let default_960 = game == "chess960";
+            let default_960 = effective_chess960(obj, false);
             if obj.contains_key("board") {
                 return server_err_json(
                     "unsupported_raw_board_use_fen_or_moves",
@@ -4448,7 +4490,8 @@ pub fn serve() {
         if cmd != "move" && (matches!(cmd, "chess_state" | "chess_apply")
             || parsed_obj.get("game").and_then(|g| g.as_str()).is_some_and(is_chess_game_name))
         {
-            if let Err(message) = validate_chess_request(&parsed_obj) {
+            let cmd_default_960 = matches!(cmd, "chess_state" | "chess_apply");
+            if let Err(message) = validate_chess_request_for_default(&parsed_obj, cmd_default_960) {
                 emit_stdout_json_value(&serde_json::json!({
                     "status": "error", "error": message, "error_code": "invalid_chess_state"
                 }));
@@ -7072,7 +7115,7 @@ fn apply_updates_chess(
     session: &mut ChessSession,
     updates: &[serde_json::Value],
 ) -> Result<(), String> {
-    validate_chess_replacements(updates)?;
+    validate_chess_replacements_for_lane(updates, session.default_960)?;
     for (slot, update) in updates.iter().enumerate() {
         if let Some(replace) = update.get("replace") {
             session
@@ -7222,7 +7265,7 @@ fn apply_updates_engine_chess(
     session: &mut EngineChessSession,
     updates: &[serde_json::Value],
 ) -> Result<(), String> {
-    validate_chess_replacements(updates)?;
+    validate_chess_replacements_for_lane(updates, session.default_960)?;
     for (slot, update) in updates.iter().enumerate() {
         if let Some(replace) = update.get("replace") {
             let Some(engine) = session.inner.engines.get(slot).and_then(|v| v.as_ref()) else {
@@ -8015,6 +8058,10 @@ fn handle_search_nn_multi(line: &str) -> SearchCommandReply {
             run_multi_generic!(TicTacToe, states, cfg, 9)
         }
         game if is_chess_game_name(game) => {
+            let req_default_960 = serde_json::from_str::<serde_json::Value>(line)
+                .ok()
+                .and_then(|v| v.as_object().map(|o| effective_chess960(o, game == "chess960")))
+                .unwrap_or(game == "chess960");
             let dual_model = jobs
                 .iter()
                 .any(|job| job.get("model_tag").and_then(|v| v.as_u64()).unwrap_or(0) != 0);
@@ -8046,14 +8093,17 @@ fn handle_search_nn_multi(line: &str) -> SearchCommandReply {
                     let cfg = base_cfg.clone();
                     let qcfg = qcfg.clone();
                     handles.push(scope.spawn(move || {
+                        let job_use960 = job
+                            .as_object()
+                            .map_or(req_default_960, |o| effective_chess960(o, req_default_960));
                         let state = if let Some(fen) = job.get("fen").and_then(|v| v.as_str()) {
-                            let mut parsed = Chess::from_lane_fen(fen, game == "chess960").unwrap_or_else(|_| {
-                                chess_state_from_request(line, game == "chess960")
+                            let mut parsed = Chess::from_lane_fen(fen, job_use960).unwrap_or_else(|_| {
+                                chess_state_from_request(line, job_use960)
                             });
                             apply_chess_history_from_json(&mut parsed, &job);
                             parsed
                         } else {
-                            chess_state_from_json(&job, game == "chess960")
+                            chess_state_from_json(&job, job_use960)
                         };
                         let engine = MctsEngine::new(state, eval, cfg);
                         let (iterations, stop_reason, p_flip, value, sigma_q, hbar_eff) =
@@ -8296,7 +8346,10 @@ fn handle_search_nn_multi_session_open(line: &str) -> SearchCommandReply {
             })
         }
         game if is_chess_game_name(game) => {
-            let default_960 = game == "chess960";
+            let default_960 = serde_json::from_str::<serde_json::Value>(line)
+                .ok()
+                .and_then(|v| v.as_object().map(|o| effective_chess960(o, game == "chess960")))
+                .unwrap_or(game == "chess960");
             let cfg = apply_search_profile(
                 apply_search_overrides(chess_quartz(), &overrides),
                 search_profile,
@@ -8546,7 +8599,10 @@ fn handle_search_nn_multi_engine_session_open(line: &str) -> SearchCommandReply 
             })
         }
         game if is_chess_game_name(game) => {
-            let default_960 = game == "chess960";
+            let default_960 = serde_json::from_str::<serde_json::Value>(line)
+                .ok()
+                .and_then(|v| v.as_object().map(|o| effective_chess960(o, game == "chess960")))
+                .unwrap_or(game == "chess960");
             let cfg = apply_search_profile(
                 apply_search_overrides(chess_quartz(), &overrides),
                 search_profile,
@@ -10298,6 +10354,82 @@ mod tests {
         assert_eq!(lose_val["tactical_fact"]["claim_draw"], true, "{lose_val}");
         assert_eq!(lose_val["tactical_fact"]["exact_value"], 0.0, "{lose_val}");
         assert!(lose_val["request_wall_ms"].is_number());
+
+        // 3) Pre-claim halfmove == 99 losing K vs K+Q+Q MUST fire claim_draw: true
+        //    under FIDE 9.3.1(a) counterfactual certification!
+        let h99_lose_req = serde_json::json!({
+            "cmd": "move",
+            "game": "chess",
+            "fen": "4k3/8/8/8/8/8/3QQ3/4K3 b - - 99 60",
+            "controller_mode": "quartz_prod",
+            "require_evaluator": false,
+            "budget_us": 8000,
+            "budget_scope": "search",
+            "virtual_clock_blocks": 4,
+            "virtual_clock_step_ns": 500000,
+            "seed": 42,
+            "claim_draw_policy": true,
+            "certify_tactical_facts": true
+        })
+        .to_string();
+        let parsed_h99: serde_json::Map<String, serde_json::Value> =
+            serde_json::from_str(&h99_lose_req).unwrap();
+        let h99_str = handle_move_request_origin174(&mut rt, &parsed_h99, &h99_lose_req, Instant::now(), crate::mcts::coevol166::mono_now_ns173());
+        let h99_val: serde_json::Value = serde_json::from_str(&h99_str).unwrap();
+        assert!(h99_val.get("error").is_none(), "unexpected error: {h99_val}");
+        assert_eq!(h99_val["tactical_fact"]["kind"], "claimable_draw", "{h99_val}");
+        assert_eq!(h99_val["tactical_fact"]["claim_draw"], true, "{h99_val}");
+        assert_eq!(h99_val["tactical_fact"]["exact_value"], 0.0, "{h99_val}");
+
+        // 4) Pre-claim halfmove == 99 winning mate-in-2 MUST NOT claim draw!
+        let h99_win_req = serde_json::json!({
+            "cmd": "move",
+            "game": "chess",
+            "fen": "7k/8/5K2/8/8/8/Q7/8 w - - 99 60",
+            "controller_mode": "quartz_prod",
+            "require_evaluator": false,
+            "budget_us": 8000,
+            "budget_scope": "search",
+            "virtual_clock_blocks": 4,
+            "virtual_clock_step_ns": 500000,
+            "seed": 42,
+            "claim_draw_policy": true,
+            "certify_tactical_facts": true
+        })
+        .to_string();
+        let parsed_h99w: serde_json::Map<String, serde_json::Value> =
+            serde_json::from_str(&h99_win_req).unwrap();
+        let h99w_str = handle_move_request_origin174(&mut rt, &parsed_h99w, &h99_win_req, Instant::now(), crate::mcts::coevol166::mono_now_ns173());
+        let h99w_val: serde_json::Value = serde_json::from_str(&h99w_str).unwrap();
+        assert!(h99w_val.get("error").is_none(), "unexpected error: {h99w_val}");
+        assert_eq!(h99w_val["tactical_fact"]["claim_draw"], false, "{h99w_val}");
+
+        // 5) Chess960 X-FEN validation accepts inner-rook KQ when game == "chess960"
+        //    and when game == "chess" with chess960: true (and downstream parsers agree!).
+        let xfen_req = serde_json::json!({
+            "game": "chess960",
+            "fen": "4k3/8/8/8/8/8/8/R3K1RN w KQ - 0 1"
+        });
+        assert!(validate_chess_request(xfen_req.as_object().unwrap()).is_ok());
+        let xfen_flag = serde_json::json!({
+            "cmd": "chess_state",
+            "game": "chess",
+            "chess960": true,
+            "fen": "4k3/8/8/8/8/8/8/R3K1RN w KQ - 0 1"
+        });
+        assert!(validate_chess_request(xfen_flag.as_object().unwrap()).is_ok());
+        let parsed_flag = chess_state_from_json(&xfen_flag, false);
+        assert_eq!(parsed_flag.to_fen(), "4k3/8/8/8/8/8/8/R3K1RN w GA - 0 1");
+        let xfen_omitted = serde_json::json!({
+            "cmd": "chess_state",
+            "fen": "bbqnnrkr/pppppppp/8/8/8/8/PPPPPPPP/BBQNNRKR w KQkq - 0 1"
+        });
+        assert!(validate_chess_request_for_default(xfen_omitted.as_object().unwrap(), true).is_ok());
+        let rep_state = Chess::from_lane_fen("4k3/8/8/8/8/8/8/R3K1RN w KQ - 0 1", true).unwrap();
+        assert_eq!(
+            chess_state_from_json(&serde_json::json!({"game": "chess960", "fen": "4k3/8/8/8/8/8/8/R3K1RN w KQ - 0 1"}), false).to_fen(),
+            rep_state.to_fen()
+        );
     }
 
     #[test]
