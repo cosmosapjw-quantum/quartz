@@ -218,7 +218,7 @@ out = Path({str(raw)!r})
 for fn in (p.verify_9lane_perspective_and_key169_v174, p.verify_g_prod_01_and_02_live):
     src = inspect.getsource(fn)
     src = src.replace('["cargo", "test",', '["cargo", "test", "--locked", "--offline",')
-    src = src.replace('CARGO_TARGET_DIR=str(RUN / "target")', 'CARGO_TARGET_DIR={cargo_target!r}')
+    src = src.replace('CARGO_TARGET_DIR=str(RUN / "target")', "CARGO_TARGET_DIR=" + repr({cargo_target!r}))
     src = src.replace("str(pytest_bin),", 'sys.executable, "-B", "-m", "pytest",')
     ns = vars(p).copy()
     exec(compile(src, fn.__name__, "exec"), ns)
