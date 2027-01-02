@@ -363,7 +363,7 @@ os._exit(0)
     )
     gp04_search["scope_caveat"] = (
         "Measures budget_scope='search' from root (moves=[], n=16/lane) on shared workstation; "
-        "see V13_VS_V12_BENCHMARK.json for 7,814 request-scope P8 move RTTs across game trajectories (0 moves > 8ms)."
+        "see V13_VS_V12_BENCHMARK.json for request-scope P8 move RTTs across 288 games (gt12=0, gt100=0)."
     )
     gp05["tt_profile_note"] = (
         "rollback_tt_profile.missing_dump=true and server_tt_profile_prod.live_bytes=0 reflect stderr dump timing on process exit; "

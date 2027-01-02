@@ -1,0 +1,38 @@
+{
+  "schema": "quartz-v13-wave-ack-v1",
+  "wave": "WAVE6_P5",
+  "status": "HOLD",
+  "sub_status": "RC_PACKAGE_VERIFIED",
+  "timestamp": "2027-01-02T16:26:30+09:00",
+  "public_release_approved": false,
+  "main_merged": false,
+  "v130_tagged": false,
+  "github_release_published": false,
+  "package_bundle_commit": "7dc384e43269db0f0a2838027717e490aec36db3",
+  "clean_release_binary_sha256": "ce98d69411faa58caceaca31e88445a7171ac48c598fe690f82bab4af0eb3421",
+  "research_binary_sha256": "1f3229dbcfa1080f984b1373f4266e87bd6eaa284f64417b3668e13a03c37ef0",
+  "release_tar_sha256": "f714b3fec4f6d97bbd4e75e104fbb53be44e680f106cb7cd2011154616ec9b89",
+  "wheel_sha256": "f0348b59339da335db799d628a55f43e31f0227dbbcf004ef2dc539e1606fca4",
+  "rollback_drill_ok": true,
+  "rollback_sequence": ["1.3.0", "1.2.0", "1.3.0"],
+  "independent_review": {
+    "reviewer_subagent": "4bc53a0b-f23c-43ae-922f-ea4cddc68d94",
+    "code_math_test_packaging_P0": 0,
+    "code_math_test_packaging_P1": 0,
+    "code_math_test_packaging_P2": 5,
+    "rc_code_math_packaging_verdict": "PASS WITH MINOR REVISIONS",
+    "public_release_verdict": "HOLD"
+  },
+  "legacy_spec_sha256_untouched": "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c",
+  "legacy_clause_counts": {"total": 51, "passed": 42, "failed": 0, "not_reexecuted_on_v13_rc": 9},
+  "human_elo": null,
+  "sf_1000": false,
+  "artifacts": [
+    "INDEPENDENT_REVIEW_V13.json",
+    "ROLLBACK_DRILL_V13.json",
+    "GATE_REPORT_V13.json",
+    "PACKAGE_BUNDLE_V13.json",
+    "LICENSE_AUDIT_V13.json",
+    "CLEAN_VENV_WHEEL_V13.json"
+  ]
+}

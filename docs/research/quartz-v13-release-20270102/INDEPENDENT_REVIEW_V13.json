@@ -1,0 +1,69 @@
+{
+  "schema": "quartz-v13-independent-review-v1",
+  "method": "online_gemini_subagents_only_zero_local_llms",
+  "subagent_audits": [
+    {
+      "conversation_id": "acf4e9c0-1556-4837-9ffe-d67d98b19ef7",
+      "role": "All-8-Game Adversarial Engine Auditor",
+      "scope": "Exhaustive 8-game-family rules, Rust/Python adapters, server validation, and 50-move claimable draw",
+      "status": "REMEDIATED_IN_WAVE3_P3"
+    },
+    {
+      "conversation_id": "edd05f2a-359c-428d-a6be-bf9276812156",
+      "role": "R01-R10 M01-M04 L01-L04 Release Blocker Auditor",
+      "scope": "Research/math/learning DAG blocker mapping",
+      "status": "RECORDED_IN_R_C_RELEASE_BLOCKER_MAP"
+    },
+    {
+      "conversation_id": "b6b13d16-8ae6-43eb-98b6-8492d0ce0c2f",
+      "role": "C01-C10 D01-D03 G01-G03 V01 Release Blocker Auditor",
+      "scope": "Engineering/deadline/arena/compatibility blocker mapping",
+      "status": "RECORDED_IN_R_C_RELEASE_BLOCKER_MAP"
+    },
+    {
+      "conversation_id": "4bc53a0b-f23c-43ae-922f-ea4cddc68d94",
+      "role": "Wave 6 Independent Adversarial Diff & Pre-Submission Reviewer",
+      "round_1": {
+        "diff_range": "d969015d1d67cbbc1f9a32dfb865aca64e98c7c4..5751ed4153ae39db5a7c404ed07a1812d8085ff5",
+        "verdict": "REJECT / NOT READY",
+        "code_math_test_packaging_counts": {"P0": 3, "P1": 11, "P2": 6}
+      },
+      "remediation_commits": [
+        "7dc384e43269db0f0a2838027717e490aec36db3",
+        "eecd241c307df9b76ade766bd87ff2b00b6d06a1"
+      ],
+      "round_2_delta": {
+        "diff_range": "5751ed4153ae39db5a7c404ed07a1812d8085ff5..eecd241c307df9b76ade766bd87ff2b00b6d06a1",
+        "code_math_test_packaging_counts": {"P0": 0, "P1": 0, "P2": 7},
+        "rc_code_math_packaging_verdict": "PASS WITH MINOR REVISIONS",
+        "public_release_verdict": "HOLD",
+        "resolved_in_closeout_commit": [
+          "P2 #1: p4_gate_subsuites.py & V13_GATE_SUBSUITES.json scope_caveat corrected from stale 7,814/0>8ms to exact 8,487 RC moves, gt8=1 (go9_cn 8.91ms), gt12=0, gt100=0.",
+          "P2 #3: GATE_REPORT_V13.json marks G_PROD_06.primary_gpu_suites_macro_score_min NOT_REEXECUTED_ON_V13_RC (diagnostic 288-game macro 0.5382 recorded separately)."
+        ],
+        "residual_minor_p2_count": 5,
+        "residual_minor_p2_items": [
+          "p2_equal_compute_eval.py:122 retains unkeyed {ji:04d}.gz game cache; a10_cycle.py:536,815 rollback keeps rejected rounds in replay pool and advances cosine LR step.",
+          "LICENSE_AUDIT_V13.json truncates matplotlib/scipy license strings to 160 chars; uninstalled optional extras (onnx/onnxruntime/onnxruntime-gpu/optuna) show unknown.",
+          "quartz/uci.py stop during non-infinite search does not preempt active max_workers=1 thread before next go.",
+          "quartz/multiparty_elo.py mixed 2-pair + 1-pair edges yield partial sandwich SE with 0.0 variance contribution on the 1-pair edge.",
+          "Untouched minor items: v13_uci.sh hardcoded env path, p3_uci_soak.py KQkq input/comment mismatch, evaluation.py --help fallthrough, P2_A10_ENGINE01_MIGRATION.json pending_p3_freeze_or_bound_by_cycle, a10_migrate orders vs a10_cycle orders_sha, SF1000_AUDIT point-anchor shift without anchor_se=49.36 (conclusion invariant)."
+        ]
+      }
+    }
+  ],
+  "post_remediation_code_math_test_packaging": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 5
+  },
+  "rc_code_math_packaging_verdict": "PASS WITH MINOR REVISIONS",
+  "public_release_verdict": "HOLD",
+  "external_release_blockers": [
+    "Sealed SF1000 evaluation on A10_G3 scored 2W/0D/190L (score=0.0104, sf_elo=458.83, sf_1000=false).",
+    "External workstation CPU processes violate <=5% idle-host precondition for G01 B=1800 4-stratum confirmation at k>=17 (~10.93h).",
+    "Legacy PRODUCTION_GATES_SPEC.json invariant no_src_games_edits is FAIL vs aa2e1332 due to audited A7-P3 rule fixes (requires explicit operator sign-off).",
+    "Powered L03 rerun (go9_cn max_plies=360, k=11) and 9 powered G_PROD_06 clauses not yet re-executed on frozen RC; Gomoku7 G03 currently compares vs fixed anchor (archived P2 EXIT1 vs A1_legacy_base cited separately)."
+  ],
+  "human_elo": null
+}

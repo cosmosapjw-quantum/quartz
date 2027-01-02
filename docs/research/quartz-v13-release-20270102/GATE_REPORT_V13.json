@@ -1,12 +1,13 @@
 {
   "clean_release_binary_sha256": "ce98d69411faa58caceaca31e88445a7171ac48c598fe690f82bab4af0eb3421",
   "commit": "7dc384e43269db0f0a2838027717e490aec36db3",
+  "package_bundle_commit": "7dc384e43269db0f0a2838027717e490aec36db3",
   "github_release_published": false,
   "human_elo": null,
   "legacy_clause_counts": {
     "failed": 0,
-    "not_reexecuted_on_v13_rc": 8,
-    "passed": 43,
+    "not_reexecuted_on_v13_rc": 9,
+    "passed": 42,
     "total": 51
   },
   "legacy_clauses": {
@@ -215,9 +216,10 @@
       "threshold": 0.45
     },
     "G_PROD_06.primary_gpu_suites_macro_score_min": {
-      "measured": 0.5381944444444444,
+      "diagnostic_288game_v13_vs_v12_macro_score": 0.5381944444444444,
+      "measured": null,
       "op": ">=",
-      "status": "PASS",
+      "status": "NOT_REEXECUTED_ON_V13_RC",
       "threshold": 0.5
     },
     "G_PROD_06.primary_gpu_suites_per_lane_failures": {
@@ -351,13 +353,13 @@
   "main_merged": false,
   "note_g_prod_02": "Top-level G_PROD_02 scalars from tools.quartz174.parity are replicate medians (0.0); othello6 replicate mean is 0.003125 (vs fixed 0.015625).",
   "note_g_prod_04": "G_PROD_04 latency sub-suite measures budget_scope='search' from root (n=16/lane); V13_VS_V12_BENCHMARK.json covers request-scope P8 across 288 games (0 > 12ms).",
-  "note_g_prod_06": "8 G_PROD_06 clauses require powered G01/G02/L04 RC confirmation runs (not substituted with the 288-game diagnostic v1.3-vs-v1.2 benchmark).",
+  "note_g_prod_06": "9 G_PROD_06 clauses require powered G01/G02/L04 RC confirmation runs (not substituted with the 288-game diagnostic v1.3-vs-v1.2 benchmark, macro=0.5382).",
   "public_release_approved": false,
   "release_blockers": [
     "V13_P2_TEACHER_FREE_AND_SF1000: sealed A10_G3 scored 2W/0D/190L (0.0104, sf_elo=458.83, sf_1000=false).",
     "V13_G01_JOINT_P8_IDLE_HOST: external host CPU load blocks <=5% idle confirmation at k>=17 (~10.93h).",
     "legacy no_src_games_edits: FAIL vs frozen aa2e1332 due to audited A7-P3 rule bugfixes (requires explicit operator sign-off).",
-    "V13_L03_POWERED_RERUN & 8 G_PROD_06 powered clauses not yet re-executed on frozen RC."
+    "V13_L03_POWERED_RERUN & 9 G_PROD_06 powered clauses not yet re-executed on frozen RC."
   ],
   "research_binary_sha256": "1f3229dbcfa1080f984b1373f4266e87bd6eaa284f64417b3668e13a03c37ef0",
   "schema": "quartz-v13-gate-report-v1",
@@ -365,9 +367,19 @@
   "v130_tagged": false,
   "v13_gates": {
     "V13_C09_INDEPENDENT_ADVERSARIAL_REVIEW": {
-      "initial_verdict": "REJECT / NOT READY (3 P0, 11 P1)",
+      "initial_findings": {
+        "P0": 3,
+        "P1": 11
+      },
+      "post_remediation_code_math_test_packaging": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 5
+      },
+      "public_release_verdict": "HOLD",
       "remediation_commit": "7dc384e43269db0f0a2838027717e490aec36db3",
-      "status": "PENDING_DELTA_REAUDIT"
+      "reviewer_subagent_id": "4bc53a0b-f23c-43ae-922f-ea4cddc68d94",
+      "status": "PASS_WITH_MINOR_REVISIONS"
     },
     "V13_G01_JOINT_P8_IDLE_HOST": {
       "reason": "External workstation CPU processes violate <=5% idle-host precondition for B=1800 4-stratum confirmation at k>=17.",
