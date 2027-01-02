@@ -16,9 +16,12 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack, redirect_stdout
 from dataclasses import dataclass
+import json
 import os
 from pathlib import Path
 import re
+import select
+import subprocess
 import sys
 from threading import RLock, Timer
 from time import monotonic_ns
@@ -121,14 +124,62 @@ class _Turn:
     timer: Timer | None = None
 
 
+class _LocalJsonServer:
+    """Minimal self-contained JSON-line client for ``mcts_demo --server``."""
+
+    def __init__(self, binary_path: Path, *, env: dict[str, str] | None = None):
+        merged = dict(os.environ)
+        if env:
+            merged.update(env)
+        self.proc = subprocess.Popen(
+            [str(binary_path), "--server"],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            text=True,
+            bufsize=1,
+            env=merged,
+        )
+
+    def send(self, req: dict[str, Any], *, timeout_ms: float = 5000.0) -> dict[str, Any]:
+        if self.proc.stdin is None or self.proc.stdout is None:
+            raise RuntimeError("server pipes closed")
+        self.proc.stdin.write(json.dumps(req) + "\n")
+        self.proc.stdin.flush()
+        ready, _, _ = select.select([self.proc.stdout], [], [], max(0.1, timeout_ms / 1000.0))
+        if not ready:
+            raise RuntimeError(f"server timed out after {timeout_ms}ms")
+        line = self.proc.stdout.readline()
+        if not line:
+            raise RuntimeError("server closed unexpectedly (EOF)")
+        return {"response": json.loads(line)}
+
+    def close(self) -> None:
+        if self.proc.poll() is not None:
+            return
+        try:
+            if self.proc.stdin is not None:
+                self.proc.stdin.write('{"cmd":"quit"}\n')
+                self.proc.stdin.flush()
+        except OSError:
+            pass
+        try:
+            self.proc.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            self.proc.terminate()
+            try:
+                self.proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                self.proc.kill()
+                self.proc.wait(timeout=5)
+
+
 class CpuFallbackBackend:
     """Deterministic zero-CUDA fallback using the native Rust MCTS server on CPU."""
 
     def __init__(self, stack: ExitStack, binary_path: Path):
-        from tools.v13.dev_replay import PersistentServerV13
-
         self.binary_path = binary_path
-        self.srv = PersistentServerV13(
+        self.srv = _LocalJsonServer(
             binary_path,
             env={"QUARTZ173_PROD": "1", "Q170_CACHE_FAST": "1", "RAYON_NUM_THREADS": "1"},
         )
@@ -173,7 +224,13 @@ class GpuNativeBackend:
 
     def __init__(self, stack: ExitStack, binary_path: Path, weights_path: Path, weights_sha: str):
         os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
-        from tools.v13 import a6_play as play, a6_uci as base, a7_uci as uci7
+        try:
+            from tools.v13 import a6_play as play, a6_uci as base, a7_uci as uci7
+        except ModuleNotFoundError as exc:
+            raise RuntimeError(
+                "GPU UCI backend requires QUARTZ worker tree (tools.v13) on PYTHONPATH; "
+                "use --allow-cpu-fallback for standalone wheel play"
+            ) from exc
         from unittest.mock import patch
 
         self._base = base

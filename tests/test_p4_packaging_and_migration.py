@@ -74,3 +74,37 @@ def test_go9_selfplay_max_plies_allows_natural_double_pass():
     for lane in ("go9_cn", "go9_jp", "go9_kr"):
         if lane in SELFPLAY_MAX_PLIES:
             assert SELFPLAY_MAX_PLIES[lane] >= 360
+
+
+def test_uci_cpu_fallback_standalone_without_tools(monkeypatch, tmp_path: Path):
+    from contextlib import ExitStack
+    from quartz import uci
+
+    monkeypatch.setitem(sys.modules, "tools", None)
+    monkeypatch.setitem(sys.modules, "tools.v13", None)
+    pyproject = (Path(__file__).resolve().parents[1] / "pyproject.toml").read_text(encoding="utf-8")
+    assert '"chess>=1.10,<2"' in pyproject
+
+    fake = tmp_path / "fake_server.py"
+    fake.write_text(
+        "import json, sys\n"
+        "for line in sys.stdin:\n"
+        "    req = json.loads(line)\n"
+        "    if req.get('cmd') == 'quit': break\n"
+        "    print(json.dumps({'move_str': 'e2e4', 'blocks': 1, 'sims_total': 8}), flush=True)\n",
+        encoding="utf-8",
+    )
+    wrapper = tmp_path / "fake_mcts.sh"
+    wrapper.write_text(f"#!/bin/sh\nexec '{sys.executable}' '{fake}' \"$@\"\n", encoding="utf-8")
+    wrapper.chmod(0o755)
+
+    with ExitStack() as stack:
+        backend = uci.CpuFallbackBackend(stack, wrapper)
+        board = uci.parse_position(["startpos"])
+        mv, info = backend.search(board, "virtual")
+        assert mv == "e2e4"
+        assert "CPU_FALLBACK" in info
+
+    with ExitStack() as stack:
+        with pytest.raises(RuntimeError, match="tools.v13"):
+            uci.GpuNativeBackend(stack, wrapper, tmp_path / "none.pt", "0" * 64)
