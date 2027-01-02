@@ -38,12 +38,14 @@ def verify():
         == [dict(n, status=NODES[n["id"]]) for n in parent["followup"]],
         "authority",
     )
+    from .a8_sources import historical_a7
+
     for name, pin in manifest["binding"].items():
         path = ROOT / name
         require(
             path.resolve() == path
             and path.is_relative_to(ROOT)
-            and digest(path) == pin,
+            and historical_a7(path) == pin,
             "drift " + name,
         )
     totals = []

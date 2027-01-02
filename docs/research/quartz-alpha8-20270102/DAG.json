@@ -1,0 +1,72 @@
+{
+  "base_a7_dag": "b17103d369601771d9e0e3ec6752e673661097ed4659288b02d042cd1826dd4c",
+  "binding": {
+    "docs/research/quartz-alpha8-20270102/A8_CYCLE.json": "44b425bee6cb5fa53c9200ade182eebc08bf98549140a33990062b2042b4c431",
+    "docs/research/quartz-alpha8-20270102/EQUAL_COST_DUEL.json": "3dde27ec96edb5b7409d2cc0565924465633d67a5011bb6b6fa7f6f90377ea31",
+    "docs/research/quartz-alpha8-20270102/EQUAL_COST_DUEL.pgn": "4d88e50e7e4add15f04fd1322c2e5377d8e1ff1da6344d32efe31c7c7cf9f930",
+    "docs/research/quartz-alpha8-20270102/REPORT_KO.md": "ba15a84702c37a7660f9c656cd93df3a67acda1681a39586c79103c510199945",
+    "docs/research/quartz-alpha8-20270102/SF1000.pgn": "af657a0a04a727a9caf1c3a81bf223f9d2e7385a31a8bf00945e75182400a624",
+    "docs/research/quartz-alpha8-20270102/SF1000_AUDIT.json": "262974dd09c75cd873bdf5ea08ba1025c3494f9827ffff4667670a478182e3cf",
+    "docs/research/quartz-alpha8-20270102/SF1000_CAMPAIGN.json": "f2c44a573d3e579435cec7c2e9b4e5e3c4ea9a4d857d2a2cf9e2f613a7eb8d86",
+    "docs/research/quartz-alpha8-20270102/SF1000_WITNESS.json": "557435b7894309d915bb034bab2f86d0dac3abbb30cf65d5d5e44bcbc9358e32",
+    "docs/research/quartz-alpha8-20270102/SF_LADDER.json": "0c7eb7a9fb794f4d86b3939af8b286532b07cce0548c9ed98b7d2e65e17214a1",
+    "docs/research/quartz-alpha8-20270102/VALUE_SEPARATION.json": "b715c7a69fa6d8a75245f484cfcfca1756631db53b211f00ff85b8ad5d30772b",
+    "docs/research/quartz-alpha8-20270102/sources/quartz/evaluation.py.before": "d86286a02804ebecbcee0a8e4b048afa05a3b5629e4b0f37ac06d97b6d9e8126",
+    "docs/research/quartz-alpha8-20270102/sources/src/games/chess.rs.before": "40591b9f2e2ebee9a76198d3e81d83607cdb327f9ce1793faef271e452281604",
+    "docs/research/quartz-alpha8-20270102/sources/src/mcts_server.rs.before": "e1065858f5697446d53f46b7b65fcfd15dbdb49d4c1a243702e95f89e945be41",
+    "docs/research/quartz-alpha8-20270102/sources/tools/v13/a7_review.py.before": "a765e819c4e6a8b60c1b2d479281b80c7a3d7ef2d94e9e4ecf818760228da48d",
+    "docs/research/quartz-alpha8-20270102/sources/tools/v13/a7_sources.py.before": "748d7c6c2aaea4526879895df9acb6d7799b3ae4d00668096ebee8c9fe741e2c",
+    "quartz/chess_stockfish.py": "b6e63621db8509c114bc53973cfc74d141d1ba8d1320c4eb0a3aa536d85e528a",
+    "tests/test_v13_a8_dag.py": "73f15ae66009c246bd085ca50186f2650b604233af6eefab783829a3fe96f86e",
+    "tests/test_v13_a8_stockfish.py": "02fa7b0c13ea1d43bcc7d69b276d2fe2b29137e5097bfcae7d39ff6c55dad398",
+    "tests/test_v13_a8_tactical.py": "e443643839b5cc343cb10f36d926a254489c778639ef0eccf8940e75efe36a0a",
+    "tools/v13/a8.sh": "241aee9ea6eb6654a75fe86e82bfcd7b915d49de63db1833da743fcf95a2be00",
+    "tools/v13/a8_cycle.py": "b3bd3a21cee0fe6ecd25216ed235ac1ddb39b8d5e2603fa8c9fd93e46d97e753",
+    "tools/v13/a8_cycle.sh": "97d70edd31c1452a48afa3b168310dcc6ec4984ebb43e085c123b873d2a60925",
+    "tools/v13/a8_review.py": "ffe90237e4ac25fb788eae0831f5c609acab51c0b0f6a19f844cb797b86ee8ed",
+    "tools/v13/a8_sf_eval.py": "9a0f3a7337cc5a6bc3374d71754094dbf0bc01b6515dfd7672b6395a960de0ac",
+    "tools/v13/a8_sources.py": "e15846924cada717836f6d2a874acc146913d132d6880d7693e76ad3d0c557e2",
+    "tools/v13/a8_study.py": "f882e56191f427d2e2b463c4d24841b1480bde197b84b4e0801718526cf57917",
+    "tools/v13/a8_uci.py": "b2994a3f825f7b474ebe8948b06626e17a197cc384577869d8be9d67581b2c79",
+    "tools/v13/a8_uci.sh": "f625eb348664147756c3886b0cafdccc3128af58add35e4f16a913ca96b60d04"
+  },
+  "nodes": [
+    {
+      "id": "A8SF1000",
+      "parents": [
+        "A7HUMAN"
+      ],
+      "status": "live_verified_below_target",
+      "task": "Stockfish UCI_Elo=1320 anchored logistic Elo 1000 sequential evaluator & permit gate"
+    },
+    {
+      "id": "A8VALUE",
+      "parents": [
+        "A7VALUE"
+      ],
+      "status": "facts_384_exact_natural_mse_0.098",
+      "task": "Separate exact 1-ply mate / 2-ply forced-loss / FIDE claimable draw facts from natural neural value MSE"
+    },
+    {
+      "id": "A8CYCLE",
+      "parents": [
+        "A7REVIEW",
+        "A8SF1000",
+        "A8VALUE"
+      ],
+      "status": "supervised_only",
+      "task": "Supervised pure-natural generations E1/E2 gated by Stockfish-1000 receipt"
+    },
+    {
+      "id": "A8DUEL",
+      "parents": [
+        "A7MIX",
+        "A8CYCLE"
+      ],
+      "status": "diagnostic_e2_788_elo_hold",
+      "task": "Equal-cost & repetition duel E2/a8 vs F2/a7 plus multi-rung Stockfish BT-MLE ladder"
+    }
+  ],
+  "promotion": false,
+  "release": "HOLD"
+}

@@ -40,7 +40,9 @@ def successor(name, sha):
     if name in PAIRS:
         old, new = PAIRS[name]
         require(old == sha, "wrong predecessor")
-        return new
+        from .a8_sources import live_successor
+
+        return live_successor(name, new)
     return sha
 
 
@@ -49,10 +51,13 @@ def historical(path):
     if name not in PAIRS:
         return digest(path)
     old, new = PAIRS[name]
+    from .a8_sources import live_successor
+
+    expected_live = live_successor(name, new)
     archived = (
         ROOT / "docs/research/quartz-alpha7-20270101/sources" / (name + ".before")
     )
-    for obj, sha in [(archived, old), (path, new)]:
+    for obj, sha in [(archived, old), (path, expected_live)]:
         require(
             obj.resolve() == obj and obj.is_file() and digest(obj) == sha,
             "historical or current source mismatch: " + name,

@@ -600,6 +600,10 @@ pub struct Chess {
     /// Past occupancy snapshots for AlphaZero-style history encoding.
     /// Fixed ring keeps search hot path allocation-free.
     board_history: ChessBoardHistory,
+    /// When set, descendant states strictly deeper than this history length
+    /// treat FIDE 9.2/9.3 claimable draws (3-fold or 50-move) as terminal 0.0.
+    /// Remains `None` by default so legacy root/rule semantics are unchanged.
+    pub(crate) search_claim_root_ply: Option<u16>,
 }
 
 #[inline]
@@ -779,6 +783,7 @@ impl Chess {
             ],
             is_960: true,
             board_history: ChessBoardHistory::default(),
+            search_claim_root_ply: None,
         };
 
         // Place white back rank
@@ -828,6 +833,7 @@ impl Chess {
             rook_files: [7, 0, 7, 0], // default: h1, a1, h8, a8
             is_960: false,
             board_history: ChessBoardHistory::default(),
+            search_claim_root_ply: None,
         };
 
         // Piece placement
@@ -1855,6 +1861,67 @@ impl Chess {
         false
     }
 
+    /// Enable exact 0.0 draw evaluation at descendant 3-fold / 50-move nodes
+    /// while keeping the root state itself non-terminal so search still emits a move.
+    pub fn enable_descendant_claim_draws(&mut self) {
+        let len = self.history.len().min(u16::MAX as usize) as u16;
+        self.search_claim_root_ply = Some(len);
+    }
+
+    /// True iff FIDE 9.2/9.3 draw claim is currently available on this board
+    /// (excluding positions that are already automatic terminal states).
+    pub fn is_claimable_draw_now(&self) -> bool {
+        if self.is_dead_position() || !self.has_any_legal_move() {
+            return false;
+        }
+        if self.is_fivefold() || self.is_seventy_five_move() {
+            return false;
+        }
+        self.repetition_count() >= 3 || self.half >= 100
+    }
+
+    /// Exact search-certified witness for universal forced mate loss in 2 plies:
+    /// no own immediate mate exists, and every legal defense admits an opponent
+    /// immediate checkmate reply. Uses a single killer witness cache to abort fast.
+    pub fn forced_loss_in_two_witness(&self) -> Option<Vec<(String, String)>> {
+        if self.is_terminal() {
+            return None;
+        }
+        let legal = self.generate_legal_moves();
+        if legal.is_empty() {
+            return None;
+        }
+        if legal.iter().any(|&m| self.is_winning_move(m)) {
+            return None;
+        }
+        let mut killer: Option<ChessMove> = None;
+        let mut out = Vec::with_capacity(legal.len());
+        for mv in legal {
+            let child = self.apply_move_unchecked(mv);
+            if child.terminal_status() != TerminalStatus::Ongoing {
+                return None;
+            }
+            let mut found = None;
+            if let Some(k) = killer {
+                if child.fast_legal_membership(k) == Some(true) && child.is_winning_move(k) {
+                    found = Some(k);
+                }
+            }
+            if found.is_none() {
+                for reply in child.generate_legal_moves() {
+                    if child.is_winning_move(reply) {
+                        found = Some(reply);
+                        killer = Some(reply);
+                        break;
+                    }
+                }
+            }
+            let r = found?;
+            out.push((self.state151_wire_move(mv), child.state151_wire_move(r)));
+        }
+        Some(out)
+    }
+
     fn terminal_status(&self) -> TerminalStatus {
         if self.is_dead_position() {
             return TerminalStatus::Draw;
@@ -1867,6 +1934,13 @@ impl Chess {
         }
         if self.is_fivefold() || self.is_seventy_five_move() {
             return TerminalStatus::Draw;
+        }
+        if let Some(root_len) = self.search_claim_root_ply {
+            if self.history.len() > usize::from(root_len)
+                && (self.repetition_count() >= 3 || self.half >= 100)
+            {
+                return TerminalStatus::Draw;
+            }
         }
         TerminalStatus::Ongoing
     }
@@ -3242,6 +3316,41 @@ mod tests {
         assert!(rep.is_threefold_claimable() && !rep.is_terminal());
         let mate = Chess::from_fen("7k/6Q1/5K2/8/8/8/8/8 b - - 100 51").unwrap();
         assert!(mate.is_terminal() && !mate.is_fifty_move_claimable());
+    }
+
+    #[test]
+    fn a8_descendant_claim_draws_keep_root_live_and_value_children_draw() {
+        let mut rep = Chess::standard();
+        for u in ["g1f3", "g8f6", "f3g1", "f6g8", "g1f3", "g8f6", "f3g1"] {
+            rep = play(&rep, u);
+        }
+        assert!(rep.is_threefold_claimable() && !rep.is_terminal());
+        rep.enable_descendant_claim_draws();
+        assert!(!rep.is_terminal());
+        let child = play(&rep, "f6g8");
+        assert!(child.is_terminal() && child.outcome() == 0.0);
+        assert!(child.is_claimable_draw_now());
+        // Checkmates at halfmove 100 remain checkmate, never overwritten by 50-move draw.
+        let mut mate = Chess::from_fen("7k/5Q2/5K2/8/8/8/8/8 w - - 99 50").unwrap();
+        mate.enable_descendant_claim_draws();
+        let mate_child = play(&mate, "f7g7");
+        assert!(mate_child.is_terminal() && mate_child.outcome() != 0.0);
+    }
+
+    #[test]
+    fn a8_forced_loss_in_two_witness_detects_mate_and_rejects_escape() {
+        // In check with sole escape Kg8 allowing Qg7#.
+        let in_check_loss = Chess::from_fen("7k/8/5Q1K/8/8/8/8/8 b - - 0 1").unwrap();
+        let wc = in_check_loss.forced_loss_in_two_witness().expect("Kg8 loses to Qg7#");
+        assert_eq!(wc, vec![("h8g8".to_string(), "f6g7".to_string())]);
+        // Position with safe moves returns None.
+        let f2 = play(&play(&Chess::standard(), "f2f3"), "e7e5");
+        assert!(f2.forced_loss_in_two_witness().is_none());
+        // Non-check zugzwang forced loss: h8h7 / a7a6 / a7a5 all lose to Qg7#.
+        let real_loss2 = Chess::from_fen("7k/p7/5K2/8/8/8/6Q1/8 b - - 0 1").unwrap();
+        let w = real_loss2.forced_loss_in_two_witness().expect("all 3 defenses lose to Qg7#");
+        assert_eq!(w.len(), 3);
+        assert!(w.iter().all(|(d, r)| matches!(d.as_str(), "h8h7" | "a7a6" | "a7a5") && r == "g2g7"));
     }
 
     #[test]

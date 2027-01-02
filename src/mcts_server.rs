@@ -3901,12 +3901,41 @@ fn handle_move_request_origin174(
             if let Err((c, m)) = check_player_matches_state110(obj, game, state.current_player() as i64) {
                 return server_err_json(c, &m);
             }
+            let claim_draw_policy = match obj.get("claim_draw_policy") {
+                None => false,
+                Some(serde_json::Value::Bool(b)) => *b,
+                Some(_) => {
+                    return server_err_json(
+                        "invalid_field_type",
+                        "'claim_draw_policy' must be a boolean",
+                    );
+                }
+            };
+            let certify_tactical_facts = match obj.get("certify_tactical_facts") {
+                None => false,
+                Some(serde_json::Value::Bool(b)) => *b,
+                Some(_) => {
+                    return server_err_json(
+                        "invalid_field_type",
+                        "'certify_tactical_facts' must be a boolean",
+                    );
+                }
+            };
+            let root_snapshot = (claim_draw_policy || certify_tactical_facts).then(|| state.clone());
+            if claim_draw_policy {
+                state.enable_descendant_claim_draws();
+            }
             let wire = (default_960 || obj.contains_key("fen") || obj.contains_key("chess960_index"))
                 .then(|| state.clone());
-            dispatch_lane_move174(
+            let raw_resp = dispatch_lane_move174(
                 runtime, "chess", state, chess_quartz(), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns,
                 |best| (best.0 as u64, wire.as_ref().map_or_else(|| best.to_uci(), |s| s.state151_wire_move(best))),
-            )
+            );
+            if let Some(root) = root_snapshot {
+                annotate_chess_tactical_fact(&root, raw_resp, claim_draw_policy, certify_tactical_facts)
+            } else {
+                raw_resp
+            }
         }
         _ if parse_go_game(game).is_some() => {
             let (size, default_ruleset) = parse_go_game(game).unwrap();
@@ -9383,6 +9412,66 @@ fn handle_selfplay_nn_run(line: &str) -> String {
     }
 }
 
+fn annotate_chess_tactical_fact(
+    root: &Chess,
+    raw_resp: String,
+    claim_draw_policy: bool,
+    certify_tactical_facts: bool,
+) -> String {
+    let Ok(mut val) = serde_json::from_str::<serde_json::Value>(&raw_resp) else {
+        return raw_resp;
+    };
+    let Some(obj) = val.as_object_mut() else {
+        return raw_resp;
+    };
+    if obj.contains_key("error") {
+        return raw_resp;
+    }
+    let chosen_idx = obj
+        .get("chosen_idx")
+        .or_else(|| obj.get("move"))
+        .and_then(|v| v.as_u64())
+        .map(|v| v as usize);
+    let chosen_mv = chosen_idx.and_then(|idx| root.idx_to_move(idx));
+    let root_claimable = root.is_claimable_draw_now();
+    let mut kind: Option<&'static str> = None;
+    let mut exact_value: Option<f64> = None;
+    let mut claim_draw = false;
+    let mut forced_defenses: Option<usize> = None;
+    if let Some(mv) = chosen_mv {
+        let after = root.apply_move(mv);
+        if root.is_winning_move(mv) {
+            kind = Some("mate_in_1");
+            exact_value = Some(1.0);
+        } else if certify_tactical_facts {
+            if let Some(witness) = root.forced_loss_in_two_witness() {
+                kind = Some("forced_loss_in_2");
+                exact_value = Some(-1.0);
+                forced_defenses = Some(witness.len());
+            }
+        }
+        if kind.is_none() && (root_claimable || after.is_claimable_draw_now()) {
+            let rv = obj.get("root_value").and_then(|v| v.as_f64());
+            let should_claim = claim_draw_policy && rv.map_or(false, |v| v < -0.05);
+            kind = Some("claimable_draw");
+            claim_draw = should_claim;
+            if should_claim {
+                exact_value = Some(0.0);
+            }
+        }
+    }
+    obj.insert(
+        "tactical_fact".to_string(),
+        serde_json::json!({
+            "kind": kind,
+            "exact_value": exact_value,
+            "claim_draw": claim_draw,
+            "forced_defenses": forced_defenses,
+        }),
+    );
+    serde_json::to_string(&val).unwrap_or(raw_resp)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -9849,6 +9938,47 @@ mod tests {
         // FEN plus repetition hashes. Distinct encoder inputs need distinct keys.
         assert_ne!(parsed.encode_planes(), state.encode_planes());
         assert_ne!(parsed.tt_hash(), state.tt_hash());
+    }
+
+    #[test]
+    fn a8_annotate_tactical_fact_separates_mate_loss_and_claim_draw() {
+        let mate_root = Chess::from_fen("k7/2Q5/1K6/8/8/8/8/8 w - - 0 1").unwrap();
+        let q_b7 = find_chess_move_by_uci(&mate_root, "c7b7").unwrap();
+        let resp = serde_json::json!({"chosen_idx": mate_root.move_to_idx(q_b7), "root_value": 0.2}).to_string();
+        let out: serde_json::Value =
+            serde_json::from_str(&annotate_chess_tactical_fact(&mate_root, resp, true, true)).unwrap();
+        assert_eq!(out["tactical_fact"]["kind"], "mate_in_1");
+        assert_eq!(out["tactical_fact"]["exact_value"], 1.0);
+        assert_eq!(out["tactical_fact"]["claim_draw"], false);
+
+        let loss_root = Chess::from_fen("7k/p7/5K2/8/8/8/6Q1/8 b - - 0 1").unwrap();
+        let a6 = find_chess_move_by_uci(&loss_root, "a7a6").unwrap();
+        let lresp = serde_json::json!({"chosen_idx": loss_root.move_to_idx(a6), "root_value": 0.1}).to_string();
+        let lout: serde_json::Value =
+            serde_json::from_str(&annotate_chess_tactical_fact(&loss_root, lresp, true, true)).unwrap();
+        assert_eq!(lout["tactical_fact"]["kind"], "forced_loss_in_2");
+        assert_eq!(lout["tactical_fact"]["exact_value"], -1.0);
+        assert_eq!(lout["tactical_fact"]["forced_defenses"], 3);
+
+        let mut rep = Chess::standard();
+        for u in ["g1f3", "g8f6", "f3g1", "f6g8", "g1f3", "g8f6", "f3g1"] {
+            let mv = find_chess_move_by_uci(&rep, u).unwrap();
+            rep = rep.apply_move(mv);
+        }
+        let f6g8 = find_chess_move_by_uci(&rep, "f6g8").unwrap();
+        let lose_draw = serde_json::json!({"chosen_idx": rep.move_to_idx(f6g8), "root_value": -0.3}).to_string();
+        let d_yes: serde_json::Value =
+            serde_json::from_str(&annotate_chess_tactical_fact(&rep, lose_draw, true, true)).unwrap();
+        assert_eq!(d_yes["tactical_fact"]["kind"], "claimable_draw");
+        assert_eq!(d_yes["tactical_fact"]["claim_draw"], true);
+        assert_eq!(d_yes["tactical_fact"]["exact_value"], 0.0);
+
+        let win_draw = serde_json::json!({"chosen_idx": rep.move_to_idx(f6g8), "root_value": 0.4}).to_string();
+        let d_no: serde_json::Value =
+            serde_json::from_str(&annotate_chess_tactical_fact(&rep, win_draw, true, true)).unwrap();
+        assert_eq!(d_no["tactical_fact"]["kind"], "claimable_draw");
+        assert_eq!(d_no["tactical_fact"]["claim_draw"], false);
+        assert!(d_no["tactical_fact"]["exact_value"].is_null());
     }
 
     #[test]

@@ -1,0 +1,185 @@
+{
+  "a7_engine": "3383acfaf486072a3d9253414b2a6841c87ef61ca58a9b7c1a415ce918b49946",
+  "engine": "4fd993674ce5b6f05184a67632b2d00cdea9def180bccadd02f3619c477f5099",
+  "fit": {
+    "diagnostic_only": true,
+    "diagnostics": {
+      "anchor_free": true,
+      "chunk_invariant": true,
+      "component_count": 1,
+      "direct_confirmation": false,
+      "edge_count": 12,
+      "edge_prior": 0.5,
+      "fixed_elo_scale": 400.0,
+      "max_edge_prob_residual": 0.048935,
+      "max_triad_elo_curl": 169.766,
+      "model": "bradley_terry_logistic_mle_v1",
+      "order_invariant": true,
+      "reference_connected": false,
+      "ridge_theta": 1e-06,
+      "rms_edge_prob_residual": 0.027175,
+      "triad_count": 4,
+      "uncertainty": "data_curvature_local_normal"
+    },
+    "human_elo": null,
+    "offset_b": 913.3277649910804,
+    "players": {
+      "E2": {
+        "calibrated_sf_elo": 788.5396361620412,
+        "component_id": 0,
+        "games": 48,
+        "internal_elo": -124.78812882903915,
+        "se": 87.22990421015498
+      },
+      "F2": {
+        "calibrated_sf_elo": 754.9587698565124,
+        "component_id": 0,
+        "games": 48,
+        "internal_elo": -158.3689951345679,
+        "se": 87.88932776726722
+      },
+      "G0": {
+        "calibrated_sf_elo": 763.4775029541693,
+        "component_id": 0,
+        "games": 48,
+        "internal_elo": -149.85026203691115,
+        "se": 87.71743757910593
+      },
+      "G1": {
+        "calibrated_sf_elo": 780.2378593406213,
+        "component_id": 0,
+        "games": 48,
+        "internal_elo": -133.08990565045912,
+        "se": 87.38972112249567
+      },
+      "random": {
+        "calibrated_sf_elo": 237.0249906793739,
+        "component_id": 0,
+        "games": 64,
+        "internal_elo": -676.3027743117065,
+        "se": 101.14110688061297
+      },
+      "sf_1320": {
+        "calibrated_sf_elo": 1364.4675903397188,
+        "component_id": 0,
+        "games": 32,
+        "internal_elo": 451.1398253486384,
+        "se": 90.06251119294289
+      },
+      "sf_1450": {
+        "calibrated_sf_elo": 1405.5324096602812,
+        "component_id": 0,
+        "games": 16,
+        "internal_elo": 492.20464466920095,
+        "se": 117.68186703039886
+      },
+      "sf_s0_n1": {
+        "calibrated_sf_elo": 1212.3833609359249,
+        "component_id": 0,
+        "games": 80,
+        "internal_elo": 299.05559594484447,
+        "se": 59.739939993787665
+      }
+    },
+    "residuals": {
+      "sf_1320": 44.5,
+      "sf_1450": -44.5
+    },
+    "scale": "stockfish-bt-ladder-diagnostic-v1",
+    "slope_a": 1.0
+  },
+  "matches": [
+    {
+      "D": 2,
+      "L": 8,
+      "W": 6,
+      "a": "sf_1320",
+      "b": "sf_1450"
+    },
+    {
+      "D": 1,
+      "L": 11,
+      "W": 4,
+      "a": "sf_s0_n1",
+      "b": "sf_1320"
+    },
+    {
+      "D": 2,
+      "L": 14,
+      "W": 0,
+      "a": "G0",
+      "b": "sf_s0_n1"
+    },
+    {
+      "D": 1,
+      "L": 0,
+      "W": 15,
+      "a": "G0",
+      "b": "random"
+    },
+    {
+      "D": 1,
+      "L": 15,
+      "W": 0,
+      "a": "G1",
+      "b": "sf_s0_n1"
+    },
+    {
+      "D": 0,
+      "L": 0,
+      "W": 16,
+      "a": "G1",
+      "b": "random"
+    },
+    {
+      "D": 2,
+      "L": 14,
+      "W": 0,
+      "a": "F2",
+      "b": "sf_s0_n1"
+    },
+    {
+      "D": 1,
+      "L": 0,
+      "W": 15,
+      "a": "F2",
+      "b": "random"
+    },
+    {
+      "D": 1,
+      "L": 15,
+      "W": 0,
+      "a": "E2",
+      "b": "sf_s0_n1"
+    },
+    {
+      "D": 0,
+      "L": 0,
+      "W": 16,
+      "a": "E2",
+      "b": "random"
+    },
+    {
+      "D": 12,
+      "L": 1,
+      "W": 3,
+      "a": "E2",
+      "b": "F2"
+    },
+    {
+      "D": 7,
+      "L": 4,
+      "W": 5,
+      "a": "G1",
+      "b": "G0"
+    }
+  ],
+  "modes": {
+    "E2": "a8",
+    "F2": "a7",
+    "G0": "a8",
+    "G1": "a8"
+  },
+  "n_pairs": 8,
+  "stockfish_sha256": "00628bd9c9855c1b7ff93d7f8d51b413586cdc6336fe637f9a14a61531a05aca"
+}

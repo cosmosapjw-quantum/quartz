@@ -2,6 +2,7 @@
 
 The default evaluator consumes a frozen-panel ledger. Use evaluate_panel or
 TrainingEvaluator.evaluate, or run quartz-eval FILE [--campaign]. For separate
+Stockfish-anchored evaluation use quartz-eval --stockfish --help. For separate
 offline human evidence use quartz-eval --human --help. Default evaluation
 never updates a champion or infers human ratings. The legacy live two-agent
 evaluate_checkpoint method retains its own promotion contract and BT records.
@@ -1341,8 +1342,23 @@ def evaluate_human(campaign, witness, *, candidate, spec, receipt, excluded=()):
     )
 
 
+def evaluate_stockfish(campaign, witness, *, candidate, spec, receipt, excluded=()):
+    """Target test from paired, witnessed games against pinned Stockfish UCI_Elo."""
+    from quartz.chess_stockfish import audit
+
+    return audit(
+        campaign,
+        witness,
+        candidate=candidate,
+        spec=spec,
+        receipt=receipt,
+        excluded=excluded,
+    )
+
+
 class TrainingEvaluator:
     evaluate_human = staticmethod(evaluate_human)
+    evaluate_stockfish = staticmethod(evaluate_stockfish)
     evaluate = staticmethod(evaluate_panel)
     evaluate_panel = staticmethod(evaluate_panel)
 
@@ -1726,7 +1742,14 @@ def main():
     if sys.argv[1:] == ["--self-test"]:
         return _self_test()
     if sys.argv[1:] in (["-h"], ["--help"]):
+        print("Stockfish-anchored Elo audit: quartz-eval --stockfish --help")
         print("Offline rapid cohort audit: quartz-eval --human --help")
+    if sys.argv[1:2] == ["--stockfish"]:
+        from quartz.chess_stockfish import main as sf_main
+
+        if sys.argv[2:3] == ["--stamps"]:
+            return sf_main(sys.argv[3:], custody=True)
+        return sf_main(sys.argv[2:], custody=False)
     if sys.argv[1:2] == ["--human"]:
         from quartz.chess_rapid import main as human_main
 
