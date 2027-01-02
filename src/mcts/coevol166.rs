@@ -5411,6 +5411,14 @@ impl ServerProdRuntime174 {
         }))
     }
 
+    pub(crate) fn resolve_lane_key(&self, exact: &'static str, fallback: &'static str) -> &'static str {
+        if self.gpu_by_lane.contains_key(exact) {
+            exact
+        } else {
+            fallback
+        }
+    }
+
     #[allow(clippy::too_many_arguments)]
     pub(crate) fn run_server_move<G: GameState>(
         &mut self,

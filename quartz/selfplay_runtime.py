@@ -3252,6 +3252,7 @@ def encode_chess_fen(fen):
     rank = 7
     file = 0
     white_king_file = 4
+    black_king_file = 4
     for ch in board_part:
         if ch == "/":
             rank -= 1
@@ -3265,6 +3266,8 @@ def encode_chess_fen(fen):
                 white_king_file = file
             file += 1
         elif ch in black_map:
+            if ch == "k":
+                black_king_file = file
             plane = (black_map[ch] + 6) if is_white else black_map[ch]
             enc[plane, rank, file] = 1.0
             file += 1
@@ -3290,7 +3293,7 @@ def encode_chess_fen(fen):
             enc[30 if rook_file > white_king_file else 31] = 1.0
         elif "a" <= ch <= "h":
             rook_file = ord(ch) - ord("a")
-            enc[32 if rook_file > white_king_file else 33] = 1.0
+            enc[32 if rook_file > black_king_file else 33] = 1.0
     if len(parts) >= 5:
         try:
             half = int(parts[4])

@@ -117,6 +117,7 @@ impl GoScratch {
         if next == 0 {
             self.visited.fill(0);
             self.libs.fill(0);
+            self.checked.fill(0);
             self.epoch = 1;
         } else {
             self.epoch = next;
@@ -244,6 +245,7 @@ impl<'a> Iterator for BoardRingIter<'a> {
 struct GoFeatureScratch {
     touched: Vec<usize>,
     color_plane_filled: bool,
+    last_out_ptr: usize,
 }
 
 impl Default for GoFeatureScratch {
@@ -251,6 +253,7 @@ impl Default for GoFeatureScratch {
         Self {
             touched: Vec::with_capacity(2048),
             color_plane_filled: false,
+            last_out_ptr: 0,
         }
     }
 }
@@ -730,7 +733,7 @@ impl Go {
     // ── Legal move check ──
 
     pub fn is_legal(&self, pos: usize) -> bool {
-        if self.cycle_terminal {
+        if self.cycle_terminal || self.passes >= 2 {
             return false;
         }
         if pos >= self.n2() {
@@ -1238,7 +1241,25 @@ impl Go {
                     continue;
                 }
                 cur_reg += 1;
-                let pts = if region_size[rid] >= 4 { 2 } else { 1 };
+                let mut r_min = self.size;
+                let mut r_max = 0usize;
+                let mut c_min = self.size;
+                let mut c_max = 0usize;
+                for cell in 0..n2 {
+                    if region_ids[cell] != rid {
+                        continue;
+                    }
+                    let rr = cell / self.size;
+                    let cc = cell % self.size;
+                    if rr < r_min { r_min = rr; }
+                    if rr > r_max { r_max = rr; }
+                    if cc < c_min { c_min = cc; }
+                    if cc > c_max { c_max = cc; }
+                }
+                let is_2x2_nakade = region_size[rid] == 4
+                    && (r_max - r_min == 1)
+                    && (c_max - c_min == 1);
+                let pts = if region_size[rid] >= 4 && !is_2x2_nakade { 2 } else { 1 };
                 for cell in 0..n2 {
                     if region_ids[cell] != rid {
                         continue;
@@ -1329,6 +1350,10 @@ impl Go {
                         let mut etop = 0usize;
                         let mut e_sz = 0usize;
                         let mut touches_opp = false;
+                        let mut r_min = self.size;
+                        let mut r_max = 0usize;
+                        let mut c_min = self.size;
+                        let mut c_max = 0usize;
                         stack[etop] = cell;
                         etop += 1;
                         e_vis[cell] = true;
@@ -1336,6 +1361,12 @@ impl Go {
                             etop -= 1;
                             let ec = stack[etop];
                             e_sz += 1;
+                            let rr = ec / self.size;
+                            let cc = ec % self.size;
+                            if rr < r_min { r_min = rr; }
+                            if rr > r_max { r_max = rr; }
+                            if cc < c_min { c_min = cc; }
+                            if cc > c_max { c_max = cc; }
                             for nb in self.neighbors(ec) {
                                 if board[nb] == opp {
                                     touches_opp = true;
@@ -1349,7 +1380,10 @@ impl Go {
                         if touches_opp {
                             contested_empty += e_sz;
                         } else {
-                            private_eyes += if e_sz >= 4 { 2 } else { 1 };
+                            let is_2x2_nakade = e_sz == 4
+                                && (r_max - r_min == 1)
+                                && (c_max - c_min == 1);
+                            private_eyes += if e_sz >= 4 && !is_2x2_nakade { 2 } else { 1 };
                         }
                     }
 
@@ -1704,6 +1738,10 @@ impl GameState for Go {
                 out.resize(total, 0.0);
                 scratch.touched.clear();
                 scratch.color_plane_filled = false;
+            } else if out.as_ptr() as usize != scratch.last_out_ptr {
+                out.fill(0.0);
+                scratch.touched.clear();
+                scratch.color_plane_filled = false;
             } else {
                 // Sparse reset: only zero indices we set last time
                 for &idx in &scratch.touched {
@@ -1715,6 +1753,7 @@ impl GameState for Go {
                     scratch.color_plane_filled = false;
                 }
             }
+            scratch.last_out_ptr = out.as_ptr() as usize;
 
             // t=0: current board
             for i in 0..n2 {

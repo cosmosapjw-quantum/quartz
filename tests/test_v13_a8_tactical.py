@@ -18,7 +18,10 @@ def test_a8_sources_fail_closed_on_tamper(tmp_path, monkeypatch):
     monkeypatch.setattr(s8, "ROOT", tmp_path)
     monkeypatch.setattr(s8, "SNAPSHOT", snap)
     old, new = s8.PAIRS[name]
-    assert s8.live_successor(name, old) == new
+    from tools.v13 import a9_sources as s9
+
+    expected = s9.live_successor(name, new)
+    assert s8.live_successor(name, old) == expected
     assert s8.historical_a7(live) == old
 
     live.write_bytes(live.read_bytes() + b"\n")

@@ -929,10 +929,11 @@ fn handle_chess_apply(line: &str, default_960: bool) -> String {
         None => return "{\"status\":\"error\",\"error\":\"missing move_uci\"}".into(),
     };
     let Some(mv) = find_chess_move_by_uci(&state, move_uci) else {
-        return format!(
-            "{{\"status\":\"error\",\"error\":\"illegal move: {}\"}}",
-            move_uci
-        );
+        return serde_json::json!({
+            "status": "error",
+            "error": format!("illegal move: {}", move_uci),
+        })
+        .to_string();
     };
     let next = state.apply_move(mv);
     let legal = next.legal_moves();
@@ -3332,27 +3333,22 @@ fn compute_tactical_fact174<G: GameState>(
     if root.is_winning_move(mv) {
         kind = Some("mate_in_1");
         exact_value = Some(1.0);
-    } else if certify_tactical_facts
-        && work_deadline_mono_ns.map_or(true, |dl| {
-            crate::mcts::coevol166::mono_now_ns173().saturating_add(150_000) < dl
-        })
-    {
-        if let Some(defenses) = root.certify_forced_loss_in_two_defenses() {
-            kind = Some("forced_loss_in_2");
-            exact_value = Some(-1.0);
-            forced_defenses = Some(defenses);
-        }
     }
 
+    // Check claimable draw BEFORE forced_loss_in_2 so a legal 0.0 draw claim
+    // saves the player from a forced mate-in-2 rather than reporting -1.0.
     if kind.is_none() && (root_claimable || after.is_claimable_draw_state()) {
         // Decision-theoretic claim condition (zero magic constant):
         // compare the guaranteed 0.0 draw claim against the best *visited* non-draw
-        // continuation sibling Q(s, a), falling back to the pre-search root NN eval
-        // `gpu_root_v` rather than the self-canceled 0.0 draw-leaf `top1_q`.
+        // continuation sibling Q(s, a), falling back to a bounded exact
+        // counterfactual outcome certificate and then pre-search NN root eval.
         let cont_indices: std::collections::HashSet<usize> = root
             .legal_moves()
             .into_iter()
-            .filter(|&m| !root.apply_move(m).is_claimable_draw_state())
+            .filter(|&m| {
+                let am = root.apply_move(m);
+                !am.is_claimable_draw_state() && !(am.is_terminal() && am.outcome() == 0.0)
+            })
             .map(|m| root.move_to_idx(m))
             .collect();
         let best_cont_q = out
@@ -3365,6 +3361,23 @@ fn compute_tactical_fact174<G: GameState>(
         let alt_v = if let Some(q) = best_cont_q {
             counterfactual_source = Some("best_visited_non_draw_sibling_q");
             Some(q)
+        } else if let Some(cf_val) = if certify_tactical_facts
+            && work_deadline_mono_ns.map_or(true, |dl| {
+                crate::mcts::coevol166::mono_now_ns173().saturating_add(200_000) < dl
+            }) {
+            root.counterfactual_unclaimed_continuation().and_then(|cf| {
+                let mut budget = 1024usize;
+                cf.certify_bounded_forced_outcome(4, &mut budget, work_deadline_mono_ns)
+            })
+        } else {
+            None
+        } {
+            counterfactual_source = Some(match cf_val {
+                -1 => "counterfactual_forced_loss_certificate",
+                1 => "counterfactual_forced_win_certificate",
+                _ => "counterfactual_forced_draw_certificate",
+            });
+            Some(f64::from(cf_val))
         } else if let Some(rv) = out.stats.pre_search_eval_value {
             counterfactual_source = Some("pre_search_eval_value");
             Some(rv as f64)
@@ -3380,6 +3393,19 @@ fn compute_tactical_fact174<G: GameState>(
         claim_draw = should_claim;
         if should_claim {
             exact_value = Some(0.0);
+        }
+    }
+
+    if kind.is_none()
+        && certify_tactical_facts
+        && work_deadline_mono_ns.map_or(true, |dl| {
+            crate::mcts::coevol166::mono_now_ns173().saturating_add(150_000) < dl
+        })
+    {
+        if let Some(defenses) = root.certify_forced_loss_in_two_defenses() {
+            kind = Some("forced_loss_in_2");
+            exact_value = Some(-1.0);
+            forced_defenses = Some(defenses);
         }
     }
 
@@ -3770,10 +3796,10 @@ fn handle_move_request_origin174(
             )
         }
         "othello6" => {
-            if obj.contains_key("board") && !obj.contains_key("moves") {
+            if obj.contains_key("board") {
                 return server_err_json(
                     "unsupported_raw_board_use_moves",
-                    "othello6 requires 'moves' history (or omitted initial state); raw board without moves is rejected",
+                    "othello6 requires 'moves' history (or omitted initial state); raw board input is rejected",
                 );
             }
             let state = match replay_usize_moves(Othello6::initial(), obj, "othello6") {
@@ -3789,10 +3815,10 @@ fn handle_move_request_origin174(
             )
         }
         "othello8" => {
-            if obj.contains_key("board") && !obj.contains_key("moves") {
+            if obj.contains_key("board") {
                 return server_err_json(
                     "unsupported_raw_board_use_moves",
-                    "othello8 requires 'moves' history (or omitted initial state); raw board without moves is rejected",
+                    "othello8 requires 'moves' history (or omitted initial state); raw board input is rejected",
                 );
             }
             let state = match replay_usize_moves(Othello8::initial(), obj, "othello8") {
@@ -4029,13 +4055,27 @@ fn handle_move_request_origin174(
                     Err((c, m)) => server_err_json(c, &m),
                 };
             }
+            let exact_g15_lane = match variant {
+                GomokuVariant::Freestyle => "gomoku15_free",
+                GomokuVariant::Standard => "gomoku15_std",
+                GomokuVariant::Omok => "gomoku15_omok",
+                GomokuVariant::Renju => "gomoku15_renju",
+                GomokuVariant::Caro => "gomoku15_caro",
+            };
+            let g15_lane_key = runtime.resolve_lane_key(exact_g15_lane, "gomoku15_omok");
             dispatch_lane_move174(
-                runtime, "gomoku15_omok", state, gomoku15_quartz(variant), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns, None,
+                runtime, g15_lane_key, state, gomoku15_quartz(variant), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns, None,
                 |best| (best as u64, format!("({},{})", best as usize / 15, best as usize % 15)),
             )
         }
         _ if is_chess_game_name(game) => {
             let default_960 = game == "chess960";
+            if obj.contains_key("board") {
+                return server_err_json(
+                    "unsupported_raw_board_use_fen_or_moves",
+                    "chess/chess960 require 'fen', 'chess960_index', or 'moves'; raw 'board' input is rejected",
+                );
+            }
             if obj.contains_key("fen") && obj.contains_key("chess960_index") {
                 return server_err_json(
                     "conflicting_fields",
@@ -4118,8 +4158,13 @@ fn handle_move_request_origin174(
             let tactical_opts = root_snapshot
                 .as_ref()
                 .map(|r| (r, claim_draw_policy, certify_tactical_facts));
+            let chess_lane_key = if default_960 {
+                runtime.resolve_lane_key("chess960", "chess")
+            } else {
+                "chess"
+            };
             dispatch_lane_move174(
-                runtime, "chess", state, chess_quartz(), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns, tactical_opts,
+                runtime, chess_lane_key, state, chess_quartz(), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns, tactical_opts,
                 |best| (best.0 as u64, wire.as_ref().map_or_else(|| best.to_uci(), |s| s.state151_wire_move(best))),
             )
         }
@@ -4144,9 +4189,9 @@ fn handle_move_request_origin174(
             };
             let komi = match obj.get("komi") {
                 None => 7.5f32,
-                Some(v) => match v.as_f64().filter(|x| x.is_finite()) {
+                Some(v) => match v.as_f64().filter(|x| x.is_finite() && x.abs() <= 1000.0) {
                     Some(k) => k as f32,
-                    None => return server_err_json("invalid_komi", "'komi' must be a finite number"),
+                    None => return server_err_json("invalid_komi", "'komi' must be a finite number in [-1000, 1000]"),
                 },
             };
             let allow_suicide = match obj.get("allow_suicide") {
@@ -4199,7 +4244,16 @@ fn handle_move_request_origin174(
             if let Err((c, m)) = check_player_matches_state110(obj, game, go_side_to_move) {
                 return server_err_json(c, &m);
             }
-            let lane_key = if size == 9 { "go9_cn" } else { game };
+            let lane_key = if size == 9 {
+                let exact_go = match ruleset {
+                    GoRuleset::Chinese => "go9_cn",
+                    GoRuleset::Japanese => "go9_jp",
+                    GoRuleset::Korean => "go9_kr",
+                };
+                runtime.resolve_lane_key(exact_go, "go9_cn")
+            } else {
+                game
+            };
             dispatch_lane_move174(
                 runtime, lane_key, state, go_quartz(size), obj, raw_line, iters, ctrl_opt, t_recv, t_recv_mono_ns, None,
                 |best| {
@@ -7292,7 +7346,11 @@ fn handle_resident128(line:&str,state:Gomoku,mut cfg:MctsConfig,profile:SearchPr
         return fail("resident128 model identity required");
     }
     let Some(h)=req.get("moves126").and_then(|v|v.as_array())else{return fail("resident128 full history required");};
-    let history:Vec<usize>=h.iter().map(|v|v.as_u64().unwrap() as usize).collect();
+    let mut history:Vec<usize>=Vec::with_capacity(h.len());
+    for v in h {
+        let Some(u)=v.as_u64()else{return fail("resident128 invalid moves126 entry");};
+        history.push(u as usize);
+    }
     let reset=req.get("reset128").and_then(|v|v.as_bool()).unwrap_or(false);
     for k in ["board","player","moves126","reset128"]{req.as_object_mut().unwrap().remove(k);}
     // New common fixed-PUCT contract. Do not invoke old fresh-only W loop.

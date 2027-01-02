@@ -1,0 +1,80 @@
+{
+  "dry_run": false,
+  "schema": "quartz-p0-sf19-migration-v1",
+  "source": {
+    "campaign": "a9_engine01",
+    "carried_eval_ids": 24,
+    "carried_replay_ids": 24,
+    "carried_train_ids": 24,
+    "exposure_eval_orbits": 15688,
+    "exposure_sha256": "86076297a34d4494e0425296458c465fe9a186ce33689d1dbe195e8eb331dcaf",
+    "exposure_train_orbits": 9025,
+    "generation": 3,
+    "model_sha256": "ae12565f9d9e5d1181473bb10dffcfbadb374eb5c9215c68810295f96d7393b3",
+    "protocol_sha256": "7272d5cf7d755e952b7520075912603267cfc2436820a57e93cf05a65aebec43",
+    "receipt": "240d739a334f39ed711e17230295958c2f9b58d3cd096fe24a5b13a5242aba34",
+    "resume_sha256": "051862e6ea19db620107538b5d2dbfbf7764093968c6aa5b90e641c3ff0b0d26",
+    "seq": 3,
+    "sf_sha256": "00628bd9c9855c1b7ff93d7f8d51b413586cdc6336fe637f9a14a61531a05aca"
+  },
+  "target": {
+    "calibration": {
+      "effective_anchor_elo": 1249.92,
+      "path": "docs/research/quartz-alpha9-20270102/SF19_CALIBRATION.json",
+      "sha256": "53ce7acfb281f4ebd66825346120532e69f87c6c2f1ea6dc3860f4c724e8bc57",
+      "stockfish_full_elo": 3650
+    },
+    "campaign": "a10_sf19_seed01",
+    "genesis_generation": 0,
+    "genesis_receipt": "50f09820690e6e3f8a87f2f77333db97f45b7936544910798c8b3fb3b246bda6",
+    "genesis_seq": 0,
+    "opponent_allowed": true,
+    "protocol": {
+      "cohort": "d4ed7db4ce9c31567195d4c53958319db7fa0537d675efc3b22755665984cc06",
+      "effective_anchor_elo": 1249.92,
+      "engine_migration": "pending_p3_freeze_or_bound_by_cycle",
+      "launcher": "75663881ee14e834702424c790b047849c9a8c4fcb99c9ddde447b671b43dcf9",
+      "migrated_from_campaign": "a9_engine01",
+      "migrated_from_generation": 3,
+      "migrated_from_protocol_sha256": "7272d5cf7d755e952b7520075912603267cfc2436820a57e93cf05a65aebec43",
+      "migrated_from_receipt": "240d739a334f39ed711e17230295958c2f9b58d3cd096fe24a5b13a5242aba34",
+      "migrated_from_sf": "00628bd9c9855c1b7ff93d7f8d51b413586cdc6336fe637f9a14a61531a05aca",
+      "recovery": "6ef0fbf414a9d548714f9194d0540d0b328b42180e6458493524db8faed64c31",
+      "rules": "21f282036b7b07a9cc2317fb9ad4b7ff5cd7e6f569de50396ad85dcb0a5e31b4",
+      "schema": "quartz-sf19-migrated-protocol-v1",
+      "sf": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+      "sf_version": "Stockfish-19"
+    },
+    "resume_verification": {
+      "cpu_rng_bytes": 5056,
+      "cuda_rng_bytes": 16,
+      "dst_resume_sha256": "b8a22830f7cf0599872342932e420ac836a074eddfd939320298cd75e7e2d065",
+      "optimizer_state_entries": 61,
+      "param_groups": 1,
+      "src_resume_sha256": "051862e6ea19db620107538b5d2dbfbf7764093968c6aa5b90e641c3ff0b0d26"
+    },
+    "seed_replay_rows": 7293,
+    "seed_replay_sha256": "408007d7f8d4ba9a934935722d646e3916076fe2f9397ac76793534b3ec570ff",
+    "seed_replay_shards": [
+      {
+        "round": 1,
+        "rows": 2499,
+        "sha256": "4d16067bfde6f8a534b685b11adf65d19a73b3b08aed752d7698c99c0eb40ba0"
+      },
+      {
+        "round": 2,
+        "rows": 2459,
+        "sha256": "f4210aa4e227388a7f99d631d8ee94ccdedc692ad755b9551e646820a7974a2a"
+      },
+      {
+        "round": 3,
+        "rows": 2335,
+        "sha256": "dd28dbbb4e9398778c4d859b2e68c32691d692460c6ab4f270ffe6df4f8f3593"
+      }
+    ],
+    "sf_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+    "sf_version": "Stockfish-19",
+    "source_files_checked": 68,
+    "source_immutable_verified": true
+  }
+}

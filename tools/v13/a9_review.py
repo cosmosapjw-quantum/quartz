@@ -29,12 +29,12 @@ def verify() -> dict:
             not path.is_symlink()
             and path.resolve() == path
             and path.is_relative_to(ROOT)
-            and digest(path) == pin,
+            and a9_sources.historical_a9(path) == pin,
             "A9 drift: " + rel,
         )
     lineage = a9_sources._load_lineage()
     for rel, entry in lineage.items():
-        a9_sources._check_real(ROOT / rel, entry["current"], "live")
+        a9_sources._check_entry(rel, entry)
     campaign = _read("SF1000_CAMPAIGN.json")
     witness = _read("SF1000_WITNESS.json")
     audit_doc = _read("SF1000_AUDIT.json")

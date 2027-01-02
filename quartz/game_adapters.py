@@ -347,6 +347,9 @@ class GomokuGameAdapter:
         return False
 
     def apply_move(self, action):
+        if isinstance(action, bool) or not isinstance(action, (int, np.integer)):
+            raise ValueError(f"Gomoku move must be int, got {type(action).__name__}")
+        action = int(action)
         if self._terminal:
             raise ValueError("cannot apply move to terminal Gomoku state")
         if action < 0 or action >= self._bs * self._bs or self._board[action] != 0:
@@ -418,6 +421,9 @@ class TicTacToeGameAdapter:
         return g
 
     def apply_move(self, action):
+        if isinstance(action, bool) or not isinstance(action, (int, np.integer)):
+            raise ValueError(f"Gomoku move must be int, got {type(action).__name__}")
+        action = int(action)
         if self._terminal:
             raise ValueError("cannot apply move to terminal TicTacToe state")
         if isinstance(action, bool) or not isinstance(action, (int, np.integer)):
@@ -574,7 +580,7 @@ class GoGameAdapter:
         return group, liberties
 
     def _is_legal(self, pos):
-        if self._cycle_terminal:
+        if self._cycle_terminal or self._terminal:
             return False
         if pos < 0 or pos >= len(self._board):
             return False
@@ -708,7 +714,12 @@ class GoGameAdapter:
                     owner = owners[rid]
                     if owner not in (1, -1):
                         continue
-                    pts = 2 if region_size[rid] >= 4 else 1
+                    is_2x2 = (
+                        len(cells) == 4
+                        and (max(c // self._bs for c in cells) - min(c // self._bs for c in cells) == 1)
+                        and (max(c % self._bs for c in cells) - min(c % self._bs for c in cells) == 1)
+                    )
+                    pts = 2 if len(cells) >= 4 and not is_2x2 else 1
                     adj_groups = set()
                     for cell in cells:
                         for nb in self._neighbors(cell):
@@ -758,10 +769,12 @@ class GoGameAdapter:
                             stack = [cell]
                             e_vis.add(cell)
                             e_sz = 0
+                            e_cells = []
                             touches_opp = False
                             while stack:
                                 ec = stack.pop()
                                 e_sz += 1
+                                e_cells.append(ec)
                                 for nb in self._neighbors(ec):
                                     if board[nb] == opp:
                                         touches_opp = True
@@ -771,7 +784,15 @@ class GoGameAdapter:
                             if touches_opp:
                                 contested_empty += e_sz
                             else:
-                                private_eyes += 2 if e_sz >= 4 else 1
+                                # Exclude 2x2 square (yonmoku-nakade, unconditionally 1 eye)
+                                r_vals = [q // self._bs for q in e_cells]
+                                c_vals = [q % self._bs for q in e_cells]
+                                is_2x2 = (
+                                    e_sz == 4
+                                    and (max(r_vals) - min(r_vals) == 1)
+                                    and (max(c_vals) - min(c_vals) == 1)
+                                )
+                                private_eyes += 2 if (e_sz >= 4 and not is_2x2) else 1
 
                         if private_eyes >= 2:
                             continue
@@ -834,6 +855,9 @@ class GoGameAdapter:
         return black, white
 
     def apply_move(self, action):
+        if isinstance(action, bool) or not isinstance(action, (int, np.integer)):
+            raise ValueError(f"Gomoku move must be int, got {type(action).__name__}")
+        action = int(action)
         if self._terminal:
             raise ValueError("cannot apply move to terminal Go state")
         if isinstance(action, bool) or not isinstance(action, (int, np.integer)):
@@ -1076,6 +1100,9 @@ class OthelloGameAdapter:
         return moves if moves else [n2]
 
     def apply_move(self, action):
+        if isinstance(action, bool) or not isinstance(action, (int, np.integer)):
+            raise ValueError(f"Gomoku move must be int, got {type(action).__name__}")
+        action = int(action)
         if self._terminal:
             raise ValueError("cannot apply move to terminal Othello state")
         if isinstance(action, bool) or not isinstance(action, (int, np.integer)):
@@ -1116,9 +1143,13 @@ class OthelloGameAdapter:
                 np.array(self._board, dtype=np.int8), self._player
             )
         arr = np.asarray(self._board, dtype=np.int8).reshape(self._bs, self._bs)
-        enc = np.zeros((2, self._bs, self._bs), dtype=np.float32)
+        enc = np.zeros((4, self._bs, self._bs), dtype=np.float32)
         enc[0] = arr == self._player
         enc[1] = arr == -self._player
+        for mv in self.legal_moves():
+            if mv < self._bs * self._bs:
+                enc[2, mv // self._bs, mv % self._bs] = 1.0
+        enc[3] = 1.0 if self._player == 1 else -1.0
         return enc
 
 
@@ -1166,6 +1197,9 @@ class Connect4GameAdapter:
         return [c for c in range(7) if self._height[c] < 6]
 
     def apply_move(self, action):
+        if isinstance(action, bool) or not isinstance(action, (int, np.integer)):
+            raise ValueError(f"Gomoku move must be int, got {type(action).__name__}")
+        action = int(action)
         if self._terminal:
             raise ValueError("cannot apply move to terminal Connect4 state")
         if isinstance(action, bool) or not isinstance(action, (int, np.integer)):
@@ -1257,6 +1291,9 @@ class HexGameAdapter:
         return [i for i, v in enumerate(self._board) if v == 0]
 
     def apply_move(self, action):
+        if isinstance(action, bool) or not isinstance(action, (int, np.integer)):
+            raise ValueError(f"Gomoku move must be int, got {type(action).__name__}")
+        action = int(action)
         if self._terminal:
             raise ValueError("cannot apply move to terminal Hex state")
         if isinstance(action, bool) or not isinstance(action, (int, np.integer)):
@@ -1290,9 +1327,13 @@ class HexGameAdapter:
                 np.array(self._board, dtype=np.int8), self._player
             )
         arr = np.asarray(self._board, dtype=np.int8).reshape(self._bs, self._bs)
-        enc = np.zeros((2, self._bs, self._bs), dtype=np.float32)
+        enc = np.zeros((4, self._bs, self._bs), dtype=np.float32)
         enc[0] = arr == self._player
         enc[1] = arr == -self._player
+        for mv in self.legal_moves():
+            if mv < self._bs * self._bs:
+                enc[2, mv // self._bs, mv % self._bs] = 1.0
+        enc[3] = 1.0 if self._player == 1 else -1.0
         return enc
 
 

@@ -1561,6 +1561,7 @@ impl Chess {
 
     fn apply_move_unchecked(&self, mv: ChessMove) -> Self {
         let mut next = self.clone();
+        next.search_claim_root_ply = self.search_claim_root_ply.map(|p| p.saturating_add(1));
         // Save current board to history for AlphaZero-style encoding
         next.board_history.push((self.occ, self.side));
         let side = self.side;
@@ -1864,8 +1865,7 @@ impl Chess {
     /// Enable exact 0.0 draw evaluation at descendant 3-fold / 50-move nodes
     /// while keeping the root state itself non-terminal so search still emits a move.
     pub fn enable_descendant_claim_draws(&mut self) {
-        let len = self.history.len().min(u16::MAX as usize) as u16;
-        self.search_claim_root_ply = Some(len);
+        self.search_claim_root_ply = Some(0);
     }
 
     /// True iff FIDE 9.2/9.3 draw claim is currently available on this board
@@ -1935,14 +1935,10 @@ impl Chess {
         if self.is_fivefold() || self.is_seventy_five_move() {
             return TerminalStatus::Draw;
         }
-        if let Some(root_len) = self.search_claim_root_ply {
-            let root_idx = usize::from(root_len);
-            if self.history.len() > root_idx {
-                let repeats_game_history = self.history[..root_idx].contains(&self.hash);
-                if self.repetition_count() >= 3 || self.half >= 100 || repeats_game_history {
-                    return TerminalStatus::Draw;
-                }
-            }
+        if self.search_claim_root_ply.is_some_and(|p| p > 0)
+            && (self.repetition_count() >= 3 || self.half >= 100)
+        {
+            return TerminalStatus::Draw;
         }
         TerminalStatus::Ongoing
     }
@@ -1980,7 +1976,12 @@ impl GameState for Chess {
     }
 
     fn legal_moves(&self) -> Vec<ChessMove> {
-        if self.is_dead_position() || self.is_fivefold() || self.is_seventy_five_move() {
+        if self.is_dead_position()
+            || self.is_fivefold()
+            || self.is_seventy_five_move()
+            || (self.search_claim_root_ply.is_some_and(|p| p > 0)
+                && (self.repetition_count() >= 3 || self.half >= 100))
+        {
             return vec![];
         }
         self.generate_legal_moves()
@@ -2115,6 +2116,15 @@ impl GameState for Chess {
 
     fn certify_forced_loss_in_two_defenses(&self) -> Option<usize> {
         self.forced_loss_in_two_witness().map(|w| w.len())
+    }
+
+    fn counterfactual_unclaimed_continuation(&self) -> Option<Self> {
+        if !self.is_claimable_draw_now() && self.search_claim_root_ply.is_none() {
+            return None;
+        }
+        let mut cf = self.clone();
+        cf.search_claim_root_ply = None;
+        Some(cf)
     }
 
     fn encode_planes_into(&self, out: &mut Vec<f32>) {
@@ -3326,6 +3336,98 @@ mod tests {
         assert!(rep.is_threefold_claimable() && !rep.is_terminal());
         let mate = Chess::from_fen("7k/6Q1/5K2/8/8/8/8/8 b - - 100 51").unwrap();
         assert!(mate.is_terminal() && !mate.is_fifty_move_claimable());
+    }
+
+    #[test]
+    fn p3_losing_50_move_counterexample_certifies_forced_loss_and_75m_mate_precedence() {
+        // Counterexample from A9: K+QQ vs k at halfmove=100 (Black to move).
+        // Under descendant claim-draw search, all legal king moves hit half=101 Draw.
+        let mut losing_50m = Chess::from_fen("4k3/8/8/8/8/8/3QQ3/4K3 b - - 100 60").unwrap();
+        assert!(losing_50m.is_claimable_draw_now() && !losing_50m.is_terminal());
+        losing_50m.enable_descendant_claim_draws();
+        let cf = losing_50m
+            .counterfactual_unclaimed_continuation()
+            .expect("must supply unclaimed continuation");
+        let mut budget = 1024usize;
+        assert_eq!(cf.certify_bounded_forced_outcome(4, &mut budget, None), Some(-1));
+
+        // White to move at halfmove=100 has mate in 1 (Qg7#). Black king on h8, not in check.
+        let winning_50m = Chess::from_fen("7k/5Q2/5K2/8/8/8/8/8 w - - 100 60").unwrap();
+        assert!(winning_50m.is_claimable_draw_now());
+        let mut b2 = 256usize;
+        assert_eq!(winning_50m.certify_bounded_forced_outcome(2, &mut b2, None), Some(1));
+
+        // Mate-in-2 (non-mate-in-1) winning 50-move position: 1. Qa7 Kg8 2. Qg7# (3 plies <= 4).
+        let winning_50m_m2 = Chess::from_fen("7k/8/5K2/8/8/8/Q7/8 w - - 100 60").unwrap();
+        assert!(winning_50m_m2.is_claimable_draw_now());
+        let mut b3 = 1024usize;
+        assert_eq!(winning_50m_m2.certify_bounded_forced_outcome(4, &mut b3, None), Some(1));
+
+        // P1 regression: descendant claim draws MUST survive pawn push / capture history truncation
+        // and MUST NOT treat a mere 2-fold repetition as a draw, and legal_moves() must be empty
+        // on a claim-draw-terminated descendant node.
+        let mut post_cap = Chess::from_fen("4k3/8/8/8/8/8/3QQ3/4K3 b - - 100 60").unwrap();
+        post_cap.enable_descendant_claim_draws();
+        let child_draw = play(&post_cap, "e8f8");
+        assert!(child_draw.is_terminal() && child_draw.outcome() == 0.0);
+        assert!(child_draw.legal_moves().is_empty());
+
+        let mut two_fold = Chess::standard();
+        two_fold = play(&play(&two_fold, "g1f3"), "g8f6");
+        two_fold.enable_descendant_claim_draws();
+        let c1 = play(&play(&two_fold, "f3g1"), "f6g8");
+        assert!(!c1.is_terminal(), "2-fold repetition must not be terminal draw");
+
+        // FIDE Art. 9.6.2: checkmate on halfmove 150 remains checkmate (-1.0), NOT 75-move draw.
+        let mate_150 = Chess::from_fen("7k/5Q2/5K2/8/8/8/8/8 w - - 149 75").unwrap();
+        let after_150 = play(&mate_150, "f7g7");
+        assert!(after_150.is_terminal() && after_150.outcome() == -1.0);
+        assert!(mate_150.is_winning_move(ChessMove::new(make_sq(6, 5), make_sq(6, 6), 0)));
+    }
+
+    #[test]
+    fn p3_orthodox_chess_perft_suite() {
+        fn perft(pos: &Chess, depth: u8) -> u64 {
+            if depth == 0 {
+                return 1;
+            }
+            let moves = pos.generate_legal_moves();
+            if depth == 1 {
+                return moves.len() as u64;
+            }
+            moves.into_iter().map(|m| perft(&pos.apply_move_unchecked(m), depth - 1)).sum()
+        }
+        // Standard startpos: depths 1..4 = 20, 400, 8902, 197281
+        let start = Chess::standard();
+        assert_eq!(perft(&start, 1), 20);
+        assert_eq!(perft(&start, 2), 400);
+        assert_eq!(perft(&start, 3), 8902);
+        assert_eq!(perft(&start, 4), 197281);
+
+        // Kiwipete (castling matrix): depths 1..3 = 48, 2039, 97862
+        let kiwipete = Chess::from_fen("r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1").unwrap();
+        assert_eq!(perft(&kiwipete, 1), 48);
+        assert_eq!(perft(&kiwipete, 2), 2039);
+        assert_eq!(perft(&kiwipete, 3), 97862);
+
+        // Pos 3 (pinned en-passant): depths 1..4 = 14, 191, 2812, 43238
+        let pos3 = Chess::from_fen("8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1").unwrap();
+        assert_eq!(perft(&pos3, 1), 14);
+        assert_eq!(perft(&pos3, 2), 191);
+        assert_eq!(perft(&pos3, 3), 2812);
+        assert_eq!(perft(&pos3, 4), 43238);
+
+        // Pos 4 (promotions/underpromotions): depths 1..3 = 6, 264, 9467
+        let pos4 = Chess::from_fen("r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1").unwrap();
+        assert_eq!(perft(&pos4, 1), 6);
+        assert_eq!(perft(&pos4, 2), 264);
+        assert_eq!(perft(&pos4, 3), 9467);
+
+        // Pos 5: depths 1..3 = 44, 1486, 62379
+        let pos5 = Chess::from_fen("rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ - 1 8").unwrap();
+        assert_eq!(perft(&pos5, 1), 44);
+        assert_eq!(perft(&pos5, 2), 1486);
+        assert_eq!(perft(&pos5, 3), 62379);
     }
 
     #[test]

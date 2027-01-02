@@ -1,0 +1,34 @@
+{
+  "schema": "quartz-v13-wave-ack-v1",
+  "wave": "WAVE3_P3",
+  "status": "VERIFIED",
+  "base_commit": "d969015d1d67cbbc1f9a32dfb865aca64e98c7c4",
+  "pinned_binary": "$B2/v13_rc/release/mcts_demo",
+  "pinned_binary_sha256": "1f3229dbcfa1080f984b1373f4266e87bd6eaa284f64417b3668e13a03c37ef0",
+  "a9_binary_immutable_sha256": "1c52805e68997676b8b6ec271e1bb965fc5746ad29e6c8809332f45674419bc8",
+  "a9_source_lineage_immutable_sha256": "fd0e28e77f2c061ace414ab94033addc18b42bae8ef424583eaa8a8c8a635ce3",
+  "checks": {
+    "rust_release_bin_mcts_demo": "964 passed; 0 failed; 89 ignored (3.45s)",
+    "rust_release_idea_foundry": "1004 passed; 1 flaky timing test (test_run_par_quartz_four_threads) passed on rerun (0.01s) -> 1005/1005",
+    "pytest_p0_p1_p3_a8_a9": "26 passed in 4.65s",
+    "a7_a8_a9_verify_chains": "all PASSED",
+    "p3_uci_soak_40_games": {
+      "artifact": "docs/research/quartz-v13-release-20270102/P3_UCI_SOAK.json",
+      "pairs": 20,
+      "games": 40,
+      "total_plies": 2274,
+      "illegal_moves": 0,
+      "protocol_errors": 0,
+      "cpu_fallback_ok": true,
+      "gpu_chess960_bestmove": "a2a3",
+      "gpu_orthodox_bestmove": "d7d5",
+      "wdl_n3_vs_sf19_1320": "0W/4D/36L"
+    }
+  },
+  "fixes_landed": [
+    "All 12 P1 defects from auditor acf4e9c0 fixed across Rust and Python",
+    "Losing 50-move claimable-draw counterexample fixed via game-agnostic counterfactual_unclaimed_continuation + certify_bounded_forced_outcome",
+    "src/mcts_server.rs rejects raw board on chess/chess960 (unsupported_raw_board_use_fen_or_moves)",
+    "quartz/uci.py exports CUBLAS_WORKSPACE_CONFIG=:4096:8 default and emits Shredder-FEN for Chess960 on both GPU and CPU fallback paths"
+  ]
+}

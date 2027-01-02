@@ -44,8 +44,16 @@ def evaluate_panel(*, campaign=False, **ledger):
     return (panel_elo.campaign if campaign else panel_elo.rate_panel)(**ledger)
 
 
+def evaluate_multiparty(*, campaign=False, **ledger):
+    """Zero-hyperparameter game-agnostic multi-party Elo & sequential promotion."""
+    from . import multiparty_elo
+
+    return multiparty_elo.evaluate_multiparty(campaign=campaign, **ledger)
+
+
 __all__ = [
     "evaluate_panel",
+    "evaluate_multiparty",
     "GameEncoder",
     "GomokuEncoder",
     "GoEncoder",

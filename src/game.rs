@@ -159,6 +159,119 @@ pub trait GameState: Clone + Send + Sync + 'static {
         None
     }
 
+    /// Optional exact legal continuation when optional draw claims (e.g. FIDE
+    /// threefold repetition or fifty-move rule) are declined at the root, while
+    /// preserving all mandatory automatic termination rules.
+    fn counterfactual_unclaimed_continuation(&self) -> Option<Self> {
+        None
+    }
+
+    /// Game-agnostic bounded AND-OR exact outcome prover (`Some(+1)` forced win,
+    /// `Some(0)` forced draw, `Some(-1)` forced loss, `None` unproven within
+    /// depth/node/deadline budget). Uses only `GameState` primitives.
+    fn certify_bounded_forced_outcome(
+        &self,
+        max_plies: u8,
+        node_budget: &mut usize,
+        deadline_mono_ns: Option<u64>,
+    ) -> Option<i8> {
+        if self.is_terminal() {
+            let v = self.outcome();
+            return Some(if v > 0.0 {
+                1
+            } else if v < 0.0 {
+                -1
+            } else {
+                0
+            });
+        }
+        if max_plies == 0 || *node_budget == 0 {
+            return None;
+        }
+        if let Some(dl) = deadline_mono_ns {
+            if crate::mcts::coevol166::mono_now_ns173().saturating_add(120_000) >= dl {
+                return None;
+            }
+        }
+        let legal = self.legal_moves();
+        if legal.is_empty() {
+            return None;
+        }
+        let my_player = self.current_player();
+        for &mv in &legal {
+            if self.is_winning_move(mv) {
+                return Some(1);
+            }
+        }
+        if max_plies == 1 {
+            // Check whether every move reaches a terminal state; otherwise unproven.
+            let mut all_loss = true;
+            let mut saw_draw = false;
+            for mv in legal {
+                if *node_budget == 0 {
+                    return None;
+                }
+                *node_budget -= 1;
+                let next = self.apply_move(mv);
+                if !next.is_terminal() {
+                    return None;
+                }
+                let val = next.outcome() * f32::from(next.current_player() * my_player);
+                if val > 0.0 {
+                    return Some(1);
+                } else if val == 0.0 {
+                    all_loss = false;
+                    saw_draw = true;
+                }
+            }
+            return if all_loss {
+                Some(-1)
+            } else if saw_draw {
+                Some(0)
+            } else {
+                None
+            };
+        }
+        let mut all_loss = true;
+        let mut any_unknown = false;
+        let mut saw_draw = false;
+        for mv in legal {
+            if *node_budget == 0 {
+                return None;
+            }
+            if let Some(dl) = deadline_mono_ns {
+                if crate::mcts::coevol166::mono_now_ns173().saturating_add(120_000) >= dl {
+                    return None;
+                }
+            }
+            *node_budget -= 1;
+            let next = self.apply_move(mv);
+            let sign = i8::from(next.current_player() * my_player);
+            match next.certify_bounded_forced_outcome(max_plies - 1, node_budget, deadline_mono_ns) {
+                Some(child_res) => {
+                    let mover_res = child_res * sign;
+                    if mover_res > 0 {
+                        return Some(1);
+                    } else if mover_res == 0 {
+                        all_loss = false;
+                        saw_draw = true;
+                    }
+                }
+                None => {
+                    all_loss = false;
+                    any_unknown = true;
+                }
+            }
+        }
+        if all_loss && !any_unknown {
+            Some(-1)
+        } else if !any_unknown && saw_draw {
+            Some(0)
+        } else {
+            None
+        }
+    }
+
     /// [OPT] Check if move wins for current player without full apply_move.
     /// Default: apply_move + check terminal (expensive).
     /// Override for O(1) win check (e.g., Gomoku line scan).

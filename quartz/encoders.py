@@ -403,14 +403,14 @@ class ChessEncoder(GameEncoder):
 
 
 class OthelloEncoder(GameEncoder):
-    """2-plane current/opponent encoder for Othello (6x6, 8x8) with pass action."""
+    """4-plane encoder matching Rust `Othello<N>`: [me, opp, legal_mask, parity]."""
 
     def __init__(self, board_size: int = 8):
         self._board_size = board_size
 
     @property
     def n_channels(self) -> int:
-        return 2
+        return 4
 
     @property
     def board_size(self) -> int:
@@ -422,10 +422,13 @@ class OthelloEncoder(GameEncoder):
 
     def encode(self, board_flat, player):
         bs = self._board_size
-        enc = np.zeros((2, bs, bs), dtype=np.float32)
+        enc = np.zeros((4, bs, bs), dtype=np.float32)
         arr = np.asarray(board_flat).reshape(bs, bs)
         enc[0] = arr == player
         enc[1] = arr == -player
+        mask = self.legal_mask(board_flat, player=player)
+        enc[2] = mask[: bs * bs].reshape(bs, bs)
+        enc[3] = 1.0 if player == 1 else -1.0
         return enc
 
     def decode(self, enc, player):
@@ -436,9 +439,10 @@ class OthelloEncoder(GameEncoder):
         view[enc[1] > 0.5] = -player
         return board
 
-    def legal_mask(self, board_flat: np.ndarray) -> np.ndarray:
+    def legal_mask(self, board_flat: np.ndarray, player: int = 1) -> np.ndarray:
         bs = self._board_size
         arr = np.asarray(board_flat).reshape(bs, bs)
+        opp = -player
         mask = np.zeros(self.n_actions, dtype=np.float32)
         for r in range(bs):
             for c in range(bs):
@@ -451,11 +455,11 @@ class OthelloEncoder(GameEncoder):
                             continue
                         nr, nc = r + dr, c + dc
                         seen_opp = False
-                        while 0 <= nr < bs and 0 <= nc < bs and arr[nr, nc] == -1:
+                        while 0 <= nr < bs and 0 <= nc < bs and arr[nr, nc] == opp:
                             seen_opp = True
                             nr += dr
                             nc += dc
-                        if seen_opp and 0 <= nr < bs and 0 <= nc < bs and arr[nr, nc] == 1:
+                        if seen_opp and 0 <= nr < bs and 0 <= nc < bs and arr[nr, nc] == player:
                             ok = True
                             break
                     if ok:

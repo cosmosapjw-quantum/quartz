@@ -68,6 +68,7 @@ struct GomokuFeatureScratch {
     recent_rank: [u8; MAX_SQ],
     color_plane_active: bool,
     current_epoch: u16,
+    last_out_ptr: usize,
 }
 
 impl Default for GomokuFeatureScratch {
@@ -78,6 +79,7 @@ impl Default for GomokuFeatureScratch {
             recent_rank: [0; MAX_SQ],
             color_plane_active: false,
             current_epoch: 0,
+            last_out_ptr: 0,
         }
     }
 }
@@ -667,6 +669,10 @@ impl GameState for Gomoku {
                 out.resize(total, 0.0);
                 scratch.touched.clear();
                 scratch.color_plane_active = false;
+            } else if out.as_ptr() as usize != scratch.last_out_ptr {
+                out.fill(0.0);
+                scratch.touched.clear();
+                scratch.color_plane_active = false;
             } else {
                 let touched_len =
                     scratch.touched.len() + if scratch.color_plane_active { n } else { 0 };
@@ -685,6 +691,7 @@ impl GameState for Gomoku {
                     }
                 }
             }
+            scratch.last_out_ptr = out.as_ptr() as usize;
 
             let recent_epoch = scratch.next_recent_epoch();
             for (rank, &mv) in self.recent_moves[..self.recent_move_len as usize]

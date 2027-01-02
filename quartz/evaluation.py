@@ -1356,11 +1356,22 @@ def evaluate_stockfish(campaign, witness, *, candidate, spec, receipt, excluded=
     )
 
 
+def evaluate_multiparty(*, campaign=False, **ledger):
+    """Zero-hyperparameter game-agnostic multi-party Elo & sequential promotion."""
+    from quartz.multiparty_elo import evaluate_multiparty as _run_mp
+
+    return _run_mp(campaign=campaign, **ledger)
+
+
 class TrainingEvaluator:
     evaluate_human = staticmethod(evaluate_human)
     evaluate_stockfish = staticmethod(evaluate_stockfish)
+    evaluate_multiparty = staticmethod(evaluate_multiparty)
     evaluate = staticmethod(evaluate_panel)
     evaluate_panel = staticmethod(evaluate_panel)
+    promote_sequential = staticmethod(
+        lambda *args, **kwargs: evaluate_multiparty(campaign=True, *args, **kwargs)
+    )
 
     def __init__(self, config=None, manifest=None):
         self.cfg = config or EvalConfig()
@@ -1742,8 +1753,13 @@ def main():
     if sys.argv[1:] == ["--self-test"]:
         return _self_test()
     if sys.argv[1:] in (["-h"], ["--help"]):
+        print("Multi-party zero-hyperparameter Elo: quartz-eval --multiparty FILE [--campaign]")
         print("Stockfish-anchored Elo audit: quartz-eval --stockfish --help")
         print("Offline rapid cohort audit: quartz-eval --human --help")
+    if sys.argv[1:2] == ["--multiparty"]:
+        from quartz.multiparty_elo import main as mp_main
+
+        return mp_main(sys.argv[2:])
     if sys.argv[1:2] == ["--stockfish"]:
         from quartz.chess_stockfish import main as sf_main
 
