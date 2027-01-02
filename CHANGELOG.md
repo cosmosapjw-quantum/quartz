@@ -3,9 +3,14 @@
 Release history of the QUARTZ production server (`mcts_demo --server`). Research rounds before
 v1.0.0 are documented under `docs/research/`.
 
-## v1.3.0 (2026-12-20)
+## v1.3.0 (2027-01-02 RC)
 
-Server API 1.1 remains supported, along with the default `budget_scope="search"` and default `budget_reserve_us=600` contract. Adds the `QZ173B01`/`QZ173R01` Unix GPU transport with monotonic deadline propagation (`conn_epoch`, `call_seq`, FNV-1a `input_order_hash`, 64-bit timing trailer), non-blocking `libc::poll` socket I/O, immediate stream disposal on timeout/EOF/mismatch/expired_skipped, atomic full-batch response validation (removing untrusted `weights_digest` auto-mutation and `.zip()` truncation), explicit `evaluator_call_failed` reporting on mandatory root failure (zero silent CPU fallback), and non-blocking per-peer worker TX buffers. Shipping `Combo171`, `Gen2-174`, and LOFGO `PlasticCTM` observers remain frozen. See [deployment and limitations](docs/production/v1.3.0/README.md).
+Server API 1.1 remains supported, along with the default `budget_scope="search"` and default `budget_reserve_us=600` contract. Adds:
+- `QZ173B01`/`QZ173R01` Unix GPU transport with monotonic deadline propagation (`conn_epoch`, `call_seq`, FNV-1a `input_order_hash`, 64-bit timing trailer), non-blocking `libc::poll` socket I/O, immediate stream disposal on timeout/EOF/mismatch/expired_skipped, atomic full-batch response validation, explicit `evaluator_call_failed` reporting on mandatory root failure, and non-blocking per-peer worker TX buffers.
+- Explicit SF16 → SF19 campaign migration (`quartz-migrate` / `tools/v13/a10_migrate.py`) preserving sealed `a9_engine01` `N3` weights, optimizer, RNG, replay, and receipts (`human_elo=null`).
+- Zero-hyperparameter game-agnostic multi-party Elo evaluator (`quartz/multiparty_elo.py`, Tarjan SCC Ford MLE, Gauss-Markov anchor covariance propagation, `quartz-eval --multiparty`).
+- Exhaustive all-8-game adversarial audit fixes (`P3`): game-agnostic `counterfactual_unclaimed_continuation` + `certify_bounded_forced_outcome` fixing the losing 50-move claimable-draw counterexample, Orthodox Chess perft suite, Go 2×2 *yonmoku-nakade* scoring, `last_out_ptr` plane-encoder aliasing, Othello 4-plane parity, strict `chess`/`chess960` raw-`board` rejection, and `quartz-uci` (orthodox Chess + Chess960 Shredder-FEN + `Move Overhead` + `--allow-cpu-fallback`).
+- Shipping `Combo171`, `Gen2-174`, and LOFGO `PlasticCTM` observers remain frozen. Experimental `A10` SF19 checkpoints are evaluated separately under `SF1000_AUDIT.json`. See [deployment and limitations](docs/production/v1.3.0/README.md).
 
 ## v1.2.0 (2026-12-19)
 

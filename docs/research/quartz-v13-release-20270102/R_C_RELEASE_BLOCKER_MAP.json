@@ -1,0 +1,68 @@
+{
+  "schema": "quartz-v13-rc-blocker-map-v1",
+  "audit_head": "3eaf5847144579e620c95771d206f498369c3321",
+  "branch": "research/quartz-v13-a9-20270102",
+  "pinned_v13_rc_binary_sha256": "1f3229dbcfa1080f984b1373f4266e87bd6eaa284f64417b3668e13a03c37ef0",
+  "permanent_exposure_k": {
+    "confirmation_k": 17,
+    "learning_k": 11,
+    "note": "Updated from stale R01/R08/R10 lock (15/10) per recovery-v2 journal B06 attempt-4."
+  },
+  "cross_cutting_findings": {
+    "no_src_games_edits_conflict": {
+      "legacy_spec": "docs/production/PRODUCTION_GATES_SPEC.json (byte-untouched)",
+      "legacy_frozen_commit": "aa2e1332ad672907ab765244f3516be2a561b5a1",
+      "modified_files_vs_aa2e1332": [
+        "src/games/chess.rs",
+        "src/games/go.rs",
+        "src/games/gomoku.rs",
+        "src/games/gomoku15.rs",
+        "src/games/tictactoe.rs"
+      ],
+      "resolution": "Preserve legacy spec byte-untouched (report legacy check FAIL honestly); bind audited P3 rule fixes in PRODUCTION_GATES_SPEC_V13.json."
+    },
+    "controller_vs_elo_zero_tunable_wording": {
+      "multiparty_elo": "quartz/multiparty_elo.py is strictly zero-hyperparameter (ELO_SCALE=400, k_factor=None, edge_prior=0, ridge=0, draw_parameter=None).",
+      "controller166": "src/mcts/controller166.rs uses shared fixed analytical thresholds across all game families (zero per-game Optuna, NOT literally parameter-free)."
+    },
+    "plastic_ctm_observer_only": "VERIFIED in src/mcts/observer166.rs, controller166.rs, coevol166.rs:2710-2779 (cannot emit actions/stops/budgets).",
+    "host_idle_blocker_g01": "External CPU load (6 python processes, loadavg ~8.14, ~22 GiB swap) physically blocks g01_joint_p8.py <=5% idle host precondition without killing user processes."
+  },
+  "nodes": {
+    "R01": {"class": "P1_BLOCKER", "status": "PARTIAL", "action": "Updated k=17/11 and SF19/multiparty_elo estimands recorded here."},
+    "R02": {"class": "HISTORICAL_NONBLOCKER", "status": "PARTIAL", "action": "Extended via source_lineage_v13.json and P1_ELO_LINEAGE_AND_PROOFS.md."},
+    "R03": {"class": "RESOLVED", "status": "VALIDATED", "action": "Core risk derivation valid; P3 exact root certificate precedes regret allocation."},
+    "R04": {"class": "RESOLVED", "status": "VALIDATED", "action": "SOS timing model valid (D_work=6750us, D_rtt=8000us, reserve=1250us)."},
+    "R05": {"class": "P2_FOLLOWUP", "status": "PARTIAL", "action": "Observer-only verified; THESIS P3 O1-O6 + offline VOC dissociation remains PROPOSED."},
+    "R06": {"class": "HISTORICAL_NONBLOCKER", "status": "PARTIAL", "action": "A10 mutations ablated in P2_A10_ABLATION.json; unpromoted weights stay off shipping defaults."},
+    "R07": {"class": "RESOLVED", "status": "VALIDATED", "action": "10 original fixtures + A9/P3 Chess/Go/Gomoku regression fixtures."},
+    "R08": {"class": "P1_BLOCKER", "status": "PARTIAL", "action": "Aligned to k=17/11 and SF1000 MIN_CUTOFF_PAIRS=64."},
+    "R09": {"class": "P1_BLOCKER", "status": "PARTIAL", "action": "Extended for P0/P1/P3 symbols and precise controller166 wording."},
+    "R10": {"class": "P1_BLOCKER", "status": "BLOCKED", "action": "Legacy lock superseded by amended v1.3.0 spec + binary 1f3229db."},
+    "M01": {"class": "HISTORICAL_NONBLOCKER", "status": "VALIDATED", "action": "Honest neutral receipt preserved (32-seat == uniform)."},
+    "M02": {"class": "HISTORICAL_NONBLOCKER", "status": "VALIDATED", "action": "AutoSim 0.1.2 research receipt preserved (adopted_default=false)."},
+    "M03": {"class": "P1_BLOCKER", "status": "PARTIAL", "action": "Re-verify controller checks on v13_rc binary 1f3229db in Wave 5."},
+    "M04": {"class": "P1_BLOCKER", "status": "PARTIAL", "action": "Matched-budget A10 ablation run in P2_A10_ABLATION.json; v1.3 vs v1.2 benchmark in Wave 5."},
+    "L01": {"class": "P1_BLOCKER", "status": "PARTIAL", "action": "a10_sf19_engine01 enforces heldout_orbit_overlap=0 & policy_weight=0.0 on afterstates."},
+    "L02": {"class": "P2_FOLLOWUP", "status": "PARTIAL", "action": "P2_GPU_PROFILING.json confirms FP32 beats BF16 1.87x; H1 covdir remains non-default."},
+    "L03": {"class": "P0_BLOCKER", "status": "PARTIAL", "action": "go9_cn SELFPLAY_MAX_PLIES raised 300->360 in tools/v13/l02_architectures.py; full powered k=11 rerun remains post-release."},
+    "L04": {"class": "P0_BLOCKER", "status": "PARTIAL", "action": "Teacher-free I9 enforced; per-family Go MSE regressions disclosed honestly; re-run on frozen RC required."},
+    "C01": {"class": "RESOLVED", "status": "VALIDATED", "action": "Red-phase reproduction complete."},
+    "C02": {"class": "RESOLVED", "status": "VALIDATED", "action": "Lease/resume/HDD routing verified."},
+    "C03": {"class": "RESOLVED", "status": "VALIDATED", "action": "13/13 strict validator checks passed."},
+    "C04": {"class": "P1_BLOCKER", "status": "PARTIAL", "action": "Re-verify tracing/parity in Wave 5 benchmark."},
+    "C05": {"class": "P1_BLOCKER", "status": "PARTIAL", "action": "Re-verify adapter parity on 1f3229db in Wave 5."},
+    "C06": {"class": "P0_BLOCKER", "status": "BLOCKED", "action": "Run full Rust/pytest/adv14/222-replay/2-dir clean rebuild on 1f3229db; report legacy no_src_games_edits conflict honestly."},
+    "C07": {"class": "P1_BLOCKER", "status": "PARTIAL", "action": "Re-verify 9-lane parity & external engines on 1f3229db in Wave 5."},
+    "C08": {"class": "P1_BLOCKER", "status": "PARTIAL", "action": "Retied to 44517e39; re-pilot required on quiet host before G01 k=17."},
+    "D01": {"class": "RESOLVED", "status": "VALIDATED", "action": "v1.2 1620.66ms root cause attributed."},
+    "D02": {"class": "P1_BLOCKER", "status": "PARTIAL", "action": "Re-verify transport latency/errors on 1f3229db in Wave 5."},
+    "D03": {"class": "P1_BLOCKER", "status": "PARTIAL", "action": "Re-verify fault/multi-peer isolation on 1f3229db in Wave 5."},
+    "G01": {"class": "P0_BLOCKER", "status": "BLOCKED", "action": "Requires exclusive idle host (<=5% CPU/GPU) & ~10.93h B=1800 confirmation at k>=17."},
+    "G02": {"class": "P1_BLOCKER", "status": "PARTIAL", "action": "Prior 2560-game league passed on 44517e39; Wave 5 benchmarks v1.3 vs v1.2 on 1f3229db."},
+    "G03": {"class": "P2_FOLLOWUP", "status": "PARTIAL", "action": "Run paired Gomoku7 QuartzProd vs baseline/A1_legacy_base anchor in Wave 5 and report exact ratio & CI."},
+    "V01": {"class": "P1_BLOCKER", "status": "PARTIAL", "action": "Re-verify search-scope vs v1.2.0 & G_PROD_04 on 1f3229db in Wave 5."},
+    "C09": {"class": "P0_BLOCKER", "status": "PARTIAL", "action": "Independent adversarial review executed in Wave 6; formal C09 awaits G01/L04."},
+    "C10": {"class": "P0_BLOCKER", "status": "PARTIAL", "action": "Deterministic RC bundle + wheel + SBOM + SHA256SUMS built in Wave 5 on HDD."}
+  }
+}

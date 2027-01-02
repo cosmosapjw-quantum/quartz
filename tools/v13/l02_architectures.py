@@ -72,7 +72,7 @@ FAM_MAP = {
 }
 SELFPLAY_MAX_PLIES = {
     "tictactoe": 9, "othello6": 40, "othello8": 68, "gravity_connect4": 42,
-    "hex5": 25, "gomoku7": 49, "gomoku15_omok": 225, "chess": 300, "go9_cn": 300,
+    "hex5": 25, "gomoku7": 49, "gomoku15_omok": 225, "chess": 300, "go9_cn": 360,
 }
 BATCH_SZ = 64
 EPOCHS = 5

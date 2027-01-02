@@ -120,7 +120,7 @@ def test_actual_rust_opening_orbits():
 
 def test_selfplay_max_plies_prevents_go9_chess_omok_premature_truncation():
     from tools.v13.l02_architectures import SELFPLAY_MAX_PLIES
-    assert SELFPLAY_MAX_PLIES["go9_cn"] == 300
+    assert SELFPLAY_MAX_PLIES["go9_cn"] == 360
     assert SELFPLAY_MAX_PLIES["chess"] == 300
     assert SELFPLAY_MAX_PLIES["gomoku15_omok"] == 225
 
