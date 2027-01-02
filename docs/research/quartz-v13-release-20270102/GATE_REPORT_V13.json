@@ -1,0 +1,422 @@
+{
+  "clean_release_binary_sha256": "ce98d69411faa58caceaca31e88445a7171ac48c598fe690f82bab4af0eb3421",
+  "commit": "7dc384e43269db0f0a2838027717e490aec36db3",
+  "github_release_published": false,
+  "human_elo": null,
+  "legacy_clause_counts": {
+    "failed": 0,
+    "not_reexecuted_on_v13_rc": 8,
+    "passed": 43,
+    "total": 51
+  },
+  "legacy_clauses": {
+    "G_PROD_01.gpu_cache_invalidation_on_weights_digest_pass": {
+      "measured": true,
+      "op": "==",
+      "status": "PASS",
+      "threshold": true
+    },
+    "G_PROD_01.joseph_rls_psd_cholesky_err_max": {
+      "measured": 3.3306690738754696e-13,
+      "op": "<=",
+      "status": "PASS",
+      "threshold": 1e-12
+    },
+    "G_PROD_01.observer_cross_root_isolation_pass": {
+      "measured": true,
+      "op": "==",
+      "status": "PASS",
+      "threshold": true
+    },
+    "G_PROD_01.plastic_ctm_frobenius_clamp_max": {
+      "measured": 0.5000000000000001,
+      "op": "<=",
+      "status": "PASS",
+      "threshold": 0.5001
+    },
+    "G_PROD_01.rust_release_unit_tests_fail": {
+      "measured": 0,
+      "op": "==",
+      "status": "PASS",
+      "threshold": 0
+    },
+    "G_PROD_02.exact_regret_othello6_quartz_prod_le_fixed": {
+      "measured": -0.015625,
+      "op": "<=",
+      "status": "PASS",
+      "threshold": 0.002
+    },
+    "G_PROD_02.exact_regret_tictactoe_quartz_prod_le_fixed": {
+      "measured": -0.0625,
+      "op": "<=",
+      "status": "PASS",
+      "threshold": 0.002
+    },
+    "G_PROD_02.observer_does_not_override_controller_action": {
+      "measured": true,
+      "op": "==",
+      "status": "PASS",
+      "threshold": true
+    },
+    "G_PROD_02.observer_pytorch_vs_rust_max_abs_err": {
+      "measured": 9.5367431640625e-07,
+      "op": "<=",
+      "status": "PASS",
+      "threshold": 1e-05
+    },
+    "G_PROD_02.plastic_ctm_us_per_tick_max": {
+      "measured": 1.0983613,
+      "op": "<=",
+      "status": "PASS",
+      "threshold": 25.0
+    },
+    "G_PROD_03.bit_identical_sha256_match": {
+      "measured": true,
+      "op": "==",
+      "status": "PASS",
+      "threshold": true
+    },
+    "G_PROD_03.git_archive_clean_rebuild_exit_code": {
+      "measured": 0,
+      "op": "==",
+      "status": "PASS",
+      "threshold": 0
+    },
+    "G_PROD_03.no_target_cpu_native_in_build_flags": {
+      "measured": true,
+      "op": "==",
+      "status": "PASS",
+      "threshold": true
+    },
+    "G_PROD_03.portable_avx2_fma_dispatch_no_native_flag": {
+      "measured": true,
+      "op": "==",
+      "status": "PASS",
+      "threshold": true
+    },
+    "G_PROD_04.all_9_lanes_perspective_and_odd_ply_mismatches": {
+      "measured": 0,
+      "op": "==",
+      "status": "PASS",
+      "threshold": 0
+    },
+    "G_PROD_04.chess_codec_500_games_mismatches": {
+      "measured": 0,
+      "op": "==",
+      "status": "PASS",
+      "threshold": 0
+    },
+    "G_PROD_04.gpu_peak_vram_mib_max": {
+      "measured": 1422.0,
+      "op": "<=",
+      "status": "PASS",
+      "threshold": 4096.0
+    },
+    "G_PROD_04.hard_budget_8ms_all_9_lanes_p95_us_max": {
+      "measured": 7656.2755,
+      "op": "<=",
+      "status": "PASS",
+      "threshold": 8000.0
+    },
+    "G_PROD_04.hard_budget_8ms_block0_overruns": {
+      "measured": 0,
+      "op": "==",
+      "status": "PASS",
+      "threshold": 0
+    },
+    "G_PROD_04.hard_budget_8ms_queries_gt_12ms_count": {
+      "measured": 0,
+      "op": "==",
+      "status": "PASS",
+      "threshold": 0
+    },
+    "G_PROD_04.key169_six_component_perturbation_false_hits": {
+      "measured": 0,
+      "op": "==",
+      "status": "PASS",
+      "threshold": 0
+    },
+    "G_PROD_04.tier_1_12_48_cuda_graph_max_abs_err": {
+      "measured": 1.043081283569336e-06,
+      "op": "<=",
+      "status": "PASS",
+      "threshold": 0.0001
+    },
+    "G_PROD_05.legacy_v5_eb_5lane_60rec_mismatches": {
+      "measured": 0,
+      "op": "==",
+      "status": "PASS",
+      "threshold": 0
+    },
+    "G_PROD_05.rollback_tt_reuse_0_peak_bytes": {
+      "measured": 0,
+      "op": "==",
+      "status": "PASS",
+      "threshold": 0
+    },
+    "G_PROD_05.server_1200_query_tt_pool_peak_mib_max": {
+      "measured": 31.9683837890625,
+      "op": "<=",
+      "status": "PASS",
+      "threshold": 32.0
+    },
+    "G_PROD_05.server_malformed_and_renju_fair_rejection_panics": {
+      "measured": 0,
+      "op": "==",
+      "status": "PASS",
+      "threshold": 0
+    },
+    "G_PROD_05.server_quartz_prod_and_baseline_modes_ok": {
+      "measured": true,
+      "op": "==",
+      "status": "PASS",
+      "threshold": true
+    },
+    "G_PROD_05.server_steady_state_rss_drift_mib_max": {
+      "measured": 3.4140625,
+      "op": "<=",
+      "status": "PASS",
+      "threshold": 16.0
+    },
+    "G_PROD_06.bt_mle_quartz_prod_vs_fixed_elo_ci95_lo_min": {
+      "measured": null,
+      "op": ">=",
+      "status": "NOT_REEXECUTED_ON_V13_RC",
+      "threshold": -15.0
+    },
+    "G_PROD_06.bt_mle_quartz_prod_vs_fixed_elo_min": {
+      "measured": null,
+      "op": ">=",
+      "status": "NOT_REEXECUTED_ON_V13_RC",
+      "threshold": 0.0
+    },
+    "G_PROD_06.multigen_all7_teacher_free_I9": {
+      "measured": null,
+      "op": "==",
+      "status": "NOT_REEXECUTED_ON_V13_RC",
+      "threshold": true
+    },
+    "G_PROD_06.multigen_causal_interventions_verified": {
+      "measured": null,
+      "op": "==",
+      "status": "NOT_REEXECUTED_ON_V13_RC",
+      "threshold": true
+    },
+    "G_PROD_06.multigen_gen2_all7_non_degradation_vs_gen0": {
+      "measured": null,
+      "op": "==",
+      "status": "NOT_REEXECUTED_ON_V13_RC",
+      "threshold": true
+    },
+    "G_PROD_06.primary_gpu_suites_lower95_min": {
+      "measured": null,
+      "op": ">=",
+      "status": "NOT_REEXECUTED_ON_V13_RC",
+      "threshold": 0.45
+    },
+    "G_PROD_06.primary_gpu_suites_macro_score_min": {
+      "measured": 0.5381944444444444,
+      "op": ">=",
+      "status": "PASS",
+      "threshold": 0.5
+    },
+    "G_PROD_06.primary_gpu_suites_per_lane_failures": {
+      "measured": null,
+      "op": "==",
+      "status": "NOT_REEXECUTED_ON_V13_RC",
+      "threshold": 0
+    },
+    "G_PROD_06.rapfi_freestyle_and_fair_score_min": {
+      "measured": null,
+      "op": ">=",
+      "status": "NOT_REEXECUTED_ON_V13_RC",
+      "threshold": 0.5
+    },
+    "G_PROD_06.same_evaluator_verified_100pct": {
+      "measured": true,
+      "op": "==",
+      "status": "PASS",
+      "threshold": true
+    },
+    "G_PROD_07.adversarial_audit_pytest_passed": {
+      "measured": 14,
+      "op": "==",
+      "status": "PASS",
+      "threshold": 14
+    },
+    "G_PROD_07.adversarial_audit_pytest_skipped": {
+      "measured": 0,
+      "op": "==",
+      "status": "PASS",
+      "threshold": 0
+    },
+    "G_PROD_07.external_8_engines_available_count": {
+      "measured": 8,
+      "op": "==",
+      "status": "PASS",
+      "threshold": 8
+    },
+    "G_PROD_07.external_8_engines_illegal_moves": {
+      "measured": 0,
+      "op": "==",
+      "status": "PASS",
+      "threshold": 0
+    },
+    "G_PROD_07.openspiel_othello6_500_games_mismatches": {
+      "measured": 0,
+      "op": "==",
+      "status": "PASS",
+      "threshold": 0
+    },
+    "G_PROD_07.openspiel_othello8_500_games_mismatches": {
+      "measured": 0,
+      "op": "==",
+      "status": "PASS",
+      "threshold": 0
+    },
+    "G_PROD_07.rapfi_renju_305_boards_mismatches": {
+      "measured": 0,
+      "op": "==",
+      "status": "PASS",
+      "threshold": 0
+    },
+    "G_PROD_08.cargo_test_idea_foundry_failures": {
+      "measured": 0,
+      "op": "==",
+      "status": "PASS",
+      "threshold": 0
+    },
+    "G_PROD_08.cargo_test_release_failures": {
+      "measured": 0,
+      "op": "==",
+      "status": "PASS",
+      "threshold": 0
+    },
+    "G_PROD_08.cargo_test_release_passed_min": {
+      "measured": 964,
+      "op": ">=",
+      "status": "PASS",
+      "threshold": 900
+    },
+    "G_PROD_08.historical_replay_220_inputs_pass": {
+      "measured": true,
+      "op": "==",
+      "status": "PASS",
+      "threshold": true
+    },
+    "G_PROD_08.provenance_skeleton_files_untouched": {
+      "measured": true,
+      "op": "==",
+      "status": "PASS",
+      "threshold": true
+    },
+    "G_PROD_08.pytest_full_suite_failures": {
+      "measured": 0,
+      "op": "==",
+      "status": "PASS",
+      "threshold": 0
+    }
+  },
+  "legacy_invariants": {
+    "I9_teacher_free": {
+      "note": "A10 Chess G1-G16 verified teacher-free; all7 multigen L04 rerun pending.",
+      "status": "PASS_CHESS_A10_ONLY"
+    },
+    "cpu_observer_role": {
+      "status": "PASS",
+      "verified": true
+    },
+    "no_src_games_edits": {
+      "modified_files_vs_aa2e1332": [
+        "src/games/chess.rs",
+        "src/games/go.rs",
+        "src/games/gomoku.rs",
+        "src/games/gomoku15.rs",
+        "src/games/tictactoe.rs"
+      ],
+      "reason": "Audited A7-P3 rule bugfixes intentionally modified 5 files in src/games/; see PRODUCTION_GATES_SPEC_V13.json.",
+      "status": "FAIL"
+    },
+    "same_evaluator_arena": {
+      "status": "PASS",
+      "verified": true
+    },
+    "shared_architecture": {
+      "note": "Shared fixed analytical thresholds across families (zero per-game Optuna).",
+      "status": "PASS_SHARED_THRESHOLDS"
+    }
+  },
+  "legacy_spec_path": "docs/production/PRODUCTION_GATES_SPEC.json",
+  "legacy_spec_sha256": "88612c878d3d11f7b50158332003e182288c03f59bce2c62cfd8216242f73d9c",
+  "main_merged": false,
+  "note_g_prod_02": "Top-level G_PROD_02 scalars from tools.quartz174.parity are replicate medians (0.0); othello6 replicate mean is 0.003125 (vs fixed 0.015625).",
+  "note_g_prod_04": "G_PROD_04 latency sub-suite measures budget_scope='search' from root (n=16/lane); V13_VS_V12_BENCHMARK.json covers request-scope P8 across 288 games (0 > 12ms).",
+  "note_g_prod_06": "8 G_PROD_06 clauses require powered G01/G02/L04 RC confirmation runs (not substituted with the 288-game diagnostic v1.3-vs-v1.2 benchmark).",
+  "public_release_approved": false,
+  "release_blockers": [
+    "V13_P2_TEACHER_FREE_AND_SF1000: sealed A10_G3 scored 2W/0D/190L (0.0104, sf_elo=458.83, sf_1000=false).",
+    "V13_G01_JOINT_P8_IDLE_HOST: external host CPU load blocks <=5% idle confirmation at k>=17 (~10.93h).",
+    "legacy no_src_games_edits: FAIL vs frozen aa2e1332 due to audited A7-P3 rule bugfixes (requires explicit operator sign-off).",
+    "V13_L03_POWERED_RERUN & 8 G_PROD_06 powered clauses not yet re-executed on frozen RC."
+  ],
+  "research_binary_sha256": "1f3229dbcfa1080f984b1373f4266e87bd6eaa284f64417b3668e13a03c37ef0",
+  "schema": "quartz-v13-gate-report-v1",
+  "sub_status": "RC_PACKAGE_VERIFIED",
+  "v130_tagged": false,
+  "v13_gates": {
+    "V13_C09_INDEPENDENT_ADVERSARIAL_REVIEW": {
+      "initial_verdict": "REJECT / NOT READY (3 P0, 11 P1)",
+      "remediation_commit": "7dc384e43269db0f0a2838027717e490aec36db3",
+      "status": "PENDING_DELTA_REAUDIT"
+    },
+    "V13_G01_JOINT_P8_IDLE_HOST": {
+      "reason": "External workstation CPU processes violate <=5% idle-host precondition for B=1800 4-stratum confirmation at k>=17.",
+      "status": "BLOCKED"
+    },
+    "V13_L03_POWERED_RERUN": {
+      "reason": "Powered L03 rerun with go9_cn max_plies=360 at k=11 not executed on frozen RC.",
+      "status": "BLOCKED"
+    },
+    "V13_P0_SF19_MIGRATION": {
+      "source_files_checked": 68,
+      "source_immutable_verified": true,
+      "status": "PASS"
+    },
+    "V13_P1_ZERO_HYPERPARAM_ELO": {
+      "human_elo": null,
+      "partially_anchored_reporting": true,
+      "status": "PASS"
+    },
+    "V13_P2_TEACHER_FREE_AND_SF1000": {
+      "pairs": 96,
+      "score": 0.010416666666666666,
+      "sf_1000": false,
+      "sf_elo": 458.830557884461,
+      "status": "FAIL",
+      "target_score": 0.19175369018661326
+    },
+    "V13_P3_ALL8_GAME_AUDIT_AND_UCI": {
+      "clean_binary_spot_check": {
+        "binary_sha256": "ce98d69411faa58caceaca31e88445a7171ac48c598fe690f82bab4af0eb3421",
+        "forced_mate_in_1_ok": true,
+        "forced_mate_move": "a1a8",
+        "losing_50move_claim_draw_ok": true
+      },
+      "illegal_moves": 0,
+      "status": "PASS",
+      "uci_soak_games": 40
+    },
+    "V13_P4_REPRODUCIBLE_PACKAGE_AND_LICENSE": {
+      "clean_binary_sha256": "ce98d69411faa58caceaca31e88445a7171ac48c598fe690f82bab4af0eb3421",
+      "deterministic_tarball": true,
+      "full_pypi_resolution_tested": false,
+      "gpl_chess_isolated_in_uci_extra": true,
+      "models_experimental_bundled": false,
+      "rollback_drill_ok": true,
+      "status": "PASS_WITH_OFFLINE_VENV_CAVEAT",
+      "tar_sha256": "f714b3fec4f6d97bbd4e75e104fbb53be44e680f106cb7cd2011154616ec9b89"
+    }
+  },
+  "v13_spec_path": "docs/production/PRODUCTION_GATES_SPEC_V13.json",
+  "verdict": "HOLD"
+}

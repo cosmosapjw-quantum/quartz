@@ -1,0 +1,89 @@
+{
+  "all_shipping_models_verified_each_step": true,
+  "inner_checksums_verified": true,
+  "ok": true,
+  "outer_checksums_verified": true,
+  "schema": "quartz-v13-rollback-drill-v1",
+  "source_tar_byte_identical_vs_git_archive": {
+    "1.2.0": true,
+    "1.3.0": true
+  },
+  "steps": [
+    {
+      "binary_sha256": "ce98d69411faa58caceaca31e88445a7171ac48c598fe690f82bab4af0eb3421",
+      "cpu_move": 1,
+      "gpu_models": [
+        {
+          "model": "fit171_p0_s1711_alloc_spread.pt",
+          "p8_move": 6,
+          "p8_req_wall_ms": 4.445695,
+          "search_move": 5,
+          "sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8"
+        },
+        {
+          "model": "fit174_gen2_s1941_mean.pt",
+          "p8_move": 4,
+          "p8_req_wall_ms": 4.971826,
+          "search_move": 4,
+          "sha256": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca"
+        }
+      ],
+      "step": 1,
+      "version": "1.3.0"
+    },
+    {
+      "binary_sha256": "d39ed07be322b1e9259f9124e55086f6769605db40041ced6024ea705325f42e",
+      "cpu_move": 1,
+      "gpu_models": [
+        {
+          "model": "fit171_p0_s1711_alloc_spread.pt",
+          "search_move": 5,
+          "sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8"
+        },
+        {
+          "model": "fit174_gen2_s1941_mean.pt",
+          "search_move": 4,
+          "sha256": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca"
+        }
+      ],
+      "step": 2,
+      "version": "1.2.0"
+    },
+    {
+      "binary_sha256": "ce98d69411faa58caceaca31e88445a7171ac48c598fe690f82bab4af0eb3421",
+      "cpu_move": 1,
+      "gpu_models": [
+        {
+          "model": "fit171_p0_s1711_alloc_spread.pt",
+          "p8_move": 6,
+          "p8_req_wall_ms": 4.184078,
+          "search_move": 5,
+          "sha256": "724cf08dcf13ce46f82d36a75081f225ddf9faf59beb7895fc00eb444418e1a8"
+        },
+        {
+          "model": "fit174_gen2_s1941_mean.pt",
+          "p8_move": 4,
+          "p8_req_wall_ms": 4.243198,
+          "search_move": 4,
+          "sha256": "a49e83e230a6ebec3e85d2c171d752e7c7a3494ef24243d0ffafdd2a1c42c7ca"
+        }
+      ],
+      "step": 3,
+      "version": "1.3.0"
+    }
+  ],
+  "switch_binaries": [
+    "ce98d69411faa58caceaca31e88445a7171ac48c598fe690f82bab4af0eb3421",
+    "d39ed07be322b1e9259f9124e55086f6769605db40041ced6024ea705325f42e",
+    "ce98d69411faa58caceaca31e88445a7171ac48c598fe690f82bab4af0eb3421"
+  ],
+  "switch_sequence": [
+    "1.3.0",
+    "1.2.0",
+    "1.3.0"
+  ],
+  "v12_commit": "2cf67f9b14be72e47a03e8064bb44ad38b49ecad",
+  "v12_tar_sha256": "c78d3bc97fa0d3d388f15c37014c62583925879aae5b139bfd542adc6f141e31",
+  "v13_commit": "7dc384e43269db0f0a2838027717e490aec36db3",
+  "v13_tar_sha256": "f714b3fec4f6d97bbd4e75e104fbb53be44e680f106cb7cd2011154616ec9b89"
+}

@@ -1,68 +1,5 @@
 {
-  "schema": "quartz-v13-wave-ack-v1",
-  "wave": "WAVE5_P4",
-  "status": "DONE_RC_PACKAGED",
-  "timestamp": "2027-01-02T16:07:30+09:00",
-  "code_commit": "796fc497a97ad4fa4cd62defad2c2d56a53495f4",
-  "bundle_commit": "07c10e4a309a5cde432a277305d320e40e7429cb",
-  "clean_release_binary_sha256": "ce98d69411faa58caceaca31e88445a7171ac48c598fe690f82bab4af0eb3421",
   "a10_research_binary_sha256": "1f3229dbcfa1080f984b1373f4266e87bd6eaa284f64417b3668e13a03c37ef0",
-  "v12_reference_binary_sha256": "d39ed07be322b1e9259f9124e55086f6769605db40041ced6024ea705325f42e",
-  "tests": {
-    "cargo_release_passed": 964,
-    "cargo_release_failed": 0,
-    "cargo_idea_foundry_passed": 1005,
-    "cargo_idea_foundry_failed": 0,
-    "pytest_full_passed": 2424,
-    "pytest_full_skipped": 15,
-    "pytest_full_failed": 0,
-    "pytest_option_b_uci_passed": 74,
-    "d03_deadline_passed": 40,
-    "adversarial_audit_14_passed": 14,
-    "a7_a8_a9_verify": "PASS"
-  },
-  "clean_rebuild": {
-    "bit_identical": true,
-    "matches_expected": true,
-    "absolute_host_paths_in_binary": 0,
-    "no_target_cpu_native": true,
-    "avx2_fma": true,
-    "plastic_ctm_us_per_tick": 1.0984593
-  },
-  "v13_vs_v12_benchmark": {
-    "total_games": 288,
-    "macro_score_9lane": 0.5190972222222222,
-    "total_rc_gt12": 0,
-    "total_rc_gt100": 0,
-    "gomoku7_prod_vs_fixed_score": 0.8828125,
-    "gomoku7_dispatched_rows_ratio": 0.755530091429484
-  },
-  "gate_subsuites": {
-    "decision_parity_requests": 1279,
-    "decision_parity_mismatches": 0,
-    "g_prod_01_passed": true,
-    "g_prod_02_passed": true,
-    "tier_combo171_max_abs_err": 1.043081283569336e-06,
-    "tier_gen2_174_max_abs_err": 9.834766387939453e-07,
-    "g_prod_04_max_lane_p95_us": 7658.4735,
-    "g_prod_04_peak_vram_mib": 1422.0,
-    "g_prod_05_passed": true,
-    "legacy_v5_eb_60rec_mismatches": 0,
-    "openspiel_othello6_500_mismatches": 0,
-    "openspiel_othello8_500_mismatches": 0,
-    "chess_codec_500_mismatches": 0,
-    "external_8_engines_illegal": 0,
-    "rapfi_renju_305_mismatches": 0,
-    "historical_replay_222_pass": true
-  },
-  "package_bundle": {
-    "out_dir": "/media/cosmosapjw/backup/quartz_v13_release_20270102/release_v13",
-    "tar_sha256": "9fe960fdf4b8c002918ee40f45eee1114f9b50de9224480eb525b5410f238cee",
-    "deterministic_tarball_verified": true,
-    "wheel_sha256": "4290b31898c2a375aa1929d50c18b209d8cba58414b9331bef79ac1c646348c5",
-    "rust_components_count": 47,
-    "clean_venv_wheel_ok": true
-  },
   "artifacts": [
     "CLEAN_REBUILD_V13.json",
     "V13_VS_V12_BENCHMARK.json",
@@ -71,5 +8,70 @@
     "CLEAN_VENV_WHEEL_V13.json",
     "PACKAGE_BUNDLE_V13.json",
     "engine_pin.json"
-  ]
+  ],
+  "bundle_commit": "7dc384e43269db0f0a2838027717e490aec36db3",
+  "clean_rebuild": {
+    "absolute_host_paths_in_binary": 0,
+    "avx2_fma": true,
+    "bit_identical": true,
+    "matches_expected": true,
+    "no_target_cpu_native": true,
+    "plastic_ctm_us_per_tick": 1.0984593
+  },
+  "clean_release_binary_sha256": "ce98d69411faa58caceaca31e88445a7171ac48c598fe690f82bab4af0eb3421",
+  "code_commit": "796fc497a97ad4fa4cd62defad2c2d56a53495f4",
+  "gate_subsuites": {
+    "chess_codec_500_mismatches": 0,
+    "decision_parity_mismatches": 0,
+    "decision_parity_requests": 1279,
+    "external_8_engines_illegal": 0,
+    "g_prod_01_passed": true,
+    "g_prod_02_passed": true,
+    "g_prod_04_max_lane_p95_us": 7658.4735,
+    "g_prod_04_peak_vram_mib": 1422.0,
+    "g_prod_05_passed": true,
+    "historical_replay_222_pass": true,
+    "legacy_v5_eb_60rec_mismatches": 0,
+    "openspiel_othello6_500_mismatches": 0,
+    "openspiel_othello8_500_mismatches": 0,
+    "rapfi_renju_305_mismatches": 0,
+    "tier_combo171_max_abs_err": 1.043081283569336e-06,
+    "tier_gen2_174_max_abs_err": 9.834766387939453e-07
+  },
+  "package_bundle": {
+    "clean_venv_wheel_ok": true,
+    "deterministic_tarball_verified": true,
+    "gpl_chess_isolated_in_uci_extra": true,
+    "models_experimental_bundled": false,
+    "out_dir": "/media/cosmosapjw/backup/quartz_v13_release_20270102/release_v13",
+    "rust_components_count": 47,
+    "tar_sha256": "f714b3fec4f6d97bbd4e75e104fbb53be44e680f106cb7cd2011154616ec9b89",
+    "wheel_sha256": "f0348b59339da335db799d628a55f43e31f0227dbbcf004ef2dc539e1606fca4"
+  },
+  "schema": "quartz-v13-wave-ack-v1",
+  "status": "DONE_RC_PACKAGED",
+  "tests": {
+    "a7_a8_a9_verify": "PASS",
+    "adversarial_audit_14_passed": 14,
+    "cargo_idea_foundry_failed": 0,
+    "cargo_idea_foundry_passed": 1005,
+    "cargo_release_failed": 0,
+    "cargo_release_passed": 964,
+    "d03_deadline_passed": 40,
+    "pytest_full_failed": 0,
+    "pytest_full_passed": 2424,
+    "pytest_full_skipped": 15,
+    "pytest_option_b_uci_passed": 74
+  },
+  "timestamp": "2027-01-02T16:07:30+09:00",
+  "v12_reference_binary_sha256": "d39ed07be322b1e9259f9124e55086f6769605db40041ced6024ea705325f42e",
+  "v13_vs_v12_benchmark": {
+    "gomoku7_dispatched_rows_ratio": 0.5371045341158035,
+    "gomoku7_prod_vs_fixed_score": 0.9296875,
+    "macro_score_9lane": 0.5381944444444444,
+    "total_games": 288,
+    "total_rc_gt100": 0,
+    "total_rc_gt12": 0
+  },
+  "wave": "WAVE5_P4"
 }

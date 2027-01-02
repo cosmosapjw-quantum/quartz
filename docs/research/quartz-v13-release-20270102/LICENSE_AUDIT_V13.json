@@ -1,10 +1,13 @@
 {
-  "commit": "07c10e4a309a5cde432a277305d320e40e7429cb",
+  "commit": "7dc384e43269db0f0a2838027717e490aec36db3",
+  "compliance_notes": [
+    "Core quartz-mcts dependencies contain no GPL-3.0+ packages; python-chess (GPL-3.0+) is isolated in optional extra [uci].",
+    "Python packages are NOT bundled into quartz-release.tar.gz or quartz_mcts-1.3.0-py3-none-any.whl; users install them in their own Python environment."
+  ],
   "project_license": {
     "text": "MIT"
   },
   "python_dependencies": [
-    "chess>=1.10,<2",
     "numpy>=2,<3",
     "tqdm",
     "matplotlib>=3.8",
@@ -14,6 +17,210 @@
     "scipy>=1.14,<2",
     "psutil>=7,<8"
   ],
+  "python_dependencies_audit": [
+    {
+      "bundled_in_tarball": false,
+      "bundled_in_wheel": false,
+      "declared_spec": "numpy>=2,<3",
+      "installed_version": "2.4.4",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "name": "numpy",
+      "note": null,
+      "optional_extra": null
+    },
+    {
+      "bundled_in_tarball": false,
+      "bundled_in_wheel": false,
+      "declared_spec": "tqdm",
+      "installed_version": "4.66.5",
+      "license": "MPL-2.0 AND MIT",
+      "name": "tqdm",
+      "note": null,
+      "optional_extra": null
+    },
+    {
+      "bundled_in_tarball": false,
+      "bundled_in_wheel": false,
+      "declared_spec": "matplotlib>=3.8",
+      "installed_version": "3.11.1",
+      "license": "License agreement for matplotlib versions 1.3.0 and later  =========================================================   1. This LICENSE AGREEMENT is between the ",
+      "name": "matplotlib",
+      "note": null,
+      "optional_extra": null
+    },
+    {
+      "bundled_in_tarball": false,
+      "bundled_in_wheel": false,
+      "declared_spec": "torch==2.11.0",
+      "installed_version": "2.11.0+cu128",
+      "license": "BSD-3-Clause",
+      "name": "torch",
+      "note": null,
+      "optional_extra": null
+    },
+    {
+      "bundled_in_tarball": false,
+      "bundled_in_wheel": false,
+      "declared_spec": "torchvision==0.26.0",
+      "installed_version": "0.26.0+cu128",
+      "license": "BSD",
+      "name": "torchvision",
+      "note": null,
+      "optional_extra": null
+    },
+    {
+      "bundled_in_tarball": false,
+      "bundled_in_wheel": false,
+      "declared_spec": "torchaudio==2.11.0",
+      "installed_version": "2.11.0+cu128",
+      "license": "BSD License",
+      "name": "torchaudio",
+      "note": null,
+      "optional_extra": null
+    },
+    {
+      "bundled_in_tarball": false,
+      "bundled_in_wheel": false,
+      "declared_spec": "scipy>=1.14,<2",
+      "installed_version": "1.18.0",
+      "license": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers.  All rights reserved.   Redistribution and use in source and binary forms, with or without  modi",
+      "name": "scipy",
+      "note": "Core BSD-3-Clause; official binary wheels may bundle LGPL-2.1+ libquadmath (dynamically linked in separate user Python env).",
+      "optional_extra": null
+    },
+    {
+      "bundled_in_tarball": false,
+      "bundled_in_wheel": false,
+      "declared_spec": "psutil>=7,<8",
+      "installed_version": "7.2.2",
+      "license": "BSD-3-Clause",
+      "name": "psutil",
+      "note": null,
+      "optional_extra": null
+    },
+    {
+      "bundled_in_tarball": false,
+      "bundled_in_wheel": false,
+      "declared_spec": "pytest>=9,<10",
+      "installed_version": "9.1.1",
+      "license": "MIT",
+      "name": "pytest",
+      "note": null,
+      "optional_extra": "dev"
+    },
+    {
+      "bundled_in_tarball": false,
+      "bundled_in_wheel": false,
+      "declared_spec": "pytest-timeout>=2.4,<3",
+      "installed_version": "2.4.0",
+      "license": "MIT",
+      "name": "pytest-timeout",
+      "note": null,
+      "optional_extra": "dev"
+    },
+    {
+      "bundled_in_tarball": false,
+      "bundled_in_wheel": false,
+      "declared_spec": "ruff>=0.15,<0.16",
+      "installed_version": "0.15.22",
+      "license": "MIT",
+      "name": "ruff",
+      "note": null,
+      "optional_extra": "dev"
+    },
+    {
+      "bundled_in_tarball": false,
+      "bundled_in_wheel": false,
+      "declared_spec": "setuptools>=77,<82",
+      "installed_version": "78.1.0",
+      "license": "MIT License",
+      "name": "setuptools",
+      "note": null,
+      "optional_extra": "dev"
+    },
+    {
+      "bundled_in_tarball": false,
+      "bundled_in_wheel": false,
+      "declared_spec": "onnxruntime>=1.16",
+      "installed_version": "not_installed",
+      "license": "unknown",
+      "name": "onnxruntime",
+      "note": null,
+      "optional_extra": "onnx"
+    },
+    {
+      "bundled_in_tarball": false,
+      "bundled_in_wheel": false,
+      "declared_spec": "onnx>=1.14",
+      "installed_version": "not_installed",
+      "license": "unknown",
+      "name": "onnx",
+      "note": null,
+      "optional_extra": "onnx"
+    },
+    {
+      "bundled_in_tarball": false,
+      "bundled_in_wheel": false,
+      "declared_spec": "onnxruntime-gpu>=1.16",
+      "installed_version": "not_installed",
+      "license": "unknown",
+      "name": "onnxruntime-gpu",
+      "note": null,
+      "optional_extra": "onnx-gpu"
+    },
+    {
+      "bundled_in_tarball": false,
+      "bundled_in_wheel": false,
+      "declared_spec": "onnx>=1.14",
+      "installed_version": "not_installed",
+      "license": "unknown",
+      "name": "onnx",
+      "note": null,
+      "optional_extra": "onnx-gpu"
+    },
+    {
+      "bundled_in_tarball": false,
+      "bundled_in_wheel": false,
+      "declared_spec": "optuna>=3.6",
+      "installed_version": "not_installed",
+      "license": "unknown",
+      "name": "optuna",
+      "note": null,
+      "optional_extra": "search"
+    },
+    {
+      "bundled_in_tarball": false,
+      "bundled_in_wheel": false,
+      "declared_spec": "chess>=1.10,<2",
+      "installed_version": "1.11.2",
+      "license": "GPL-3.0+",
+      "name": "chess",
+      "note": "GPL-3.0+ isolated strictly inside optional extra [uci]; NOT a core quartz-mcts wheel dependency.",
+      "optional_extra": "uci"
+    }
+  ],
+  "python_optional_dependencies": {
+    "dev": [
+      "pytest>=9,<10",
+      "pytest-timeout>=2.4,<3",
+      "ruff>=0.15,<0.16",
+      "setuptools>=77,<82"
+    ],
+    "onnx": [
+      "onnxruntime>=1.16",
+      "onnx>=1.14"
+    ],
+    "onnx-gpu": [
+      "onnxruntime-gpu>=1.16",
+      "onnx>=1.14"
+    ],
+    "search": [
+      "optuna>=3.6"
+    ],
+    "uci": [
+      "chess>=1.10,<2"
+    ]
+  },
   "rust_component_count": 47,
   "rust_components": [
     {
@@ -309,5 +516,5 @@
     "MIT OR Apache-2.0": 37,
     "Unlicense OR MIT": 1
   },
-  "schema": "quartz-v13-license-audit-v1"
+  "schema": "quartz-v13-license-audit-v2"
 }
